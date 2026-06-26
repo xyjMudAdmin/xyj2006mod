@@ -36,7 +36,7 @@ inherit F_DBASE;
 
 /* global vars */
 // the udp port number of the mud, and the socket id of the udp socket
-static int my_port, socket_id;
+nosave int my_port, socket_id;
 
 // The mapping containing the general mud info.
 nosave mapping muds;

@@ -34,7 +34,11 @@ int total_count;
 int howmany_user();
 private void encoding(string arg, object ob);
 private void if_young(string arg, object ob);
-private void get_id(string arg, object ob);
+private void get_id(string arg, object ob)
+{
+    // Tomud 2060-handshake gate removed; pass input straight to get_id1
+    get_id1(arg, ob);
+}
 private void get_id1(string arg, object ob);
 private void confirm_id(string yn, object ob);
 object make_body(object ob);
@@ -287,8 +291,8 @@ private void if_young(string arg, object ob)
 }
 private void get_id(string arg, object ob)
 {
-    // client-gate (arg=="2060") removed — accept any client
-    input_to("get_id1", ob);
+    // Tomud 2060-handshake gate removed; pass input straight to get_id1
+    get_id1(arg, ob);
 }
 private void get_id1(string arg, object ob)
 {

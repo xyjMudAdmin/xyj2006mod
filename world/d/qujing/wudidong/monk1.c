@@ -2,7 +2,7 @@
 
 //inherit ROOM;
 inherit "/d/city/misc/scoresheet.c";
-#include </d/city/misc/banned.h>
+#include "/d/city/misc/banned.h"
 
 
 void create ()

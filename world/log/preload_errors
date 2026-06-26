@@ -66,3 +66,7 @@
  when loading /adm/daemons/convertd
  -> Error *restore_object(): Invalid utf8 string while restoring emote.
  when loading /adm/daemons/emoted
+ -> Error *restore_object(): Invalid utf8 string while restoring dict.
+ when loading /adm/daemons/chinesed
+ -> Error *restore_object(): Invalid utf8 string while restoring emote.
+ when loading /adm/daemons/emoted

@@ -74,3 +74,9 @@
  when loading /adm/daemons/chinesed
  -> Error *restore_object(): Invalid utf8 string while restoring emote.
  when loading /adm/daemons/emoted
+ -> Error *Error in loading object '/adm/daemons/logind'
+ when loading /adm/daemons/logind
+ -> Error *restore_object(): Invalid utf8 string while restoring dict.
+ when loading /adm/daemons/chinesed
+ -> Error *restore_object(): Invalid utf8 string while restoring emote.
+ when loading /adm/daemons/emoted

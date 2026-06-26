@@ -14,26 +14,24 @@
 /adm/daemons/band.c line 323: Warning: Unused local variable 'i' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/adm/daemons/logind.c line 40: Undefined function get_id1 before ;
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'j' before the end of line
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'name' before the end of line
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'info' before the end of line
-/adm/daemons/logind.c line 252: Warning: Unused local variable 'ttl_cnt' before the end of line
-/adm/daemons/logind.c line 296: Redeclaration of function get_id. before the end of line
-/adm/daemons/logind.c line 828: Warning: Unused local variable 'n' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'n' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'a' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'b' before the end of line
-/adm/daemons/logind.c line 1009: Warning: Unused local variable 'cloth' before the end of line
-/adm/daemons/logind.c line 1009: Warning: Unused local variable 'room' before the end of line
-/adm/daemons/logind.c line 1165: Warning: Unused local variable 'number' before the end of line
+/adm/daemons/logind.c line 66: Warning: Unused local variable 'j' before the end of line
+/adm/daemons/logind.c line 66: Warning: Unused local variable 'name' before the end of line
+/adm/daemons/logind.c line 66: Warning: Unused local variable 'info' before the end of line
+/adm/daemons/logind.c line 248: Warning: Unused local variable 'ttl_cnt' before the end of line
+/adm/daemons/logind.c line 831: Warning: Unused local variable 'n' before the end of line
+/adm/daemons/logind.c line 876: Warning: Unused local variable 'n' before the end of line
+/adm/daemons/logind.c line 876: Warning: Unused local variable 'a' before the end of line
+/adm/daemons/logind.c line 876: Warning: Unused local variable 'b' before the end of line
+/adm/daemons/logind.c line 1012: Warning: Unused local variable 'cloth' before the end of line
+/adm/daemons/logind.c line 1012: Warning: Unused local variable 'room' before the end of line
+/adm/daemons/logind.c line 1168: Warning: Unused local variable 'number' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/adm/daemons/channeld.c line 380: Warning: Unused local variable 'msg' before the end of line
-/adm/daemons/channeld.c line 390: Warning: Unused local variable 'msg' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/adm/daemons/channeld.c line 380: Warning: Unused local variable 'msg' before the end of line
+/adm/daemons/channeld.c line 390: Warning: Unused local variable 'msg' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
@@ -191,6 +189,9 @@
 /std/room.c line 192: Warning: Unused local variable 'item_desc' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/gao/npc/gaoxiaojie.c line 47: Warning: Unused local variable 'obp' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
@@ -243,6 +244,7 @@
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /cmds/std/go.c line 3: Warning: Unknown #pragma, ignored. before #include <ansi.h>
 /cmds/std/go.c line 289: Warning: Unused local variable 'blk' before the end of line
 /cmds/std/go.c line 289: Warning: Unused local variable 'gud' before the end of line
@@ -258,42 +260,6 @@
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/d/qujing/wuzhuang/intree.c line 116: Warning: Unused local variable 'guo1' before the end of line
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/adm/daemons/logind.c line 40: Undefined function get_id1 before ;
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'j' before the end of line
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'name' before the end of line
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'info' before the end of line
-/adm/daemons/logind.c line 252: Warning: Unused local variable 'ttl_cnt' before the end of line
-/adm/daemons/logind.c line 296: Redeclaration of function get_id. before the end of line
-/adm/daemons/logind.c line 828: Warning: Unused local variable 'n' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'n' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'a' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'b' before the end of line
-/adm/daemons/logind.c line 1009: Warning: Unused local variable 'cloth' before the end of line
-/adm/daemons/logind.c line 1009: Warning: Unused local variable 'room' before the end of line
-/adm/daemons/logind.c line 1165: Warning: Unused local variable 'number' before the end of line
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
-/adm/daemons/logind.c line 40: Undefined function get_id1 before ;
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'j' before the end of line
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'name' before the end of line
-/adm/daemons/logind.c line 70: Warning: Unused local variable 'info' before the end of line
-/adm/daemons/logind.c line 252: Warning: Unused local variable 'ttl_cnt' before the end of line
-/adm/daemons/logind.c line 296: Redeclaration of function get_id. before the end of line
-/adm/daemons/logind.c line 828: Warning: Unused local variable 'n' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'n' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'a' before the end of line
-/adm/daemons/logind.c line 873: Warning: Unused local variable 'b' before the end of line
-/adm/daemons/logind.c line 1009: Warning: Unused local variable 'cloth' before the end of line
-/adm/daemons/logind.c line 1009: Warning: Unused local variable 'room' before the end of line
-/adm/daemons/logind.c line 1165: Warning: Unused local variable 'number' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
@@ -302,5 +268,525 @@
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/gao/npc/gao.c line 94: Warning: Unused local variable 'ob' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/luohan/npc/luohan9.c line 3: Cannot #include luohan.c before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/gao/npc/xiaofan.c line 30: Warning: Unused local variable 'ob' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/feature/vendor_sale.c line 525: Warning: Number of arguments disagrees with previous definition. before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/zhangmen.c line 407: Warning: Unused local variable 'skill_status' before the end of line
+/d/nanhai/npc/zhangmen.c line 407: Warning: Unused local variable 'skillnames' before the end of line
+/d/nanhai/npc/zhangmen.c line 407: Warning: Unused local variable 'i' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/std/char/master.c line 30: Warning: Unused local variable 'betrayer' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/ansi.h line 15: Warning: redefinition of #define BLK before #define RED ESC+"[31
+/include/ansi.h line 16: Warning: redefinition of #define RED before #define GRN ESC+"[32
+/include/ansi.h line 17: Warning: redefinition of #define GRN before #define YEL ESC+"[33
+/include/ansi.h line 18: Warning: redefinition of #define YEL before #define BLU ESC+"[34
+/include/ansi.h line 19: Warning: redefinition of #define BLU before #define MAG ESC+"[35
+/include/ansi.h line 20: Warning: redefinition of #define MAG before #define CYN ESC+"[36
+/include/ansi.h line 21: Warning: redefinition of #define CYN before #define WHT ESC+"[37
+/include/ansi.h line 22: Warning: redefinition of #define WHT before  
+/include/ansi.h line 26: Warning: redefinition of #define HIR before #define HIG ESC+"[1;
+/include/ansi.h line 27: Warning: redefinition of #define HIG before #define HIY ESC+"[1;
+/include/ansi.h line 28: Warning: redefinition of #define HIY before #define HIB ESC+"[1;
+/include/ansi.h line 29: Warning: redefinition of #define HIB before #define HIM ESC+"[1;
+/include/ansi.h line 30: Warning: redefinition of #define HIM before #define HIC ESC+"[1;
+/include/ansi.h line 31: Warning: redefinition of #define HIC before #define HIW ESC+"[1;
+/include/ansi.h line 32: Warning: redefinition of #define HIW before #define FLA ESC+"[5m
+/include/ansi.h line 37: Warning: redefinition of #define HBRED before #define HBGRN ESC+"[
+/include/ansi.h line 38: Warning: redefinition of #define HBGRN before #define HBYEL ESC+"[
+/include/ansi.h line 39: Warning: redefinition of #define HBYEL before #define HBBLU ESC+"[
+/include/ansi.h line 40: Warning: redefinition of #define HBBLU before #define HBMAG ESC+"[
+/include/ansi.h line 41: Warning: redefinition of #define HBMAG before #define HBCYN ESC+"[
+/include/ansi.h line 42: Warning: redefinition of #define HBCYN before #define HBWHT ESC+"[
+/include/ansi.h line 43: Warning: redefinition of #define HBWHT before  
+/include/ansi.h line 46: Warning: redefinition of #define REDGRN before #define REDYEL ESC+"
+/include/ansi.h line 84: Warning: redefinition of #define BBLK before #define BRED ESC+"[4
+/include/ansi.h line 85: Warning: redefinition of #define BRED before #define BGRN ESC+"[4
+/include/ansi.h line 86: Warning: redefinition of #define BGRN before #define BYEL ESC+"[4
+/include/ansi.h line 87: Warning: redefinition of #define BYEL before #define BBLU ESC+"[4
+/include/ansi.h line 88: Warning: redefinition of #define BBLU before #define BMAG ESC+"[4
+/include/ansi.h line 89: Warning: redefinition of #define BMAG before #define BCYN ESC+"[4
+/include/ansi.h line 90: Warning: redefinition of #define BCYN before // #define BWHT ESC+
+/include/ansi.h line 93: Warning: redefinition of #define NOR before  
+/include/ansi.h line 99: Warning: redefinition of #define BOLD before #define CLR ESC+"[2J
+/include/ansi.h line 100: Warning: redefinition of #define CLR before #define HOME ESC+"[H
+/include/ansi.h line 101: Warning: redefinition of #define HOME before #define REF CLR+HOME
+/include/ansi.h line 102: Warning: redefinition of #define REF before #define BIGTOP ESC+"
+/include/ansi.h line 103: Warning: redefinition of #define BIGTOP before #define BIGBOT ESC+"
+/include/ansi.h line 104: Warning: redefinition of #define BIGBOT before #define SAVEC ESC+"[
+/include/ansi.h line 105: Warning: redefinition of #define SAVEC before #define REST ESC+"[u
+/include/ansi.h line 106: Warning: redefinition of #define REST before //#define REVINDEX E
+/include/ansi.h line 108: Warning: redefinition of #define SINGW before #define DBL ESC+"#6"
+/include/ansi.h line 109: Warning: redefinition of #define DBL before #define FRTOP ESC+"[
+/include/ansi.h line 110: Warning: redefinition of #define FRTOP before #define FRBOT ESC+"[
+/include/ansi.h line 111: Warning: redefinition of #define FRBOT before #define UNFR ESC+"[r
+/include/ansi.h line 112: Warning: redefinition of #define UNFR before #define BLINK ESC+"[
+/include/ansi.h line 113: Warning: redefinition of #define BLINK before #define U ESC+"[4m" 
+/include/ansi.h line 114: Warning: redefinition of #define U before #define REV ESC+"[7m
+/include/ansi.h line 115: Warning: redefinition of #define REV before #define HIREV ESC+"[
+/include/ansi.h line 116: Warning: redefinition of #define HIREV before the end of line
+/include/ansi.h line 120: Warning: redefinition of #define FLASH before                 /*å…
+/include/ansi.h line 123: Warning: redefinition of #define TOTOP before #define TOBOT(x)    
+/include/ansi.h line 124: Warning: redefinition of #define TOBOT before                     
+/include/ansi.h line 126: Warning: redefinition of #define TORIGHT before                     
+/include/ansi.h line 128: Warning: redefinition of #define TOLEFT before                     
+/include/ansi.h line 130: Warning: redefinition of #define TOPOINT before #define TOPOINTA(x,y
+/include/ansi.h line 133: Warning: redefinition of #define CLR_LINE before #define SETDISPLAY(x
+/include/ansi.h line 141: Warning: redefinition of #define CUP before #define CDOWN(n)	spr
+/include/ansi.h line 142: Warning: redefinition of #define CDOWN before #define CFW(n)		spri
+/include/ansi.h line 143: Warning: redefinition of #define CFW before #define CBK(n)		spri
+/include/ansi.h line 144: Warning: redefinition of #define CBK before #define DELLINE		spr
+/include/ansi.h line 147: Warning: redefinition of #define CMOVE before                     
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/guanyin.c line 112: Warning: Unused local variable 'file' before the end of line
+/d/nanhai/npc/guanyin.c line 304: Warning: Unused local variable 'myname' before the end of line
+/d/nanhai/npc/guanyin.c line 386: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/obj/npc/trashman.c line 31: Warning: Unused local variable 'i' before the end of line
+/obj/npc/trashman.c line 31: Warning: Unused local variable 'amun' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/city/npc/libai.c line 138: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/qujing/kusong/npc/jiruhuo.c line 111: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/cmds/std/look.c line 80: Warning: Unused local variable 'df' before the end of line
+/cmds/std/look.c line 498: Warning: Unused local variable 'str1' before the end of line
+/cmds/std/look.c line 760: Warning: Unused local variable 'spi' before the end of line
+/cmds/std/look.c line 760: Warning: Unused local variable 'weight' before the end of line
+/cmds/std/look.c line 760: Warning: Unused local variable 'limb_status' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/std/room.c line 3: Warning: Unknown #pragma, ignored. before the end of line
+/std/room.c line 192: Warning: Unused local variable 'item_desc' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/tidu.c line 186: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/guanyin.c line 112: Warning: Unused local variable 'file' before the end of line
+/d/nanhai/npc/guanyin.c line 304: Warning: Unused local variable 'myname' before the end of line
+/d/nanhai/npc/guanyin.c line 386: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/xingzhe.c line 77: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/luohan/npc/luohan9.c line 3: Cannot #include luohan.c before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/guanyin.c line 112: Warning: Unused local variable 'file' before the end of line
+/d/nanhai/npc/guanyin.c line 304: Warning: Unused local variable 'myname' before the end of line
+/d/nanhai/npc/guanyin.c line 386: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/tidu.c line 186: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/qujing/kusong/npc/jiruhuo.c line 111: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/obj/npc/trashman.c line 31: Warning: Unused local variable 'i' before the end of line
+/obj/npc/trashman.c line 31: Warning: Unused local variable 'amun' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/city/npc/libai.c line 138: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/city/npc/youxia.c line 43: Warning: Unused local variable 'ob' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/city/npc/jieding.c line 5: Warning: Function create inherited from '/std/char.c' does not match current function in return type ( void vs int ) before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/obj/books-nonskill/book-qujing.c line 4: Cannot #include /d/qujing/obstacle.h before the end of line
+/d/obj/books-nonskill/book-qujing.c line 31: Undefined variable 'obstacles' before ;
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/bonze.c line 77: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/feature/vendor_sale.c line 525: Warning: Number of arguments disagrees with previous definition. before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/city/npc/yang.c line 71: Warning: Unused local variable 'ob' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/xingzhe.c line 77: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/zhangmen.c line 407: Warning: Unused local variable 'skill_status' before the end of line
+/d/nanhai/npc/zhangmen.c line 407: Warning: Unused local variable 'skillnames' before the end of line
+/d/nanhai/npc/zhangmen.c line 407: Warning: Unused local variable 'i' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/guanyin.c line 112: Warning: Unused local variable 'file' before the end of line
+/d/nanhai/npc/guanyin.c line 304: Warning: Unused local variable 'myname' before the end of line
+/d/nanhai/npc/guanyin.c line 386: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/std/room.c line 3: Warning: Unknown #pragma, ignored. before the end of line
+/std/room.c line 192: Warning: Unused local variable 'item_desc' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/qujing/nuerguo/westriver.c line 87: Warning: Unused local variable 'room' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/nanhai/npc/bonze.c line 77: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/obj/books-nonskill/book-qujing.c line 4: Cannot #include /d/qujing/obstacle.h before the end of line
+/d/obj/books-nonskill/book-qujing.c line 31: Undefined variable 'obstacles' before ;
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/feature/vendor_sale.c line 525: Warning: Number of arguments disagrees with previous definition. before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/city/npc/yang.c line 71: Warning: Unused local variable 'ob' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/std/room.c line 3: Warning: Unknown #pragma, ignored. before the end of line
+/std/room.c line 192: Warning: Unused local variable 'item_desc' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/std/room/hockshop.c line 156: Warning: Unused local variable 'obj_file' before the end of line
+/std/room/hockshop.c line 156: Warning: Unused local variable 'i' before the end of line
+/std/room/hockshop.c line 207: Warning: Unused local variable 'obj_file' before the end of line
+/std/room/hockshop.c line 207: Warning: Unused local variable 'i' before the end of line
+/std/room/hockshop.c line 558: Warning: Unused local variable 'inv' before the end of line
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/xueshan/npc/huanhua.c line 75: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/d/qujing/tianzhu/npc/hou.c line 42: syntax error before ¿½
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
+/std/bboard.c line 99: Warning: Unused local variable 'myid' before the end of line
+/std/bboard.c line 235: Warning: Unused local variable 'me' before the end of line
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D
 /include/globals.h line 7: Warning: Unknown #pragma, ignored. before //added by Beeby @ D

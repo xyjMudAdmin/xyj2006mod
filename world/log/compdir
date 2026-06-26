@@ -1,0 +1,84 @@
+/d/city/bookstore.c : *Error in loading object '/d/city/npc/bookseller'
+
+/d/city/dongmen.c : *Error in loading object '/d/city/npc/bing'
+
+/d/city/ground.c : *Error in loading object '/d/city/ground'
+
+/d/city/guozi.c : *Error in loading object '/d/city/npc/xiucai4'
+
+/d/city/minju3.c : *Error in loading object '/d/qujing/wudidong/npc/bianfu'
+
+/d/city/misc/advise.c : *call_other() couldn't find object '/obj/board/advise_b'.
+
+/d/city/misc/leitai.c : *Error in loading object '/d/city/misc/leitai'
+
+/d/city/npc/bing.c : *Error in loading object '/d/city/npc/bing'
+
+/d/city/npc/bookseller.c : *Error in loading object '/d/city/npc/bookseller'
+
+/d/city/npc/daozhang.canoe.c : *Error in loading object '/d/city/npc/daozhang.canoe'
+
+/d/city/npc/duguoyin.c : *Error in loading object '/d/city/npc/duguoyin'
+
+/d/city/npc/jiajiang.c : *call_other() couldn't find object '/d/city/npc/obj/changqiang'.
+
+/d/city/npc/misc/advise.c : *call_other() couldn't find object '/obj/board/advise_b'.
+
+/d/city/npc/misc/leitai.c : *Error in loading object '/d/city/npc/misc/leitai'
+
+/d/city/npc/npc/aluoben.c : *call_other() couldn't find object '/d/city/npc/npc/obj/sengpao'.
+
+/d/city/npc/npc/bing.c : *Error in loading object '/d/city/npc/npc/bing'
+
+/d/city/npc/npc/bing1.c : *call_other() couldn't find object '/d/city/npc/npc/obj/bingfu'.
+
+/d/city/npc/npc/bookseller.c : *Error in loading object '/d/city/npc/npc/bookseller'
+
+/d/city/npc/npc/dai.c : *call_other() couldn't find object '/d/city/npc/npc/obj/choupao'.
+
+/d/city/npc/npc/daozhang.canoe.c : *Error in loading object '/d/city/npc/npc/daozhang.canoe'
+
+/d/city/npc/npc/duguoyin.c : *Error in loading object '/d/city/npc/npc/duguoyin'
+
+/d/city/npc/npc/hezhizhang.c : *call_other() couldn't find object '/d/city/npc/npc/obj/choupao'.
+
+/d/city/npc/npc/jiajiang.c : *call_other() couldn't find object '/d/city/npc/obj/changqiang'.
+
+/d/city/npc/npc/jiedai.c : *call_other() couldn't find object '/d/city/npc/npc/obj/choupao'.
+
+/d/city/npc/npc/taizong.c : *call_other() couldn't find object '/d/city/npc/npc/obj/longpao'.
+
+/d/city/npc/npc/tiesp.c : *call_other() couldn't find object '/d/city/npc/npc/obj/choupao'.
+
+/d/city/npc/npc/vikee.canoe.c : *Error in loading object '/d/city/npc/npc/vikee.canoe'
+
+/d/city/npc/npc/weishi.c : *Error in loading object '/d/city/npc/npc/weishi'
+
+/d/city/npc/npc/weizhen.c : *call_other() couldn't find object '/d/city/npc/npc/obj/choupao'.
+
+/d/city/npc/npc/wujiang.c : *Error in loading object '/d/city/npc/npc/wujiang'
+
+/d/city/npc/npc/xiucai4.c : *Error in loading object '/d/city/npc/npc/xiucai4'
+
+/d/city/npc/npc/zhongkui.c : *Error in loading object '/d/city/npc/npc/zhongkui'
+
+/d/city/npc/obj/dami.c : *Error in loading object '/d/city/npc/obj/dami'
+
+/d/city/npc/taizong.c : *call_other() couldn't find object '/d/city/npc/obj/longpao'.
+
+/d/city/npc/vikee.canoe.c : *Error in loading object '/d/city/npc/vikee.canoe'
+
+/d/city/npc/weishi.c : *Error in loading object '/d/city/npc/weishi'
+
+/d/city/npc/wujiang.c : *Error in loading object '/d/city/npc/wujiang'
+
+/d/city/npc/xiucai4.c : *Error in loading object '/d/city/npc/xiucai4'
+
+/d/city/obj/dami.c : *Error in loading object '/d/city/obj/dami'
+
+/d/city/under.c : *Error in loading object '/d/city/under'
+
+/d/city/ximen.c : *Error in loading object '/d/city/npc/bing'
+
+/d/city/zhuque-s4.c : *Error in loading object '/d/penglai/npc/laitou'
+

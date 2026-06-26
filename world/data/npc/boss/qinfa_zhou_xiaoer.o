@@ -1,7 +1,7 @@
 #/d/qujing/qinfa/npc/zhou.c
-dbase (["attitude":"friendly","shen_type":1,"atman":0,"startroom":"/d/qujing/qinfa/jiupu","actions":,"name":"ÖÜĞ¡¶ş","max_gin":260,"gender":"ÄĞĞÔ","unit":"Î»","limbs":({"Í·²¿","¾±²¿","ĞØ¿Ú","ºóĞÄ","×ó¼ç","ÓÒ¼ç","×ó±Û","ÓÒ±Û","×óÊÖ","ÓÒÊÖ","Ñü¼ä","Ğ¡¸¹","×óÍÈ","ÓÒÍÈ","×ó½Å","ÓÒ½Å",}),"can_speak":1,"kee":1014,"max_kee":1014,"race":"ÈËÀà","id":"zhou xiaoer","vendor_goods":(["egg":"/d/obj/food/egg","jiunang":"/d/obj/food/jiunang","kaoji":"/d/obj/food/kaoji","mijiu":"/d/obj/food/mijiu","jiudai":"/d/obj/food/niupi-jiudai",]),"mana":0,"age":30,"shop_id":({"xiaoer","xiao","er",}),"eff_sen":754,"sen":754,"force":0,"shop_title":"Ğ¡¶ş","eff_gin":260,"combat_exp":5000,"kar":22,"str":25,"default_actions":,"max_sen":754,"cps":19,"int":19,"cor":21,"eff_kee":1014,"con":14,"spi":10,"gin":260,"per":21,])
+dbase (["eff_gin":0,"vendor_goods":(["mijiu":"/d/obj/food/mijiu","jiudai":"/d/obj/food/niupi-jiudai","kaoji":"/d/obj/food/kaoji","jiunang":"/d/obj/food/jiunang","egg":"/d/obj/food/egg",]),"int":15,"per":21,"shop_id":({"xiaoer","xiao","er",}),"can_speak":1,"mana":0,"race":"äººç±»","max_kee":702,"eff_sen":650,"name":"å‘¨å°äºŒ","spi":10,"limbs":({"å¤´éƒ¨","é¢ˆéƒ¨","èƒ¸å£","åå¿ƒ","å·¦è‚©","å³è‚©","å·¦è‡‚","å³è‡‚","å·¦æ‰‹","å³æ‰‹","è…°é—´","å°è…¹","å·¦è…¿","å³è…¿","å·¦è„š","å³è„š",}),"shop_title":"å°äºŒ","actions":,"str":11,"default_actions":,"kee":702,"id":"zhou xiaoer","max_gin":260,"force":0,"cps":20,"gender":"ç”·æ€§","atman":0,"kar":28,"combat_exp":5000,"gin":260,"cor":14,"attitude":"friendly","startroom":"/d/qujing/qinfa/jiupu","max_sen":650,"shen_type":1,"eff_kee":702,"con":16,"sen":650,"age":30,"unit":"ä½",])
 skills (["unarmed":30,])
 learned (["unarmed":0,])
 SAVE_NAME "qinfa_zhou_xiaoer"
 price_ratio 10
-close_time 1155982603
+close_time 1782576512

@@ -1,7 +1,7 @@
 #/d/qujing/qinfa/npc/sun.c
-dbase (["attitude":"friendly","startroom":"/d/qujing/qinfa/pihuopu","actions":,"name":"ËïĞ¡¶ş","max_gin":564,"gender":"ÄĞĞÔ","unit":"Î»","limbs":({"Í·²¿","¾±²¿","ĞØ¿Ú","ºóĞÄ","×ó¼ç","ÓÒ¼ç","×ó±Û","ÓÒ±Û","×óÊÖ","ÓÒÊÖ","Ñü¼ä","Ğ¡¸¹","×óÍÈ","ÓÒÍÈ","×ó½Å","ÓÒ½Å",}),"shen_type":1,"vendor_goods":(["boots":"/d/obj/cloth/bullboots","pipao":"/d/obj/cloth/piyi","beixin":"/d/obj/cloth/beixin",]),"kee":624,"max_kee":624,"race":"ÈËÀà","shop_id":({"xiaoer","xiao","er",}),"id":"sun xiaoer","mana":0,"age":30,"eff_sen":1300,"sen":1300,"force":0,"eff_gin":564,"combat_exp":5000,"kar":13,"atman":0,"str":14,"default_actions":,"max_sen":1300,"cps":24,"int":21,"cor":24,"eff_kee":624,"con":10,"can_speak":1,"spi":29,"gin":564,"per":21,])
+dbase (["eff_gin":0,"vendor_goods":(["pipao":"/d/obj/cloth/piyi","beixin":"/d/obj/cloth/beixin","boots":"/d/obj/cloth/bullboots",]),"int":23,"per":21,"shop_id":({"xiaoer","xiao","er",}),"can_speak":1,"mana":0,"race":"äººç±»","max_kee":1196,"eff_sen":1118,"name":"å­™å°äºŒ","spi":20,"limbs":({"å¤´éƒ¨","é¢ˆéƒ¨","èƒ¸å£","åå¿ƒ","å·¦è‚©","å³è‚©","å·¦è‡‚","å³è‡‚","å·¦æ‰‹","å³æ‰‹","è…°é—´","å°è…¹","å·¦è…¿","å³è…¿","å·¦è„š","å³è„š",}),"actions":,"str":18,"default_actions":,"kee":1196,"id":"sun xiaoer","max_gin":420,"force":0,"cps":14,"gender":"ç”·æ€§","atman":0,"kar":24,"combat_exp":5000,"gin":420,"cor":14,"attitude":"friendly","startroom":"/d/qujing/qinfa/pihuopu","max_sen":1118,"shen_type":1,"eff_kee":1196,"con":28,"sen":1118,"age":30,"unit":"ä½",])
 skills (["unarmed":30,])
 learned (["unarmed":0,])
 SAVE_NAME "qinfa_sun_xiaoer"
 price_ratio 10
-close_time 1155981738
+close_time 1782576590

@@ -135,4 +135,3 @@ void destroy(object ob)
         return;
 }
 
-�

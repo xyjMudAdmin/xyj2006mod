@@ -1,7 +1,7 @@
 #/d/qujing/qinfa/npc/qian.c
-dbase (["attitude":"friendly","shen_type":1,"atman":0,"startroom":"/d/qujing/qinfa/zahuopu","actions":,"name":"Ç®¹Ñ¸¾","max_gin":500,"gender":"Å®ĞÔ","unit":"Î»","limbs":({"Í·²¿","¾±²¿","ĞØ¿Ú","ºóĞÄ","×ó¼ç","ÓÒ¼ç","×ó±Û","ÓÒ±Û","×óÊÖ","ÓÒÊÖ","Ñü¼ä","Ğ¡¸¹","×óÍÈ","ÓÒÍÈ","×ó½Å","ÓÒ½Å",}),"can_speak":1,"kee":1040,"max_kee":1040,"race":"ÈËÀà","id":"qian guafu","vendor_goods":(["bag":"/d/obj/misc/bag","shaozhou":"/d/obj/misc/shaoba","kuang":"/d/obj/misc/kuang",]),"mana":0,"age":30,"shop_id":({"guafu","fu",}),"eff_sen":1118,"sen":1118,"force":0,"eff_gin":500,"combat_exp":5000,"kar":27,"str":16,"default_actions":,"max_sen":1118,"cps":26,"int":18,"cor":25,"eff_kee":1040,"con":24,"spi":25,"gin":500,"per":21,])
+dbase (["eff_gin":0,"vendor_goods":(["bag":"/d/obj/misc/bag","shaozhou":"/d/obj/misc/shaoba","kuang":"/d/obj/misc/kuang",]),"int":12,"per":21,"shop_id":({"guafu","fu",}),"can_speak":1,"mana":0,"race":"äººç±»","max_kee":754,"eff_sen":1014,"name":"é’±å¯¡å¦‡","spi":27,"limbs":({"å¤´éƒ¨","é¢ˆéƒ¨","èƒ¸å£","åå¿ƒ","å·¦è‚©","å³è‚©","å·¦è‡‚","å³è‡‚","å·¦æ‰‹","å³æ‰‹","è…°é—´","å°è…¹","å·¦è…¿","å³è…¿","å·¦è„š","å³è„š",}),"actions":,"str":17,"default_actions":,"kee":754,"id":"qian guafu","max_gin":532,"force":0,"cps":19,"gender":"å¥³æ€§","atman":0,"kar":26,"combat_exp":5000,"gin":532,"cor":20,"attitude":"friendly","startroom":"/d/qujing/qinfa/zahuopu","max_sen":1014,"shen_type":1,"eff_kee":754,"con":12,"sen":1014,"age":30,"unit":"ä½",])
 skills (["unarmed":30,])
 learned (["unarmed":0,])
 SAVE_NAME "qinfa_qian_guafu"
 price_ratio 10
-close_time 1155983034
+close_time 1782576622

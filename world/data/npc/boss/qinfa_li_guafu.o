@@ -1,7 +1,7 @@
 #/d/qujing/qinfa/npc/li.c
-dbase (["mana":0,"max_gin":276,"eff_sen":910,"combat_exp":5000,"eff_kee":962,"sen":910,"default_actions":,"name":"Àî¹Ñ¸¾","can_speak":1,"gender":"Å®ĞÔ","force":0,"gin":276,"eff_gin":276,"actions":,"race":"ÈËÀà","attitude":"friendly","kar":12,"str":27,"max_kee":962,"limbs":({"Í·²¿","¾±²¿","ĞØ¿Ú","ºóĞÄ","×ó¼ç","ÓÒ¼ç","×ó±Û","ÓÒ±Û","×óÊÖ","ÓÒÊÖ","Ñü¼ä","Ğ¡¸¹","×óÍÈ","ÓÒÍÈ","×ó½Å","ÓÒ½Å",}),"unit":"Î»","cps":12,"max_sen":910,"int":24,"shen_type":1,"id":"li guafu","cor":19,"atman":0,"con":10,"spi":11,"vendor_goods":(["hat":"/d/obj/cloth/hat","choupao":"/d/obj/cloth/choupao","buxie":"/d/obj/cloth/buxie","ziyi":"/d/obj/cloth/ziyi","magua":"/d/obj/cloth/magua",]),"shop_id":({"guafu","fu",}),"per":21,"age":30,"kee":962,"startroom":"/d/qujing/qinfa/bupu",])
+dbase (["eff_gin":0,"vendor_goods":(["buxie":"/d/obj/cloth/buxie","ziyi":"/d/obj/cloth/ziyi","choupao":"/d/obj/cloth/choupao","magua":"/d/obj/cloth/magua","hat":"/d/obj/cloth/hat",]),"int":18,"per":21,"shop_id":({"guafu","fu",}),"can_speak":1,"mana":0,"race":"äººç±»","max_kee":1066,"eff_sen":1066,"name":"æå¯¡å¦‡","spi":23,"limbs":({"å¤´éƒ¨","é¢ˆéƒ¨","èƒ¸å£","åå¿ƒ","å·¦è‚©","å³è‚©","å·¦è‡‚","å³è‡‚","å·¦æ‰‹","å³æ‰‹","è…°é—´","å°è…¹","å·¦è…¿","å³è…¿","å·¦è„š","å³è„š",}),"actions":,"str":20,"default_actions":,"kee":1066,"id":"li guafu","max_gin":468,"force":0,"cps":28,"gender":"å¥³æ€§","atman":0,"kar":17,"combat_exp":5000,"gin":468,"cor":12,"attitude":"friendly","startroom":"/d/qujing/qinfa/bupu","max_sen":1066,"shen_type":1,"eff_kee":1066,"con":21,"sen":1066,"age":30,"unit":"ä½",])
 skills (["unarmed":30,])
 learned (["unarmed":0,])
 SAVE_NAME "qinfa_li_guafu"
 price_ratio 10
-close_time 1156375870
+close_time 1782576575

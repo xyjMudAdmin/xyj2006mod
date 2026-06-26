@@ -16,7 +16,7 @@ inherit F_DBASE;
 
 void create() {
 	seteuid(ROOT_UID);
-	set("channel_id", "ÍøÂ·ÆµµÀ¾«Áé");
+	set("channel_id", "ç½‘è·¯é¢‘é“ç²¾çµ");
  }
 
 // This is the interface to the intermud channels

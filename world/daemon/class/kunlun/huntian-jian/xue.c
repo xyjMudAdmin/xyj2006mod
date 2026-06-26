@@ -1,5 +1,5 @@
-//¸ÄÎªxue.c
-//ÌìÏÂÓÐÑ©
+//æ”¹ä¸ºxue.c
+//å¤©ä¸‹æœ‰é›ª
 //write by yesi
 //yeahsi@21cn.com
 
@@ -21,28 +21,28 @@ int perform(object me)
         snowsword_skill= me->query_skill("huntian-jian",1);
                        
                                
-        if( skill < 100 )  return notify_fail("ÄãµÄÐþ×ÚÐÄ·¨ÐÞÎª²»¹»¡£\n");
-        if( sword_skill < 80 )  return notify_fail("ÄãµÄ»ù±¾½£·¨Î´¹»´¿Êì¡£\n");
-        if( snowsword_skill < 120 )  return notify_fail("ÄãµÄ»ìÌìÒ»½£Î´¹»´¿Êì¡£\n");
+        if( skill < 100 )  return notify_fail("ä½ çš„çŽ„å®—å¿ƒæ³•ä¿®ä¸ºä¸å¤Ÿã€‚\n");
+        if( sword_skill < 80 )  return notify_fail("ä½ çš„åŸºæœ¬å‰‘æ³•æœªå¤Ÿçº¯ç†Ÿã€‚\n");
+        if( snowsword_skill < 120 )  return notify_fail("ä½ çš„æ··å¤©ä¸€å‰‘æœªå¤Ÿçº¯ç†Ÿã€‚\n");
         
         if( me->query_temp("pfmxue") ) 
           {remove_effect(me);return 1;}
           
         if (me->query_skill_mapped("force")!="xuanzong-force")
-            return notify_fail("¡¸ÌìÏÂÓÐÑ©¡¹±ØÐëÅäºÏÐþ×ÚÐÄ·¨²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œå¤©ä¸‹æœ‰é›ªã€å¿…é¡»é…åˆçŽ„å®—å¿ƒæ³•æ‰èƒ½ä½¿ç”¨ã€‚\n");
         
-        if(me->query("family/family_name") != "À¥ÂØÉ½ÓñÐé¶´")
-               return notify_fail("[ÌìÏÂÓÐÑ©]ÊÇÓñÐé²»´«Ö®ÃÜ£¡\n");     
+        if(me->query("family/family_name") != "æ˜†ä»‘å±±çŽ‰è™šæ´ž")
+               return notify_fail("[å¤©ä¸‹æœ‰é›ª]æ˜¯çŽ‰è™šä¸ä¼ ä¹‹å¯†ï¼\n");     
         
         if( time()-(int)me->query_temp("pfmxue_end") < 10 )
-                return notify_fail("ÄãÏÖÔÚÕæÆø²»´¿£¡\n");       
+                return notify_fail("ä½ çŽ°åœ¨çœŸæ°”ä¸çº¯ï¼\n");       
                
         
         if( (int)me->query("force") < skill )     
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
  
         me->add("force", -skill);
-        message_vision(HIG "$N°ÑÐþ×ÚÐÄ·¨ÔÚÌåÄÚÔËÐÐÒ»ÖÜ£¬Ö»¾õµÃÈ«ÉíÇáÆ®Æ®µÄ£¬ËÆºõ¿ÉÒÔËæ·çÆ®Æð£¡\n" NOR, me);
+        message_vision(HIG "$NæŠŠçŽ„å®—å¿ƒæ³•åœ¨ä½“å†…è¿è¡Œä¸€å‘¨ï¼Œåªè§‰å¾—å…¨èº«è½»é£˜é£˜çš„ï¼Œä¼¼ä¹Žå¯ä»¥éšé£Žé£˜èµ·ï¼\n" NOR, me);
         me->set_temp("pfmxue", 1);
         me->set_temp("pfmxue_time",skill);
         me->add_temp("apply/dodge",skill/6);
@@ -84,7 +84,7 @@ void remove_effect(object me)
         me->add_temp("apply/dodge",-skill/6);
         me->add_temp("apply/dodge");
         me->delete_temp("apply/sword");
-        tell_object(me, GRN"Äã½«Ðþ×ÚÐÄ·¨ÊÕ»Øµ¤Ìï¡£\n"NOR);
+        tell_object(me, GRN"ä½ å°†çŽ„å®—å¿ƒæ³•æ”¶å›žä¸¹ç”°ã€‚\n"NOR);
 }
 
 void pfmxue_effect(object me, object victim)
@@ -96,7 +96,7 @@ void pfmxue_effect(object me, object victim)
           { ini_damage_apply = me->query_temp("apply/damage");
             ini_attack_apply = me->query_temp("apply/attack");
             me->add_temp("pfmxue",1);
-            message_vision(HIG"\n$NÒ»½£Âä¿Õ£¬ÔÚ°ë¿ÕÖÐÑüÉíÒ»Å¤£¬Ïò$nÓÖ¹¥³öÒ»ÕÐ£¡\n"NOR,me,victim);
+            message_vision(HIG"\n$Nä¸€å‰‘è½ç©ºï¼Œåœ¨åŠç©ºä¸­è…°èº«ä¸€æ‰­ï¼Œå‘$nåˆæ”»å‡ºä¸€æ‹›ï¼\n"NOR,me,victim);
             me->add_temp("apply/damage",30);
             me->add_temp("apply/attack",skill);
             damage = COMBAT_D->do_attack(me, victim, me->query_temp("weapon"));         
@@ -104,7 +104,7 @@ void pfmxue_effect(object me, object victim)
                
    if( damage <= 0 )
           {
-          message_vision(HIG"\n$NµÄÐþ×ÚÕæÆøÔÚÌåÄÚÑ¸ËÙÁ÷×ª£¬ÊÖÍóÒ»Å¤£¬ÉíËæ½£Æ®,ÔÚ¼¸ºõ²»¿ÉÄÜµÄ½Ç¶ÈÔÙ¶È³öÕÐ£¡\n"NOR,me);
+          message_vision(HIG"\n$Nçš„çŽ„å®—çœŸæ°”åœ¨ä½“å†…è¿…é€Ÿæµè½¬ï¼Œæ‰‹è…•ä¸€æ‰­ï¼Œèº«éšå‰‘é£˜,åœ¨å‡ ä¹Žä¸å¯èƒ½çš„è§’åº¦å†åº¦å‡ºæ‹›ï¼\n"NOR,me);
            me->add_temp("apply/damage",30);
            me->add_temp("apply/attack",skill);
            COMBAT_D->do_attack(me, victim, me->query_temp("weapon"));         

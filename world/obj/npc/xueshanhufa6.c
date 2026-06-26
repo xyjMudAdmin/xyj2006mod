@@ -1,4 +1,4 @@
-////xueshanhufa2.c --²»ËÀÄñ
+////xueshanhufa2.c --ä¸æ­»é¸Ÿ
 //created by vikee
 //2000.10
 #include <ansi.h>
@@ -7,8 +7,8 @@ inherit NPC;
 void create()
 {
         
-        set_name("²»ËÀÄñ",({ "busi niao", "hufa" }) );
-        set("long", "Ò»Ö»µÃµÀ¶àÄêµÄ²»ËÀÄñ£¬´«ËµÊÇ´óÅôÃ÷ÍõÊÖÏÂµÄµÃÁ¦¸É½«¡£\n");
+        set_name("ä¸æ­»é¸Ÿ",({ "busi niao", "hufa" }) );
+        set("long", "ä¸€åªå¾—é“å¤šå¹´çš„ä¸æ­»é¸Ÿï¼Œä¼ è¯´æ˜¯å¤§é¹æ˜ç‹æ‰‹ä¸‹çš„å¾—åŠ›å¹²å°†ã€‚\n");
         set("attitude", "friendly");
 
         set("max_gin", 2000);
@@ -48,7 +48,7 @@ int receive_damage(string arg,int damage,object me)
 void leave()
 {
         message("vision",
-                HIR + "³äÂúÉË¸ĞµÄ»ğÑæÈ¼ÉÕÆğÀ´£¬²»ËÀÄñ³å½ø»ğÑæÖĞ·É×ßÁË......\n\n" NOR, environment(),
+                HIR + "å……æ»¡ä¼¤æ„Ÿçš„ç«ç„°ç‡ƒçƒ§èµ·æ¥ï¼Œä¸æ­»é¸Ÿå†²è¿›ç«ç„°ä¸­é£èµ°äº†......\n\n" NOR, environment(),
                 this_object() );
         destruct(this_object());
 }
@@ -59,7 +59,7 @@ void invocation(object who)
         object *enemy;
 
         message("vision",
-                HIR "³äÂúÈÈÇéµÄ»ğÑæÈ¼ÉÕÆğÀ´£¬²»ËÀÄñ´Ó»ğÑæÖĞ·ÉÁË³öÀ´......\n\n" NOR,environment(), this_object() );
+                HIR "å……æ»¡çƒ­æƒ…çš„ç«ç„°ç‡ƒçƒ§èµ·æ¥ï¼Œä¸æ­»é¸Ÿä»ç«ç„°ä¸­é£äº†å‡ºæ¥......\n\n" NOR,environment(), this_object() );
 	command("follow "+who->query("id"));
         enemy = who->query_enemy();
         i = sizeof(enemy);

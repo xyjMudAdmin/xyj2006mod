@@ -2,9 +2,9 @@ inherit ROOM;
 #include <ansi.h>
 void create()
 {
-        set("short", HIG"Õó¿Ú"NOR);
+        set("short", HIG"é˜µå£"NOR);
         set("long", @LONG
-Õâ¾ÍÊÇÈë¿ÚÁË£¬Ã»ÓĞÒ»¶¨µÄĞŞÎª£¬×îºÃ»¹ÊÇ²»ÒªÂÒ´³Å¶¡£
+è¿™å°±æ˜¯å…¥å£äº†ï¼Œæ²¡æœ‰ä¸€å®šçš„ä¿®ä¸ºï¼Œæœ€å¥½è¿˜æ˜¯ä¸è¦ä¹±é—¯å“¦ã€‚
 LONG);
         set("exits", ([
                 "north" : __DIR__"fenghou",
@@ -21,7 +21,7 @@ int valid_leave(object me, string dir)
    if (dir == "north" ) {
                 if(objectp(a=present("guard", environment(me))) &&
 living(a) )
-        return notify_fail("ÊØÎÀÀ¹×¡ÄãËµµÀ£º½øÕóÒÔºó¾Í²»ÄÜ×ß³öÀ´ÁË£¬»¹ÊÇ²»Òª½øÈ¥ÎªºÃ¡£\n");
+        return notify_fail("å®ˆå«æ‹¦ä½ä½ è¯´é“ï¼šè¿›é˜µä»¥åå°±ä¸èƒ½èµ°å‡ºæ¥äº†ï¼Œè¿˜æ˜¯ä¸è¦è¿›å»ä¸ºå¥½ã€‚\n");
         }   
         return ::valid_leave(me, dir);
 }

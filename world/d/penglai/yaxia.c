@@ -5,14 +5,14 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ÇàÊ¯ÑÂÏÂ");
+  set ("short", "é’çŸ³å´–ä¸‹");
   set ("long", @LONG
 
-ÅîÀ³µºÉÏ·ç¹âĞãÀö£¬µ±ÕæÊÇºÃÈ¥´¦£¡Ç°·½Ò»×ù¸ßÑÂ£¬ÑÂÉÏÓĞÏé
-ÔÆÈÆÈÆ£¬ÒşÓĞºì¹â¡£ÑÂ±ÚÉÏ¶àÊÇÇàÌ¦Ğâ¸ğ£¬¿´ÉÏÈ¥Òì³£µÄ»¬ÊÖ¡£
-ÑÂÉÏÓĞº×ÃùÕóÕó£¬¿ÕÉ½»ØÒô²»¾ø¡£¶ÔÃæÓĞ¸öĞ¡µº,µºÉÏÓôÓô´Ğ
-´ĞµØ³¤×ÅºÜ¶à»¨²İ,¿ÉÏ§ËÆºõ³ıÁËÌø(tiao)¹ıÈ¥Íâ,Ã»±ğµÄÍ¾
-¾¶ÄÜ¹ıÈ¥ÁË.
+è“¬è±å²›ä¸Šé£å…‰ç§€ä¸½ï¼Œå½“çœŸæ˜¯å¥½å»å¤„ï¼å‰æ–¹ä¸€åº§é«˜å´–ï¼Œå´–ä¸Šæœ‰ç¥¥
+äº‘ç»•ç»•ï¼Œéšæœ‰çº¢å…‰ã€‚å´–å£ä¸Šå¤šæ˜¯é’è‹”é”ˆè‘›ï¼Œçœ‹ä¸Šå»å¼‚å¸¸çš„æ»‘æ‰‹ã€‚
+å´–ä¸Šæœ‰é¹¤é¸£é˜µé˜µï¼Œç©ºå±±å›éŸ³ä¸ç»ã€‚å¯¹é¢æœ‰ä¸ªå°å²›,å²›ä¸Šéƒéƒè‘±
+è‘±åœ°é•¿ç€å¾ˆå¤šèŠ±è‰,å¯æƒœä¼¼ä¹é™¤äº†è·³(tiao)è¿‡å»å¤–,æ²¡åˆ«çš„é€”
+å¾„èƒ½è¿‡å»äº†.
 LONG);
   set("exits", ([ /* sizeof() == 3 */
   "south" : __DIR__"road1",
@@ -32,12 +32,12 @@ int do_climb(string arg)
 {
 	object me=this_player();
 	
-	if( !arg || (arg!="¸ßÑÂ" && arg!="ĞüÑÂ" && arg!="cliff") )
-		return notify_fail("ÄãÒªÅÀÊ²Ã´£¿\n");
+	if( !arg || (arg!="é«˜å´–" && arg!="æ‚¬å´–" && arg!="cliff") )
+		return notify_fail("ä½ è¦çˆ¬ä»€ä¹ˆï¼Ÿ\n");
 	if(me->is_busy())
-		return notify_fail("ÄãºÜÃ¦£¬ÅÀÊ²Ã´Ñ½£¡\n");
+		return notify_fail("ä½ å¾ˆå¿™ï¼Œçˆ¬ä»€ä¹ˆå‘€ï¼\n");
 
-	message_vision("$N´êÁË´êÊÖ£¬°Ç×ÅÊ¯Í·µÄ·ìÏ¶ÏòÑÂÉÏÅÀÈ¥¡£¡£¡£\n", me);
+	message_vision("$Næ“äº†æ“æ‰‹ï¼Œæ‰’ç€çŸ³å¤´çš„ç¼éš™å‘å´–ä¸Šçˆ¬å»ã€‚ã€‚ã€‚\n", me);
 	me->start_busy(3);
 
 	if( (int)me->query("kee") < 500 || (int)me->query("sen") < 500) {
@@ -55,18 +55,18 @@ int do_climb(string arg)
 }
 int success(object me)
 {
-	message_vision("$NÔ½ÅÀÔ½¸ß£¬½¥½¥ÒşÈëÁËÔÆÖĞ¡£¡£¡£\n", me);
+	message_vision("$Nè¶Šçˆ¬è¶Šé«˜ï¼Œæ¸æ¸éšå…¥äº†äº‘ä¸­ã€‚ã€‚ã€‚\n", me);
 	me->move("/d/penglai/yazhong");
 	me->receive_damage("kee", 400);
 	me->receive_damage("sen", 400);
-	message_vision("$NÂıÂıµÄÅÀÁËÉÏÀ´¡£\n", me);
+	message_vision("$Næ…¢æ…¢çš„çˆ¬äº†ä¸Šæ¥ã€‚\n", me);
 	return 1;
 }
 int faila(object me)
 {
 
-        tell_object(me, "ÄãÊÖÉÏÒ»¸ö²»ÎÈ£¬´ÓÑÂÉÏµôÁËÏÂÀ´¡£¡£¡£\n");
-        tell_room(environment(me), me->name()+"»ÎÓÆÓÆµÄ´ÓÑÂÉÏµôÁËÏÂÀ´¡£\n", ({me, me}));
+        tell_object(me, "ä½ æ‰‹ä¸Šä¸€ä¸ªä¸ç¨³ï¼Œä»å´–ä¸Šæ‰äº†ä¸‹æ¥ã€‚ã€‚ã€‚\n");
+        tell_room(environment(me), me->name()+"æ™ƒæ‚ æ‚ çš„ä»å´–ä¸Šæ‰äº†ä¸‹æ¥ã€‚\n", ({me, me}));
 	
 me->unconcious();
 	return 1;
@@ -75,18 +75,18 @@ int do_jump(string arg)
 {
 	object me=this_player();
 	
-	if( !arg || (arg!="cliff" && arg!="ĞüÑÂ") )
-		return notify_fail("ÄãÒªÌø¹ıÄÄÀï£¿\n");
+	if( !arg || (arg!="cliff" && arg!="æ‚¬å´–") )
+		return notify_fail("ä½ è¦è·³è¿‡å“ªé‡Œï¼Ÿ\n");
 	if(me->is_fighting()||me->is_busy()||me->query_temp("pending"))
-                 return notify_fail("ÄãºÜÃ¦£¬ÌøÊ²Ã´Ñ½£¡\n");
+                 return notify_fail("ä½ å¾ˆå¿™ï¼Œè·³ä»€ä¹ˆå‘€ï¼\n");
        // if (!present("yao chu",me))
-        //        return notify_fail("ÄãÌø¹ıÈ¥¸ÉÊ²Ã´£¬Ã»ÊÂ²»Òª¹ıÈ¥£¡\n");
+        //        return notify_fail("ä½ è·³è¿‡å»å¹²ä»€ä¹ˆï¼Œæ²¡äº‹ä¸è¦è¿‡å»ï¼\n");
         if((int)me->query("learned_points")<200000)
-                return notify_fail("¿´ÄãµÄËùÑ§,ËÆºõ»¹ÓĞµã²»¹»,¶ÔÃæ¿ÉÊÇºÜÎ£ÏÕµÄÅ¶£¡\n");
+                return notify_fail("çœ‹ä½ çš„æ‰€å­¦,ä¼¼ä¹è¿˜æœ‰ç‚¹ä¸å¤Ÿ,å¯¹é¢å¯æ˜¯å¾ˆå±é™©çš„å“¦ï¼\n");
          
-message_vision("$NÍùºóÍËÁË¼¸²½£¬Ò»¸ö³å´Ì,ÔËÓÃÇá¹¦ÌÚ¿Õ¶øÆğ¡£\n", me);
+message_vision("$Nå¾€åé€€äº†å‡ æ­¥ï¼Œä¸€ä¸ªå†²åˆº,è¿ç”¨è½»åŠŸè…¾ç©ºè€Œèµ·ã€‚\n", me);
 	me->move("/d/liandan/road1");
- message_vision("$NÎÈÎÈµ±µ±µØ´ÓĞüÑÂÌøÁËÏÂÀ´¡£\n", me);
+ message_vision("$Nç¨³ç¨³å½“å½“åœ°ä»æ‚¬å´–è·³äº†ä¸‹æ¥ã€‚\n", me);
 	return 1;
 
 }

@@ -1,16 +1,16 @@
 inherit ITEM;
 void create()
 {
-        set_name("½ğ·ğ", ({"jinfo", "fo"}));
+        set_name("é‡‘ä½›", ({"jinfo", "fo"}));
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ö");
-                set("long","Ò»¸ö½ğÖÆµÄ¹Å·ğ¡£");
-                set("base_unit", "¸ö");
+                set("unit", "ä¸ª");
+                set("long","ä¸€ä¸ªé‡‘åˆ¶çš„å¤ä½›ã€‚");
+                set("base_unit", "ä¸ª");
                 set("base_weight", 0);
-                set("no_sell","ÕâÃ´Õä¹óµÄ¶«Î÷ÕâÀï¿É²»¸ÒÊÕ£¡" );
-                set("no_give","ÕâÃ´Õä¹óµÄ¶«Î÷¸ø±ğÈË²»´óºÃ°É"); 
+                set("no_sell","è¿™ä¹ˆçè´µçš„ä¸œè¥¿è¿™é‡Œå¯ä¸æ•¢æ”¶ï¼" );
+                set("no_give","è¿™ä¹ˆçè´µçš„ä¸œè¥¿ç»™åˆ«äººä¸å¤§å¥½å§"); 
         }
         setup();
 }

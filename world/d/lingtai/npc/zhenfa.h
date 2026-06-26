@@ -13,14 +13,14 @@ string* names = ({
 });
 
 string* saywords=({
-        "Ò»×¡ĞĞÎÑ¼¸Ê®Äê£¬",
-        "ÅîÍ·³¤ÈÕ×ßÈçµß¡£",
-        "º£ÌÄÍ¤ÏÂÖØÑô×Ó£¬",
-        "Á«Ò¶ÖÛÖĞÌ«ÒÒÏÉ¡£",
-        "ÎŞÎï¿ÉÀëĞé¿ÇÍâ£¬",
-        "ÓĞÈËÄÜÎòÎ´ÉúÇ°¡£",
-        "³öÃÅÒ»Ğ¦ÎŞ¾Ğ°­£¬",
-        "ÔÆÔÚÎ÷ºşÔÂÔÚÌì£¡",
+        "ä¸€ä½è¡Œçªå‡ åå¹´ï¼Œ",
+        "è“¬å¤´é•¿æ—¥èµ°å¦‚é¢ ã€‚",
+        "æµ·æ£ äº­ä¸‹é‡é˜³å­ï¼Œ",
+        "è²å¶èˆŸä¸­å¤ªä¹™ä»™ã€‚",
+        "æ— ç‰©å¯ç¦»è™šå£³å¤–ï¼Œ",
+        "æœ‰äººèƒ½æ‚Ÿæœªç”Ÿå‰ã€‚",
+        "å‡ºé—¨ä¸€ç¬‘æ— æ‹˜ç¢ï¼Œ",
+        "äº‘åœ¨è¥¿æ¹–æœˆåœ¨å¤©ï¼",
         });
         
 mapping oldexits;
@@ -38,34 +38,34 @@ string ask_sixiang()
         skl = fighter->query_skills();
         if (sizeof(skl) <= 1)
                 return RANK_D->query_respect(fighter) + 
-                "¹¦Á¦²»¹»£¬²»¹»×Ê¸ñ´³ËÄÏóÕó¡£";
+                "åŠŸåŠ›ä¸å¤Ÿï¼Œä¸å¤Ÿèµ„æ ¼é—¯å››è±¡é˜µã€‚";
         sname  = keys(skl);
         for(i=0; i<sizeof(skl); i++) {
                 if ((skl[sname[i]] < 100) || (sizeof(skl) == 0))
                 return RANK_D->query_respect(fighter) + 
-                "¹¦Á¦²»¹»£¬²»¹»×Ê¸ñ´³ËÄÏóÕó¡£";
+                "åŠŸåŠ›ä¸å¤Ÿï¼Œä¸å¤Ÿèµ„æ ¼é—¯å››è±¡é˜µã€‚";
         }
         if( fighter->query("sixiang_winner") )
                 return RANK_D->query_respect(fighter) + 
-                "ÒÑÈ»´³¹ıËÄÏóÕó£¬¿É²»Òª¿ªÕâµÈÍæĞ¦¡£";
+                "å·²ç„¶é—¯è¿‡å››è±¡é˜µï¼Œå¯ä¸è¦å¼€è¿™ç­‰ç©ç¬‘ã€‚";
 
-        if( fighter->query("family/family_name")!="·½´çÉ½ÈıĞÇ¶´")
-                return RANK_D->query_respect(fighter) + "²»ÊÇ±¾ÃÅÖĞÈË£¬´³Ê²Ã´ËÄÏóÕó¡£";
+        if( fighter->query("family/family_name")!="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´")
+                return RANK_D->query_respect(fighter) + "ä¸æ˜¯æœ¬é—¨ä¸­äººï¼Œé—¯ä»€ä¹ˆå››è±¡é˜µã€‚";
 
         if ( me->query("assigned_sixiang")||me->query("assigned_bagua") )
                 return RANK_D->query_respect(fighter) + 
-                "£¬½ñÈÕÒÑÓĞÈË´³Õó£¬Äã¹ıÒ»¶ÎÊ±¼äÔÙÀ´°É¡£";
+                "ï¼Œä»Šæ—¥å·²æœ‰äººé—¯é˜µï¼Œä½ è¿‡ä¸€æ®µæ—¶é—´å†æ¥å§ã€‚";
 
-        command("say ºÃ°É£¬¾ÍËæÎÒµ½ÉÏÃæ¿ÕµØÉÏ´³Õó°É£¡");
+        command("say å¥½å§ï¼Œå°±éšæˆ‘åˆ°ä¸Šé¢ç©ºåœ°ä¸Šé—¯é˜µå§ï¼");
 
         me->set("assigned_sixiang", fighter->query("id"));              
-        message_vision("\nÔÆÑôÕæÈËÆ®È»ÏòÉÏÀë¿ª¡£\n", fighter);
+        message_vision("\näº‘é˜³çœŸäººé£˜ç„¶å‘ä¸Šç¦»å¼€ã€‚\n", fighter);
         me->move("/d/lingtai/wuchang");
-        tell_room(environment(me),"ÔÆÑôÕæÈËËµµÀ£º´ó¼Ò×¼±¸ºÃÁË£¬ÓĞÈË´³Õó£¡\n");
+        tell_room(environment(me),"äº‘é˜³çœŸäººè¯´é“ï¼šå¤§å®¶å‡†å¤‡å¥½äº†ï¼Œæœ‰äººé—¯é˜µï¼\n");
 
         call_out("waiting", 1, me);
 
-        return "ºÃ£¡´ó¼Ò¶¼³öÀ´ÁË¡£\n";
+        return "å¥½ï¼å¤§å®¶éƒ½å‡ºæ¥äº†ã€‚\n";
 }
 
 string ask_bagua()
@@ -81,34 +81,34 @@ string ask_bagua()
         skl = fighter->query_skills();
         if (sizeof(skl) <= 1)
                 return RANK_D->query_respect(fighter) + 
-                "¹¦Á¦²»¹»£¬²»¹»×Ê¸ñ´³°ËØÔÕó¡£";
+                "åŠŸåŠ›ä¸å¤Ÿï¼Œä¸å¤Ÿèµ„æ ¼é—¯å…«å¦é˜µã€‚";
         sname  = keys(skl);
         for(i=0; i<sizeof(skl); i++) {
                 if ((skl[sname[i]] < 100) || (sizeof(skl) == 0))
                 return RANK_D->query_respect(fighter) + 
-                "¹¦Á¦²»¹»£¬²»¹»×Ê¸ñ´³°ËØÔÕó¡£";
+                "åŠŸåŠ›ä¸å¤Ÿï¼Œä¸å¤Ÿèµ„æ ¼é—¯å…«å¦é˜µã€‚";
         }
         if( fighter->query("bagua_winner") )
                 return RANK_D->query_respect(fighter) + 
-                "ÒÑÈ»´³¹ı°ËØÔÕó£¬¿É²»Òª¿ªÕâµÈÍæĞ¦¡£";
+                "å·²ç„¶é—¯è¿‡å…«å¦é˜µï¼Œå¯ä¸è¦å¼€è¿™ç­‰ç©ç¬‘ã€‚";
 
-        if( fighter->query("family/family_name")!="·½´çÉ½ÈıĞÇ¶´")
-                return RANK_D->query_respect(fighter) + "²»ÊÇ±¾ÃÅÖĞÈË£¬´³Ê²Ã´°ËØÔÕó¡£";
+        if( fighter->query("family/family_name")!="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´")
+                return RANK_D->query_respect(fighter) + "ä¸æ˜¯æœ¬é—¨ä¸­äººï¼Œé—¯ä»€ä¹ˆå…«å¦é˜µã€‚";
 
         if ( me->query("assigned_sixiang")||me->query("assigned_bagua") )
                 return RANK_D->query_respect(fighter) + 
-                "£¬½ñÈÕÒÑÓĞÈË´³Õó£¬Äã¹ıÒ»¶ÎÊ±¼äÔÙÀ´°É¡£";
+                "ï¼Œä»Šæ—¥å·²æœ‰äººé—¯é˜µï¼Œä½ è¿‡ä¸€æ®µæ—¶é—´å†æ¥å§ã€‚";
 
-        command("say ºÃ°É£¬¾ÍËæÎÒµ½ÉÏÃæ¿ÕµØÉÏ´³Õó°É£¡");
+        command("say å¥½å§ï¼Œå°±éšæˆ‘åˆ°ä¸Šé¢ç©ºåœ°ä¸Šé—¯é˜µå§ï¼");
 
         me->set("assigned_bagua", fighter->query("id"));                
-        message_vision("\nÔÆÑôÕæÈËÆ®È»ÏòÉÏÀë¿ª¡£\n", fighter);
+        message_vision("\näº‘é˜³çœŸäººé£˜ç„¶å‘ä¸Šç¦»å¼€ã€‚\n", fighter);
         me->move("/d/lingtai/wuchang");
-        tell_room(environment(me),"ÔÆÑôÕæÈËËµµÀ£º´ó¼Ò×¼±¸ºÃÁË£¬ÓĞÈË´³Õó£¡\n");
+        tell_room(environment(me),"äº‘é˜³çœŸäººè¯´é“ï¼šå¤§å®¶å‡†å¤‡å¥½äº†ï¼Œæœ‰äººé—¯é˜µï¼\n");
 
         call_out("waiting", 1, me);
 
-        return "ºÃ£¡´ó¼Ò¶¼³öÀ´ÁË¡£\n";
+        return "å¥½ï¼å¤§å®¶éƒ½å‡ºæ¥äº†ã€‚\n";
 }
 
 int waiting(object me)
@@ -118,7 +118,7 @@ int waiting(object me)
 
         if( wait_time == 300 )
         {
-                say( "ÔÆÑôÕæÈËËµµÀ£º¿´À´Ëû²»»áÀ´ÁË£¬ÕæÊÇÃ»ÓÃµÄ¶«Î÷£¡\n\n");
+                say( "äº‘é˜³çœŸäººè¯´é“ï¼šçœ‹æ¥ä»–ä¸ä¼šæ¥äº†ï¼ŒçœŸæ˜¯æ²¡ç”¨çš„ä¸œè¥¿ï¼\n\n");
                 call_out("do_back", 0, me);             
         }
 
@@ -142,20 +142,20 @@ int preparing(object me, object fighter)
         room = load_object("/d/lingtai/wuchang");
         
         if(me->query("assigned_sixiang")){
-            zhname="ËÄÏóÕó";
-            message("vision", HIY "\nÔÆÑôÕæÈË´óÉùĞû²¼£ºËÄÏóÕóºÏÎ§£¡\n" NOR, room);
-            message("vision", "\nÖ»ÌıËÄÖÜÏìÆğÉ³É³µÄ½Å²½Éù£¬ËÄÎ»ÕæÈËÉñÇéËàÉ±£¬\n"
-                "ÊÖ³ÖÄ¾ÕÈ£¬·Ö³ÉËÄ·½ÂıÂıµØÎ§ÁËÉÏÀ´£¬¶Â×¡ÁËÍ¨Â·¡£\n\n", room);
+            zhname="å››è±¡é˜µ";
+            message("vision", HIY "\näº‘é˜³çœŸäººå¤§å£°å®£å¸ƒï¼šå››è±¡é˜µåˆå›´ï¼\n" NOR, room);
+            message("vision", "\nåªå¬å››å‘¨å“èµ·æ²™æ²™çš„è„šæ­¥å£°ï¼Œå››ä½çœŸäººç¥æƒ…è‚ƒæ€ï¼Œ\n"
+                "æ‰‹æŒæœ¨æ–ï¼Œåˆ†æˆå››æ–¹æ…¢æ…¢åœ°å›´äº†ä¸Šæ¥ï¼Œå µä½äº†é€šè·¯ã€‚\n\n", room);
         }else{
-            zhname="°ËØÔÕó";    
-            message("vision", HIY "\nÔÆÑôÕæÈË´óÉùĞû²¼£º°ËØÔÕóºÏÎ§£¡\n" NOR, room);
-            message("vision", "\nÖ»ÌıËÄÖÜÏìÆğÉ³É³µÄ½Å²½Éù£¬°ËÎ»ÕæÈËÉñÇéËàÉ±£¬\n"
-                "ÊÖ³ÖÄ¾ÕÈ£¬Õ¾×¡°Ë¸ö·½Î»£¬¶Â×¡ÁËÍ¨Â·¡£\n\n", room);
+            zhname="å…«å¦é˜µ";    
+            message("vision", HIY "\näº‘é˜³çœŸäººå¤§å£°å®£å¸ƒï¼šå…«å¦é˜µåˆå›´ï¼\n" NOR, room);
+            message("vision", "\nåªå¬å››å‘¨å“èµ·æ²™æ²™çš„è„šæ­¥å£°ï¼Œå…«ä½çœŸäººç¥æƒ…è‚ƒæ€ï¼Œ\n"
+                "æ‰‹æŒæœ¨æ–ï¼Œç«™ä½å…«ä¸ªæ–¹ä½ï¼Œå µä½äº†é€šè·¯ã€‚\n\n", room);
         }
         oldexits=room->query("exits");
         room->delete("exits");
 
-        say( HIY"ÔÆÑôÕæÈËÓÖµÀ£º×¼±¸£¬"+zhname+"¼´¿Ì·¢¶¯£¡\n\n"NOR);
+        say( HIY"äº‘é˜³çœŸäººåˆé“ï¼šå‡†å¤‡ï¼Œ"+zhname+"å³åˆ»å‘åŠ¨ï¼\n\n"NOR);
 
         fighter->delete_temp("beat_count");
         fighter->set_temp("fighting", 1);
@@ -177,15 +177,15 @@ int fighting(object me, object fighter, int count)
         room2 = load_object("/d/lingtai/wuchang");
 
         if( count <4 ) {
-                message("vision", HIW"\nËÄÈËÑ¸ËÙÓÎ×ß£¬Ö»¼ûÁ½ÈËË«Ë«ÇÀ³ö£¬\n" NOR, room2);
+                message("vision", HIW"\nå››äººè¿…é€Ÿæ¸¸èµ°ï¼Œåªè§ä¸¤äººåŒåŒæŠ¢å‡ºï¼Œ\n" NOR, room2);
 
                 daoshi1 = present(names[count*2%4], room1);
                 daoshi1->move(room2);
                 daoshi2 = present(names[count*2%4+1], room1);
                 daoshi2->move(room2);
 
-                message("vision", HIW+daoshi1->query("name")+"ºÍ"
-                   +daoshi2->query("name")+"Á½ÈË¸÷³öÒ»ÕĞºóÑ¸ËÙÍË»ØÔ­Î»£¡\n" NOR, room2);
+                message("vision", HIW+daoshi1->query("name")+"å’Œ"
+                   +daoshi2->query("name")+"ä¸¤äººå„å‡ºä¸€æ‹›åè¿…é€Ÿé€€å›åŸä½ï¼\n" NOR, room2);
                 daoshi1->move(room1);
                 daoshi2->move(room1);
         }
@@ -198,7 +198,7 @@ int fighting(object me, object fighter, int count)
                         fighter->delete_temp("beat_count");
                 }
 
-                say( "ÔÆÑôÕæÈËÒ¡ÁËÒ¡Í·£¬ËµµÀ£ºÏë²»µ½ ... °¦£¡\n\n");
+                say( "äº‘é˜³çœŸäººæ‘‡äº†æ‘‡å¤´ï¼Œè¯´é“ï¼šæƒ³ä¸åˆ° ... å”‰ï¼\n\n");
                 command("sigh");
                 call_out("do_back", 5, me );
         }
@@ -232,20 +232,20 @@ int bfighting(object me, object fighter, int count)
               room3 = load_object("/d/lingtai/yangxin");
 
         if(count==0)
-            message("vision", HIW"\n°ËØÔÕóÑ¸ËÙĞı×ªÊÕÂ££¬\n" NOR, room2);
+            message("vision", HIW"\nå…«å¦é˜µè¿…é€Ÿæ—‹è½¬æ”¶æ‹¢ï¼Œ\n" NOR, room2);
         if( count <4 ) {
                 daoshi1 = present(names[count], room1);
-                message("vision", HIW"Ö»¼û"+daoshi1->query("name")+"Ò÷µÀ£º"+saywords[count]+"\n"NOR, room2);
+                message("vision", HIW"åªè§"+daoshi1->query("name")+"åŸé“ï¼š"+saywords[count]+"\n"NOR, room2);
                 daoshi1->move(room2);
 
                 daoshi1->move(room1);
         }else if( count <8 ) {
                 daoshi1 = present(names[count], room3);
-                message("vision", HIW"Ö»¼û"+daoshi1->query("name")+"Ò÷µÀ£º"+saywords[count]+"\n"NOR, room2);
+                message("vision", HIW"åªè§"+daoshi1->query("name")+"åŸé“ï¼š"+saywords[count]+"\n"NOR, room2);
                 daoshi1->move(room2);
                 daoshi1->move(room3);
         }
-        message("vision", HIW+daoshi1->query("name")+"Ñ¸ËÙÍË»ØÔ­Î»£¡\n" NOR, room2);
+        message("vision", HIW+daoshi1->query("name")+"è¿…é€Ÿé€€å›åŸä½ï¼\n" NOR, room2);
 
         if( !find_player(me->query("assigned_bagua")) ||
         !living(fighter) || fighter->query("kee") <= 1 )
@@ -255,7 +255,7 @@ int bfighting(object me, object fighter, int count)
                         fighter->delete_temp("beat_count");
                 }
 
-                say( "ÔÆÑôÕæÈËÒ¡ÁËÒ¡Í·£¬ËµµÀ£ºÏë²»µ½ ... °¦£¡\n\n");
+                say( "äº‘é˜³çœŸäººæ‘‡äº†æ‘‡å¤´ï¼Œè¯´é“ï¼šæƒ³ä¸åˆ° ... å”‰ï¼\n\n");
                 command("sigh");
                 call_out("do_back", 5, me );
         }
@@ -285,7 +285,7 @@ int do_recruit(object me, object fighter)
         else if(me->query("assigned_bagua"))fighter->set("bagua_winner", 1);
 
         command("bow");
-        say("ÔÆÑôÕæÈËËµµÀ£º" + RANK_D->query_respect(fighter) + "´Ë·¬¹ıÕó£¬µ±¶Ô±¾ÉíĞŞĞĞ´óÓĞÖúÒæ£¬°Ù³ß¸ÍÍ·£¬¸ü½øÒ»²½£¬ÀÏµÀ¾Í´Ë±ğ¹ı£¡\n");
+        say("äº‘é˜³çœŸäººè¯´é“ï¼š" + RANK_D->query_respect(fighter) + "æ­¤ç•ªè¿‡é˜µï¼Œå½“å¯¹æœ¬èº«ä¿®è¡Œå¤§æœ‰åŠ©ç›Šï¼Œç™¾å°ºç«¿å¤´ï¼Œæ›´è¿›ä¸€æ­¥ï¼Œè€é“å°±æ­¤åˆ«è¿‡ï¼\n");
         
         call_out("do_back", 2, me );
         return 1;

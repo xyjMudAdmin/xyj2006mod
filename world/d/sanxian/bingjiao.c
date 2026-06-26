@@ -3,12 +3,12 @@
 inherit ROOM;
 void create()
 {
-        set("short", "±ù½Ñ");
+        set("short", "å†°çª–");
         set("long", @LONG
-ÕâÊÇÎ÷ÁºÅ®¶ù¹úµÄÒ»¸ö¾Ş´ó±ù½Ñ£¬Ô­À´ÓÃÀ´Îª»Ê¼Ò´¢²ØÕä¹óÊ³ÎïµÄ£¬
-ÏÖÔÚËäÈ»ÒÑ¾­»Ä·Ï£¬µ«ÊÇÀïÃæµÄ±ù¿éÒÀÈ»¶ÑµÃÂúÂúµÄ£¬ËÄÖÜÇ½±ÚÒÑ¾­½á
-ÁËºñºñµÄ±ù¡£ÎŞÊı±ùÁèÉÁ×Å´ÌÑÛµÄ¹â£¬ÕâÃ´¸öº®ÀäµÄµØ·½£¬º®ÆøÒÑ¾­Í¸
-²»³öÈ¥£¬»ıÄêÈÕ¾Ã£¬ÒÑ¾­¼«Æäº®Àä£¬ÀïÃæ¿ÖÅÂ°ë¸öÊ±³½¶¼´ô²»ÁË¡£
+è¿™æ˜¯è¥¿æ¢å¥³å„¿å›½çš„ä¸€ä¸ªå·¨å¤§å†°çª–ï¼ŒåŸæ¥ç”¨æ¥ä¸ºçš‡å®¶å‚¨è—çè´µé£Ÿç‰©çš„ï¼Œ
+ç°åœ¨è™½ç„¶å·²ç»è’åºŸï¼Œä½†æ˜¯é‡Œé¢çš„å†°å—ä¾ç„¶å †å¾—æ»¡æ»¡çš„ï¼Œå››å‘¨å¢™å£å·²ç»ç»“
+äº†åšåšçš„å†°ã€‚æ— æ•°å†°å‡Œé—ªç€åˆºçœ¼çš„å…‰ï¼Œè¿™ä¹ˆä¸ªå¯’å†·çš„åœ°æ–¹ï¼Œå¯’æ°”å·²ç»é€
+ä¸å‡ºå»ï¼Œç§¯å¹´æ—¥ä¹…ï¼Œå·²ç»æå…¶å¯’å†·ï¼Œé‡Œé¢ææ€•åŠä¸ªæ—¶è¾°éƒ½å‘†ä¸äº†ã€‚
 LONG
         );
         set("exits", ([ 
@@ -31,15 +31,15 @@ void init ()
 int do_around ()
 {
   object me = this_player ();
-  message_vision ("$N»ëÉí¶ßàÂ×Å£¬µÖÓùÖÜÎ§µÄº®Æø¡£\n",me);  
-  if(!me->query("m_success/±ùÆÇµ¶"))
+  message_vision ("$Næµ‘èº«å“†å—¦ç€ï¼ŒæŠµå¾¡å‘¨å›´çš„å¯’æ°”ã€‚\n",me);  
+  if(!me->query("m_success/å†°é­„åˆ€"))
   {
-    message_vision ("$NµÄÒÂ·şËÆºõÒ²¿ªÊ¼½á±ù£¡\n",me);
+    message_vision ("$Nçš„è¡£æœä¼¼ä¹ä¹Ÿå¼€å§‹ç»“å†°ï¼\n",me);
     call_out("fainting",5,me);  
     return 1;
   }
   if(!me->query_skill("bingpo-hand", 1)){
-  message_vision("$NÊ¹¾¢¶Ù½ÅÎèÊÖ£¬²»Í£µØÔËÄÚÏ¢µÖÓùº®Æø£¬¾ÓÈ»Îò³öÁËÒ»Ì×È­·¨¡£\n",me);
+  message_vision("$Nä½¿åŠ²é¡¿è„šèˆæ‰‹ï¼Œä¸åœåœ°è¿å†…æ¯æŠµå¾¡å¯’æ°”ï¼Œå±…ç„¶æ‚Ÿå‡ºäº†ä¸€å¥—æ‹³æ³•ã€‚\n",me);
   me->set_skill("bingpo-hand",1);}
   return 1;
 }
@@ -47,8 +47,8 @@ int do_around ()
 
 void fainting (object me)
 {
-        message_vision("Í»È»$N×ì´½·¢Çà·¢×Ï£¬Á³É«²Ô°×£¬Ò»¸öõÔõÄµ¹ÔÚµØÉÏ¡£¡£¡£\n", me);
-        me->set("m_success/±ùÆÇµ¶",1);
+        message_vision("çªç„¶$Nå˜´å”‡å‘é’å‘ç´«ï¼Œè„¸è‰²è‹ç™½ï¼Œä¸€ä¸ªè¸‰è·„å€’åœ¨åœ°ä¸Šã€‚ã€‚ã€‚\n", me);
+        me->set("m_success/å†°é­„åˆ€",1);
         me->die();
 }
 
@@ -58,29 +58,29 @@ int do_study()
         int sen_cost, kee_cost, force_cost, gain;
 
         if( me->is_busy() )
-                return notify_fail("ÄãÃ¦µÄºÜ£¬ÄÄÓĞ¹¦·òĞŞÁ¶£¡\n");
+                return notify_fail("ä½ å¿™çš„å¾ˆï¼Œå“ªæœ‰åŠŸå¤«ä¿®ç‚¼ï¼\n");
         if( me->is_fighting() )
-                return notify_fail("ÏÖÑ§ÏÖÂôÒÑÀ´²»¼°ÁË£¡\n");
+                return notify_fail("ç°å­¦ç°å–å·²æ¥ä¸åŠäº†ï¼\n");
         if( (int)me->query_skill("literate", 1) < 40)
-                return notify_fail("ÄãÎÄ»¯Ì«µÍ£¡\n");
+                return notify_fail("ä½ æ–‡åŒ–å¤ªä½ï¼\n");
         if( (int)me->query_skill("unarmed", 1) < 40)
-                return notify_fail("Äã»¹ÊÇÏÈÑ§»ù±¾È­½Å¹¦·ò°É¡£\n");
+                return notify_fail("ä½ è¿˜æ˜¯å…ˆå­¦åŸºæœ¬æ‹³è„šåŠŸå¤«å§ã€‚\n");
         if( (int)me->query_skill("bingpo-hand", 1) >= 40)
-                return notify_fail("Äã¸Ğ¾õ±ù½ÑÒÑ¾­²»ÊÊºÏĞŞÁ¶ÁË¡£\n");
+                return notify_fail("ä½ æ„Ÿè§‰å†°çª–å·²ç»ä¸é€‚åˆä¿®ç‚¼äº†ã€‚\n");
         if( (int)me->query("max_force") < 400)
-                return notify_fail("Äãµ×Æø²»×ã£¬Á·²»ÁË¡£\n");
+                return notify_fail("ä½ åº•æ°”ä¸è¶³ï¼Œç»ƒä¸äº†ã€‚\n");
 
         sen_cost = 45 - (int)me->query_int();
         if( (int)me->query("sen") < sen_cost )
-                return notify_fail("ÄãÏÖÔÚÍ·ÔÎÄÔÕÍ£¬¸ÃĞİÏ¢ĞİÏ¢ÁË¡£\n");
+                return notify_fail("ä½ ç°åœ¨å¤´æ™•è„‘èƒ€ï¼Œè¯¥ä¼‘æ¯ä¼‘æ¯äº†ã€‚\n");
 
         kee_cost = 45 - (int)me->query_con();
         if( (int)me->query("kee") < kee_cost )
-                return notify_fail("ÄãÏÖÔÚ»ëÉíÎŞÁ¦£¬¸ÃĞİÏ¢ĞİÏ¢ÁË¡£\n");
+                return notify_fail("ä½ ç°åœ¨æµ‘èº«æ— åŠ›ï¼Œè¯¥ä¼‘æ¯ä¼‘æ¯äº†ã€‚\n");
 
         force_cost = 20;
         if( (int)me->query("force") < force_cost )
-                return notify_fail("ÄãÏÖÔÚÒÑÌá²»ÆğÆøÁË£¬¸ÃĞİÏ¢ĞİÏ¢ÁË¡£\n");
+                return notify_fail("ä½ ç°åœ¨å·²æä¸èµ·æ°”äº†ï¼Œè¯¥ä¼‘æ¯ä¼‘æ¯äº†ã€‚\n");
 
         me->receive_damage("sen", sen_cost);
         me->receive_damage("kee", kee_cost);
@@ -90,9 +90,9 @@ int do_study()
 
         me->improve_skill("bingpo-hand", gain);
 
-        write("ÄãÊ©Õ¹È­½Å£¬´ß¶¯ÄÚÏ¢£¬¶Ô¡º±ùÆÇµ¶¡»ÓÖÓĞËùÁË½â¡£\n");
+        write("ä½ æ–½å±•æ‹³è„šï¼Œå‚¬åŠ¨å†…æ¯ï¼Œå¯¹ã€å†°é­„åˆ€ã€åˆæœ‰æ‰€äº†è§£ã€‚\n");
 
-        tell_room( environment(me), me->name() + "Éí·¨ÇáÁé£¬ÊÖ½Å¹ÖÒìµØÎè¶¯¡£\n", ({me}));
+        tell_room( environment(me), me->name() + "èº«æ³•è½»çµï¼Œæ‰‹è„šæ€ªå¼‚åœ°èˆåŠ¨ã€‚\n", ({me}));
 
         return 1;
 }

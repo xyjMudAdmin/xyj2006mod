@@ -7,15 +7,15 @@ inherit CLOTH;
 
 void create()
 {
-  set_name("»¢Æ¤", ({"hu pi", "pi"}));
+  set_name("è™çš®", ({"hu pi", "pi"}));
   set_weight(4500);
   if( clonep() )
     set_default_object(__FILE__);
   else
   {
-    set("long", "Ò»ÕÅÀÏ»¢Æ¤£¬Ã«É«÷öµ­£¬¿´ÆğÀ´ÓĞµã¾É¡£\n");
+    set("long", "ä¸€å¼ è€è™çš®ï¼Œæ¯›è‰²é»¯æ·¡ï¼Œçœ‹èµ·æ¥æœ‰ç‚¹æ—§ã€‚\n");
     set("material", "leather");
-    set("unit", "ÕÅ");
+    set("unit", "å¼ ");
     set("armor_prop/armor", 15);
   }
   setup();

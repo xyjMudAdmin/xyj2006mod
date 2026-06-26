@@ -5,17 +5,17 @@ inherit NPC;
 
 void create()
 {
-        set_name("老虎", ({ "lao hu","hu" }) );
-        set("race", "野兽");
+        set_name("鑰佽檸", ({ "lao hu","hu" }) );
+        set("race", "閲庡吔");
         set("age", 20);
-        set("long", "一只威风凛凛的猛虎，露出白森森的牙齿恶狠狠地瞪著你。\n");
+        set("long", "涓�鍙▉椋庡嚊鍑涚殑鐚涜檸锛岄湶鍑虹櫧妫．鐨勭墮榻挎伓鐙犵嫚鍦扮灙钁椾綘銆俓n");
         set("attitude", "aggressive");
 	  set("bellicosity", 20000);
         set("str", 20);
         set("cor", 30);
 	  set("max_kee", 1300);
 	  set("max_sen", 1200);
-        set("limbs", ({ "头部", "身体", "前脚", "後脚"}) );
+        set("limbs", ({ "澶撮儴", "韬綋", "鍓嶈剼", "寰岃剼"}) );
         set("verbs", ({ "bite", "claw" }) );
 
         set("combat_exp", 100000);

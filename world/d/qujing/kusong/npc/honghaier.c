@@ -9,10 +9,10 @@ int rank_me();
 
 void create()
 {
-       set_name("ºìº¢¶ù", ({"honghai er","er"}));
-        set("title", "Ê¥Ó¤´óÍõ");
-        set("long", "Å£Ä§ÍõÓëÂŞÉ²Å®µÄ¶ù×Ó£¬ÓÚ»ğÑæÉ½ÖĞĞŞÁ¶ÁËÒ»ÉíºÃ±¾Áì¡£\n");
-       set("gender", "ÄĞĞÔ");
+       set_name("çº¢å­©å„¿", ({"honghai er","er"}));
+        set("title", "åœ£å©´å¤§ç‹");
+        set("long", "ç‰›é­”ç‹ä¸ç½—åˆ¹å¥³çš„å„¿å­ï¼Œäºç«ç„°å±±ä¸­ä¿®ç‚¼äº†ä¸€èº«å¥½æœ¬é¢†ã€‚\n");
+       set("gender", "ç”·æ€§");
        set("age", 16);
         set("per", 25);
         set("str", 25);
@@ -64,11 +64,11 @@ void create()
         }));
 
 
-        create_family("»ğÔÆ¶´", 2, "À¶");
+        create_family("ç«äº‘æ´", 2, "è“");
 
         set("inquiry", ([
-                "Ö°Î»": (: rank_me :),
-                "ÌúÉÈ¹«Ö÷": (: ask_niang :),
+                "èŒä½": (: rank_me :),
+                "é“æ‰‡å…¬ä¸»": (: ask_niang :),
 ]) );
 
 
@@ -80,7 +80,7 @@ void create()
 void attempt_apprentice(object ob)
 {       ob=this_player();
 
-        if( (string)ob->query("family/family_name") == "»ğÔÆ¶´") {
+        if( (string)ob->query("family/family_name") == "ç«äº‘æ´") {
 
                 if( (int)ob->query("max_mana") > 200 
                 && (int)ob->query("max_force") > 200
@@ -97,7 +97,7 @@ int recruit_apprentice(object ob)
 {
         if( ::recruit_apprentice(ob) ) {
                 ob->set("class", "yaomo");
-                ob->set("title", "¿İËÉ½§»ğÔÆ¶´Ğ¡Ñı");
+                ob->set("title", "æ¯æ¾æ¶§ç«äº‘æ´å°å¦–");
                 ob->set("kusong/Teach_Hong", 1);
         }
 }
@@ -108,33 +108,33 @@ int rank_me()
         object me=this_player();
         int exp;
         exp=(int)me->query("combat_exp");
-        if( me->query("title") == "¿İËÉ½§»ıÀ×É½±Ì²¨Ì¶ÈıÉ½×Ü¶´Ö÷")
-                return notify_fail("ÄãÒÑ¾­ÊÇÈıÉ½×Ü¶´Ö÷ÁË£¬»¹À´ÒªÊ²Ã´Ö°Î»£®\n");
-        if( (string)me->query("family/family_name") == "»ğÔÆ¶´"
+        if( me->query("title") == "æ¯æ¾æ¶§ç§¯é›·å±±ç¢§æ³¢æ½­ä¸‰å±±æ€»æ´ä¸»")
+                return notify_fail("ä½ å·²ç»æ˜¯ä¸‰å±±æ€»æ´ä¸»äº†ï¼Œè¿˜æ¥è¦ä»€ä¹ˆèŒä½ï¼\n");
+        if( (string)me->query("family/family_name") == "ç«äº‘æ´"
         && (string)me->query("family/master_id") == "honghai er"){
 
                 
                 if( exp <= 10000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´Ñ²É½Ğ¡Ñı");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´å·¡å±±å°å¦–");
                 } else if(exp <= 50000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´ÏÈ·æ");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´å…ˆé”‹");
                 } else if(exp < 100000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´½¡½«");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´å¥å°†");
                 } else if(exp <= 250000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´Ñ²É½´ó½«");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´å·¡å±±å¤§å°†");
                 } else if(exp <= 500000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´ÑıÍõ");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´å¦–ç‹");
                 } else if(exp <= 1000000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´Ä§Íõ");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´é­”ç‹");
                 } else if(exp <= 1500000 ){
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´³¤ÀÏ");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´é•¿è€");
                 } else {
-                        me->set("title", "¿İËÉ½§»ğÔÆ¶´¶´Ö÷");
+                        me->set("title", "æ¯æ¾æ¶§ç«äº‘æ´æ´ä¸»");
                 }
 
-                tell_object(me, "ºìº¢¶ù¶ÔÄãËµ£ºÄã¿ÉÒÔ×ö"+me->query("title")+"¡£\n");
+                tell_object(me, "çº¢å­©å„¿å¯¹ä½ è¯´ï¼šä½ å¯ä»¥åš"+me->query("title")+"ã€‚\n");
                 tell_room(environment(me),
-"ºìº¢¶ù¶Ô"+me->query("name")+"Ëµ£ºÄã¿ÉÒÔ×ö"+me->query("title")+"¡£\n", ({me, me}));
+"çº¢å­©å„¿å¯¹"+me->query("name")+"è¯´ï¼šä½ å¯ä»¥åš"+me->query("title")+"ã€‚\n", ({me, me}));
         }
         return 1;
 }
@@ -149,9 +149,9 @@ void init()
 void check(object ob)
 {
         object where=environment();
-        if(ob->query("family/family_name") == "»ğÔÆ¶´")
+        if(ob->query("family/family_name") == "ç«äº‘æ´")
            return;
-        if(ob->query("title") == "ÆÕÍ¨°ÙĞÕ")
+        if(ob->query("title") == "æ™®é€šç™¾å§“")
            return;
         if(!userp(ob))
            return;   
@@ -160,8 +160,8 @@ void check(object ob)
         if ( ob->query_temp("apply/id") 
         && member_array("niumo",ob->query_temp("apply/id") ) )
            {
-        command("say ¸¸ÍõÔõÓĞ»ú»áÀ´¿´Íûº¢¶ù¡£");
-        command("say º¢¶ùÕıºÃ×¥µ½Ò»¸öºÍÉĞ£¬³ÔÁËËû£¬¿ÉÒÔ³¤Éú²»ÀÏ°¡¡£");
+        command("say çˆ¶ç‹æ€æœ‰æœºä¼šæ¥çœ‹æœ›å­©å„¿ã€‚");
+        command("say å­©å„¿æ­£å¥½æŠ“åˆ°ä¸€ä¸ªå’Œå°šï¼Œåƒäº†ä»–ï¼Œå¯ä»¥é•¿ç”Ÿä¸è€å•Šã€‚");
         command("xixi");
         return;
             }
@@ -171,8 +171,8 @@ void check(object ob)
             present("tu che",where) )
           {
         kill_ob(ob);
-        message_vision(HIR"Ö»¼ûºìº¢¶ùÊÖ¼ÜÎåĞĞ³µ£¬ÊÖÖĞ»ğ¼âÇ¹¶Ô$NÒ»Ö¸¡£\n"NOR,ob);
-        message_vision(HIR"Ò»¹ÉÈıÃÁÕæ»ğ´ø×ÅÅ¨ÑÌÆËÏò$N£¬$N³éÉí±ã×ß¡£\n"NOR,ob);
+        message_vision(HIR"åªè§çº¢å­©å„¿æ‰‹æ¶äº”è¡Œè½¦ï¼Œæ‰‹ä¸­ç«å°–æªå¯¹$Nä¸€æŒ‡ã€‚\n"NOR,ob);
+        message_vision(HIR"ä¸€è‚¡ä¸‰æ˜§çœŸç«å¸¦ç€æµ“çƒŸæ‰‘å‘$Nï¼Œ$NæŠ½èº«ä¾¿èµ°ã€‚\n"NOR,ob);
         ob->move("/d/qujing/kusong/guaishiya");
         ob->unconcious();
         }
@@ -183,7 +183,7 @@ int ask_niang(object me)
        me=this_player();
        command("jump");
        me->set_temp("ok",1);
-       command("say ÎÒÈ¥ÇëÎÒÄïÒ»Æğ³ÔÈâºÃÂğ£¨ok£©£¿\n");
+       command("say æˆ‘å»è¯·æˆ‘å¨˜ä¸€èµ·åƒè‚‰å¥½å—ï¼ˆokï¼‰ï¼Ÿ\n");
        return 1;
 }
 
@@ -191,7 +191,7 @@ int do_yes()
 {
         object ob = this_player();
         if( ! ob->query_temp("ok") ) return 0;
-        command("say ¸¸ÍõÇëÔÚ¼ÒµÈºò£¬º¢¶ù¿ìÈ¥¿ì»Ø¡£");
+        command("say çˆ¶ç‹è¯·åœ¨å®¶ç­‰å€™ï¼Œå­©å„¿å¿«å»å¿«å›ã€‚");
         command("bye");
         destruct(this_object());
         return 1;
@@ -242,9 +242,9 @@ void announce_success (object who)
    } 
   honghaier->move(environment(who));
   who->set_temp("kusong_killed",1);
-  message_vision (HIR"Ò»ÍÅºìÉ«µÄÑÌÎíÓ¿ÁË¹ıÀ´,ºìº¢¶ùÍ»È»´ÓÀïÃæ±ÄÁË³öÀ´.\n"NOR,who);
-  message_vision (HIG"$NÊÖÖĞ"HIR+"»ğ¼âÇ¹"HIG+"³¯$nÒ»Ö¸:´óµ¨³ôÔô,¸ÒÆÆ»µÎÒµÄÎåĞĞ³µ.\n"NOR,honghaier,who);
-  message_vision (HIG"Ö»ÌıÒ»Éù$NÅ­ºÈ:ÎÒ¾ÍËµ¸¸ÍõÔõÃ´»áÀ´¿´ÎÒ.³ôÔôÄÃÃüÀ´.\n"NOR,honghaier,who);
+  message_vision (HIR"ä¸€å›¢çº¢è‰²çš„çƒŸé›¾æ¶Œäº†è¿‡æ¥,çº¢å­©å„¿çªç„¶ä»é‡Œé¢è¹¦äº†å‡ºæ¥.\n"NOR,who);
+  message_vision (HIG"$Næ‰‹ä¸­"HIR+"ç«å°–æª"HIG+"æœ$nä¸€æŒ‡:å¤§èƒ†è‡­è´¼,æ•¢ç ´åæˆ‘çš„äº”è¡Œè½¦.\n"NOR,honghaier,who);
+  message_vision (HIG"åªå¬ä¸€å£°$Næ€’å–:æˆ‘å°±è¯´çˆ¶ç‹æ€ä¹ˆä¼šæ¥çœ‹æˆ‘.è‡­è´¼æ‹¿å‘½æ¥.\n"NOR,honghaier,who);
   who->command("bian");
   kill_ob(who);
 }  
@@ -258,7 +258,7 @@ void die()
     ob->set_temp("obstacle/hong_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision(HIY"ÌìÉÏ´«À´¹ÛÒôÆĞÈøµÄÉùÒô£ººìº¢¶ù£¬»¹²»ËæÎÒ»ØÄÏº£È¥¡£\n"NOR,ob);
+  message_vision(HIY"å¤©ä¸Šä¼ æ¥è§‚éŸ³è©è¨çš„å£°éŸ³ï¼šçº¢å­©å„¿ï¼Œè¿˜ä¸éšæˆ‘å›å—æµ·å»ã€‚\n"NOR,ob);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",3,me);

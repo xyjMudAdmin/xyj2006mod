@@ -4,12 +4,12 @@ void finish(object me);
 void reward(object me);
 string chinese_time(int timep);
 string *str=({
-	        "ÄãÂıÂıÎïÎÒÁ½Íü¡£\n",
-	        "Äã¾õµÃÒ»ÇĞÊ¤¸ºÈÙÈè¶¼ÊÇ¹ıÑÛÔÆÑÌ¡£\n",
-	        "Äã¾õµÃ×Ô¼º½øÈëÁËÒ»¸öÇ°ËùÎ´ÓĞµÄ¾³½ç¡£\n",
-	        "ÄãµÄĞÄ¾³½¥½¥ÇåÃ÷¡£\n"
-	        "ÄãÂıÂıµØÁìÎòµ½·ğµÄ¾«Ëè¡£\n",
-	        "ÄãµÄË¼Ğ÷ÂıÂıÄş¾²ÏÂÀ´¡£\n"
+	        "ä½ æ…¢æ…¢ç‰©æˆ‘ä¸¤å¿˜ã€‚\n",
+	        "ä½ è§‰å¾—ä¸€åˆ‡èƒœè´Ÿè£è¾±éƒ½æ˜¯è¿‡çœ¼äº‘çƒŸã€‚\n",
+	        "ä½ è§‰å¾—è‡ªå·±è¿›å…¥äº†ä¸€ä¸ªå‰æ‰€æœªæœ‰çš„å¢ƒç•Œã€‚\n",
+	        "ä½ çš„å¿ƒå¢ƒæ¸æ¸æ¸…æ˜ã€‚\n"
+	        "ä½ æ…¢æ…¢åœ°é¢†æ‚Ÿåˆ°ä½›çš„ç²¾é«“ã€‚\n",
+	        "ä½ çš„æ€ç»ªæ…¢æ…¢å®é™ä¸‹æ¥ã€‚\n"
 	     });
 
 void init()
@@ -23,23 +23,23 @@ int do_zuochan()
 
 	object me = this_player();
 if(me->is_busy())
-      {tell_object(me,"ÄãÕıÃ¦×ÅÄØ¡£\n"); 
+      {tell_object(me,"ä½ æ­£å¿™ç€å‘¢ã€‚\n"); 
              return 1;
               }
 	
 	if (me->query("rulaitask/get"))
-	     {tell_object(me,"ÄãÓĞÈÎÎñÔÚÉí£¬¶¨²»ÏÂÉñÀ´²ÎÎò¡£\n"); 
+	     {tell_object(me,"ä½ æœ‰ä»»åŠ¡åœ¨èº«ï¼Œå®šä¸ä¸‹ç¥æ¥å‚æ‚Ÿã€‚\n"); 
 
 	      return 1;
 	     }
 
         if (me->query_temp("zuochan"))
-	     {tell_object(me,"ÄãÕıÔÚ×øìø²ÎÎò¡£\n");
+	     {tell_object(me,"ä½ æ­£åœ¨åç¦…å‚æ‚Ÿã€‚\n");
 	      return 1;
 	     }
 if(!userp(me)) return 1;
 
-        message_vision("$NÅÌÏ¥×øÔÚÒ»¸öÆÑÍÅÉÏ£¬Ç±Ë¼Èë¶¨£¬¿ªÊ¼²ÎÎò×Ô¼ºµÄËù×÷ËùÎª¡£\n",me);
+        message_vision("$Nç›˜è†ååœ¨ä¸€ä¸ªè’²å›¢ä¸Šï¼Œæ½œæ€å…¥å®šï¼Œå¼€å§‹å‚æ‚Ÿè‡ªå·±çš„æ‰€ä½œæ‰€ä¸ºã€‚\n",me);
 me->start_busy(5);
         me->set_temp("zuochan", 1);
 //        if ( !me->query("rulaitask") )  finish(me);
@@ -75,8 +75,8 @@ void check_zuochan(object me)
 
 void finish(object me)
 {
-	tell_object(me,"ÄãÖ»¾õÁéÌ¨Ò»Æ¬ÇåÃ÷£¬ËÆºõìøÒâÒÑ¾¡¡£\n");
-	message_vision("$NÉîÉîµØÎüÁË¿ÚÆø£¬Õ¾ÁËÆğÀ´¡£\n",me);
+	tell_object(me,"ä½ åªè§‰çµå°ä¸€ç‰‡æ¸…æ˜ï¼Œä¼¼ä¹ç¦…æ„å·²å°½ã€‚\n");
+	message_vision("$Næ·±æ·±åœ°å¸äº†å£æ°”ï¼Œç«™äº†èµ·æ¥ã€‚\n",me);
 me->start_busy(2);
         me->delete_temp("zuochan");
         if (me->query("rulaitask/accomplish")) reward(me);
@@ -103,14 +103,14 @@ void reward(object me)
         else if ( level == 2 ) level_bonus=600;
         else level_bonus=1000;
         
-        if ( kind == "É±" ) kind_bonus=300;
-        else if ( kind == "ÇÜ" ) kind_bonus=500;
-        else if ( kind == "È°" ) kind_bonus=800;
+        if ( kind == "æ€" ) kind_bonus=300;
+        else if ( kind == "æ“’" ) kind_bonus=500;
+        else if ( kind == "åŠ" ) kind_bonus=800;
         else kind_bonus=1200;
         
         extra_bonus = (me->query("combat_exp")/1000)/3;
         
-//if(extra_bonus > 2000) extra_bonus = 2000;//Ì«¸ßÁË,±ÈÔ­À´·­ÁËÒ»±¶!!!
+//if(extra_bonus > 2000) extra_bonus = 2000;//å¤ªé«˜äº†,æ¯”åŸæ¥ç¿»äº†ä¸€å€!!!
 if(extra_bonus > 1000) extra_bonus = 1000;
         potential_bonus = random(extra_bonus) + level_bonus + kind_bonus;
         combat_exp_bonus = extra_bonus*5 + (random(level_bonus) + random(kind_bonus))*3;
@@ -119,19 +119,19 @@ if(extra_bonus > 1000) extra_bonus = 1000;
         me->add("potential", potential_bonus);
         me->add("combat_exp", combat_exp_bonus);
         me->add("daoxing", daoxing_bonus);
-        str = "µÃµ½ÁË"+potential_bonus+"µãÇ±ÄÜ£¬";
-        str +=combat_exp_bonus+"ÎäÑ§¾­Ñé£¬";
-        str += COMBAT_D->chinese_daoxing(daoxing_bonus)+"µÀĞĞ¡£";
+        str = "å¾—åˆ°äº†"+potential_bonus+"ç‚¹æ½œèƒ½ï¼Œ";
+        str +=combat_exp_bonus+"æ­¦å­¦ç»éªŒï¼Œ";
+        str += COMBAT_D->chinese_daoxing(daoxing_bonus)+"é“è¡Œã€‚";
         
-        tell_object(me,"ÄãµÃµ½ÁË"+potential_bonus+"µãÇ±ÄÜ£¬"+combat_exp_bonus+"ÎäÑ§¾­Ñé£¬"+COMBAT_D->chinese_daoxing(daoxing_bonus)+"µÀĞĞ¡£\n");
-        str = me->name()+"Íê³ÉÁËÒ»¸öÄÑ¶È"+chinese_number(level)+"µÄ"+kind+"ÑıÈÎÎñ£¬" + str+ "ÓÃÊ±"+time+"¡£";
+        tell_object(me,"ä½ å¾—åˆ°äº†"+potential_bonus+"ç‚¹æ½œèƒ½ï¼Œ"+combat_exp_bonus+"æ­¦å­¦ç»éªŒï¼Œ"+COMBAT_D->chinese_daoxing(daoxing_bonus)+"é“è¡Œã€‚\n");
+        str = me->name()+"å®Œæˆäº†ä¸€ä¸ªéš¾åº¦"+chinese_number(level)+"çš„"+kind+"å¦–ä»»åŠ¡ï¼Œ" + str+ "ç”¨æ—¶"+time+"ã€‚";
         if ( level > 1 ) CHANNEL_D->do_channel(me, "rumor",str);
         
-       // str = str + "ÓÃÊ±"+time+"¡£";
+       // str = str + "ç”¨æ—¶"+time+"ã€‚";
         MONITOR_D->report_system_msg (str);
         
         switch (kind)
-          {case "É±": {
+          {case "æ€": {
           	        me->add("rulaitask_log/kill_potential",potential_bonus);
                         me->add("rulaitask_log/kill_combat",combat_exp_bonus);
                         me->add("rulaitask_log/kill_daoxing",daoxing_bonus);
@@ -147,7 +147,7 @@ if(extra_bonus > 1000) extra_bonus = 1000;
                              }
                          break;
                       }
-          case "ÇÜ": {
+          case "æ“’": {
           	        me->add("rulaitask_log/arrest_potential",potential_bonus);
                         me->add("rulaitask_log/arrest_combat",combat_exp_bonus);
                         me->add("rulaitask_log/arrest_daoxing",daoxing_bonus);
@@ -163,7 +163,7 @@ if(extra_bonus > 1000) extra_bonus = 1000;
                              }
                          break;
                       }
-          case "È°": {
+          case "åŠ": {
           	        me->add("rulaitask_log/persuade_potential",potential_bonus);
                         me->add("rulaitask_log/persuade_combat",combat_exp_bonus);
                         me->add("rulaitask_log/persuade_daoxing",daoxing_bonus);
@@ -179,7 +179,7 @@ if(extra_bonus > 1000) extra_bonus = 1000;
                              }
                          break;
                       }
-          case "½µ": {
+          case "é™": {
           	        me->add("rulaitask_log/fight_potential",potential_bonus);
                         me->add("rulaitask_log/fight_combat",combat_exp_bonus);
                         me->add("rulaitask_log/fight_daoxing",daoxing_bonus);
@@ -201,13 +201,13 @@ int do_halt()
 {
 	object me = this_player();
 if(me->is_busy())
-          {tell_object(me,"ÄãÕıÃ¦×ÅÄØ¡£\n"); 
+          {tell_object(me,"ä½ æ­£å¿™ç€å‘¢ã€‚\n"); 
            return 1;      }
 	if (me->query_temp("zuochan"))
 	   {remove_call_out("check_zuochan");
 me->start_busy(2);
 	    me->delete_temp("zuochan_time");
-            message_vision("$NÉîÉîµØÎüÁË¿ÚÆø£¬Õ¾ÁËÆğÀ´¡£\n",me);
+            message_vision("$Næ·±æ·±åœ°å¸äº†å£æ°”ï¼Œç«™äº†èµ·æ¥ã€‚\n",me);
             me->delete_temp("no_move");
             me->delete_temp("zuochan");
             return 1;
@@ -227,12 +227,12 @@ string chinese_time(int timep)
         h = t % 24;             t /= 24;
         d = t;
 
-        if(d) time = chinese_number(d) + "Ìì";
+        if(d) time = chinese_number(d) + "å¤©";
         else time = "";
 
-        if(h) time += chinese_number(h) + "Ğ¡Ê±";
-        if(m) time += chinese_number(m) + "·Ö";
-        time += chinese_number(s) + "Ãë";
+        if(h) time += chinese_number(h) + "å°æ—¶";
+        if(m) time += chinese_number(m) + "åˆ†";
+        time += chinese_number(s) + "ç§’";
         
         return time;
 }
@@ -241,7 +241,7 @@ string chinese_time(int timep)
 int valid_leave(object who, string dir)
 {
         if (who->query_temp("zuochan"))
-        return notify_fail("È¼µÆ¹Å·ğÀ¹×ÅÄã£º×øìøÊ±»¹ÂÒ¶¯£¡\n");
+        return notify_fail("ç‡ƒç¯å¤ä½›æ‹¦ç€ä½ ï¼šåç¦…æ—¶è¿˜ä¹±åŠ¨ï¼\n");
         else 
               return ::valid_leave(who, dir);
 }

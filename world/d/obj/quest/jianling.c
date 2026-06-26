@@ -1,21 +1,21 @@
 //Cracked by Roath
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("·ïÎ²¼ıôá", ({"fengwei jianling", "jianling"}));
+        set_name("å‡¤å°¾ç®­ç¿", ({"fengwei jianling", "jianling"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Õâ¾ÍÊÇµ±³õºóÒáÉäÈÕÊ±Ê£ÏÂµÄÒ»¸ö·ïÎ²¼ıôá¡£\n");
-                set("unit", "Ö»");
-//               set("owner_name","ºóôà");
+                set("long", "è¿™å°±æ˜¯å½“åˆåè£”å°„æ—¥æ—¶å‰©ä¸‹çš„ä¸€ä¸ªå‡¤å°¾ç®­ç¿ã€‚\n");
+                set("unit", "åª");
+//               set("owner_name","åç¾¿");
 //               set("owner_id","houyi");
-	 	set("owner_name","¿×È¸¹«Ö÷");
+	 	set("owner_name","å­”é›€å…¬ä¸»");
 		set("owner_id","kongque gongzhu");
         }
 }

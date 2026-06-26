@@ -9,13 +9,13 @@ void init()
 
 void create()
 {
-        set_name("¾ªÌìµ¤", ({"huanhun dan", "dan"}));
+        set_name("æƒŠå¤©ä¸¹", ({"huanhun dan", "dan"}));
         
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("unit", "¿Å");
-                set("long", "ÕâÊÇÒ»¿ÅºÚºôºôµÄÒ©Íè¡£\n");
+                set("unit", "é¢—");
+                set("long", "è¿™æ˜¯ä¸€é¢—é»‘å‘¼å‘¼çš„è¯ä¸¸ã€‚\n");
         }
 }
 int do_eat(string arg)
@@ -24,7 +24,7 @@ int do_eat(string arg)
         mapping all_skills;
         int i;
         if (!id(arg))
-             return notify_fail("ÄãÒª³ÔÊ²Ã´Ò©£¿\n");
+             return notify_fail("ä½ è¦åƒä»€ä¹ˆè¯ï¼Ÿ\n");
  else{
         all_skills=this_player()->query_skills();
         if (!sizeof(all_skills))  destruct(this_object());
@@ -34,7 +34,7 @@ int do_eat(string arg)
         this_player()->add("combat_exp",this_player()->query("combat_exp"));
         this_player()->add("daoxing",this_player()->query("daoxing"));        
         this_player()->add("potential",this_player()->query("potential")-this_player()->query("learned_points"));
-        message_vision("$N³ÔÏÂÒ»¿Å¾ªÌìµ¤,Ê²Ã´¶¼Ôö¼ÓÁË¡£\n", this_player());
+        message_vision("$Nåƒä¸‹ä¸€é¢—æƒŠå¤©ä¸¹,ä»€ä¹ˆéƒ½å¢åŠ äº†ã€‚\n", this_player());
        destruct(this_object());
         return 1;
         }

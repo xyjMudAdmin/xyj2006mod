@@ -4,31 +4,31 @@
 inherit NPC_SAVE;
 string send_mail();
 string receive_mail();
-static int i;
+nosave int i;
 
 void create()
 {	reload("jiangrobot");
-	set_name("Ç§ÀïÑÛ", ({"qianli yan", "bigeye", "youchai","chai" }) );
-	set("title", "ÓÊ²î");
-	set("gender", "ÄĞĞÔ" );
+	set_name("åƒé‡Œçœ¼", ({"qianli yan", "bigeye", "youchai","chai" }) );
+	set("title", "é‚®å·®");
+	set("gender", "ç”·æ€§" );
 	set("age", 30);
 	set("str", 40);
 	set("long",
-		"Ç°Óñ»Ê´óµÛÇ×ĞÅ¡£ÒòÎªÍµ¿´ÓñÅ®³öÔ¡¶ø±»·£ÎªÓÊ²î¡£\nËû±¾À´ÊÇºÍË³·ç¶úÒ»Æğ´ôÔÚ»¨¹ûÉ½ÏÉÊ¯´¦µÄ£¬\nºóÒòÏÓ²»¹»ÈÈÄÖÅÜµ½³¤°²À´ÁË¡£\n");
+		"å‰ç‰çš‡å¤§å¸äº²ä¿¡ã€‚å› ä¸ºå·çœ‹ç‰å¥³å‡ºæµ´è€Œè¢«ç½šä¸ºé‚®å·®ã€‚\nä»–æœ¬æ¥æ˜¯å’Œé¡ºé£è€³ä¸€èµ·å‘†åœ¨èŠ±æœå±±ä»™çŸ³å¤„çš„ï¼Œ\nåå› å«Œä¸å¤Ÿçƒ­é—¹è·‘åˆ°é•¿å®‰æ¥äº†ã€‚\n");
 	set("combat_exp", 8000);
        set("daoxing", 100000);
  
 	set("attitude", "friendly");
 	set("inquiry", ([
-                        "name":"Á¬ÎÒÄã¶¼²»ÈÏÊ¶£¿´óÃû¶¦¶¦µÄÇ§ÀïÑÛ¾ÍÊÇÎÒ¡£", 
-		"here" : "¹íÖªµÀÕâÊÇÊ²Ã´µØ·½£¡ÎÒÖ»¸ºÔğÊÕĞÅ·¢ĞÅ¡£",
-                        "ÓñÅ®" : "ºÙºÙ£®£®£®²»´í¡£¾ÍËã¿³Í·ÎÒÒ²»®ËãÁË¡£",
-                        "Óñ»Ê´óµÛ" : "Äã±ğÌáËû£¡Ò»ÌáÎÒ¾ÍÓĞÆø£®£®£®Ö»ĞíÖİ¹Ù·Å»ğ£¬²»Ğí°ÙĞÕµãµÆ¡£",
-		"·¢ĞÅ" : (: send_mail :),
-		"ÊÕĞÅ" : (: receive_mail :),
-		"ĞÅ¼ş" : (: receive_mail :),
-		"ĞÅ" : (: receive_mail :),
-		//"mail" : "Äú½²µÄÊÇÍâ¹ú»°°É£¿ÎÒÌı²»¶®Ò®~~~~~~~~",
+                        "name":"è¿æˆ‘ä½ éƒ½ä¸è®¤è¯†ï¼Ÿå¤§åé¼é¼çš„åƒé‡Œçœ¼å°±æ˜¯æˆ‘ã€‚", 
+		"here" : "é¬¼çŸ¥é“è¿™æ˜¯ä»€ä¹ˆåœ°æ–¹ï¼æˆ‘åªè´Ÿè´£æ”¶ä¿¡å‘ä¿¡ã€‚",
+                        "ç‰å¥³" : "å˜¿å˜¿ï¼ï¼ï¼ä¸é”™ã€‚å°±ç®—ç å¤´æˆ‘ä¹Ÿåˆ’ç®—äº†ã€‚",
+                        "ç‰çš‡å¤§å¸" : "ä½ åˆ«æä»–ï¼ä¸€ææˆ‘å°±æœ‰æ°”ï¼ï¼ï¼åªè®¸å·å®˜æ”¾ç«ï¼Œä¸è®¸ç™¾å§“ç‚¹ç¯ã€‚",
+		"å‘ä¿¡" : (: send_mail :),
+		"æ”¶ä¿¡" : (: receive_mail :),
+		"ä¿¡ä»¶" : (: receive_mail :),
+		"ä¿¡" : (: receive_mail :),
+		//"mail" : "æ‚¨è®²çš„æ˜¯å¤–å›½è¯å§ï¼Ÿæˆ‘å¬ä¸æ‡‚è€¶~~~~~~~~",
 		"mail" : (: receive_mail :),
 		"mailbox" : (: receive_mail :),
 	]) );
@@ -73,14 +73,14 @@ string send_mail()
 	object mbox;
 
 	if( this_player()->query_temp("mbox_ob") )
-		return "ÄãµÄĞÅÏä»¹ÔÚ°É£¿ÓÃĞÅÏä¾Í¿ÉÒÔ¼ÄĞÅÁË¡£\n";
+		return "ä½ çš„ä¿¡ç®±è¿˜åœ¨å§ï¼Ÿç”¨ä¿¡ç®±å°±å¯ä»¥å¯„ä¿¡äº†ã€‚\n";
 	if( !environment()
 	||	base_name(environment()) != query("startroom") )
-		return "µÈÒ»ÏÂµ½ÄÏ³Ç¿ÍÕ»À´ÕÒÎÒ°É¡£\n";
+		return "ç­‰ä¸€ä¸‹åˆ°å—åŸå®¢æ ˆæ¥æ‰¾æˆ‘å§ã€‚\n";
 	seteuid(getuid());
 	mbox = new(MAILBOX_OB);
 	mbox->move(this_player());
-	return "Å¶£®£®£®Òª¼ÄĞÅÊÇÂğ£¿ÕâÊÇÄãµÄĞÅÏä£¬¼ÄĞÅµÄ·½·¨ĞÅÏäÉÏÓĞËµÃ÷¡£\n";
+	return "å“¦ï¼ï¼ï¼è¦å¯„ä¿¡æ˜¯å—ï¼Ÿè¿™æ˜¯ä½ çš„ä¿¡ç®±ï¼Œå¯„ä¿¡çš„æ–¹æ³•ä¿¡ç®±ä¸Šæœ‰è¯´æ˜ã€‚\n";
 }
 
 string receive_mail()
@@ -88,14 +88,14 @@ string receive_mail()
 	object mbox;
 
 	if( this_player()->query_temp("mbox_ob") )
-		return "ÄãµÄĞÅÏä»¹ÔÚ°É£¿ÄãËùÓĞµÄĞÅ¶¼ÔÚÀïÃæ¡£\n";
+		return "ä½ çš„ä¿¡ç®±è¿˜åœ¨å§ï¼Ÿä½ æ‰€æœ‰çš„ä¿¡éƒ½åœ¨é‡Œé¢ã€‚\n";
 	if( !environment()
 	||	base_name(environment()) != query("startroom") )
-		return "µÈÒ»ÏÂµ½ÄÏ³Ç¿ÍÕ»À´ÕÒÎÒ°É¡£\n";
+		return "ç­‰ä¸€ä¸‹åˆ°å—åŸå®¢æ ˆæ¥æ‰¾æˆ‘å§ã€‚\n";
 	seteuid(getuid());
 	mbox = new(MAILBOX_OB);
 	mbox->move(this_player());
-	return "ºÃ£¬´ıÎÒÕÒÕÒ£®£®£®ÓĞÁË£¬ÄãµÄĞÅÏäÔÚÕâ£¬ÂıÂı¿´°É£¬²»´ò½ÁÄãÁË¡£\n";
+	return "å¥½ï¼Œå¾…æˆ‘æ‰¾æ‰¾ï¼ï¼ï¼æœ‰äº†ï¼Œä½ çš„ä¿¡ç®±åœ¨è¿™ï¼Œæ…¢æ…¢çœ‹å§ï¼Œä¸æ‰“æ…ä½ äº†ã€‚\n";
 }
 void init()
 {
@@ -115,16 +115,16 @@ int time_period(int timep, object me)
         d = t;
 
         if(d)
-                time = chinese_number(d) + "Ìì";
+                time = chinese_number(d) + "å¤©";
         else
                 time = "";
         if(h)
-                time += chinese_number(h) + "Ğ¡Ê±";
+                time += chinese_number(h) + "å°æ—¶";
         if(m)
-                time += chinese_number(m) + "·Ö";
-        time += chinese_number(s) + "Ãë";
+                time += chinese_number(m) + "åˆ†";
+        time += chinese_number(s) + "ç§’";
 
-        tell_object(me, HIW "Ç§ÀïÑÛËµµÀ£ºÔÚ" + time + "ÄÚ");
+        tell_object(me, HIW "åƒé‡Œçœ¼è¯´é“ï¼šåœ¨" + time + "å†…");
 
                 return 1;
 }
@@ -138,38 +138,38 @@ int give_quest()
         int i,timep;
 
         me = this_player();
-// ±¦ÎïËÍµ½ºóµÄbusy
+// å®ç‰©é€åˆ°åçš„busy
         if((int)me->query("letter_over") > time())
-               return notify_fail("Ç§ÀïÑÛÔŞĞíµØ¶ÔÄãËµ£ºÓĞÀÍÕâÎ»"+RANK_D->query_respect(me)+"£¬ÇëÏÈÈ¥ĞªÏ¢ĞªÏ¢£¡\n");
+               return notify_fail("åƒé‡Œçœ¼èµè®¸åœ°å¯¹ä½ è¯´ï¼šæœ‰åŠ³è¿™ä½"+RANK_D->query_respect(me)+"ï¼Œè¯·å…ˆå»æ­‡æ¯æ­‡æ¯ï¼\n");
         if((int)(me->query("daoxing")) > 200000){
-                message_vision("Ç§ÀïÑÛ¶Ô$NËµ£ºÕâÎ»"+RANK_D->query_respect(me)+"µÀĞĞ¸ßÉî£¬ÕâÖÖĞ¡ÊÂÔõ¸ÒÀÍÄú´ó¼İ£¿£¡\n",me);
+                message_vision("åƒé‡Œçœ¼å¯¹$Nè¯´ï¼šè¿™ä½"+RANK_D->query_respect(me)+"é“è¡Œé«˜æ·±ï¼Œè¿™ç§å°äº‹æ€æ•¢åŠ³æ‚¨å¤§é©¾ï¼Ÿï¼\n",me);
                 return 1;
         }
-// Ã»Íê³ÉÈÎÎñµÄÅĞ¶Ï
+// æ²¡å®Œæˆä»»åŠ¡çš„åˆ¤æ–­
         if ((int)me->query("letter/task_time")){
-// Ã»Íê³ÉÈÎÎñ£¬ µ«»¹ÔÚÊ±¼äÔÊĞí·¶Î§ÄÚ 
+// æ²¡å®Œæˆä»»åŠ¡ï¼Œ ä½†è¿˜åœ¨æ—¶é—´å…è®¸èŒƒå›´å†… 
         if( ((int)me->query("letter/task_time")) >  time() ){
-                tell_object(me,"ÄãÏÖÔÚµÄÈÎÎñÊÇ°ÑĞÅËÍ¸ø"+me->query("letter/target")+"\n");
-                write("Ç§ÀïÑÛÉúÆøµÄ¶ÔÄãËµ£º ÄãµÃ°ÑĞÅ°ïÎÒËÍµ½Ñ½¡£\n");
+                tell_object(me,"ä½ ç°åœ¨çš„ä»»åŠ¡æ˜¯æŠŠä¿¡é€ç»™"+me->query("letter/target")+"\n");
+                write("åƒé‡Œçœ¼ç”Ÿæ°”çš„å¯¹ä½ è¯´ï¼š ä½ å¾—æŠŠä¿¡å¸®æˆ‘é€åˆ°å‘€ã€‚\n");
                 return 1;
         } 
-// Ã»Íê³ÉÈÎÎñ£¬Ê±¼äÒÑ¹ı£¬Ôö¼ÓbusyÎª³Í·£Ê±¼ä¡£        
+// æ²¡å®Œæˆä»»åŠ¡ï¼Œæ—¶é—´å·²è¿‡ï¼Œå¢åŠ busyä¸ºæƒ©ç½šæ—¶é—´ã€‚        
         else { if(!me->query("idle_start")){me->set("idle_time",time()+120+random(120));me->set("idle_start",1);} 
                  if(me->query("idle_time")>time())
                   {
-        	 write("Ç§ÀïÑÛÉúÆøµÄ¶ÔÄãËµ£ºÕâµãĞ¡ÊÂ¶¼×ö²»ºÃ,àÅ¡£¡£¡£\n");
+        	 write("åƒé‡Œçœ¼ç”Ÿæ°”çš„å¯¹ä½ è¯´ï¼šè¿™ç‚¹å°äº‹éƒ½åšä¸å¥½,å—¯ã€‚ã€‚ã€‚\n");
                  if(me->query_temp("idle_warned")&&!me->query_temp("wait_start")) {command("heng "+me->query("id"));me->delete_temp("idle_warned");me->set_temp("wait_start",1);}
                  if(!me->query_temp("idle_warned")&&!me->query_temp("wait_start")) {command("idle "+me->query("id"));me->set_temp("idle_warned",1);}
-                 write("Ç§ÀïÑÛºÃÏñÔÚÉúÄãµÄÃÆÆø£¬¿ÉÄÜÄãµÃµÈµÈÈÃËûÏûÏûÆøÁË£¡\n");
+                 write("åƒé‡Œçœ¼å¥½åƒåœ¨ç”Ÿä½ çš„é—·æ°”ï¼Œå¯èƒ½ä½ å¾—ç­‰ç­‰è®©ä»–æ¶ˆæ¶ˆæ°”äº†ï¼\n");
                  return 1;
                    }
                 }
                  }
-        message_vision("Ç§ÀïÑÛ¶Ô$NËµ£ºÄãÀ´µÃÕıºÃ£¬ÎÒÕâ¶ù¸ÕºÃÓĞÒ»·âĞÅÒªËÍ³öÈ¥¡£\n",me);
+        message_vision("åƒé‡Œçœ¼å¯¹$Nè¯´ï¼šä½ æ¥å¾—æ­£å¥½ï¼Œæˆ‘è¿™å„¿åˆšå¥½æœ‰ä¸€å°ä¿¡è¦é€å‡ºå»ã€‚\n",me);
         timep = random(200) + 180;
         i=random(sizeof(ob));
-// ÅÅ³ıËÍ¸øÎ×Ê¦£¬Î×Ê¦¹¤×÷Ä¿ÏÂµÄnpc, /d/wizÏÂµÄnpcµÄ¿ÉÄÜĞÔ
-// ²»ÄÜËÍ¸øexp<500µÄÍæ¼Ò
+// æ’é™¤é€ç»™å·«å¸ˆï¼Œå·«å¸ˆå·¥ä½œç›®ä¸‹çš„npc, /d/wizä¸‹çš„npcçš„å¯èƒ½æ€§
+// ä¸èƒ½é€ç»™exp<500çš„ç©å®¶
         while (1){
                 i++;
                 if (i==sizeof(ob))
@@ -190,11 +190,11 @@ int give_quest()
            domain_file(base_name(environment(ob[i])))=="nanhai"
            )
          me->set("letter/basic",1);
-        tell_object(me, "°ÑĞÅËÍ¸ø¡º" + ob[i]->short(1) + HIW +"¡»ÄãµÄÈÎÎñ¾ÍÍê³ÉÁË¡£\n" NOR);
-        message_vision("$N¸øÁË$nÒ»·âĞÅ¡£\n",this_object(),me);
+        tell_object(me, "æŠŠä¿¡é€ç»™ã€" + ob[i]->short(1) + HIW +"ã€ä½ çš„ä»»åŠ¡å°±å®Œæˆäº†ã€‚\n" NOR);
+        message_vision("$Nç»™äº†$nä¸€å°ä¿¡ã€‚\n",this_object(),me);
         letter = new(__DIR__+"obj/letter");
         letter->set_target(ob[i]->short(1));
-// ½â¾ö±ğÈË¿ÉÒÔ°ïÃ¦ËÍÎïµÄbug
+// è§£å†³åˆ«äººå¯ä»¥å¸®å¿™é€ç‰©çš„bug
         letter->set_owner(me->query("id"));
         letter->move(me);
         me->delete("idle_start");

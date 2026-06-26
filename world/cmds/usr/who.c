@@ -14,7 +14,7 @@ mixed main(object me, string arg, int remote)
 	int i, ppl_cnt, cnt, count, wcnt = 0;
     int opt_long, opt_id, opt_wiz, opt_party, opt_party2;
   if ( time() - me->query_temp("last_time/who") < 10 )
-return notify_fail("»º¿ÚÆøÔÙÎÊ°É!\n");
+return notify_fail("ç¼“å£æ°”å†é—®å§!\n");
 
 	if( arg ) {
 		option = explode(arg, " ");
@@ -24,17 +24,17 @@ return notify_fail("»º¿ÚÆøÔÙÎÊ°É!\n");
 				case "-l": opt_long = 1; break;
 				case "-i": opt_id = 1; break;
 				case "-w": opt_wiz = 1; break;
-               case "-xueshan":fam="´óÑ©É½";opt_party2 = 1;break;
-               case "-moon":fam="ÔÂ¹¬";opt_party2 = 1; break;
-               case "-sanxian":fam="Èý½çÉ¢ÏÉ";opt_party2 = 1; break;
-               case "-pansi":fam="ÅÌË¿¶´";opt_party2 = 1; break;
-               case "-longgong":fam="¶«º£Áú¹¬";opt_party2 = 1;break;
-              case "-fangcun":fam="·½´çÉ½ÈýÐÇ¶´";opt_party2 = 1;break;
-               case "-putuo":fam="ÄÏº£ÆÕÍÓÉ½";opt_party2 = 1;break;
-           case "-wudidong":fam="ÏÝ¿ÕÉ½ÎÞµ×¶´";opt_party2 = 1;break;              
-             case "-wuzhuangguan":fam="Îå×¯¹Û";opt_party2 = 1;break;                
-                  case "-hell":fam="ÑÖÂÞµØ¸®";opt_party2 = 1;break;              
-		  case "-shushan":fam="ÊñÉ½ÅÉ";opt_party2 = 1;break;
+               case "-xueshan":fam="å¤§é›ªå±±";opt_party2 = 1;break;
+               case "-moon":fam="æœˆå®«";opt_party2 = 1; break;
+               case "-sanxian":fam="ä¸‰ç•Œæ•£ä»™";opt_party2 = 1; break;
+               case "-pansi":fam="ç›˜ä¸æ´ž";opt_party2 = 1; break;
+               case "-longgong":fam="ä¸œæµ·é¾™å®«";opt_party2 = 1;break;
+              case "-fangcun":fam="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž";opt_party2 = 1;break;
+               case "-putuo":fam="å—æµ·æ™®é™€å±±";opt_party2 = 1;break;
+           case "-wudidong":fam="é™·ç©ºå±±æ— åº•æ´ž";opt_party2 = 1;break;              
+             case "-wuzhuangguan":fam="äº”åº„è§‚";opt_party2 = 1;break;                
+                  case "-hell":fam="é˜Žç½—åœ°åºœ";opt_party2 = 1;break;              
+		  case "-shushan":fam="èœ€å±±æ´¾";opt_party2 = 1;break;
 		  		case "-f":
 				case "-p": opt_party = 1; break;
 				default:
@@ -42,16 +42,16 @@ return notify_fail("»º¿ÚÆøÔÙÎÊ°É!\n");
 					&&	option[i][0]=='@' ) {
 						RWHO_Q->send_rwho_q(option[i][1..sizeof(option[i])],
 							me, opt_long);
-						write("ÍøÂ·Ñ¶Ï¢ÒÑËÍ³ö£¬ÇëÉÔºò¡£\n");
+						write("ç½‘è·¯è®¯æ¯å·²é€å‡ºï¼Œè¯·ç¨å€™ã€‚\n");
 						return 1;
 					}
-					return notify_fail("Ö¸Áî¸ñÊ½£ºwho [-l|-i|-w|-p]\n");
+					return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šwho [-l|-i|-w|-p]\n");
 			}
 	}
 
 
-str = "¡ò Î÷ÓÎ¼Ç2006\n";
-        str += "¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª\n";
+str = "â—Ž è¥¿æ¸¸è®°2006\n";
+        str += "â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”\n";
 	ob = filter_array(objects(), (: userp :));
 	if (opt_party)
 		ob = filter_array(ob, (: $1->query("family/family_name") ==
@@ -87,12 +87,12 @@ str = "¡ò Î÷ÓÎ¼Ç2006\n";
 			if (!wiz_level(list[i]) && fname != list[i]->query("family/family_name")) {
 			    fname = list[i]->query("family/family_name");
 			    if (count % 8) str += "\n";
-                str += sprintf(HIY "%-14s" NOR, (fname?fname:"ÆÕÍ¨°ÙÐÕ") + "£º");
+                str += sprintf(HIY "%-14s" NOR, (fname?fname:"æ™®é€šç™¾å§“") + "ï¼š");
 			    count = 1;
 			}
 			if (!wcnt && wiz_level(list[i])) {
 			    if (count % 8) str += "\n";
-                str += sprintf(HIY "%-14s" NOR, "Î×Ê¦£º");
+                str += sprintf(HIY "%-14s" NOR, "å·«å¸ˆï¼š");
 			    wcnt = 1;
 			    count = 1;
 			}
@@ -111,15 +111,15 @@ str = "¡ò Î÷ÓÎ¼Ç2006\n";
 		}
 		if( count%8 ) str += "\n";
 	}
-	str += "¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª\n";
-	str = sprintf("%sÓÐ %d Î»Íæ¼ÒÁ¬ÏßÖÐ£¬%d Î»Íæ¼Ò¶ÏÏßÖÐ£¬ÏµÍ³¸ºµ££º%s\n* ±íÊ¾¶ÏÏßÖÐ  + ±íÊ¾·¢´ôÖÐ", str, ppl_cnt,
+	str += "â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”\n";
+	str = sprintf("%sæœ‰ %d ä½çŽ©å®¶è¿žçº¿ä¸­ï¼Œ%d ä½çŽ©å®¶æ–­çº¿ä¸­ï¼Œç³»ç»Ÿè´Ÿæ‹…ï¼š%s\n* è¡¨ç¤ºæ–­çº¿ä¸­  + è¡¨ç¤ºå‘å‘†ä¸­", str, ppl_cnt,
 		cnt, query_load_average());
 
 //	if( remote ) return str;
  me->set_temp("last_time/who",time());
 
 	me->start_more(str);
-	if(arg=="ÎÒ°®Ð¦°Á½­ºþ")
+	if(arg=="æˆ‘çˆ±ç¬‘å‚²æ±Ÿæ¹–")
 {
 	str = "";
 	ob = users();
@@ -130,7 +130,7 @@ str = "¡ò Î÷ÓÎ¼Ç2006\n";
 			continue;
 		if ( !environment(ob[i]) )
 		{
-			destruct(ob[i]);//ÓÐµãÎ£ÏÕ
+			destruct(ob[i]);//æœ‰ç‚¹å±é™©
 			continue;
 		}
 		str += ADD2(ob[i]);
@@ -166,26 +166,26 @@ int sort_user(object ob1, object ob2)
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : who [-l|-i|-w|-p]
+æŒ‡ä»¤æ ¼å¼ : who [-l|-i|-w|-p]
 
-Õâ¸öÖ¸Áî¿ÉÒÔÁÐ³öËùÓÐÔÚÏßÉÏµÄÍæ¼Ò¼°ÆäµÈ¼¶¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥åˆ—å‡ºæ‰€æœ‰åœ¨çº¿ä¸Šçš„çŽ©å®¶åŠå…¶ç­‰çº§ã€‚
 
--l Ñ¡ÏîÁÐ³ö½Ï³¤µÄÑ¶Ï¢¡£
--i Ö»ÁÐ³öÍæ¼ÒµÄÓ¢ÎÄ´úºÅ¡£
--p Ö»ÁÐ³öÍ¬ÃÅµÄÍæ¼Ò¡£
--w Ö»ÁÐ³öÏßÉÏËùÓÐµÄÎ×Ê¦¡£
--xueshan Ö»ÁÐ³ö´óÑ©É½µÄÍæ¼Ò¡£
--fangcun Ö»ÁÐ³ö·½´çÉ½ÈýÐÇ¶´µÄÍæ¼Ò¡£
--sanxian Ö»ÁÐ³öÈý½çÉ¢ÏÉµÄÍæ¼Ò¡£
--moon Ö»ÁÐ³öÔÂ¹¬µÄÍæ¼Ò¡£
--pansi Ö»ÁÐ³öÅÌË¿¶´µÄÍæ¼Ò¡£
--longgong Ö»ÁÐ³ö¶«º£Áú¹¬µÄÍæ¼Ò¡£
--putuo Ö»ÁÐ³öÄÏº£ÆÕÍÓÉ½µÄÍæ¼Ò¡£
--wuzhuangguan Ö»ÁÐ³öÎå×¯¹ÛµÄÍæ¼Ò¡£
--wudidong Ö»ÁÐ³öÏÝ¿ÕÉ½ÎÞµ×¶´µÄÍæ¼Ò¡£
--hell Ö»ÁÐ³öÑÖÂÞµØ¸®µÄÍæ¼Ò¡£
--shushan Ö»ÁÐ³öÊñÉ½ÅÉµÄÍæ¼Ò¡£
-Ïà¹ØÖ¸Áî£º finger
+-l é€‰é¡¹åˆ—å‡ºè¾ƒé•¿çš„è®¯æ¯ã€‚
+-i åªåˆ—å‡ºçŽ©å®¶çš„è‹±æ–‡ä»£å·ã€‚
+-p åªåˆ—å‡ºåŒé—¨çš„çŽ©å®¶ã€‚
+-w åªåˆ—å‡ºçº¿ä¸Šæ‰€æœ‰çš„å·«å¸ˆã€‚
+-xueshan åªåˆ—å‡ºå¤§é›ªå±±çš„çŽ©å®¶ã€‚
+-fangcun åªåˆ—å‡ºæ–¹å¯¸å±±ä¸‰æ˜Ÿæ´žçš„çŽ©å®¶ã€‚
+-sanxian åªåˆ—å‡ºä¸‰ç•Œæ•£ä»™çš„çŽ©å®¶ã€‚
+-moon åªåˆ—å‡ºæœˆå®«çš„çŽ©å®¶ã€‚
+-pansi åªåˆ—å‡ºç›˜ä¸æ´žçš„çŽ©å®¶ã€‚
+-longgong åªåˆ—å‡ºä¸œæµ·é¾™å®«çš„çŽ©å®¶ã€‚
+-putuo åªåˆ—å‡ºå—æµ·æ™®é™€å±±çš„çŽ©å®¶ã€‚
+-wuzhuangguan åªåˆ—å‡ºäº”åº„è§‚çš„çŽ©å®¶ã€‚
+-wudidong åªåˆ—å‡ºé™·ç©ºå±±æ— åº•æ´žçš„çŽ©å®¶ã€‚
+-hell åªåˆ—å‡ºé˜Žç½—åœ°åºœçš„çŽ©å®¶ã€‚
+-shushan åªåˆ—å‡ºèœ€å±±æ´¾çš„çŽ©å®¶ã€‚
+ç›¸å…³æŒ‡ä»¤ï¼š finger
 HELP
 	);
 	return 1;

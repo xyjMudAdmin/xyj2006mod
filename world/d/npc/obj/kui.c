@@ -4,7 +4,7 @@ inherit HEAD;
 
 void create()
 {
-        set_name(MAG"×Ï½ð¹Ú"NOR, ({ "hat" }) );
+        set_name(MAG"ç´«é‡‘å† "NOR, ({ "hat" }) );
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
@@ -12,7 +12,7 @@ void create()
                 set("no_put",1);
                 set("no_give",1);
                 set("no_zm",1);
-                set("unit", "¶¥");
+                set("unit", "é¡¶");
                 set("material", "cloth");
 		set("value", 0);
                 set("armor_prop/armor", 30);

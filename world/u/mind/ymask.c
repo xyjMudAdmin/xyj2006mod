@@ -3,20 +3,20 @@ inherit EQUIP;
 
 void create()
 {
-        set_name("ÁÁÒøÃæ¾ß", ({ "silver mask" ,"mask"}) );
+        set_name("äº®é“¶é¢å…·", ({ "silver mask" ,"mask"}) );
         set_weight(800);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ö");
+                set("unit", "ä¸ª");
                 set("value", 800);
                 set("material", "silver");
                 set("armor_type", "mask");
                 set("armor_prop/id", ({"yesi"}) );
-                set("armor_prop/name", ({"Ò®Ë¿"}) );
-                set("armor_prop/short", ({"Ò®Ë¿(yesi)"}) );
+                set("armor_prop/name", ({"è€¶ä¸"}) );
+                set("armor_prop/short", ({"è€¶ä¸(yesi)"}) );
                 set("armor_prop/long", ({
-                        "Éí·İÀ´Àú²»Ã÷£¬·¨ÊõÍ¨Éñ£¬·çÁ÷ÙÃÙÎµÄÒ®Ë¿¡£\n"
+                        "èº«ä»½æ¥å†ä¸æ˜ï¼Œæ³•æœ¯é€šç¥ï¼Œé£æµå€œå‚¥çš„è€¶ä¸ã€‚\n"
                 }) );
         }
 }

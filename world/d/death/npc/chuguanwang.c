@@ -5,9 +5,9 @@ inherit F_MASTER;
 
 void create()
 {
-  set_name("Øõ¹ÙÍõ", ({"chuguan wang", "wang", "chuguan"}));
-  set("title", "Òõ¼äÊ®ÍõÖ®");
-  set("gender", "ÄÐÐÔ");
+  set_name("ä»µå®˜çŽ‹", ({"chuguan wang", "wang", "chuguan"}));
+  set("title", "é˜´é—´åçŽ‹ä¹‹");
+  set("gender", "ç”·æ€§");
   set("age", 60);
   set("class", "youling");
   set("attitude", "peaceful");
@@ -40,10 +40,10 @@ void create()
   map_skill("force", "tonsillit");
   map_skill("spells", "gouhunshu");
   
-  create_family("ÑÖÂÞµØ¸®", 1, "ÄãºÃ");
+  create_family("é˜Žç½—åœ°åºœ", 1, "ä½ å¥½");
   setup();
   carry_object("/d/obj/cloth/mangpao")->wear();
 }
 
 
-ÿ
+ï¿½

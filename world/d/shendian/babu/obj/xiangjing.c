@@ -3,14 +3,14 @@ inherit ITEM;
 
 void create()
 {
-    set_name(RED"Ãµ¹åÏã¾«"NOR,({"meigui xiangjing","xiangjing"}));
+    set_name(RED"çŽ«ç‘°é¦™ç²¾"NOR,({"meigui xiangjing","xiangjing"}));
     set_weight(1000);
     if( clonep() )
          set_default_object(__FILE__);
     else
      {
-         set("unit", "ºÐ");
-         set("long", "ÕâÊÇÒ»ºÐÃµ¹åÏã¾«¡£\n");
+         set("unit", "ç›’");
+         set("long", "è¿™æ˜¯ä¸€ç›’çŽ«ç‘°é¦™ç²¾ã€‚\n");
          set("value", 50000);
      }
 }

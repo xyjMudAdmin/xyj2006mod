@@ -6,9 +6,9 @@ string ask_bingfa();
 
 void create()
 {
-  set_name("½ªÌ«¹«", ({ "jiang taigong","jiang"}));
-  set("long", "Ëû¾ÍÊÇÄÇ¸öµöÓãµÄ½ªÌ«¹«¡£\n");
-  set("gender", "ÄĞĞÔ");
+  set_name("å§œå¤ªå…¬", ({ "jiang taigong","jiang"}));
+  set("long", "ä»–å°±æ˜¯é‚£ä¸ªé’“é±¼çš„å§œå¤ªå…¬ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 57);
   set("str", 50);
   set("max_kee", 1200);
@@ -38,12 +38,12 @@ void create()
   map_skill("staff", "lunhui-zhang");
   set("chat_chance", 10);
   set("inquiry", ([
-        "µöÓã" : (: ask_fish :),
+        "é’“é±¼" : (: ask_fish :),
         "fish" : (: ask_fish :),
-        "±ø·¨" : (: ask_bingfa :),
+        "å…µæ³•" : (: ask_bingfa :),
         ]));
   set("chat_msg", ({
-                "½ªÌ«¹«ËµµÀ£ºÔ¸ÕßÉÏ¹³...Ô¸ÕßÉÏ¹³¡£\n",
+                "å§œå¤ªå…¬è¯´é“ï¼šæ„¿è€…ä¸Šé’©...æ„¿è€…ä¸Šé’©ã€‚\n",
                         }));
   setup();
   carry_object("/d/obj/cloth/gongpao")->wear();
@@ -59,12 +59,12 @@ string ask_fish()
 
            if( ob->query("combat_exp") < 1000000 ||
             ob->query("office_number") < 300 )
-                return "Ã»¿´µ½ÎÒÔÚµöÓãÂğ£¿\n";
+                return "æ²¡çœ‹åˆ°æˆ‘åœ¨é’“é±¼å—ï¼Ÿ\n";
 
         command("hehe");
         ob->set_temp("just_wait",time());
-        return "¼ÈÈ»"+ RANK_D->query_respect(ob)
-        +"¶ÔµöÓã¸ĞĞÇÆÚ£¬¿É·ñÅãÀÏ·òµö»áÓã£¿\n";
+        return "æ—¢ç„¶"+ RANK_D->query_respect(ob)
+        +"å¯¹é’“é±¼æ„Ÿæ˜ŸæœŸï¼Œå¯å¦é™ªè€å¤«é’“ä¼šé±¼ï¼Ÿ\n";
 }
 
 string ask_bingfa()
@@ -73,12 +73,12 @@ string ask_bingfa()
         object book = new("/d/obj/book/bingfa");
 
         if( ! ob->query_temp("just_wait") )
-                return "ÄãÔÚÂŞàÂÊ²Ã´£¿\n";
+                return "ä½ åœ¨ç½—å—¦ä»€ä¹ˆï¼Ÿ\n";
 
         if( time() - ob->query_temp("just_wait") < 60*60*8 )
-                return "ÄãËµÊ²Ã´£¬ÎÒÔõÃ´²»Ì«¶®£¿\n";
+                return "ä½ è¯´ä»€ä¹ˆï¼Œæˆ‘æ€ä¹ˆä¸å¤ªæ‡‚ï¼Ÿ\n";
 
         book->set("owner",ob->query("id") );
         book->move(ob);
-        return "¹ûÈ»ÓĞ³ÏĞÄ£¬Õâ±¾ÊéÄãÄÃÈ¥ÑĞ¶ÁÑĞ¶Á°É¡£\n";
+        return "æœç„¶æœ‰è¯šå¿ƒï¼Œè¿™æœ¬ä¹¦ä½ æ‹¿å»ç ”è¯»ç ”è¯»å§ã€‚\n";
 }

@@ -9,21 +9,21 @@ int update_condition(object me, int duration)
 {
    if( duration < 1 ) return 0;
    if( !living(me) ) {
-      message("vision", me->name() + "�������࣬����Ѫ�죬ʹ��غ���һ����\n", environment(me), me);
+      message("vision", me->name() + "半身紫青，半身血红，痛苦地哼了一声。\n", environment(me), me);
    }
    else {   
       switch (random(2))
         {
          case 0:
               {
-         tell_object(me, HIB "��Ȼһ���溮�ӵ�������������֫�ٺ������е��������������ˣ�\n" NOR );
-         message("vision", me->name() + "������ÿ��Եγ�ˮ�������ظ�������������\n",environment(me), me);
+         tell_object(me, HIB "忽然一阵奇寒从丹田升起，沁入四肢百骸，你中的玄冰寒毒发作了！\n" NOR );
+         message("vision", me->name() + "的脸青得可以滴出水来，牙关格格地响了起来。\n",environment(me), me);
                break;
                }
          case 1:
               {
-         tell_object(me, HIR "��Ȼһ������ҵ��ӵ���ð����ҧ����澭���������е�����𶾷����ˣ�\n" NOR );
-      message("vision", me->name() + "����Ѫһ���ĺ죬ʹ��ץ���Լ��Ĳ��ӡ�\n",environment(me), me);
+         tell_object(me, HIR "忽然一股无名业火从丹田冒起，噬咬你的奇经八脉，你中的烈焰火毒发作了！\n" NOR );
+      message("vision", me->name() + "的脸血一样的红，使劲抓着自己的脖子。\n",environment(me), me);
                break;
               } 
          }

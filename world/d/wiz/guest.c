@@ -6,14 +6,14 @@ int clean_up();
 
 void create()
 {
-  set("short", "Ó­¿ÍÌü");
+  set("short", "è¿Žå®¢åŽ…");
   set("long", @LONG
 
-¶Ô²»Æð£¬ÄúµÄµØÖ·ÔÚÎ÷ÓÎ¼ÇµÄÐÅÓþ±»±ðÈËÆÆ»µÁË£¬ÎªÁË±£Ö¤
-°üÀ¨ÄúÔÚÄÚµÄ´ó¶àÊýÍæ¼ÒÄÜ¹»Óä¿ìµØÓÎÏ·£¬ÎÒÃÇ²»µÃ²»ÏÞÖÆ
-´ÓÄúµÄÍøÂç£É£ÐµØÖ·µÄÁ¬Ïß¡£ÇëÄúÔÚ¿ÍÌüÉÔºò£¬Î÷ÓÎ¼ÇÎ×Ê¦
-»á¾¡¿ì×÷³öÏàÓ¦´¦Àí¡£Í¬Ê±£¬Äú¿ÉÒÔÔÄ¶Á°ïÖúÎÄ¼þ(help)»ò
-ÓÎÏ·¹ÊÊÂ(story)¡£
+å¯¹ä¸èµ·ï¼Œæ‚¨çš„åœ°å€åœ¨è¥¿æ¸¸è®°çš„ä¿¡èª‰è¢«åˆ«äººç ´åäº†ï¼Œä¸ºäº†ä¿è¯
+åŒ…æ‹¬æ‚¨åœ¨å†…çš„å¤§å¤šæ•°çŽ©å®¶èƒ½å¤Ÿæ„‰å¿«åœ°æ¸¸æˆï¼Œæˆ‘ä»¬ä¸å¾—ä¸é™åˆ¶
+ä»Žæ‚¨çš„ç½‘ç»œï¼©ï¼°åœ°å€çš„è¿žçº¿ã€‚è¯·æ‚¨åœ¨å®¢åŽ…ç¨å€™ï¼Œè¥¿æ¸¸è®°å·«å¸ˆ
+ä¼šå°½å¿«ä½œå‡ºç›¸åº”å¤„ç†ã€‚åŒæ—¶ï¼Œæ‚¨å¯ä»¥é˜…è¯»å¸®åŠ©æ–‡ä»¶(help)æˆ–
+æ¸¸æˆæ•…äº‹(story)ã€‚
 
 LONG
 );
@@ -52,20 +52,20 @@ void init()
   {
     if (who->query("banned_approved")==1)
     {
-      tell_object (who,"»¶Ó­Äú½øÈëÎ÷ÓÎ¼ÇÊÀ½ç£¡\n");
+      tell_object (who,"æ¬¢è¿Žæ‚¨è¿›å…¥è¥¿æ¸¸è®°ä¸–ç•Œï¼\n");
       who->move(who->query("startroom"));
       MONITOR_D->report_system_object_msg (who,  
-        "ÓÉ±»½ûµÄIP½øÈë£¬ÒÑ±»Åú×¼Ö±ÈëÎ÷ÓÎ¼ÇÊÀ½ç¡£"); 
+        "ç”±è¢«ç¦çš„IPè¿›å…¥ï¼Œå·²è¢«æ‰¹å‡†ç›´å…¥è¥¿æ¸¸è®°ä¸–ç•Œã€‚"); 
       return; 
     }
     who->set("startroom","/d/wiz/guest");
     who->save();
     add_action("block_cmd","",1);  
     MONITOR_D->report_system_object_msg (who,  
-      "µÄIP±»½û£¬ÏÖ±»ÒýÈëÎ÷ÓÎ¼ÇÓ­¿ÍÌü(/d/wiz/guest.c)¡£");  
+      "çš„IPè¢«ç¦ï¼ŒçŽ°è¢«å¼•å…¥è¥¿æ¸¸è®°è¿Žå®¢åŽ…(/d/wiz/guest.c)ã€‚");  
     if (nb_guests(where) > 10)
     {
-      tell_object ("¶Ô²»Æð£¬Ó­¿ÍÌüÀï¿ÍÈËÌ«¶à£¬ÇëÏÂ´ÎÔÙÀ´¡£\n",who);
+      tell_object ("å¯¹ä¸èµ·ï¼Œè¿Žå®¢åŽ…é‡Œå®¢äººå¤ªå¤šï¼Œè¯·ä¸‹æ¬¡å†æ¥ã€‚\n",who);
       who->command_function("quit");
       return;
     }
@@ -85,7 +85,7 @@ int clean_up()
 
 void inform_wiz (object who)
 {
-  tell_object (who,"Äã¿ÉÒÔÊ¹ÓÃapproveÀ´Åú×¼Íæ¼Ò½øÈëÎ÷ÓÎ¼ÇÊÀ½ç¡£\n");
+  tell_object (who,"ä½ å¯ä»¥ä½¿ç”¨approveæ¥æ‰¹å‡†çŽ©å®¶è¿›å…¥è¥¿æ¸¸è®°ä¸–ç•Œã€‚\n");
 }
 
 int block_cmd()
@@ -108,12 +108,12 @@ int do_approve (string arg)
   object where = this_object ();
 
   if (! arg)
-    return notify_fail ("Åú×¼Ë­£¿\n");
+    return notify_fail ("æ‰¹å‡†è°ï¼Ÿ\n");
   who = present (arg);
   if (who == me)
-    return notify_fail ("Åú×¼Äú×Ô¼º£¿\n");
-  tell_object (me,"ÄúÅú×¼"+who->query("name")+"½øÈëÎ÷ÓÎ¼ÇÊÀ½ç£¡\n");
-  tell_object (who,"»¶Ó­Äú½øÈëÎ÷ÓÎ¼ÇÊÀ½ç£¡\n");
+    return notify_fail ("æ‰¹å‡†æ‚¨è‡ªå·±ï¼Ÿ\n");
+  tell_object (me,"æ‚¨æ‰¹å‡†"+who->query("name")+"è¿›å…¥è¥¿æ¸¸è®°ä¸–ç•Œï¼\n");
+  tell_object (who,"æ¬¢è¿Žæ‚¨è¿›å…¥è¥¿æ¸¸è®°ä¸–ç•Œï¼\n");
   who->set("banned_approved",1);
   who->set("startroom","/d/city/kezhan");
   who->move("/d/city/kezhan");

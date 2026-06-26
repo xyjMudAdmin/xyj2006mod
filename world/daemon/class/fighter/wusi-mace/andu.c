@@ -1,7 +1,7 @@
 // /daemon/class/fighter/wusi-mace/andu
-// ³Â²Ö°µ¶É
-// ²»Òª×Ô¼ºÑ§Ê²Ã´£¬ÍêÈ«ÓÃ¶Ô·½µÄÎä¹¦¹¥»÷¶Ô·½
-// Ä½ÈÝ¾øÑ§£¿ºÇºÇ¡£¡£¡£
+// é™ˆä»“æš—æ¸¡
+// ä¸è¦è‡ªå·±å­¦ä»€ä¹ˆï¼Œå®Œå…¨ç”¨å¯¹æ–¹çš„æ­¦åŠŸæ”»å‡»å¯¹æ–¹
+// æ…•å®¹ç»å­¦ï¼Ÿå‘µå‘µã€‚ã€‚ã€‚
 // writted by jie 2001-2-12
 //modi by lestat 2001-5-2
 
@@ -18,27 +18,27 @@ int perform(object me,object target)
 	if( !target ) target = offensive_target(me);
 
 	if(!target||!target->is_character() || !me->is_fighting(target) )
-	return notify_fail("³Â²Ö°µ¶ÉÖ»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
-	if(me->query("family/family_name") != "½«¾ü¸®" )
-    return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¬Ò²ÏëÓÃ¡¸³Â²Ö°µ¶É¡¹?\n");
+	return notify_fail("é™ˆä»“æš—æ¸¡åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
+	if(me->query("family/family_name") != "å°†å†›åºœ" )
+    return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼Œä¹Ÿæƒ³ç”¨ã€Œé™ˆä»“æš—æ¸¡ã€?\n");
 	if( (int)me->query_skill("literate",1)<80)
-	return notify_fail("ÄãµÄ¶ÁÊéÊ¶×Ö²î£¬ÔõÃ´ÏþµÃÐÐ¾üèºÂÔ£¬ÓÃ²»ÁË¡¸³Â²Ö°µ¶É¡¹¡£\n");
+	return notify_fail("ä½ çš„è¯»ä¹¦è¯†å­—å·®ï¼Œæ€Žä¹ˆæ™“å¾—è¡Œå†›éŸ¬ç•¥ï¼Œç”¨ä¸äº†ã€Œé™ˆä»“æš—æ¸¡ã€ã€‚\n");
 		
 	if( (int)me->query_skill("wusi-mace",1)<50)
-	return notify_fail("ÄãµÄÎÞË½ïµ·¨²»¹»æµÊì£¬²»»áÊ¹ÓÃ¡¸³Â²Ö°µ¶É¡¹¡£\n");
+	return notify_fail("ä½ çš„æ— ç§é”æ³•ä¸å¤Ÿå¨´ç†Ÿï¼Œä¸ä¼šä½¿ç”¨ã€Œé™ˆä»“æš—æ¸¡ã€ã€‚\n");
 	if( (int)me->query_skill("lengquan-force",1)<50)
-	return notify_fail("ÄãµÄÀäÈªÉñ¹¦²»¹»Éîºñ£¬²»»áÊ¹ÓÃ¡¸³Â²Ö°µ¶É¡¹¡£\n");
+	return notify_fail("ä½ çš„å†·æ³‰ç¥žåŠŸä¸å¤Ÿæ·±åŽšï¼Œä¸ä¼šä½¿ç”¨ã€Œé™ˆä»“æš—æ¸¡ã€ã€‚\n");
 	if( time()-(int)me->query_temp("andu_end") < 10 )
-    return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");                       
+    return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");                       
 			
 	if( (int)me->query("force")<300)
-	return notify_fail("ÄãÏÖÔÚÄÚÁ¦Ì«Èõ£¬²»ÄÜÊ¹ÓÃ¡¸³Â²Ö°µ¶É¡¹¡£\n");
+	return notify_fail("ä½ çŽ°åœ¨å†…åŠ›å¤ªå¼±ï¼Œä¸èƒ½ä½¿ç”¨ã€Œé™ˆä»“æš—æ¸¡ã€ã€‚\n");
 			
-	msg=HIY"$NÂÔÒ»ÄýÉñ£¬¼ÆÉÏÐÄÀ´£¬¡¸³Â²Ö°µ¶É¡¹Éñ¹¦Ãî¼Æ¶·È»Ê©Õ¹£¡£¡\n\n"NOR;
+	msg=HIY"$Nç•¥ä¸€å‡ç¥žï¼Œè®¡ä¸Šå¿ƒæ¥ï¼Œã€Œé™ˆä»“æš—æ¸¡ã€ç¥žåŠŸå¦™è®¡æ–—ç„¶æ–½å±•ï¼ï¼\n\n"NOR;
 
 	me->start_busy(1);
 	target->start_busy(random(3));
-//µÚÒ»ÕÐ		
+//ç¬¬ä¸€æ‹›		
 if( random(me->query("combat_exp")) > (int)target->query("combat_exp")*2/5 ) {	
 	damage = (int)me->query_skill("wusi-mace",1);
 	lvl = damage/20;
@@ -59,7 +59,7 @@ if( random(me->query("combat_exp")) > (int)target->query("combat_exp")*2/5 ) {
 		attack_skill="unarmed";
 	attack=target->query_skill_mapped(attack_skill);
 	if(!attack)	attack=attack_skill;
-	msg +=HIW"$NÊ©Ê©È»µÝ³ö$nËùÑ§µÄ¡ª¡ª"HIM+to_chinese(attack)+HIW"¡ª¡ªºÃÏóÐÐ¾ü´òÕÌ£¬¹¥èºÊØÂÔ£¬¾ÓÈ»·¨¶È²»ÂÒ£¡\n"NOR;
+	msg +=HIW"$Næ–½æ–½ç„¶é€’å‡º$næ‰€å­¦çš„â€”â€”"HIM+to_chinese(attack)+HIW"â€”â€”å¥½è±¡è¡Œå†›æ‰“ä»—ï¼Œæ”»éŸ¬å®ˆç•¥ï¼Œå±…ç„¶æ³•åº¦ä¸ä¹±ï¼\n"NOR;
 
 	limbs=target->query("limbs");
         limb = limbs[random(sizeof(limbs))];
@@ -70,15 +70,15 @@ if( random(me->query("combat_exp")) > (int)target->query("combat_exp")*2/5 ) {
 		action=target->query("action");
                 
         }
-	msg += action["action"]+"£¡\n";
-	msg+=HIB"$nÏë²»µ½µ½¶Ô·½µÝ¹ýÀ´×Ô¼ºµÄ¾«Ãî¾øÑ§£¬¶ÙÊ±¾ª»ÅÊ§´ë£¡½á¹ûÔÚ$lÔì³É"+action["damage_type"]+"£¡£¡\n"NOR;
+	msg += action["action"]+"ï¼\n";
+	msg+=HIB"$næƒ³ä¸åˆ°åˆ°å¯¹æ–¹é€’è¿‡æ¥è‡ªå·±çš„ç²¾å¦™ç»å­¦ï¼Œé¡¿æ—¶æƒŠæ…Œå¤±æŽªï¼ç»“æžœåœ¨$lé€ æˆ"+action["damage_type"]+"ï¼ï¼\n"NOR;
 	msg=replace_string(msg,"$l",limb);
 	if(objectp(weapon)) 
         msg=replace_string(msg,"$w",weapon2->query("name"));
 	message_vision(msg, me, target);
 	COMBAT_D->report_status(target, 0);
-//µÚ¶þÕÐ
-	msg=HIW"\n$NÕÐÊ½Î´ÀÏ,½ô½Ó×ÅÓÖµÝ³öÒ»ÕÐ¡ª¡ª"HIM+to_chinese(attack)+HIW"¡ª¡ªÔË³ïá¡á¢£¬¾öÊ¤ÓÚÇ§ÀïÖ®Íâ¡£\n"NOR;
+//ç¬¬äºŒæ‹›
+	msg=HIW"\n$Næ‹›å¼æœªè€,ç´§æŽ¥ç€åˆé€’å‡ºä¸€æ‹›â€”â€”"HIM+to_chinese(attack)+HIW"â€”â€”è¿ç­¹å¸·å¹„ï¼Œå†³èƒœäºŽåƒé‡Œä¹‹å¤–ã€‚\n"NOR;
 	limbs=target->query("limbs");
         limb = limbs[random(sizeof(limbs))];
 	action=target->query("actions");
@@ -88,8 +88,8 @@ if( random(me->query("combat_exp")) > (int)target->query("combat_exp")*2/5 ) {
 		action=target->query("action");
                 
         }
-	msg += action["action"]+"£¡\n";
-	msg+=HIB"$nÃ»ÁÏ×Ô¼º±ÏÉúËùÑ§¾¹È»±»¶ÔÊÖË²¼äÊ¹³ö£¬¶ÙÊ±ÐÄ»ÒÒâÀä£¡\n"NOR;
+	msg += action["action"]+"ï¼\n";
+	msg+=HIB"$næ²¡æ–™è‡ªå·±æ¯•ç”Ÿæ‰€å­¦ç«Ÿç„¶è¢«å¯¹æ‰‹çž¬é—´ä½¿å‡ºï¼Œé¡¿æ—¶å¿ƒç°æ„å†·ï¼\n"NOR;
 	msg=replace_string(msg,"$l",limb);
 	if(objectp(weapon)) 
     msg=replace_string(msg,"$w",weapon2->query("name"));
@@ -100,7 +100,7 @@ if( random(me->query("combat_exp")) > (int)target->query("combat_exp")*2/5 ) {
 	me->add("force",-damage/10);
 } else {
         me->start_busy(1);
-        msg += HIC"$nÑöÌì³¤Ð¦:°àÃÅÅª¸«!½ÐÄã¼ûÊ¶Ê²Ã´ÊÇÕý×Ú¡£\n" NOR;
+        msg += HIC"$nä»°å¤©é•¿ç¬‘:ç­é—¨å¼„æ–§!å«ä½ è§è¯†ä»€ä¹ˆæ˜¯æ­£å®—ã€‚\n" NOR;
         message_vision(msg, me, target);
         me->add("force",-200);
         }

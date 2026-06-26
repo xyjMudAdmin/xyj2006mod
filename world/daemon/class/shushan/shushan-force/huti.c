@@ -10,13 +10,13 @@ int exert(object me, object target)
         int skill;
 
         if( (int)me->query("force") < 100 )     
-                return notify_fail("�������������\n");
+                return notify_fail("你的内力不够。\n");
         if( (int)me->query("kee") < 50 )
-                return notify_fail("�����Ѫ���㡣\n");
+                return notify_fail("你的气血不足。\n");
         if( (int)me->query("sen") < 50 )
-                return notify_fail("��ľ����㡣\n");
+                return notify_fail("你的精神不足。\n");
         if( (int)me->query_temp("powerup") ) 
-                return notify_fail("���Ѿ����˹����ˡ�\n");
+                return notify_fail("你已经在运功中了。\n");
 
         skill = me->query_skill("force");
 
@@ -25,7 +25,7 @@ int exert(object me, object target)
         me->receive_damage("sen", 30);
 
         message_vision(
- HIR "$N������Ŀ��������ɽ�ķ����ȼ�����Լ���С���棬������Լ��ķ�����������\n" NOR, me);
+ HIR "$N定睛闭目，运起蜀山心法充分燃烧起自己的小宇宙，以提高自己的防御力。。。\n" NOR, me);
 
         me->add_temp("apply/armor", skill/3);
         me->set_temp("powerup", 1);
@@ -41,7 +41,7 @@ void remove_effect(object me, int amount)
 {
         me->add_temp("apply/armor", - amount);
         me->delete_temp("powerup");
-tell_object(me, "���С�����Ѿ�ȼ�վ��ˣ����ǸϿ��չ��ɡ�\n");
+tell_object(me, "你的小宇宙已经燃烧尽了，还是赶快收功吧。\n");
         return;
 }
 

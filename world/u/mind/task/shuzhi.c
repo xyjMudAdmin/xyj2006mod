@@ -1,20 +1,20 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 void create()
 {
-        set_name("ÁøÊ÷Ö¦", ({"liushu zhi", "shizhi"}));
+        set_name("æŸ³æ ‘æ", ({"liushu zhi", "shizhi"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Õâ¿ÉÊÇ¾ßÓĞ·¨Á¦µÄÊ÷Ö¦!Èç¹ûÄãÕÒµ½ÏÂÃæ£²Ñù¶«Î÷£º
-    1¡¢°ËØÔÔÆ¹âÅÁ
-    2¡¢»ìÔª½ğ¶·
-È»ºó¾Í¿ÉÒÔÃè»æ(miaohui)³öÒ»ÕÅ±¦ÎïÍ¼Ò»¡£\n");
-                set("unit", "Ìõ");
-               set("owner_name","¹ÛÒôÆĞÈø");
+                set("long", "è¿™å¯æ˜¯å…·æœ‰æ³•åŠ›çš„æ ‘æ!å¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼’æ ·ä¸œè¥¿ï¼š
+    1ã€å…«å¦äº‘å…‰å¸•
+    2ã€æ··å…ƒé‡‘æ–—
+ç„¶åå°±å¯ä»¥æç»˜(miaohui)å‡ºä¸€å¼ å®ç‰©å›¾ä¸€ã€‚\n");
+                set("unit", "æ¡");
+               set("owner_name","è§‚éŸ³è©è¨");
                set("owner_id","guanyin pusa");
         }
 }
@@ -36,8 +36,8 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == "°ËØÔÔÆ¹âÅÁ") {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == "»ìÔª½ğ¶·") {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "å…«å¦äº‘å…‰å¸•") {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == "æ··å…ƒé‡‘æ–—") {jiding = 1; jiding1 = inv[i];}
                         }
 if( geng && jiding)
 {
@@ -45,13 +45,13 @@ if( geng && jiding)
         destruct(jiding1);
         tuyi = new("/d/city/obj/tu_yi");
         tuyi->move(me);
-message_vision("$NÔÚ±¦Îïè­è²Éñ¹âµÄÕÕÒ«ÏÂ£¬°ÑÕâĞ©±¦ÎïÃèÁËÒ»ÕÅ±¦ÎïÍ¼£¬×öºÃ¼ÇºÅ¡°Ò»¡±£¡\n",this_player());
+message_vision("$Nåœ¨å®ç‰©ç’€ç’¨ç¥å…‰çš„ç…§è€€ä¸‹ï¼ŒæŠŠè¿™äº›å®ç‰©æäº†ä¸€å¼ å®ç‰©å›¾ï¼Œåšå¥½è®°å·â€œä¸€â€ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$NÄ¦êı×Å±¦Îï£¬ĞÄ¿õÉñâù£®\n",this_player());
+message_vision("$Næ‘©æŒ²ç€å®ç‰©ï¼Œå¿ƒæ—·ç¥æ€¡ï¼\n",this_player());
 
 return 1;
 }

@@ -1,20 +1,20 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 
 #include <task.h>
 void create()
 {
-      set_name("·çÀ×ïµ",({"fenglei jian","jian"}));
+      set_name("é£é›·é”",({"fenglei jian","jian"}));
         set_weight(80);
-        set("channel_id", "Ñ°Îï¾«Áé");
+        set("channel_id", "å¯»ç‰©ç²¾çµ");
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-          set("long","ÕâÊÇÎ¾³Ù¹§µÄ¹ßÓÃ±øÆ÷¡£\n");
-                set("unit", "¼ş");
-           set("owner_name", "Î¾³Ù¹§");
+          set("long","è¿™æ˜¯å°‰è¿Ÿæ­çš„æƒ¯ç”¨å…µå™¨ã€‚\n");
+                set("unit", "ä»¶");
+           set("owner_name", "å°‰è¿Ÿæ­");
            set("owner_id", "yuchi gong");
         }
 }

@@ -1,4 +1,4 @@
-//Àä½şÈÜÈÜÔÂ,Ë¼Èç±Ş·¨lestat/2001.2.14
+//å†·æµ¸æº¶æº¶æœˆ,æ€å¦‚é­æ³•lestat/2001.2.14
 // modi by xintai 3/2/2001
 
 #include <ansi.h>
@@ -17,17 +17,17 @@ int perform(object me, object target)
         mexp = (int)me->query("combat_exp");
         msg = "";
         if(!objectp(weapon)||(string)weapon->query("skill_type")!="whip")
-        	return notify_fail("²»ÄÃ±Ş×ÓÔõÊ¹¡ºÀä½şÈÜÈÜÔÂ¡»£¿");
-        if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-                return notify_fail("ÄãºÍÀîåĞÒ£Ò»µã¹ØÏµ¶¼Ã»ÓĞ£¬Ê¹²»³öÕâÕĞ£¡\n");
-        if ( mjianh < 80) return notify_fail("ÄãµÄË¼Èç±Ş·¨»¹²»¹»»ğºò£¡\n");
+        	return notify_fail("ä¸æ‹¿é­å­æ€ä½¿ã€å†·æµ¸æº¶æº¶æœˆã€ï¼Ÿ");
+        if(me->query("family/family_name")!="èœ€å±±æ´¾")
+                return notify_fail("ä½ å’Œæé€é¥ä¸€ç‚¹å…³ç³»éƒ½æ²¡æœ‰ï¼Œä½¿ä¸å‡ºè¿™æ‹›ï¼\n");
+        if ( mjianh < 80) return notify_fail("ä½ çš„æ€å¦‚é­æ³•è¿˜ä¸å¤Ÿç«å€™ï¼\n");
         if( !target ) target = offensive_target(me);
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("¡ºÀä½şÈÜÈÜÔÂ¡»Ö»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€å†·æµ¸æº¶æº¶æœˆã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
         if ((int)me->query("force")<300)
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n"); 
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n"); 
         tweapon = target->query_temp("weapon");  //  Here might be wrong, need to check.
         tparryb= (int)target->query_skill("parry",1);
         tneili = (int)target->query("force");
@@ -37,14 +37,14 @@ int perform(object me, object target)
         me->add("force",-300);
         me->receive_damage("sen", 20);
         
-     message_vision(HIC"$NÕĞÊ½Ò»±ä£¬ÊÖÖĞ"+weapon->name()+HIC"Ğ±Ö¸ÏòÏÂ£¬Ë«ÑÛÄ®È»£¬Ò»¸±ÓëÊÀÎŞÕùµÄÉñÌ¬£¬È´Ê¹³öÁËÊñÉ½µÄ¾øÑ§--¡ºÀä½şÈÜÈÜÔÂ¡»£¡\n\n" NOR,me,target);        
-     message_vision(HIM"$NÏòÇ°ÂõÒ»²½£¬Æ½ÎŞ»ªµØ»Ó³öÒ»±Ş£¬Âı£¬È´àèÅ¾×÷Ïì¡£\n"NOR,me);
-     message_vision(HIM"ÕâÒ»ÕĞ¡ºÎŞË×Äî¡»Æ´µÄÊÇÄÚÁ¦¡£\n\n"NOR,me);
+     message_vision(HIC"$Næ‹›å¼ä¸€å˜ï¼Œæ‰‹ä¸­"+weapon->name()+HIC"æ–œæŒ‡å‘ä¸‹ï¼ŒåŒçœ¼æ¼ ç„¶ï¼Œä¸€å‰¯ä¸ä¸–æ— äº‰çš„ç¥æ€ï¼Œå´ä½¿å‡ºäº†èœ€å±±çš„ç»å­¦--ã€å†·æµ¸æº¶æº¶æœˆã€ï¼\n\n" NOR,me,target);        
+     message_vision(HIM"$Nå‘å‰è¿ˆä¸€æ­¥ï¼Œå¹³æ— ååœ°æŒ¥å‡ºä¸€é­ï¼Œæ…¢ï¼Œå´å™¼å•ªä½œå“ã€‚\n"NOR,me);
+     message_vision(HIM"è¿™ä¸€æ‹›ã€æ— ä¿—å¿µã€æ‹¼çš„æ˜¯å†…åŠ›ã€‚\n\n"NOR,me);
      if (random(mexp)>(int)(texp/10) && random(mneili) > (int)(tneili/3)&&
           (int)me->query("max_force")+mneili > (int)target->query("max_force") + tneili) 
         {
-             msg = HIC"$nÖ»¾õµÃÒ»¹É¾¢ÆøÏó»¯×÷Ç§°ÙÃ¶Ï¸ÕëÒ»Ñù£¬´©Ìå¶ø¹ı£¡\n"
-                                "¡°ÍÛ¡±µÄÒ»Éù£¬$nÅç³öÒ»´ó¿ÚÏÊÑª£¬¿´À´ÊÇÊÜÁËÄÚÉË£¡\n\n"NOR;
+             msg = HIC"$nåªè§‰å¾—ä¸€è‚¡åŠ²æ°”è±¡åŒ–ä½œåƒç™¾æšç»†é’ˆä¸€æ ·ï¼Œç©¿ä½“è€Œè¿‡ï¼\n"
+                                "â€œå“‡â€çš„ä¸€å£°ï¼Œ$nå–·å‡ºä¸€å¤§å£é²œè¡€ï¼Œçœ‹æ¥æ˜¯å—äº†å†…ä¼¤ï¼\n\n"NOR;
      damage= (int)(((int)me->query("max_force")-  (int)target->query("max_force")/2)/3);
      if(damage<1)damage = 1;
      target->receive_damage("kee",damage*2, me);
@@ -53,15 +53,15 @@ int perform(object me, object target)
      COMBAT_D->report_status(target);
      }
      else {
-           msg = HIC"$nÃ¦ÔË¹¦Ïò¿¹£¬ÉîºñµÄÄÚÁ¦½«$NµÄÂşÌì±ŞÓ°¶¼¼¤É¢ÁË¡£\n\n"NOR;
+           msg = HIC"$nå¿™è¿åŠŸå‘æŠ—ï¼Œæ·±åšçš„å†…åŠ›å°†$Nçš„æ¼«å¤©é­å½±éƒ½æ¿€æ•£äº†ã€‚\n\n"NOR;
            message_vision(msg, me, target);
         }
 
-     message_vision(HIM"$NÓÉ¾²×ª¶¯£¬Ò»¶¯±ã¼±Èç·ç£¬½ÅÌ¤ÆæÃÅ£¬±Ş×ßÆæÕĞ£¬Ã¿Ò»±Ş´Ó$nÒâÏë²»µ½µÄ·½Î»ÎŞÉùÎŞÏ¢µØ»Ó³ö£¡\n" NOR,me,target);
-     message_vision(HIM"ÕâÒ»ÕĞ¡ºÓÀÊ¸ÎğÚÎ¡»¶·µÄÊÇ±Ş·¨£¡\n\n" NOR,me,target);
+     message_vision(HIM"$Nç”±é™è½¬åŠ¨ï¼Œä¸€åŠ¨ä¾¿æ€¥å¦‚é£ï¼Œè„šè¸å¥‡é—¨ï¼Œé­èµ°å¥‡æ‹›ï¼Œæ¯ä¸€é­ä»$næ„æƒ³ä¸åˆ°çš„æ–¹ä½æ— å£°æ— æ¯åœ°æŒ¥å‡ºï¼\n" NOR,me,target);
+     message_vision(HIM"è¿™ä¸€æ‹›ã€æ°¸çŸ¢å‹¿è°–ã€æ–—çš„æ˜¯é­æ³•ï¼\n\n" NOR,me,target);
      if(random(mexp*2)>(int)(texp/10)&& random((int)(mjianb + mjianh*3))>(int)((tparryb+tparryh)/2))
-     {msg = HIC"$nÂíÉÏÊÖÃ¦½ÅÂÒ£¬²»Öª¸ÃÈçºÎÈ¥ÕĞ¼ÜÕâ¾²ÈôÓÄÚ¤¡¢¿ìÈç·çµÄ±Ş·¨£¡\n"
-     "¹û²»È»£¬$NµÄ"+weapon->name()+HIC"ÕĞÕĞÃüÖĞ£¬$n»ëÉíÉÏÏÂ±»³éµÃ±éÌåÁÛÉË£¡\n\n"NOR;
+     {msg = HIC"$né©¬ä¸Šæ‰‹å¿™è„šä¹±ï¼Œä¸çŸ¥è¯¥å¦‚ä½•å»æ‹›æ¶è¿™é™è‹¥å¹½å†¥ã€å¿«å¦‚é£çš„é­æ³•ï¼\n"
+     "æœä¸ç„¶ï¼Œ$Nçš„"+weapon->name()+HIC"æ‹›æ‹›å‘½ä¸­ï¼Œ$næµ‘èº«ä¸Šä¸‹è¢«æŠ½å¾—éä½“é³ä¼¤ï¼\n\n"NOR;
      damage=random(100)+me->query("force_factor");
      if(damage<1)damage = 1;
      target->receive_damage("kee", damage*2, me);
@@ -70,17 +70,17 @@ int perform(object me, object target)
      COMBAT_D->report_status(target);
      }
      else{
-          msg = HIC"$nÈ´ĞÄ¾²ÈçË®£¬Ë¿ºÁ²»ÏÔ»ÅÂÒ£¬¼ûÕĞ²ğÕĞ£¬Íß½âÁË$NÕâÎŞÉùµÄ¹¥ÊÆ¡£\n\n"NOR;
+          msg = HIC"$nå´å¿ƒé™å¦‚æ°´ï¼Œä¸æ¯«ä¸æ˜¾æ…Œä¹±ï¼Œè§æ‹›æ‹†æ‹›ï¼Œç“¦è§£äº†$Nè¿™æ— å£°çš„æ”»åŠ¿ã€‚\n\n"NOR;
           message_vision(msg, me, target);
         }
 
 
-          message_vision(HIM"$NÍ»È»ÊÕ×¡ÉíĞÎ£¬»Ø²½¶øÁ¢£¬ÊÕ±ŞÓÚ±³ºó£¬ÎŞÕĞÊ¤ÓĞÕĞ£¬ÎŞĞÎÊ¤ÓĞĞÎ¡£\n"NOR,me);
-          message_vision(HIM"ÕâÒ»ÕĞ¡º¶ÀÃÂå»ÑÔ¡»±ÈµÄÊÇ¾­Ñé£¡\n\n"NOR,me);
+          message_vision(HIM"$Nçªç„¶æ”¶ä½èº«å½¢ï¼Œå›æ­¥è€Œç«‹ï¼Œæ”¶é­äºèƒŒåï¼Œæ— æ‹›èƒœæœ‰æ‹›ï¼Œæ— å½¢èƒœæœ‰å½¢ã€‚\n"NOR,me);
+          message_vision(HIM"è¿™ä¸€æ‹›ã€ç‹¬å¯å¯¤è¨€ã€æ¯”çš„æ˜¯ç»éªŒï¼\n\n"NOR,me);
 	  if(random(mexp)>(int)(texp/2))
-	  {msg = HIC"$n¹ûÈ»ÉÏµ±£¬ÒÔÎª$NÂ¶³öÆÆÕÀ£¬´óÏ²Ö®ÏÂ£¬¼±Ã¦ÉÏÇ°ÏëÇÀ¹¥¡£\n"
- 	  "$NÎ¢Î¢Ò»Ğ¦£¬´ı$n¿¿½ü£¬³¤ĞäÒ»¶¶£¬Ğä¾¡±Ş³ö£¬Ö±Ì½$nµÄĞØ¿Ú¡£\n"
-	  "$nÁ¬±ŞÓ°»¹Ã»¿´µ½£¬¾Í²îµã¶ù±»´©µÄÍ¸ĞÄÁ¹£¡\n\n"NOR;
+	  {msg = HIC"$næœç„¶ä¸Šå½“ï¼Œä»¥ä¸º$Néœ²å‡ºç ´ç»½ï¼Œå¤§å–œä¹‹ä¸‹ï¼Œæ€¥å¿™ä¸Šå‰æƒ³æŠ¢æ”»ã€‚\n"
+ 	  "$Nå¾®å¾®ä¸€ç¬‘ï¼Œå¾…$né è¿‘ï¼Œé•¿è¢–ä¸€æŠ–ï¼Œè¢–å°½é­å‡ºï¼Œç›´æ¢$nçš„èƒ¸å£ã€‚\n"
+	  "$nè¿é­å½±è¿˜æ²¡çœ‹åˆ°ï¼Œå°±å·®ç‚¹å„¿è¢«ç©¿çš„é€å¿ƒå‡‰ï¼\n\n"NOR;
 	  damage=(int)(random((int)(mjianh/2))+me->query("force_factor")*3/2);
 	  if(damage<1)damage = 1;
 	  target->receive_damage("kee", damage*2, me);
@@ -89,7 +89,7 @@ int perform(object me, object target)
           COMBAT_D->report_status(target);
      }
      else{
-          msg = HIC"$n¿´ÆÆÁËÕâÕĞµÄĞéÊµ£¬½«¼Æ¾Í¼Æ£¬¼Ù×°³åÉÏÇ°£¬È´ÔÚ$N³öÕĞµÄÒ»Ë²¼äÌÚ¿Õ¶øÆğ£¬»ØÊÖ¾¹·´¹¥Ò»ÕĞ£¡\n\n"NOR;
+          msg = HIC"$nçœ‹ç ´äº†è¿™æ‹›çš„è™šå®ï¼Œå°†è®¡å°±è®¡ï¼Œå‡è£…å†²ä¸Šå‰ï¼Œå´åœ¨$Nå‡ºæ‹›çš„ä¸€ç¬é—´è…¾ç©ºè€Œèµ·ï¼Œå›æ‰‹ç«Ÿåæ”»ä¸€æ‹›ï¼\n\n"NOR;
           message_vision(msg, me, target);
           COMBAT_D->do_attack(target, me, tweapon);
         }

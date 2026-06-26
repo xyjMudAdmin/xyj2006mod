@@ -6,7 +6,7 @@ object connect()
         err = catch(login_ob = new(LOGIN_OB));
 
         if (err) {
-                write("ÏÖÔÚÓĞÈËÕıÔÚĞŞ¸ÄÊ¹ÓÃÕßÁ¬Ïß²¿·İµÄ³ÌÊ½£¬Çë´ı»áÔÙÀ´¡£\n");
+                write("ç°åœ¨æœ‰äººæ­£åœ¨ä¿®æ”¹ä½¿ç”¨è€…è¿çº¿éƒ¨ä»½çš„ç¨‹å¼ï¼Œè¯·å¾…ä¼šå†æ¥ã€‚\n");
                 write(err);
                 destruct(this_object());
         }
@@ -21,10 +21,10 @@ mixed compile_object(string file)
         else
                 return 0;
 }
-static void crash(string error, object command_giver, object current_object)
+void crash(string error, object command_giver, object current_object)
 {
-        efun::shout("ÏµÍ³ºËĞÄ·¢ÉúÒ»µãĞ¡¹ÊÕÏÁË¡£\n");
-        efun::shout("ÏµÍ³ºËĞÄ¸æËßÄã£ºÒªµ±»úÁË£¬×Ô¼º±£ÖØ°É£¡\n");
+        efun::shout("ç³»ç»Ÿæ ¸å¿ƒå‘ç”Ÿä¸€ç‚¹å°æ•…éšœäº†ã€‚\n");
+        efun::shout("ç³»ç»Ÿæ ¸å¿ƒå‘Šè¯‰ä½ ï¼šè¦å½“æœºäº†ï¼Œè‡ªå·±ä¿é‡å§ï¼\n");
         log_file("static/CRASHES", MUD_NAME + " crashed on: " + ctime(time()) +
                 ", error: " + error + "\n");
         if (command_giver)
@@ -34,7 +34,7 @@ static void crash(string error, object command_giver, object current_object)
                 log_file("static/CRASHES",
                         sprintf( "this_object: %O\n", current_object));
 }
-static string *update_file(string file)
+string *update_file(string file)
 {
         string *list;
         string str;
@@ -85,7 +85,7 @@ void log_error(string file, string message)
         if (name) home = user_path(name);
         else home = LOG_DIR;
 
-        if(this_player(1)) efun::write("±àÒëÊ±¶Î´íÎó£º" + message+"\n");
+        if(this_player(1)) efun::write("ç¼–è¯‘æ—¶æ®µé”™è¯¯ï¼š" + message+"\n");
         
         efun::write_file(home + "log", message);
 }
@@ -115,7 +115,7 @@ void destruct_env_of(object ob)
 {
         if (!interactive(ob))
                 return;
-        tell_object(ob, "ÄãËù´æÔÚµÄ¿Õ¼ä±»»ÙÃğÁË¡£\n");
+        tell_object(ob, "ä½ æ‰€å­˜åœ¨çš„ç©ºé—´è¢«æ¯ç­äº†ã€‚\n");
         ob->move(VOID_OB);
 }
 string make_path_absolute(string file)
@@ -156,14 +156,14 @@ string standard_trace(mapping error, int caught)
 {
     int i, s;
     string res;
-    res = (caught) ? "´íÎóÑ¶Ï¢±»À¹½Ø: " : "";
-    res = sprintf("%s\nÖ´ĞĞÊ±¶Î´íÎó£º%s\n³ÌÊ½£º%s µÚ %i ĞĞ\nÎï¼ş: %s\n",
+    res = (caught) ? "é”™è¯¯è®¯æ¯è¢«æ‹¦æˆª: " : "";
+    res = sprintf("%s\næ‰§è¡Œæ—¶æ®µé”™è¯¯ï¼š%s\nç¨‹å¼ï¼š%s ç¬¬ %i è¡Œ\nç‰©ä»¶: %s\n",
         res, error["error"],
         error["program"], error["line"],
         file_name(error["object"]));
 
     for (i=0, s = sizeof(error["trace"]); i < s; i++) {
-                res = sprintf("%sºô½ĞÀ´×Ô£º%s µÄ %s() µÚ %i ĞĞ£¬Îï¼ş£º %O\n",
+                res = sprintf("%så‘¼å«æ¥è‡ªï¼š%s çš„ %s() ç¬¬ %i è¡Œï¼Œç‰©ä»¶ï¼š %O\n",
                         res,
                         error["trace"][i]["program"],
             error["trace"][i]["function"],
@@ -171,7 +171,7 @@ string standard_trace(mapping error, int caught)
             error["trace"][i]["object"] );
     }
 CHANNEL_D->do_channel(this_object(), "sys",
-               sprintf("%s µÚ %i ĞĞ£¬Îï¼ş£º%s\n        %s",
+               sprintf("%s ç¬¬ %i è¡Œï¼Œç‰©ä»¶ï¼š%s\n        %s",
                (undefinedp(error["program"])?
 	       "(none)":error["program"]), 
 	       error["line"],

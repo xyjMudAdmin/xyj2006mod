@@ -7,10 +7,10 @@ void create(string name)
 id=name;
 if(!restore_object("/data/city/"+name+".o"))
 {
-set_name("无效城市", ({ "city" }));
+set_name("鏃犳晥鍩庡競", ({ "city" }));
 set("no_use",1);
 }else {
-set_name("城市"+name, ({ "city" }));
+set_name("鍩庡競"+name, ({ "city" }));
 set("no_use",0);
 	
 	}

@@ -1,18 +1,18 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("Ìú¼×ÅÛ", ({ "ironrobe" }) );
+        set_name("é“ç”²è¢", ({ "ironrobe" }) );
         set_weight(9000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¼ş");
+                set("unit", "ä»¶");
                 set("material", "iron");
-                set("owner_name","¶À½ÇÙî´óÍõ");
+                set("owner_name","ç‹¬è§’å…•å¤§ç‹");
                      set("owner_id","dujiaosi dawang");
                }
         setup();

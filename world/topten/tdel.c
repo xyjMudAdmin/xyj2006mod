@@ -8,7 +8,7 @@ int main(object me, string arg)
 
 	seteuid(geteuid(me));
 	if (!arg||sscanf(arg,"%s %s",type,player)!=2)
-		return notify_fail("Ö¸Áî¸ñÊ½ : tdel <ÀàĞÍ> <Íæ¼ÒID>\n");
+		return notify_fail("æŒ‡ä»¤æ ¼å¼ : tdel <ç±»å‹> <ç©å®¶ID>\n");
 	switch(type)
 	{
 	case "rich":
@@ -21,16 +21,16 @@ int main(object me, string arg)
 		TOPTEN_D->topten_del(player,type);
 		break;
 	default:
-		return notify_fail("ÏÖÔÚ»¹Ã»ÓĞ"+type+"ÕâÖÖÅÅĞĞ°ñ¡£\n");
+		return notify_fail("ç°åœ¨è¿˜æ²¡æœ‰"+type+"è¿™ç§æ’è¡Œæ¦œã€‚\n");
 	}
-	write("ÒÑ¾­Íê³ÉÉ¾³ı¡£\n");
+	write("å·²ç»å®Œæˆåˆ é™¤ã€‚\n");
 	return 1;
 }
 
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : tdel <ÀàĞÍ> <Íæ¼ÒID>
+æŒ‡ä»¤æ ¼å¼ : tdel <ç±»å‹> <ç©å®¶ID>
 HELP
     );
     return 1;

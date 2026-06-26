@@ -20,51 +20,51 @@ int check_family(string fam);
 
 //this mapping indicates whether this family class is
 //xian or yao.
-mapping family=(["·½´çÉ½ÈýÐÇ¶´":1,
-                 "ÄÏº£ÆÕÍÓÉ½":1,
-                 "½«¾ü¸®":1,
-                 "Îå×¯¹Û":1,
-                 "ÑÖÂÞµØ¸®":0,
-                 "ÔÂ¹¬":0,
-                 "¶«º£Áú¹¬":0,
-         "Áú¹¬":0,
-                 "´óÑ©É½":-1,
-                 "´äÔÆÉ½°Å½¶¶´":-1,
-                 "ÏÝ¿ÕÉ½ÎÞµ×¶´":-1,
-                 "ÂÒÊ¯É½±Ì²¨Ì¶":-1, 
-         "»ðÔÆ¶´":-1,
+mapping family=(["æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž":1,
+                 "å—æµ·æ™®é™€å±±":1,
+                 "å°†å†›åºœ":1,
+                 "äº”åº„è§‚":1,
+                 "é˜Žç½—åœ°åºœ":0,
+                 "æœˆå®«":0,
+                 "ä¸œæµ·é¾™å®«":0,
+         "é¾™å®«":0,
+                 "å¤§é›ªå±±":-1,
+                 "ç¿ äº‘å±±èŠ­è•‰æ´ž":-1,
+                 "é™·ç©ºå±±æ— åº•æ´ž":-1,
+                 "ä¹±çŸ³å±±ç¢§æ³¢æ½­":-1, 
+         "ç«äº‘æ´ž":-1,
 ]);
 
 string *guard_msg = ({
-    CYN "$N×¢ÊÓ×Å$nµÄÐÐ¶¯£¬ÆóÍ¼Ñ°ÕÒ»ú»á³öÊÖ¡£\n" NOR,
-    CYN "$NÕý¶¢×Å$nµÄÒ»¾ÙÒ»¶¯£¬ËæÊ±×¼±¸·¢¶¯¹¥ÊÆ¡£\n" NOR,
-    CYN "$N»º»ºµØÒÆ¶¯½Å²½£¬ÏëÒªÕÒ³ö$nµÄÆÆÕÀ¡£\n" NOR,
-    CYN "$NÄ¿²»×ª¾¦µØ¶¢×Å$nµÄ¶¯×÷£¬Ñ°ÕÒ½ø¹¥µÄ×î¼ÑÊ±»ú¡£\n" NOR,
-    CYN "$NÂýÂýµØÒÆ¶¯×Å½Å²½£¬ËÅ»ú³öÊÖ¡£\n" NOR,
+    CYN "$Næ³¨è§†ç€$nçš„è¡ŒåŠ¨ï¼Œä¼å›¾å¯»æ‰¾æœºä¼šå‡ºæ‰‹ã€‚\n" NOR,
+    CYN "$Næ­£ç›¯ç€$nçš„ä¸€ä¸¾ä¸€åŠ¨ï¼Œéšæ—¶å‡†å¤‡å‘åŠ¨æ”»åŠ¿ã€‚\n" NOR,
+    CYN "$Nç¼“ç¼“åœ°ç§»åŠ¨è„šæ­¥ï¼Œæƒ³è¦æ‰¾å‡º$nçš„ç ´ç»½ã€‚\n" NOR,
+    CYN "$Nç›®ä¸è½¬ç›åœ°ç›¯ç€$nçš„åŠ¨ä½œï¼Œå¯»æ‰¾è¿›æ”»çš„æœ€ä½³æ—¶æœºã€‚\n" NOR,
+    CYN "$Næ…¢æ…¢åœ°ç§»åŠ¨ç€è„šæ­¥ï¼Œä¼ºæœºå‡ºæ‰‹ã€‚\n" NOR,
 });
 
 string *catch_hunt_msg = ({
-    HIW "$NºÍ$n³ðÈËÏà¼û·ÝÍâÑÛºì£¬Á¢¿Ì´òÁËÆðÀ´£¡\n" NOR,
-    HIW "$N¶Ô×Å$n´óºÈ£º¡¸¿É¶ñ£¬ÓÖÊÇÄã£¡¡¹\n" NOR,
-    HIW "$NºÍ$nÒ»ÅöÃæ£¬¶þ»°²»Ëµ¾Í´òÁËÆðÀ´£¡\n" NOR,
-    HIW "$NÒ»ÑÛÆ³¼û$n£¬¡¸ºß¡¹µÄÒ»Éù³åÁË¹ýÀ´£¡\n" NOR,
-    HIW "$NÒ»¼ûµ½$n£¬ã¶ÁËÒ»ã¶£¬´ó½Ð£º¡¸ÎÒÔ×ÁËÄã£¡¡¹\n" NOR,
-    HIW "$NºÈµÀ£º¡¸$n£¬ÎÒÃÇµÄÕÊ»¹Ã»ËãÍê£¬¿´ÕÐ£¡¡¹\n" NOR,
-    HIW "$NºÈµÀ£º¡¸$n£¬¿´ÕÐ£¡¡¹\n" NOR,});
+    HIW "$Nå’Œ$nä»‡äººç›¸è§ä»½å¤–çœ¼çº¢ï¼Œç«‹åˆ»æ‰“äº†èµ·æ¥ï¼\n" NOR,
+    HIW "$Nå¯¹ç€$nå¤§å–ï¼šã€Œå¯æ¶ï¼Œåˆæ˜¯ä½ ï¼ã€\n" NOR,
+    HIW "$Nå’Œ$nä¸€ç¢°é¢ï¼ŒäºŒè¯ä¸è¯´å°±æ‰“äº†èµ·æ¥ï¼\n" NOR,
+    HIW "$Nä¸€çœ¼çž¥è§$nï¼Œã€Œå“¼ã€çš„ä¸€å£°å†²äº†è¿‡æ¥ï¼\n" NOR,
+    HIW "$Nä¸€è§åˆ°$nï¼Œæ„£äº†ä¸€æ„£ï¼Œå¤§å«ï¼šã€Œæˆ‘å®°äº†ä½ ï¼ã€\n" NOR,
+    HIW "$Nå–é“ï¼šã€Œ$nï¼Œæˆ‘ä»¬çš„å¸è¿˜æ²¡ç®—å®Œï¼Œçœ‹æ‹›ï¼ã€\n" NOR,
+    HIW "$Nå–é“ï¼šã€Œ$nï¼Œçœ‹æ‹›ï¼ã€\n" NOR,});
 
 string *winner_msg = ({
-    CYN "\n$N¹þ¹þ´óÐ¦£¬ËµµÀ£º³ÐÈÃÁË£¡\n\n" NOR,
-    CYN "\n$NË«ÊÖÒ»¹°£¬Ð¦×ÅËµµÀ£º³ÐÈÃ£¡\n\n" NOR,
-    CYN "\n$NÊ¤ÁËÕâÕÐ£¬ÏòºóÔ¾¿ªÈý³ß£¬Ð¦µÀ£º³ÐÈÃ£¡\n\n" NOR,
-    CYN "\n$nÁ³É«Î¢±ä£¬ËµµÀ£ºÅå·þ£¬Åå·þ£¡\n\n" NOR,
-    CYN "\n$nÏòºóÍËÁË¼¸²½£¬ËµµÀ£ºÕâ³¡±ÈÊÔËãÎÒÊäÁË£¬Åå·þ£¬Åå·þ£¡\n\n" NOR,
-    CYN "\n$nÏòºóÒ»×Ý£¬¹ªÉí×öÒ¾ËµµÀ£º¸óÏÂÎäÒÕ²»·²£¬¹ûÈ»¸ßÃ÷£¡\n\n" NOR,
+    CYN "\n$Nå“ˆå“ˆå¤§ç¬‘ï¼Œè¯´é“ï¼šæ‰¿è®©äº†ï¼\n\n" NOR,
+    CYN "\n$NåŒæ‰‹ä¸€æ‹±ï¼Œç¬‘ç€è¯´é“ï¼šæ‰¿è®©ï¼\n\n" NOR,
+    CYN "\n$Nèƒœäº†è¿™æ‹›ï¼Œå‘åŽè·ƒå¼€ä¸‰å°ºï¼Œç¬‘é“ï¼šæ‰¿è®©ï¼\n\n" NOR,
+    CYN "\n$nè„¸è‰²å¾®å˜ï¼Œè¯´é“ï¼šä½©æœï¼Œä½©æœï¼\n\n" NOR,
+    CYN "\n$nå‘åŽé€€äº†å‡ æ­¥ï¼Œè¯´é“ï¼šè¿™åœºæ¯”è¯•ç®—æˆ‘è¾“äº†ï¼Œä½©æœï¼Œä½©æœï¼\n\n" NOR,
+    CYN "\n$nå‘åŽä¸€çºµï¼Œèº¬èº«åšæ–è¯´é“ï¼šé˜ä¸‹æ­¦è‰ºä¸å‡¡ï¼Œæžœç„¶é«˜æ˜Žï¼\n\n" NOR,
 });
 
 void create()
 {
     seteuid(getuid());
-    set("name", "Õ½¶·¾«Áé");
+    set("name", "æˆ˜æ–—ç²¾çµ");
     set("id", "combatd");
 }
 
@@ -72,144 +72,144 @@ string damage_msg(int damage, string type)
 {
     string str;
 
-//  return "Ôì³É " + damage + " µã" + type + "¡£\n";
+//  return "é€ æˆ " + damage + " ç‚¹" + type + "ã€‚\n";
 
-    if( damage == 0 ) return "½á¹ûÃ»ÓÐÔì³ÉÈÎºÎÉËº¦¡£\n";
+    if( damage == 0 ) return "ç»“æžœæ²¡æœ‰é€ æˆä»»ä½•ä¼¤å®³ã€‚\n";
 
     switch( type ) {
-    case "²ÁÉË":
-    case "×¥ÉË":
-    case "¸îÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÇáÇáµØ»®ÆÆ$pµÄÆ¤Èâ¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$p$l»®³öÒ»µÀÏ¸³¤µÄÑªºÛ¡£\n";
-        else if( damage < 40 ) return "½á¹û¡¸àÍ¡¹µØÒ»Éù»®³öÒ»µÀÉË¿Ú£¡\n";
-        else if( damage < 80 ) return "½á¹û¡¸àÍ¡¹µØÒ»Éù»®³öÒ»µÀÑªÁÜÁÜµÄÉË¿Ú£¡\n";
-        else if( damage < 160 ) return "½á¹û¡¸àÍ¡¹µØÒ»Éù»®³öÒ»µÀÓÖ³¤ÓÖÉîµÄÉË¿Ú£¬½¦µÃ$NÂúÁ³ÏÊÑª£¡\n";
-        else return "½á¹ûÖ»Ìý¼û$nÒ»Éù²Òº¿£¬$pµÄ$l±»»®³öÒ»µÀÉî¼°¼û¹ÇµÄ¿ÉÅÂÉË¿Ú£¡\n";
+    case "æ“¦ä¼¤":
+    case "æŠ“ä¼¤":
+    case "å‰²ä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯è½»è½»åœ°åˆ’ç ´$pçš„çš®è‚‰ã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$p$låˆ’å‡ºä¸€é“ç»†é•¿çš„è¡€ç—•ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœã€Œå—¤ã€åœ°ä¸€å£°åˆ’å‡ºä¸€é“ä¼¤å£ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœã€Œå—¤ã€åœ°ä¸€å£°åˆ’å‡ºä¸€é“è¡€æ·‹æ·‹çš„ä¼¤å£ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœã€Œå—¤ã€åœ°ä¸€å£°åˆ’å‡ºä¸€é“åˆé•¿åˆæ·±çš„ä¼¤å£ï¼Œæº…å¾—$Næ»¡è„¸é²œè¡€ï¼\n";
+        else return "ç»“æžœåªå¬è§$nä¸€å£°æƒ¨åšŽï¼Œ$pçš„$lè¢«åˆ’å‡ºä¸€é“æ·±åŠè§éª¨çš„å¯æ€•ä¼¤å£ï¼\n";
         break;
-    case "¿³ÉË":
-    case "ÅüÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÔÚ$nµÄÆ¤ÈâÉÏÅöÁËÅö£¬¸úÎÃ×Ó¶£²î²»¶à¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$n$l¿³³öÒ»µÀÏ¸³¤µÄÑªºÛ¡£\n";
-        else if( damage < 40 ) return "½á¹û¡¸àÛàÍ¡¹Ò»ÉùÅü³öÒ»µÀÑªÁÜÁÜµÄÉË¿Ú£¡\n";
-        else if( damage < 80 ) return "½á¹ûÖ»Ìý¡¸àÛ¡¹µØÒ»Éù£¬$nµÄ$l±»ÅüµÃÑªÈçÈªÓ¿£¬Í´µÃ$pÒ§ÑÀÇÐ³Ý£¡\n";
-        else if( damage < 160 ) return "½á¹û¡¸àÛ¡¹µØÒ»Éù¿³³öÒ»µÀÓÖ³¤ÓÖÉîµÄÉË¿Ú£¬½¦µÃ$NÂúÁ³ÏÊÑª£¡\n";
-        else return "½á¹ûÖ»Ìý¼û$nÒ»Éù²Òº¿£¬$pµÄ$l±»Åü¿ªÒ»µÀÉî¼°¼û¹ÇµÄ¿ÉÅÂÉË¿Ú£¡\n";
+    case "ç ä¼¤":
+    case "åŠˆä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯åœ¨$nçš„çš®è‚‰ä¸Šç¢°äº†ç¢°ï¼Œè·ŸèšŠå­å®å·®ä¸å¤šã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$n$lç å‡ºä¸€é“ç»†é•¿çš„è¡€ç—•ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœã€Œå™—å—¤ã€ä¸€å£°åŠˆå‡ºä¸€é“è¡€æ·‹æ·‹çš„ä¼¤å£ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœåªå¬ã€Œå™—ã€åœ°ä¸€å£°ï¼Œ$nçš„$lè¢«åŠˆå¾—è¡€å¦‚æ³‰æ¶Œï¼Œç—›å¾—$på’¬ç‰™åˆ‡é½¿ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœã€Œå™—ã€åœ°ä¸€å£°ç å‡ºä¸€é“åˆé•¿åˆæ·±çš„ä¼¤å£ï¼Œæº…å¾—$Næ»¡è„¸é²œè¡€ï¼\n";
+        else return "ç»“æžœåªå¬è§$nä¸€å£°æƒ¨åšŽï¼Œ$pçš„$lè¢«åŠˆå¼€ä¸€é“æ·±åŠè§éª¨çš„å¯æ€•ä¼¤å£ï¼\n";
         break;
-    case "Ç¹ÉË":
-    case "´ÌÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÇáÇáµØ´ÌÆÆ$pµÄÆ¤Èâ¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$p$l´Ì³öÒ»¸ö´´¿Ú¡£\n";
-        else if( damage < 40 ) return "½á¹û¡¸àÛ¡¹µØÒ»Éù´ÌÈëÁË$n$l´çÐí£¡\n";
-        else if( damage < 80 ) return "½á¹û¡¸àÛ¡¹µØÒ»Éù´Ì½ø$nµÄ$l£¬Ê¹$p²»ÓÉ×ÔÖ÷µØÍËÁË²½£¡\n";
-        else if( damage < 160 ) return "½á¹û¡¸àÛàÍ¡¹µØÒ»Éù£¬$wÒÑÔÚ$p$l´Ì³öÒ»¸öÑªÈâÄ£ºýµÄÑª¿ßÁþ£¡\n";
-        else return "½á¹ûÖ»Ìý¼û$nÒ»Éù²Òº¿£¬$wÒÑÔÚ$pµÄ$l¶Ô´©¶ø³ö£¬ÏÊÑª½¦µÃÂúµØ£¡\n";
+    case "æžªä¼¤":
+    case "åˆºä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯è½»è½»åœ°åˆºç ´$pçš„çš®è‚‰ã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$p$låˆºå‡ºä¸€ä¸ªåˆ›å£ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœã€Œå™—ã€åœ°ä¸€å£°åˆºå…¥äº†$n$lå¯¸è®¸ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœã€Œå™—ã€åœ°ä¸€å£°åˆºè¿›$nçš„$lï¼Œä½¿$pä¸ç”±è‡ªä¸»åœ°é€€äº†æ­¥ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœã€Œå™—å—¤ã€åœ°ä¸€å£°ï¼Œ$wå·²åœ¨$p$låˆºå‡ºä¸€ä¸ªè¡€è‚‰æ¨¡ç³Šçš„è¡€çªŸçª¿ï¼\n";
+        else return "ç»“æžœåªå¬è§$nä¸€å£°æƒ¨åšŽï¼Œ$wå·²åœ¨$pçš„$lå¯¹ç©¿è€Œå‡ºï¼Œé²œè¡€æº…å¾—æ»¡åœ°ï¼\n";
         break;
-    case "ÖþÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÇáÇáµØÒ»´¥£¬ÔÚ$nµÄÆ¤·ôÉÏÁôÏÂÒ»µã°×ºÛ¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$pµÄ$lÁôÏÂ¼¸µÀÑªºÛ¡£\n";
-        else if( damage < 40 ) return "½á¹ûÒ»ÏÂ×ÓÖþÖÐ£¬$nµÄ$l¶ÙÊ±³öÏÖ¼¸¸öÑª¿×£¡\n";
-        else if( damage < 80 ) return "½á¹ûÒ»ÏÂ×ÓÖþÖÐ£¬$nÁ¢¿ÌÑªÁ÷Èç×¢£¡\n";
-        else if( damage < 120 ) return "½á¹û¡¸ßê¡¹µØÒ»Éù£¬$n¶ÙÊ±ÏÊÑª·É½¦£¡\n";
-        else if( damage < 160 ) return "½á¹ûÕâÒ»ÏÂ¡¸ßê¡¹µØÒ»Éù£¬$n±»ÖþµÃ»ëÉíÊÇÑª£¡\n";
-        else return "½á¹û¡¸ßê¡¹ÖØÖØµØÔÒÖÐ£¬$n±»ÖþµÃÇ§´¯°×¿×£¬ÑªÈâËÄ´¦ºá·É£¡\n";
+    case "ç­‘ä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯è½»è½»åœ°ä¸€è§¦ï¼Œåœ¨$nçš„çš®è‚¤ä¸Šç•™ä¸‹ä¸€ç‚¹ç™½ç—•ã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$pçš„$lç•™ä¸‹å‡ é“è¡€ç—•ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœä¸€ä¸‹å­ç­‘ä¸­ï¼Œ$nçš„$lé¡¿æ—¶å‡ºçŽ°å‡ ä¸ªè¡€å­”ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœä¸€ä¸‹å­ç­‘ä¸­ï¼Œ$nç«‹åˆ»è¡€æµå¦‚æ³¨ï¼\n";
+        else if( damage < 120 ) return "ç»“æžœã€Œå“§ã€åœ°ä¸€å£°ï¼Œ$né¡¿æ—¶é²œè¡€é£žæº…ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœè¿™ä¸€ä¸‹ã€Œå“§ã€åœ°ä¸€å£°ï¼Œ$nè¢«ç­‘å¾—æµ‘èº«æ˜¯è¡€ï¼\n";
+        else return "ç»“æžœã€Œå“§ã€é‡é‡åœ°ç ¸ä¸­ï¼Œ$nè¢«ç­‘å¾—åƒç–®ç™½å­”ï¼Œè¡€è‚‰å››å¤„æ¨ªé£žï¼\n";
         break;
-    case "ÕÆÉË":
-    case "È­ÉË":
-    case "ðöÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÇáÇáµØÅöµ½£¬±ÈÅÄ²ÔÓ¬ÉÔÎ¢ÖØÁËµã¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$pµÄ$lÔì³ÉÒ»´¦ðöÇà¡£\n";
-        else if( damage < 40 ) return "½á¹ûÒ»»÷ÃüÖÐ£¬$nµÄ$lµÇÊ±Ö×ÁËÒ»¿éÀÏ¸ß£¡\n";
-        else if( damage < 80 ) return "½á¹ûÒ»»÷ÃüÖÐ£¬$nÃÆºßÁËÒ»ÉùÏÔÈ»³ÔÁË²»Ð¡µÄ¿÷£¡\n";
-        else if( damage < 120 ) return "½á¹û¡¸Åé¡¹µØÒ»Éù£¬$nÍËÁËÁ½²½£¡\n";
-        else if( damage < 160 ) return "½á¹ûÕâÒ»ÏÂ¡¸Åé¡¹µØÒ»Éù´òµÃ$nÁ¬ÍËÁËºÃ¼¸²½£¬²îÒ»µãË¤µ¹£¡\n";
-        else if( damage < 240 ) return "½á¹ûÖØÖØµØ»÷ÖÐ£¬$n¡¸ÍÛ¡¹µØÒ»ÉùÍÂ³öÒ»¿ÚÏÊÑª£¡\n";
-        else return "½á¹ûÖ»Ìý¼û¡¸Åé¡¹µØÒ»Éù¾ÞÏì£¬$nÏñÒ»À¦µ¾²Ý°ã·ÉÁË³öÈ¥£¡\n";
+    case "æŽŒä¼¤":
+    case "æ‹³ä¼¤":
+    case "ç˜€ä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯è½»è½»åœ°ç¢°åˆ°ï¼Œæ¯”æ‹è‹è‡ç¨å¾®é‡äº†ç‚¹ã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$pçš„$lé€ æˆä¸€å¤„ç˜€é’ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœä¸€å‡»å‘½ä¸­ï¼Œ$nçš„$lç™»æ—¶è‚¿äº†ä¸€å—è€é«˜ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœä¸€å‡»å‘½ä¸­ï¼Œ$né—·å“¼äº†ä¸€å£°æ˜¾ç„¶åƒäº†ä¸å°çš„äºï¼\n";
+        else if( damage < 120 ) return "ç»“æžœã€Œç °ã€åœ°ä¸€å£°ï¼Œ$né€€äº†ä¸¤æ­¥ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœè¿™ä¸€ä¸‹ã€Œç °ã€åœ°ä¸€å£°æ‰“å¾—$nè¿žé€€äº†å¥½å‡ æ­¥ï¼Œå·®ä¸€ç‚¹æ‘”å€’ï¼\n";
+        else if( damage < 240 ) return "ç»“æžœé‡é‡åœ°å‡»ä¸­ï¼Œ$nã€Œå“‡ã€åœ°ä¸€å£°åå‡ºä¸€å£é²œè¡€ï¼\n";
+        else return "ç»“æžœåªå¬è§ã€Œç °ã€åœ°ä¸€å£°å·¨å“ï¼Œ$nåƒä¸€æ†ç¨»è‰èˆ¬é£žäº†å‡ºåŽ»ï¼\n";
         break;
-    case "×²ÉË":
-    case "ÔÒÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÇáÇáµØÅöµ½£¬µÈÓÚ¸ø$nÉ¦ÁËÒ»ÏÂÑ÷¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$pµÄ$lÔÒ³öÒ»¸öÐ¡ëû°ü¡£\n";
-        else if( damage < 40 ) return "½á¹ûÔÒ¸öÕý×Å£¬$nµÄ$lµÇÊ±Ö×ÁËÒ»¿éÀÏ¸ß£¡\n";
-        else if( damage < 80 ) return "½á¹ûÔÒ¸öÕý×Å£¬$nÃÆºßÒ»ÉùÏÔÈ»³ÔÁË²»Ð¡µÄ¿÷£¡\n";
-        else if( damage < 120 ) return "½á¹û¡¸Åé¡¹µØÒ»Éù£¬$nÌÛµÃÁ¬Ñü¶¼ÍäÁË£¡\n";
-        else if( damage < 160 ) return "½á¹ûÕâÒ»ÏÂ¡¸ºä¡¹µØÒ»ÉùÔÒµÃ$nÑÛÃ°½ðÐÇ£¬²îÒ»µãË¤µ¹£¡\n";
-        else if( damage < 240 ) return "½á¹ûÖØÖØµØÔÒÖÐ£¬$nÑÛÇ°Ò»ºÚ£¬¡¸ÍÛ¡¹µØÒ»ÉùÍÂ³öÒ»¿ÚÏÊÑª£¡\n";
-        else return "½á¹ûÖ»Ìý¼û¡¸ºä¡¹µØÒ»Éù¾ÞÏì£¬$n±»ÔÒµÃÑªÈâÄ£ºý£¬²Ò²»ÈÌ¶Ã£¡\n";
+    case "æ’žä¼¤":
+    case "ç ¸ä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯è½»è½»åœ°ç¢°åˆ°ï¼Œç­‰äºŽç»™$næ”äº†ä¸€ä¸‹ç—’ã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$pçš„$lç ¸å‡ºä¸€ä¸ªå°è‡ŒåŒ…ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœç ¸ä¸ªæ­£ç€ï¼Œ$nçš„$lç™»æ—¶è‚¿äº†ä¸€å—è€é«˜ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœç ¸ä¸ªæ­£ç€ï¼Œ$né—·å“¼ä¸€å£°æ˜¾ç„¶åƒäº†ä¸å°çš„äºï¼\n";
+        else if( damage < 120 ) return "ç»“æžœã€Œç °ã€åœ°ä¸€å£°ï¼Œ$nç–¼å¾—è¿žè…°éƒ½å¼¯äº†ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœè¿™ä¸€ä¸‹ã€Œè½°ã€åœ°ä¸€å£°ç ¸å¾—$nçœ¼å†’é‡‘æ˜Ÿï¼Œå·®ä¸€ç‚¹æ‘”å€’ï¼\n";
+        else if( damage < 240 ) return "ç»“æžœé‡é‡åœ°ç ¸ä¸­ï¼Œ$nçœ¼å‰ä¸€é»‘ï¼Œã€Œå“‡ã€åœ°ä¸€å£°åå‡ºä¸€å£é²œè¡€ï¼\n";
+        else return "ç»“æžœåªå¬è§ã€Œè½°ã€åœ°ä¸€å£°å·¨å“ï¼Œ$nè¢«ç ¸å¾—è¡€è‚‰æ¨¡ç³Šï¼Œæƒ¨ä¸å¿ç¹ï¼\n";
         break;
-    case "ÕðÉË":
-    case "ÄÚÉË":
-        if( damage < 20 ) return "½á¹ûÔÚ$nÉíÉÏÒ»´¥¼´ÊÅ£¬µÈÓÚ¸ø$nÉ¦ÁËÒ»ÏÂÑ÷¡£\n";
-        else if( damage < 40 ) return "½á¹û$n»ÎÁËÒ»»Î£¬³ÔÁËµãÐ¡¿÷¡£\n";
-        else if( damage < 80 ) return "½á¹û$nÆøÏ¢Ò»ÖÏ£¬ÏÔÈ»ÓÐµãºôÎü²»³©£¡\n";
-        else if( damage < 120 ) return "½á¹û$nÌåÄÚÒ»Õó¾çÍ´£¬¿´ÆðÀ´ÄÚÉË²»Çá£¡\n";
-        else if( damage < 160 ) return "½á¹û¡¸ÎË¡¹µØÒ»Éù$nÖ»¾õµÃÑÛÇ°Ò»ºÚ£¬Ë«¶úºäÃù²»Ö¹£¡\n";
-        else return "½á¹ûÖ»Ìý¼û¡¸ÎË¡¹µØÒ»Éù¾ÞÏì£¬$n¡¸ÍÛ¡¹µØÒ»ÉùÍÂ³öÒ»¿ÚÏÊÑª£¬ÎåÔàÁù¸­¶¼´íÁËÎ»£¡\n";
+    case "éœ‡ä¼¤":
+    case "å†…ä¼¤":
+        if( damage < 20 ) return "ç»“æžœåœ¨$nèº«ä¸Šä¸€è§¦å³é€ï¼Œç­‰äºŽç»™$næ”äº†ä¸€ä¸‹ç—’ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœ$næ™ƒäº†ä¸€æ™ƒï¼Œåƒäº†ç‚¹å°äºã€‚\n";
+        else if( damage < 80 ) return "ç»“æžœ$næ°”æ¯ä¸€çª’ï¼Œæ˜¾ç„¶æœ‰ç‚¹å‘¼å¸ä¸ç•…ï¼\n";
+        else if( damage < 120 ) return "ç»“æžœ$nä½“å†…ä¸€é˜µå‰§ç—›ï¼Œçœ‹èµ·æ¥å†…ä¼¤ä¸è½»ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœã€Œå—¡ã€åœ°ä¸€å£°$nåªè§‰å¾—çœ¼å‰ä¸€é»‘ï¼ŒåŒè€³è½°é¸£ä¸æ­¢ï¼\n";
+        else return "ç»“æžœåªå¬è§ã€Œå—¡ã€åœ°ä¸€å£°å·¨å“ï¼Œ$nã€Œå“‡ã€åœ°ä¸€å£°åå‡ºä¸€å£é²œè¡€ï¼Œäº”è„å…­è…‘éƒ½é”™äº†ä½ï¼\n";
         break;
-        case "±ÞÉË":
-        case "³éÉË":
-        if( damage < 10 ) return "½á¹ûÖ»ÊÇÔÚ$nµÄÆ¤ÈâÉÏÅöÁËÅö£¬¸úÎÃ×Ó¶£²î²»¶à¡£\n";
-        else if( damage < 20 ) return "½á¹ûÔÚ$n$l³é³öÒ»µÀÇáÎ¢µÄ×ÏºÛ¡£\n";
-        else if( damage < 40 ) return "½á¹û¡¸Å¾¡¹µØÒ»ÉùÔÚ$n$l³é³öÒ»µÀ³¤³¤µÄÑªºÛ£¡\n";
-        else if( damage < 80 ) return "½á¹ûÖ»Ìý¡¸Å¾¡¹µØÒ»Éù£¬$nµÄ$l±»³éµÃÆ¤¿ªÈâÕÀ£¬Í´µÃ$pÒ§ÑÀÇÐ³Ý£¡\n";
-        else if( damage < 160 ) return "½á¹û¡¸Å¾¡¹µØÒ»Éù±¬Ïì£¡ÕâÒ»ÏÂºÃÀ÷º¦£¬Ö»³éµÃ$nÆ¤¿ªÈâÕÀ£¬Ñª»¨·É½¦£¡\n";
-        else return "½á¹ûÖ»Ìý¼û$nÒ»Éù²Òº¿£¬$wÖØÖØµØ³éÉÏÁË$pµÄ$l£¬$n¶ÙÊ±ÑªÈâºá·É£¬Ê®Ãü¶ÏÁË¾ÅÌõ£¡\n";
+        case "éž­ä¼¤":
+        case "æŠ½ä¼¤":
+        if( damage < 10 ) return "ç»“æžœåªæ˜¯åœ¨$nçš„çš®è‚‰ä¸Šç¢°äº†ç¢°ï¼Œè·ŸèšŠå­å®å·®ä¸å¤šã€‚\n";
+        else if( damage < 20 ) return "ç»“æžœåœ¨$n$læŠ½å‡ºä¸€é“è½»å¾®çš„ç´«ç—•ã€‚\n";
+        else if( damage < 40 ) return "ç»“æžœã€Œå•ªã€åœ°ä¸€å£°åœ¨$n$læŠ½å‡ºä¸€é“é•¿é•¿çš„è¡€ç—•ï¼\n";
+        else if( damage < 80 ) return "ç»“æžœåªå¬ã€Œå•ªã€åœ°ä¸€å£°ï¼Œ$nçš„$lè¢«æŠ½å¾—çš®å¼€è‚‰ç»½ï¼Œç—›å¾—$på’¬ç‰™åˆ‡é½¿ï¼\n";
+        else if( damage < 160 ) return "ç»“æžœã€Œå•ªã€åœ°ä¸€å£°çˆ†å“ï¼è¿™ä¸€ä¸‹å¥½åŽ‰å®³ï¼ŒåªæŠ½å¾—$nçš®å¼€è‚‰ç»½ï¼Œè¡€èŠ±é£žæº…ï¼\n";
+        else return "ç»“æžœåªå¬è§$nä¸€å£°æƒ¨åšŽï¼Œ$wé‡é‡åœ°æŠ½ä¸Šäº†$pçš„$lï¼Œ$né¡¿æ—¶è¡€è‚‰æ¨ªé£žï¼Œåå‘½æ–­äº†ä¹æ¡ï¼\n";
         break;
     default:
-        if( !type ) type = "ÉËº¦";
-        if( damage < 10 ) str =  "½á¹ûÖ»ÊÇÃãÇ¿Ôì³ÉÒ»´¦ÇáÎ¢";
-        else if( damage < 20 ) str = "½á¹ûÔì³ÉÇáÎ¢µÄ";
-        else if( damage < 30 ) str = "½á¹ûÔì³ÉÒ»´¦";
-        else if( damage < 50 ) str = "½á¹ûÔì³ÉÒ»´¦ÑÏÖØ";
-        else if( damage < 80 ) str = "½á¹ûÔì³ÉÆÄÎªÑÏÖØµÄ";
-        else if( damage < 120 ) str = "½á¹ûÔì³ÉÏàµ±ÑÏÖØµÄ";
-        else if( damage < 170 ) str = "½á¹ûÔì³ÉÊ®·ÖÑÏÖØµÄ";
-        else if( damage < 230 ) str = "½á¹ûÔì³É¼«ÆäÑÏÖØµÄ";
-        else str =  "½á¹ûÔì³É·Ç³£¿ÉÅÂµÄÑÏÖØ";
-        return str + type + "£¡\n";
+        if( !type ) type = "ä¼¤å®³";
+        if( damage < 10 ) str =  "ç»“æžœåªæ˜¯å‹‰å¼ºé€ æˆä¸€å¤„è½»å¾®";
+        else if( damage < 20 ) str = "ç»“æžœé€ æˆè½»å¾®çš„";
+        else if( damage < 30 ) str = "ç»“æžœé€ æˆä¸€å¤„";
+        else if( damage < 50 ) str = "ç»“æžœé€ æˆä¸€å¤„ä¸¥é‡";
+        else if( damage < 80 ) str = "ç»“æžœé€ æˆé¢‡ä¸ºä¸¥é‡çš„";
+        else if( damage < 120 ) str = "ç»“æžœé€ æˆç›¸å½“ä¸¥é‡çš„";
+        else if( damage < 170 ) str = "ç»“æžœé€ æˆååˆ†ä¸¥é‡çš„";
+        else if( damage < 230 ) str = "ç»“æžœé€ æˆæžå…¶ä¸¥é‡çš„";
+        else str =  "ç»“æžœé€ æˆéžå¸¸å¯æ€•çš„ä¸¥é‡";
+        return str + type + "ï¼\n";
     }
 }
 
 string eff_status_msg(int ratio)
 {
-    if( ratio==100 ) return HIG "¿´ÆðÀ´ÆøÑª³äÓ¯£¬²¢Ã»ÓÐÊÜÉË¡£" NOR;
-    if( ratio > 95 ) return HIG "ËÆºõÊÜÁËµãÇáÉË£¬²»¹ý¹â´ÓÍâ±í¿´²»´ó³öÀ´¡£" NOR;
-    if( ratio > 90 ) return HIY "¿´ÆðÀ´¿ÉÄÜÊÜÁËµãÇáÉË¡£" NOR;
-    if( ratio > 80 ) return HIY "ÊÜÁË¼¸´¦ÉË£¬²»¹ýËÆºõ²¢²»°­ÊÂ¡£" NOR;
-    if( ratio > 60 ) return HIY "ÊÜÉË²»Çá£¬¿´ÆðÀ´×´¿ö²¢²»Ì«ºÃ¡£" NOR;
-    if( ratio > 40 ) return HIR "ÆøÏ¢´ÖÖØ£¬¶¯×÷¿ªÊ¼É¢ÂÒ£¬¿´À´ËùÊÜµÄÉË×ÅÊµ²»Çá¡£" NOR;
-    if( ratio > 30 ) return HIR "ÒÑ¾­ÉËºÛÀÛÀÛ£¬ÕýÔÚÃãÁ¦Ö§³Å×Å²»µ¹ÏÂÈ¥¡£" NOR;
-    if( ratio > 20 ) return HIR "ÊÜÁËÏàµ±ÖØµÄÉË£¬Ö»ÅÂ»áÓÐÉúÃüÎ£ÏÕ¡£" NOR;
-    if( ratio > 10 ) return RED "ÉËÖØÖ®ÏÂÒÑ¾­ÄÑÒÔÖ§³Å£¬ÑÛ¿´¾ÍÒªµ¹ÔÚµØÉÏ¡£" NOR;
-    if( ratio > 5  ) return RED "ÊÜÉË¹ýÖØ£¬ÒÑ¾­ÑÙÑÙÒ»Ï¢£¬ÃüÔÚµ©Ï¦ÁË¡£" NOR;
-    return RED "ÊÜÉË¹ýÖØ£¬ÒÑ¾­ÓÐÈç·çÖÐ²ÐÖò£¬ËæÊ±¶¼¿ÉÄÜ¶ÏÆø¡£" NOR;
+    if( ratio==100 ) return HIG "çœ‹èµ·æ¥æ°”è¡€å……ç›ˆï¼Œå¹¶æ²¡æœ‰å—ä¼¤ã€‚" NOR;
+    if( ratio > 95 ) return HIG "ä¼¼ä¹Žå—äº†ç‚¹è½»ä¼¤ï¼Œä¸è¿‡å…‰ä»Žå¤–è¡¨çœ‹ä¸å¤§å‡ºæ¥ã€‚" NOR;
+    if( ratio > 90 ) return HIY "çœ‹èµ·æ¥å¯èƒ½å—äº†ç‚¹è½»ä¼¤ã€‚" NOR;
+    if( ratio > 80 ) return HIY "å—äº†å‡ å¤„ä¼¤ï¼Œä¸è¿‡ä¼¼ä¹Žå¹¶ä¸ç¢äº‹ã€‚" NOR;
+    if( ratio > 60 ) return HIY "å—ä¼¤ä¸è½»ï¼Œçœ‹èµ·æ¥çŠ¶å†µå¹¶ä¸å¤ªå¥½ã€‚" NOR;
+    if( ratio > 40 ) return HIR "æ°”æ¯ç²—é‡ï¼ŒåŠ¨ä½œå¼€å§‹æ•£ä¹±ï¼Œçœ‹æ¥æ‰€å—çš„ä¼¤ç€å®žä¸è½»ã€‚" NOR;
+    if( ratio > 30 ) return HIR "å·²ç»ä¼¤ç—•ç´¯ç´¯ï¼Œæ­£åœ¨å‹‰åŠ›æ”¯æ’‘ç€ä¸å€’ä¸‹åŽ»ã€‚" NOR;
+    if( ratio > 20 ) return HIR "å—äº†ç›¸å½“é‡çš„ä¼¤ï¼Œåªæ€•ä¼šæœ‰ç”Ÿå‘½å±é™©ã€‚" NOR;
+    if( ratio > 10 ) return RED "ä¼¤é‡ä¹‹ä¸‹å·²ç»éš¾ä»¥æ”¯æ’‘ï¼Œçœ¼çœ‹å°±è¦å€’åœ¨åœ°ä¸Šã€‚" NOR;
+    if( ratio > 5  ) return RED "å—ä¼¤è¿‡é‡ï¼Œå·²ç»å¥„å¥„ä¸€æ¯ï¼Œå‘½åœ¨æ—¦å¤•äº†ã€‚" NOR;
+    return RED "å—ä¼¤è¿‡é‡ï¼Œå·²ç»æœ‰å¦‚é£Žä¸­æ®‹çƒ›ï¼Œéšæ—¶éƒ½å¯èƒ½æ–­æ°”ã€‚" NOR;
 }
 
 string status_msg(int ratio)
 {
-    if( ratio==100 ) return HIG "¿´ÆðÀ´³äÂú»îÁ¦£¬Ò»µãÒ²²»ÀÛ¡£" NOR;
-    if( ratio > 95 ) return HIG "ËÆºõÓÐÐ©Æ£±¹£¬µ«ÊÇÈÔÈ»Ê®·ÖÓÐ»îÁ¦¡£" NOR;
-    if( ratio > 90 ) return HIY "¿´ÆðÀ´¿ÉÄÜÓÐÐ©ÀÛÁË¡£" NOR;
-    if( ratio > 80 ) return HIY "¶¯×÷ËÆºõ¿ªÊ¼ÓÐµã²»Ì«Áé¹â£¬µ«ÊÇÈÔÈ»ÓÐÌõ²»ÎÉ¡£" NOR;
-    if( ratio > 60 ) return HIY "Æø´­ÐêÐê£¬¿´ÆðÀ´×´¿ö²¢²»Ì«ºÃ¡£" NOR;
-    if( ratio > 40 ) return HIR "ËÆºõÊ®·ÖÆ£±¹£¬¿´À´ÐèÒªºÃºÃÐÝÏ¢ÁË¡£" NOR;
-    if( ratio > 30 ) return HIR "ÒÑ¾­Ò»¸±Í·ÖØ½ÅÇáµÄÄ£Ñù£¬ÕýÔÚÃãÁ¦Ö§³Å×Å²»µ¹ÏÂÈ¥¡£" NOR;
-    if( ratio > 20 ) return HIR "¿´ÆðÀ´ÒÑ¾­Á¦²»´ÓÐÄÁË¡£" NOR;
-    if( ratio > 10 ) return RED "Ò¡Í·»ÎÄÔ¡¢ÍáÍáÐ±Ð±µØÕ¾¶¼Õ¾²»ÎÈ£¬ÑÛ¿´¾ÍÒªµ¹ÔÚµØÉÏ¡£" NOR;
-    return RED "ÒÑ¾­ÏÝÈë°ë»èÃÔ×´Ì¬£¬ËæÊ±¶¼¿ÉÄÜË¤µ¹ÔÎÈ¥¡£" NOR;
+    if( ratio==100 ) return HIG "çœ‹èµ·æ¥å……æ»¡æ´»åŠ›ï¼Œä¸€ç‚¹ä¹Ÿä¸ç´¯ã€‚" NOR;
+    if( ratio > 95 ) return HIG "ä¼¼ä¹Žæœ‰äº›ç–²æƒ«ï¼Œä½†æ˜¯ä»ç„¶ååˆ†æœ‰æ´»åŠ›ã€‚" NOR;
+    if( ratio > 90 ) return HIY "çœ‹èµ·æ¥å¯èƒ½æœ‰äº›ç´¯äº†ã€‚" NOR;
+    if( ratio > 80 ) return HIY "åŠ¨ä½œä¼¼ä¹Žå¼€å§‹æœ‰ç‚¹ä¸å¤ªçµå…‰ï¼Œä½†æ˜¯ä»ç„¶æœ‰æ¡ä¸ç´Šã€‚" NOR;
+    if( ratio > 60 ) return HIY "æ°”å–˜å˜˜å˜˜ï¼Œçœ‹èµ·æ¥çŠ¶å†µå¹¶ä¸å¤ªå¥½ã€‚" NOR;
+    if( ratio > 40 ) return HIR "ä¼¼ä¹Žååˆ†ç–²æƒ«ï¼Œçœ‹æ¥éœ€è¦å¥½å¥½ä¼‘æ¯äº†ã€‚" NOR;
+    if( ratio > 30 ) return HIR "å·²ç»ä¸€å‰¯å¤´é‡è„šè½»çš„æ¨¡æ ·ï¼Œæ­£åœ¨å‹‰åŠ›æ”¯æ’‘ç€ä¸å€’ä¸‹åŽ»ã€‚" NOR;
+    if( ratio > 20 ) return HIR "çœ‹èµ·æ¥å·²ç»åŠ›ä¸ä»Žå¿ƒäº†ã€‚" NOR;
+    if( ratio > 10 ) return RED "æ‘‡å¤´æ™ƒè„‘ã€æ­ªæ­ªæ–œæ–œåœ°ç«™éƒ½ç«™ä¸ç¨³ï¼Œçœ¼çœ‹å°±è¦å€’åœ¨åœ°ä¸Šã€‚" NOR;
+    return RED "å·²ç»é™·å…¥åŠæ˜è¿·çŠ¶æ€ï¼Œéšæ—¶éƒ½å¯èƒ½æ‘”å€’æ™•åŽ»ã€‚" NOR;
 }
 
 //report_shen messages
 string sen_status_msg(int ratio)
 {
-    if( ratio==100 ) return HIG "¿´ÆðÀ´Í·ÄÔÇåÐÑ£¬Ò»µãÒ²²»ÃÔºý¡£" NOR;
-    if( ratio > 90 ) return HIG "ÅÄÁËÅÄ×Ô¼ºµÄÄÔ´ü£¬ËÆºõÓÐµã²»Ì«µÃ¾¢¡£" NOR;
-    if( ratio > 80 ) return HIY "¿´ÆðÀ´ÓÐÐ©ÃÔºýÁË¡£" NOR;
-    if( ratio > 60 ) return HIY "µÄÈ·ÓÐµãÃÔºýÁË£¬µ«»¹±æµÃ³ö¶«Î÷ÄÏ±±¡£" NOR;
-    if( ratio > 40 ) return HIR "Á½ÑÛ·¢Ö±£¬¿Ú½ÇÁ÷ÏÑ£¬ÉñÖÇ¿ªÊ¼»ìÂÒ¡£" NOR;
-    if( ratio > 20 ) return HIR "ÃÔÃÔºýºý£¬Ò¡Ò¡»Î»Î£¬ÒÑ¾­±æ²»³ö¶«Î÷ÄÏ±±ÁË¡£" NOR;
-    if( ratio > 10 ) return RED "ÉñÖÇÒÑ¾­´¦ÔÚ¼«¶È»ìÂÒÖÐ¡£" NOR;
-    return RED "ÐÄÖÇÒÑ¾­ÍêÈ«ÃÔÊ§£¬ËæÊ±¶¼ÓÐ¿ÉÄÜ±³¹ýÆøÈ¥¡£" NOR;
+    if( ratio==100 ) return HIG "çœ‹èµ·æ¥å¤´è„‘æ¸…é†’ï¼Œä¸€ç‚¹ä¹Ÿä¸è¿·ç³Šã€‚" NOR;
+    if( ratio > 90 ) return HIG "æ‹äº†æ‹è‡ªå·±çš„è„‘è¢‹ï¼Œä¼¼ä¹Žæœ‰ç‚¹ä¸å¤ªå¾—åŠ²ã€‚" NOR;
+    if( ratio > 80 ) return HIY "çœ‹èµ·æ¥æœ‰äº›è¿·ç³Šäº†ã€‚" NOR;
+    if( ratio > 60 ) return HIY "çš„ç¡®æœ‰ç‚¹è¿·ç³Šäº†ï¼Œä½†è¿˜è¾¨å¾—å‡ºä¸œè¥¿å—åŒ—ã€‚" NOR;
+    if( ratio > 40 ) return HIR "ä¸¤çœ¼å‘ç›´ï¼Œå£è§’æµæ¶Žï¼Œç¥žæ™ºå¼€å§‹æ··ä¹±ã€‚" NOR;
+    if( ratio > 20 ) return HIR "è¿·è¿·ç³Šç³Šï¼Œæ‘‡æ‘‡æ™ƒæ™ƒï¼Œå·²ç»è¾¨ä¸å‡ºä¸œè¥¿å—åŒ—äº†ã€‚" NOR;
+    if( ratio > 10 ) return RED "ç¥žæ™ºå·²ç»å¤„åœ¨æžåº¦æ··ä¹±ä¸­ã€‚" NOR;
+    return RED "å¿ƒæ™ºå·²ç»å®Œå…¨è¿·å¤±ï¼Œéšæ—¶éƒ½æœ‰å¯èƒ½èƒŒè¿‡æ°”åŽ»ã€‚" NOR;
 }
 
 varargs void report_status(object ob, int effective)
@@ -304,9 +304,9 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
     }
     if (action["name"])
         me->set_temp("action_name",action["name"]);
-    result = "\n" + action["action"] + "£¡\n";
+    result = "\n" + action["action"] + "ï¼\n";
     
-    //È¡µÃmeÓÃÊ²Ã´±øÆ÷µÄÊý¾Ý   
+    //å–å¾—meç”¨ä»€ä¹ˆå…µå™¨çš„æ•°æ®   
        if( objectp(weapon) )   {
             if( weapon->query("use_apply_skill") )
                 attack_skill = weapon->query("apply/skill_type");
@@ -318,8 +318,8 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
     limbs = victim->query("limbs");
     limb = limbs[random(sizeof(limbs))];
     
-       //(2) ¼ÓÉÏÌØÊâÄÚ¹¦µÄ·ÀÓùÄÜÁ¦ added by yeahsi
-       if ( victim->query_temp("jldl") && living(victim) )       //Èç¹ûµÐÈËÔËÓÃÁËjldl,¶øÇÒ²»ÊÇÔÎµÄ                          
+       //(2) åŠ ä¸Šç‰¹æ®Šå†…åŠŸçš„é˜²å¾¡èƒ½åŠ› added by yeahsi
+       if ( victim->query_temp("jldl") && living(victim) )       //å¦‚æžœæ•Œäººè¿ç”¨äº†jldl,è€Œä¸”ä¸æ˜¯æ™•çš„                          
              { 
                 afp = skill_power(me, "force", SKILL_USAGE_ATTACK);
             if( afp < 1) afp = 1;
@@ -523,7 +523,7 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
                 wounded = 1;
             }
                        
-                        if (me->query_temp("ldlh")) result = "\n" + action["action"] + "£¡\n";
+                        if (me->query_temp("ldlh")) result = "\n" + action["action"] + "ï¼\n";
             result += damage_msg(damage, action["damage_type"]);
 
             //
@@ -559,7 +559,7 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
     if ( (damage != RESULT_DODGE) && (damage != RESULT_PARRY) )
 		{message_vision(result, me, victim );
 		 if ( damage == RESULT_FORCE && me->query("eff_kee")<0 )
-		      {CHANNEL_D->do_channel(victim, "rumor",me->name()+"ÖÐÁË"+victim->name()+"µÄ²¦×ªÕÐÊ½Ö®·¨£¬×Ô¼º°Ñ×Ô¼º´òËÀÁË¡£");
+		      {CHANNEL_D->do_channel(victim, "rumor",me->name()+"ä¸­äº†"+victim->name()+"çš„æ‹¨è½¬æ‹›å¼ä¹‹æ³•ï¼Œè‡ªå·±æŠŠè‡ªå·±æ‰“æ­»äº†ã€‚");
 	               victim->delete_temp("last_channel_msg");
 	               me->die();
 	              }
@@ -575,18 +575,18 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
 
     if( wizardp(me) && (string)me->query("env/combat")=="verbose" ) {
         if( damage > 0 )
-            tell_object(me, sprintf( GRN "AP£º%d£¬DP£º%d£¬PP£º%d£¬Mod£º%d£¬ÉËº¦Á¦£º%d\n" NOR,
+            tell_object(me, sprintf( GRN "APï¼š%dï¼ŒDPï¼š%dï¼ŒPPï¼š%dï¼ŒModï¼š%dï¼Œä¼¤å®³åŠ›ï¼š%d\n" NOR,
                 ap/100, dp/100, pp/100, mod_val/100, damage));
         else
-            tell_object(me, sprintf( GRN "AP£º%d£¬DP£º%d£¬PP£º%d£¬Mod£º%d\n" NOR,
+            tell_object(me, sprintf( GRN "APï¼š%dï¼ŒDPï¼š%dï¼ŒPPï¼š%dï¼ŒModï¼š%d\n" NOR,
                 ap/100, dp/100, pp/100, mod_val/100));
     }
     if( wizardp(victim) && (string)victim->query("env/combat")=="verbose" ) {
         if( damage > 0 )
-            tell_object(victim, sprintf( GRN "AP£º%d£¬DP£º%d£¬PP£º%d£¬Mod£º%d£¬ÉËº¦Á¦£º%d\n" NOR,
+            tell_object(victim, sprintf( GRN "APï¼š%dï¼ŒDPï¼š%dï¼ŒPPï¼š%dï¼ŒModï¼š%dï¼Œä¼¤å®³åŠ›ï¼š%d\n" NOR,
                 ap/100, dp/100, pp/100, mod_val/100, damage));
         else
-            tell_object(victim, sprintf( GRN "AP£º%d£¬DP£º%d£¬PP£º%d£¬Mod£º%d\n" NOR,
+            tell_object(victim, sprintf( GRN "APï¼š%dï¼ŒDPï¼š%dï¼ŒPPï¼š%dï¼ŒModï¼š%d\n" NOR,
                 ap/100, dp/100, pp/100, mod_val/100));
     }
 
@@ -621,7 +621,7 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
            if( me->query_temp("perf_quick/msg") )
                message_vision(CYN + me->query_temp("perf_quick/msg") +NOR, me, victim);
            else
-               message_vision(CYN + "$NµÃÊÆ²»ÈÄÈË£¬¶Ô$nÕ¹¿ªÁ¬Ðø¹¥»÷¡£"+NOR, me, victim);
+               message_vision(CYN + "$Nå¾—åŠ¿ä¸é¥¶äººï¼Œå¯¹$nå±•å¼€è¿žç»­æ”»å‡»ã€‚"+NOR, me, victim);
            do_attack(me, victim, me->query_temp("weapon"), TYPE_QUICK);
            return 1;
         }
@@ -633,10 +633,10 @@ varargs int do_attack(object me, object victim, object weapon, int attack_type)
     &&  victim->query_temp("guarding") ) {
         victim->set_temp("guarding", 0);
         if( random(my["cps"]) < 5 ) {
-            message_vision("$NÒ»»÷²»ÖÐ£¬Â¶³öÁËÆÆÕÀ£¡\n", me);
+            message_vision("$Nä¸€å‡»ä¸ä¸­ï¼Œéœ²å‡ºäº†ç ´ç»½ï¼\n", me);
             do_attack(victim, me, victim->query_temp("weapon"), TYPE_QUICK);
         } else {
-            message_vision("$N¼û$n¹¥»÷Ê§Îó£¬³Ã»ú·¢¶¯¹¥»÷£¡\n", victim, me);
+            message_vision("$Nè§$næ”»å‡»å¤±è¯¯ï¼Œè¶æœºå‘åŠ¨æ”»å‡»ï¼\n", victim, me);
             do_attack(victim, me, victim->query_temp("weapon"), TYPE_RIPOSTE);
         }
     }
@@ -721,7 +721,7 @@ void start_berserk(object me, object obj)
     )   return;
 
     bellicosity = (int)me->query("bellicosity");
-    message_vision("$NÓÃÒ»ÖÖÒìÑùµÄÑÛÉñÉ¨ÊÓ×ÅÔÚ³¡µÄÃ¿Ò»¸öÈË¡£\n", me);
+    message_vision("$Nç”¨ä¸€ç§å¼‚æ ·çš„çœ¼ç¥žæ‰«è§†ç€åœ¨åœºçš„æ¯ä¸€ä¸ªäººã€‚\n", me);
 
     if( (int)me->query("force") > (random(bellicosity) + bellicosity)/2 ) return;
 
@@ -733,12 +733,12 @@ void start_berserk(object me, object obj)
 //      set_my_killer_list(me, obj);
 //      }
 
-        message_vision("$N¶Ô×Å$nºÈµÀ£º" + RANK_D->query_self_rude(me)
-        + "¿´ÄãÊµÔÚºÜ²»Ë³ÑÛ£¬È¥ËÀ°É¡£\n", me, obj);
+        message_vision("$Nå¯¹ç€$nå–é“ï¼š" + RANK_D->query_self_rude(me)
+        + "çœ‹ä½ å®žåœ¨å¾ˆä¸é¡ºçœ¼ï¼ŒåŽ»æ­»å§ã€‚\n", me, obj);
         me->kill_ob(obj);
     } else {
-        message_vision("$N¶Ô×Å$nºÈµÀ£ºÎ¹£¡" + RANK_D->query_rude(obj)
-            + "£¬" + RANK_D->query_self_rude(me) + "ÕýÏëÕÒÈË´ò¼Ü£¬ÅãÎÒÍæÁ½ÊÖ°É£¡\n",
+        message_vision("$Nå¯¹ç€$nå–é“ï¼šå–‚ï¼" + RANK_D->query_rude(obj)
+            + "ï¼Œ" + RANK_D->query_self_rude(me) + "æ­£æƒ³æ‰¾äººæ‰“æž¶ï¼Œé™ªæˆ‘çŽ©ä¸¤æ‰‹å§ï¼\n",
             me, obj);
         me->fight_ob(obj);
     }
@@ -816,17 +816,17 @@ void announce(object ob, string event, string msg)
 {
         switch(event) {
                 case "dead":
-                        message_vision("\n$N¡¸Å¾¡¹µÄÒ»Éùµ¹ÔÚµØÉÏ£¬ÕõÔú×Å³é¶¯ÁË¼¸ÏÂ¾ÍËÀÁË¡£\n\n", ob);
+                        message_vision("\n$Nã€Œå•ªã€çš„ä¸€å£°å€’åœ¨åœ°ä¸Šï¼ŒæŒ£æ‰Žç€æŠ½åŠ¨äº†å‡ ä¸‹å°±æ­»äº†ã€‚\n\n", ob);
                         break;
          case "unconcious":
-                        message_vision("\n$NÉñÖ¾ÃÔºý£¬½ÅÏÂÒ»¸ö²»ÎÈ£¬µ¹ÔÚµØÉÏ»èÁË¹ýÈ¥¡£\n\n", ob);
+                        message_vision("\n$Nç¥žå¿—è¿·ç³Šï¼Œè„šä¸‹ä¸€ä¸ªä¸ç¨³ï¼Œå€’åœ¨åœ°ä¸Šæ˜äº†è¿‡åŽ»ã€‚\n\n", ob);
                         break;
                 case "revive":
-                         if(ob->query("blind") || ob->query("race") != "ÈËÀà")
-			     message_vision("\n$NÉí×ÓÒ»²ü£¬Å¤¶¯ÁË¼¸ÏÂ£¬ÇåÐÑÁË¹ýÀ´¡£\n\n", ob);
+                         if(ob->query("blind") || ob->query("race") != "äººç±»")
+			     message_vision("\n$Nèº«å­ä¸€é¢¤ï¼Œæ‰­åŠ¨äº†å‡ ä¸‹ï¼Œæ¸…é†’äº†è¿‡æ¥ã€‚\n\n", ob);
 			else if(ob->query("mute"))
-			     message_vision("\n$NÂýÂýÇåÐÑÁË¹ýÀ´£¬Õö¿ªÑÛ¾¦Õ¾ÆðÀ´Ò¡ÁËÒ¡Í·¡£\n\n", ob);
-			else message_vision("\n$NÉí×Ó¶¯ÁË¶¯£¬¿ÚÖÐÉëÒ÷ÁË¼¸Éù£¬ÇåÐÑ¹ýÀ´¡£\n\n", ob);
+			     message_vision("\n$Næ…¢æ…¢æ¸…é†’äº†è¿‡æ¥ï¼Œçå¼€çœ¼ç›ç«™èµ·æ¥æ‘‡äº†æ‘‡å¤´ã€‚\n\n", ob);
+			else message_vision("\n$Nèº«å­åŠ¨äº†åŠ¨ï¼Œå£ä¸­å‘»åŸäº†å‡ å£°ï¼Œæ¸…é†’è¿‡æ¥ã€‚\n\n", ob);
                         break;
                 case "death_rumor":
                         CHANNEL_D->do_channel(this_object(),"rumor",msg);
@@ -857,13 +857,13 @@ void killer_reward(object killer, object victim)
          if(dan=present("huanhun dan", victim))
              {if ( !present("huanhun dan", killer) )             
                   {dan->move(killer);
-                   tell_object(killer,HIG"ÄãµÃµ½ÁË¾Å×ª»¹»êµ¤¡£\n"NOR);
+                   tell_object(killer,HIG"ä½ å¾—åˆ°äº†ä¹è½¬è¿˜é­‚ä¸¹ã€‚\n"NOR);
                   }
                else destruct(dan);
              }
          if ( !present("huanhun dan", killer) )
                {new("/d/obj/drug/dan")->move(killer);
-                tell_object(killer,HIG"ÄãµÃµ½ÁË¾Å×ª»¹»êµ¤¡£\n"NOR);
+                tell_object(killer,HIG"ä½ å¾—åˆ°äº†ä¹è½¬è¿˜é­‚ä¸¹ã€‚\n"NOR);
                }
          return;
         }
@@ -879,7 +879,7 @@ void killer_reward(object killer, object victim)
        killer->add("PKS", 1);
        victim->clear_condition();
        // beeby 7/14/2000
-       // Add victim's ÑýÆø»òÏÉÆø
+       // Add victim's å¦–æ°”æˆ–ä»™æ°”
        pos_reward=victim->query("position")*5/100;
        if ( pos_reward >= 0 )
           pos_reward=(pos_reward<20)?20:pos_reward;
@@ -958,18 +958,18 @@ void killer_reward(object killer, object victim)
 
              str=chinese_daoxing(gain);
              if(strlen(str)>1) {
-               str=killer->name(1)+"µÃµ½"+str+"µÀÐÐ£¡";
+               str=killer->name(1)+"å¾—åˆ°"+str+"é“è¡Œï¼";
              }
          
          if (!(actsname=killer->query_temp("action_name")))
             actsname="";
          else
-        actsname="ÒÔÒ»ÕÐ"+HIC+actsname+HIM+"¸ø";
-         str=victim->name(1)+"ÔÚ"+HIW+
+        actsname="ä»¥ä¸€æ‹›"+HIC+actsname+HIM+"ç»™";
+         str=victim->name(1)+"åœ¨"+HIW+
                  MISC_D->find_place(environment(victim))
                  +environment(victim)->query("short")
-                 +HIM+"±»"+killer->name(1)+
-             actsname+"³ÔµôÁË¡£"+str;
+                 +HIM+"è¢«"+killer->name(1)+
+             actsname+"åƒæŽ‰äº†ã€‚"+str;
          CHANNEL_D->do_channel(this_object(), "rumor",str);
          bls=10;
            } else {    // killer is not user or killer didn't init the kill.
@@ -1005,15 +1005,15 @@ void killer_reward(object killer, object victim)
         if (!(actsname=killer->query_temp("action_name")))
                      actsname="";
         else
-             actsname="ÒÔÒ»ÕÐ"+HIC+actsname+HIM;
-        actsname=victim->name(1)+"ÔÚ"+HIW+
+             actsname="ä»¥ä¸€æ‹›"+HIC+actsname+HIM;
+        actsname=victim->name(1)+"åœ¨"+HIW+
             MISC_D->find_place(environment(victim))
                     +environment(victim)->query("short")+HIM+
-            "±»"+killer->name(1)+actsname+"É±ËÀÁË";
+            "è¢«"+killer->name(1)+actsname+"æ€æ­»äº†";
 
 
         CHANNEL_D->do_channel(this_object(), "rumor",actsname);
-//        sprintf("%s±»%s%sÉ±ËÀÁË¡£", victim->name(1), killer->name(2),actsname));
+//        sprintf("%sè¢«%s%sæ€æ­»äº†ã€‚", victim->name(1), killer->name(2),actsname));
            }
     } else {  //NPC is the victim.
       if(userp(killer)) {
@@ -1027,8 +1027,8 @@ void killer_reward(object killer, object victim)
                   killer->add("kill/nkgain",reward);
           killer->add("daoxing",reward);
                   str=chinese_daoxing(reward);
-                  tell_object(killer,"\nÄãµÃµ½ÁË"+str+"µÀÐÐ¡£\n");
-          msg=sprintf("%s(%d)É±ËÀÁË%s(%d)£¬µÃµ½%dµãµÀÐÐ¡£", 
+                  tell_object(killer,"\nä½ å¾—åˆ°äº†"+str+"é“è¡Œã€‚\n");
+          msg=sprintf("%s(%d)æ€æ­»äº†%s(%d)ï¼Œå¾—åˆ°%dç‚¹é“è¡Œã€‚", 
             killer->query("id"),(killer->query("daoxing")+
             killer->query("combat_exp"))/2, 
             victim->query("id"),(victim->query("daoxing")+
@@ -1235,9 +1235,9 @@ string chinese_daoxing(int gain)
              day=(gain-year*1000)/4;
              hour=(gain-year*1000-day*4)*3;
              str="";
-             if(year) str=str+chinese_number(year)+"Äê";
-             if(day) str=str+chinese_number(day)+"Ìì";
-             if(hour) str=str+chinese_number(hour)+"Ê±³½";
+             if(year) str=str+chinese_number(year)+"å¹´";
+             if(day) str=str+chinese_number(day)+"å¤©";
+             if(hour) str=str+chinese_number(hour)+"æ—¶è¾°";
 
              return str;
 }
@@ -1339,15 +1339,15 @@ a typical call would be:
                         //damage adjustment
                 "both", 
                         //damage type: could be "qi"/"kee", "shen"/"sen", ...default "both"
-                HIC "$N¼¸¸öÖ¸Í·Ñ¸ËÙÄí¶¯£¬Í»È»ÕÅ×ìÒ»Åç£¡ºì³È»ÆÈýµÀ»ðÑæºô£¡µØÒ»ÉùÏò$n¾íÈ¥£¡\n" NOR,
+                HIC "$Nå‡ ä¸ªæŒ‡å¤´è¿…é€Ÿæ»åŠ¨ï¼Œçªç„¶å¼ å˜´ä¸€å–·ï¼çº¢æ©™é»„ä¸‰é“ç«ç„°å‘¼ï¼åœ°ä¸€å£°å‘$nå·åŽ»ï¼\n" NOR,
                         //initial message
-                HIC "½á¹û$n±»ÉÕµÃ½¹Í·ÀÃ¶î£¡\n" NOR, 
+                HIC "ç»“æžœ$nè¢«çƒ§å¾—ç„¦å¤´çƒ‚é¢ï¼\n" NOR, 
                         //success message
-                HIC "µ«ÊÇ$nÇáÇáÒ»Ìø¾Í¶ãÁË¿ªÀ´¡£\n" NOR, 
+                HIC "ä½†æ˜¯$nè½»è½»ä¸€è·³å°±èº²äº†å¼€æ¥ã€‚\n" NOR, 
                         //fail message
-                HIC "µ«ÊÇ»ðÑæ±»$nÒÔ·¨Á¦Ò»±Æ£¬·´Ïò$N»Ø¾í¶øÈ¥£¡\n" NOR, 
+                HIC "ä½†æ˜¯ç«ç„°è¢«$nä»¥æ³•åŠ›ä¸€é€¼ï¼Œåå‘$Nå›žå·è€ŒåŽ»ï¼\n" NOR, 
                         //backfire initial message
-                HIC "½á¹ûÌ«ÒÒÕæ»ð·´ÊÉ£¬$n±»ÉÕµÃ½¹Í·ÀÃ¶î£¡\n" NOR
+                HIC "ç»“æžœå¤ªä¹™çœŸç«åå™¬ï¼Œ$nè¢«çƒ§å¾—ç„¦å¤´çƒ‚é¢ï¼\n" NOR
                         //backfire hit message. note here $N and $n!!!
         );
 */
@@ -1390,7 +1390,7 @@ void attacking_perform(
         }
 
         else //damge=0
-        message_vision(HIB "½á¹ûÕýºÃ±»$NÒÔÄÚÁ¦±Æ×¡£¬Ë­Ò²Ã»ÓÐ³Ô¿÷¡£\n" NOR, target);
+        message_vision(HIB "ç»“æžœæ­£å¥½è¢«$Nä»¥å†…åŠ›é€¼ä½ï¼Œè°ä¹Ÿæ²¡æœ‰åƒäºã€‚\n" NOR, target);
 
         //let the target kill attacker.
         target->kill_ob(attacker);
@@ -1398,7 +1398,7 @@ void attacking_perform(
         return;
 }
 
-int do_attack_damage(object me, object victim, object weapon)//µ÷¶¯´Ëº¯Êý£¬Ïàµ±ÓÚÖ±½Ó´òÖÐµÐÈË£¬µÐÈËÒ»Ñù»áÊÜµ½ÉËº¦
+int do_attack_damage(object me, object victim, object weapon)//è°ƒåŠ¨æ­¤å‡½æ•°ï¼Œç›¸å½“äºŽç›´æŽ¥æ‰“ä¸­æ•Œäººï¼Œæ•Œäººä¸€æ ·ä¼šå—åˆ°ä¼¤å®³
 {
 
         mapping my, your, action, victim_action;

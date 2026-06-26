@@ -1,12 +1,12 @@
-//ˮ��
+//水妖
 #include <ansi.h>
 inherit NPC;
 int big_blowing();
 void create()
 {
-       set_name("����", ({"jiao long","jiao"}));
-       set("long", "�����߽�������Ĺ�������ޱȣ���˵����������һ��������
-����֮����Ϊ����һƬ��\n");
+       set_name("蛟龙", ({"jiao long","jiao"}));
+       set("long", "龙与蛇交配而生的怪物，力大无比，传说被困的蛟龙一旦脱困，
+所经之处必为河泽一片。\n");
        set("age", 1783);
        set("attitude", "aggressive");
        set("per", 10);
@@ -15,7 +15,7 @@ void create()
        set("max_sen", 6000);
        set("max_mana", 3000);
        set("mana", 1500);
-       set("limbs", ({ "ͷ��", "����", "β��" }) );
+       set("limbs", ({ "头部", "身体", "尾巴" }) );
        set("verbs", ({ "bite", "claw" }) );
        set("chat_chance_combat", random(80));
        set("chat_msg_combat", ({
@@ -30,7 +30,7 @@ void create()
 int big_blowing()
 {
 remove_call_out("hurting");
-message_vision( HIC "\n\n$N�����͵�һ�ţ�ȫ�����ѩ�Ƶİף�ɢ���Ŵ̹ǵĺ�����
+message_vision( HIC "\n\n$N大嘴猛的一张，全身变的雪似的白，散发着刺骨的寒气！
 \n\n" NOR,this_object());
 call_out("hurting",random(10)+2);
  return 1;
@@ -40,7 +40,7 @@ int hurting()
  int i;
  int dam;
  object *inv;
- message_vision( HIR "\n\n$N�³�һ�ɺ�������̶ˮ��Ҫ����ס�ˣ�����\n\n",this_object());
+ message_vision( HIR "\n\n$N吐出一股寒气．．潭水都要被冻住了！！！\n\n",this_object());
  inv = all_inventory(environment(this_object()));
         for(i=sizeof(inv)-1; i>=0; i--)
  if( living(inv[i]))

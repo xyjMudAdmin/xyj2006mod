@@ -10,8 +10,8 @@ void set_skills(int j, int level)
         int exp;
 
         set("class","dragon");
-        set("family/family_name","¶«º£Áú¹¬");
-        me->set("title",HIC"ÎŞ¾¡·ç²¨"NOR);
+        set("family/family_name","ä¸œæµ·é¾™å®«");
+        me->set("title",HIC"æ— å°½é£æ³¢"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);

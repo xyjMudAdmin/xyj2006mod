@@ -4,21 +4,21 @@
 inherit ITEM;
 
 string *prefixs = ({
-  HIR"³åÌì"NOR,
-  HIG"¹Õ×Ó"NOR,
-  HIY"½î¶·"NOR,
-  HIC"Åùö¨"NOR,
+  HIR"å†²å¤©"NOR,
+  HIG"æ‹å­"NOR,
+  HIY"ç­‹æ–—"NOR,
+  HIC"éœ¹é›³"NOR,
 });
 
 string *names = ({
-  HIB"Ë«Ïì"NOR,
-  HIM"Á÷ĞÇ"NOR,
-  MAG"·çÀ×"NOR,
+  HIB"åŒå“"NOR,
+  HIM"æµæ˜Ÿ"NOR,
+  MAG"é£é›·"NOR,
 });
 
 string *suffixs = ({
-  HIW"±ŞÅÚ"NOR,
-  RED"ÑæÅÚ"NOR,
+  HIW"é­ç‚®"NOR,
+  RED"ç„°ç‚®"NOR,
 });
 
 void create()
@@ -30,8 +30,8 @@ void create()
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ö");
-                set("long", "´óÌÆÀèÃñ¹ıÄêÊ±ºò¾­³£È¼·ÅµÄÑÌÅÚ£¬ÓĞµÄÍşÁ¦»¹Âù´óµÄ¡£\n");
+                set("unit", "ä¸ª");
+                set("long", "å¤§å”é»æ°‘è¿‡å¹´æ—¶å€™ç»å¸¸ç‡ƒæ”¾çš„çƒŸç‚®ï¼Œæœ‰çš„å¨åŠ›è¿˜è›®å¤§çš„ã€‚\n");
         }
 
   setup();

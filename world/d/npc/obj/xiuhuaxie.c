@@ -8,18 +8,18 @@ inherit BOOTS;
 
 void create()
 {
-	set_name(HIM "Ğå»¨Ğ¬" NOR, ({ "shoes" }) );
+	set_name(HIM "ç»£èŠ±é‹" NOR, ({ "shoes" }) );
 	set_weight(900);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-                set("long", "ÉÏ¹ÅÊ®¶şÉñ¼×Ö®£ºĞå»¨Ğ¬¡£  \n");
+                set("long", "ä¸Šå¤åäºŒç¥ç”²ä¹‹ï¼šç»£èŠ±é‹ã€‚  \n");
 		set("material", "cloth");
                 set("no_put",1);
                 set("no_zm",1);
                 set("no_give",1);
                 set("no_sell",1);
-		set("unit", "Ë«");
+		set("unit", "åŒ");
 		set("armor_prop/armor", 20 );
                 set("armor_prop/dodge", 20 );
 	}

@@ -5,10 +5,10 @@
 
 inherit F_CLEAN_UP;
 
-string *gift_ranking = ({"ÏÂÏÂÖ®Ñ¡","ÏÂµÈ", "ÖĞÏÂ", "ÖĞµÈ", "ÖĞÉÏ", "ÉÏµÈ", "ÉÏÉÏÖ®Ñ¡"});
+string *gift_ranking = ({"ä¸‹ä¸‹ä¹‹é€‰","ä¸‹ç­‰", "ä¸­ä¸‹", "ä¸­ç­‰", "ä¸­ä¸Š", "ä¸Šç­‰", "ä¸Šä¸Šä¹‹é€‰"});
 
-string bar_string = "¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö";
-string blank_string ="¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ¡õ";
+string bar_string = "â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– ";
+string blank_string ="â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡â–¡";
 
 string display_attr(int gift, int value);
 string status_color(int current, int max);
@@ -34,24 +34,24 @@ int main(object me, string arg)
                 ob = present(arg, environment(me));
                 if (!ob) ob = find_player(arg);
                 if (!ob) ob = find_living(arg);
-                if (!ob) return notify_fail("ÄãÒª²ì¿´Ë­µÄ×´Ì¬£¿\n");
+                if (!ob) return notify_fail("ä½ è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n");
 
         } else
-                return notify_fail("Ö»ÓĞÎ×Ê¦ÄÜ²ì¿´±ğÈËµÄ×´Ì¬¡£\n");
+                return notify_fail("åªæœ‰å·«å¸ˆèƒ½å¯Ÿçœ‹åˆ«äººçš„çŠ¶æ€ã€‚\n");
 
         my = ob->query_entire_dbase();
 
         line = sprintf( BOLD "%s" NOR "%s\n\n", RANK_D->query_rank(ob),
 ob->short(1) );
    if( ob->query("fake_age")){
-           line += sprintf(" ÄãÊÇÒ»%s%sËêµÄ%s%s£¬%sÉú¡£\n",
+           line += sprintf(" ä½ æ˜¯ä¸€%s%så²çš„%s%sï¼Œ%sç”Ÿã€‚\n",
                    ob->query("unit"),
                    chinese_number(ob->query("age")), 
                    ob->query("gender"),
                    ob->query("race"),
                    CHINESE_D->chinese_date(((int)ob->query("birthday") - 14*365*24*60) * 60) );
        }else{
-           line += sprintf(" ÄãÊÇÒ»%s%sËêµÄ%s%s£¬%sÉú¡£\n",
+           line += sprintf(" ä½ æ˜¯ä¸€%s%så²çš„%s%sï¼Œ%sç”Ÿã€‚\n",
                    ob->query("unit"),
                    chinese_number(ob->query("age")),
                    ob->query("gender"),
@@ -60,15 +60,15 @@ ob->short(1) );
    }
           obstacles = ob->query("obstacle/number");
           if(obstacles)
-          line += sprintf("ÄãÎ÷ĞĞÇóÈ¡Õæ¾­ÒÑ¹ıÁË"RED"%s¹Ø"NOR"¡£\n\n",
+          line += sprintf("ä½ è¥¿è¡Œæ±‚å–çœŸç»å·²è¿‡äº†"RED"%så…³"NOR"ã€‚\n\n",
                       chinese_number(obstacles));
           else
           line += sprintf("\n");
    if (wiz_level(me)>0) {
         if( wizardp(me) || (int)ob->query("age") >= 14 ) {
                 line += sprintf(
-                        " Ìå¸ñ£º[%s]  ¸ù¹Ç£º[%s]  ÎòĞÔ£º[%s]  ÁéĞÔ£º[%s]\n"
-                        " ¶¨Á¦£º[%s]  ÈİÃ²£º[%s]  µ¨Ê¶£º[%s]  ¸£Ôµ£º[%s]\n\n",
+                        " ä½“æ ¼ï¼š[%s]  æ ¹éª¨ï¼š[%s]  æ‚Ÿæ€§ï¼š[%s]  çµæ€§ï¼š[%s]\n"
+                        " å®šåŠ›ï¼š[%s]  å®¹è²Œï¼š[%s]  èƒ†è¯†ï¼š[%s]  ç¦ç¼˜ï¼š[%s]\n\n",
                         display_attr(my["str"], ob->query_str()),
                         display_attr(my["con"], ob->query_con()),
                         display_attr(my["int"], ob->query_int()),
@@ -81,7 +81,7 @@ ob->short(1) );
    }
 			else  
 			{ line += sprintf(
-                        " Ìå¸ñ£º[%s]  ¸ù¹Ç£º[%s]  ÎòĞÔ£º[%s]  ÁéĞÔ£º[%s]\n\n",
+                        " ä½“æ ¼ï¼š[%s]  æ ¹éª¨ï¼š[%s]  æ‚Ÿæ€§ï¼š[%s]  çµæ€§ï¼š[%s]\n\n",
                         display_attr(my["str"], ob->query_str()),
                         display_attr(my["con"], ob->query_con()),
                         display_attr(my["int"], ob->query_int()),
@@ -94,15 +94,15 @@ SKILL_USAGE_DEFENSE);
         dodge_points = COMBAT_D->skill_power(ob, "dodge",
 SKILL_USAGE_DEFENSE);
  if (wiz_level(me)>0) {
-	 line += sprintf(" Õ½¶·¹¥»÷Á¦ " HIW "%d (+%d)" NOR
-"\t\tÕ½¶··ÀÓùÁ¦ " HIW "%d (+%d)\n\n" NOR,
+	 line += sprintf(" æˆ˜æ–—æ”»å‡»åŠ› " HIW "%d (+%d)" NOR
+"\t\tæˆ˜æ–—é˜²å¾¡åŠ› " HIW "%d (+%d)\n\n" NOR,
                 attack_points/100 + 1, ob->query_temp("apply/damage"),
                 (dodge_points + (weapon? parry_points:
 (parry_points/10)))/100 + 1, ob->query_temp("apply/armor"));
  }
  else {	
 
-  line += sprintf(" ±øÆ÷ÉËº¦Á¦£º["HIR"%d"NOR"]                 ¿ø¼×±£»¤Á¦£º["HIG"%d"NOR"]\n\n",
+  line += sprintf(" å…µå™¨ä¼¤å®³åŠ›ï¼š["HIR"%d"NOR"]                 ç›”ç”²ä¿æŠ¤åŠ›ï¼š["HIG"%d"NOR"]\n\n",
 
                 ob->query_temp("apply/damage"),
 
@@ -111,29 +111,29 @@ SKILL_USAGE_DEFENSE);
 
         if( mapp(my["family"]) ) {
                 if( my["family"]["master_name"] )
-                        line = sprintf("%s ÄãµÄÊ¦¸¸ÊÇ%s¡£\n",
+                        line = sprintf("%s ä½ çš„å¸ˆçˆ¶æ˜¯%sã€‚\n",
                                 line, my["family"]["master_name"] );
         }
 
         if (ob->query("married")) {
-                if (ob->query("gender")=="Å®ĞÔ") {
-                        line += " ÄãµÄÕÉ·òÊÇ" + ob->query("couple/name")+"¡£\n\n";
+                if (ob->query("gender")=="å¥³æ€§") {
+                        line += " ä½ çš„ä¸ˆå¤«æ˜¯" + ob->query("couple/name")+"ã€‚\n\n";
                 }
                 else {
-                        line += " ÄãµÄÆŞ×ÓÊÇ" + ob->query("couple/name")+"¡£\n\n";
+                        line += " ä½ çš„å¦»å­æ˜¯" + ob->query("couple/name")+"ã€‚\n\n";
         }
         }
 
         else {
-                if (ob->query("gender")=="Å®ĞÔ")
-                        line += " ÄãÄ¿Ç°´ı×Ö¹ëÖĞ¡£\n\n";
-                else line+=" ÄãÄ¿Ç°ÊÇ¹â¹÷¶ùÒ»Ìõ¡£\n\n";
+                if (ob->query("gender")=="å¥³æ€§")
+                        line += " ä½ ç›®å‰å¾…å­—é—ºä¸­ã€‚\n\n";
+                else line+=" ä½ ç›®å‰æ˜¯å…‰æ£å„¿ä¸€æ¡ã€‚\n\n";
         }
 
 
-        line += " <ÆøÑª>  " + tribar_graph(my["kee"], my["eff_kee"],
+        line += " <æ°”è¡€>  " + tribar_graph(my["kee"], my["eff_kee"],
 my["max_kee"], HIR) + "\n";
-        line += " <¾«Éñ>  " + tribar_graph(my["sen"], my["eff_sen"],
+        line += " <ç²¾ç¥>  " + tribar_graph(my["sen"], my["eff_sen"],
 my["max_sen"], HIB) + "\n\n";
 
         if( objectp(weapon = ob->query_temp("weapon")) )
@@ -142,33 +142,33 @@ my["max_sen"], HIB) + "\n\n";
                 skill_type = "unarmed";
 
   
-        line += " <Ê³Îï>  " + tribar_graph(my["food"],
+        line += " <é£Ÿç‰©>  " + tribar_graph(my["food"],
 ob->max_food_capacity(), ob->max_food_capacity(), YEL) + "\n";
-        line += " <ÒûË®>  " + tribar_graph(my["water"],
+        line += " <é¥®æ°´>  " + tribar_graph(my["water"],
 ob->max_water_capacity(), ob->max_water_capacity(), CYN) + "\n";
 
-        line += sprintf("\n Äãµ½Ä¿Ç°ÎªÖ¹×Ü¹²É±ÁË %d ¸öÈË£¬ÆäÖĞÓĞ %d ¸öÊÇÆäËûÍæ¼Ò¡£\n\n",
+        line += sprintf("\n ä½ åˆ°ç›®å‰ä¸ºæ­¢æ€»å…±æ€äº† %d ä¸ªäººï¼Œå…¶ä¸­æœ‰ %d ä¸ªæ˜¯å…¶ä»–ç©å®¶ã€‚\n\n",
                 my["MKS"] + my["PKS"], my["PKS"]);
         
    if(ob->query("kill/pkgain") ) { 
-          line +=sprintf(" £Ğ£ËµÀĞĞÔö¼Ó£º %s  \n",
+          line +=sprintf(" ï¼°ï¼«é“è¡Œå¢åŠ ï¼š %s  \n",
        COMBAT_D->chinese_daoxing(ob->query("kill/pkgain")));
           if(!ob->query("kill/pklose") &&
         !ob->query("kill/nkgain") ) line+="\n";
         }
    if(ob->query("kill/pklose") ) {
-          line +=sprintf(" £Ğ£ËµÀĞĞ¼õÉÙ£º %s\n",
+          line +=sprintf(" ï¼°ï¼«é“è¡Œå‡å°‘ï¼š %s\n",
        COMBAT_D->chinese_daoxing(ob->query("kill/pklose")));
           if(!ob->query("kill/nkgain") ) line+="\n";
         }
    if(ob->query("kill/nkgain") ) {
-          line +=sprintf(" £Î£ËµÀĞĞÔö¼Ó£º %s\n\n",
+          line +=sprintf(" ï¼®ï¼«é“è¡Œå¢åŠ ï¼š %s\n\n",
        COMBAT_D->chinese_daoxing(ob->query("kill/nkgain")));
         }
 
-        line += sprintf(" µÀĞĞ¾³½ç£º%s              ÎäÑ§¾³½ç£º%s\n",
+        line += sprintf(" é“è¡Œå¢ƒç•Œï¼š%s              æ­¦å­¦å¢ƒç•Œï¼š%s\n",
                  RANK_D->describe_dx(ob->query("daoxing")),  RANK_D->describe_exp(ob->query("combat_exp")) );
-        line += sprintf(" ·¨Á¦ĞŞÎª£º%s              ÄÚÁ¦ĞŞÎª£º%s\n",
+        line += sprintf(" æ³•åŠ›ä¿®ä¸ºï¼š%s              å†…åŠ›ä¿®ä¸ºï¼š%s\n",
                  RANK_D->describe_fali(ob->query("max_mana")),  RANK_D->describe_neili(ob->query("max_force")) );
 
         write(line);
@@ -208,11 +208,11 @@ blank_string[(val*25/max)*2..(eff*25/max)*2-1] : "") + NOR;
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : score
-           score <¶ÔÏóÃû³Æ>                   (Î×Ê¦×¨ÓÃ)
+æŒ‡ä»¤æ ¼å¼ : score
+           score <å¯¹è±¡åç§°>                   (å·«å¸ˆä¸“ç”¨)
 
-Õâ¸öÖ¸Áî¿ÉÒÔÏÔÊ¾Äã»òÖ¸¶¨¶ÔÏó(º¬¹ÖÎï)µÄ»ù±¾×ÊÁÏ¡£
-»ù±¾×ÊÁÏµÄÉè¶¨Çë²ÎÔÄ 'help setup'¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥æ˜¾ç¤ºä½ æˆ–æŒ‡å®šå¯¹è±¡(å«æ€ªç‰©)çš„åŸºæœ¬èµ„æ–™ã€‚
+åŸºæœ¬èµ„æ–™çš„è®¾å®šè¯·å‚é˜… 'help setup'ã€‚
 
 see also : hp
 HELP

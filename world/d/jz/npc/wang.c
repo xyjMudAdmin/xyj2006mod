@@ -4,11 +4,11 @@ inherit F_VENDOR_SALE;
 void create()
 {
   reload("wang");
-  set_name("Íõ´óÉ©", ({"wang dasao", "sao", "dasao"}));
-  set("title","ÌÇºùÂ«µêÀÏ°åÄï");
-  set("gender", "Å®ĞÔ");
+  set_name("ç‹å¤§å«‚", ({"wang dasao", "sao", "dasao"}));
+  set("title","ç³–è‘«èŠ¦åº—è€æ¿å¨˜");
+  set("gender", "å¥³æ€§");
   set("age", 32);
-  set("long","Ò»Î»³¤µÃºÜÈÊ´ÈµÄÖĞÄê¸¾Å®¡£\n");
+  set("long","ä¸€ä½é•¿å¾—å¾ˆä»æ…ˆçš„ä¸­å¹´å¦‡å¥³ã€‚\n");
   set("attitude", "peaceful");
   set("combat_exp", 15000);
 	set("daoxing",15000);	

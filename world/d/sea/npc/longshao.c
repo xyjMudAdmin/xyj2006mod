@@ -5,18 +5,18 @@ string expell_me(object me);
 
 void create()
 {
-       set_name("ÁúÉÙÒ¯", ({"long shaoye","shaoye","taizi","long","prince"}));
+       set_name("é¾™å°‘çˆ·", ({"long shaoye","shaoye","taizi","long","prince"}));
 
-set("long","ÁúÍõµÄ´óÉÙÒ¯£®\n");
-       set("gender", "ÄĞĞÔ");
+set("long","é¾™ç‹çš„å¤§å°‘çˆ·ï¼\n");
+       set("gender", "ç”·æ€§");
 	set("int", 25);
        set("age", 26);
-       set("title", "Áú¹¬Ì«×Ó");
+       set("title", "é¾™å®«å¤ªå­");
        set("attitude", "peaceful");
        set("combat_exp", 450000);
   set("daoxing", 300000);
 
-       set("rank_info/respect", "µîÏÂ");
+       set("rank_info/respect", "æ®¿ä¸‹");
        set("class","dragon");
        set("per", 30);
        set("max_kee", 1000);
@@ -47,11 +47,11 @@ set("long","ÁúÍõµÄ´óÉÙÒ¯£®\n");
         map_skill("parry", "fengbo-cha");
         map_skill("dodge", "dragonstep");
 
-        set("inquiry", ([ "Àë¹¬": (: expell_me :),
+        set("inquiry", ([ "ç¦»å®«": (: expell_me :),
                 "leave": (: expell_me :), ]) );
 
 
-      create_family("¶«º£Áú¹¬", 2, "Ë®×å");
+      create_family("ä¸œæµ·é¾™å®«", 2, "æ°´æ—");
 	setup();
 
         carry_object("/d/ourhome/obj/choupao")->wear();
@@ -60,16 +60,16 @@ set("long","ÁúÍõµÄ´óÉÙÒ¯£®\n");
 void attempt_apprentice(object ob)
 {
         command("look " + ob->query("id"));
-        if ( (string)ob->query("gender")=="ÄĞĞÔ"){
+        if ( (string)ob->query("gender")=="ç”·æ€§"){
            command("kick " + ob->query("id"));
-           command("say ÎÒÃ»¹¦·ò½ÌÄã£¡\n");
+           command("say æˆ‘æ²¡åŠŸå¤«æ•™ä½ ï¼\n");
            return;
         }
 
         command("sister " + ob->query("id"));
         command("recruit " + ob->query("id") );
-        command("say ºÙºÙ£¬Ö»Òª" + RANK_D->query_respect(ob) +
-"°ÑÊ¦¸¸ÎÒÅª¸ßĞËÁË£¬±£ÄãÈÙ»ª¸»¹óÏíÊÜ²»¾¡¡£\n");
+        command("say å˜¿å˜¿ï¼Œåªè¦" + RANK_D->query_respect(ob) +
+"æŠŠå¸ˆçˆ¶æˆ‘å¼„é«˜å…´äº†ï¼Œä¿ä½ è£åå¯Œè´µäº«å—ä¸å°½ã€‚\n");
         return;
 }
 
@@ -81,17 +81,17 @@ int recruit_apprentice(object ob)
 string expell_me(object me)
 {
   me=this_player();
-  if((string)me->query("family/family_name")=="¶«º£Áú¹¬")
+  if((string)me->query("family/family_name")=="ä¸œæµ·é¾™å®«")
     {
-        if ( (string)me->query("gender")=="ÄĞĞÔ"){
+        if ( (string)me->query("gender")=="ç”·æ€§"){
            command("slap " + me->query("id"));
-           return("ÈÂÊ²Ã´ÈÂ£¡Òª¹öµ°È¥ÎÊÎÒÃÇ¼ÒÀÏÍ·×Ó£¡\n");
+           return("åš·ä»€ä¹ˆåš·ï¼è¦æ»šè›‹å»é—®æˆ‘ä»¬å®¶è€å¤´å­ï¼\n");
         }
 
-      message_vision("ÁúÉÙÒ¯ÑÛÀáÍôÍôµØÍû×Å$N£¬Éì³öÊÖÏëÀ­×¡$N£¬µ«ÓÖËõÁË»ØÀ´¡£\n", me);
-      return ("ÄãÈ¥ÎÊÎÒ¸¸Íõ°É¡£¡£¡£ÎÒÔõÃ´ÖªµÀ£¿\n");
+      message_vision("é¾™å°‘çˆ·çœ¼æ³ªæ±ªæ±ªåœ°æœ›ç€$Nï¼Œä¼¸å‡ºæ‰‹æƒ³æ‹‰ä½$Nï¼Œä½†åˆç¼©äº†å›æ¥ã€‚\n", me);
+      return ("ä½ å»é—®æˆ‘çˆ¶ç‹å§ã€‚ã€‚ã€‚æˆ‘æ€ä¹ˆçŸ¥é“ï¼Ÿ\n");
     }
-  return ("²»ÖªµÀ£¡\n");
+  return ("ä¸çŸ¥é“ï¼\n");
 }
 
 void die()
@@ -116,4 +116,3 @@ void die()
       ::die();
 }
 
-ÿ

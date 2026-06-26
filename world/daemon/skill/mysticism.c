@@ -1,4 +1,4 @@
-// mysticism.c ¡¾ĞşĞşÉñ»ú¡¿
+// mysticism.c ã€ç„ç„ç¥æœºã€‘
 inherit SKILL;
 
 int valid_enable(string usage) { return usage=="spells"; }
@@ -7,7 +7,7 @@ int valid_learn(object me)
 {
         if( (int)me->query_skill("spells", 1) < 20 
                 || (int)me->query_skill("spells", 1) <= (int)me->query_skill("mysticism", 1) )
-                return notify_fail("ÄãµÄ·¨ÊõĞŞÎª»¹²»¹»¸ßÉî£¬ÎŞ·¨Ñ§Ï°ĞşĞşÉñ»ú¡£\n");
+                return notify_fail("ä½ çš„æ³•æœ¯ä¿®ä¸ºè¿˜ä¸å¤Ÿé«˜æ·±ï¼Œæ— æ³•å­¦ä¹ ç„ç„ç¥æœºã€‚\n");
         return 1;
 }
 

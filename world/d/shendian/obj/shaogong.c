@@ -5,13 +5,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name(HIB"ÉÒ¹«"NOR, ({"shao gong"}));
+  set_name(HIB"æ¢¢å…¬"NOR, ({"shao gong"}));
   set_weight(800);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¸öÌúÖıµÄĞ¡ÈË¡£\n");
-    set("unit", "¸ö");
+    set("long", "ä¸€ä¸ªé“é“¸çš„å°äººã€‚\n");
+    set("unit", "ä¸ª");
     set("material", "iron");
   }
   setup();

@@ -5,19 +5,19 @@ inherit F_LIQUID;
 
 void create()
 {
-   set_name("[36m´óº£Íë[m", ({"haiwan", "wan"}));
+   set_name("[36må¤§æµ·ç¢—[m", ({"haiwan", "wan"}));
    set_weight(700);
    if (clonep())
      set_default_object(__FILE__);
    else {
-     set("long", "Ò»¸ö¾«ÃÀµÄ´óÍë¡£\n");
-     set("unit", "¸ö");
+     set("long", "ä¸€ä¸ªç²¾ç¾Žçš„å¤§ç¢—ã€‚\n");
+     set("unit", "ä¸ª");
      set("value", 100);
      set("max_liquid", 30);
    }
    set("liquid", ([
      "type": "water",
-     "name": "ºì²è",
+     "name": "çº¢èŒ¶",
      "remaining": 10,
      "drunk_supply": 10,
    ]));

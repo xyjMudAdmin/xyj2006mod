@@ -6,50 +6,50 @@ inherit F_CLEAN_UP;
 #include "/cmds/std/valid_move.h";
 
 mapping default_dirs = ([
-	"north":		"±±",
-	"south":		"ÄÏ",
-	"east":			"¶«",
-	"west":			"Î÷",
-	"northup":		"±±±ß",
-	"southup":		"ÄÏ±ß",
-	"eastup":		"¶«±ß",
-	"westup":		"Î÷±ß",
-	"northdown":	"±±±ß",
-	"southdown":	"ÄÏ±ß",
-	"eastdown":		"¶«±ß",
-	"westdown":		"Î÷±ß",
-	"northeast":	"¶«±±",
-	"northwest":	"Î÷±±",
-	"southeast":	"¶«ÄÏ",
-	"southwest":	"Î÷ÄÏ",
-	"up":			"ÉÏ",
-	"down":			"ÏÂ",
-	"enter":		"Àï",
-	"out":			"Íâ",
+	"north":		"åŒ—",
+	"south":		"å—",
+	"east":			"ä¸œ",
+	"west":			"è¥¿",
+	"northup":		"åŒ—è¾¹",
+	"southup":		"å—è¾¹",
+	"eastup":		"ä¸œè¾¹",
+	"westup":		"è¥¿è¾¹",
+	"northdown":	"åŒ—è¾¹",
+	"southdown":	"å—è¾¹",
+	"eastdown":		"ä¸œè¾¹",
+	"westdown":		"è¥¿è¾¹",
+	"northeast":	"ä¸œåŒ—",
+	"northwest":	"è¥¿åŒ—",
+	"southeast":	"ä¸œå—",
+	"southwest":	"è¥¿å—",
+	"up":			"ä¸Š",
+	"down":			"ä¸‹",
+	"enter":		"é‡Œ",
+	"out":			"å¤–",
 ]);
 
 
 mapping reverse_dir=([
-	"north":		"ÄÏÃæ",
-	"south":		"±±Ãæ",
-	"east":	    	"Î÷Ãæ",
-	"west":	    	"¶«Ãæ",
-	"northup":		"ÄÏ±ß",
-	"southup":		"±±±ß",
-	"eastup":		"Î÷±ß",
-	"westup":		"¶«±ß",
-	"northdown":	"ÄÏ±ß",
-	"southdown":	"±±±ß",
-	"eastdown":		"Î÷±ß",
-	"westdown":		"¶«±ß",
-	"northeast":	"Î÷ÄÏ·½Ïò",
-	"northwest":	"¶«ÄÏ·½Ïò",
-	"southeast":	"Î÷±±·½Ïò",
-	"southwest":	"¶«±±·½Ïò",
-	"up":			"ÏÂÃæ",
-	"down":	    	"ÉÏÃæ",
-	"enter":		"ÍâÃæ",
-	"out":	    	"ÀïÃæ",
+	"north":		"å—é¢",
+	"south":		"åŒ—é¢",
+	"east":	    	"è¥¿é¢",
+	"west":	    	"ä¸œé¢",
+	"northup":		"å—è¾¹",
+	"southup":		"åŒ—è¾¹",
+	"eastup":		"è¥¿è¾¹",
+	"westup":		"ä¸œè¾¹",
+	"northdown":	"å—è¾¹",
+	"southdown":	"åŒ—è¾¹",
+	"eastdown":		"è¥¿è¾¹",
+	"westdown":		"ä¸œè¾¹",
+	"northeast":	"è¥¿å—æ–¹å‘",
+	"northwest":	"ä¸œå—æ–¹å‘",
+	"southeast":	"è¥¿åŒ—æ–¹å‘",
+	"southwest":	"ä¸œåŒ—æ–¹å‘",
+	"up":			"ä¸‹é¢",
+	"down":	    	"ä¸Šé¢",
+	"enter":		"å¤–é¢",
+	"out":	    	"é‡Œé¢",
 ]);
 
 void create() { seteuid(getuid()); }
@@ -64,16 +64,16 @@ int main(object me, string arg, int silent)
 	object *f_obs, *ob;
 	int valid;
     int count = 0, my_dex, i,n,i_env,i_obj;
-	if( !arg ) return notify_fail("ÄãÒªÍùÄÄ¸ö·½Ïò×ß£¿\n");
+	if( !arg ) return notify_fail("ä½ è¦å¾€å“ªä¸ªæ–¹å‘èµ°ï¼Ÿ\n");
 
         if(!valid_move(me)) return 0;
 
 	env = environment(me);
-	if(!env) return notify_fail("ÄãÄÄÀïÒ²È¥²»ÁË¡£\n");
+	if(!env) return notify_fail("ä½ å“ªé‡Œä¹ŸåŽ»ä¸äº†ã€‚\n");
 
 	if( !mapp(exit = env->query("exits")) || !exit[arg] ||  undefinedp(exit[arg]) ) {
 		if( query_verb()=="go")
-			return notify_fail("Õâ¸ö·½ÏòÃ»ÓÐ³öÂ·¡£\n");
+			return notify_fail("è¿™ä¸ªæ–¹å‘æ²¡æœ‰å‡ºè·¯ã€‚\n");
 		else
 			return 0;
 	}
@@ -83,9 +83,9 @@ int main(object me, string arg, int silent)
 	if (dest && objectp(dest))
 	    obj = dest;
 	else if( !(obj = load_object(dest)) )
-	        return notify_fail("ÄãÒªÈ¥µÄÇøÓò»¹Ã»ÓÐÁ¬Í¨¡£\n");
+	        return notify_fail("ä½ è¦åŽ»çš„åŒºåŸŸè¿˜æ²¡æœ‰è¿žé€šã€‚\n");
 	else if( !(obj = find_object(dest)) )
-		return notify_fail("ÎÞ·¨ÒÆ¶¯¡£\n");
+		return notify_fail("æ— æ³•ç§»åŠ¨ã€‚\n");
 
 	valid=(int)env->valid_leave(me, arg);
 	if( !valid ) return 0;
@@ -97,22 +97,22 @@ int main(object me, string arg, int silent)
 		dir = arg;
 
         if (ridee = me->ride())
-          ridemsg = ridee->query("ride/msg")+"×Å"+ridee->name()+"Ì¤×ÅÒ»¶äÏéÔÆ";
+          ridemsg = ridee->query("ride/msg")+"ç€"+ridee->name()+"è¸ç€ä¸€æœµç¥¥äº‘";
         else  
           ridemsg = "";
 
         if(ridee && !valid_move(ridee)) 
-           return notify_fail("ÄãµÄ×ùÆï×ß¶¯²»ÁË¡£\n");
+           return notify_fail("ä½ çš„åº§éª‘èµ°åŠ¨ä¸äº†ã€‚\n");
            
 if(me->is_ghost()&&domain_file(base_name(environment(me)))!="death")
  {              
- 	        write(BLU"Í»È»¼äÒõ·çÕóÕó£¬Äã¶ú±ßÏìÆðÒ»Õó¿Õ¶´¶øÓÖÒõÉ­µÄÉùÒô:¡®»ØÀ´Ó´£¬»ØÀ´Ó´!¡¯\n"NOR);
-		write(HIW"Ò»Õó°×Îí½«Äã¹üÁËÆðÀ´£¬ÄãÓÖ»Øµ½ÁË¹íÃÅ¹Ø\n"NOR);
+ 	        write(BLU"çªç„¶é—´é˜´é£Žé˜µé˜µï¼Œä½ è€³è¾¹å“èµ·ä¸€é˜µç©ºæ´žè€Œåˆé˜´æ£®çš„å£°éŸ³:â€˜å›žæ¥å“Ÿï¼Œå›žæ¥å“Ÿ!â€™\n"NOR);
+		write(HIW"ä¸€é˜µç™½é›¾å°†ä½ è£¹äº†èµ·æ¥ï¼Œä½ åˆå›žåˆ°äº†é¬¼é—¨å…³\n"NOR);
                 me->move("/d/death/gate");
                 return 1;
  }
 
-//ÒÔÏÂÊÇ¹ØÓÚ°×ÌìºÍºÚÒ¹ÏÔÊ¾µÄÇø±ð
+//ä»¥ä¸‹æ˜¯å…³äºŽç™½å¤©å’Œé»‘å¤œæ˜¾ç¤ºçš„åŒºåˆ«
 
 	if( !env->valid_leave(me, arg) ) return 0;
 
@@ -121,8 +121,8 @@ if(me->is_ghost()&&domain_file(base_name(environment(me)))!="death")
 	else
 		dir = arg;
 	if( !undefinedp(reverse_dir[arg]) )
-		dir1="´Ó"+reverse_dir[arg];
-	else dir1="²»ÖªµÀ´ÓÄÄÀï";
+		dir1="ä»Ž"+reverse_dir[arg];
+	else dir1="ä¸çŸ¥é“ä»Žå“ªé‡Œ";
 
 	n=NATURE_D->night();
 	i_env=(int)env->query("outdoors");
@@ -134,33 +134,33 @@ if(me->is_ghost()&&domain_file(base_name(environment(me)))!="death")
 	if (n && ! i_env && i_obj) i=3;
 	if (n && i_env && i_obj ) i =4;
 	if( me->is_fighting() ) 
-	{str="µøµø×²×²µØÅÜÁË¹ýÀ´£¬Ä£ÑùÓÐÐ©ÀÇ±·¡£\n";
-	 str1="Íù" + dir + env->query("short") +"Âä»Ä¶øÌÓÁË¡£\n";
+	{str="è·Œè·Œæ’žæ’žåœ°è·‘äº†è¿‡æ¥ï¼Œæ¨¡æ ·æœ‰äº›ç‹¼ç‹ˆã€‚\n";
+	 str1="å¾€" + dir + env->query("short") +"è½è’è€Œé€ƒäº†ã€‚\n";
 	}else
-		{str=dir1+env->query("short") +"×ßÁË¹ýÀ´¡£\n";str1="Íù" + dir + "Àë¿ª¡£\n";}
+		{str=dir1+env->query("short") +"èµ°äº†è¿‡æ¥ã€‚\n";str1="å¾€" + dir + "ç¦»å¼€ã€‚\n";}
 
 	if (objectp(thing = me->query_temp("armor/cloth")))
-			thing_msg = "Éí×Å" + thing->query("name");
+			thing_msg = "èº«ç€" + thing->query("name");
 		else
-			thing_msg = "È«ÉíÒ»Ë¿²»¹ÒµØ";
+			thing_msg = "å…¨èº«ä¸€ä¸ä¸æŒ‚åœ°";
 	        if (objectp(thing = me->query_temp("weapon")))
-			thing_msg += "ÊÖÖ´" + thing->query("name");
-	if ( me->query("race") == "Ò°ÊÞ")
+			thing_msg += "æ‰‹æ‰§" + thing->query("name");
+	if ( me->query("race") == "é‡Žå…½")
 		{
-			mout = me->name() + "ºôµØÍù" + dir + "Ò»´Ü¾ÍÏûÊ§ÁË¡£\n";
-			min = me->name() + "´Ó" + dir + env->query("short") + "ºôµØ´ÜÁË³öÀ´£¬¾¯ÌèµØËÄÖÜÕÅÍû×Å¡£\n";
+			mout = me->name() + "å‘¼åœ°å¾€" + dir + "ä¸€çªœå°±æ¶ˆå¤±äº†ã€‚\n";
+			min = me->name() + "ä»Ž" + dir + env->query("short") + "å‘¼åœ°çªœäº†å‡ºæ¥ï¼Œè­¦æƒ•åœ°å››å‘¨å¼ æœ›ç€ã€‚\n";
 		}
 		else
 		{
 if (ridee = me->ride())
 			{
 	if( ridee && ridee->query("bird") ) {
-     str="Æï×Å"+ridee->name()+dir1+env->query("short") +"·ÉÁË¹ýÀ´¡£\n";
-     str1="Æï×Å"+ridee->name()+"Íù" + dir  + "·ÉÈ¥¡£\n";
+     str="éª‘ç€"+ridee->name()+dir1+env->query("short") +"é£žäº†è¿‡æ¥ã€‚\n";
+     str1="éª‘ç€"+ridee->name()+"å¾€" + dir  + "é£žåŽ»ã€‚\n";
 	}else{
 
-	str="Æï×Å"+ridee->name()+dir1+env->query("short") +"Ò»Â·¼²³Û¶øÀ´¡£\n";
-	str1="Æï×Å"+ridee->name()+"Íù" + dir + "¼²³Û¶øÈ¥¡£\n";
+	str="éª‘ç€"+ridee->name()+dir1+env->query("short") +"ä¸€è·¯ç–¾é©°è€Œæ¥ã€‚\n";
+	str1="éª‘ç€"+ridee->name()+"å¾€" + dir + "ç–¾é©°è€ŒåŽ»ã€‚\n";
 	}
 	switch( i)
 	{	case 1 : 
@@ -168,39 +168,39 @@ if (ridee = me->ride())
 		min = me->name() + thing_msg +str;
 		break;
 		case 2 :
-		if(me->query("gender") == "Å®ÐÔ")
+		if(me->query("gender") == "å¥³æ€§")
 		{
-		mout = "Ò»ÌõÙ»Ó°" + str1;
+		mout = "ä¸€æ¡å€©å½±" + str1;
 		min =  me->name() + thing_msg + str;
 		}
 		else
 		{
-		mout = "Ò»ÌõºÚÓ°"  +str1;
+		mout = "ä¸€æ¡é»‘å½±"  +str1;
 		min  = me->name() + thing_msg +str;
 		}
 		break;	
 		case 3 :
-		if(me->query("gender") == "Å®ÐÔ")
+		if(me->query("gender") == "å¥³æ€§")
 		{
 		mout = me->name() + str1;
-		min =  "Ò»ÌõÙ»Ó°" + thing_msg + str;
+		min =  "ä¸€æ¡å€©å½±" + thing_msg + str;
 		}
 		else
 		{
 		mout = me->name() + str1;
-		min  = "Ò»ÌõºÚÓ°" + thing_msg + str;
+		min  = "ä¸€æ¡é»‘å½±" + thing_msg + str;
 		}
 		break;
 		case 4 :
-			if(me->query("gender") == "Å®ÐÔ")
+			if(me->query("gender") == "å¥³æ€§")
 		{
-		mout = "Ò»ÌõÙ»Ó°" + str1;
-		min =  "Ò»ÌõÙ»Ó°" + thing_msg + str;
+		mout = "ä¸€æ¡å€©å½±" + str1;
+		min =  "ä¸€æ¡å€©å½±" + thing_msg + str;
 		}
 		else
 		{
-		mout = "Ò»ÌõºÚÓ°" + str1;
-		min  = "Ò»ÌõºÚÓ°" + thing_msg + str;
+		mout = "ä¸€æ¡é»‘å½±" + str1;
+		min  = "ä¸€æ¡é»‘å½±" + thing_msg + str;
 		}
 	}
 		}
@@ -213,48 +213,48 @@ if (ridee = me->ride())
 		min = me->name() + thing_msg + str;
 		break;
 		case 2 :
-		if(me->query("gender") == "Å®ÐÔ")
+		if(me->query("gender") == "å¥³æ€§")
 		{
-		mout = "Ò»ÌõÙ»Ó°" + str1;
+		mout = "ä¸€æ¡å€©å½±" + str1;
 		min =  me->name() + thing_msg + str;
 		}
 		else
 		{
-		mout = "Ò»ÌõºÚÓ°" + str1;
+		mout = "ä¸€æ¡é»‘å½±" + str1;
 		min  = me->name() + thing_msg + str;
 		}
 		break;	
 		case 3 :
-		if(me->query("gender") == "Å®ÐÔ")
+		if(me->query("gender") == "å¥³æ€§")
 		{
 		mout = me->name() + str1;
-		min =  "Ò»ÌõÙ»Ó°" + thing_msg + str;
+		min =  "ä¸€æ¡å€©å½±" + thing_msg + str;
 		}
 		else
 		{
 		mout = me->name() + str1;
-		min  = "Ò»ÌõºÚÓ°" + thing_msg + str;
+		min  = "ä¸€æ¡é»‘å½±" + thing_msg + str;
 		}
 		break;
 		case 4 :
-			if(me->query("gender") == "Å®ÐÔ")
+			if(me->query("gender") == "å¥³æ€§")
 		{
-		mout = "Ò»ÌõÙ»Ó°" + str1;
-		min =  "Ò»ÌõÙ»Ó°" + thing_msg + str;
+		mout = "ä¸€æ¡å€©å½±" + str1;
+		min =  "ä¸€æ¡å€©å½±" + thing_msg + str;
 		}
 		else
 		{
-		mout = "Ò»ÌõºÚÓ°" + str1;
-		min  = "Ò»ÌõºÚÓ°" + thing_msg + str;
+		mout = "ä¸€æ¡é»‘å½±" + str1;
+		min  = "ä¸€æ¡é»‘å½±" + thing_msg + str;
 		}
 	}
 		}
 		}
-//////////////////////°×ÌìºÚÒ¹ÏÞ¶¨½áÊø
+//////////////////////ç™½å¤©é»‘å¤œé™å®šç»“æŸ
 		if( !wizardp(me) || !me->query("env/invisibility") )
 	{
 	    	if (environment(me) && environment(me)->query("no_look"))
-				message( "vision", "Ò»¸öÄ£ºýµÄÓ°×Ó" +  mout, environment(me), ({me}) );
+				message( "vision", "ä¸€ä¸ªæ¨¡ç³Šçš„å½±å­" +  mout, environment(me), ({me}) );
 		else
 	message( "vision", mout, environment(me), ({me}) );
 			}
@@ -262,7 +262,7 @@ if (ridee = me->ride())
 		me->remove_all_enemy();
 		if( !wizardp(me) || !me->query("env/invisibility") ) {
 	    			if (environment(me) && environment(me)->query("no_look"))
-		    			message( "vision", "Ò»¸öÄ£ºýµÄÓ°×Ó" +  min, environment(me), ({me}) );
+		    			message( "vision", "ä¸€ä¸ªæ¨¡ç³Šçš„å½±å­" +  min, environment(me), ({me}) );
 				else
 		message( "vision", min, environment(me), ({me}) );
 				}
@@ -270,15 +270,15 @@ if (ridee = me->ride())
 		if (env != obj)
 			all_inventory(env)->follow_me(me, arg);
 //		if (ridee)
-//			tell_object (me,"Äã"+min);
-		/////////////É±ÈË·¸Í¨¼©
+//			tell_object (me,"ä½ "+min);
+		/////////////æ€äººçŠ¯é€šç¼‰
 		if (userp(me) && me->query_condition("no_pk_time") &&
 		me->query_temp("rumor_time")+10<time() &&
 		  MISC_D->find_place(environment(me))!=
 		me->query_temp("last_place"))
 		{ 
 		  me->set_temp("last_place",MISC_D->find_place(environment(me)));
-		  msg="ÌýËµ¹Ù¸®Í¨¼©É±ÈË·¸"+HIW+me->query("name")+HIM+"×î½üÔÚ"+HIC+me->query_temp("last_place")+HIM+"¸½½ü³öÃ»¡£\n";
+		  msg="å¬è¯´å®˜åºœé€šç¼‰æ€äººçŠ¯"+HIW+me->query("name")+HIM+"æœ€è¿‘åœ¨"+HIC+me->query_temp("last_place")+HIM+"é™„è¿‘å‡ºæ²¡ã€‚\n";
 		CHANNEL_D->do_channel(this_object(),"rumor",msg);
 		me->set_temp("rumor_time",time());
 			}
@@ -298,14 +298,14 @@ void do_flee(object me)
 	if( !mapp(exits) || !sizeof(exits) ) return;
 	directions = keys(exits);
 	if (environment(me) && environment(me)->query("no_flee")) return;
-	tell_object(me, "¿´À´¸ÃÕÒ»ú»áÌÓÅÜÁË£®£®£®\n");
+	tell_object(me, "çœ‹æ¥è¯¥æ‰¾æœºä¼šé€ƒè·‘äº†ï¼Žï¼Žï¼Ž\n");
         if( me->query_temp("no_move") ) {
-          tell_object (me, "¿ÉÄã±»¶¨×¡ÁË£¬ÌÓ²»µô£¡\n");
+          tell_object (me, "å¯ä½ è¢«å®šä½äº†ï¼Œé€ƒä¸æŽ‰ï¼\n");
           return;
         }
 
 	if( random(me->query_skill("dodge")/10 + me->query("kar")) < 10 ) {
-	   tell_object(me, "ÄãÌÓÅÜÊ§°Ü¡£\n");
+	   tell_object(me, "ä½ é€ƒè·‘å¤±è´¥ã€‚\n");
 	   return;
 	}
 
@@ -315,9 +315,9 @@ void do_flee(object me)
 int help(object me)
 {
 	write(@HELP
-Ö¸Áî¸ñÊ½ : go <·½Ïò>
+æŒ‡ä»¤æ ¼å¼ : go <æ–¹å‘>
  
-ÈÃÄãÍùÖ¸¶¨µÄ·½ÏòÒÆ¶¯¡£
+è®©ä½ å¾€æŒ‡å®šçš„æ–¹å‘ç§»åŠ¨ã€‚
  
 HELP
     );

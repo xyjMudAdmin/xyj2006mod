@@ -8,10 +8,10 @@ void ready_tongming(object ob);
 
 void create()
 {
-   set("short", "°ËØÔÂ¯¡¡Ç¬¹¬");
+   set("short", "å…«å¦ç‚‰ã€€ä¹¾å®«");
    set("long",@LONG
 
-Õâ°ËØÔÂ¯ÖĞËÄ´¦¶¼ÊÇÎÄÎäÖ®»ğ£¬×øÔÚÆäÖĞ£¬Ö»¸Ğµ½»ëÉíÔïÈÈÄÑµ±¡£
+è¿™å…«å¦ç‚‰ä¸­å››å¤„éƒ½æ˜¯æ–‡æ­¦ä¹‹ç«ï¼Œååœ¨å…¶ä¸­ï¼Œåªæ„Ÿåˆ°æµ‘èº«ç‡¥çƒ­éš¾å½“ã€‚
 
 LONG
         );
@@ -44,7 +44,7 @@ void do_check(object ob, object env)
    object guai,me = ob;
 
    string *msg = ({
-      HIY"ËÄ±Ú¾íÆğÒ»ÍÅ»ğÑæ£¬ÉÕµÃÄã½¹Í·ÀÃ¶î£¡\n"NOR,     
+      HIY"å››å£å·èµ·ä¸€å›¢ç«ç„°ï¼Œçƒ§å¾—ä½ ç„¦å¤´çƒ‚é¢ï¼\n"NOR,     
    });
    string *huo = ({
       "/d/dntg/sky/npc/huolong.c",
@@ -62,8 +62,8 @@ void do_check(object ob, object env)
       && living(ob) && random(2) ){
       guai= new(huo[random(sizeof(huo))]);
       guai->move(environment(ob));
-          message_vision("Ö»¼û»ğ²¿Éñ±ø£¬½«ÊÖÖĞµÄÁîÆìÒ»Õ¹£¬¶ÙÊ±ËÄ±ÚĞÜĞÜ´ó»ğÏòÄã¾íÀ´£¡\n");
-      message_vision("ĞÜĞÜÁÒ»ğÖĞÍ»È»´Ü³öÒ»Ö»$N¡£\n",guai);
+          message_vision("åªè§ç«éƒ¨ç¥å…µï¼Œå°†æ‰‹ä¸­çš„ä»¤æ——ä¸€å±•ï¼Œé¡¿æ—¶å››å£ç†Šç†Šå¤§ç«å‘ä½ å·æ¥ï¼\n");
+      message_vision("ç†Šç†Šçƒˆç«ä¸­çªç„¶çªœå‡ºä¸€åª$Nã€‚\n",guai);
    }
    
    if((int)me->query("huoyan/time") > 20) me->add("huoyan/time",-20);
@@ -71,11 +71,11 @@ void do_check(object ob, object env)
       me->set("huoyan/bgl","done");
       me->set("startroom","/d/city/kezhan");
       me->save();
-      tell_room(environment(ob),"Â¯ÍâÀÏ¾ıËµ£ºÆßÆßËÄÊ®¾ÅÌìÒÑ¹ı£¬ÁÂÄÇØËÒ²ÔçÒÑ±»Á¶³É»Ò½ı£¡\n");
-      tell_room(environment(ob),"ÀÏ¾ı¸ß½ĞÒ»Éù£ºÍ¯¶ù£¬¿ªÂ¯£¡\n");
-      message_vision("Â¯ÃÅ´ò¿ªÁË£¬$N¡°±Ä¡±µÄÌøÁË³öÈ¥£¡\n",ob);
+      tell_room(environment(ob),"ç‚‰å¤–è€å›è¯´ï¼šä¸ƒä¸ƒå››åä¹å¤©å·²è¿‡ï¼Œè°…é‚£å®ä¹Ÿæ—©å·²è¢«ç‚¼æˆç°çƒ¬ï¼\n");
+      tell_room(environment(ob),"è€å›é«˜å«ä¸€å£°ï¼šç«¥å„¿ï¼Œå¼€ç‚‰ï¼\n");
+      message_vision("ç‚‰é—¨æ‰“å¼€äº†ï¼Œ$Nâ€œè¹¦â€çš„è·³äº†å‡ºå»ï¼\n",ob);
       ob->move("/d/dntg/sky/tongmingdian");
-      tell_room(environment(ob),"ÖÚÌì¶¡Ì§À´Ò»×öÁ¶µ¤Â¯£¬¡°ºô¡±µÄÒ»Éù´ÓÀïÃæ±Ä³öÒ»¸öÈËÀ´¡£\n",ob);
+      tell_room(environment(ob),"ä¼—å¤©ä¸æŠ¬æ¥ä¸€åšç‚¼ä¸¹ç‚‰ï¼Œâ€œå‘¼â€çš„ä¸€å£°ä»é‡Œé¢è¹¦å‡ºä¸€ä¸ªäººæ¥ã€‚\n",ob);
       ready_tongming(ob);
       return;
    }
@@ -92,8 +92,8 @@ void ready_tongming(object ob)
 
    if(!env) env = "/d/dntg/sky/tongmingdian.c";
    laojun = new(__DIR__"npc/tslj");    
-   laojun->command_function("chat ´óÊÂ²»ºÃ£¡"+ob->name()+"´Ó°ËØÔÂ¯ÖĞÌÓ³öÀ´ÁË£¡\n");
-   message_vision(""HIR"$NÅ­»ğÉÏ×²£¬Ò»½ÅÌß·­ÀÏ¾ıÂ¯£¬¶ÏºÈÒ»Éù£º´ıÎÒÉ±µ½ÌìÍ¥£¬¶áÁËÄÇ»è¾ıµÄ±¦×ù£¡"NOR"\n",ob);
+   laojun->command_function("chat å¤§äº‹ä¸å¥½ï¼"+ob->name()+"ä»å…«å¦ç‚‰ä¸­é€ƒå‡ºæ¥äº†ï¼\n");
+   message_vision(""HIR"$Næ€’ç«ä¸Šæ’ï¼Œä¸€è„šè¸¢ç¿»è€å›ç‚‰ï¼Œæ–­å–ä¸€å£°ï¼šå¾…æˆ‘æ€åˆ°å¤©åº­ï¼Œå¤ºäº†é‚£æ˜å›çš„å®åº§ï¼"NOR"\n",ob);
    destruct(laojun);
    list = all_inventory(env);
    i = sizeof(env);
@@ -104,8 +104,8 @@ void ready_tongming(object ob)
       guan = new("/d/dntg/sky/npc/yszj.c");
       guan->move(env);
    }
-   guan->command_function("chat "+ob->name()+"Õâ¸ö"+RANK_D->query_rude(ob)+"´òµ½Í¨Ã÷µîÁË£¡\n");
-   message_vision("$N»ÓÊÖÒ»ÕĞ£¬»½À´¼¸ÃûÁé¹Ù£¬½«$nÎ§ÔÚÖĞ¼ä£¡\n",guan,ob);
+   guan->command_function("chat "+ob->name()+"è¿™ä¸ª"+RANK_D->query_rude(ob)+"æ‰“åˆ°é€šæ˜æ®¿äº†ï¼\n");
+   message_vision("$NæŒ¥æ‰‹ä¸€æ‹›ï¼Œå”¤æ¥å‡ åçµå®˜ï¼Œå°†$nå›´åœ¨ä¸­é—´ï¼\n",guan,ob);
    if(ysn != 4)
       for(n==0;n< 4-lgn;n++){
          guan = new("/d/dntg/sky/npc/lingguan");

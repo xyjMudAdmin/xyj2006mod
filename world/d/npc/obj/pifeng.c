@@ -8,15 +8,15 @@ inherit SURCOAT;
 
 void create()
 {
-	set_name(HIC"°×ºüÅû·ç"NOR, ({"baihu pifeng","pifeng","cloth"}) );
-	set("long", "¾İËµ´Ë¼şÅû·çÊÇÊÕ¼¯ÁË¼¸Ç§Ö»°×ºüÀêÒ¸ÏÂµÄĞ¡¿éÆ¤Ã«·ìÖÆ¶ø³É¡£\n");
+	set_name(HIC"ç™½ç‹æŠ«é£"NOR, ({"baihu pifeng","pifeng","cloth"}) );
+	set("long", "æ®è¯´æ­¤ä»¶æŠ«é£æ˜¯æ”¶é›†äº†å‡ åƒåªç™½ç‹ç‹¸è…‹ä¸‹çš„å°å—çš®æ¯›ç¼åˆ¶è€Œæˆã€‚\n");
 	set_weight(1000);
         if( clonep() )
 		set_default_object(__FILE__);
 	else {
 		
-                set("unit", "¼ş");
-                set("long","°×ºüÅû·ç¡£\n");
+                set("unit", "ä»¶");
+                set("long","ç™½ç‹æŠ«é£ã€‚\n");
                 set("no_put",1); 
                 set("value",0);      
                 set("no_sell",1);

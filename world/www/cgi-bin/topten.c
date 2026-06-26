@@ -2,7 +2,7 @@
    www/cgi-bin/topten.c
    created by ammy@yszz
    2001/04/12
-   Ê®´ó¸ßÊÖÅÅĞĞ°ñ   
+   åå¤§é«˜æ‰‹æ’è¡Œæ¦œ   
 */	
 
 #include <mudlib.h>
@@ -10,15 +10,15 @@
 //inherit F_REMOVEANSI;
 
 private mapping all_types = ([
-	"daoxing" : 	({"µÃµÀÕæÏÉ"}),
-	"exp" : 	({"ÎäÁÖ¸ßÊÖ"}),
-//"force" :       ({"ÄÚÁ¦"}),
-// "spells" :      ({"·¨Á¦"}),
-"rich" :        ({"¸»ÈË"}),
-// "pker" :        ({"É±ÈË¿ñ"}),
-//"per1" :        ({"Ë§¸ç"}),
-// "per2" :        ({"ÃÀÅ®"}),
-//"age" :         ({"ÀÏÍæ¼Ò"}),
+	"daoxing" : 	({"å¾—é“çœŸä»™"}),
+	"exp" : 	({"æ­¦æ—é«˜æ‰‹"}),
+//"force" :       ({"å†…åŠ›"}),
+// "spells" :      ({"æ³•åŠ›"}),
+"rich" :        ({"å¯Œäºº"}),
+// "pker" :        ({"æ€äººç‹‚"}),
+//"per1" :        ({"å¸…å“¥"}),
+// "per2" :        ({"ç¾å¥³"}),
+//"age" :         ({"è€ç©å®¶"}),
 ]);
 
 string gateway()
@@ -33,7 +33,7 @@ string gateway()
         
         str =str_h;
         
-        str +="<div align=center><br>¡ù&nbsp;"+MUD_NAME+"¡ù¸ßÊÖÅÅĞĞ°ñ</div>";
+        str +="<div align=center><br>â€»&nbsp;"+MUD_NAME+"â€»é«˜æ‰‹æ’è¡Œæ¦œ</div>";
         str += "<table border=0 width='750' cellspacing=0 cellpadding=0 align=center bgcolor='black'>";
         str += "<tr>";
         
@@ -44,16 +44,16 @@ string gateway()
         for (k=0;k<sizeof(list);k++)
         {
         	f_name="/data/topten/"+list[k]+".o";	
-		b_name="<div algin=center>Ê®´ó"
+		b_name="<div algin=center>åå¤§"
 		       +all_types[list[k]][0]
-		       +"ÅÅĞĞ°ñ</div>";
+		       +"æ’è¡Œæ¦œ</div>";
        		       		
        		
        		if(file_size(f_name)==-1){
 			str +="<td valign=top><table border=0 width='100%' cellspacing=1 cellpadding=4>"; 
         		str+="<tr bgcolor=whitesmoke>";
         		str+="<td nowrap>"+b_name+"<br></td></tr>";
-                	str +="<tr><td bgcolor=whitesmoke align=center><font color=red>WRONG!<br></font>"+b_name+"Êı¾İÎÄ¼ş»¹Ã»ÓĞ´´½¨£¡<br><br>"
+                	str +="<tr><td bgcolor=whitesmoke align=center><font color=red>WRONG!<br></font>"+b_name+"æ•°æ®æ–‡ä»¶è¿˜æ²¡æœ‰åˆ›å»ºï¼<br><br>"
         		+"</td><tr>";
         		str+="</table></td>";
         		continue;}

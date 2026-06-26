@@ -14,7 +14,7 @@ string topten_query(string);
 
 void topten_checkplayer(object player)
 { 
-	//¶ÔÓÚÍâÃ²µÈÊôĞÔÓÃÏÈÌì»¹ÊÇºóÌìÄØ£¿»¹ÓĞÓĞĞ©ÊÇĞèÒªÓĞµãÇø·ÖµÄ£¨±ÈÈçÄĞÅ®ĞÔ±ğ£©
+	//å¯¹äºå¤–è²Œç­‰å±æ€§ç”¨å…ˆå¤©è¿˜æ˜¯åå¤©å‘¢ï¼Ÿè¿˜æœ‰æœ‰äº›æ˜¯éœ€è¦æœ‰ç‚¹åŒºåˆ†çš„ï¼ˆæ¯”å¦‚ç”·å¥³æ€§åˆ«ï¼‰
 	if (wizardp(player)) 
 	 {
 	  topten_del(player->query("id"),"rich");
@@ -37,7 +37,7 @@ int topten_save(string f_name,string b_name,string str)
 	for(i=0;i<sizeof(astr)&&i<10;i++)
 		str+=astr[i]+"\n";
 	if(!write_file(f_name,str,1))
-		return notify_fail("ÎŞ·¨Ğ´ÎÄ¼ş"+f_name+"£¬È¨ÏŞ²»¹»!²»ÄÜ¸üĞÂ"+b_name+"!\n");
+		return notify_fail("æ— æ³•å†™æ–‡ä»¶"+f_name+"ï¼Œæƒé™ä¸å¤Ÿ!ä¸èƒ½æ›´æ–°"+b_name+"!\n");
 	return 1;
 }
 
@@ -60,21 +60,21 @@ string topten_query(string type)
 			f_name=TOPTEN_EXP;
 			break;
 		default:
-			return "Ã»ÓĞ"+type+"ÕâÖÖÅÅĞĞ°ñ£¡\n";
+			return "æ²¡æœ‰"+type+"è¿™ç§æ’è¡Œæ¦œï¼\n";
 	}
 	if(file_size(f_name)==-1)
-		return b_name+"µÄÊı¾İÎÄ¼ş»¹Ã»ÓĞ´´½¨£¡\n";
+		return b_name+"çš„æ•°æ®æ–‡ä»¶è¿˜æ²¡æœ‰åˆ›å»ºï¼\n";
 	astr=explode(read_file(f_name),"\n");
-	str=HIY+CHINESE_MUD_NAME+"£º\n"NOR+HIC+b_name+"\n";
+	str=HIY+CHINESE_MUD_NAME+"ï¼š\n"NOR+HIC+b_name+"\n";
 	for(i=0;i<sizeof(astr);i++)
 	{
 		bstr=explode(astr[i],";");
-		str+=HIC"ÅÅĞĞµÚ"+chinese_number(i+1)+"£º"HIW;
+		str+=HIC"æ’è¡Œç¬¬"+chinese_number(i+1)+"ï¼š"HIW;
 		for(j=0;j<sizeof(bstr);j++)
 		{
 			if(sscanf(bstr[j],"%s(%s)%d",name,id,data)!=3)
-				return "Êı¾İ´íÎó!ÎÄ¼ş£º"+f_name+"µÚ"+i+"ĞĞµÚ"+j+"Ïî£¡\n"+
-					"¸ÃĞĞÊı¾İ£º"+bstr[j]+"\n";
+				return "æ•°æ®é”™è¯¯!æ–‡ä»¶ï¼š"+f_name+"ç¬¬"+i+"è¡Œç¬¬"+j+"é¡¹ï¼\n"+
+					"è¯¥è¡Œæ•°æ®ï¼š"+bstr[j]+"\n";
 			str+=name+"("+id+")\t";
 		}
 		str+="\n"NOR;
@@ -96,7 +96,7 @@ int get_all_data(object player,string type)
 			total=(int)player->query("combat_exp");
 			break;
 		default:
-			total=-1;//ÓÃ-1±êÖ¾ÀàĞÍ³ö´í£¡
+			total=-1;//ç”¨-1æ ‡å¿—ç±»å‹å‡ºé”™ï¼
 	}
 	return total;
 }
@@ -120,18 +120,18 @@ int topten_del(string pid,string type)
 			f_name=TOPTEN_EXP;
 			break;
 		default:
-			return notify_fail("Ã»ÓĞ"+type+"ÕâÖÖÅÅĞĞ°ñ£¡\n");
+			return notify_fail("æ²¡æœ‰"+type+"è¿™ç§æ’è¡Œæ¦œï¼\n");
 	}
 	if(file_size(f_name)==-1)
-		return notify_fail(b_name+"»¹Ã»ÓĞ´´½¨£¡\n");
+		return notify_fail(b_name+"è¿˜æ²¡æœ‰åˆ›å»ºï¼\n");
 	str=read_file(f_name);
 	astr=explode(str,"\n");
 	for(i=0;i<sizeof(astr);i++)
 	{
-		if(strsrch(astr[i],pid)!=-1)//¸ÃĞĞ°üÀ¨idÔòÎªÕæ
+		if(strsrch(astr[i],pid)!=-1)//è¯¥è¡ŒåŒ…æ‹¬idåˆ™ä¸ºçœŸ
 		{
 			if(strsrch(astr[i],";")==-1)
-			//ÎªÕæ±íÊ¾¸ÃĞĞÖ»ÓĞÒ»¸öid£¬¼´pid
+			//ä¸ºçœŸè¡¨ç¤ºè¯¥è¡Œåªæœ‰ä¸€ä¸ªidï¼Œå³pid
 			{
 				str="";
 				for(j=0;j<sizeof(astr);j++)
@@ -143,7 +143,7 @@ int topten_del(string pid,string type)
 			{
 				bstr=explode(astr[i],";");
 				for(j=0;j<sizeof(bstr);j++)
-					if(strsrch(bstr[j],pid)!=-1)//ËµÃ÷¸ÃÏî¼´pid,Ó¦¸ÃÈ¥³ı
+					if(strsrch(bstr[j],pid)!=-1)//è¯´æ˜è¯¥é¡¹å³pid,åº”è¯¥å»é™¤
 					{
 						astr[i]="";
 						for(k=0;k<sizeof(bstr);k++)
@@ -156,7 +156,7 @@ int topten_del(string pid,string type)
 								else
 									astr[i]+=bstr[k];
 							}
-						//±¾À´È¥³ıºójµÄÑ­»·Ó¦¸ÃÍ£Ö¹,µ«ÊÇ²»Ó°Ïì½á¹û
+						//æœ¬æ¥å»é™¤åjçš„å¾ªç¯åº”è¯¥åœæ­¢,ä½†æ˜¯ä¸å½±å“ç»“æœ
 					}
 				str=implode(astr,"\n");
 				return topten_save(f_name,b_name,str);
@@ -186,7 +186,7 @@ int topten_add(object player,string type)
 			f_name=TOPTEN_EXP;
 			break;
 		default:
-			return notify_fail("Ã»ÓĞ"+type+"ÕâÖÖÅÅĞĞ°ñ£¡\n");
+			return notify_fail("æ²¡æœ‰"+type+"è¿™ç§æ’è¡Œæ¦œï¼\n");
 	}
 	if(!objectp(player)||!userp(player))
 		return 0;
@@ -196,10 +196,10 @@ int topten_add(object player,string type)
 			get_all_data(player,type);
 		return topten_save(f_name,b_name,str);
 	}
-	//Ö÷Òª³ÌĞò£¡
+	//ä¸»è¦ç¨‹åºï¼
 	if(get_all_data(player,type)==-1)
-		return notify_fail("Êı¾İ²éÑ¯´íÎó£¬¿ÉÄÜÊÇ²éÑ¯ÀàĞÍ´íÎó£¡\n");
-	//Ó¦¸ÃÏÈÅÅ³ı¸ÃplayerµÄid!
+		return notify_fail("æ•°æ®æŸ¥è¯¢é”™è¯¯ï¼Œå¯èƒ½æ˜¯æŸ¥è¯¢ç±»å‹é”™è¯¯ï¼\n");
+	//åº”è¯¥å…ˆæ’é™¤è¯¥playerçš„id!
 	topten_del(player->query("id"),type);
 	str=read_file(f_name);
 	astr=explode(str,"\n");
@@ -208,11 +208,11 @@ int topten_add(object player,string type)
 	{
 		if(sscanf(astr[i],"%s(%s)%d",name,id,data)!=3)
 			if(sscanf(astr,"%s(%s)%d;%*s",name,id,data)!=3)
-				return notify_fail(b_name+"ÎÄ¼şÊı¾İ´íÎó£¡Çëºô½ĞÎ×Ê¦£¡\n");
+				return notify_fail(b_name+"æ–‡ä»¶æ•°æ®é”™è¯¯ï¼è¯·å‘¼å«å·«å¸ˆï¼\n");
 		str="";
 		if(data<(int)get_all_data(player,type))
 		{
-			//µ¥¶À¼ÓÈë£¬ÔİÊ±Ã»¿¼ÂÇÈËÊı³¬¹ıÊ®ĞĞ£¡
+			//å•ç‹¬åŠ å…¥ï¼Œæš‚æ—¶æ²¡è€ƒè™‘äººæ•°è¶…è¿‡åè¡Œï¼
 			for(j=0;j<sizeof(astr);j++)
 			{
 				if(j==i)
@@ -227,7 +227,7 @@ int topten_add(object player,string type)
 		else
 		if(data==(int)get_all_data(player,type))
 		{
-			//²¢ÅÅ¼ÓÈë
+			//å¹¶æ’åŠ å…¥
 			for(j=0;j<sizeof(astr);j++)
 			{
 				if(j==i)

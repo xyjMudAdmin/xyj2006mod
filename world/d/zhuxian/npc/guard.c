@@ -3,10 +3,10 @@ inherit NPC;
 void create()
 {
 
-        set_name("ÊØÎÀ", ({ "guard" }) );
-        set("race", "ÈËÀà");
+        set_name("å®ˆå«", ({ "guard" }) );
+        set("race", "äººç±»");
         set("age", 3000);
-        set("long", "¿´À´ÊØÎÀ²»»áÈÃÄã½øÈ¥µÄ¡£\n");
+        set("long", "çœ‹æ¥å®ˆå«ä¸ä¼šè®©ä½ è¿›å»çš„ã€‚\n");
         set("str", 20);
         set("cor", 30);
         set("max_force", 3000);
@@ -72,8 +72,8 @@ void init()
         who=this_player();
 
         if(me->is_fighting())
-                return notify_fail("ÂıÂıÀ´£¬²»Òª¼±¡£\n");
-        message_vision("$N¶Ô$n´óº°Ò»Éù£º¿´ÕĞ£¡\n\n", who,me);
+                return notify_fail("æ…¢æ…¢æ¥ï¼Œä¸è¦æ€¥ã€‚\n");
+        message_vision("$Nå¯¹$nå¤§å–Šä¸€å£°ï¼šçœ‹æ‹›ï¼\n\n", who,me);
         me->kill_ob(who);
         who->kill_ob(me);
 //        COMBAT_D->do_attack(me, who, query_temp("weapon"));
@@ -92,9 +92,9 @@ void die()
         owner_ob= find_player(owner);
 
         if( owner_ob && (object)query_temp("last_damage_from") == owner_ob ) {
-                owner_ob->add_temp("mark/ÈË", 1);
-                owner_ob->add_temp("mark/ÏÉ", 1);
-        message_vision("$NºÈµÀ£ºĞİµÃ²ş¿ñ£¬´ıÎÒ»Ø¼ÒÈ¡·¨±¦À´ÊÕÄã¡£\n",this_object());
+                owner_ob->add_temp("mark/äºº", 1);
+                owner_ob->add_temp("mark/ä»™", 1);
+        message_vision("$Nå–é“ï¼šä¼‘å¾—çŒ–ç‹‚ï¼Œå¾…æˆ‘å›å®¶å–æ³•å®æ¥æ”¶ä½ ã€‚\n",this_object());
                 destruct(this_object());
                 return;
         }
@@ -105,8 +105,8 @@ int do_cast(string arg)
 {
         object who = this_player();
         object me = this_object(); 
-	message_vision("$NÕÅ¿ª×ì£¬½á½á°É°ÉµØÄîÁË¼¸ÉùÖäÓï¡£\n", who);
-        message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who); 
+	message_vision("$Nå¼ å¼€å˜´ï¼Œç»“ç»“å§å§åœ°å¿µäº†å‡ å£°å’’è¯­ã€‚\n", who);
+        message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who); 
         return 1;
 }        
 
@@ -114,8 +114,8 @@ int do_exert(string arg)
 {               
         object who = this_player();
         object me = this_object();
-	message_vision("$N¹í¹íËîËîµØÒ»ÔËÆø¡£\n",who);
-        message_vision("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who); 
+	message_vision("$Né¬¼é¬¼ç¥Ÿç¥Ÿåœ°ä¸€è¿æ°”ã€‚\n",who);
+        message_vision("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who); 
         return 1;
 }
 
@@ -123,8 +123,8 @@ int do_perform(string arg)
 {
         object who = this_player();
         object me = this_object();
-	message_vision("$NÁ³É«²»´ó¶Ô£¬ºÃÏó¶¯ÁËÉ±»ú£¡\n", who);
-        message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who);  
+	message_vision("$Nè„¸è‰²ä¸å¤§å¯¹ï¼Œå¥½è±¡åŠ¨äº†æ€æœºï¼\n", who);
+        message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who);  
         return 1;
 }   
 
@@ -132,7 +132,7 @@ int do_ji(string arg)
 {
         object who = this_player();
         object me = this_object();
-	message_vision("$NÍµÍµ°ÑÊÖÉì½ø»³Àï£¬ÏëÓÃÊ²Ã´·¨±¦£¡\n", who);
-        message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who);  
+	message_vision("$Nå·å·æŠŠæ‰‹ä¼¸è¿›æ€€é‡Œï¼Œæƒ³ç”¨ä»€ä¹ˆæ³•å®ï¼\n", who);
+        message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who);  
         return 1;
 }

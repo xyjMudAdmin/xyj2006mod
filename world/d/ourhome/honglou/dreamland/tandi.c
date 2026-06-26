@@ -3,10 +3,10 @@
 inherit ROOM;
 void create ()
 {
-  set ("short", "̶��");
+  set ("short", "潭底");
   set ("long", @LONG
 
-����������ˮ̶̶�ף�����ˮ���ܲ�������ˮ������Ʈ�ڡ�
+这里是无名水潭潭底，左右水草密布，随着水波来回飘摆。
 LONG);
   set("objects", ([ /* sizeof() == 1*/
   __DIR__"npc/jiaolong" : 1,

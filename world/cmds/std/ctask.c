@@ -10,49 +10,49 @@ int main(object me, string arg)
         else if (wizardp(me)) { ob = present(arg, environment(me));
              if (!ob) ob = find_player(arg);
              if (!ob) ob = find_living(arg);
-        if (!ob) return notify_fail("ÄúÒª²ì¿´Ë­µÄ×´Ì¬£¿\n");
+        if (!ob) return notify_fail("æ‚¨è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n");
         } 
-		else return notify_fail("Ö»ÓĞÎ×Ê¦²Å¿ÉÒÔ²ì¿´±ğÈËµÄ×´Ì¬¡£\n");
+		else return notify_fail("åªæœ‰å·«å¸ˆæ‰å¯ä»¥å¯Ÿçœ‹åˆ«äººçš„çŠ¶æ€ã€‚\n");
         
         if(ob->query("rulaitask/accomplish")) 
-              { write("Äã¸Õ¸ÕÍê³ÉÁËÒ»¸öÄÑ¶È"+chinese_number(ob->query("rulaitask/level"))+"µÄ"+ob->query("rulaitask/kind")+"ÑıÈÎÎñ¡£\n");
-                write("Äã½ñÌìÒÑ¾­ÄÃÁË"+chinese_number(ob->query("rulaitask/oneday"))+"¸öÈÎÎñ¡£\n");
+              { write("ä½ åˆšåˆšå®Œæˆäº†ä¸€ä¸ªéš¾åº¦"+chinese_number(ob->query("rulaitask/level"))+"çš„"+ob->query("rulaitask/kind")+"å¦–ä»»åŠ¡ã€‚\n");
+                write("ä½ ä»Šå¤©å·²ç»æ‹¿äº†"+chinese_number(ob->query("rulaitask/oneday"))+"ä¸ªä»»åŠ¡ã€‚\n");
                 return 1;
               }
                       
         else if(ob->query("rulaitask/fail")) 
-              { write("ÄãÈÎÎñÊ§°ÜÁË¡£\n");
-                write("Äã½ñÌìÒÑ¾­ÄÃÁË"+chinese_number(ob->query("rulaitask/oneday"))+"¸öÈÎÎñ¡£\n");
+              { write("ä½ ä»»åŠ¡å¤±è´¥äº†ã€‚\n");
+                write("ä½ ä»Šå¤©å·²ç»æ‹¿äº†"+chinese_number(ob->query("rulaitask/oneday"))+"ä¸ªä»»åŠ¡ã€‚\n");
                 return 1;
               }
               
         else if(!ob->query("rulaitask/get")) 
-              { write("ÄãÃ»ÓĞÈÎÎñÔÚÉí¡£\n");
-                write("Äã½ñÌìÒÑ¾­ÄÃÁË"+chinese_number(ob->query("rulaitask/oneday"))+"¸öÈÎÎñ¡£\n");
+              { write("ä½ æ²¡æœ‰ä»»åŠ¡åœ¨èº«ã€‚\n");
+                write("ä½ ä»Šå¤©å·²ç»æ‹¿äº†"+chinese_number(ob->query("rulaitask/oneday"))+"ä¸ªä»»åŠ¡ã€‚\n");
                 return 1;
               }      
               
         else if(!ob->query("rulaitask/guai")) 
-              { write("ÈçÀ´·ğÒÑ¾­³öÊÖÊÕÁËÄãµÄÑı¹Ö¡£\n");
-                write("Äã½ñÌìÒÑ¾­ÄÃÁË"+chinese_number(ob->query("rulaitask/oneday"))+"¸öÈÎÎñ¡£\n");
+              { write("å¦‚æ¥ä½›å·²ç»å‡ºæ‰‹æ”¶äº†ä½ çš„å¦–æ€ªã€‚\n");
+                write("ä½ ä»Šå¤©å·²ç»æ‹¿äº†"+chinese_number(ob->query("rulaitask/oneday"))+"ä¸ªä»»åŠ¡ã€‚\n");
                 return 1;
               }
         
                                   
-	write("ÄãÏÖÔÚµÄÈÎÎñÊÇ" + ob->query("rulaitask/kind")+"Ñı,"+ob->query("rulaitask/where")+"¡£\n");
-	write("ÄÑ¶È£º" + chinese_number(ob->query("rulaitask/level"))+"\n");
-	write("Äã½ñÌìÒÑ¾­ÄÃÁË"+chinese_number(ob->query("rulaitask/oneday"))+"¸öÈÎÎñ¡£\n");
+	write("ä½ ç°åœ¨çš„ä»»åŠ¡æ˜¯" + ob->query("rulaitask/kind")+"å¦–,"+ob->query("rulaitask/where")+"ã€‚\n");
+	write("éš¾åº¦ï¼š" + chinese_number(ob->query("rulaitask/level"))+"\n");
+	write("ä½ ä»Šå¤©å·²ç»æ‹¿äº†"+chinese_number(ob->query("rulaitask/oneday"))+"ä¸ªä»»åŠ¡ã€‚\n");
 	if (wizardp(me)) 
-	      printf("Ñı¹Ö£º%O\n",ob->query("rulaitask/guai"));
+	      printf("å¦–æ€ªï¼š%O\n",ob->query("rulaitask/guai"));
 	return 1;
 }
 
 int help(object me)
 {
      write(@HELP
-Ö¸Áî¸ñÊ½: ctask
+æŒ‡ä»¤æ ¼å¼: ctask
 
-Õâ¸öÖ¸ÁîÈÃÄãÖªµÀÄãÏÖÔÚµÄÈçÀ´ÈÎÎñ¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ çŸ¥é“ä½ ç°åœ¨çš„å¦‚æ¥ä»»åŠ¡ã€‚
 
 HELP
     );

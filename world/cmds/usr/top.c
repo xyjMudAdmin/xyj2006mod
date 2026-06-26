@@ -18,35 +18,35 @@ int main(object me, string arg)
         else if (wizardp(me)) { obj = present(arg, environment(me));
              if (!obj) obj = find_player(arg);
              if (!obj) obj = find_living(arg);
-        if (!obj) return notify_fail("ÄúÒª²ì¿´Ë­µÄ×´Ì¬£¿\n");
+        if (!obj) return notify_fail("æ‚¨è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n");
         } 
-		else return notify_fail("Ö»ÓĞÎ×Ê¦²Å¿ÉÒÔ²ì¿´±ğÈËµÄ×´Ì¬¡£\n");
-         write("ÄãµÄ×ÛºÏÆÀ¼Û£º" +get_score(obj)+"\n");
+		else return notify_fail("åªæœ‰å·«å¸ˆæ‰å¯ä»¥å¯Ÿçœ‹åˆ«äººçš„çŠ¶æ€ã€‚\n");
+         write("ä½ çš„ç»¼åˆè¯„ä»·ï¼š" +get_score(obj)+"\n");
          return 1;}
          
          else{
     ob = filter_array(objects(), (: userp($1) && !wizardp($1) :));
     list = sort_array(ob, (: top_list :));
-    msg =  "\n            ©³ "+BCYN HIW+CHINESE_MUD_NAME+"ÔÚÏß¸ßÊÖÅÅĞĞ°ñ"NOR" ©·\n";
-    msg += "©³©¥©¥©¥©Ó©¥©ß©¥©¥©¥©¥©¥©¥©¥©¥©Ó©¥©¥©¥©¥©¥©ß©Ó©¥©¥©¥©¥©·\n";
-    msg += "©§ Ãû´Î ©¦    ¸ß        ÊÖ    ©¦ ÃÅ     ÅÉ  ©¦×ÛºÏÆÀ¼Û©§\n";
-    msg += "©Ä©¤©¤©¤©Ø©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©Ø©¤©¤©¤©¤©¤©¤©Ø©¤©¤©¤©¤©Ì\n";
+    msg =  "\n            â” "+BCYN HIW+CHINESE_MUD_NAME+"åœ¨çº¿é«˜æ‰‹æ’è¡Œæ¦œ"NOR" â”“\n";
+    msg += "â”â”â”â”â”¯â”â”»â”â”â”â”â”â”â”â”â”¯â”â”â”â”â”â”»â”¯â”â”â”â”â”“\n";
+    msg += "â”ƒ åæ¬¡ â”‚    é«˜        æ‰‹    â”‚ é—¨     æ´¾  â”‚ç»¼åˆè¯„ä»·â”ƒ\n";
+    msg += "â” â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”¨\n";
     for (i = 0 ;i < 10 ; i++) {
 if( i >= sizeof(list)) 
-    msg += "©§ÔİÊ±¿ÕÈ±¡£¡¡¡¡¡¡¡¡¡¡¡¡    ¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡©§\n";
+    msg += "â”ƒæš‚æ—¶ç©ºç¼ºã€‚ã€€ã€€ã€€ã€€ã€€ã€€    ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€â”ƒ\n";
         else {
             if( !list[i] ) continue;
             if( !list[i]->query("id") ) continue;
             if(list[i] == me) msg += BBLU HIY;
-            msg += sprintf("©§  %-5s %-22s%-14s %5d  ©§\n"NOR,chinese_number(i+1),list[i]->query("name")+"("+
+            msg += sprintf("â”ƒ  %-5s %-22s%-14s %5d  â”ƒ\n"NOR,chinese_number(i+1),list[i]->query("name")+"("+
             list[i]->query("id")+")",
-            list[i]->query("family")?list[i]->query("family/family_name"):"ÆÕÍ¨°ÙĞÕ",
+            list[i]->query("family")?list[i]->query("family/family_name"):"æ™®é€šç™¾å§“",
             get_score(list[i]));
         }
     }
-    msg += "©»©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¿\n";
-// msg += "  " + NATURE_D->game_time() + "¼Ç¡£\n";
-write(HIR"´óÌÆ"HIG"Ê¢ÊÀ"NOR + NATURE_D->game_time() + "¼Ç¡£\n");
+    msg += "â”—â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”›\n";
+// msg += "  " + NATURE_D->game_time() + "è®°ã€‚\n";
+write(HIR"å¤§å”"HIG"ç››ä¸–"NOR + NATURE_D->game_time() + "è®°ã€‚\n");
     write(msg);
     return 1;
    }
@@ -88,10 +88,10 @@ int get_score(object ob)
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : top 
+æŒ‡ä»¤æ ¼å¼ : top 
  
-Õâ¸öÖ¸Áî¿ÉÒÔÈÃÄãÖªµÀÔÚÏßÊ®´ó¸ßÊÖÊÇÄÄĞ©£¬±ğÈ¥ÈÇËûÃÇ¡£ 
-top me ²é¿´×Ô¼ºµÄ×ÛºÏÆÀ¼Û¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥è®©ä½ çŸ¥é“åœ¨çº¿åå¤§é«˜æ‰‹æ˜¯å“ªäº›ï¼Œåˆ«å»æƒ¹ä»–ä»¬ã€‚ 
+top me æŸ¥çœ‹è‡ªå·±çš„ç»¼åˆè¯„ä»·ã€‚
 HELP
     );
     return 1;

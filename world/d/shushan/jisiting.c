@@ -1,21 +1,21 @@
 // modified by vikee 2000.11
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit ROOM;
 #include <ansi.h>
 string chinese_daoxing(int gain);
 void create()
 {
-        set("short", HIG"¼ÀìëÌü"NOR);
+        set("short", HIG"ç¥­ç¥€å…"NOR);
         set("long", @LONG
-      ÕâÊÇÊñÉ½½£ÅÉ¼ÀìëµÄµØ·½£¬ÕıÖĞ¼äÖ»ÓĞÒ»¸ö´óÂ¯£¬ÉÏÃæ¹Ò×Å¶à´®·ğÖé¡£
-Â¯Ç°ÓĞ¼Àìë×À£¬ÉÏÃæ¹©·Å×ÅĞí¶à¼ÀìëµÄÊ³ÎïºÍÏãÖò£¬¹©·îÊñÉ½Àú½ì×æÏÈ¡£Èç¹ûÄã
-ÊÕ·ş¹ıÑı¹Ö£¬Äã¿ÉÒÔÉÏÇ°¼À°İ(jibai)£¬ÒÔÇó×æÏÈ±£ÓÓÄãµÃµÀÉıÏÉ¡£
+      è¿™æ˜¯èœ€å±±å‰‘æ´¾ç¥­ç¥€çš„åœ°æ–¹ï¼Œæ­£ä¸­é—´åªæœ‰ä¸€ä¸ªå¤§ç‚‰ï¼Œä¸Šé¢æŒ‚ç€å¤šä¸²ä½›ç ã€‚
+ç‚‰å‰æœ‰ç¥­ç¥€æ¡Œï¼Œä¸Šé¢ä¾›æ”¾ç€è®¸å¤šç¥­ç¥€çš„é£Ÿç‰©å’Œé¦™çƒ›ï¼Œä¾›å¥‰èœ€å±±å†å±Šç¥–å…ˆã€‚å¦‚æœä½ 
+æ”¶æœè¿‡å¦–æ€ªï¼Œä½ å¯ä»¥ä¸Šå‰ç¥­æ‹œ(jibai)ï¼Œä»¥æ±‚ç¥–å…ˆä¿ä½‘ä½ å¾—é“å‡ä»™ã€‚
 LONG
         );
         set("item_desc", ([
-                "»¯ÑıÂ¯": @TEXT
-ÓÃÀ´¶Ô¸¶µÍµÈÑıÄ§µÄÂ¯£¬µÍµÈÑıÄ§±»À§ÔÚÀïÃæ£¬²»³öÒ»¸öÊ±³½£¬¾Í»á¾¡Ê§µÀĞĞ£¡
-Äã¿ÉÒÔÔÚÕâÀï»¯Ñı£¬Ö»Òª°ÑÑı¹Ö(putin)£¬¾Í¿ÉÒÔÀ²¡£
+                "åŒ–å¦–ç‚‰": @TEXT
+ç”¨æ¥å¯¹ä»˜ä½ç­‰å¦–é­”çš„ç‚‰ï¼Œä½ç­‰å¦–é­”è¢«å›°åœ¨é‡Œé¢ï¼Œä¸å‡ºä¸€ä¸ªæ—¶è¾°ï¼Œå°±ä¼šå°½å¤±é“è¡Œï¼
+ä½ å¯ä»¥åœ¨è¿™é‡ŒåŒ–å¦–ï¼Œåªè¦æŠŠå¦–æ€ª(putin)ï¼Œå°±å¯ä»¥å•¦ã€‚
 TEXT        ]));
         set("exits", ([
                 "south" : __DIR__"houdian",
@@ -36,16 +36,16 @@ int do_jibai(string arg)
 {
         object room, ob;
         object me = this_player();
-        message_vision("$N¹òÏÂÀ´£¬ÏòÊñÉ½×æÏÈ¼À°İ¡£\n",me);
+        message_vision("$Nè·ªä¸‹æ¥ï¼Œå‘èœ€å±±ç¥–å…ˆç¥­æ‹œã€‚\n",me);
         if((int)me->query("shushan/reward") > 0){
-        tell_object(me,HIW"ÒòÎªÄãµÄ³ÏĞÄºÍ»ıµÂ£¬·ğ×æ½±ÀøÄã"+ chinese_daoxing((int)me->query("shushan/reward",1))+"µÀĞĞºÍ"
-        +chinese_number((int)me->query("shushan/reward",1)/4 + 1)+"µãÇ±ÄÜ£¡\nÄã¶ÙÊ±¾õµÃĞŞĞĞ³äÊµÁËĞí¶à£¡\n"NOR);
+        tell_object(me,HIW"å› ä¸ºä½ çš„è¯šå¿ƒå’Œç§¯å¾·ï¼Œä½›ç¥–å¥–åŠ±ä½ "+ chinese_daoxing((int)me->query("shushan/reward",1))+"é“è¡Œå’Œ"
+        +chinese_number((int)me->query("shushan/reward",1)/4 + 1)+"ç‚¹æ½œèƒ½ï¼\nä½ é¡¿æ—¶è§‰å¾—ä¿®è¡Œå……å®äº†è®¸å¤šï¼\n"NOR);
         me->add("combat_exp",(int)me->query("shushan/reward",1));
         me->add("potential",(int)me->query("shushan/reward",1)/4 +1);
         me->add("shushan/reward_got",(int)me->query("shushan/reward",1));
         me->set("shushan/reward",0);
         }
-        else tell_object(me,HIY"Ö»ÒªÄã¶àĞĞÉÆ»ıµÂ£¬·ğ×æÒ»¶¨»á½±ÀøÄã¡£\n"NOR);
+        else tell_object(me,HIY"åªè¦ä½ å¤šè¡Œå–„ç§¯å¾·ï¼Œä½›ç¥–ä¸€å®šä¼šå¥–åŠ±ä½ ã€‚\n"NOR);
         return 1;
 }                
 
@@ -58,9 +58,9 @@ string chinese_daoxing(int gain)
              day=(gain-year*1000)/4;
              hour=(gain-year*1000-day*4)*3;
              str="";
-             if(year) str=str+chinese_number(year)+"Äê";
-             if(day) str=str+chinese_number(day)+"Ìì";
-             if(hour) str=str+chinese_number(hour)+"Ê±³½";
+             if(year) str=str+chinese_number(year)+"å¹´";
+             if(day) str=str+chinese_number(day)+"å¤©";
+             if(hour) str=str+chinese_number(hour)+"æ—¶è¾°";
 
              return str;
 }

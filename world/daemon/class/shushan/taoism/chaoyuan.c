@@ -5,14 +5,14 @@ void remove_effect(object me, int amount);
 int cast(object me, object target)
 {
 	if( (int)me->query("force") < 50 )
-		return notify_fail("ÄãµÄÕæÆø²»¹»¡£\n");
-        if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-                return notify_fail("Äã²»ÊÇÊñÉ½µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
+		return notify_fail("ä½ çš„çœŸæ°”ä¸å¤Ÿã€‚\n");
+        if(me->query("family/family_name")!="èœ€å±±æ´¾")
+                return notify_fail("ä½ ä¸æ˜¯èœ€å±±å¼Ÿå­ï¼Œä¸èƒ½ä½¿ç”¨è¿™é¡¹æŠ€èƒ½ï¼\n");
 
 	if( (int)me->query("mana") < 500 )
-		return notify_fail("ÄãµÄ·¨Á¦²»¹»¡£\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿã€‚\n");
 
-      message_vision(HIW"\n$N»¯ÎåÐÐÖ®ÆøÎª¼ºÓÃ£¬¾«ÆøÉñÁ¢¿ÌÎªÖ®Ò»Õñ¡£\n"NOR,me);
+      message_vision(HIW"\n$NåŒ–äº”è¡Œä¹‹æ°”ä¸ºå·±ç”¨ï¼Œç²¾æ°”ç¥žç«‹åˆ»ä¸ºä¹‹ä¸€æŒ¯ã€‚\n"NOR,me);
 
 	me->receive_curing("kee", 10 + (int)me->query_skill("force")/5 );
 	me->receive_curing("sen", 10 + (int)me->query_skill("force")/5 );

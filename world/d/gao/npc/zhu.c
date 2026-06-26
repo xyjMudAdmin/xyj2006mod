@@ -5,11 +5,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("Öí°Ë½ä",({"zhu bajie","bajie","zhu"}));
-  set("gender", "ÄĞĞÔ");
-//  set("title", "ÎŞÄÜ");
+  set_name("çŒªå…«æˆ’",({"zhu bajie","bajie","zhu"}));
+  set("gender", "ç”·æ€§");
+//  set("title", "æ— èƒ½");
   set("age", 35);
-  set("long", "    \nÔ­À´ÊÇ¹ÜÀíÌìºÓµÄ´óÔªË§£¬Òòµ÷Ï·æÏ¶ğ±»±áµ½ÈË¼ä¡£\n");
+  set("long", "    \nåŸæ¥æ˜¯ç®¡ç†å¤©æ²³çš„å¤§å…ƒå¸…ï¼Œå› è°ƒæˆå«¦å¨¥è¢«è´¬åˆ°äººé—´ã€‚\n");
 
   set("attitude", "heroism");
   set("class", "xian");
@@ -49,7 +49,7 @@ map_skill("parry", "skyriver-rake");
 map_skill("dodge", "yanxing-steps");
 map_skill("unarmed", "wuxing-quan");
 set("inquiry", ([
-	"ÔªË§" : "ÎÒÔ­±¾ÊÇÌìÉÏµÄÌìÅîÔªË§£¡"
+	"å…ƒå¸…" : "æˆ‘åŸæœ¬æ˜¯å¤©ä¸Šçš„å¤©è“¬å…ƒå¸…ï¼"
 ]));
 
 
@@ -62,7 +62,7 @@ carry_object("/d/obj/armor/tongjia")->wear();
 
 int accept_fight(object me)
 {
-  message_vision("Öí°Ë½äÀÁÀÁµÄ¿´ÁË$NÒ»ÑÛ£¬ÏÔÈ»Ëû²»ÏëÀíÄã£¡\n", me);
+  message_vision("çŒªå…«æˆ’æ‡’æ‡’çš„çœ‹äº†$Nä¸€çœ¼ï¼Œæ˜¾ç„¶ä»–ä¸æƒ³ç†ä½ ï¼\n", me);
   return 0;
 }
 
@@ -81,13 +81,13 @@ void die()
   if ((ob && ob->query("obstacle/gao")=="done") || 
   (ob && ob->query_temp("obstacle/gao_asked")!=1))
   {
-     message_vision ("\n$NÀäºßÒ»Éù»¯×÷Ò»¹É¿ñ·ç²»¼ûÁË¡£\n",me);   
+     message_vision ("\n$Nå†·å“¼ä¸€å£°åŒ–ä½œä¸€è‚¡ç‹‚é£ä¸è§äº†ã€‚\n",me);   
      destruct(me);
    }
 
   if (ob && (ob->query_temp("obstacle/zhu_killed")==1) && (ob->query_temp("obstacle/zhu_shidong")==1))
   {
-    message_vision ("\n$N·ÉÏò¿ÕÖĞÉîÉî×÷ÁËÒ»¼­£¬Ëµµ½¡°ÎÒÖíÎŞÄÜ´Ó´ËÏòÉÆ£¬±£»¤Ê¦¸µÌÆÉ®Î÷ÌìÈ¡¾­¡±¡£\n",me);
+    message_vision ("\n$Né£å‘ç©ºä¸­æ·±æ·±ä½œäº†ä¸€è¾‘ï¼Œè¯´åˆ°â€œæˆ‘çŒªæ— èƒ½ä»æ­¤å‘å–„ï¼Œä¿æŠ¤å¸ˆå‚…å”åƒ§è¥¿å¤©å–ç»â€ã€‚\n",me);
     call_out ("destruct_me",3,me);
     temp_man = new("/d/gao/npc/gao");
     temp_man->announce_success (ob);
@@ -95,7 +95,7 @@ void die()
   else
   {
     ob->set_temp("obstacle/zhu_killed",1);
-    message_vision ("\n$NÀäºßÒ»Éù»¯×÷Ò»¹É¿ñ·ç²»¼ûÁË¡£\n",me);
+    message_vision ("\n$Nå†·å“¼ä¸€å£°åŒ–ä½œä¸€è‚¡ç‹‚é£ä¸è§äº†ã€‚\n",me);
     destruct(me);
   } 
   

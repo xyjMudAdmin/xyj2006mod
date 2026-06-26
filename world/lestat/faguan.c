@@ -4,13 +4,13 @@ inherit HEAD;
 
 void create()
 {
-        set_name("Ä§»Ã¾­ÂÚ", ({ "mohuan jinglun", "jinglun", "hat" }) );
+        set_name("é­”å¹»ç»çº¶", ({ "mohuan jinglun", "jinglun", "hat" }) );
         set_weight(1000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¶¥");
-                set("long", "Ò»¶¥ºÚºìÏà¼äµÄ·¨¹Ú,´«Ëµ´÷ÉÏËüÓĞÆæ¹ÖµÄÄ§Á¦¡£\n");
+                set("unit", "é¡¶");
+                set("long", "ä¸€é¡¶é»‘çº¢ç›¸é—´çš„æ³•å† ,ä¼ è¯´æˆ´ä¸Šå®ƒæœ‰å¥‡æ€ªçš„é­”åŠ›ã€‚\n");
                 set("material", "steel");
                 set("value", 1000);
 		set("no_sell", 1);

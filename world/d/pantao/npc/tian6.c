@@ -1,5 +1,5 @@
 // by snowcat 5/6/1997
-// tian6.c ÌìÉñ
+// tian6.c å¤©ç¥
 #include "tian.h"
 
 inherit NPC;
@@ -14,8 +14,8 @@ void create()
 {
   set_name(get_honor_str(), ({ "tian shen", "shen", "tian" }) );
   set("title", get_respect_str());
-  set("gender", "ÄĞĞÔ" );
-  set("long",get_respect_str()+"¡£\n");
+  set("gender", "ç”·æ€§" );
+  set("long",get_respect_str()+"ã€‚\n");
   set("current_player","none of us");
 
   setup();

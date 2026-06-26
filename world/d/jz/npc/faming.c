@@ -5,12 +5,12 @@ string ask_hanshan();
 
 void create()
 {
-        set_name("·¨Ã÷³¤ÀÏ", ({"faming zhanglao","monk", "faming","zhanglao"}));
+        set_name("æ³•æ˜é•¿è€", ({"faming zhanglao","monk", "faming","zhanglao"}));
         set("long",
-                "·¨Ã÷³¤ÀÏÊÇ»¯ÉúËÂµÄÖ÷³Ö£¬ÉñÉ«×¯ÖØ£¬¾ÙÖ¹¼ä×ÔÓĞÒ»·¬ÍşÒÇ¡£
-ÌıËµËûÓĞÒ»ÉíÎäÒÕ£¬Ò²ÄÜºô·ç»½Óê£¬È´²»´«ÊÚÓÚËÂÀïµÄºÍÉĞ¡£\n");
-   set("title", "Ö÷³Ö");
-        set("gender", "ÄĞĞÔ");
+                "æ³•æ˜é•¿è€æ˜¯åŒ–ç”Ÿå¯ºçš„ä¸»æŒï¼Œç¥è‰²åº„é‡ï¼Œä¸¾æ­¢é—´è‡ªæœ‰ä¸€ç•ªå¨ä»ªã€‚
+å¬è¯´ä»–æœ‰ä¸€èº«æ­¦è‰ºï¼Œä¹Ÿèƒ½å‘¼é£å”¤é›¨ï¼Œå´ä¸ä¼ æˆäºå¯ºé‡Œçš„å’Œå°šã€‚\n");
+   set("title", "ä¸»æŒ");
+        set("gender", "ç”·æ€§");
         set("attitude", "friendly");
         set("class", "bonze");
 
@@ -46,8 +46,8 @@ void create()
                 (: cast_spell, "bighammer" :),
         }) );
         set("inquiry", ([
-                "ÑªÊé": (: ask_hanshan :),
-                "º¹ÉÀ": (: ask_hanshan :),
+                "è¡€ä¹¦": (: ask_hanshan :),
+                "æ±—è¡«": (: ask_hanshan :),
                 ]));
         set("count",1);
         setup();
@@ -63,16 +63,16 @@ string ask_hanshan()
        
 
         if (query("count") < 1)
-                return "ÎÒÕâÒÑ¾­Ã»ÓĞÁË¡£";
-//ÅĞ¶ÏÊÇ·ñdntg over by dragon
+                return "æˆ‘è¿™å·²ç»æ²¡æœ‰äº†ã€‚";
+//åˆ¤æ–­æ˜¯å¦dntg over by dragon
         if( ob->query("obstacle/jz") == "done" )
         {
         command("shake");
-        return("Æ¶É®²»Öª¡£");
+        return("è´«åƒ§ä¸çŸ¥ã€‚");
         }
        
         if( present("xue shu", ob) || present("han shan", ob) )
-        return("Äã²»ÊÇÓĞÂğ£¿");
+        return("ä½ ä¸æ˜¯æœ‰å—ï¼Ÿ");
 
         xueshu = new("/d/jz/obj/xueshu");
         hanshan = new("/d/jz/obj/hanshan");
@@ -85,7 +85,7 @@ string ask_hanshan()
         break;
         }  
       add("count",-1);
-      return("ÕâÊÇµ±Äê´ÓĞşŞÊÉíÉÏ·¢ÏÖµÄ£¬ÄãÄÃÈ¥°É¡£");
+      return("è¿™æ˜¯å½“å¹´ä»ç„å¥˜èº«ä¸Šå‘ç°çš„ï¼Œä½ æ‹¿å»å§ã€‚");
 }        
         
         

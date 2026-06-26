@@ -5,18 +5,18 @@ inherit NPC;
 
 void create()
 {
-          set_name("°½¹ã", ({"ao guang", "ao","guang","longwang","wang"}));
+          set_name("æ•–å¹¿", ({"ao guang", "ao","guang","longwang","wang"}));
 
-   set("long","°½¹ãÊÇ¶«º£µÄÁúÍõ£¬ÆäÐÖµÜ·Ö±ðÕÆ¹Ü¶«£¬Î÷£¬ÄÏ£¬±±ËÄº£¡£
-ÓÉÓàÆäË®×åÖÚ¶à£¬ÉùÊÆºÆ´ó£¬Ù²È»¶À°ÔÒ»·½¡£\n");
-          set("gender", "ÄÐÐÔ");
+   set("long","æ•–å¹¿æ˜¯ä¸œæµ·çš„é¾™çŽ‹ï¼Œå…¶å…„å¼Ÿåˆ†åˆ«æŽŒç®¡ä¸œï¼Œè¥¿ï¼Œå—ï¼ŒåŒ—å››æµ·ã€‚
+ç”±ä½™å…¶æ°´æ—ä¼—å¤šï¼Œå£°åŠ¿æµ©å¤§ï¼Œä¿¨ç„¶ç‹¬éœ¸ä¸€æ–¹ã€‚\n");
+          set("gender", "ç”·æ€§");
           set("age", 66);
-   set("title", "¶«º£ÁúÍõ");
+   set("title", "ä¸œæµ·é¾™çŽ‹");
    set("class","dragon");
           set("attitude", "aggressive");
           set("shen_type", 1);
         set("combat_exp", 1260000);
-        set("rank_info/respect", "±ÝÏÂ");
+        set("rank_info/respect", "é™›ä¸‹");
           set("per", 20);
           set("str", 30);
           set("max_kee", 3000);
@@ -52,7 +52,7 @@ void create()
           map_skill("parry", "fengbo-cha");
           map_skill("dodge", "dragonstep");
 
-          create_family("¶«º£Áú¹¬", 1, "Ë®×å");
+          create_family("ä¸œæµ·é¾™å®«", 1, "æ°´æ—");
           set_temp("apply/armor",50);
           set_temp("apply/damage",25);
           setup();
@@ -66,7 +66,7 @@ void init()
      object ob = this_player();
      string env;
      env=environment()->query("short");
-     if( env == "[1;33mµöÓãÌ¨[m"&& ob->query("fish") ) 
-     message("channel:chat",HIC+"¡¾°½¹ã¡¿£ºËûÄÌÄÌµÄ"+ ob->query("name") +"£¬ÄãÃÇË­ÔÙ¸ÒµöÓã£¬±ð¹ÖÀÏ×Ó²»¿ÍÆø¡£\n"+NOR,users());
+     if( env == "[1;33mé’“é±¼å°[m"&& ob->query("fish") ) 
+     message("channel:chat",HIC+"ã€æ•–å¹¿ã€‘ï¼šä»–å¥¶å¥¶çš„"+ ob->query("name") +"ï¼Œä½ ä»¬è°å†æ•¢é’“é±¼ï¼Œåˆ«æ€ªè€å­ä¸å®¢æ°”ã€‚\n"+NOR,users());
 
 }

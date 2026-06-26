@@ -1,4 +1,4 @@
-//Á¶µ¤ÊÒ
+//ç‚¼ä¸¹å®¤
 //canoe 
 #include <ansi.h>
 #include <room.h>
@@ -9,10 +9,10 @@ int do_stop();
 
 void create()
 {
-    set("short", "Á¶µ¤ÊÒ");
+    set("short", "ç‚¼ä¸¹å®¤");
     set("long", @LONG
 
-ÕâÀï³ıÁË¸ö´óµ¤Â¯ÍâÊ²Ã´Ò²Ã»ÓĞ£¬Õû¸ö·¿¼äÀïÃÖÂş×ÅÒ»ÖÖµ¤Ò©Î¶¡£
+è¿™é‡Œé™¤äº†ä¸ªå¤§ä¸¹ç‚‰å¤–ä»€ä¹ˆä¹Ÿæ²¡æœ‰ï¼Œæ•´ä¸ªæˆ¿é—´é‡Œå¼¥æ¼«ç€ä¸€ç§ä¸¹è¯å‘³ã€‚
 
 LONG );
 
@@ -42,23 +42,23 @@ int do_liandan()
         string str;
         object me = this_player();
         
-        // ±äÁ¿ËµÃ÷:yxld==ÔÊĞíÁ¶µ¤
-        //          nlcs==ÄÜÁ¶´ÎÊı
-        //          ldcs==ÄÜÁ¶´ÎÊı
-        //          ldwp==Á¶µ¤ÎïÆ·²ÎÊı,Ä¿Ç°·Ö2000 4000
+        // å˜é‡è¯´æ˜:yxld==å…è®¸ç‚¼ä¸¹
+        //          nlcs==èƒ½ç‚¼æ¬¡æ•°
+        //          ldcs==èƒ½ç‚¼æ¬¡æ•°
+        //          ldwp==ç‚¼ä¸¹ç‰©å“å‚æ•°,ç›®å‰åˆ†2000 4000
         
         if(!me->query_temp("yxld"))
-                    return notify_fail("ÄãÔ­ÁÏ¶¼Ã»¸øµÀÍ¯£¬ÔõÃ´Á¶£¿\n");
+                    return notify_fail("ä½ åŸæ–™éƒ½æ²¡ç»™é“ç«¥ï¼Œæ€ä¹ˆç‚¼ï¼Ÿ\n");
         if(me->is_busy()) 
-                   return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ£¡\n");
+                   return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢ï¼\n");
         if(me->query("kee")<200||me->query("sen")<200)
-                   return notify_fail("Äã»¹ÊÇÏÈĞİÏ¢Ò»ÏÂ°É£¬Á¶µ¤ºÜºÄÆøÑªºÍ¾«ÉñµÄÅ¶¡£\n");
+                   return notify_fail("ä½ è¿˜æ˜¯å…ˆä¼‘æ¯ä¸€ä¸‹å§ï¼Œç‚¼ä¸¹å¾ˆè€—æ°”è¡€å’Œç²¾ç¥çš„å“¦ã€‚\n");
                 
          kar = me->query("kar")*2;
         if (!me->query_temp("nlcs")) me->set_temp("nlcs",random(kar)/5);
                 
         me->start_busy(3+random(10));
-        message_vision(MAG"$N¹Ä¶¯ÕæÆø£¬°Ñ×Ô¼º±ÏÉúµÄµÀĞĞ»¯×öÒ»ÍÅÕæ»ğÅçÏòµ¤Â¯¡£\n"NOR, me);
+        message_vision(MAG"$Né¼“åŠ¨çœŸæ°”ï¼ŒæŠŠè‡ªå·±æ¯•ç”Ÿçš„é“è¡ŒåŒ–åšä¸€å›¢çœŸç«å–·å‘ä¸¹ç‚‰ã€‚\n"NOR, me);
        
         me->receive_damage("kee",random(100));
         me->receive_damage("sen",random(100));
@@ -68,47 +68,47 @@ int do_liandan()
             if( me->query_temp("ldcs")>=me->query_temp("nlcs"))
                 {
 		
-		kar=random(7);// ½ÚÊ¡±äÁ¿, ²»Ìá³«ÕâÑù :P
+		kar=random(7);// èŠ‚çœå˜é‡, ä¸æå€¡è¿™æ · :P
 me->set_temp("ldcs",(int)me->query_temp("ldcs")/2);
 		if(kar==0)
 		    {
-			message_vision(HIR"Â¯ÀïµÄ»ğÃÍµÄÒ»Ìø£¬$NÖÕÓÚÁ¶ºÃÁËÒ»¸öÏãÆøËÄÒçµÄÇ±ÄÜµ¤¡£\n"NOR,me);
- 	                message_vision(CYN"$NÏ²³öÍûÍâ,Ò»¿ÚÍÌÏÂÕâ¿ÅÇ±ÄÜµ¤¡£\n"NOR,me);
+			message_vision(HIR"ç‚‰é‡Œçš„ç«çŒ›çš„ä¸€è·³ï¼Œ$Nç»ˆäºç‚¼å¥½äº†ä¸€ä¸ªé¦™æ°”å››æº¢çš„æ½œèƒ½ä¸¹ã€‚\n"NOR,me);
+ 	                message_vision(CYN"$Nå–œå‡ºæœ›å¤–,ä¸€å£åä¸‹è¿™é¢—æ½œèƒ½ä¸¹ã€‚\n"NOR,me);
 kar=(int)me->query_temp("ldwp")/4+random(500)+(int)me->query_temp("ldcs")*40+(int)me->query_temp("nlcs")*20;
- 	                tell_object(me,"Äã»ñµÃÁË"+kar+"µÄÇ±ÄÜ£¡\n");
-        	        str=me->query("name")+"³É¹¦µØÁ¶³öÁË¿ÅÇ±ÄÜµ¤,»ñµÃÁË"+kar+"µÄÇ±ÄÜ½±Àø£¡";
+ 	                tell_object(me,"ä½ è·å¾—äº†"+kar+"çš„æ½œèƒ½ï¼\n");
+        	        str=me->query("name")+"æˆåŠŸåœ°ç‚¼å‡ºäº†é¢—æ½œèƒ½ä¸¹,è·å¾—äº†"+kar+"çš„æ½œèƒ½å¥–åŠ±ï¼";
                 	CHANNEL_D->do_channel(me,"rumor",str);
         	        kar=(int)me->query_temp("ldwp")+random(2000);
                 	me->add("potential",kar);
                     }
     		else if(kar==1)
     		    {
-    		        message_vision(HIR"Â¯ÀïµÄ»ğÃÍµÄÒ»Ìø£¬$NÖÕÓÚÁ¶ºÃÁËÒ»¸öÏãÆøËÄÒçµÄÎäÑ§µ¤¡£\n"NOR,me);
- 	                message_vision(CYN"$NÏ²³öÍûÍâ,Ò»¿ÚÍÌÏÂÕâ¿ÅÎäÑ§µ¤¡£\n"NOR,me);
+    		        message_vision(HIR"ç‚‰é‡Œçš„ç«çŒ›çš„ä¸€è·³ï¼Œ$Nç»ˆäºç‚¼å¥½äº†ä¸€ä¸ªé¦™æ°”å››æº¢çš„æ­¦å­¦ä¸¹ã€‚\n"NOR,me);
+ 	                message_vision(CYN"$Nå–œå‡ºæœ›å¤–,ä¸€å£åä¸‹è¿™é¢—æ­¦å­¦ä¸¹ã€‚\n"NOR,me);
 kar=(int)me->query_temp("ldwp")+random(1000)+(int)me->query_temp("ldcs")*200+(int)me->query_temp("nlcs")*100;
-        	        tell_object(me,"Äã»ñµÃÁË"+kar+"µÄÎäÑ§¾­Ñé£¡\n");
-        	        str=me->query("name")+"³É¹¦µØÁ¶³öÁË¿ÅÎäÑ§µ¤,»ñµÃÁË"+kar+"µÄÎäÑ§½±Àø£¡";
+        	        tell_object(me,"ä½ è·å¾—äº†"+kar+"çš„æ­¦å­¦ç»éªŒï¼\n");
+        	        str=me->query("name")+"æˆåŠŸåœ°ç‚¼å‡ºäº†é¢—æ­¦å­¦ä¸¹,è·å¾—äº†"+kar+"çš„æ­¦å­¦å¥–åŠ±ï¼";
                 	CHANNEL_D->do_channel(me,"rumor",str);
                 	me->add("combat_exp",kar);
                    }
                 else if(kar==2) 
                    {    
-                        message_vision(HIR"Â¯ÀïµÄ»ğÃÍµÄÒ»Ìø£¬$NÖÕÓÚÁ¶ºÃÁËÒ»¸öÏãÆøËÄÒçµÄµÀĞĞµ¤¡£\n"NOR,me);
- 	                message_vision(CYN"$NÏ²³öÍûÍâ,Ò»¿ÚÍÌÏÂÕâ¿ÅµÀĞĞµ¤¡£\n"NOR,me);
+                        message_vision(HIR"ç‚‰é‡Œçš„ç«çŒ›çš„ä¸€è·³ï¼Œ$Nç»ˆäºç‚¼å¥½äº†ä¸€ä¸ªé¦™æ°”å››æº¢çš„é“è¡Œä¸¹ã€‚\n"NOR,me);
+ 	                message_vision(CYN"$Nå–œå‡ºæœ›å¤–,ä¸€å£åä¸‹è¿™é¢—é“è¡Œä¸¹ã€‚\n"NOR,me);
 kar=(int)me->query_temp("ldwp")+random(500)+(int)me->query_temp("ldcs")*400+(int)me->query_temp("nlcs")*400;
-        	        tell_object(me,"Äã»ñµÃÁË"+COMBAT_D->chinese_daoxing(kar)+"µÄµÀĞĞ£¡\n");
-        	        str=me->query("name")+"³É¹¦µØÁ¶³öÁË¿ÅµÀĞĞµ¤,»ñµÃÁË"+COMBAT_D->chinese_daoxing(kar)+"µÄµÀĞĞ½±Àø£¡";
+        	        tell_object(me,"ä½ è·å¾—äº†"+COMBAT_D->chinese_daoxing(kar)+"çš„é“è¡Œï¼\n");
+        	        str=me->query("name")+"æˆåŠŸåœ°ç‚¼å‡ºäº†é¢—é“è¡Œä¸¹,è·å¾—äº†"+COMBAT_D->chinese_daoxing(kar)+"çš„é“è¡Œå¥–åŠ±ï¼";
                 	CHANNEL_D->do_channel(me,"rumor",str);
                 	me->add("daoxing",kar);
                    
                    }   
     		else 
     		   {   
-                        message_vision(HIR"Â¯ÀïµÄ»ğÃÍµÄÒ»Ìø£¬Á¶³öÀ´µÄ¾¹È»ÊÇ»Æ½ğ!\n"NOR,me);
- 	                message_vision(CYN"$NÏ²³öÍûÍâ,¸Ï½ô°ÑÕâĞ©Ç®´æÔÚÒøĞĞÀï¡£\n"NOR,me);
+                        message_vision(HIR"ç‚‰é‡Œçš„ç«çŒ›çš„ä¸€è·³ï¼Œç‚¼å‡ºæ¥çš„ç«Ÿç„¶æ˜¯é»„é‡‘!\n"NOR,me);
+ 	                message_vision(CYN"$Nå–œå‡ºæœ›å¤–,èµ¶ç´§æŠŠè¿™äº›é’±å­˜åœ¨é“¶è¡Œé‡Œã€‚\n"NOR,me);
 kar=(int)me->query_temp("ldwp")*20+random(50000)+(int)me->query_temp("ldcs")*8000+(int)me->query_temp("nlcs")*4000;
-        	        tell_object(me,"Äã»ñµÃÁË"+chinese_number(kar/10000)+"Á½»Æ½ğ£¡\n");
-        	        str=me->query("name")+"Îó´òÎó×²,¾¹È»Á¶³öÁË"+chinese_number(kar/10000)+"Á½»Æ½ğ£¡";
+        	        tell_object(me,"ä½ è·å¾—äº†"+chinese_number(kar/10000)+"ä¸¤é»„é‡‘ï¼\n");
+        	        str=me->query("name")+"è¯¯æ‰“è¯¯æ’,ç«Ÿç„¶ç‚¼å‡ºäº†"+chinese_number(kar/10000)+"ä¸¤é»„é‡‘ï¼";
                 	CHANNEL_D->do_channel(me,"rumor",str);
                 	me->add("balance",kar);
                    }
@@ -121,7 +121,7 @@ kar=(int)me->query_temp("ldwp")*20+random(50000)+(int)me->query_temp("ldcs")*800
     	        return 1;
     	       }
     	    else {
-    	        message_vision(HIR"Ö»¼ûÂ¯ÀïµÄ»ğ¸üÍúÁË¡£¡£¡£\n"NOR,me);
+    	        message_vision(HIR"åªè§ç‚‰é‡Œçš„ç«æ›´æ—ºäº†ã€‚ã€‚ã€‚\n"NOR,me);
     	        me->add_temp("ldcs",1);
     	        return 1;
     	         }
@@ -130,7 +130,7 @@ kar=(int)me->query_temp("ldwp")*20+random(50000)+(int)me->query_temp("ldcs")*800
            	{
                 me->receive_wound("kee", random(100));  
                 me->receive_wound("sen",random(50));
-                message_vision(RED"$NĞĞ¹¦Ê±Í»È»×ß»ğÈëÄ§£¬¿ÚÅçÏÊÑªÔÔµ¹ÔÚµØ¡£\n"NOR,me );
+                message_vision(RED"$Nè¡ŒåŠŸæ—¶çªç„¶èµ°ç«å…¥é­”ï¼Œå£å–·é²œè¡€æ ½å€’åœ¨åœ°ã€‚\n"NOR,me );
                 me->add_temp("ldcs",1);
      		me->unconcious();
      		 return 1;
@@ -140,12 +140,12 @@ kar=(int)me->query_temp("ldwp")*20+random(50000)+(int)me->query_temp("ldcs")*800
 int do_stop()
 {
 object me=this_player();
-if (!me->query_temp("yxld")) return notify_fail ("Äã²¢Ã»ÓĞÔÚÁ¶µ¤£¬ÎŞĞèÖĞÖ¹¡£\n");
+if (!me->query_temp("yxld")) return notify_fail ("ä½ å¹¶æ²¡æœ‰åœ¨ç‚¼ä¸¹ï¼Œæ— éœ€ä¸­æ­¢ã€‚\n");
 me->delete_temp("yxld");
 me->delete_temp("ldcs");
 me->delete_temp("ldwp");
 me->delete_temp("nlcs");
-message_vision("$NË¼Ç°Ïëºó,ÖĞÖ¹ÁËÁ¶µ¤¡£\n",me );
+message_vision("$Næ€å‰æƒ³å,ä¸­æ­¢äº†ç‚¼ä¸¹ã€‚\n",me );
 return 1;
 }
 
@@ -154,7 +154,7 @@ int valid_leave(object me, string dir)
         
         if (dir == "up" && me->query_temp("yxld") ) {
                
-                return notify_fail("Ğ¡µÀÍ¯¶ÔÄãËµµ½£ºÁ¶Íêµ¤ÔÙ×ß°É£¡\n");
+                return notify_fail("å°é“ç«¥å¯¹ä½ è¯´åˆ°ï¼šç‚¼å®Œä¸¹å†èµ°å§ï¼\n");
         return ::valid_leave(me, dir);
         }
         return 1;
@@ -174,7 +174,7 @@ int do_get(string arg)
                 if(!env) env = present(from, environment(me));
                 if(!env) return 0;
                 if(env->is_character() && !living(env))
-                      {  tell_object(me,"Ğ¡µÀÍ¯¶ÔÄãÒ¡ÁËÒ¡Í·¡£\n");
+                      {  tell_object(me,"å°é“ç«¥å¯¹ä½ æ‘‡äº†æ‘‡å¤´ã€‚\n");
                          return 1;
                       }
             }
@@ -183,7 +183,7 @@ int do_get(string arg)
                 env = present(arg, environment(me));
  if(!env) return 0;
                 if(env->is_character() && !living(env))
-                      {  tell_object(me,"Ğ¡µÀÍ¯¶ÔÄãÒ¡ÁËÒ¡Í·¡£\n");
+                      {  tell_object(me,"å°é“ç«¥å¯¹ä½ æ‘‡äº†æ‘‡å¤´ã€‚\n");
                          return 1;
                       }
              }

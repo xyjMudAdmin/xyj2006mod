@@ -1,4 +1,4 @@
-// »¶ÀÖÓ¢ĞÛ£¡--kicker(hisy@163.net)
+// æ¬¢ä¹è‹±é›„ï¼--kicker(hisy@163.net)
 
 #include <ansi.h>
 
@@ -16,17 +16,17 @@ string money_str(int amount)
         string output;
 
         if (amount / 10000) {
-                output = chinese_number(amount / 10000) + "Á½"HIY"»Æ½ğ"NOR;
+                output = chinese_number(amount / 10000) + "ä¸¤"HIY"é»„é‡‘"NOR;
                 amount %= 10000;
         }
         else
                 output = "";
         if (amount / 100) {
-                output = output + chinese_number(amount / 100) + "Á½"HIW"°×Òø"NOR;
+                output = output + chinese_number(amount / 100) + "ä¸¤"HIW"ç™½é“¶"NOR;
                 amount %= 100;
         }
         if (amount)
-                return output + chinese_number(amount) + "ÎÄ"YEL"Í­°å"NOR;
+                return output + chinese_number(amount) + "æ–‡"YEL"é“œæ¿"NOR;
         return output;
 }
 
@@ -59,7 +59,7 @@ int write_money_log(object room,int amount)
 {
 	int i,x;
         if(random(100)<=700) {
-                message("chat",HIR"\n²ÆÉñÒ¯Í»È»½µÁÙÈË¼ä£¬°ÑµØÉÏµÄ»Æ½ğÈ«ÊÕ×ßÁË¡­¡­\n\n"NOR,users());
+                message("chat",HIR"\nè´¢ç¥çˆ·çªç„¶é™ä¸´äººé—´ï¼ŒæŠŠåœ°ä¸Šçš„é»„é‡‘å…¨æ”¶èµ°äº†â€¦â€¦\n\n"NOR,users());
 		rm("/log/dlog/money");
 		return 0;
 	}
@@ -106,7 +106,7 @@ void write_log(object room_o,string number)
 	int j,k;
 	r_long=room_o->query("long");
 	j=strlen(r_long);
-	//Íù·¿¼äÃèÊöÀïÃæ¼ÓÒ»Ğ©¡°¡õ¡±£¬Ê¹ÕÒµÄ¹¤×÷±äµÃÄÑĞ©¡£
+	//å¾€æˆ¿é—´æè¿°é‡Œé¢åŠ ä¸€äº›â€œâ–¡â€ï¼Œä½¿æ‰¾çš„å·¥ä½œå˜å¾—éš¾äº›ã€‚
 	for(int x=0;x<j;x+=2) {
 		if(r_long[x]<=160 || r_long[x]>=255 ) {
 			x--;
@@ -114,12 +114,12 @@ void write_log(object room_o,string number)
 		}
                 if(random(10)<4) {
 			k=x+1;
-			r_long=replace_string(r_long,r_long[x..k],"¡õ");
+			r_long=replace_string(r_long,r_long[x..k],"â–¡");
 		}
 	}
 	write_file("/log/dlog/money",number+"\n");
 	write_file("/log/dlog/money",r_long);
-	message("chat",CYN"\nÌì½µ²ÆÉñ£¬ÓĞ±¦ÂäÃñ¼äÁË£¡ËÆºõÔÚ£º\n"NOR,users());
+	message("chat",CYN"\nå¤©é™è´¢ç¥ï¼Œæœ‰å®è½æ°‘é—´äº†ï¼ä¼¼ä¹åœ¨ï¼š\n"NOR,users());
 	message("chat",r_long,users());
 }
 

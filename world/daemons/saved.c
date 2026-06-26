@@ -1,5 +1,5 @@
 // saved.c
-// ×Ô¶¯´æÅÌÏµÍ³
+// è‡ªåŠ¨å­˜ç›˜ç³»ç»Ÿ
 
 #include <ansi.h>
 
@@ -9,8 +9,8 @@ private void auto_save();
 private void create()
 {
         seteuid(ROOT_UID);
-        set("channel_id", "´æÅÌ¾«Áé");
-        CHANNEL_D->do_channel( this_object(), "sys", "×Ô¶¯´æÅÌÏµÍ³ÒÑ¾­Æô¶¯¡£");
+        set("channel_id", "å­˜ç›˜ç²¾çµ");
+        CHANNEL_D->do_channel( this_object(), "sys", "è‡ªåŠ¨å­˜ç›˜ç³»ç»Ÿå·²ç»å¯åŠ¨ã€‚");
         auto_save();
 }
 private void auto_save()
@@ -30,11 +30,11 @@ private void auto_save()
                 link_ob->save();
                 player++;
                 if( (int)link_ob->save() && (int)ob[i]->save())
-                        message("system",HIG"ÄãµÄ×ÊÁÏÒÑ¾­±»´æ´¢¡£\n"NOR,ob[i]);
+                        message("system",HIG"ä½ çš„èµ„æ–™å·²ç»è¢«å­˜å‚¨ã€‚\n"NOR,ob[i]);
                 else
-                        message("system", HIG"ÄãµÄ×ÊÁÏ´æ´¢Ê§°Ü£¬Çë¾¡¿ìÁªÏµÎ×Ê¦¡£\n"NOR,ob[i]);
+                        message("system", HIG"ä½ çš„èµ„æ–™å­˜å‚¨å¤±è´¥ï¼Œè¯·å°½å¿«è”ç³»å·«å¸ˆã€‚\n"NOR,ob[i]);
         }
-        CHANNEL_D->do_channel(this_object(),"sys",sprintf("¹²ÓĞ%dÎ»Ê¹ÓÃÕß×ÊÁÏ±»±£´æ£¡ÏµÍ³Çå³ıÁË"+ reclaim_objects() +"¸ö±äÊı¡£",player));
+        CHANNEL_D->do_channel(this_object(),"sys",sprintf("å…±æœ‰%dä½ä½¿ç”¨è€…èµ„æ–™è¢«ä¿å­˜ï¼ç³»ç»Ÿæ¸…é™¤äº†"+ reclaim_objects() +"ä¸ªå˜æ•°ã€‚",player));
         remove_call_out("auto_save");
         call_out("auto_save",300);
         return;

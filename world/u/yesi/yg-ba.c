@@ -1,4 +1,4 @@
-// jjfÑı¹Ö
+// jjfå¦–æ€ª
 //lestat 2001
 
 inherit __DIR__"guai.c";
@@ -42,8 +42,8 @@ void set_skills(int max_value, int level)
 	map_skill("dodge", "yanxing-steps");
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));
-	create_family("½«¾ü¸®",2 , "µÜ×Ó");
-	set("title",RED"»ëÈ»Ìì³É"NOR);
+	create_family("å°†å†›åºœ",2 , "å¼Ÿå­");
+	set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         set("chat_chance_combat", 40);
         set("chat_msg_combat", ({
         (: perform_action,"mace", "tian" :),

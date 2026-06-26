@@ -2,11 +2,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "¶ÏÑÂ");
+  set ("short", "æ–­å´–");
   set ("long", @LONG
 
-    ÕâÀï¿´ÆğÀ´ÒÑ¾­ÊÇÎŞÂ·¿É×ßÁË£¬Ç°ÃæÊÇÒ»ÌõÉîÉîµÄ
-Ï¿¹È¡£
+    è¿™é‡Œçœ‹èµ·æ¥å·²ç»æ˜¯æ— è·¯å¯èµ°äº†ï¼Œå‰é¢æ˜¯ä¸€æ¡æ·±æ·±çš„
+å³¡è°·ã€‚
 LONG);
 set ("outdoors", 1);  set("exits", ([ /* sizeof() == 1 */
   "north" : "/d/moon/yunu1",
@@ -24,11 +24,11 @@ int do_jump(string arg)
         me=this_player();
 
         if ( !arg || ((arg != "down") ))
-                return notify_fail("ÄãÒªÍùÄÄÌø£¿\n");
+                return notify_fail("ä½ è¦å¾€å“ªè·³ï¼Ÿ\n");
         else
-message_vision("$NÌ¾ÁË¿ÚÆø£¬ÑÛÒ»±Õ£¬×İÉíÍùÏ¿¹ÈÀïÌøÈ¥£®£®£®\n",me);
+message_vision("$Nå¹äº†å£æ°”ï¼Œçœ¼ä¸€é—­ï¼Œçºµèº«å¾€å³¡è°·é‡Œè·³å»ï¼ï¼ï¼\n",me);
 
                 me->move("/d/kunlun/yaxia");
-                message_vision("ÑÛÇ°Ò»ÁÁ£¬Ô­À´ÕâÀï¾¹È»ÊÇÒ»¸öÊÀÍâÌÒÔ´£®\n", me);
+                message_vision("çœ¼å‰ä¸€äº®ï¼ŒåŸæ¥è¿™é‡Œç«Ÿç„¶æ˜¯ä¸€ä¸ªä¸–å¤–æ¡ƒæºï¼\n", me);
                 return 1;
 }

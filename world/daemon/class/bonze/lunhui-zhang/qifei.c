@@ -1,4 +1,4 @@
-// Ç¹ÕÈÆë·É
+// æªæ–é½é£
 
 #include <ansi.h>
 
@@ -13,43 +13,43 @@ int perform(object me, object target)
 	int skill, skill1, skill2;
 	object weapon, victim = offensive_target(me);
 
-	if (!victim) return notify_fail("ÄãÏë¶ÔË­½øĞĞ¡¸Ç¹ÕÈÆë·É¡¹£¿\n");
+	if (!victim) return notify_fail("ä½ æƒ³å¯¹è°è¿›è¡Œã€Œæªæ–é½é£ã€ï¼Ÿ\n");
 
 	if( !target )
-		return notify_fail("ÄãÏëÓëË­½øĞĞ¡¸Ç¹ÕÈÆë·É¡¹£¿\n");
+		return notify_fail("ä½ æƒ³ä¸è°è¿›è¡Œã€Œæªæ–é½é£ã€ï¼Ÿ\n");
 	if( target->query("id") == me->query("id") )
-		return notify_fail("ÄãÏëÓë×Ô¼º½øĞĞ¡¸Ç¹ÕÈÆë·É¡¹£¿\n");
+		return notify_fail("ä½ æƒ³ä¸è‡ªå·±è¿›è¡Œã€Œæªæ–é½é£ã€ï¼Ÿ\n");
 	if( victim->query("id") == target->query("id") )
-		return notify_fail("²»ÄÜÓëÄãµÄ¶ÔÊÖ½øĞĞ¡¸Ç¹ÕÈÆë·É¡¹¡£\n");
+		return notify_fail("ä¸èƒ½ä¸ä½ çš„å¯¹æ‰‹è¿›è¡Œã€Œæªæ–é½é£ã€ã€‚\n");
 	if( target->query("id") != me->query("bonze/dadangid") 
 	 && target->query("id") != me->query("couple/id") )
-		return notify_fail("ÄãÖ»ÄÜÓë´îµµ½øĞĞ¡¸Ç¹ÕÈÆë·É¡¹¡£\n");
+		return notify_fail("ä½ åªèƒ½ä¸æ­æ¡£è¿›è¡Œã€Œæªæ–é½é£ã€ã€‚\n");
 
 	if( !victim->is_character() || !me->is_fighting(victim) )
-		return notify_fail("Ö»ÄÜ¶ÔÄãÕıÔÚÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡¸Ç¹ÕÈÆë·É¡¹¡£\n");
+		return notify_fail("åªèƒ½å¯¹ä½ æ­£åœ¨æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€Œæªæ–é½é£ã€ã€‚\n");
 	if( !target->is_fighting(victim) )
-		return notify_fail("ÄãµÄ´îµµ²»ÔÚÓë¶ÔÊÖÕ½¶·ÖĞ¡£\n");
+		return notify_fail("ä½ çš„æ­æ¡£ä¸åœ¨ä¸å¯¹æ‰‹æˆ˜æ–—ä¸­ã€‚\n");
 	if( !objectp(weapon=target->query_temp("weapon")) ||
 		(weapon->query("apply/skill_type") != "spear" &&
 		weapon->query("skill_type") != "spear" ) || 
 		target->query_skill_mapped("spear") !="huoyun-qiang" )
-		return notify_fail("ÄãµÄ´îµµÃ»ÓĞÔÚÊ¹ÓÃ»ğÔÆÇ¹¡£\n");
+		return notify_fail("ä½ çš„æ­æ¡£æ²¡æœ‰åœ¨ä½¿ç”¨ç«äº‘æªã€‚\n");
 	if( (int)target->query_temp("qifei") )
-		return notify_fail("ÄãµÄ´îµµÒÑ¾­ÔÚÊ¹ÓÃ¡¸Ç¹ÕÈÆë·É¡¹ÁË¡£\n");
+		return notify_fail("ä½ çš„æ­æ¡£å·²ç»åœ¨ä½¿ç”¨ã€Œæªæ–é½é£ã€äº†ã€‚\n");
 	if( (int)me->query_temp("qifei") )
-		return notify_fail("ÄãÒÑ¾­ÔÚÊ¹ÓÃ¡¸Ç¹ÕÈÆë·É¡¹ÁË¡£\n");
+		return notify_fail("ä½ å·²ç»åœ¨ä½¿ç”¨ã€Œæªæ–é½é£ã€äº†ã€‚\n");
 	if((int)me->query("force") < 25+(int)me->query("force_factor") )
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 	if((int)me->query("kee") < 100 )
-		return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+		return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 	if((int)target->query("force") < 25+(int)me->query("force_factor") )
-		return notify_fail("ÄãµÄ´îµµÄÚÁ¦²»¹»£¡\n");
+		return notify_fail("ä½ çš„æ­æ¡£å†…åŠ›ä¸å¤Ÿï¼\n");
 	if((int)target->query("kee") < 100 )
-		return notify_fail("ÄãµÄ´îµµÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+		return notify_fail("ä½ çš„æ­æ¡£æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
 	if( !(int)target->query_temp("qifei_request") ) {
 		me->set_temp("qifei_request", 1);
-		tell_object(target, me->query("name")+"ÏòÄã·¢³ö¡¸Ç¹ÕÈÆë·É¡¹ÇëÇó¡£\n");
+		tell_object(target, me->query("name")+"å‘ä½ å‘å‡ºã€Œæªæ–é½é£ã€è¯·æ±‚ã€‚\n");
 		return 1;
 	}
 	target->delete_temp("qifei_request");
@@ -63,8 +63,8 @@ int perform(object me, object target)
 	skill2 = target->query_skill("huoyun-qiang", 1);
 	skill = (skill1 + skill2)/2;
 	message_vision(HIY
-		"$NÓë$nÊÖÖĞ±øÆ÷Ïà»¥Ò»»÷£¬ÖÜÎ§»ÃÆğÒ»Æ¬Ç¹ÁÖÕÈÓê£¬Ñ¹µÃ"
-		+ victim->query("name") + "´­²»¹ıÆøÀ´£¬½ø¹¥·ÀÊØÈ«¶¼Ê§È¥ÁËÕÂ·¨¡£\n"
+		"$Nä¸$næ‰‹ä¸­å…µå™¨ç›¸äº’ä¸€å‡»ï¼Œå‘¨å›´å¹»èµ·ä¸€ç‰‡æªæ—æ–é›¨ï¼Œå‹å¾—"
+		+ victim->query("name") + "å–˜ä¸è¿‡æ°”æ¥ï¼Œè¿›æ”»é˜²å®ˆå…¨éƒ½å¤±å»äº†ç« æ³•ã€‚\n"
 		NOR, me, target);
 	me->add_temp("apply/attack", skill);
 	me->add_temp("apply/dodge",  skill);
@@ -115,7 +115,7 @@ int remove_effect(object me, object target, int amount)
 	target->add_temp("apply/dodge", -amount);
 	me->delete_temp("qifei");
 	target->delete_temp("qifei");
-	message_vision(GRN"$NºÍ$nµÄ¡¸Ç¹ÕÈÆë·É¡¹ÕĞÊ½Ò»ÊÕ£¬ÄÇÒ»ÍÅÍÅµÄÉ±Æø¶ÙÊ±ÏûÊ§£¬ÖÜÎ§µÄÈËÒ²¶¼ËÉÁËÒ»¿ÚÆø¡£\n"NOR, me, target);
+	message_vision(GRN"$Nå’Œ$nçš„ã€Œæªæ–é½é£ã€æ‹›å¼ä¸€æ”¶ï¼Œé‚£ä¸€å›¢å›¢çš„æ€æ°”é¡¿æ—¶æ¶ˆå¤±ï¼Œå‘¨å›´çš„äººä¹Ÿéƒ½æ¾äº†ä¸€å£æ°”ã€‚\n"NOR, me, target);
 	return 0;
 }
 

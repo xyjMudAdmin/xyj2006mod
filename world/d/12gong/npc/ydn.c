@@ -1,15 +1,15 @@
-// by ¾ÅÌì(take)
+// by ä¹å¤©(take)
 inherit NPC;
 string ask_cloth();
 #include <ansi.h>
 
 void create()
 {
-   set_name("ÑÅµäÄÈ", ({ "athena", "na" }));
+   set_name("é›…å…¸å¨œ", ({ "athena", "na" }));
    set("long", @LONG
 
 LONG);
-   set("gender", "Å®ĞÔ");
+   set("gender", "å¥³æ€§");
    set("age", 20);
    set("attitude", "peaceful");
    set("per",100);//means no rong-mao description.
@@ -41,10 +41,10 @@ LONG);
    map_skill("force", "lotusforce");
    map_skill("parry", "lunhui-zhang");
    map_skill("staff", "lunhui-zhang");
-   set("no_get","ÔÚÑÅµäÄÈµÄÉñµîÀï,ÄãÔõ¸Ò¶ÔÅ®Éñ²»¾´?\n");
+   set("no_get","åœ¨é›…å…¸å¨œçš„ç¥æ®¿é‡Œ,ä½ æ€æ•¢å¯¹å¥³ç¥ä¸æ•¬?\n");
    set("chat_chance_combat", 90);
    set("inquiry",([
-      "»Æ½ğÊ¥ÒÂ": (: ask_cloth:) ]));
+      "é»„é‡‘åœ£è¡£": (: ask_cloth:) ]));
 
    setup();
   carry_object("/d/12gong/obj/armor")->wear();
@@ -61,22 +61,22 @@ string ask_cloth()
         object cloth;
         if( me->query("12gong/number") >= 12 && !me->query("12gong/all") )
        {
-        command_function("chat "HIY+me->name()+"Àú¾¡Ä¥ÄÑ£¬ÖÕÓÚµÃµ½ÁË»Æ½ğÊ¥ÒÂ£¡");
+        command_function("chat "HIY+me->name()+"å†å°½ç£¨éš¾ï¼Œç»ˆäºå¾—åˆ°äº†é»„é‡‘åœ£è¡£ï¼");
         me->set("12gong/all",1);
             cloth=new("/d/12gong/obj/gold_cloth.c");
         cloth->move(me);
  me->add("daoxing",100000);
 me->add("potential",100000);
 me->add("combat_exp",100000);
-return "ÄãµÃµ½ÁË100ÄêµÀĞĞ£¬10ÍòµãÇ±ÄÜ£¬10ÍòµãÎäÑ§£¬»Æ½ğÊ¥ÒÂÒ»¼ş£¡\n
-Äã¿ÉÒª×¢ÒâÁË,Èç¹ûÄãËÀÁË,»òÕßÄã×Ô¼º°ÑÊ¥ÒÂ¸ø(drop)ÁË,¾ÍÖ»ÓĞÔÙ´³»Æ½ğÊ®¶ş¹¬ÁË!";
+return "ä½ å¾—åˆ°äº†100å¹´é“è¡Œï¼Œ10ä¸‡ç‚¹æ½œèƒ½ï¼Œ10ä¸‡ç‚¹æ­¦å­¦ï¼Œé»„é‡‘åœ£è¡£ä¸€ä»¶ï¼\n
+ä½ å¯è¦æ³¨æ„äº†,å¦‚æœä½ æ­»äº†,æˆ–è€…ä½ è‡ªå·±æŠŠåœ£è¡£ç»™(drop)äº†,å°±åªæœ‰å†é—¯é»„é‡‘åäºŒå®«äº†!";
         }
 /* if (me->query("12gong/all") && me->query("12gong/number") >= 12)
 {
      cloth=new("/d/12gong/obj/gold_cloth.c");
 cloth->move(me);
-  return "ºÃºÃÄÃ×Å£¬±ğÔÙÅª¶ªÁËÅ¶";
+  return "å¥½å¥½æ‹¿ç€ï¼Œåˆ«å†å¼„ä¸¢äº†å“¦";
 }
-        return "Òª¹ıÁË»¹À´ÒªÊ²Ã´?";
+        return "è¦è¿‡äº†è¿˜æ¥è¦ä»€ä¹ˆ?";
 */
 }

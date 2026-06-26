@@ -2,13 +2,13 @@ inherit ROOM;
 
 void create ()
 {
-        set ("short", "ĞİÏ¢ÊÒ");
+        set ("short", "ä¼‘æ¯å®¤");
         set ("long", @LONG
 
-ÓñĞé¶´µÄµÜ×ÓĞİÏ¢ÊÒ¡£³ÂÉèÏàµ±¼òÂª£¬Á¬ÕÅ´²¶¼Ã»ÓĞ¡£
+ç‰è™šæ´çš„å¼Ÿå­ä¼‘æ¯å®¤ã€‚é™ˆè®¾ç›¸å½“ç®€é™‹ï¼Œè¿å¼ åºŠéƒ½æ²¡æœ‰ã€‚
 LONG);
 
-        //set("item_desc", (["bed" : "Ò»ÕÅ¾«ÖÂµÄ´²ÆÌ(gosleep, gobed, bed)¡£\n", ]));
+        //set("item_desc", (["bed" : "ä¸€å¼ ç²¾è‡´çš„åºŠé“º(gosleep, gobed, bed)ã€‚\n", ]));
         //for look something.
 
         set("exits", 

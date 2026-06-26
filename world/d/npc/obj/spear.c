@@ -7,20 +7,20 @@ inherit SPEAR;
 
 void create()
 {
-	set_name(YEL"»ğÄ§Ç¹"NOR, ({ "huomo qiang","qiang","spear" }) );
+	set_name(YEL"ç«é­”æª"NOR, ({ "huomo qiang","qiang","spear" }) );
 	set_weight(6000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "¸Ë");
+		set("unit", "æ†");
 		set("value", 0);
                 set("no_put",1);
                 set("no_zm",1);
 //                set("no_give",1);
 		set("material", "wood");
-		set("long", HIC"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£º»ğÄ§Ç¹\n"NOR);
-		set("wield_msg", "$N³­ÆğÒ»¸Ë$n£¬Ë³ÊÖ¶¶ÁË¸öÇ¹»¨¡£\n");
-	//	set("unwield_msg", "$NºßÁËÒ»Éù£¬½«$n²å»ØºóÑü¡£\n");
+		set("long", HIC"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šç«é­”æª\n"NOR);
+		set("wield_msg", "$NæŠ„èµ·ä¸€æ†$nï¼Œé¡ºæ‰‹æŠ–äº†ä¸ªæªèŠ±ã€‚\n");
+	//	set("unwield_msg", "$Nå“¼äº†ä¸€å£°ï¼Œå°†$næ’å›åè…°ã€‚\n");
 	}
 	init_spear(100+random(100));
 	setup();

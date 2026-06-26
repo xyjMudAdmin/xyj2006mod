@@ -1,4 +1,4 @@
-// �����硤���μǡ��汾��������
+// 神话世界·西游记·版本４．５０
 /* <SecCrypt CPL V3R05> */
  
 // whitexiu.c
@@ -8,10 +8,10 @@ string ask_me();
 
 void create()
 {
-        set_name("������ʿ", ({"xiu shi","xiushi","xiu","shi"}));
-        set("gender", "����" );
+        set_name("白衣秀士", ({"xiu shi","xiushi","xiu","shi"}));
+        set("gender", "男性" );
         set("age", 25);
-        set("long", "һλ������������������ɫ�������ֵֹġ�\n");
+        set("long", "一位风流书生，不过他面色看起来怪怪的。\n");
         set("combat_exp", 100000);
         set("attitude", "peaceful");
         set_skill("unarmed", 50);
@@ -25,7 +25,7 @@ void create()
         set("max_force", 400);
         set("force_factor", 20);
 	set("inquiry", ([
-		"���»�"     : (: ask_me :),
+		"佛衣会"     : (: ask_me :),
 	]) );
         setup();
         carry_object("/d/obj/cloth/choupao")->wear();
@@ -35,14 +35,14 @@ string ask_me()
 	if(this_player()->query("obstacle/guanyin")!="done"){
 		this_player()->set_temp("obstacle/guanyin_ask","foyi");
 		call_out("autokill",1,this_player(),this_object());
-		return "�ߣ�����ô֪���ģ��������������ڣ�";
+		return "哼，你怎么知道的，看来不能留你活口！";
 	}else{
-		return "�ߣ�����ʲô�¡�";
+		return "哼，关你什么事。";
 	}	
 }
 void autokill (object me, object who)
 {
-  message_vision ("$n˵�գ���¶�׹⣬��$N�˹�����\n",me,who);
+  message_vision ("$n说罢，面露凶光，朝$N扑过来。\n",me,who);
   me->kill_ob(who);
   who->kill_ob(me);
 }
@@ -58,11 +58,11 @@ void unconcious()
   if ((ob)&&(ob->query_temp("obstacle/guanyin_yuanzhu"))&&(ob->query_temp("obstacle/guanyin_ask") == "foyi"))
   {
 	ob->set_temp("obstacle/guanyin_xiushi",1);
-	message_vision("$Nת������...���ˣ�һ�������Ե��ڵأ�����ԭ�Σ��������׻��߹֡�\n",me);
+	message_vision("$N转身想跑...晚了，一个趔趄，栽倒在地，现了原形，竟是条白花蛇怪。\n",me);
   }else{
-	message_vision("$Nһ�������Ե��ڵأ�����ԭ�Σ��������׻��߹֡�\n\n",me);
+	message_vision("$N一个趔趄，栽倒在地，现了原形，竟是条白花蛇怪。\n\n",me);
   }
-  message_vision("$N�������������������߶Ρ�\n\n",ob);
+  message_vision("$N索性提起来，摧做五七段。\n\n",ob);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",1,me);

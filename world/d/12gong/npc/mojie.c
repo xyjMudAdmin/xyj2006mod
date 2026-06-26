@@ -3,11 +3,11 @@ inherit NPC;
  
 void create()
 {
-        set_name("ĞŞÂŞ", ({"shura", "mo jie"}));
-        set("long", "ºÅ³Æ¶ÔÑÅµäÄÈ×îÖÒ³ÏµÄÊ¥¶·Ê¿£¬Ê®¶ş¹¬Ö®Õ½ÖĞ£¬Îª¾È×ÏÁú¶øÏ×Éí¡£
-ÓµÓĞÑÅµäÄÈ´ÍÓèµÄ°¬Ë¹¿¨Àû°ÍÊ¥½£¡£ ÊØ»¤×ÅÉ½Ñò×ù.\n");
-        set("gender","ÄĞĞÔ");
-        set("title", "¡¾"+HIY"»Æ½ğÊ¥¶·Ê¿"+NOR"¡¿");
+        set_name("ä¿®ç½—", ({"shura", "mo jie"}));
+        set("long", "å·ç§°å¯¹é›…å…¸å¨œæœ€å¿ è¯šçš„åœ£æ–—å£«ï¼ŒåäºŒå®«ä¹‹æˆ˜ä¸­ï¼Œä¸ºæ•‘ç´«é¾™è€ŒçŒ®èº«ã€‚
+æ‹¥æœ‰é›…å…¸å¨œèµäºˆçš„è‰¾æ–¯å¡åˆ©å·´åœ£å‰‘ã€‚ å®ˆæŠ¤ç€å±±ç¾Šåº§.\n");
+        set("gender","ç”·æ€§");
+        set("title", "ã€"+HIY"é»„é‡‘åœ£æ–—å£«"+NOR"ã€‘");
         set("attitude", "friendly");
         set("age",37);
         set("con",45);
@@ -18,7 +18,7 @@ void create()
         set("daoxing",10000000);
         set("chat_chance",20);
         set("chat_msg", ({
-                "ĞŞÂŞËµµÀ£º²»ÖªºÎÊ±ÄÜÔÙ¼ûµ½ÑÅµäÄÈ£¡\n"   
+                "ä¿®ç½—è¯´é“ï¼šä¸çŸ¥ä½•æ—¶èƒ½å†è§åˆ°é›…å…¸å¨œï¼\n"   
         }));
         set_skill("dodge", 400);
         set("attitude", "friendly");
@@ -59,7 +59,7 @@ void init()
 int do_none()
 {
         object me = this_object();
-        message_vision("$NÀäĞ¦Ò»Éù£ºÔÚÎÒ$NÃæÇ°£¬ÄãÏëË£Ê²Ã´»¨Ñù£¿\n",me);
+        message_vision("$Nå†·ç¬‘ä¸€å£°ï¼šåœ¨æˆ‘$Né¢å‰ï¼Œä½ æƒ³è€ä»€ä¹ˆèŠ±æ ·ï¼Ÿ\n",me);
         return 1;
 } 
 void check()
@@ -80,16 +80,16 @@ void check()
      {        
         case 0:
         {
-        message_vision(HIY"$N¹òÔÚµØÉÏ£¬´óµØ¾çÁÒµÄÕğº³×Å£¡\n",ob);
+        message_vision(HIY"$Nè·ªåœ¨åœ°ä¸Šï¼Œå¤§åœ°å‰§çƒˆçš„éœ‡æ’¼ç€ï¼\n",ob);
 
         if(random(2)==0)
                 {
-              message_vision(HIY"$N±»ÕğµÄ¶«µ¹Î÷Íá£¬Ê§È¥ÁËÆ½ºâ£¡\n"NOR,me);
+              message_vision(HIY"$Nè¢«éœ‡çš„ä¸œå€’è¥¿æ­ªï¼Œå¤±å»äº†å¹³è¡¡ï¼\n"NOR,me);
               me->add("eff_kee",-query("max_kee")/10);
               me->add("eff_sen",-query("max_sen")/10);
                 }
         else
-        message_vision(HIW"$NÕ¾ÎÈ½Å¸ú£¬ºÍ$n¼ÌĞø²«¶·×Å¡£\n"NOR,me,ob);
+        message_vision(HIW"$Nç«™ç¨³è„šè·Ÿï¼Œå’Œ$nç»§ç»­ææ–—ç€ã€‚\n"NOR,me,ob);
         }
         break;
 
@@ -97,24 +97,24 @@ void check()
         case 1:
         {
 
-        message_vision(HIC"$N¾ÙÆğÓÒÊÖ,Ğ¡ÓîÖæËæÖ®±¬·¢,¾ÍÏñÒ»°Ñ[Ê¥½£]ÏòÄãÕ¶À´!\n",ob,me);
+        message_vision(HIC"$Nä¸¾èµ·å³æ‰‹,å°å®‡å®™éšä¹‹çˆ†å‘,å°±åƒä¸€æŠŠ[åœ£å‰‘]å‘ä½ æ–©æ¥!\n",ob,me);
 
                 if(random(2)==0)
 
                 {
-              message_vision(HIM"$NÒ»¸ö²»Ğ¡ĞÄ£¬±»[Ê¥½£]´ÌÁË¸öÑª¿ßÁş£¡\n"NOR,me);
+              message_vision(HIM"$Nä¸€ä¸ªä¸å°å¿ƒï¼Œè¢«[åœ£å‰‘]åˆºäº†ä¸ªè¡€çªŸçª¿ï¼\n"NOR,me);
               me->add("eff_kee",-2*query("max_kee")/10);
               me->add("eff_sen",-2*query("max_sen")/10);
                 }
         else
-        message_vision(HIG"$NÇáÉíÔ¾Æğ£¬[Ê¥½£]´Ó$NµÄÉíÏÂ»®¹ı¡£\n"NOR,me);
+        message_vision(HIG"$Nè½»èº«è·ƒèµ·ï¼Œ[åœ£å‰‘]ä»$Nçš„èº«ä¸‹åˆ’è¿‡ã€‚\n"NOR,me);
         }
         break;
 
    //     case 2:
    //     {
 
-  //      message_vision(HIW"$NÒ¡ÉíÒ»±ä£¬·Ö³öÁíÍâÒ»¸ö×Ô¼ºÀ´£¡\n",ob);
+  //      message_vision(HIW"$Næ‘‡èº«ä¸€å˜ï¼Œåˆ†å‡ºå¦å¤–ä¸€ä¸ªè‡ªå·±æ¥ï¼\n",ob);
 //        if( present("kelowooz two",environment()));
   //      return;
  //       me2->move(environment());
@@ -138,12 +138,12 @@ void die()
         if((ob&&ob->query("12gong/renma")=="done") && (ob&&ob->query("12gong/mojie")!="done"))
         {
         ob->start_busy(3);
-        message("chat",HIY+"¡¾»Æ½ğÊ®¶ş¹¬¡¿ÑÅµäÄÈ(Athena):"+ob->name()+
-        "´³¹ıÁËµÚÊ®¹¬É½Ñò¹¬£¬¼ÌĞøÏò»Æ½ğÊ®¶ş¹¬Ç°½ø£¡\n"NOR,users());
+        message("chat",HIY+"ã€é»„é‡‘åäºŒå®«ã€‘é›…å…¸å¨œ(Athena):"+ob->name()+
+        "é—¯è¿‡äº†ç¬¬åå®«å±±ç¾Šå®«ï¼Œç»§ç»­å‘é»„é‡‘åäºŒå®«å‰è¿›ï¼\n"NOR,users());
         ob->set("12gong/mojie","done");
         ob->add("12gong/number",1);
      ob->add("daoxing", 10000);
-        tell_object(ob,"ÄãÓ®µÃÁËÊ®ÄêµÀĞĞ");
+        tell_object(ob,"ä½ èµ¢å¾—äº†åå¹´é“è¡Œ");
 
         }
        ::die();

@@ -1,12 +1,12 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit ROOM;                                                        
                                                                      
 void create ()                                                       
 {                                                                    
-  set ("short", "µÚ¶ş²ãÃÔ¹¬");                                   
+  set ("short", "ç¬¬äºŒå±‚è¿·å®«");                                   
   set ("long", @LONG                                                 
-ËÄÖÜÊÇÊ¯±ÚµÄÃÔ¹¬£¬Ö»¼ûÉÏ·½ÓĞ¸ö¶´£¬Ó¦¸ÃÊÇÍ¨ÏòµÚÈı²ãµÄ¡£                                           
+å››å‘¨æ˜¯çŸ³å£çš„è¿·å®«ï¼Œåªè§ä¸Šæ–¹æœ‰ä¸ªæ´ï¼Œåº”è¯¥æ˜¯é€šå‘ç¬¬ä¸‰å±‚çš„ã€‚                                           
 LONG);                                                          
                                                                      
     set("exits", ([ /* sizeof() == 1 */                              
@@ -26,7 +26,7 @@ int valid_leave(object me, string dir)
 
    if (dir == "up" ) {
         if (objectp(present("fool", environment(me))))
-   return notify_fail("ÄãÃ»¿´¼ûÓĞ¹íµ²×¡Â·Âğ£¡¡±\n");
+   return notify_fail("ä½ æ²¡çœ‹è§æœ‰é¬¼æŒ¡ä½è·¯å—ï¼â€\n");
         }   
         return ::valid_leave(me, dir);
 }

@@ -14,23 +14,23 @@ int ap, dp, damage, def;
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("¡¸Î¨ÎÒ¶À×ð¡¹Ö»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
-                if(me->query("family/family_name")!="ÏÝ¿ÕÉ½ÎÞµ×¶´")
- return notify_fail("¡°Î¨ÎÒ¶À×ð¡±Ö»ÓÐÎÞµ×¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+                return notify_fail("ã€Œå”¯æˆ‘ç‹¬å°Šã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
+                if(me->query("family/family_name")!="é™·ç©ºå±±æ— åº•æ´ž")
+ return notify_fail("â€œå”¯æˆ‘ç‹¬å°Šâ€åªæœ‰æ— åº•æ´žé—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
 //    if( (int)me->query_skill("yinfeng-zhua",1) < 80)
     if( (int)me->query_skill("yinfeng-zhua",1) < 980)
-//    return notify_fail("ÄãµÄÒõ·ç×¦»¹²»¹»´¿Êì!\n");
-    return notify_fail("Î¨ÎÒ¶À×ðÔÝÊ±¹Ø±Õ,µÈ´ýµ÷Õû!\n");
+//    return notify_fail("ä½ çš„é˜´é£Žçˆªè¿˜ä¸å¤Ÿçº¯ç†Ÿ!\n");
+    return notify_fail("å”¯æˆ‘ç‹¬å°Šæš‚æ—¶å…³é—­,ç­‰å¾…è°ƒæ•´!\n");
     if( (int)me->query("force") < 300)
-    return notify_fail("ÄãµÄÄÚÁ¦²»¹»ÁË!\n");
+    return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿäº†!\n");
     if( (int)me->query("max_force") < 1000)
-    return notify_fail("ÄãµÄÄÚÁ¦Ì«Èõ,ÎÞ·¨Ê¹³ö¡¸Î¨ÎÒ¶À×ð¡¹.\n");
+    return notify_fail("ä½ çš„å†…åŠ›å¤ªå¼±,æ— æ³•ä½¿å‡ºã€Œå”¯æˆ‘ç‹¬å°Šã€.\n");
 
 
         if( time()-(int)me->query_temp("duzun_end") < 3 )
-return notify_fail("ÄãÏÖÔÚÄÚÏ¢²»Ë³£¡\n");
+return notify_fail("ä½ çŽ°åœ¨å†…æ¯ä¸é¡ºï¼\n");
       msg = RED
-"\n$NË«Ä¿¾¡³à,Ê¹³ö×îºóÒ»ÕÐ¡¸Î¨ÎÒ¶À×ð¡¹,Ë«×¦·ÜÁ¦Ïò$nÌìÁé¸Ç´ÁÏÂ.\n" NOR;
+"\n$NåŒç›®å°½èµ¤,ä½¿å‡ºæœ€åŽä¸€æ‹›ã€Œå”¯æˆ‘ç‹¬å°Šã€,åŒçˆªå¥‹åŠ›å‘$nå¤©çµç›–æˆ³ä¸‹.\n" NOR;
 myexp= me->query("combat_exp") /1000;
 yourexp=target->query("combat_exp")/1000;
 myskill=me->query_skill("yinfeng-zhua",1);
@@ -41,7 +41,7 @@ if (random(ap+dp)>dp/2)
 {
         msg += HIR
 
-"\nÖ»Ìý¡¸¿¦À²¡¹Ò»Éù,¾¹ÊÇ¹ÇÕÛµÄÉùÒô,$nµÄÍ·¶¥¶àÁËÎå¸öÖ¸¶´!!\n" NOR;
+"\nåªå¬ã€Œå–€å•¦ã€ä¸€å£°,ç«Ÿæ˜¯éª¨æŠ˜çš„å£°éŸ³,$nçš„å¤´é¡¶å¤šäº†äº”ä¸ªæŒ‡æ´ž!!\n" NOR;
 damage=(int) me->query("max_kee")/2;
  def=(int)target->query_temp("apply/armor_vs_force");
               damage -=damage*def/3000;
@@ -50,12 +50,12 @@ damage=(int) me->query("max_kee")/2;
                 target->receive_wound("sen",damage/4,me);
 
        } else {
-        msg += HIY "¿ÉÊÇ$p»¹ÊÇ¶ã¹ýÁË$PµÄ×îºóÒ»»÷£¡£¡\n" NOR;
+        msg += HIY "å¯æ˜¯$pè¿˜æ˜¯èº²è¿‡äº†$Pçš„æœ€åŽä¸€å‡»ï¼ï¼\n" NOR;
         me->start_busy(2);
 
 
 }
-        if( wizardp(me) && (string)me->query("env/combat")=="verbose" )                       tell_object(me, sprintf( GRN "AP£º%d£¬DP£º%d£¬ÉËº¦Á¦£º%d\n" NOR,
+        if( wizardp(me) && (string)me->query("env/combat")=="verbose" )                       tell_object(me, sprintf( GRN "APï¼š%dï¼ŒDPï¼š%dï¼Œä¼¤å®³åŠ›ï¼š%d\n" NOR,
                                 ap/100, dp/100, damage));
 
 message_vision(msg, me, target);

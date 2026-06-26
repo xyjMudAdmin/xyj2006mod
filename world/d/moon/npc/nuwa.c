@@ -6,15 +6,15 @@ inherit F_MASTER;
 
 void create()
 {
-       set_name("Å®æ´ÄïÄï",({"nu wa","niangniang"}));
-       set("long", "ÈÝÃ²ÈðÀö£¬Èð²Êôæ¡õ¹úÉ«Ìì×Ë£¬ÍðÈ»ÈçÈï¹¬ÏÉ×ÓÁÙ·²\n");
-       set("title", HIC"²¹ÌìÉñÅ®"NOR);
-       set("gender", "Å®ÐÔ");
+       set_name("å¥³å¨²å¨˜å¨˜",({"nu wa","niangniang"}));
+       set("long", "å®¹è²Œç‘žä¸½ï¼Œç‘žå½©ç¿©â–¡å›½è‰²å¤©å§¿ï¼Œå®›ç„¶å¦‚è•Šå®«ä»™å­ä¸´å‡¡\n");
+       set("title", HIC"è¡¥å¤©ç¥žå¥³"NOR);
+       set("gender", "å¥³æ€§");
        set("age", 30);
        set("str", 1000);
        set("class", "xian");
        set("attitude", "friendly");
-       set("rank_info/respect", "ÄïÄï");
+       set("rank_info/respect", "å¨˜å¨˜");
        set("per", 30);
 	set("int", 30);
        set("max_kee", 4000);
@@ -55,7 +55,7 @@ set_skill("blade", 300);
        map_skill("parry", "snowsword");
        map_skill("dodge", "moondance");
 
-       create_family("ÔÂ¹¬", 1, "µÜ×Ó");
+       create_family("æœˆå®«", 1, "å¼Ÿå­");
        set("chat_chance_combat", 90);
        set("chat_msg_combat", ({
                 (: cast_spell, "mihun" :),
@@ -75,23 +75,23 @@ void attempt_apprentice(object ob)
    
    ob=this_player();
    if(ob->query("obstacle/number") < 26) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÎÒµÈÄãÈ¡¾­¹éÀ´µÄºÃÏûÏ¢£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "æˆ‘ç­‰ä½ å–ç»å½’æ¥çš„å¥½æ¶ˆæ¯ï¼\n");
 	command("addoil");
 	return;
 	}	
    if ((int)ob->query("daoxing") < 1000000 ) {
   	command("shake");
- 	command("say ÄãµÀÐÐ²»¹»¸ßÉî¡£\n");
+ 	command("say ä½ é“è¡Œä¸å¤Ÿé«˜æ·±ã€‚\n");
 	return;
       }
    if( (int)ob->query_skill("moonshentong", 1) < 180 ) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "¶ÔÔÂ¹¬ÏÉ·¨Áì»á»¹²»¹»Éî£¬ÏÖÔÚÊÕÄãÒ²ÊÇÃãÎªÆäÄÑ£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "å¯¹æœˆå®«ä»™æ³•é¢†ä¼šè¿˜ä¸å¤Ÿæ·±ï¼ŒçŽ°åœ¨æ”¶ä½ ä¹Ÿæ˜¯å‹‰ä¸ºå…¶éš¾ï¼\n");
 	command("sigh");
 	return;
 	}   
    
      command("pat "+ob->query("id"));
-     command("say ¼ÈÈ»" + RANK_D->query_respect(ob)+ "Èç´Ë£¬ÎÒ¾ÍÊÕÏÂÄãÁË¡£\n");
+     command("say æ—¢ç„¶" + RANK_D->query_respect(ob)+ "å¦‚æ­¤ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚\n");
         command("recruit " + ob->query("id") );
         return ;
 }
@@ -99,7 +99,7 @@ int recruit_apprentice(object ob)
 {
         if( ::recruit_apprentice(ob) )
                 ob->set("class", "xian");
-     ob->set("title", HBBLU"¹ãº®¹¬Å®æ´´«ÈË"NOR);
+     ob->set("title", HBBLU"å¹¿å¯’å®«å¥³å¨²ä¼ äºº"NOR);
 }
 
 

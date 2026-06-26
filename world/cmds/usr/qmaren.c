@@ -1,5 +1,5 @@
 int main(object me)
 {
-write("ÄãÏÖÔÚµÄmaren_conditionÊýÁ¿ÊÇ"+me->query_condition("maren")+"\n");
+write("ä½ çŽ°åœ¨çš„maren_conditionæ•°é‡æ˜¯"+me->query_condition("maren")+"\n");
 return 1;
 }

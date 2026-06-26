@@ -3,11 +3,11 @@ inherit F_VENDOR_SALE;
 void create()
 {
     reload("ling");
-        set_name("ÁèÌÀÔ²", ({"ling", "ling tangyuan", "tangyuan"}));
-        set("title", "ÌÀÔ²µêÀÏ°å");
-        set("gender", "ÄĞĞÔ");
+        set_name("å‡Œæ±¤åœ†", ({"ling", "ling tangyuan", "tangyuan"}));
+        set("title", "æ±¤åœ†åº—è€æ¿");
+        set("gender", "ç”·æ€§");
         set("age", 42);
-        set("long", "Ò»¸ö¿´ÆğÀ´ºÜ¾«Ã÷µÄÉÌÈË¡£\n");
+        set("long", "ä¸€ä¸ªçœ‹èµ·æ¥å¾ˆç²¾æ˜çš„å•†äººã€‚\n");
    set("str", 30);
    set("con", 30);
    set("spi", 30);
@@ -46,7 +46,7 @@ void greeting(object ob)
     if( !ob || !visible(ob) || environment(ob) != environment() ) return;
         switch( random(1) ) {
                 case 0:
-                        say( name()+"Ğ¦µÀ£ºÀ´³ÔÍëÌÀÔ²°É£¡\n");
+                        say( name()+"ç¬‘é“ï¼šæ¥åƒç¢—æ±¤åœ†å§ï¼\n");
                         break;
         }
 }

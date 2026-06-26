@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // dog.c
@@ -8,22 +8,22 @@ inherit NPC;
 
 void create()
 {
-   set_name("´óÀÇ¹·", ({ "dog" }) );
-   set("race", "Ò°ÊŞ");
+   set_name("å¤§ç‹¼ç‹—", ({ "dog" }) );
+   set("race", "é‡å…½");
    set("age", 3);
-   set("long", "Ò»Ö»³¤µÃºÜĞ×ÃÍµÄÀÇ¹·¡£\n");
+   set("long", "ä¸€åªé•¿å¾—å¾ˆå‡¶çŒ›çš„ç‹¼ç‹—ã€‚\n");
    
    set("str", 32);
    set("dex", 36);
 
-   set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°½Å", "ºó½Å", "Î²°Í" }) );
+   set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰è„š", "åè„š", "å°¾å·´" }) );
    set("verbs", ({ "bite", "claw" }) );
 
    set("chat_chance", 6);
    set("chat_msg", ({
      (: call_other, this_object(), "random_move" :),
-     "´óÀÇ¹·³¯ÄãÍôÍôÂÒ½Ğ¡£\n",
-     "´óÀÇ¹·ÓÃºóÍÈ×¥ÁË×¥×Ô¼ºµÄ¶ú¶ä¡£\n" }) );
+     "å¤§ç‹¼ç‹—æœä½ æ±ªæ±ªä¹±å«ã€‚\n",
+     "å¤§ç‹¼ç‹—ç”¨åè…¿æŠ“äº†æŠ“è‡ªå·±çš„è€³æœµã€‚\n" }) );
      
    set_temp("apply/attack", 10);
    set_temp("apply/armor", 3);
@@ -35,7 +35,7 @@ int accept_object(object who, object ob)
 {
    if( ob->id("bone") ) {
      set_leader(who);
-     message("vision", name() + "¸ßĞËµØÍôÍô½ĞÁËÆğÀ´¡£\n", environment());
+     message("vision", name() + "é«˜å…´åœ°æ±ªæ±ªå«äº†èµ·æ¥ã€‚\n", environment());
      return 1;
    }
 }

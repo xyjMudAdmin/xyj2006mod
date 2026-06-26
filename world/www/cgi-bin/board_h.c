@@ -59,8 +59,8 @@ void setup() {
 string short()
 {
         if( !pointerp(notes) || !sizeof(notes) )
-                return "Ã»ÓĞÈÎºÎÁôÑÔ";
-        return sprintf("¹² %d ÕÅÁôÑÔ", sizeof(notes) );
+                return "æ²¡æœ‰ä»»ä½•ç•™è¨€";
+        return sprintf("å…± %d å¼ ç•™è¨€", sizeof(notes) );
 }
 
 string query_master()
@@ -69,7 +69,7 @@ string query_master()
         if( master=query("master") )
                 return sprintf("<a href=finger?id=%s>%s</a>",lower_case(master),master);
         else
-                return "áçÇóÖĞ";
+                return "å¾µæ±‚ä¸­";
 }
 
 string query_last_time()
@@ -78,7 +78,7 @@ string query_last_time()
 	int i,timet;
 	i=sizeof(notes)-1;
 	timet=notes[i]["time"]+30120;
-//ÒòÎª·şÎñÆ÷ÓĞÊ±¼äÆ«²î£¬´Ë´¦¼ÓÒÔĞŞÕı	
+//å› ä¸ºæœåŠ¡å™¨æœ‰æ—¶é—´åå·®ï¼Œæ­¤å¤„åŠ ä»¥ä¿®æ­£	
 	time=ctime(timet);
 //	time1=ctime(notes[i]["time"])[0..9];
 //	time2=ctime(notes[i]["time"])[10..-1];

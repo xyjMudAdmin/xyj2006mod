@@ -8,18 +8,18 @@ inherit STICK;
 
 void create()
 {
-        set_name( HIY "½ğ¹¿°ô" NOR, ({ "jin gu bang", "bang" }) );
+        set_name( HIY "é‡‘ç®æ£’" NOR, ({ "jin gu bang", "bang" }) );
         set_weight(50000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "Ìõ");
+		set("unit", "æ¡");
 		set("value", 500);
 		set("material", "gold");
 		set("replace_file", "/d/obj/weapon/stick/bintiegun");
-		set("long", "´Ë°ôÁ½Í·ÒÔ½ğÎª¹¿£¬ÖĞ¼äÄËÒ»¶ÎÎÚÌú¡£ÉÏÖıÒ»ĞĞĞ¡×Ö£º¡°ÈçÒâ½ğ¹¿°ô¡±¡£\n");
-		set("wield_msg", "$NÒ»ÉìÊÖ£¬Á¬ºÈ¼¸Éù£º´ó£¡´ó£¡´ó£¡ÕÆÖĞºöÈ»¶àÁËÒ»Ìõ$n¡£\n");
-		set("unwield_msg", "$NÒ»´µÆø£¬¼¸ÉùÇáºÈ£ºĞ¡£¡Ğ¡£¡Ğ¡£¡$nÔÚ$NÕÆÖĞ×ªÁË¼¸×ª£¬ºöÈ»²»¼ûÁË¡£\n");
+		set("long", "æ­¤æ£’ä¸¤å¤´ä»¥é‡‘ä¸ºç®ï¼Œä¸­é—´ä¹ƒä¸€æ®µä¹Œé“ã€‚ä¸Šé“¸ä¸€è¡Œå°å­—ï¼šâ€œå¦‚æ„é‡‘ç®æ£’â€ã€‚\n");
+		set("wield_msg", "$Nä¸€ä¼¸æ‰‹ï¼Œè¿å–å‡ å£°ï¼šå¤§ï¼å¤§ï¼å¤§ï¼æŒä¸­å¿½ç„¶å¤šäº†ä¸€æ¡$nã€‚\n");
+		set("unwield_msg", "$Nä¸€å¹æ°”ï¼Œå‡ å£°è½»å–ï¼šå°ï¼å°ï¼å°ï¼$nåœ¨$NæŒä¸­è½¬äº†å‡ è½¬ï¼Œå¿½ç„¶ä¸è§äº†ã€‚\n");
 	}
 	init_stick(250);
      set("no_sell",1);
@@ -49,7 +49,7 @@ void jgb_check_idle()
 	   me->add_temp("jgb_haven/count",1);
 	   if (me->query_temp("jgb_haven/count")>=20)
 	   {	
-	    message_vision("Ö»Ìı¼û×ÌÁïÒ»Éù,$n´Ó$NµÄÉíÉÏµôÏÂÀ´,×êÈëµØÀï²»¼ûÁË.\n",me,this_object());
+	    message_vision("åªå¬è§æ»‹æºœä¸€å£°,$nä»$Nçš„èº«ä¸Šæ‰ä¸‹æ¥,é’»å…¥åœ°é‡Œä¸è§äº†.\n",me,this_object());
 	    destruct(this_object());
 	    return;
 	   }

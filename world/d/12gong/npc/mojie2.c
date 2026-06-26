@@ -4,10 +4,10 @@ inherit NPC;
  
 void create()
 {
-        set_name("¿ÉÂåÅµË¹", ({"kelowooz two"}));
-        set("long", "´«ËµÖĞµÄ×÷ÎïÖ®Éñ£¬ÊØ»¤×ÅÄ¦ôÉ×ù.\n");
-        set("gender","ÄĞĞÔ");
-        set("title", "¡¾×÷ÎïÖ®Éñ¡¿");
+        set_name("å¯æ´›è¯ºæ–¯", ({"kelowooz two"}));
+        set("long", "ä¼ è¯´ä¸­çš„ä½œç‰©ä¹‹ç¥ï¼Œå®ˆæŠ¤ç€æ‘©ç¾¯åº§.\n");
+        set("gender","ç”·æ€§");
+        set("title", "ã€ä½œç‰©ä¹‹ç¥ã€‘");
         set("age",37);
         set("con",45);
         set("per",30);
@@ -16,7 +16,7 @@ void create()
         set("combat_exp",5000000);
         set("chat_chance",20);
         set("chat_msg", ({
-                "¿ÉÂåÅµË¹ËµµÀ£º²»ÖªºÎÊ±ÄÜÔÙ¼ûµ½ÑÅµäÄÈ£¡\n"   
+                "å¯æ´›è¯ºæ–¯è¯´é“ï¼šä¸çŸ¥ä½•æ—¶èƒ½å†è§åˆ°é›…å…¸å¨œï¼\n"   
         }));
         set_skill("dodge", 330);
         set_skill("force", 330);
@@ -54,6 +54,6 @@ void init()
 }
 void check_me()
 {
-        command_function("say ÎÒÏÈ×ßÒ»²½ÁË!\n");
+        command_function("say æˆ‘å…ˆèµ°ä¸€æ­¥äº†!\n");
         destruct(this_object());
 }

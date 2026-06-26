@@ -8,16 +8,16 @@ inherit F_UNIQUE;
 
 void create()
 {
-  set_name(HIR"³ÁÓã"+HIW"µ¶"NOR, ({ HIR"chenyu dao"NOR, "dao", "blade" }) );
+  set_name(HIR"æ²‰é±¼"+HIW"åˆ€"NOR, ({ HIR"chenyu dao"NOR, "dao", "blade" }) );
         set_weight(4000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("value", 0);
                 set("material", "bone");
-             set("long", "¹ÅÊ±Ò¢µÄËæÉíÎäÆ÷¡£\n");
-                set("wield_msg", "Ò»µÀ°×¹âÉÁ¹ý£¬$NÊÖÖÐÒÑ¶àÁË°Ñ$n¡£\n");
+             set("long", "å¤æ—¶å°§çš„éšèº«æ­¦å™¨ã€‚\n");
+                set("wield_msg", "ä¸€é“ç™½å…‰é—ªè¿‡ï¼Œ$Næ‰‹ä¸­å·²å¤šäº†æŠŠ$nã€‚\n");
         }
  set("no_sell", 1);
  set("no_drop", 1);
@@ -46,19 +46,19 @@ int ji_ob(object victim)
         fabao->set("spi", 0);
          fabao->add("spi", 6000);
         if( me->is_busy() )
-return notify_fail("ÄãÕýÃ¦×ÅÄØ£¬ÎÞ·¨¼À³ö"+HIR"³ÁÓã"+HIW"µ¶¡£\n"NOR);
+return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œæ— æ³•ç¥­å‡º"+HIR"æ²‰é±¼"+HIW"åˆ€ã€‚\n"NOR);
         if( !victim )
-                return notify_fail("ÄãÏë¼ÀµÄÈË²»ÔÚÕâÀï¡£\n");
+                return notify_fail("ä½ æƒ³ç¥­çš„äººä¸åœ¨è¿™é‡Œã€‚\n");
         if( where->query("no_magic") )
-     return notify_fail("ÕâÀï²»ÄÜ¼À"+HIR"³ÁÓã"+HIW"µ¶¡£\n"NOR);
+     return notify_fail("è¿™é‡Œä¸èƒ½ç¥­"+HIR"æ²‰é±¼"+HIW"åˆ€ã€‚\n"NOR);
         if( !me->is_fighting() )
-                return notify_fail("Ö»ÓÐÕ½¶·ÖÐ²ÅÄÜ¼À³ö¡£\n");
+                return notify_fail("åªæœ‰æˆ˜æ–—ä¸­æ‰èƒ½ç¥­å‡ºã€‚\n");
         if( (int)me->query("mana") < 800 )
-   return notify_fail("ÄãµÄ·¨Á¦²»ÄÜ¿ØÖÆ"+HIR"³ÁÓã"+HIW"µ¶¡£\n"NOR);
+   return notify_fail("ä½ çš„æ³•åŠ›ä¸èƒ½æŽ§åˆ¶"+HIR"æ²‰é±¼"+HIW"åˆ€ã€‚\n"NOR);
 
-message_vision(YEL"\n$N´óºÈÒ»Éù¡°È¥!¡±£¬Ö»¼û$n"+YEL"¡¸ºô¡¹µØÒ»ÏÂ»¯×öÒ»Ìõ¾ÞÁú·Éµ½°ë¿Õ¡£\n"NOR, me, fabao);
+message_vision(YEL"\n$Nå¤§å–ä¸€å£°â€œåŽ»!â€ï¼Œåªè§$n"+YEL"ã€Œå‘¼ã€åœ°ä¸€ä¸‹åŒ–åšä¸€æ¡å·¨é¾™é£žåˆ°åŠç©ºã€‚\n"NOR, me, fabao);
 
-message_vision(YEL"ö®ÄÇ¼äÌìÉ«Ò»±ä£¡$n"+YEL"ºôÐ¥×ÅÏò"+HIW"$N"+YEL"Ó­ÃæÕ¶ÏÂ£¡\n"NOR, victim, fabao);
+message_vision(YEL"éœŽé‚£é—´å¤©è‰²ä¸€å˜ï¼$n"+YEL"å‘¼å•¸ç€å‘"+HIW"$N"+YEL"è¿Žé¢æ–©ä¸‹ï¼\n"NOR, victim, fabao);
         if( !victim->is_fighting(me) ) 
         {
                 if( living(victim) ) 
@@ -77,19 +77,19 @@ message_vision(YEL"ö®ÄÇ¼äÌìÉ«Ò»±ä£¡$n"+YEL"ºôÐ¥×ÅÏò"+HIW"$N"+YEL"Ó­ÃæÕ¶ÏÂ£¡\n"NO
 
         my_spi = query("spi");
         fabao->set("spi", my_spi*3/2);
-        //¶ãÉÁÓë³É¹¦
+        //èº²é—ªä¸ŽæˆåŠŸ
         vic_mana = (int)victim->query("mana");
         vic_dx = (int)victim->query("daoxing");
         vic_enchant = (int)victim->query("mana_factor");
 
         if( random(vic_dx/1000) > my_spi ) 
         {
-message_vision(HIY"\n½á¹û$NÉíÐÎ¼±ÉÁ£¬¶ã¹ýÁË$n"+HIY"µÄ¹¥ÊÆ¡£\n"NOR, victim, fabao);
+message_vision(HIY"\nç»“æžœ$Nèº«å½¢æ€¥é—ªï¼Œèº²è¿‡äº†$n"+HIY"çš„æ”»åŠ¿ã€‚\n"NOR, victim, fabao);
         }
         else
                 if( random(vic_mana) > my_spi )
                 {
-message_vision(WHT"\n$NÊÖÒ»Ö¸´óºÈÒ»Éù¡°À´£¡¡±£¬Ö»Ìý$n"+WHT"·¢³öÒ»ÉùÇáÏø£¡·Éµ½ÁË"+HIR"$N"+HIW"ÊÖÖÐ¡£\n"NOR, victim, fabao);
+message_vision(WHT"\n$Næ‰‹ä¸€æŒ‡å¤§å–ä¸€å£°â€œæ¥ï¼â€ï¼Œåªå¬$n"+WHT"å‘å‡ºä¸€å£°è½»å“®ï¼é£žåˆ°äº†"+HIR"$N"+HIW"æ‰‹ä¸­ã€‚\n"NOR, victim, fabao);
                         fabao->move(victim);
                 }
                 else
@@ -101,7 +101,7 @@ message_vision(WHT"\n$NÊÖÒ»Ö¸´óºÈÒ»Éù¡°À´£¡¡±£¬Ö»Ìý$n"+WHT"·¢³öÒ»ÉùÇáÏø£¡·Éµ½ÁË"
 
                         if( damage > 0 )
                         {
-message_vision(HIY"\n½á¹û$N"+HIY"À´²»¼°ÉÁ¿ª£¬°×¹âÉÁ¹ýÖ®ºó£¬$n"+HIY"ÒÑ¾­ÔÚ"+HIW"$N"+HIY"µÄÉíÌåÉÏ¿³ÁËÊýµ¶,\n"+HIY"        ¹ýÁËÒ»»á£¬ÏÊÑª²ÅÅç³öÀ´£¡\n\n"+"        $n"+HIW"Í¨¹ýÕâ´ÎÊµ¼ù,¹¥»÷Á¦¼ÓÇ¿ÁË.\n"NOR, victim, fabao,victim);
+message_vision(HIY"\nç»“æžœ$N"+HIY"æ¥ä¸åŠé—ªå¼€ï¼Œç™½å…‰é—ªè¿‡ä¹‹åŽï¼Œ$n"+HIY"å·²ç»åœ¨"+HIW"$N"+HIY"çš„èº«ä½“ä¸Šç äº†æ•°åˆ€,\n"+HIY"        è¿‡äº†ä¸€ä¼šï¼Œé²œè¡€æ‰å–·å‡ºæ¥ï¼\n\n"+"        $n"+HIW"é€šè¿‡è¿™æ¬¡å®žè·µ,æ”»å‡»åŠ›åŠ å¼ºäº†.\n"NOR, victim, fabao,victim);
                                 victim->receive_damage("kee", damage);
                                 victim->receive_wound("kee", damage/2);
                                 fabao->add("spi",100);
@@ -119,7 +119,7 @@ int ji (string target)
         object victim;
 
         if (!target)
-                return notify_fail("ÄãÏë¶ÔË­¼À"+name+"£¿\n");
+                return notify_fail("ä½ æƒ³å¯¹è°ç¥­"+name+"ï¼Ÿ\n");
         victim=present(target,environment(me));
         return fabao->ji_ob(victim);
 }

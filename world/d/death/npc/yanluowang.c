@@ -16,12 +16,12 @@ string obstacle_sc();
 
 void create()
 {
-       set_name("ÑÖÂÞÍõ", ({"yanluo wang","wang", "master", "yanluo"}));
-       set("long", "Éí´©´óºìòþÅÛ£¬Í·´÷ºÚ³ñÈí½í£®
-ÃæÈç¹øµ×£¬ÐëÈô¸ÖÕë£¬Õâ¾ÍÊÇÑÖÂÞÍõ£®\n");
-       set("title", "Òõ¼äÊ®ÍõÖ®");
+       set_name("é˜Žç½—çŽ‹", ({"yanluo wang","wang", "master", "yanluo"}));
+       set("long", "èº«ç©¿å¤§çº¢èŸ’è¢ï¼Œå¤´æˆ´é»‘ç»¸è½¯å·¾ï¼Ž
+é¢å¦‚é”…åº•ï¼Œé¡»è‹¥é’¢é’ˆï¼Œè¿™å°±æ˜¯é˜Žç½—çŽ‹ï¼Ž\n");
+       set("title", "é˜´é—´åçŽ‹ä¹‹");
         set("class", "youling");
-       set("gender", "ÄÐÐÔ");
+       set("gender", "ç”·æ€§");
        set("age", 50);
        set("attitude", "peaceful");
        set("shen_type", 1);
@@ -73,25 +73,25 @@ void create()
 
 set("inquiry", ([
 "cancel" :(: ask_cancel :),
-"»¹Ñô": (: expell_me :),
+"è¿˜é˜³": (: expell_me :),
 "leave": (: expell_me :),
-"ºË¶ÔÉúËÀ²¾" : (: check_book :),
+"æ ¸å¯¹ç”Ÿæ­»ç°¿" : (: check_book :),
 "watch":(:send_me:),
-"Ê®°Ë²ãµØÓü":(: work_me :),
+"åå…«å±‚åœ°ç‹±":(: work_me :),
 "18": (: work_me :),
-"×¥¹í" : (: zhua_gui :),
-"ÁéÌ¨¹ÛÀñ": "Å¶£¬Õâ¸ö×ÔÓÉµØ²ØÍõÆÐÈø×öÖ÷£¡\n",
-"name": "ºß£¡Á¬ÀÏ·ò¶¼²»ÈÏµÃ£¬ÏëÀ´ÊÇ»îµÄÌ«¾ÃÁË£¡\n",
-"here": "Õâ±ãÊÇÑÖÂÞµØ¸®£¬µ½Ñô¼äÒ»Ì¸£¬ºÙºÙ£¬Ã»ÈË²»ÅÂ£¡\n",
-"Ñô¼ä": "ÈËËµÒõÑôÊâÍ¾£¬ÆäÊµ²»È»£¬ÒõÑô¼äÓÐÎåµãÏà½»£¬À´È¥ÏàÍ¨£¡\n",
-"Îåµã": "¹þ¹þ£¬ÒªËµÖªµÀµÄÈËÈ´Ò²²»¶à£¬ÄÇ±ãÊÇÄê£¬ÔÂ£¬ÈÕ£¬Ê±ºÍ³¤°²ãþË®ÇÅ£¡\n",
-"Áõ¸¸": (: obstacle_sc :),
-"Áõ²®ÇÕµÄ¸¸Ç×": (: obstacle_sc :),
+"æŠ“é¬¼" : (: zhua_gui :),
+"çµå°è§‚ç¤¼": "å“¦ï¼Œè¿™ä¸ªè‡ªç”±åœ°è—çŽ‹è©è¨åšä¸»ï¼\n",
+"name": "å“¼ï¼è¿žè€å¤«éƒ½ä¸è®¤å¾—ï¼Œæƒ³æ¥æ˜¯æ´»çš„å¤ªä¹…äº†ï¼\n",
+"here": "è¿™ä¾¿æ˜¯é˜Žç½—åœ°åºœï¼Œåˆ°é˜³é—´ä¸€è°ˆï¼Œå˜¿å˜¿ï¼Œæ²¡äººä¸æ€•ï¼\n",
+"é˜³é—´": "äººè¯´é˜´é˜³æ®Šé€”ï¼Œå…¶å®žä¸ç„¶ï¼Œé˜´é˜³é—´æœ‰äº”ç‚¹ç›¸äº¤ï¼Œæ¥åŽ»ç›¸é€šï¼\n",
+"äº”ç‚¹": "å“ˆå“ˆï¼Œè¦è¯´çŸ¥é“çš„äººå´ä¹Ÿä¸å¤šï¼Œé‚£ä¾¿æ˜¯å¹´ï¼Œæœˆï¼Œæ—¥ï¼Œæ—¶å’Œé•¿å®‰æ³¾æ°´æ¡¥ï¼\n",
+"åˆ˜çˆ¶": (: obstacle_sc :),
+"åˆ˜ä¼¯é’¦çš„çˆ¶äº²": (: obstacle_sc :),
 
 ]) );
 
 
-create_family("ÑÖÂÞµØ¸®", 2, "ÄãºÃ");
+create_family("é˜Žç½—åœ°åºœ", 2, "ä½ å¥½");
 setup();
 
         carry_object("/d/obj/cloth/mangpao")->wear();
@@ -102,38 +102,38 @@ string obstacle_sc()
         object me = this_player();
         int i;
         if( me->query("obstacle/sc") == "done" )
-        return("ÎÒ²»Ì«Çå³þ¡£\n");
+        return("æˆ‘ä¸å¤ªæ¸…æ¥šã€‚\n");
                 
         if( ! me->query_temp("can_ask") )
-          return("ÎÒ²»Ì«Çå³þ¡£\n");
+          return("æˆ‘ä¸å¤ªæ¸…æ¥šã€‚\n");
 
   i = random(600);
   me->add("obstacle/number",1);
   me->set("obstacle/sc","done");
     me->add("daoxing",i+8000);
-  command("chat "+me->query("name")+"Ë«²æÆÂÃð»¢£¬³¬¶ÈÁõ¸¸Áé»êÏÔ¹¦ÀÍ£¡");
+  command("chat "+me->query("name")+"åŒå‰å¡ç­è™Žï¼Œè¶…åº¦åˆ˜çˆ¶çµé­‚æ˜¾åŠŸåŠ³ï¼");
   me->save();
-  return("ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+  return("ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
 
 }
 
 void attempt_apprentice(object ob, object me)
 {
-        if ( (string)ob->query("family/family_name")=="ÑÖÂÞµØ¸®") {
+        if ( (string)ob->query("family/family_name")=="é˜Žç½—åœ°åºœ") {
         if (((int)ob->query("combat_exp") < 50000 )) {
-        command("say " + RANK_D->query_rude(ob) + "²»µàµà½ïÁ½£¬ÀÏ×ÓÃ»¿Õ½ÌÄã£¡\n");
+        command("say " + RANK_D->query_rude(ob) + "ä¸æŽ‚æŽ‚æ–¤ä¸¤ï¼Œè€å­æ²¡ç©ºæ•™ä½ ï¼\n");
         return;
         }
         command("grin");
-        message_vision("ÑÖÂÞÍõ¶Ô$NºÙºÙµØÐ¦ÁË¼¸Éù¡£\n", ob);
-        message_vision("ÑÖÂÞÍõÅÄÅÄ$NµÄ¼ç°òËµµÀ£ºÒÔºóÔÚÕâÀï¶àÓÃ¹¦£¬³ÙÔçÓÐ³öÍ·µÄÈÕ×Ó£¡\n", ob);
+        message_vision("é˜Žç½—çŽ‹å¯¹$Nå˜¿å˜¿åœ°ç¬‘äº†å‡ å£°ã€‚\n", ob);
+        message_vision("é˜Žç½—çŽ‹æ‹æ‹$Nçš„è‚©è†€è¯´é“ï¼šä»¥åŽåœ¨è¿™é‡Œå¤šç”¨åŠŸï¼Œè¿Ÿæ—©æœ‰å‡ºå¤´çš„æ—¥å­ï¼\n", ob);
        command("recruit " + ob->query("id") );
         return;
         }
-        message_vision("ÑÖÂÞÍõ¶Ô$NºÈµÀ£ºÄãÊÇÄÇÀïÀ´µÄÃ«Ôô£¬¸ÒÅÜµ½±¦µîÉÏÈöÒ°£¡ÓëÎÒºå³öÈ¥£¡\n", ob);
-        message_vision("ÅÜ½øÀ´Á½¸öÇàÃæÐ¡¹í°Ñ$NÍÏÁË³öÈ¥¡£\n", ob);
+        message_vision("é˜Žç½—çŽ‹å¯¹$Nå–é“ï¼šä½ æ˜¯é‚£é‡Œæ¥çš„æ¯›è´¼ï¼Œæ•¢è·‘åˆ°å®æ®¿ä¸Šæ’’é‡Žï¼ä¸Žæˆ‘å“„å‡ºåŽ»ï¼\n", ob);
+        message_vision("è·‘è¿›æ¥ä¸¤ä¸ªé’é¢å°é¬¼æŠŠ$Næ‹–äº†å‡ºåŽ»ã€‚\n", ob);
         ob->move("/d/diyu/walk7");
         return;
 }
@@ -146,19 +146,19 @@ int recruit_apprentice(object ob)
 
 int accept_fight(object me)
 {
-        command("say " + "¹þ¹þ£¡ÑÖÍõ²»½Ð£¬×Ô¼ºÉÏÃÅ£¡\n");
+        command("say " + "å“ˆå“ˆï¼é˜ŽçŽ‹ä¸å«ï¼Œè‡ªå·±ä¸Šé—¨ï¼\n");
         return 1;
 }
 string expell_me(object me)
 {       
         me=this_player();
-        if((string)me->query("family/family_name")=="ÑÖÂÞµØ¸®") {
-                message_vision("ÑÖÂÞÍõºú×Ó¶¶¶¶£¬ºÃÏñ·Ç³£ÉúÆø¡£\n", me);
+        if((string)me->query("family/family_name")=="é˜Žç½—åœ°åºœ") {
+                message_vision("é˜Žç½—çŽ‹èƒ¡å­æŠ–æŠ–ï¼Œå¥½åƒéžå¸¸ç”Ÿæ°”ã€‚\n", me);
                  me->set_temp("betray", "hell");
-                message_vision("ÑÖÂÞÍõ¶Ô$NÈÂÈÂ×Å£ºÐ¡¶«Î÷£¬ÄãËµ»°ÊÇÕæÐÄ»°(true)£¿\n", me);
-                return ("ÆøËÀÎÒÁË£¬ÆøËÀÎÒÁË£¡\n");
+                message_vision("é˜Žç½—çŽ‹å¯¹$Nåš·åš·ç€ï¼šå°ä¸œè¥¿ï¼Œä½ è¯´è¯æ˜¯çœŸå¿ƒè¯(true)ï¼Ÿ\n", me);
+                return ("æ°”æ­»æˆ‘äº†ï¼Œæ°”æ­»æˆ‘äº†ï¼\n");
         }
-        return ("ÎÊÊ²Ã´ÎÊ£¡×Ô¼ºÏëÈ¥£¡\n");
+        return ("é—®ä»€ä¹ˆé—®ï¼è‡ªå·±æƒ³åŽ»ï¼\n");
 }
 void init()
 {
@@ -169,24 +169,24 @@ void init()
 int do_true(string arg)
 {
 
-        if(this_player()->query("family/family_name") != "ÑÖÂÞµØ¸®" )
+        if(this_player()->query("family/family_name") != "é˜Žç½—åœ°åºœ" )
                 return 0;
         if(this_player()->query_temp("betray")=="hell") {
-                message_vision("$N´ðµÀ£ºµÜ×Ó½²µÄÕæÐÄ»°£¡\n\n", this_player());
-                message_vision("ÑÖÂÞÍõÌ¾ÁË¿ÚÆø£¬¼ÈÊÇÈç´Ë£¬Äã±ã»¹ÑôÈ¥°É£¡\n", this_player());
+                message_vision("$Nç­”é“ï¼šå¼Ÿå­è®²çš„çœŸå¿ƒè¯ï¼\n\n", this_player());
+                message_vision("é˜Žç½—çŽ‹å¹äº†å£æ°”ï¼Œæ—¢æ˜¯å¦‚æ­¤ï¼Œä½ ä¾¿è¿˜é˜³åŽ»å§ï¼\n", this_player());
 this_player()->set("combat_exp",this_player()->query("combat_exp")/5*4);
 this_player()->set("daoxing",this_player()->query("daoxing")/5*4);
                 this_player()->add("betray/count", 1);
                 this_player()->add("betray/hell", 1);
                 this_player()->delete("family");
                 this_player()->delete("class");
-                this_player()->set("title", "ÆÕÍ¨°ÙÐÕ");
+                this_player()->set("title", "æ™®é€šç™¾å§“");
                  this_player()->set("faith",0);
                 this_player()->set_temp("betray", 0);
                 this_player()->save();
-                message_vision("ÑÖÂÞÍõÉì³öÊÖ½«$NÒ»ÍÆ£¬$N»¯×÷Ò»¹ÉÇàÑÌÏò¶«¶øÈ¥¡£¡£¡£\n", this_player());
+                message_vision("é˜Žç½—çŽ‹ä¼¸å‡ºæ‰‹å°†$Nä¸€æŽ¨ï¼Œ$NåŒ–ä½œä¸€è‚¡é’çƒŸå‘ä¸œè€ŒåŽ»ã€‚ã€‚ã€‚\n", this_player());
                 this_player()->move("/obj/void");
-                tell_room( environment(this_player()),"·¿ÁºÉÏàÛàÛàÂàÂ¼¸ÉùÏì£¬µôÏÂ¸öÈËÀ´£¡\n", ({this_player()}));
+                tell_room( environment(this_player()),"æˆ¿æ¢ä¸Šå™—å™—å—¦å—¦å‡ å£°å“ï¼ŒæŽ‰ä¸‹ä¸ªäººæ¥ï¼\n", ({this_player()}));
                 this_player()->unconcious();            
                 return 1;
                 }
@@ -206,23 +206,23 @@ int zhua_gui()
 
         seteuid(getuid());
 
-        if( (string)me->query("family/family_name")!="ÑÖÂÞµØ¸®" ) {
-                message_vision("$NÐ±Ð±µÄÆ³ÁË$nÒ»ÑÛ£¬ÀäÐ¦µÀ£º¾ÍÄã£¬ºÃÐ¦ºÃÐ¦¡£¡£¡£\n", this_object(), me);
+        if( (string)me->query("family/family_name")!="é˜Žç½—åœ°åºœ" ) {
+                message_vision("$Næ–œæ–œçš„çž¥äº†$nä¸€çœ¼ï¼Œå†·ç¬‘é“ï¼šå°±ä½ ï¼Œå¥½ç¬‘å¥½ç¬‘ã€‚ã€‚ã€‚\n", this_object(), me);
                 return 1;
                 }
         if( time() - me->query("last_time/zhuagui") < 120 )
                 {
-                command("say ÓÐÀÍÁË,ÄãÏÈÈ¥ÐÝÏ¢ÐÝÏ¢°É\n");
+                command("say æœ‰åŠ³äº†,ä½ å…ˆåŽ»ä¼‘æ¯ä¼‘æ¯å§\n");
                 return 1;
                 }
 if( me->query("faith") > 800|| me->query("combat_exp") > 500000 )
                 {
-                command("say ²»¸ÒÀÍÄú´ó¼Ý£¡\n");
+                command("say ä¸æ•¢åŠ³æ‚¨å¤§é©¾ï¼\n");
                 return 1;
                 }                
             if( ! me->query("Hell_Job/done")&& me->query("Hell_Job/time_start") )
                 {
-                command("say ÕâµãÊÂÇé¶¼°ì²»ºÃ£¬ÕæÊÇ¸ö·¹Í°£¬¹ý»áÔÙÀ´°É¡£\n");
+                command("say è¿™ç‚¹äº‹æƒ…éƒ½åŠžä¸å¥½ï¼ŒçœŸæ˜¯ä¸ªé¥­æ¡¶ï¼Œè¿‡ä¼šå†æ¥å§ã€‚\n");
             call_out("cancel",120 ,me);
                 return 1;
                 }
@@ -231,7 +231,7 @@ if( me->query("faith") > 800|| me->query("combat_exp") > 500000 )
         ghost->move("/obj/void");
         ghost->invocation(me, dirs);
         command("consider"); 
-        command("say ¾Ý´ÞÅÐ¹ÙËµ£¬ÅÜÁË¸öÀÎÖÐ¶ñ¹í£¬´ó¸ÅÔÚ¸½½ü£¬Ê¹ÓÃ cast xunguiºÍ cast yinyang °ÑËû×¥»ØÀ´.\n");
+        command("say æ®å´”åˆ¤å®˜è¯´ï¼Œè·‘äº†ä¸ªç‰¢ä¸­æ¶é¬¼ï¼Œå¤§æ¦‚åœ¨é™„è¿‘ï¼Œä½¿ç”¨ cast xunguiå’Œ cast yinyang æŠŠä»–æŠ“å›žæ¥.\n");
         me->set("Hell_Job/time_start", time());
         me->delete("Hell_Job/done");
         me->set("last_time/zhuagui",time());
@@ -246,7 +246,7 @@ int send_me()
 {
         object who;
         who=this_player();
-        message_vision("$N¶Ô$nµãÁËµãÍ·£¬µÀ£ºÊÇÄã×Ô¼ºÒªÈ¥£¬»Ø²»À´±ðÔ¹ÎÒ¡£\n",this_object(),who);
+        message_vision("$Nå¯¹$nç‚¹äº†ç‚¹å¤´ï¼Œé“ï¼šæ˜¯ä½ è‡ªå·±è¦åŽ»ï¼Œå›žä¸æ¥åˆ«æ€¨æˆ‘ã€‚\n",this_object(),who);
         who->move("/d/death/emptyroom");
         return 1;
 }
@@ -256,26 +256,26 @@ int work_me()
         who=this_player();
 
         if( (int)who->query("combat_exp") < 300000 ) {
-                message_vision("$N¶Ô$nÒ»¹°ÊÖ£¬µÀ£ºµÀÐÐ²»¹»£¬Ç¿ÇóÒàÊÇÍ÷È»¡£\n", this_object(),who);
+                message_vision("$Nå¯¹$nä¸€æ‹±æ‰‹ï¼Œé“ï¼šé“è¡Œä¸å¤Ÿï¼Œå¼ºæ±‚äº¦æ˜¯æž‰ç„¶ã€‚\n", this_object(),who);
                 return 1;
         }
         if( who->query("HellZhenPass") && who->query("fangcun/panlong_hell_18")!="begin") {
 
-message_vision("$N¶Ô$nÒ»¹°ÊÖ£¬µÀ£º¼´ÊÇÎä¹¦¸ßÇ¿£¬ÎÒµÈÅå·þ±ãÊÇ£¬Õâ¡£¡£¡£±ãÊÇÃâÁË°É£¡\n",this_object(),who);
+message_vision("$Nå¯¹$nä¸€æ‹±æ‰‹ï¼Œé“ï¼šå³æ˜¯æ­¦åŠŸé«˜å¼ºï¼Œæˆ‘ç­‰ä½©æœä¾¿æ˜¯ï¼Œè¿™ã€‚ã€‚ã€‚ä¾¿æ˜¯å…äº†å§ï¼\n",this_object(),who);
         return 1;
         }
         if( this_object()->query_temp("SomeonePassing") ) {
-                message_vision("$N¶Ô$nÒ»¹°ÊÖ£¬µÀ£ºÕæÊ±»úÔµ²»ÇÉ£¬¸ÄÈÕÔÙÀ´°É¡£\n",this_object(),who);
+                message_vision("$Nå¯¹$nä¸€æ‹±æ‰‹ï¼Œé“ï¼šçœŸæ—¶æœºç¼˜ä¸å·§ï¼Œæ”¹æ—¥å†æ¥å§ã€‚\n",this_object(),who);
                 return 1;
         }
 
 
-message_vision("$N¶Ô$nÒõÒõµØÐ¦ÁË¼¸Éù£¬Ëµ£ºÌìÌÃÓÐÂ·Äã²»×ß£¬µØÓüÎÞÃÅÄã´³½øÀ´¡£\n",this_object(),who);
+message_vision("$Nå¯¹$né˜´é˜´åœ°ç¬‘äº†å‡ å£°ï¼Œè¯´ï¼šå¤©å ‚æœ‰è·¯ä½ ä¸èµ°ï¼Œåœ°ç‹±æ— é—¨ä½ é—¯è¿›æ¥ã€‚\n",this_object(),who);
         this_object()->set_temp("SomeonePassing");
 //add a chat here.
-        command("chat "+who->query("name")+"Òª´³°³µØ¸®Ê®°Ë²ãµØÓü£¬ºß£¡µÈ×ÅÊÕÊ¬°É£¡\n");
+        command("chat "+who->query("name")+"è¦é—¯ä¿ºåœ°åºœåå…«å±‚åœ°ç‹±ï¼Œå“¼ï¼ç­‰ç€æ”¶å°¸å§ï¼\n");
 
-        message_vision("$NË«ÊÖÅÄÁËÒ»ÏÂ£¬$n½ÅÏÂÍ»È»ÏÝÁËÏÂÈ¥¡£¡£¡£\n", this_object(),who);
+        message_vision("$NåŒæ‰‹æ‹äº†ä¸€ä¸‹ï¼Œ$nè„šä¸‹çªç„¶é™·äº†ä¸‹åŽ»ã€‚ã€‚ã€‚\n", this_object(),who);
         who->delete("env/brief_message");
         who->move("/d/death/emptyroom");
 
@@ -294,7 +294,7 @@ int get_all(object who)
   object *obs = all_inventory (who);
   int i = sizeof(obs);
 
-  message_vision ("Ò»Õó¿ñ·ç´µÀ´£¬·ðÒ¯³öÏÖ£¡\n",who);
+  message_vision ("ä¸€é˜µç‹‚é£Žå¹æ¥ï¼Œä½›çˆ·å‡ºçŽ°ï¼\n",who);
   while (i--)
   {
     object ob = obs[i];
@@ -306,7 +306,7 @@ int get_all(object who)
     if (ob->query("no_drop"))
       continue;
 
-    message_vision ("·ðÒ¯´Ó$NÉíÉÏËÑ³ö$n£¡\n",who,ob);
+    message_vision ("ä½›çˆ·ä»Ž$Nèº«ä¸Šæœå‡º$nï¼\n",who,ob);
     if (! interactive(ob))
       destruct (ob);
     else
@@ -344,8 +344,8 @@ int check_status(object who)
 }
 int failed(object who)
 {       
-        command("chat* ÑÖÂÞÍõ¿ñÐ¦ÁË¼¸Éù¡£");
-        command("chat ¹ûÕæÓÐ²»ÅÂËÀµÄ£¬¿ÉÏ§»¹ÊÇÌÓ²»³ö°³µÄÊÖÕÆÐÄ£¡\n");
+        command("chat* é˜Žç½—çŽ‹ç‹‚ç¬‘äº†å‡ å£°ã€‚");
+        command("chat æžœçœŸæœ‰ä¸æ€•æ­»çš„ï¼Œå¯æƒœè¿˜æ˜¯é€ƒä¸å‡ºä¿ºçš„æ‰‹æŽŒå¿ƒï¼\n");
         this_object()->delete_temp("SomeonePassing");
         who->move("obj/void");
         who->unconcious();
@@ -359,7 +359,7 @@ int remove_all()
 
         if( !(empty = find_object("/d/death/emptyroom")) )
                 empty = load_object("/d/death/emptyroom");
-        write("ËÄÖÜ¹ÎÆðÒ»ÕóÒõ·ç¡£¡£¡£\n");
+        write("å››å‘¨åˆ®èµ·ä¸€é˜µé˜´é£Žã€‚ã€‚ã€‚\n");
         if( empty = find_object("/d/death/emptyroom") ) {
 
                 list=all_inventory(empty);
@@ -377,7 +377,7 @@ int winning(object who)
 {
      if (who->query("fangcun/panlong_hell_18")=="begin")
       {
-        command("chat "+who->query("name")+"£¬¾¹È»´³¹ýÁËÎÒÓÄÚ¤µØ¸®Ê®°Ë²ãµØÓü£¡\n");
+        command("chat "+who->query("name")+"ï¼Œç«Ÿç„¶é—¯è¿‡äº†æˆ‘å¹½å†¥åœ°åºœåå…«å±‚åœ°ç‹±ï¼\n");
 		who->set("fangcun/panlong_hell_18","done");
         this_object()->move("/d/death/zhengtang");
         this_object()->delete_temp("SomeonePassing");
@@ -385,12 +385,12 @@ int winning(object who)
         return 1;
       }
 // add a chat here.
-        command("chat "+who->query("name")+"£¬ËãÄã×ßÔË£¬ÏÂ»Ø¿ÉÃ»ÕâÃ´±ãÒËÁË£¡\n");
+        command("chat "+who->query("name")+"ï¼Œç®—ä½ èµ°è¿ï¼Œä¸‹å›žå¯æ²¡è¿™ä¹ˆä¾¿å®œäº†ï¼\n");
 // add reward here.
         who->add("kar", 10);
         who->add("potential", 1000);
         who->add("daoxing", 5000);
-        tell_object(who,"ÄãµÃµ½ÁËÒ»Ç§µãÇ±ÄÜºÍÎåÄêµÀÐÐ¡£\n");
+        tell_object(who,"ä½ å¾—åˆ°äº†ä¸€åƒç‚¹æ½œèƒ½å’Œäº”å¹´é“è¡Œã€‚\n");
         who->set("HellZhenPass",1);
         this_object()->move("/d/death/zhengtang");
         this_object()->delete_temp("SomeonePassing");
@@ -402,19 +402,19 @@ int message(object who)
         switch(random(5)) {
 
                 case 0:
-tell_room(environment(who),"\nÄã¾õµÃ×Ô¼º²»¶ÏÏÂ½µ£¬ÖÜÎ§¾°ÎïÈç²Êµû·­·É£¬²»¿É×¢Ä¿¡£\n");
+tell_room(environment(who),"\nä½ è§‰å¾—è‡ªå·±ä¸æ–­ä¸‹é™ï¼Œå‘¨å›´æ™¯ç‰©å¦‚å½©è¶ç¿»é£žï¼Œä¸å¯æ³¨ç›®ã€‚\n");
 break;
                 case 1:
-tell_room(environment(who),"\nÄã¾õµÃ×Ô¼º²»¶ÏÏÂ½µ¡£\n");
+tell_room(environment(who),"\nä½ è§‰å¾—è‡ªå·±ä¸æ–­ä¸‹é™ã€‚\n");
 break;
                 case 2:
-tell_room(environment(who),"\nÄã¾õµÃ×Ô¼º²»¶ÏÏÂ½µ£¬ÌìµØËÆºõÃ»ÁË½çÏÞ¡£¡£¡£\n");
+tell_room(environment(who),"\nä½ è§‰å¾—è‡ªå·±ä¸æ–­ä¸‹é™ï¼Œå¤©åœ°ä¼¼ä¹Žæ²¡äº†ç•Œé™ã€‚ã€‚ã€‚\n");
 break;
                 case 3:
-tell_room(environment(who),"\nÄã¾õµÃ×Ô¼º²»¶ÏÏÂ½µ£¬ÖÜÎ§Ò»ÇÐ¶¼ÔÚÐý×ª¡£¡£¡£\n");
+tell_room(environment(who),"\nä½ è§‰å¾—è‡ªå·±ä¸æ–­ä¸‹é™ï¼Œå‘¨å›´ä¸€åˆ‡éƒ½åœ¨æ—‹è½¬ã€‚ã€‚ã€‚\n");
 break;
                 case 4:
-tell_room(environment(who),"\nÄã¾õµÃ×Ô¼º²»¶ÏÏÂ½µ£¬ÏÂ½µ£¬ËÆºõÂäÏòÁËÎÞ¾¡µÄÉîÔ¨¡£\n");
+tell_room(environment(who),"\nä½ è§‰å¾—è‡ªå·±ä¸æ–­ä¸‹é™ï¼Œä¸‹é™ï¼Œä¼¼ä¹Žè½å‘äº†æ— å°½çš„æ·±æ¸Šã€‚\n");
 break;
         }
         return 1;
@@ -424,9 +424,9 @@ int round_1(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/1");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),RED"                **************************************\n"NOR);
-        tell_room(environment(who),RED"                **               µõ½îÓü             **\n"NOR);
+        tell_room(environment(who),RED"                **               åŠç­‹ç‹±             **\n"NOR);
         tell_room(environment(who),RED"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -441,9 +441,9 @@ int round_2(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/2");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),GRN"                **************************************\n"NOR);
-        tell_room(environment(who),GRN"                **               ÓÄÍ÷Óü             **\n"NOR);
+        tell_room(environment(who),GRN"                **               å¹½æž‰ç‹±             **\n"NOR);
         tell_room(environment(who),GRN"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -457,9 +457,9 @@ int round_3(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/3");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),YEL"                **************************************\n"NOR);
-        tell_room(environment(who),YEL"                **               »ð·»Óü             **\n"NOR);
+        tell_room(environment(who),YEL"                **               ç«åŠç‹±             **\n"NOR);
         tell_room(environment(who),YEL"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -473,9 +473,9 @@ int round_4(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/4");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),BLU"                **************************************\n"NOR);
-        tell_room(environment(who),BLU"                **               Ûº¶¼Óü             **\n"NOR);
+        tell_room(environment(who),BLU"                **               é…†éƒ½ç‹±             **\n"NOR);
         tell_room(environment(who),BLU"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -489,9 +489,9 @@ int round_5(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/5");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),MAG"                **************************************\n"NOR);
-        tell_room(environment(who),MAG"                **               °ÎÉàÓü             **\n"NOR);
+        tell_room(environment(who),MAG"                **               æ‹”èˆŒç‹±             **\n"NOR);
         tell_room(environment(who),MAG"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -505,9 +505,9 @@ int round_6(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/6");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),CYN"                **************************************\n"NOR);
-        tell_room(environment(who),CYN"                **               °þÆ¤Óü             **\n"NOR);
+        tell_room(environment(who),CYN"                **               å‰¥çš®ç‹±             **\n"NOR);
         tell_room(environment(who),CYN"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -521,9 +521,9 @@ int round_7(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/7");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIR"                **************************************\n"NOR);
-        tell_room(environment(who),HIR"                **               Ä¥ÑÄÓü             **\n"NOR);
+        tell_room(environment(who),HIR"                **               ç£¨æ¶¯ç‹±             **\n"NOR);
         tell_room(environment(who),HIR"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -537,9 +537,9 @@ int round_8(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/8");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIG"                **************************************\n"NOR);
-        tell_room(environment(who),HIG"                **               ×¶µ·Óü             **\n"NOR);
+        tell_room(environment(who),HIG"                **               é”¥æ£ç‹±             **\n"NOR);
         tell_room(environment(who),HIG"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -553,9 +553,9 @@ int round_9(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/9");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIY"                **************************************\n"NOR);
-        tell_room(environment(who),HIY"                **               ³µ±ÀÓü             **\n"NOR);
+        tell_room(environment(who),HIY"                **               è½¦å´©ç‹±             **\n"NOR);
         tell_room(environment(who),HIY"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -569,9 +569,9 @@ int round_10(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/10");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIB"                **************************************\n"NOR);
-        tell_room(environment(who),HIB"                **               º®±ùÓü             **\n"NOR);
+        tell_room(environment(who),HIB"                **               å¯’å†°ç‹±             **\n"NOR);
         tell_room(environment(who),HIB"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -587,9 +587,9 @@ int round_11(object who)
         ghostb=new("/d/death/HellZhen/15");
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/11");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIM"                **************************************\n"NOR);
-        tell_room(environment(who),HIM"                **               ÍÑ¿ÇÓü             **\n"NOR);
+        tell_room(environment(who),HIM"                **               è„±å£³ç‹±             **\n"NOR);
         tell_room(environment(who),HIM"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -607,9 +607,9 @@ int round_12(object who)
         ghostb=new("/d/death/HellZhen/11");
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/12");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIC"                **************************************\n"NOR);
-        tell_room(environment(who),HIC"                **               ³é³¦Óü             **\n"NOR);
+        tell_room(environment(who),HIC"                **               æŠ½è‚ ç‹±             **\n"NOR);
         tell_room(environment(who),HIC"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -628,9 +628,9 @@ int round_13(object who)
 
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/13");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),HIW"                **************************************\n"NOR);
-        tell_room(environment(who),HIW"                **               ÓÍ¹øÓü             **\n"NOR);
+        tell_room(environment(who),HIW"                **               æ²¹é”…ç‹±             **\n"NOR);
         tell_room(environment(who),HIW"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -648,9 +648,9 @@ int round_14(object who)
         ghostb=new("/d/death/HellZhen/18");
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/14");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),RED"                **************************************\n"NOR);
-        tell_room(environment(who),RED"                **               ºÚ°µÓü             **\n"NOR);
+        tell_room(environment(who),RED"                **               é»‘æš—ç‹±             **\n"NOR);
         tell_room(environment(who),RED"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -666,9 +666,9 @@ int round_15(object who)
         object ghost;
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/15");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),GRN"                **************************************\n"NOR);
-        tell_room(environment(who),GRN"                **               µ¶É½Óü             **\n"NOR);
+        tell_room(environment(who),GRN"                **               åˆ€å±±ç‹±             **\n"NOR);
         tell_room(environment(who),GRN"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -684,9 +684,9 @@ int round_16(object who)
         ghostb=new("/d/death/HellZhen/15");
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/16");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),YEL"                **************************************\n"NOR);
-        tell_room(environment(who),YEL"                **               Ñª³ØÓü             **\n"NOR);
+        tell_room(environment(who),YEL"                **               è¡€æ± ç‹±             **\n"NOR);
         tell_room(environment(who),YEL"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -704,9 +704,9 @@ int round_17(object who)
         ghostb=new("/d/death/HellZhen/16");
         seteuid(getuid());
         ghost=new("/d/death/HellZhen/17");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),BLU"                **************************************\n"NOR);
-        tell_room(environment(who),BLU"                **               °¢±ÇÓü             **\n"NOR);
+        tell_room(environment(who),BLU"                **               é˜¿é¼»ç‹±             **\n"NOR);
         tell_room(environment(who),BLU"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -724,9 +724,9 @@ int round_18(object who)
         ghost=new("/d/death/HellZhen/18");
         seteuid(getuid());
         ghostb=new("/d/death/HellZhen/17");
-        tell_room(environment(who),"\nÍ»È»¼äÒ»µÀºÚÅÆÉÁ¹ý£º\n\n");
+        tell_room(environment(who),"\nçªç„¶é—´ä¸€é“é»‘ç‰Œé—ªè¿‡ï¼š\n\n");
         tell_room(environment(who),CYN"                **************************************\n"NOR);
-        tell_room(environment(who),CYN"                **               ³Ó¸ËÓü             **\n"NOR);
+        tell_room(environment(who),CYN"                **               ç§¤æ†ç‹±             **\n"NOR);
         tell_room(environment(who),CYN"                **************************************\n"NOR);
         ghost->move(environment(who));
         ghost->invocation(who);
@@ -740,29 +740,29 @@ string check_book()
 {
         object me=this_player();
 
-    if(me->query("family/family_name")!="ÑÖÂÞµØ¸®")
-      return ("Äã²»ÊÇ±¾ÃÅÖÐÈË£¡");
+    if(me->query("family/family_name")!="é˜Žç½—åœ°åºœ")
+      return ("ä½ ä¸æ˜¯æœ¬é—¨ä¸­äººï¼");
    if(me->query("faith")>200)
-      return ("ÄãÏÖÔÚµÄÉí·ÝÒÑ²»ÓÃ²éÉúËÀ²¾ÁË¡£"); 
+      return ("ä½ çŽ°åœ¨çš„èº«ä»½å·²ä¸ç”¨æŸ¥ç”Ÿæ­»ç°¿äº†ã€‚"); 
       if(me->is_busy())
-      return ("ÄãÕýÃ¦×ÅÄØ£¡");
+      return ("ä½ æ­£å¿™ç€å‘¢ï¼");
 
-   command("say Õâ¶ùÓÐÒ»¾íÉúËÀ²¾¿ÉÄÜÓÐÎó£¬ÄãÈ¥ÌæÎÒºË¶ÔÒ»ÏÂ¡£");
-    message_vision("$NÔÚ×À×ÓÅÔ×øÏÂ£¬¾Û¾«»áÉñµØ½øÐÐºË¶Ô¡£\n",me);
+   command("say è¿™å„¿æœ‰ä¸€å·ç”Ÿæ­»ç°¿å¯èƒ½æœ‰è¯¯ï¼Œä½ åŽ»æ›¿æˆ‘æ ¸å¯¹ä¸€ä¸‹ã€‚");
+    message_vision("$Nåœ¨æ¡Œå­æ—åä¸‹ï¼Œèšç²¾ä¼šç¥žåœ°è¿›è¡Œæ ¸å¯¹ã€‚\n",me);
    me->start_busy(5);
    call_out("finish_check_book",5,me,this_object());
    command("nod");
-   return ("¹ûÈ»ÊÇÒ»¸öÇÚ¿ìÈË¡£");
+   return ("æžœç„¶æ˜¯ä¸€ä¸ªå‹¤å¿«äººã€‚");
 }
 
 void finish_check_book(object me,object master)
 {
-    message_vision("$N²éÁËÐí¾Ã£¬ÖÕÓÚ½«Ò»¾íÉúËÀ²¾²éÍêÁË£¬ËÉÁËÒ»¿ÚÆø£¬Ö»¾õµÃË«ÑÛ·¢Ëá£¡\n");
+    message_vision("$NæŸ¥äº†è®¸ä¹…ï¼Œç»ˆäºŽå°†ä¸€å·ç”Ÿæ­»ç°¿æŸ¥å®Œäº†ï¼Œæ¾äº†ä¸€å£æ°”ï¼Œåªè§‰å¾—åŒçœ¼å‘é…¸ï¼\n");
     me->receive_damage("sen",20);
-    message_vision("$N×ßµ½ÑÖÂÞÍõÃæÇ°£¬¹§¹§¾´¾´µØËµÁËÉù£ºÙ÷¸æÍõÒ¯£¬²éÍêÁË£¬Ã»´í£¡\n",me);
+    message_vision("$Nèµ°åˆ°é˜Žç½—çŽ‹é¢å‰ï¼Œæ­æ­æ•¬æ•¬åœ°è¯´äº†å£°ï¼šç¦€å‘ŠçŽ‹çˆ·ï¼ŒæŸ¥å®Œäº†ï¼Œæ²¡é”™ï¼\n",me);
     command("pat "+me->query("id"));
-    command("say ºÃµÜ×Ó£¡");
-    tell_object(me,"Äã¾õµÃ¶Ô¹´»êÊõÓÐÁËÒ»Ð©ÁìÎò¡£\n");
+    command("say å¥½å¼Ÿå­ï¼");
+    tell_object(me,"ä½ è§‰å¾—å¯¹å‹¾é­‚æœ¯æœ‰äº†ä¸€äº›é¢†æ‚Ÿã€‚\n");
     me->add("faith",1);
     me->add("combat_exp",9);
     me->add("potential",3);

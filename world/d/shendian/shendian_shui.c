@@ -3,10 +3,10 @@
 inherit ROOM;
 void create ()
 {
-set ("short", HIW"ºÓÁ÷"NOR);
+set ("short", HIW"æ²³æµ"NOR);
 set ("long", @LONG
  
-·¿¼äµÄÇ½±ÚÉÏÃæ»­ÂúÁËºÓÁ÷£¬·¿¼äÖÐ¼äÖ»ÓÐÒ»¸ö¼ÀÌ¨¡£
+æˆ¿é—´çš„å¢™å£ä¸Šé¢ç”»æ»¡äº†æ²³æµï¼Œæˆ¿é—´ä¸­é—´åªæœ‰ä¸€ä¸ªç¥­å°ã€‚
  
 LONG);
   set("exits", ([ /* sizeof() == 1 */
@@ -27,10 +27,10 @@ int do_put(string arg)
          object shaogong, ob, me;
         me=this_player();
         if( !arg)
-                return notify_fail("ÄãÒª·ÅÊ²Ã´¶«Î÷£¿\n");
+                return notify_fail("ä½ è¦æ”¾ä»€ä¹ˆä¸œè¥¿ï¼Ÿ\n");
  if( !arg || arg!="shao gong" || !(ob=present(arg, me)))
-                return notify_fail("²»ÒªÂÒ·Å¡£\n");
-   message_vision("\n$N½«$n·ÅÔÚ¼ÀÌ¨£¬Ò»µÀÀº¹â¹ýºó£¬¼ÀÌ¨ÉÏÒþÒþ³öÏÖÁËÒ»¸ö"+HIB" Ë® "NOR+"×Ö¡£\n\n", me, ob);
+                return notify_fail("ä¸è¦ä¹±æ”¾ã€‚\n");
+   message_vision("\n$Nå°†$næ”¾åœ¨ç¥­å°ï¼Œä¸€é“ç¯®å…‰è¿‡åŽï¼Œç¥­å°ä¸Šéšéšå‡ºçŽ°äº†ä¸€ä¸ª"+HIB" æ°´ "NOR+"å­—ã€‚\n\n", me, ob);
     me->set_temp("shendian/shuimigong","begin");
     me->move("/d/shendian/shui/shuimigong0");
                 destruct(ob);

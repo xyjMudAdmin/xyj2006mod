@@ -19,14 +19,14 @@ int give_gift();
     int give_dan();
 void create()
 {
-                  set_name("°¢¿­¸ç¸ç", ({"akaigege","shizhe", "akaigege"}));
+                  set_name("é˜¿å‡¯å“¥å“¥", ({"akaigege","shizhe", "akaigege"}));
    set ("long", @LONG
 
-´«ËµÖÐµÄÉñ£¬Ëû¿ÉÒÔ°ïÄãµÃµ½ÄãÏëÒªµÄ¹¦·ò£¬
-Äã¾ÍÈ¥ÎÊÎÊ(ask)Ëý¹ØÓÚ¸÷´óÃÅÅÉ(putuo....)¡£
+ä¼ è¯´ä¸­çš„ç¥žï¼Œä»–å¯ä»¥å¸®ä½ å¾—åˆ°ä½ æƒ³è¦çš„åŠŸå¤«ï¼Œ
+ä½ å°±åŽ»é—®é—®(ask)å¥¹å…³äºŽå„å¤§é—¨æ´¾(putuo....)ã€‚
 LONG);
-       set("gender", "ÄÐÐÔ");
-    set("title",HIW"Éñ×Ó"NOR);
+       set("gender", "ç”·æ€§");
+    set("title",HIW"ç¥žå­"NOR);
                set("age", 21);
         set("per", 40);
        set("attitude", "peaceful");
@@ -36,7 +36,7 @@ set("inquiry", ([
                 "huoyundong":(:call_huoyundong:),
               "jjf":(:call_jjf:),
               "wzg":(:call_wzg:),
-//"´º½Ú¿ìÀÖ":(:give_gqliwu:),
+//"æ˜¥èŠ‚å¿«ä¹":(:give_gqliwu:),
              "xueshan":(:call_xueshan:),
               "fangcun":(:call_fangcun:),
                "putuo":(:call_putuo:),
@@ -46,9 +46,9 @@ set("inquiry", ([
                  "wdd":(:call_wdd:),
 				 "pansi":(:call_pansi:),
            "shushan":(:call_shushan:),
-     "Ä§»Ã¾­ÂÚ":(:give_bonnet:),
-              "ÐÂÊÖÀñÎï":(:give_dan:),
-              "ÀñÎï":(:give_dan:),
+     "é­”å¹»ç»çº¶":(:give_bonnet:),
+              "æ–°æ‰‹ç¤¼ç‰©":(:give_dan:),
+              "ç¤¼ç‰©":(:give_dan:),
 ]));
         setup();
 }
@@ -67,8 +67,8 @@ int call_moon()
   object who=this_player();
            if (this_player()->query("yudian/skills")=="got")
  {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
 }
 who->set_skill("force",60);
@@ -91,8 +91,8 @@ who->set_skill("blade",60);
 who->map_skill("spells", "moonshentong");
 //who->set_skill("xuanhu-blade",60);
 who->map_skill("force", "moonforce");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-         command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+         command("say å¥½äº†ï¼");
 who->set("yudian/skills","got");
 return 1;
 }
@@ -101,8 +101,8 @@ return 1;
  object who=this_player();
 if (this_player()->query("yudian/skills")=="got")
 {
-message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
  return 1;
 }
 who->set_skill("force",60);
@@ -122,8 +122,8 @@ who->set_skill("kaitian-zhang",60);
 who->set_skill("huntian-jian",60);
 who->map_skill("spells", "yuxu-spells");
 who->map_skill("force", "xuanzong-force");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+command("say å¥½äº†ï¼");
 who->set("yudian/skills","got");
  return 1;
  }*/
@@ -132,8 +132,8 @@ who->set("yudian/skills","got");
    object who=this_player();
             if (this_player()->query("yudian/skills")=="got")
   {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
  return 1;
 }
   who->set_skill("force",60);
@@ -155,8 +155,8 @@ who->set("yudian/skills","got");
   who->set_skill("literate",60);
   who->map_skill("spells", "pingtian-dafa");
   who->map_skill("force", "huomoforce");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
  return 1;
  }
@@ -165,8 +165,8 @@ int call_kunlun()
   object who=this_player();
            if (this_player()->query("yudian/skills")=="got")
  {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
 }
 who->set_skill("force",60);
@@ -186,8 +186,8 @@ who->set_skill("sword",60);
 who->set_skill("wugou-jian",60);
 who->map_skill("spells", "yuxu-spells");
 who->map_skill("force", "xuanzong-force");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-         command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+         command("say å¥½äº†ï¼");
 who->set("yudian/skills","got");
 return 1;
 }
@@ -196,8 +196,8 @@ return 1;
     object who=this_player();
              if (this_player()->query("yudian/skills")=="got")
    {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
   }
  who->set_skill("force",60);
@@ -216,8 +216,8 @@ return 1;
  who->set_skill("stick",60);
 who->map_skill("force", "wuxiangforce");
  who->map_skill("spells", "dao");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
 return 1;
 }
@@ -226,11 +226,11 @@ int give_gift()
 object who=this_player();
          if (this_player()->query("jjf/yudian")=="got")
 {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
   return 1;
 }
-message_vision("Ð¡¾«ÁéÄî¶¯ÖäÓï£º¹þ¿âÄÇÂêËûËû!\n$nÍ»È»¸Ð¾õÎÞ±ÈÇ¿´ó¡£\n",this_object(),this_player());
+message_vision("å°ç²¾çµå¿µåŠ¨å’’è¯­ï¼šå“ˆåº“é‚£çŽ›ä»–ä»–!\n$nçªç„¶æ„Ÿè§‰æ— æ¯”å¼ºå¤§ã€‚\n",this_object(),this_player());
      who->set("jjf/yudian","got");
 return 1;
 }
@@ -239,8 +239,8 @@ return 1;
      object who=this_player();
               if (this_player()->query("yudian/skills")=="got")
    {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
     }
    who->set_skill("force",60);
@@ -257,8 +257,8 @@ return 1;
   who->set_skill("lunhui-zhang",60);
 who->map_skill("spells", "buddhism");
 who->map_skill("force", "lotusforce");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
   who->set("yudian/skills","got");
 return 1;
 }
@@ -267,8 +267,8 @@ return 1;
        object who=this_player();
                 if (this_player()->query("yudian/skills")=="got")
     {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
  return 1;
     }
    who->set_skill("force",60);
@@ -287,23 +287,23 @@ return 1;
  who->set_skill("fengbo-cha",60);
 who->map_skill("force", "dragonforce");
 who->map_skill("spells", "seashentong");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
    who->set("yudian/skills","got");
  return 1;
 }
 void greeting(object ob)
 {
         if( !ob || !visible(ob) || environment(ob) != environment() ) return;
-  say(name()+"ÉñÃØµØËµ£º¡°ÏëÒª¹¦·òÂð£¿ÕÒÎÒ°¡£¡²»¹ý£¬ÄãÖ»ÓÐÒ»´Î»ú»á£¡¡±\n");
+  say(name()+"ç¥žç§˜åœ°è¯´ï¼šâ€œæƒ³è¦åŠŸå¤«å—ï¼Ÿæ‰¾æˆ‘å•Šï¼ä¸è¿‡ï¼Œä½ åªæœ‰ä¸€æ¬¡æœºä¼šï¼â€\n");
 }
   int call_wdd()
  {
    object who=this_player();
             if (this_player()->query("yudian/skills")=="got")
   {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
  }
  who->set_skill("force",60);
@@ -324,8 +324,8 @@ return 1;
  who->set_skill("blade",60);
 who->map_skill("spells", "yaofa");
 who->map_skill("force", "huntian-qigong");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
 who->set("yudian/skills","got");
  return 1;
 }
@@ -334,8 +334,8 @@ who->set("yudian/skills","got");
    object who=this_player();
             if (this_player()->query("yudian/skills")=="got")
   {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
   return 1;
  }
 who->set_skill("force",60);
@@ -355,8 +355,8 @@ who->set_skill("force",60);
  who->set_skill("blade",60);
 who->map_skill("force", "ningxie-force");
 who->map_skill("spells", "dengxian-dafa");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
  return 1;
 }
@@ -365,8 +365,8 @@ message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player(
     object who=this_player();
             if (this_player()->query("yudian/skills")=="got")
   {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
 }
  who->set_skill("force",60);
@@ -387,8 +387,8 @@ return 1;
   who->set_skill("whip",60);
 who->map_skill("force", "tonsillit");
 who->map_skill("spells", "gouhunshu");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
 return 1;
 }
@@ -397,8 +397,8 @@ return 1;
        object who=this_player();
                 if (this_player()->query("yudian/skills")=="got")
     {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
  return 1;
     }
    who->set_skill("force",60);
@@ -419,8 +419,8 @@ return 1;
  who->set_skill("yinsuo-jinling",60);
 who->map_skill("force", "jiuyin-xinjing");
 who->map_skill("spells", "pansi-dafa");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
    who->set("yudian/skills","got");
  return 1;
 }
@@ -429,8 +429,8 @@ int call_wzg()
   object who=this_player();
            if (this_player()->query("yudian/skills")=="got")
 {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
  return 1;
   }
  who->set_skill("force",60);
@@ -454,8 +454,8 @@ who->set_skill("blade",60);
 who->set_skill("sanqing-jian",60);
 who->map_skill("force", "zhenyuan-force");
 who->map_skill("spells", "taiyi");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
 return 1;
 }
@@ -464,8 +464,8 @@ return 1;
    object who=this_player();
             if (this_player()->query("yudian/skills")=="got")
    {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
  }
  who->set_skill("force",60);
@@ -485,8 +485,8 @@ return 1;
    who->set_skill("baguazhou",60);
 who->map_skill("force", "lengquan-force");
 who->map_skill("spells", "baguazhou");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
 return 1;
 }
@@ -495,8 +495,8 @@ return 1;
    object who=this_player();
             if (this_player()->query("yudian/skills")=="got")
    {
-           message_vision("$N¶Ô×Å$nÌ¾ÁË¿ÚÆø¡£\n",this_object(),this_player());
-        command("say Äã²»ÊÇÒÑ¾­Òª¹ý¹¦·òÁËÂð£¿ºÎ±ØÕâÑùÌ°ÐÄÄØ£¡");
+           message_vision("$Nå¯¹ç€$nå¹äº†å£æ°”ã€‚\n",this_object(),this_player());
+        command("say ä½ ä¸æ˜¯å·²ç»è¦è¿‡åŠŸå¤«äº†å—ï¼Ÿä½•å¿…è¿™æ ·è´ªå¿ƒå‘¢ï¼");
 return 1;
  }
  who->set_skill("force",60);
@@ -516,8 +516,8 @@ who->set_skill("sevensteps",60);
 who->set_skill("taoism",60);
 who->map_skill("force", "zixia-shengong");
 who->map_skill("spells", "taoism");
-message_vision("°¢¿­¸ç¸çÄî¶¯ÖäÓï£º@#$%&%*#$##@@!¡£\n",this_object(),this_player());
-          command("say ºÃÁË£¡");
+message_vision("é˜¿å‡¯å“¥å“¥å¿µåŠ¨å’’è¯­ï¼š@#$%&%*#$##@@!ã€‚\n",this_object(),this_player());
+          command("say å¥½äº†ï¼");
  who->set("yudian/skills","got");
 return 1;
 }
@@ -528,14 +528,14 @@ object who=this_player();
 if (!userp(who))
 {
 command("hate");
-command("say Ð¡ÐóÉú»ØÈ¥¶à¶àÐÞÁ¶£¡");
+command("say å°ç•œç”Ÿå›žåŽ»å¤šå¤šä¿®ç‚¼ï¼");
 command("qi");
 return 1;
 }
          if (this_player()->query("lestat/gift")=="got")
 {
-          message_vision("$N¶Ô×Å$nºßÁËÒ»Éù¡£\n",this_object(),this_player());
-       command("say ÀñÎïÖ»ÓÐÒ»·Ý£¡Áì¹ý¾Í²»ÔÙ¸øÁË£¡");
+          message_vision("$Nå¯¹ç€$nå“¼äº†ä¸€å£°ã€‚\n",this_object(),this_player());
+       command("say ç¤¼ç‰©åªæœ‰ä¸€ä»½ï¼é¢†è¿‡å°±ä¸å†ç»™äº†ï¼");
   return 1;
 }
 
@@ -548,7 +548,7 @@ who->set("mana",800);
 who->set("maximum_force",800);
 who->set("maximum_mana",800);
 who->set("potential",80000);
-message_vision("$NÊÖÒ»Ö¸£¬$nÖ»¾õµÃÖÜÉí×ÏÆø»·ÈÆ£¬ËÆºõÐÞÎªÓÐËù½ø¾³¡£\n",this_object(),this_player());
+message_vision("$Næ‰‹ä¸€æŒ‡ï¼Œ$nåªè§‰å¾—å‘¨èº«ç´«æ°”çŽ¯ç»•ï¼Œä¼¼ä¹Žä¿®ä¸ºæœ‰æ‰€è¿›å¢ƒã€‚\n",this_object(),this_player());
      who->set("lestat/gift","got");
 return 1;
 }
@@ -566,7 +566,7 @@ if (!userp(who))
 
 command("grin");
 
-command("say Ê²Ã´¶«Î÷,Ð¡ÐÄÎÒ°ÑÄã³é½î°ÇÆ¤£¿£¡");
+command("say ä»€ä¹ˆä¸œè¥¿,å°å¿ƒæˆ‘æŠŠä½ æŠ½ç­‹æ‰’çš®ï¼Ÿï¼");
 
 return 1;
 
@@ -574,9 +574,9 @@ return 1;
       bonnet=new("/lestat/faguan");
 
 bonnet->move(who);
-message_vision("$N×óÊÖÒ»»Ó£¬$N±ä³öÒ»¸öÄ§»Ã¾­ÂÚ¡£\n$N¸ø$nÒ»¶¥Ä§»Ã¾­ÂÚ¡£\n",this_object(),this_player());
+message_vision("$Nå·¦æ‰‹ä¸€æŒ¥ï¼Œ$Nå˜å‡ºä¸€ä¸ªé­”å¹»ç»çº¶ã€‚\n$Nç»™$nä¸€é¡¶é­”å¹»ç»çº¶ã€‚\n",this_object(),this_player());
 
-           command("say ºÃºÃÁ·Å¶,Èç¹û¸ÉÁË»µÊÂ,Ð¡ÐÄºÚÉ½ÀÏÑý×¥Äã£¡");
+           command("say å¥½å¥½ç»ƒå“¦,å¦‚æžœå¹²äº†åäº‹,å°å¿ƒé»‘å±±è€å¦–æŠ“ä½ ï¼");
 
 command("snicker");
 return 1;
@@ -587,10 +587,10 @@ int give_gqliwu(object me)
 	me=this_player();
 	
  if(me->query("gift/02gq"))   {
-    write(HIY"ÄãÒÑ¾­µÃµ½ÁËÀñÎï°É£¿\n"NOR);
+    write(HIY"ä½ å·²ç»å¾—åˆ°äº†ç¤¼ç‰©å§ï¼Ÿ\n"NOR);
 			return 1;
 	}
-          write(HIY"½ÚÈÕ¿ìÀÖ!\nÄãµÃµ½ÁË50ÄêµÀÐÐ£¬30000ÎäÑ§£¬30000Ç±ÄÜ¡£\n"NOR);
+          write(HIY"èŠ‚æ—¥å¿«ä¹!\nä½ å¾—åˆ°äº†50å¹´é“è¡Œï¼Œ30000æ­¦å­¦ï¼Œ30000æ½œèƒ½ã€‚\n"NOR);
         me->add("potential",30000);
         me->add("daoxing",50000);
          me->add("combat_exp",30000);

@@ -6,18 +6,18 @@ inherit F_MASTER;
 
 void create()
 {
-   set_name("Àîñõ", ({"li dan", "li", "laojun"}));
-   set("title", HIW"Ì«ÉÏÀÏ¾ý"NOR);
-   set("gender", "ÄÐÐÔ" );
+   set_name("æŽèƒ", ({"li dan", "li", "laojun"}));
+   set("title", HIW"å¤ªä¸Šè€å›"NOR);
+   set("gender", "ç”·æ€§" );
    set("age", 180);
 //   set("per", 24);
 //   set("str", 30);
-   set("long", "ÏÈÌì¶øÀÏááÌìÉú£¬½èÀî³ÉÐÎµÃÐÕÃû£»Ôø°Ýºè¾ûÐÞµÀµÂ£¬·½ÄÜÒ»Æø»¯ÈýÇå£¡\n");
+   set("long", "å…ˆå¤©è€Œè€å¾Œå¤©ç”Ÿï¼Œå€ŸæŽæˆå½¢å¾—å§“åï¼›æ›¾æ‹œé¸¿é’§ä¿®é“å¾·ï¼Œæ–¹èƒ½ä¸€æ°”åŒ–ä¸‰æ¸…ï¼\n");
    set("class", "xian");
 //   set("combat_exp", 5600000);
    set("attitude", "peaceful");
-   create_family("Îå×¯¹Û", 1, "×æÊ¦");
-   set("rank_info/respect", "ÀÏ¾ý");
+   create_family("äº”åº„è§‚", 1, "ç¥–å¸ˆ");
+   set("rank_info/respect", "è€å›");
    set_skill("unarmed", 300);
    set_skill("wuxing-quan", 300);
    set_skill("dodge", 300);
@@ -77,23 +77,23 @@ void attempt_apprentice(object ob)
    
    ob=this_player();
    if(ob->query("obstacle/number") < 26) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÎÒµÈÄãÈ¡¾­¹éÀ´µÄºÃÏûÏ¢£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "æˆ‘ç­‰ä½ å–ç»å½’æ¥çš„å¥½æ¶ˆæ¯ï¼\n");
 	command("addoil");
 	return;
 	}	
    if ((int)ob->query("daoxing") < 1000000 ) {
   	command("shake");
- 	command("say ÄãµÀÐÐ²»¹»¸ßÉî¡£\n");
+ 	command("say ä½ é“è¡Œä¸å¤Ÿé«˜æ·±ã€‚\n");
 	return;
       }
    if( (int)ob->query_skill("taiyi", 1) < 180 ) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "¶ÔÌ«ÒÒÏÉ·¨Áì»á»¹²»¹»Éî£¬ÏÖÔÚÊÕÄãÒ²ÊÇÃãÎªÆäÄÑ£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "å¯¹å¤ªä¹™ä»™æ³•é¢†ä¼šè¿˜ä¸å¤Ÿæ·±ï¼ŒçŽ°åœ¨æ”¶ä½ ä¹Ÿæ˜¯å‹‰ä¸ºå…¶éš¾ï¼\n");
 	command("sigh");
 	return;
 	}   
    
      command("pat "+ob->query("id"));
-     command("say ¼ÈÈ»" + RANK_D->query_respect(ob)+ "Èç´Ë£¬ÎÒ¾ÍÊÕÏÂÄãÁË¡£\n");
+     command("say æ—¢ç„¶" + RANK_D->query_respect(ob)+ "å¦‚æ­¤ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚\n");
         command("recruit " + ob->query("id") );
         return ;
 }

@@ -1,29 +1,29 @@
-#include <ansi.h>//¼Ì³ĞÑÕÉ«
+#include <ansi.h>//ç»§æ‰¿é¢œè‰²
 
 inherit F_CLEAN_UP;
 
-private int copy_skill(object me, object ob);//¶¨ÒåÒ»¸öË½ÓĞº¯Êı
-int help();//¶¨ÒåHELPº¯Êı
+private int copy_skill(object me, object ob);//å®šä¹‰ä¸€ä¸ªç§æœ‰å‡½æ•°
+int help();//å®šä¹‰HELPå‡½æ•°
 
 int main(object me, string arg)
 {
 object ob;
 
-if (! arg)//Ã»ÓĞ²ÎÊıÊ±¾Íµ÷ÓÃHELPº¯Êı
+if (! arg)//æ²¡æœ‰å‚æ•°æ—¶å°±è°ƒç”¨HELPå‡½æ•°
 {
 help();
 return 1;
 }
 
-if (! objectp(ob = present(arg, environment(me))))//ÅĞ¶Ï¶ÔÏóÊÇ·ñÔÚÉíÅÔ
-return notify_fail("ÄãÑÛÇ°Ã»ÓĞÕâ¸öÈË¡£\n");
+if (! objectp(ob = present(arg, environment(me))))//åˆ¤æ–­å¯¹è±¡æ˜¯å¦åœ¨èº«æ—
+return notify_fail("ä½ çœ¼å‰æ²¡æœ‰è¿™ä¸ªäººã€‚\n");
 
-if (! wizardp(me))//ÅĞ¶ÏÊÇ·ñÊÇÎ×Ê¦
-return notify_fail("Ö»ÓĞÎ×Ê¦²Å¿ÉÒÔ¸´ÖÆ±ğÈËµÄÎä¹¦¡£\n");
+if (! wizardp(me))//åˆ¤æ–­æ˜¯å¦æ˜¯å·«å¸ˆ
+return notify_fail("åªæœ‰å·«å¸ˆæ‰å¯ä»¥å¤åˆ¶åˆ«äººçš„æ­¦åŠŸã€‚\n");
 
-copy_skill(me, ob);//¿ªÊ¼µ÷ÓÃº¯ÊıCOPYÎä¹¦ºÍ×´Ì¬
-message_vision(HIM "$N¿ÚÖĞÄîÄîÓĞ´Ê£¬Ö»¼ûÒ»µÀºì¹âÁıÕÖÁË$NºÍ$n¡£\n" NOR,
-me, ob);//ÏÔÊ¾³ö×´Ì¬
+copy_skill(me, ob);//å¼€å§‹è°ƒç”¨å‡½æ•°COPYæ­¦åŠŸå’ŒçŠ¶æ€
+message_vision(HIM "$Nå£ä¸­å¿µå¿µæœ‰è¯ï¼Œåªè§ä¸€é“çº¢å…‰ç¬¼ç½©äº†$Nå’Œ$nã€‚\n" NOR,
+me, ob);//æ˜¾ç¤ºå‡ºçŠ¶æ€
 return 1;
 }
 
@@ -36,26 +36,26 @@ int i, temp;
 string you_mp= ob->query("family/family_name");
 
 me->set("family/family_name",you_mp);
-if (mapp(skill_status = me->query_skills()))//ÅĞ¶Ï×Ô¼ºÊÇ·ñÓĞ¹¦·ò£¬ÈçÓĞ½«ÓÃÕâ¸öº¯ÊıÈ«²¿É¾³ı
+if (mapp(skill_status = me->query_skills()))//åˆ¤æ–­è‡ªå·±æ˜¯å¦æœ‰åŠŸå¤«ï¼Œå¦‚æœ‰å°†ç”¨è¿™ä¸ªå‡½æ•°å…¨éƒ¨åˆ é™¤
 {
 skill_status = me->query_skills();
-sname = keys(skill_status);//´«»ØËùÓĞ×Ô¼ºµÄ¹¦·òÕóÁĞ
+sname = keys(skill_status);//ä¼ å›æ‰€æœ‰è‡ªå·±çš„åŠŸå¤«é˜µåˆ—
 
 temp = sizeof(skill_status);
 for (i = 0; i < temp; i++)
-me->delete_skill(sname[i]);//É¾³ı×Ô¼ºËùÓĞ¹¦·ò
+me->delete_skill(sname[i]);//åˆ é™¤è‡ªå·±æ‰€æœ‰åŠŸå¤«
 }
 
-if (mapp(skill_status = ob->query_skills()))//ÅĞ¶Ï¶ÔÏóÊÇ·ñÓĞ¹¦·ò£¬ÈçÓĞ½«ÓÃÕâ¸öº¯Êı¸´ÖÆÈ«²¿¹¦·ò
+if (mapp(skill_status = ob->query_skills()))//åˆ¤æ–­å¯¹è±¡æ˜¯å¦æœ‰åŠŸå¤«ï¼Œå¦‚æœ‰å°†ç”¨è¿™ä¸ªå‡½æ•°å¤åˆ¶å…¨éƒ¨åŠŸå¤«
 {
 skill_status = ob->query_skills();
-sname = keys(skill_status);//´«»ØËùÓĞ¶ÔÏó¹¦·òÕóÁĞ
+sname = keys(skill_status);//ä¼ å›æ‰€æœ‰å¯¹è±¡åŠŸå¤«é˜µåˆ—
 
 for (i = 0; i < sizeof(skill_status); i++)
-me->set_skill(sname[i], skill_status[sname[i]]);//Îª×Ô¼º¸´ÖÆËùÓĞ¹¦·ò
+me->set_skill(sname[i], skill_status[sname[i]]);//ä¸ºè‡ªå·±å¤åˆ¶æ‰€æœ‰åŠŸå¤«
 }
 
-if (mapp(map_status = me->query_skill_map()))//ÅĞ¶Ï×Ô¼ºÊÇ·ñÓĞÒÑ×°ÅäµÄ»ù±¾¹¦·ò
+if (mapp(map_status = me->query_skill_map()))//åˆ¤æ–­è‡ªå·±æ˜¯å¦æœ‰å·²è£…é…çš„åŸºæœ¬åŠŸå¤«
 {
 mname = keys(map_status);
 
@@ -64,7 +64,7 @@ for (i = 0; i < temp; i++)
 me->map_skill(mname[i]);
 }
 
-if (mapp(map_status = ob->query_skill_map()))//ÅĞ¶Ï¶ÔÏóËù×°ÅäµÄ»ù±¾¹¦·ò£¬ÈçÓĞ½«ÓÃÕâ¸öº¯Êı¸´ÖÆ
+if (mapp(map_status = ob->query_skill_map()))//åˆ¤æ–­å¯¹è±¡æ‰€è£…é…çš„åŸºæœ¬åŠŸå¤«ï¼Œå¦‚æœ‰å°†ç”¨è¿™ä¸ªå‡½æ•°å¤åˆ¶
 {
 mname = keys(map_status);
 
@@ -72,7 +72,7 @@ for(i = 0; i < sizeof(map_status); i++)
 me->map_skill(mname[i], map_status[mname[i]]);
 }
 
-if (mapp(prepare_status = me->query_skill_prepare()))//ÅĞ¶Ï×Ô¼ºÊÇ·ñÓĞÒÑ×°ÅäµÄÌØÊâ¹¦·ò
+if (mapp(prepare_status = me->query_skill_prepare()))//åˆ¤æ–­è‡ªå·±æ˜¯å¦æœ‰å·²è£…é…çš„ç‰¹æ®ŠåŠŸå¤«
 {
 pname = keys(prepare_status);
 
@@ -81,7 +81,7 @@ for(i = 0; i < temp; i++)
 me->prepare_skill(pname[i]);
 }
 
-if (mapp(prepare_status = ob->query_skill_prepare()))//ÅĞ¶Ï¶ÔÏóËù×°ÅäµÄÌØÊâ¹¦·ò£¬ÈçÓĞ½«ÓÃÕâ¸öº¯Êı¸´ÖÆ
+if (mapp(prepare_status = ob->query_skill_prepare()))//åˆ¤æ–­å¯¹è±¡æ‰€è£…é…çš„ç‰¹æ®ŠåŠŸå¤«ï¼Œå¦‚æœ‰å°†ç”¨è¿™ä¸ªå‡½æ•°å¤åˆ¶
 {
 pname = keys(prepare_status);
 
@@ -89,10 +89,10 @@ for(i = 0; i < sizeof(prepare_status); i++)
 me->prepare_skill(pname[i], prepare_status[pname[i]]);
 }
 
-hp_status = ob->query_entire_dbase();//µÃµ½¶ÔÏóÏÖÓĞ×´Ì¬
-my = me->query_entire_dbase();//µÃµ½×Ô¼ºÏÖÓĞ×´Ì¬
+hp_status = ob->query_entire_dbase();//å¾—åˆ°å¯¹è±¡ç°æœ‰çŠ¶æ€
+my = me->query_entire_dbase();//å¾—åˆ°è‡ªå·±ç°æœ‰çŠ¶æ€
 
-my["str"] = hp_status["str"];//¿ªÊ¼¸´ÖÆ×´Ì¬
+my["str"] = hp_status["str"];//å¼€å§‹å¤åˆ¶çŠ¶æ€
 my["int"] = hp_status["int"];
 my["con"] = hp_status["con"];
 my["dex"] = hp_status["dex"];
@@ -107,18 +107,18 @@ my["max_force"] = hp_status["max_force"];
 my["force"] = hp_status["force"];
 my["max_mana"] = hp_status["max_mana"];
 my["combat_exp"] = hp_status["combat_exp"];
-my["daoxing"] = hp_status["daoxing"];//½áÊø¸´ÖÆ×´Ì¬
+my["daoxing"] = hp_status["daoxing"];//ç»“æŸå¤åˆ¶çŠ¶æ€
 
-me->reset_action();//¸üĞÂÉíÌå
+me->reset_action();//æ›´æ–°èº«ä½“
 return 1;
 }
 
-int help()//°ïÖúº¯Êı
+int help()//å¸®åŠ©å‡½æ•°
 {
 write( @TEXT
-Ö¸Áî¸ñÊ½£ºcopyskill ¶ÔÏó
+æŒ‡ä»¤æ ¼å¼ï¼šcopyskill å¯¹è±¡
 
-Õâ¸öÖ¸ÁîÈÃÄã¸´ÖÆ¶ÔÏóµÄÕ½¶·¾­ÑéºÍËùÓĞµÄÎä¹¦¼¼ÄÜ¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ å¤åˆ¶å¯¹è±¡çš„æˆ˜æ–—ç»éªŒå’Œæ‰€æœ‰çš„æ­¦åŠŸæŠ€èƒ½ã€‚
 TEXT
 );
 return 1 ;

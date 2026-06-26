@@ -1,14 +1,14 @@
 //Cracked by Roath
 
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit ROOM;                                                        
                                                                      
 void create ()                                                       
 {                                                                    
-  set ("short", HIM"ÕòËşÖù"NOR);                                   
+  set ("short", HIM"é•‡å¡”æŸ±"NOR);                                   
   set ("long", @LONG                                                 
-Ò»¸ù¾ŞÖù´£Á¢ÔÚÄãµÄÃæÇ°£¬Öù×ÓÅÔ±ßÒ»Ìõ¾ŞÁú¡£                                           
+ä¸€æ ¹å·¨æŸ±çŸ—ç«‹åœ¨ä½ çš„é¢å‰ï¼ŒæŸ±å­æ—è¾¹ä¸€æ¡å·¨é¾™ã€‚                                           
 LONG);                                                          
                                                                      
     set("exits", ([ /* sizeof() == 1 */                              
@@ -26,7 +26,7 @@ int valid_leave(object me, string dir)
 
    if (dir == "southeast" ) {
         if (objectp(present("dragon", environment(me))))
-   return notify_fail("»¹ÊÇ°ÑÁúÏÈÉ±µô°Ñ£¡¡±\n");
+   return notify_fail("è¿˜æ˜¯æŠŠé¾™å…ˆæ€æ‰æŠŠï¼â€\n");
         }   
         return ::valid_leave(me, dir);
 }

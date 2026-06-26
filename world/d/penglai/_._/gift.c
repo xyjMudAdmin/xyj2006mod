@@ -4,9 +4,9 @@ inherit ITEM;
 int do_open(string arg);
 void create()
 {
-  set_name(HIR "ÐÂÊÖÀñÎï" NOR,({"gift"}));
-  set("long","ÕâÊÇÒ»·ÝÀñÎï£¬Äã¿ÉÒÔÊÔ×Å´ò¿ª("+HIR+"open"+NOR+")À´¿´¿´¡£");
-  set("unit","·Ý");
+  set_name(HIR "æ–°æ‰‹ç¤¼ç‰©" NOR,({"gift"}));
+  set("long","è¿™æ˜¯ä¸€ä»½ç¤¼ç‰©ï¼Œä½ å¯ä»¥è¯•ç€æ‰“å¼€("+HIR+"open"+NOR+")æ¥çœ‹çœ‹ã€‚");
+  set("unit","ä»½");
   set("value", 0);
   setup();
 }
@@ -14,10 +14,10 @@ void create()
 void init()
 {
    if (!wizardp(this_player())) {
-    set("no_get","Õâ¸ö¶«Î÷ÄÃ²»ÆðÀ´¡£\n");
-    set("no_give","ÕâÃ´Õä¹óµÄ¶«Î÷£¬ÄÄÄÜËæ±ã¸øÈË£¿\n");
-    set("no_drop","ÕâÃ´±¦¹óµÄ¶«Î÷£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
-    set("no_sell","Õâ¶«Î÷²»ÄÜÂô¡£\n");
+    set("no_get","è¿™ä¸ªä¸œè¥¿æ‹¿ä¸èµ·æ¥ã€‚\n");
+    set("no_give","è¿™ä¹ˆçè´µçš„ä¸œè¥¿ï¼Œå“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
+    set("no_drop","è¿™ä¹ˆå®è´µçš„ä¸œè¥¿ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
+    set("no_sell","è¿™ä¸œè¥¿ä¸èƒ½å–ã€‚\n");
    }
     if(this_player()==environment())
   add_action("do_open", "open");
@@ -27,18 +27,18 @@ int do_open(string arg)
 {
   object yudi;
   object me=this_player();
-  if (!arg && arg!="liwu") return notify_fail("ÄãÒª´ò¿ªÊ²Ã´?\n");
-  if (me->query("newbie_liwu")) return notify_fail("ÄãÒÑ¾­ÄÃ¹ýÀñÎïÁË£¬ÔõÃ´»¹ÏëÒª£¿\n");
-  message_vision(HIG"$N°ÑÀñÎïºÐÇáÇáµÄ´ò¿ª£¬Ò»µÀ¹âÃ¢´ÓÌì¶ø½µ£¬$N±»Õâ¹âÃ¢°ü×¡£¬$N¾õµÃ»ëÉí³äÂúÁËÁ¦Á¿!\n" NOR,me);
+  if (!arg && arg!="liwu") return notify_fail("ä½ è¦æ‰“å¼€ä»€ä¹ˆ?\n");
+  if (me->query("newbie_liwu")) return notify_fail("ä½ å·²ç»æ‹¿è¿‡ç¤¼ç‰©äº†ï¼Œæ€Žä¹ˆè¿˜æƒ³è¦ï¼Ÿ\n");
+  message_vision(HIG"$NæŠŠç¤¼ç‰©ç›’è½»è½»çš„æ‰“å¼€ï¼Œä¸€é“å…‰èŠ’ä»Žå¤©è€Œé™ï¼Œ$Nè¢«è¿™å…‰èŠ’åŒ…ä½ï¼Œ$Nè§‰å¾—æµ‘èº«å……æ»¡äº†åŠ›é‡!\n" NOR,me);
   
   me->add("potential",5000);  //the reward just is a example ,you can modify it as your wish. :P
   me->add("combat_exp",10000); //vikee 10/5/2000
-  tell_object(me,HIW"Äã±»½±ÀøÁË£º\n" +
-  chinese_number(10000) + "µãÎäÑ§\n"+        
-  chinese_number(5000) + "µãÇ±ÄÜ\n" NOR);
+  tell_object(me,HIW"ä½ è¢«å¥–åŠ±äº†ï¼š\n" +
+  chinese_number(10000) + "ç‚¹æ­¦å­¦\n"+        
+  chinese_number(5000) + "ç‚¹æ½œèƒ½\n" NOR);
   me->set("newbie_liwu",1);
   yudi = new("/d/dntg/sky/npc/yuhuang.c");
-  yudi->command_function("chat ÌýËµÒ»¸öÃû½Ð"+me->name()+"µÄÈË£¬µÃµ½ÁËÐÂÊÖÀñÎï£¬¿ªÊ¼ÁËËûµÄÎ÷ÓÎÉúÑÄ...\n");
+  yudi->command_function("chat å¬è¯´ä¸€ä¸ªåå«"+me->name()+"çš„äººï¼Œå¾—åˆ°äº†æ–°æ‰‹ç¤¼ç‰©ï¼Œå¼€å§‹äº†ä»–çš„è¥¿æ¸¸ç”Ÿæ¶¯...\n");
   destruct(yudi);
   destruct(this_object());
   return 1;

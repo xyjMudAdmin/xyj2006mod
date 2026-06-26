@@ -1,20 +1,20 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("ÄÏ¹Ï", ({ "pumpkin" }) );
+        set_name("å—ç“œ", ({ "pumpkin" }) );
         set_weight(8000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»¸öÔ²Ô²µÄ£¬Ó²°î°îµÄ´óÄÏ¹Ï\n");
-                set("unit", "¸ö");
+                set("long", "ä¸€ä¸ªåœ†åœ†çš„ï¼Œç¡¬é‚¦é‚¦çš„å¤§å—ç“œ\n");
+                set("unit", "ä¸ª");
                 set("value", 15);
-                set("owner_name","Ïà¹«");
+                set("owner_name","ç›¸å…¬");
                  set("owner_id","xiang gong");
         }
 }

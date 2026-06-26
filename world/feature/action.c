@@ -1,6 +1,6 @@
 // action.c
 
-static mixed busy=0, interrupt;
+nosave mixed busy=0, interrupt;
 
 varargs void start_busy(mixed new_busy, mixed new_interrupt)
 {

@@ -7,21 +7,21 @@ inherit STAFF;
 
 void create()
 {
-	set_name( HIY "»ÆÍ­ìøÕÈ" NOR, ({ "huangtong chanzhang", "staff" }) );
+	set_name( HIY "é»„é“œç¦…æ–" NOR, ({ "huangtong chanzhang", "staff" }) );
 	set_weight(10000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "Ìõ");
-		set("long", "Ò»ÌõÓÖ´ÖÓÖ³¤£¬·Ç³£³ÁÖØµÄ»ÆÍ­ìøÕÈ£¬ÉÏÃæÏâÖøÁù¸öÍ­»·¡£\n");
+		set("unit", "æ¡");
+		set("long", "ä¸€æ¡åˆç²—åˆé•¿ï¼Œéå¸¸æ²‰é‡çš„é»„é“œç¦…æ–ï¼Œä¸Šé¢é•¶è‘—å…­ä¸ªé“œç¯ã€‚\n");
 		set("value", 10000);
 		set("material", "brass");
-		set("wield_msg", "$NÄÃ³öÒ»¸ù½ğ¹â²ÓÈ»µÄ$nÎÕÔÚÊÖÖĞ¡£\n");
-		set("unwield_msg", "$N·ÅÏÂÊÖÖĞµÄ$n¡£\n");
+		set("wield_msg", "$Næ‹¿å‡ºä¸€æ ¹é‡‘å…‰ç¿ç„¶çš„$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+		set("unwield_msg", "$Næ”¾ä¸‹æ‰‹ä¸­çš„$nã€‚\n");
 		set("no_sell",1);
-				set("no_drop","È¥À¬»ø¶Ñ¶ª°É£¬ÂÒÈÓ»áÎÛÈ¾»·¾³!\n");
-				set("no_give","×Ü¹Ü·¢µÄ×°±¸£¬¿É²»ÄÜÂÒËÍÈËÓ´£¡\n");
-				set("no_get","ÏëÄÃ×Ü¹ÜÒ»Ò¶ÖªÇï·¢µÄ×°±¸£¿×öÃÎ°É!\n");
+				set("no_drop","å»åƒåœ¾å †ä¸¢å§ï¼Œä¹±æ‰”ä¼šæ±¡æŸ“ç¯å¢ƒ!\n");
+				set("no_give","æ€»ç®¡å‘çš„è£…å¤‡ï¼Œå¯ä¸èƒ½ä¹±é€äººå“Ÿï¼\n");
+				set("no_get","æƒ³æ‹¿æ€»ç®¡ä¸€å¶çŸ¥ç§‹å‘çš„è£…å¤‡ï¼Ÿåšæ¢¦å§!\n");
 	}
 
 	init_staff(36);

@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 inherit NPC;
@@ -7,13 +7,13 @@ int give_bad(object who);
 int test_player (object who);
 void create()
 {
-   set_name("ºÚºº", ({ "hei han", "han" }));
-   set("title", "ºÚ·ç¶´¶´Ö÷");   
+   set_name("é»‘æ±‰", ({ "hei han", "han" }));
+   set("title", "é»‘é£æ´æ´ä¸»");   
    set("long", @LONG
-ºÚºº±¾ÊÇÉ½¼äÒ°ÊŞ£¬²»Öª´ÓÄÄÀïÑ§µ½Ò»ÉíºÃ±¾Áì¡£
-ºóÓö¼ûÄÏº£¹ÛÒô£¬±»ÄÏº£¹ÛÒôÊÕÎªÍ½µÜ¡£
+é»‘æ±‰æœ¬æ˜¯å±±é—´é‡å…½ï¼Œä¸çŸ¥ä»å“ªé‡Œå­¦åˆ°ä¸€èº«å¥½æœ¬é¢†ã€‚
+åé‡è§å—æµ·è§‚éŸ³ï¼Œè¢«å—æµ·è§‚éŸ³æ”¶ä¸ºå¾’å¼Ÿã€‚
 LONG);
-   set("gender", "ÄĞĞÔ");
+   set("gender", "ç”·æ€§");
    set("age", 30);
    set("attitude", "heroism");
    set("per", 9);
@@ -66,12 +66,12 @@ LONG);
 int accept_object (object who, object ob)
 {
   object me = this_object();
-  string msg = "ºÚººËµµÀ£ºÕâÎ»"+RANK_D->query_respect(who);
+  string msg = "é»‘æ±‰è¯´é“ï¼šè¿™ä½"+RANK_D->query_respect(who);
 
   if (test_player (who)){
   if ((ob->query("id") != "panzi")||(ob->query("guanyin")!="true"))
   {
-	tell_object (who,msg+"£¬Õâ¾ÍÊÇÄãµÄ²»ÊÇÀ²£¬ÔõÃ´Ëæ±ãÄÃ¶«Î÷Æ­ÎÒ°¡£¡²»¹ı¶«Î÷ÎÒÊÕÁË¡£\n");
+	tell_object (who,msg+"ï¼Œè¿™å°±æ˜¯ä½ çš„ä¸æ˜¯å•¦ï¼Œæ€ä¹ˆéšä¾¿æ‹¿ä¸œè¥¿éª—æˆ‘å•Šï¼ä¸è¿‡ä¸œè¥¿æˆ‘æ”¶äº†ã€‚\n");
 	return 1;
   }
   if ((who)&&(who->query_temp("obstacle/guanyin_lingxuzi")))
@@ -84,7 +84,7 @@ int accept_object (object who, object ob)
   call_out("give_good",2,this_player());
   return 1;
   }else{
-	tell_object (who,"ºÚººÅ­µÀ£ºÄãÊÇÔõÃ´»ì½øÀ´µÄ£¿²»¹ı¿´ÔÚÄãÕâ·İÀñµÄ·İÉÏ£¬·ÅÄãÒ»Âí£¬¸Ï¿ì¸øÀÏ×Ó¹öÔ¶µã£¡\n");
+	tell_object (who,"é»‘æ±‰æ€’é“ï¼šä½ æ˜¯æ€ä¹ˆæ··è¿›æ¥çš„ï¼Ÿä¸è¿‡çœ‹åœ¨ä½ è¿™ä»½ç¤¼çš„ä»½ä¸Šï¼Œæ”¾ä½ ä¸€é©¬ï¼Œèµ¶å¿«ç»™è€å­æ»šè¿œç‚¹ï¼\n");
 	return 1;
   }
 }
@@ -98,32 +98,32 @@ int test_player (object who)
   if (sizeof(names) < 1)
     return 0;
   name = names[0];
-  if (name == "ÁèĞé×Ó")
+  if (name == "å‡Œè™šå­")
     return 1;
   return 0;
 }
 int give_good(object who)
 {
   object me = this_object();
-  message_vision ("$N½Ó¹ıÅÌ×Ó£¬¶Ô$nÁ¬ÉùµÀĞ»¡£\n",me,who);
-  message_vision("$N½«ÏÉµ¤½ÀËéÁËÑÊµ½¶ÇÖĞ£¬Á³É«Í»È»×ªÂÌ£¬Ò»ÏÂµøµ¹ÔÚµØ£¡\n", me);
-  message_vision("¹ıÁËÒ»Õó£¬$NÍ·ÉÏÃ°³öµ­µ­µÄ×ÏÆø£¬ÓÖÉñ²ÉŞÈŞÈµÄÕ¾ÁËÆğÀ´¡£\n", me);
-  tell_object (who,"ºÚººĞ¦µÀ£ºÒÔºóÓĞÕâµÈºÃ»õ£¬»¹Çë¹ØÕÕ°¡£¬ºÇºÇ¡£\n");
+  message_vision ("$Næ¥è¿‡ç›˜å­ï¼Œå¯¹$nè¿å£°é“è°¢ã€‚\n",me,who);
+  message_vision("$Nå°†ä»™ä¸¹åš¼ç¢äº†å’½åˆ°è‚šä¸­ï¼Œè„¸è‰²çªç„¶è½¬ç»¿ï¼Œä¸€ä¸‹è·Œå€’åœ¨åœ°ï¼\n", me);
+  message_vision("è¿‡äº†ä¸€é˜µï¼Œ$Nå¤´ä¸Šå†’å‡ºæ·¡æ·¡çš„ç´«æ°”ï¼Œåˆç¥é‡‡å¥•å¥•çš„ç«™äº†èµ·æ¥ã€‚\n", me);
+  tell_object (who,"é»‘æ±‰ç¬‘é“ï¼šä»¥åæœ‰è¿™ç­‰å¥½è´§ï¼Œè¿˜è¯·å…³ç…§å•Šï¼Œå‘µå‘µã€‚\n");
   return 1;
 }
 int give_bad(object who)
 {
   object me = this_object();
-  message_vision ("$N½Ó¹ıÅÌ×Ó£¬ºüÒÉµØ¿´×Å$n¡£\n",me,who);
-  message_vision("$NÂıÂı½«ÏÉµ¤´ÕÔÚ×ì±ß£¬Éì³öÉàÍ·ÌíÁËÌí£¬Á³É«Í»È»×ª×Ï£¬¡°Å¾¡±µØ°Ñ¸öÏÉµ¤Äó¸ö·ÛËé£¡\n", me);
-  tell_object (who,"ºÚººÁ³É«Ò»³ÁµÀ£ººß£¬ÕâÒ©Íè¿ÖÅÂÓĞ¼Ù°É£¡\n");
+  message_vision ("$Næ¥è¿‡ç›˜å­ï¼Œç‹ç–‘åœ°çœ‹ç€$nã€‚\n",me,who);
+  message_vision("$Næ…¢æ…¢å°†ä»™ä¸¹å‡‘åœ¨å˜´è¾¹ï¼Œä¼¸å‡ºèˆŒå¤´æ·»äº†æ·»ï¼Œè„¸è‰²çªç„¶è½¬ç´«ï¼Œâ€œå•ªâ€åœ°æŠŠä¸ªä»™ä¸¹æä¸ªç²‰ç¢ï¼\n", me);
+  tell_object (who,"é»‘æ±‰è„¸è‰²ä¸€æ²‰é“ï¼šå“¼ï¼Œè¿™è¯ä¸¸ææ€•æœ‰å‡å§ï¼\n");
   who->set_temp("obstacle/guanyin_ask","xiandan");
   call_out("autokill",1,this_player(),this_object());
   return 1;
 }
 void autokill (object me, object who)
 {
-  message_vision ("$nËµ°Õ£¬ÃæÂ¶Ğ×¹â£¬ÆËÏò$N£¡\n",me,who);
+  message_vision ("$nè¯´ç½¢ï¼Œé¢éœ²å‡¶å…‰ï¼Œæ‰‘å‘$Nï¼\n",me,who);
   me->kill_ob(who);
   who->kill_ob(me);
 }
@@ -142,10 +142,10 @@ void die ()
     ob->set_temp("obstacle/guanyin_heihan",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("\nÍ»È»¹ÛÒôÆĞÈøº°µÀ£ºÊÖÏÂÁôÇé¡£\n",me);
-  message_vision ("\n¹ÛÒôÆĞÈøÄÃ³ö½ô¹¿ÖäÌ×Ïò$NÍ·ÉÏ¡£\n",me);
-  message_vision ("\n$Nµ¹ÔÚµØÉÏÏÖ³öÔ­ĞÎ£ºÔ­À´ÊÇÒ»Ö»ºÚĞÜ¹Ö¡£\n",me);
-  message_vision ("\n¹ÛÒôÆĞÈøµÀ£º´Ë¹Öµ¹ÊÇÓĞĞ©»Û¸ù£¬ÎÒÊÕÁËÈ¥£¬×ÔÓĞÓÃ´¦£¬ÄãµÈ¼ÌĞøÎ÷È¥°É¡£\n",me);
+  message_vision ("\nçªç„¶è§‚éŸ³è©è¨å–Šé“ï¼šæ‰‹ä¸‹ç•™æƒ…ã€‚\n",me);
+  message_vision ("\nè§‚éŸ³è©è¨æ‹¿å‡ºç´§ç®å’’å¥—å‘$Nå¤´ä¸Šã€‚\n",me);
+  message_vision ("\n$Nå€’åœ¨åœ°ä¸Šç°å‡ºåŸå½¢ï¼šåŸæ¥æ˜¯ä¸€åªé»‘ç†Šæ€ªã€‚\n",me);
+  message_vision ("\nè§‚éŸ³è©è¨é“ï¼šæ­¤æ€ªå€’æ˜¯æœ‰äº›æ…§æ ¹ï¼Œæˆ‘æ”¶äº†å»ï¼Œè‡ªæœ‰ç”¨å¤„ï¼Œä½ ç­‰ç»§ç»­è¥¿å»å§ã€‚\n",me);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",3,me);

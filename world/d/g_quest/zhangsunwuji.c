@@ -6,14 +6,14 @@ inherit NPC;
 
 void create()
 {
-	set_name("长孙无忌", ({"zhangsun wuji", "wuji"}));
-	set("title", "户部尚书");
+	set_name("闀垮瓩鏃犲繉", ({"zhangsun wuji", "wuji"}));
+	set("title", "鎴烽儴灏氫功");
 	set("age", 50);
 	set("per", 28);
 
 	set("quest_type", "captor");
         set("inquiry", ([
-		"公文" : (: give_quest :),
+		"鍏枃" : (: give_quest :),
 		"gongwen" : (: give_quest :),
 	]));	
 

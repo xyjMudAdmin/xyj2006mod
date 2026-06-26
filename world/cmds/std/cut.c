@@ -18,49 +18,49 @@ int main(object me, string arg)
         int i,count;
         int value2;
         if( environment(me)->query("no_fight") )
-                return notify_fail("ÕâÀï²»×¼Â¶³ö±øÆ÷¡£\n");
+                return notify_fail("è¿™é‡Œä¸å‡†éœ²å‡ºå…µå™¨ã€‚\n");
 
         if( !arg )
-                return notify_fail("ÄãÏëÒªË­µÄÍ·Â­£¿\n");
+                return notify_fail("ä½ æƒ³è¦è°çš„å¤´é¢…ï¼Ÿ\n");
 
         if(!obj)
                 obj = present(arg, environment(me));
 
         if(!obj )
-                return notify_fail("ÕâÀïÃ»ÓĞÕâ¸öËÀÈË¡£\n");
+                return notify_fail("è¿™é‡Œæ²¡æœ‰è¿™ä¸ªæ­»äººã€‚\n");
 
         if(!obj->is_corpse() )
-                return notify_fail("Äã±ØĞëÏÈÉ±ÁËÕâ¸öÈË¡£\n");
+                return notify_fail("ä½ å¿…é¡»å…ˆæ€äº†è¿™ä¸ªäººã€‚\n");
 
-        if(obj->query("name")=="¸¯ÀÃµÄÊ¬Ìå"
-                 || obj->query("name")=="¸¯ÀÃµÄÎŞÍ·Ê¬Ìå"
-                 || obj->query("name")=="¸¯ÀÃµÄÎŞÍ·Å®Ê¬"
-                 || obj->query("name")=="¸¯ÀÃµÄÎŞÍ·ÄĞÊ¬"
+        if(obj->query("name")=="è…çƒ‚çš„å°¸ä½“"
+                 || obj->query("name")=="è…çƒ‚çš„æ— å¤´å°¸ä½“"
+                 || obj->query("name")=="è…çƒ‚çš„æ— å¤´å¥³å°¸"
+                 || obj->query("name")=="è…çƒ‚çš„æ— å¤´ç”·å°¸"
                  )
-                return notify_fail("ÄÇÒÑÊÇ¸¯ÀÃµÄÊ¬ÌåÁË¡£\n");
+                return notify_fail("é‚£å·²æ˜¯è…çƒ‚çš„å°¸ä½“äº†ã€‚\n");
 
-        if(obj->query("name")=="ÎŞÍ·µÄÊ¬Ìå"
-                 || obj->query("name")=="ÎŞÍ·µÄÄĞÊ¬"
-                 || obj->query("name")=="ÎŞÍ·µÄÅ®Ê¬"
+        if(obj->query("name")=="æ— å¤´çš„å°¸ä½“"
+                 || obj->query("name")=="æ— å¤´çš„ç”·å°¸"
+                 || obj->query("name")=="æ— å¤´çš„å¥³å°¸"
                  )
-                return notify_fail("ÄÇÊÇ²»ÊÇÍêÕûµÄÊ¬Ìå¡£\n");
+                return notify_fail("é‚£æ˜¯ä¸æ˜¯å®Œæ•´çš„å°¸ä½“ã€‚\n");
 
         if(arg!="corpse" )
-                return notify_fail("ÄÇÊÇ²»ÊÇÍêÕûµÄÊ¬Ìå¡£\n");
+                return notify_fail("é‚£æ˜¯ä¸æ˜¯å®Œæ•´çš„å°¸ä½“ã€‚\n");
 
         if(obj==me)
-                return notify_fail("ÄãÏë×ÔØØ£¿\n");
+                return notify_fail("ä½ æƒ³è‡ªåˆï¼Ÿ\n");
 
         if(!wield1=me->query_temp("weapon"))
-                return notify_fail("ÄãÓ¦¸ÃÏÈÓĞÎäÆ÷¡£\n");
+                return notify_fail("ä½ åº”è¯¥å…ˆæœ‰æ­¦å™¨ã€‚\n");
 
         if(((string)wield1->query("skill_type")!="sword"
              && ((string)wield1->query("skill_type")!="blade")))
-                return notify_fail("ÄãÓ¦¸ÃÕÒ°Ñ½££¬»òÊÇµ¶Ê²Ã´µÄ¡£\n");
+                return notify_fail("ä½ åº”è¯¥æ‰¾æŠŠå‰‘ï¼Œæˆ–æ˜¯åˆ€ä»€ä¹ˆçš„ã€‚\n");
 
-        message_vision("\n$NàêµØÒ»ÏÂ£¬°Ñ$nµÄÍ·¿³ÁËÏÂÀ´¡£\n"
+        message_vision("\n$Nåš“åœ°ä¸€ä¸‹ï¼ŒæŠŠ$nçš„å¤´ç äº†ä¸‹æ¥ã€‚\n"
 
-                        +HIR+"ÏÊÑª½¦ÁË$PÒ»Éí¡£\n"+NOR, me, obj);
+                        +HIR+"é²œè¡€æº…äº†$Pä¸€èº«ã€‚\n"+NOR, me, obj);
                 me->add("bellicosity", 5);
 //add by yudian
                  obj->set("killer", me->query("id"));
@@ -70,27 +70,27 @@ int main(object me, string arg)
                         && inv[i]->query("armor_type")=="cloth"
                           && !(int)inv[i]->query("blood_onit")) {
                                 inv[i]->set("blood_onit",1);
-                                inv[i]->set("name",HIR"Õ³ÂúÏÊÑªµÄ"NOR+inv[i]->query("name"));
+                                inv[i]->set("name",HIR"ç²˜æ»¡é²œè¡€çš„"NOR+inv[i]->query("name"));
                                 continue;
                         }
         }
 
         if( objectp(corpse = CHAR_D->make_wutoucorpse(obj)) )
         {
-                message_vision("Ö»¿´¼ûÏÊÑª»¹ÔÚ²»¶ÏµØ´Ó"+corpse->query("name")+
-                        "µÄ¶Ï²±Á÷ÁË³öÀ´¡£\n",me);
+                message_vision("åªçœ‹è§é²œè¡€è¿˜åœ¨ä¸æ–­åœ°ä»"+corpse->query("name")+
+                        "çš„æ–­è„–æµäº†å‡ºæ¥ã€‚\n",me);
                 corpse->move(environment(me));
         
         }
         else
-                write("²»ÄÜ´´½¨ÎŞÍ·Ê¬Ìå£¬Çë¸æËßÎ×Ê¦¡£\n");
+                write("ä¸èƒ½åˆ›å»ºæ— å¤´å°¸ä½“ï¼Œè¯·å‘Šè¯‰å·«å¸ˆã€‚\n");
         if( objectp(toulu = CHAR_D->make_toulu(obj) ))
 { if (obj->query("killer")) 
    toulu->set("killer",obj->query("killer"));
                 toulu->move(me);
 }
         else
-                write("²»ÄÜ´´½¨Í·Â­£¬Çë¸æËßÎ×Ê¦¡£\n");
+                write("ä¸èƒ½åˆ›å»ºå¤´é¢…ï¼Œè¯·å‘Šè¯‰å·«å¸ˆã€‚\n");
                 destruct(obj);
                 return 1;
 
@@ -99,9 +99,9 @@ int main(object me, string arg)
 int help(object me)
 {
   write(@HELP
-Ö¸Áî¸ñÊ½ : cut corpse
+æŒ‡ä»¤æ ¼å¼ : cut corpse
 
-¿³ÏÂÄ³¸öËÀÈËµÄÍ·Â­¡£
+ç ä¸‹æŸä¸ªæ­»äººçš„å¤´é¢…ã€‚
 HELP
     );
     return 1;

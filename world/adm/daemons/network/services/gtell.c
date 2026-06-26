@@ -60,9 +60,9 @@ void incoming_request(mapping info)
                 }
                 if( reply=TELL_CMD->remote_tell( info["CNAME"], info["WIZFROM"], info["NAME"],
                         info["WIZTO"], info["MSG"]) )
-                        reply = "Äã¸æËß"+reply+"("+capitalize(info["WIZTO"])+"@"+Mud_name()+")£º" + info["MSG"];
+                        reply = "ä½ å‘Šè¯‰"+reply+"("+capitalize(info["WIZTO"])+"@"+Mud_name()+")ï¼š" + info["MSG"];
                 else
-                        reply = "Ã»ÓÐÕâ¸öÈË¡£\n";
+                        reply = "æ²¡æœ‰è¿™ä¸ªäººã€‚\n";
                 (AUX_PATH+"affirmation_a")->send_affirmation_a(info["HOSTADDRESS"],
                         info["PORTUDP"], "Gtell@"+Mud_name(),
                         info["WIZFROM"], reply, "gtell");

@@ -22,22 +22,22 @@ int exert(object me, object target)
 	
 
         if( target != me ) 
-		return notify_fail("ÄãÖ»ÄÜÓÃ½èÁ¦´òÁ¦ÌáÉý×Ô¼ºµÄ·ÀÓùÁ¦¡£\n");
+		return notify_fail("ä½ åªèƒ½ç”¨å€ŸåŠ›æ‰“åŠ›æå‡è‡ªå·±çš„é˜²å¾¡åŠ›ã€‚\n");
 
-        if(time()-(int)me->query_temp("jldl_end") < 10) return notify_fail("ÄãÏÖÔÚÕæÆø²»´¿¡£\n");
+        if(time()-(int)me->query_temp("jldl_end") < 10) return notify_fail("ä½ çŽ°åœ¨çœŸæ°”ä¸çº¯ã€‚\n");
         
         if( (int)me->query("force") < skill*2 )     
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 		
-        if(me->query("family/family_name") != "·½´çÉ½ÈýÐÇ¶´")
-                return notify_fail("[½èÁ¦´òÁ¦]ÊÇ·½´çÉ½ÈýÐÇ¶´²»´«Ö®ÃÜ£¡\n");           
+        if(me->query("family/family_name") != "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž")
+                return notify_fail("[å€ŸåŠ›æ‰“åŠ›]æ˜¯æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´žä¸ä¼ ä¹‹å¯†ï¼\n");           
         
         
         if( me->query_temp("jldl") ) 
 	{remove_effect(me);return 1;}
 
         me->add("force", -skill);
-        message_vision(HIG "$N°ÑÐ¡ÎÞÏà¹¦ÔÚÌåÄÚÔËÐÐÒ»ÖÜ£¬Ö»¾õÄÚÁ¦ÔËÐÐËæÐÄËùÓûÎÞ²»ÈçÒâ£¡\n" NOR, me);
+        message_vision(HIG "$NæŠŠå°æ— ç›¸åŠŸåœ¨ä½“å†…è¿è¡Œä¸€å‘¨ï¼Œåªè§‰å†…åŠ›è¿è¡Œéšå¿ƒæ‰€æ¬²æ— ä¸å¦‚æ„ï¼\n" NOR, me);
         me->set_temp("jldl", 1);
         me->set_temp("jldl_time",skill);
         call_out("check_mapped", 1, me);
@@ -65,7 +65,7 @@ void remove_effect(object me)
         remove_call_out("check_mapped");
         me->delete_temp("jldl");
         me->set_temp("jldl_end", time() );
-	tell_object(me, "ÄãµÄ½èÁ¦´òÁ¦ÔËÐÐÒ»ÖÜÌìÍê±Ï£¬½«ÄÚÁ¦ÊÕ»Øµ¤Ìï¡£\n");
+	tell_object(me, "ä½ çš„å€ŸåŠ›æ‰“åŠ›è¿è¡Œä¸€å‘¨å¤©å®Œæ¯•ï¼Œå°†å†…åŠ›æ”¶å›žä¸¹ç”°ã€‚\n");
 }
 
 
@@ -78,20 +78,20 @@ string jldl_result(object me, object victim, int mod_val, int force_adj,mapping 
  
           if( force_adj > mod_val*3/4 )
 	      	
-	     	return HIG"$nÇáÇáÒ»²¦£¬$NÕÐÊ½ÏòÅÔ±ßÉÔÎ¢ÍáÁËÒ»ÏÂ¡£\n"NOR;
+	     	return HIG"$nè½»è½»ä¸€æ‹¨ï¼Œ$Næ‹›å¼å‘æ—è¾¹ç¨å¾®æ­ªäº†ä¸€ä¸‹ã€‚\n"NOR;
 	     
           
 else{
      	        if (!vweapon=victim->query_temp("weapon")) 
-          	result = HIG"$nÇáÇáÒ»²¦£¬$N¶ÙÊ±¾õµÃÄÚÁ¦Äæ×ª£¬È­Í·Ïò×Å×Ô¼ºµÄÉíÌåÖ±×²¹ýÈ¥£¡\n"NOR;
-          	else result =HIG"$nÇáÇáÒ»²¦£¬$N¶ÙÊ±¾õµÃÄÚÁ¦Äæ×ª£¬"+vweapon->name()+HIG"Ïò×Å×Ô¼ºµÄÉíÌåÖ±×²¹ýÈ¥£¡\n"NOR;
+          	result = HIG"$nè½»è½»ä¸€æ‹¨ï¼Œ$Né¡¿æ—¶è§‰å¾—å†…åŠ›é€†è½¬ï¼Œæ‹³å¤´å‘ç€è‡ªå·±çš„èº«ä½“ç›´æ’žè¿‡åŽ»ï¼\n"NOR;
+          	else result =HIG"$nè½»è½»ä¸€æ‹¨ï¼Œ$Né¡¿æ—¶è§‰å¾—å†…åŠ›é€†è½¬ï¼Œ"+vweapon->name()+HIG"å‘ç€è‡ªå·±çš„èº«ä½“ç›´æ’žè¿‡åŽ»ï¼\n"NOR;
           	
           	me_force = COMBAT_D->skill_power(me, "force", SKILL_USAGE_ATTACK); if( me_force < 1) me_force = 1;
                 v_dodge  = COMBAT_D->skill_power(victim, "dodge", SKILL_USAGE_DEFENSE); if( v_dodge < 1) v_dodge = 1;
                 
                        
        if ( random(me_force) < random(v_dodge) )
-                {result += random(2) ? "$NÒ»¸öÀÁÂ¿´ò¹ö£¬»ÒÍ·ÍÁÁ³µÄ¶ã¿ªÁË¡£\n" : "µ«$NÔçÓÐ×¼±¸£¬½á¹û$nÁ¬±ß¶¼Ã»Õ´ÉÏ¡£\n";
+                {result += random(2) ? "$Nä¸€ä¸ªæ‡’é©´æ‰“æ»šï¼Œç°å¤´åœŸè„¸çš„èº²å¼€äº†ã€‚\n" : "ä½†$Næ—©æœ‰å‡†å¤‡ï¼Œç»“æžœ$nè¿žè¾¹éƒ½æ²¡æ²¾ä¸Šã€‚\n";
           	 return result;
           	}
           	     

@@ -1,4 +1,4 @@
-// �����硤���μǡ��汾��������
+// 神话世界·西游记·版本４．５０
 /* <SecCrypt CPL V3R05> */
  
 inherit NPC;
@@ -6,17 +6,17 @@ string ask_me();
 
 void create()
 {
-          set_name("�������", ({"lao yuanzhu", "yuanzhu"}));
-          set("gender", "����");
-          set("title", "��Ժ��");
-          set("long", "����Ժ�����֡�\n");
+          set_name("金池上人", ({"lao yuanzhu", "yuanzhu"}));
+          set("gender", "男性");
+          set("title", "老院主");
+          set("long", "观音院的主持。\n");
           set("attitude", "heroism");
           set("class", "yaomo");
           set("bellicosity", 800);
           set("per", 18);
           set("age", 270);
           set("str", 25);
-          set("looking", "�������ƣ�һ˫���ۣ��������䣬���ձ�����\n");
+          set("looking", "满面皱纹，一双昏眼，牙齿脱落，腰驼背屈。\n");
           set("combat_exp", 1200000);
           set_skill("unarmed", 175);
           set_skill("dodge", 175);
@@ -38,10 +38,10 @@ void create()
         set("mana", 300);
   set("chat_chance",10);
   set("chat_msg",({
-         "��Ժ�������ֹ���������һ����ϲ������...\n",
+         "老院主嘴里嘀咕道：老衲一生最喜爱袈裟...\n",
   }));
 	set("inquiry", ([
-		"����"     : (: ask_me :),
+		"袈裟"     : (: ask_me :),
 	]) );
    set("mana_factor", 20);
    set_temp("apply/armor", 25);
@@ -55,14 +55,14 @@ string ask_me()
 	if(this_player()->query("obstacle/guanyin")!="done"){
 		this_player()->set_temp("obstacle/guanyin_ask","ok");
 		call_out("autokill",1,this_player(),this_object());
-		return "�ߣ���ôû�����㣿������û�ˣ�Ҫ������һ���������ҽ��Ҳ�������...";
+		return "哼，怎么没烧死你？！袈裟没了，要命倒有一条，老衲我今个也不想活了...";
 	}else{
-		return "�ҿɲ���Ҫ��������ˡ�";
+		return "我可不敢要你的袈裟了。";
 	}	
 }
 void autokill (object me, object who)
 {
-  message_vision ("$n˵�գ���¶�׹⣬����$N��\n",me,who);
+  message_vision ("$n说罢，面露凶光，扑向$N！\n",me,who);
   me->kill_ob(who);
   who->kill_ob(me);
 }
@@ -78,13 +78,13 @@ void unconcious()
   if ((ob) && (ob->query_temp("obstacle/guanyin_ask") == "ok"))
   {
 	ob->set_temp("obstacle/guanyin_yuanzhu",1);
-	message_vision("\n��Ժ��ͻȻת����һͷ��ǽ��ײȥ...\n",me);
-	message_vision("����ֻײ������Ѫ������ɢ���ʺ�����Ⱦ��ɳ��\n" ,me);
-	message_vision("$N��ѽһ��������������\n\n",me);
+	message_vision("\n老院主突然转身，一头朝墙上撞去...\n",me);
+	message_vision("可怜只撞得脑破血流魂魄散，咽喉气断染红沙。\n" ,me);
+	message_vision("$N哎呀一声，气绝身亡。\n\n",me);
   }else{
-	message_vision("$Nһ�������Ե��ڵأ����ˡ�\n\n",me);
+	message_vision("$N一个趔趄，栽倒在地，死了。\n\n",me);
   }
-  message_vision("һ��紵������Ժ����ʬ���ʱ�����ҽ���\n\n",me);
+  message_vision("一阵风吹过，老院主的尸体顿时化作灰烬。\n\n",me);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",1,me);

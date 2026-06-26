@@ -13,20 +13,20 @@ int main(object me, string arg)
         object ob,link_ob;
         string id,password;
         if(!arg||sscanf(arg,"%s %s",id,password)!=2)
-                return notify_fail("ÓÃ·¨:xsuppwd ID ĞÂÉí·İ¼ø±ğÂë\n´Ë²Ù×÷ÈİÒ×Ëğº¦Íæ¼ÒÀûÒæ£¬Äã±ØĞëÏÈµ÷²éÇå³ş£¡\n");
+                return notify_fail("ç”¨æ³•:xsuppwd ID æ–°èº«ä»½é‰´åˆ«ç \næ­¤æ“ä½œå®¹æ˜“æŸå®³ç©å®¶åˆ©ç›Šï¼Œä½ å¿…é¡»å…ˆè°ƒæŸ¥æ¸…æ¥šï¼\n");
         ob=find_player(id);
         if(!ob)
         {
         ob = new(LOGIN_OB);
         ob->set("id",id);
         if( !ob->restore() )
-                return notify_fail("Ã»ÓĞÕâ¸öÍæ¼Ò¡£\n");
+                return notify_fail("æ²¡æœ‰è¿™ä¸ªç©å®¶ã€‚\n");
         else
                 {                                    
            ob->set("super_password",crypt(password,0));
-           tell_object(me, "Íæ¼Ò" + ob->query("id") + "("+ob->query("name")
-                + ")µÄÉí·İ¼ø±ğÂëÒÑ¾­¸ü¸ÄÎª£º"+password+"¡£\n");
-           log_file( "changesuper_password.log", sprintf("%s %s(%s)ĞŞ¸ÄÁË%s(%s)µÄÉí·İ¼ø±ğÂë",
+           tell_object(me, "ç©å®¶" + ob->query("id") + "("+ob->query("name")
+                + ")çš„èº«ä»½é‰´åˆ«ç å·²ç»æ›´æ”¹ä¸ºï¼š"+password+"ã€‚\n");
+           log_file( "changesuper_password.log", sprintf("%s %s(%s)ä¿®æ”¹äº†%s(%s)çš„èº«ä»½é‰´åˆ«ç ",
                 ctime(time()), me->query("name"), me->query("id"),
                 ob->query("name"), ob->query("id")));
            ob->save();
@@ -38,18 +38,18 @@ int main(object me, string arg)
         if(link_ob)
         {
                 link_ob->set("super_password",crypt(password,0));
- log_file( "changesuper_password.log", sprintf("%s %s(%s)ĞŞ¸ÄÁË%s(%s)µÄÉí·İ¼ø±ğÂë¡£",
+ log_file( "changesuper_password.log", sprintf("%s %s(%s)ä¿®æ”¹äº†%s(%s)çš„èº«ä»½é‰´åˆ«ç ã€‚",
                ctime(time()), me->query("name"), me->query("id"),
                 ob->query("name"), ob->query("id")));
 
                 link_ob->save();
-                tell_object(me, "Íæ¼Ò" + ob->query("id") + "("+ob->query("name")
-                        + ")µÄÉí·İ¼ø±ğÂëÒÑ¾­¸ü¸ÄÎª£º"+password+"¡£\n");
-                tell_object(ob,"ÄãµÄÉí·İ¼ø±ğÂë±»ÌìÉñĞŞ¸ÄÁË£¬ÇëÈ¥¸ú "+me->query("id")+" ½»Éæ¡£\n");
+                tell_object(me, "ç©å®¶" + ob->query("id") + "("+ob->query("name")
+                        + ")çš„èº«ä»½é‰´åˆ«ç å·²ç»æ›´æ”¹ä¸ºï¼š"+password+"ã€‚\n");
+                tell_object(ob,"ä½ çš„èº«ä»½é‰´åˆ«ç è¢«å¤©ç¥ä¿®æ”¹äº†ï¼Œè¯·å»è·Ÿ "+me->query("id")+" äº¤æ¶‰ã€‚\n");
                 return 1;
         }
         else
-                return notify_fail("´íÎó¡£ÎŞ·¨½øĞĞĞŞ¸Ä¡£\n");
+                return notify_fail("é”™è¯¯ã€‚æ— æ³•è¿›è¡Œä¿®æ”¹ã€‚\n");
         return 1;
 }
 
@@ -57,9 +57,9 @@ int main(object me, string arg)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : xsuppwd ID ĞÂµÄÉí·İ¼ø±ğÂë
+æŒ‡ä»¤æ ¼å¼ : xsuppwd ID æ–°çš„èº«ä»½é‰´åˆ«ç 
 
-Õâ¸öÖ¸Áî¿ÉÒÔĞŞ¸ÄÍæ¼ÒµÄÉí·İ¼ø±ğÂë£¬Çë½÷É÷Ê¹ÓÃ¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥ä¿®æ”¹ç©å®¶çš„èº«ä»½é‰´åˆ«ç ï¼Œè¯·è°¨æ…ä½¿ç”¨ã€‚
 
 HELP
     );

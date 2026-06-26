@@ -1,22 +1,22 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 void create()
 {
-        set_name("ÎÄÊé", ({"wen shu", "shu"}));
+        set_name("æ–‡ä¹¦", ({"wen shu", "shu"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "¼ÅÃğË¾Ö÷¡¸ÒõÍõ¡¹Òõ³¤ÉúµÄÎÄÊé¡£Èç¹ûÄãÕÒµ½ÏÂÃæ£³Ñù¶«Î÷£º
-                1¡¢Ğå»¨Õë
-                2¡¢µÎÌìËè
-                3¡¢Ëé²¼Í·
-È»ºó¾Í¿ÉÒÔ¶©(ding)³öÒ»±¾¡¶ÑÖÍõÉúËÀ²¾¡·£¬ÕâÊÇÑÖÂŞÍõµÄÒª½ôÎïÊ²¡£
-ÁéÉ½ ½ğ¶¥´óÏÉ³¬¶È³ÉÏÉÖ®ÈËÊ±ºòÒªĞ´Æ¾¾İ¡£\n");
-                set("unit", "¼ş");
-               set("owner_name","Òõ³¤Éú");
+                set("long", "å¯‚ç­å¸ä¸»ã€Œé˜´ç‹ã€é˜´é•¿ç”Ÿçš„æ–‡ä¹¦ã€‚å¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼“æ ·ä¸œè¥¿ï¼š
+                1ã€ç»£èŠ±é’ˆ
+                2ã€æ»´å¤©é«“
+                3ã€ç¢å¸ƒå¤´
+ç„¶åå°±å¯ä»¥è®¢(ding)å‡ºä¸€æœ¬ã€Šé˜ç‹ç”Ÿæ­»ç°¿ã€‹ï¼Œè¿™æ˜¯é˜ç½—ç‹çš„è¦ç´§ç‰©ä»€ã€‚
+çµå±± é‡‘é¡¶å¤§ä»™è¶…åº¦æˆä»™ä¹‹äººæ—¶å€™è¦å†™å‡­æ®ã€‚\n");
+                set("unit", "ä»¶");
+               set("owner_name","é˜´é•¿ç”Ÿ");
                set("owner_id","yin changsheng");
         }
 }
@@ -37,9 +37,9 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == "Ğå»¨Õë") {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == "µÎÌìËè") {jiding = 1; jiding1 = inv[i];}
-                        if(inv[i]->query("name") == "Ëé²¼Í·") {dusi = 1; dusi1 = inv[i];}
+                        if(inv[i]->query("name") == "ç»£èŠ±é’ˆ") {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == "æ»´å¤©é«“") {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "ç¢å¸ƒå¤´") {dusi = 1; dusi1 = inv[i];}
                         
                         
                         }
@@ -51,13 +51,13 @@ if( geng && jiding && dusi)
         
         shengsibu = new("/d/city/obj/shengsibu");
         shengsibu->move(me);
-message_vision("$NÄéÆğĞå»¨Õë£¬Ï¸ĞÄµØĞŞ²¹ºÃÁË¡¶ÑÖÍõÉúËÀ²¾¡·£¡\n",this_player());
+message_vision("$Næ‹ˆèµ·ç»£èŠ±é’ˆï¼Œç»†å¿ƒåœ°ä¿®è¡¥å¥½äº†ã€Šé˜ç‹ç”Ÿæ­»ç°¿ã€‹ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$NÅª²»Çå³şÕâĞ©¶«Î÷ÓĞÊ²Ã´ÓÃÍ¾£®\n",this_player());
+message_vision("$Nå¼„ä¸æ¸…æ¥šè¿™äº›ä¸œè¥¿æœ‰ä»€ä¹ˆç”¨é€”ï¼\n",this_player());
 
 return 1;
 }

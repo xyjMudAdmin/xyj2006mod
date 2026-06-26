@@ -1,4 +1,4 @@
-// fake-tao.c â¨ºïÌÒ¸É
+// fake-tao.c çŒ•çŒ´æ¡ƒå¹²
 
 #include <ansi.h>
 
@@ -10,10 +10,10 @@ object me = this_object();
   object who = this_player();
   object where = environment();
   if (!wizardp(this_player())) {
-set("no_get","ÄãÊÖÀïÒ»ËÉ"+this_object()->query("name")+"´ÓÖ¸¼ä»¬Âä£¡\n");
-    set("no_give","ÕâÃ´Õä¹óµÄÒ©£¬ÄÄÄÜËæ±ã¸øÈË£¿\n");
-    set("no_drop","ÕâÃ´±¦¹óµÄÒ©£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
-    set("no_sell","·²ÈËÄÄÀïÖªµÀ"+this_object()->query("name")+"µÄ¼ÛÖµ£¿»¹ÊÇ×Ô¼ºÁô×Å°É¡£\n");
+set("no_get","ä½ æ‰‹é‡Œä¸€æ¾"+this_object()->query("name")+"ä»æŒ‡é—´æ»‘è½ï¼\n");
+    set("no_give","è¿™ä¹ˆçè´µçš„è¯ï¼Œå“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
+    set("no_drop","è¿™ä¹ˆå®è´µçš„è¯ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
+    set("no_sell","å‡¡äººå“ªé‡ŒçŸ¥é“"+this_object()->query("name")+"çš„ä»·å€¼ï¼Ÿè¿˜æ˜¯è‡ªå·±ç•™ç€å§ã€‚\n");
  if (! me->query("my_owner") &&
        interactive (who))
     me->set("my_owner",who->query("id"));
@@ -38,22 +38,22 @@ call_out("destroy_me",120,where,me);
 }
 void destruct_me(object where, object me)
 {
-  message_vision("Ç§Ãæ¹Ö¹í¹íËîËîµØÄÃÆğ$nÈö½Å¾ÍÅÜ,¿ì×·!\n",where,me);
+  message_vision("åƒé¢æ€ªé¬¼é¬¼ç¥Ÿç¥Ÿåœ°æ‹¿èµ·$næ’’è„šå°±è·‘,å¿«è¿½!\n",where,me);
   destruct (me);
 }
 
 void create()
 {
-  set_name(YEL"ÆÕÍ¨Ò©²Ä"NOR, ({"putong yaocai","yaocai"}));
+  set_name(YEL"æ™®é€šè¯æ"NOR, ({"putong yaocai","yaocai"}));
   set_weight(20);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "Öê");
-    set("long", "Ò»ÖêÆÕÍ¨Ò©²Ä£¬Èç¹ûÁ¶³Éµ¤Ò©ÓĞÇ¿Éí½¡ÌåÑÓÄêÒæÊÙµÄ¹¦Ğ§¡£\n");
-    set("canoe",1); // Éí·İ¼ø¶¨,·ÀÖ¹¼ÙÒ©²Ä
+    set("unit", "æ ª");
+    set("long", "ä¸€æ ªæ™®é€šè¯æï¼Œå¦‚æœç‚¼æˆä¸¹è¯æœ‰å¼ºèº«å¥ä½“å»¶å¹´ç›Šå¯¿çš„åŠŸæ•ˆã€‚\n");
+    set("canoe",1); // èº«ä»½é‰´å®š,é˜²æ­¢å‡è¯æ
     set("value", 0);
-	set("drug_type", "²¹Æ·");
+	set("drug_type", "è¡¥å“");
   }
   
   setup();

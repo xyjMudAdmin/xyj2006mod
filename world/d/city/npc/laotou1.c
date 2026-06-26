@@ -3,11 +3,11 @@ inherit NPC;
 void create()
 {
   string dir;
-  set_name("Îä¹Ý¿´ÃÅÀÏÍ·", ({"lao tou", "laotou", "lao", "tou"}) );
-  set("gender", "ÄÐÐÔ" );
+  set_name("æ­¦é¦†çœ‹é—¨è€å¤´", ({"lao tou", "laotou", "lao", "tou"}) );
+  set("gender", "ç”·æ€§" );
   set("age", 22+random(10));
   set("per", 14);
-  set("long","Ò»¸öÎä¹ÝµÄ¿´ÃÅÀÏÍ·¡£\n");
+  set("long","ä¸€ä¸ªæ­¦é¦†çš„çœ‹é—¨è€å¤´ã€‚\n");
 
   set_temp("apply/attack", 30);
   set_temp("apply/defense", 30);
@@ -45,12 +45,12 @@ int accept_object (object who, object ob)
   if ((! ob) ||
        ob->value() < 6000) 
   {
-    message_vision ("$N°×ÁËÄãÒ»ÑÛ£º½øÃÅ·ÑÉÙÁËµã£¬ÎÒÀÏÍ·ÏÂ°ë±²×ÓÔõÃ´»î°¡£¿£¿£¿\n", me);
+    message_vision ("$Nç™½äº†ä½ ä¸€çœ¼ï¼šè¿›é—¨è´¹å°‘äº†ç‚¹ï¼Œæˆ‘è€å¤´ä¸‹åŠè¾ˆå­æ€Žä¹ˆæ´»å•Šï¼Ÿï¼Ÿï¼Ÿ\n", me);
     return 1;
   }  
   who->set_temp("has_paid", 2);
   me->remove_all_killer();
-  message_vision ("$N¸ÏÃ¦¸øÄãÈÃÁËÌõÂ·£¬Ö¸ÁËÖ¸ÀïÃæ£¬ËµµÀ£º¡°¿ì½ø¿ì³öà¸£¡ÉÏÍ·ÖªµÀ¿É²»µÃÁË¡±¡£\n",me);
+  message_vision ("$Nèµ¶å¿™ç»™ä½ è®©äº†æ¡è·¯ï¼ŒæŒ‡äº†æŒ‡é‡Œé¢ï¼Œè¯´é“ï¼šâ€œå¿«è¿›å¿«å‡ºå–”ï¼ä¸Šå¤´çŸ¥é“å¯ä¸å¾—äº†â€ã€‚\n",me);
   return 1;
 }
 
@@ -65,16 +65,16 @@ void asking(object who)
     return;
 
   if ((who && who->query_temp("has_paid") <= 0) 
-	&& (string)who->query("family/family_name")!="Îå×¯¹Û1" )
+	&& (string)who->query("family/family_name")!="äº”åº„è§‚1" )
   {
-    message_vision ("$N×ßÁË¹ýÀ´£¬¶Ô$nÉìÊÖÒ»À¹£¬ÉÏÍ·ÓÐÍ¨Öª£¬ÔÝ²»ÄÜ½ø!\n",me,who);
+    message_vision ("$Nèµ°äº†è¿‡æ¥ï¼Œå¯¹$nä¼¸æ‰‹ä¸€æ‹¦ï¼Œä¸Šå¤´æœ‰é€šçŸ¥ï¼Œæš‚ä¸èƒ½è¿›!\n",me,who);
     remove_call_out ("warning1");
       call_out("warning1", 5+random(5), who);
         call_out("killing", 25+random(5), who);
   }
   else
   { 
-    message_vision ("$N¶Ô$nµãÁËµãÍ·£¬ºÃ°É¡£\n",me,who);
+    message_vision ("$Nå¯¹$nç‚¹äº†ç‚¹å¤´ï¼Œå¥½å§ã€‚\n",me,who);
     me->remove_all_killer();
   }
 }
@@ -89,7 +89,7 @@ void warning1(object who)
       living(me) &&
       who->query_temp("has_paid") <= 0)
   {
-    message_vision ("$N²»ÄÍ·³µÄËµµÀ£º±ðÔÚÕâÀïÏ¹¹ä£¬¿ì×ß¡¢¿ì×ß¡£\n",me,who);
+    message_vision ("$Nä¸è€çƒ¦çš„è¯´é“ï¼šåˆ«åœ¨è¿™é‡ŒçžŽé€›ï¼Œå¿«èµ°ã€å¿«èµ°ã€‚\n",me,who);
   }
 }
 

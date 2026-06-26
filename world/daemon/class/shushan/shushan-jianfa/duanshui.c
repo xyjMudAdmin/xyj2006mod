@@ -17,29 +17,29 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸¶ÏË®ÎÞºÛ¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œæ–­æ°´æ— ç—•ã€ï¼Ÿ\n");
 
         if(!me->is_fighting())
-                return notify_fail("¡¸¶ÏË®ÎÞºÛ¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
-        if(me->query("family/family_name")!="ÊñÉ½½£ÅÉ")
-                return notify_fail("²»ÊÇÊñÉ½µÄ²»ÄÜÓÃ¡¸¶ÏË®ÎÞºÛ¡¹£¡\n");
+                return notify_fail("ã€Œæ–­æ°´æ— ç—•ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
+        if(me->query("family/family_name")!="èœ€å±±å‰‘æ´¾")
+                return notify_fail("ä¸æ˜¯èœ€å±±çš„ä¸èƒ½ç”¨ã€Œæ–­æ°´æ— ç—•ã€ï¼\n");
                 if(me->query("shushan/duanshui_master")!=1)
-                return notify_fail("Äã»¹Ã»Áì»á¡¸¶ÏË®ÎÞºÛ¡¹£¡\n");
+                return notify_fail("ä½ è¿˜æ²¡é¢†ä¼šã€Œæ–­æ°´æ— ç—•ã€ï¼\n");
 
         if((int)me->query("max_force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
    if((int)me->query("force") < 500 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") < 300 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("shushan-jianfa", 1) < 100)
-                return notify_fail("ÄãµÄÊñÉ½½£·¨ÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„èœ€å±±å‰‘æ³•ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
 
 
-        msg = CYN"\n$NÊÖÍó»Î¶¯Èç¼²·ç£¬ÒÔ¿³¶ÏÈýÇ§³ß·ÉÁ÷µÄËÙ¶È£¬Ö±±Æ$n£¡\n"NOR;
+        msg = CYN"\n$Næ‰‹è…•æ™ƒåŠ¨å¦‚ç–¾é£Žï¼Œä»¥ç æ–­ä¸‰åƒå°ºé£žæµçš„é€Ÿåº¦ï¼Œç›´é€¼$nï¼\n"NOR;
         ap = me->query_skill("sword");
         ap = ap*ap*ap / 20;
         dp = target->query("combat_exp"); 
@@ -51,11 +51,11 @@ int perform(object me, object target)
                 target->receive_damage("kee",damage);
                 target->receive_wound("kee",damage/3);
 target->start_busy(random(1)+1);
-                msg += CYN"½á¹û$n±»$NµÄ¡¸¶ÏË®ÎÞºÛ¡¹À¹Ñü¶ø¹ý£¡\n"NOR;
+                msg += CYN"ç»“æžœ$nè¢«$Nçš„ã€Œæ–­æ°´æ— ç—•ã€æ‹¦è…°è€Œè¿‡ï¼\n"NOR;
         }
         
         else 
-                msg += "µ«ÊÇ±»$n¶ã¿ªÁË¡£\n"NOR;
+                msg += "ä½†æ˜¯è¢«$nèº²å¼€äº†ã€‚\n"NOR;
         message_vision(msg, me, target);
         if( damage > 0 ) COMBAT_D->report_status(target);
    

@@ -7,9 +7,9 @@ inherit NPC;
 
 void create()
 {
-	    set_name("ÓñÇåµÀÈË",({"yuqing"}));
-		set("title", HIW"ÓñÇåµÀÈË"NOR);
-//        set("gender","ÄÐÐÔ");
+	    set_name("çŽ‰æ¸…é“äºº",({"yuqing"}));
+		set("title", HIW"çŽ‰æ¸…é“äºº"NOR);
+//        set("gender","ç”·æ€§");
 //        set("age", 60);
         set("str", 40);
         set("cor", 30);
@@ -48,7 +48,7 @@ void create()
    map_skill("parry", "sanqing-jian");
    set("combat_exp", 1000000);
    set("daoxing", 1000000);
-   create_family("Îå×¯¹Û", 2, "µÜ×Ó");
+   create_family("äº”åº„è§‚", 2, "å¼Ÿå­");
    set("chat_chance_combat", 90);
    set("chat_msg_combat", 
    ({
@@ -109,7 +109,7 @@ void copy_status(object me,object ob)
 void die()
 {
         message("vision",
-                MAG "µ«ÌýÒ»ÉùÖÓÏì£¬ÓñÇå"+ name() + "Éí×ÓÒ»»Î£¬»¯³ÉÒ»¹É×ÏÆø³åÌì¶øÈ¥¡£\n" NOR,environment(),
+                MAG "ä½†å¬ä¸€å£°é’Ÿå“ï¼ŒçŽ‰æ¸…"+ name() + "èº«å­ä¸€æ™ƒï¼ŒåŒ–æˆä¸€è‚¡ç´«æ°”å†²å¤©è€ŒåŽ»ã€‚\n" NOR,environment(),
                 this_object() );
         destruct(this_object());
 }
@@ -137,11 +137,11 @@ void invocation(object who)
 
    me=this_object();
    message("vision",
-     HIW +who->query("name")+"³ªµÀ:
+     HIW +who->query("name")+"å”±é“:
 
-	 ¡ºº¯¹Ø³õ³öÖÁÀ¥ÂØ£¬Ò»Í³»ªÒÄÊôµÀÃÅ£»ÎÒÌå±¾Í¬ÌìµØÀÏ£¬ÐëåôÉ½µ¹ÐÔ»¹´æ¡£¡»
+	 ã€Žå‡½å…³åˆå‡ºè‡³æ˜†ä»‘ï¼Œä¸€ç»ŸåŽå¤·å±žé“é—¨ï¼›æˆ‘ä½“æœ¬åŒå¤©åœ°è€ï¼Œé¡»å¼­å±±å€’æ€§è¿˜å­˜ã€‚ã€
 
-	 Ö»ÌýµÃÕýÄÏÉÏÒ»ÉùÖÓÏì£¬¶ÙÊ±ÑÛÇ°³öÏÖÒ»Î»"+who->query("name")+"£¡\n" NOR,
+	 åªå¬å¾—æ­£å—ä¸Šä¸€å£°é’Ÿå“ï¼Œé¡¿æ—¶çœ¼å‰å‡ºçŽ°ä¸€ä½"+who->query("name")+"ï¼\n" NOR,
      environment(),this_object());
    copy_status(me,who);
    enemy=who->query_enemy();

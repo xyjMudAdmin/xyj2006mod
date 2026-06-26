@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-    set_name("Î¶ÏÉÈÏÖ¤", ({ "weixian" }) );
+    set_name("å‘³ä»™è®¤è¯", ({ "weixian" }) );
     set_weight(1);
     if( clonep() )
             set_default_object(__FILE__);
     else {
-            set("unit", "±¾");
+            set("unit", "æœ¬");
             set("material", "cloth");
-            set("long", "ÕâÊÇ³¯Í¢Óù´ÍµÄÒ»±¾Ãñ¼ä³ø×Ó×î¸ßÈÙÓşÖ¤Êé\n");
-            set("owner_name", "Íò¿Ú¸£");
+            set("long", "è¿™æ˜¯æœå»·å¾¡èµçš„ä¸€æœ¬æ°‘é—´å¨å­æœ€é«˜è£èª‰è¯ä¹¦\n");
+            set("owner_name", "ä¸‡å£ç¦");
           set("owner_id", "wan koufu");
           }
 

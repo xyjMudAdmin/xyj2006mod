@@ -1,4 +1,4 @@
-// jiudai.c  ¾Æ´ü
+// jiudai.c  é…’è¢‹
 
 inherit ITEM;
 inherit F_LIQUID;
@@ -12,13 +12,13 @@ add_action("do_eat", "eat");
 }
 void create()
 {
-set_name("ĞĞ¾üµ¤", ({"dan"}));
+set_name("è¡Œå†›ä¸¹", ({"dan"}));
 set_weight(10);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-  set("long", "ĞĞ¾ü£¬³¤Í¾Õ÷Õ½Ö®±Ø±¸Á¼Ò©¡£\n");
-set("unit", "¿Å");
+  set("long", "è¡Œå†›ï¼Œé•¿é€”å¾æˆ˜ä¹‹å¿…å¤‡è‰¯è¯ã€‚\n");
+set("unit", "é¢—");
  set("value", 10000);
 	}
 }
@@ -32,7 +32,7 @@ me->set("mana", (int)me->query("max_mana")*2);
 me->set("force", (int)me->query("max_force")*2);
   me->set("food", (int)me->max_food_capacity());
   me->set("water", (int)me->max_water_capacity());
-message_vision("$N³ÔÏÂÁËÒ»Á£ĞĞ¾üµ¤£¡\n", me);
+message_vision("$Nåƒä¸‹äº†ä¸€ç²’è¡Œå†›ä¸¹ï¼\n", me);
   destruct(this_object());
   return 1;
 }

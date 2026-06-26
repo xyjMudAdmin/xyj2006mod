@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑýÉñÖ®Õù £±¡££°
+//  å¦–ç¥žä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/npc/dahan.c
  
@@ -10,14 +10,14 @@ string ask_jiasha();
 
 void create()
 {
-   set_name("ºÚÐÜ¹Ö", ({ "hei xiong", "bear", "monster" }));
-   set("long", "É½¼äÒ°ÊÞ£¬²»Öª´ÓÄÄÀïÑ§µ½Ò»ÉíºÃ±¾Áì¡£");
-   set("gender", "ÄÐÐÔ");
+   set_name("é»‘ç†Šæ€ª", ({ "hei xiong", "bear", "monster" }));
+   set("long", "å±±é—´é‡Žå…½ï¼Œä¸çŸ¥ä»Žå“ªé‡Œå­¦åˆ°ä¸€èº«å¥½æœ¬é¢†ã€‚");
+   set("gender", "ç”·æ€§");
    set("age", 30);
    set("attitude", "heroism");
    set("per", 9);
-   set("rank_info/self", "ºÚÐÜ");
-   set("rank_info/rude", "ÐÜ¹Ö");
+   set("rank_info/self", "é»‘ç†Š");
+   set("rank_info/rude", "ç†Šæ€ª");
    set("max_kee", 2000);
    set("max_sen", 2000);
    set("force", 1000);
@@ -55,7 +55,7 @@ void create()
      (: perform_action, "spear.lun" :),
    }) );
    set("inquiry",([
-        "ôÂôÄ": (: ask_jiasha :),
+        "è¢ˆè£Ÿ": (: ask_jiasha :),
         "jiasha":  (: ask_jiasha :),
         ]));
 
@@ -84,9 +84,9 @@ void move_to_cave (object me)
   object where = environment(me);
   object room = load_object("/d/qujing/heifeng/cave");
   if (! where ||
-    where->query("short") == "ÕýÌ¨")
+    where->query("short") == "æ­£å°")
     return;
-  message_vision ("\n$N»¯×÷Ò»Õó·çÏûÊ§ÁË£¡\n",me);
+  message_vision ("\n$NåŒ–ä½œä¸€é˜µé£Žæ¶ˆå¤±äº†ï¼\n",me);
   me->move(room);
 }
 
@@ -98,18 +98,18 @@ string ask_jiasha()
         if( ob->query("obstacle/hf") )
         {
         command("shake");
-        return("ÕâÓÖºÎ´ÓËµÆð¡£\n");
+        return("è¿™åˆä½•ä»Žè¯´èµ·ã€‚\n");
         }
 
        if (! ob->query_temp("apply/name") ||
-          ob->query_temp("apply/name")[0] != "½ð³Ø³¤ÀÏ")
+          ob->query_temp("apply/name")[0] != "é‡‘æ± é•¿è€")
         {
         kill_ob(ob);
-        return("ÄãÊÇÄÄ¸öÄñÈË£¬¸ÒÀ´²Î¼Ó±¾´óÏÉµÄ·ðÒÂ»á¡£");
+        return("ä½ æ˜¯å“ªä¸ªé¸Ÿäººï¼Œæ•¢æ¥å‚åŠ æœ¬å¤§ä»™çš„ä½›è¡£ä¼šã€‚");
         }
 
         command("hehe");
-        return("ÇëÉÔµÈ¡£");
+        return("è¯·ç¨ç­‰ã€‚");
 
 }
 
@@ -127,7 +127,7 @@ void die ()
     ob->set_temp("obstacle/heixiong_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision(HIR"Ö»¼û$NË¤µ¹ÔÚµØ£¬ÏÖÁË±¾ÐÎ¡£Ô­À´ÊÇÖ»ºÚÐÜ£¡\n"NOR,me);
+  message_vision(HIR"åªè§$Næ‘”å€’åœ¨åœ°ï¼ŒçŽ°äº†æœ¬å½¢ã€‚åŽŸæ¥æ˜¯åªé»‘ç†Šï¼\n"NOR,me);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",3,me);

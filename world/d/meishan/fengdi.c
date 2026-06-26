@@ -1,4 +1,4 @@
-//  ÑıÉñÖ®Õù  £±¡££°
+//  å¦–ç¥ä¹‹äº‰  ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.04.09
 //  .... 
 
@@ -6,11 +6,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "¹Èµ×");
+  set ("short", "è°·åº•");
   set ("long", @LONG
 
-ÕıÉÏ·½¾ÍÊÇ·É·ï·å£¬ÄãÒ²²»Çå³ş×Ô¼ºÊÇÔõÃ´»áµ½Õâ¸öµØ·½µÄ¡£ÅÔ±ß
-µÄµØÉÏºÃÏóÂñ²Ø×ÅĞ©Ê²Ã´¶«Î÷¡£
+æ­£ä¸Šæ–¹å°±æ˜¯é£å‡¤å³°ï¼Œä½ ä¹Ÿä¸æ¸…æ¥šè‡ªå·±æ˜¯æ€ä¹ˆä¼šåˆ°è¿™ä¸ªåœ°æ–¹çš„ã€‚æ—è¾¹
+çš„åœ°ä¸Šå¥½è±¡åŸ‹è—ç€äº›ä»€ä¹ˆä¸œè¥¿ã€‚
 
 LONG);
   set("outdoors", 1);
@@ -28,15 +28,15 @@ int do_climb(string arg)
         object ob = this_player();
  
                  if( ! arg || arg != "cliff" )
-                        return notify_fail("ÄãÒªÅÀÊ²Ã´¡£\n");
+                        return notify_fail("ä½ è¦çˆ¬ä»€ä¹ˆã€‚\n");
 
                 if ( random(4) == 2 )
                    {
-                     message_vision("Ö»¼û$NÒ»Í·ÔÔÁËÏÂÀ´¡£\n",ob);
+                     message_vision("åªè§$Nä¸€å¤´æ ½äº†ä¸‹æ¥ã€‚\n",ob);
                      ob->unconcious();
                     return 1;
                     }
-            message_vision("Ö»¼û$NĞ¡ĞÄµÄÏòÉÏÅÀÈ¥¡£\n",ob);
+            message_vision("åªè§$Nå°å¿ƒçš„å‘ä¸Šçˆ¬å»ã€‚\n",ob);
             ob->move("/d/meishan/cuiping");
             return 1;
 }
@@ -50,28 +50,28 @@ int do_dig(string arg)
 if (zhu->query_unique()) zhu =new("/d/obj/baowu/tuzhu");
                 
         if ( ! arg || arg != "di" )
-                return notify_fail("ÄãÒªÍÚÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æŒ–ä»€ä¹ˆï¼Ÿ\n");
 
         if( ob->query_temp("tz_find") )
-                return notify_fail("ÄãÔõÃ´ÕâÃ´Ì°ĞÄ¡£\n");
+                return notify_fail("ä½ æ€ä¹ˆè¿™ä¹ˆè´ªå¿ƒã€‚\n");
 
         if(!wield=ob->query_temp("weapon"))
-                return notify_fail("ÄãÉíÉÏÃ»ÓĞÀûÆ÷¡£\n");
+                return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰åˆ©å™¨ã€‚\n");
 
         if(((string)wield->query("skill_type")!="sword"
              && ((string)wield->query("skill_type")!="blade")))
-                return notify_fail("ÄãÓ¦¸ÃÕÒ°Ñ½££¬»òÊÇµ¶Ê²Ã´µÄ¡£\n");
+                return notify_fail("ä½ åº”è¯¥æ‰¾æŠŠå‰‘ï¼Œæˆ–æ˜¯åˆ€ä»€ä¹ˆçš„ã€‚\n");
 
         if( random(6) == 3 )
             {
          ob->add("kee",-50);
-         message_vision("$NÓÃÁ¦ÍÚÁËÒ»»á£¬Í»È»¸Ğ¾õÓĞ¸ö¶«Î÷ÂñÔÚµØÏÂ¡£\n",ob);
-         message_vision("$N¾ÓÈ»·¢ÏÖÒ»¸öÍÁÁéÖé¡£\n",ob);
+         message_vision("$Nç”¨åŠ›æŒ–äº†ä¸€ä¼šï¼Œçªç„¶æ„Ÿè§‰æœ‰ä¸ªä¸œè¥¿åŸ‹åœ¨åœ°ä¸‹ã€‚\n",ob);
+         message_vision("$Nå±…ç„¶å‘ç°ä¸€ä¸ªåœŸçµç ã€‚\n",ob);
          zhu->move(ob);
          ob->set_temp("tz_find",1);
          return 1;
              }
         ob->add("kee",-50);
-        message_vision("$N·ÑÁË´ó°ìÌìµÄ¾¢£¬Ê²Ã´Ò²Ã»ÓĞÍÚµ½¡£\n",ob);
+        message_vision("$Nè´¹äº†å¤§åŠå¤©çš„åŠ²ï¼Œä»€ä¹ˆä¹Ÿæ²¡æœ‰æŒ–åˆ°ã€‚\n",ob);
         return 1;
 }

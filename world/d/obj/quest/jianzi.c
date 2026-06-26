@@ -1,25 +1,25 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 
 inherit ITEM;
 void create()
 {
-    set_name( "¼¦Ã«ë¦×Ó", ({ "jian zi","jian"  }) );
+    set_name( "é¸¡æ¯›æ¯½å­", ({ "jian zi","jian"  }) );
     set_weight(5);
     if( clonep() )
                 set_default_object(__FILE__);
         else {
                 set("long","
-Ò»¸öÓÃ»¨»¨ÂÌÂÌµÄ¼¦Ã«²å³ÉµÄë¦×Ó¡£
+ä¸€ä¸ªç”¨èŠ±èŠ±ç»¿ç»¿çš„é¸¡æ¯›æ’æˆçš„æ¯½å­ã€‚
 \n");
-    set("unit", "¸ö");
+    set("unit", "ä¸ª");
     
     set("long","
-Ò»¸öÓÃ»¨»¨ÂÌÂÌµÄ¼¦Ã«²å³ÉµÄë¦×Ó¡£
+ä¸€ä¸ªç”¨èŠ±èŠ±ç»¿ç»¿çš„é¸¡æ¯›æ’æˆçš„æ¯½å­ã€‚
 \n");
     
-    set("owner_name", "Å©¼ÒÅ®");
+    set("owner_name", "å†œå®¶å¥³");
     set("owner_id", "girl");
 }
 

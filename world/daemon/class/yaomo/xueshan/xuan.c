@@ -5,7 +5,7 @@
 
 inherit SSERVER;
 int get_current_day_phase();
-static mapping *day_phase = NATURE_D->query_day_phase(); 
+nosave mapping *day_phase = NATURE_D->query_day_phase(); 
 
 int perform(object me, object target)
 {
@@ -17,42 +17,42 @@ int perform(object me, object target)
 	
 	 if( !target ) target = offensive_target(me);
          if( !target || !target->is_character() || !me->is_fighting(target) )
- 	      return notify_fail("¡¸Ñ£µ¶¡¹Ö»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+ 	      return notify_fail("ã€Œçœ©åˆ€ã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
         
-        if(me->query("family/family_name")!="´óÑ©É½")
- 	return notify_fail("¡¸Ñ£µ¶¡¹Ö»ÓĞ´óÑ©É½ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+        if(me->query("family/family_name")!="å¤§é›ªå±±")
+ 	return notify_fail("ã€Œçœ©åˆ€ã€åªæœ‰å¤§é›ªå±±é—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
 
 	
 	if (!objectp(weapon = me->query_temp("weapon"))
 	|| (string)weapon->query("skill_type") != "blade")
-		return notify_fail("ÄãÊ¹ÓÃµÄÎäÆ÷²»¶Ô¡£\n");
+		return notify_fail("ä½ ä½¿ç”¨çš„æ­¦å™¨ä¸å¯¹ã€‚\n");
         
-        if (phase < 0 || phase > 5) {tell_object(me,"Ã»ÓĞÈÕ¹âÔõÃ´ÓÃ¡¸Ñ£µ¶¡¹£¿\n");return 1;}
+        if (phase < 0 || phase > 5) {tell_object(me,"æ²¡æœ‰æ—¥å…‰æ€ä¹ˆç”¨ã€Œçœ©åˆ€ã€ï¼Ÿ\n");return 1;}
 
-         //ÓÃ±ùµ¶¼Ó2ÕĞ
+         //ç”¨å†°åˆ€åŠ 2æ‹›
          if(weapon->query("id") != "ice blade") count = 2;
          
            
          
 	if( (int)me->query("force") < 200 )
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»ÁË£¡\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿäº†ï¼\n");
 
 	if( (int)me->query_skill("blade") < 160 ||
 	    me->query_skill_mapped("blade") != "bingpo-blade")
-		return notify_fail("ÄãµÄ¡¸»ù±¾µ¶·¨¡¹»¹²»µ½¼Ò£¬ÎŞ·¨Ê¹ÓÃ¡¸Ñ£µ¶¡¹£¡\n");
+		return notify_fail("ä½ çš„ã€ŒåŸºæœ¬åˆ€æ³•ã€è¿˜ä¸åˆ°å®¶ï¼Œæ— æ³•ä½¿ç”¨ã€Œçœ©åˆ€ã€ï¼\n");
         
         if( (int)me->query_skill("blade") < 160 )
-            return notify_fail("ÄãµÄ¡¸±ùÆÇº®µ¶¡¹»¹²»µ½¼Ò£¬ÎŞ·¨Ê¹ÓÃ¡¸Ñ£µ¶¡¹£¡\n");
+            return notify_fail("ä½ çš„ã€Œå†°é­„å¯’åˆ€ã€è¿˜ä¸åˆ°å®¶ï¼Œæ— æ³•ä½¿ç”¨ã€Œçœ©åˆ€ã€ï¼\n");
 	
-        msg = HIW "$NÃÍÈ»½«µ¶ÉíÒ»ºá£¬Ã÷»Î»ÎµÄµ¶ÉíÔÚÈÕ¹âÏÂ·´ÉäÒ»Æ¬°×¹â,Ö±Éä$nµÄÃæÃÅ£¡\n" NOR;
+        msg = HIW "$NçŒ›ç„¶å°†åˆ€èº«ä¸€æ¨ªï¼Œæ˜æ™ƒæ™ƒçš„åˆ€èº«åœ¨æ—¥å…‰ä¸‹åå°„ä¸€ç‰‡ç™½å…‰,ç›´å°„$nçš„é¢é—¨ï¼\n" NOR;
         message_vision(msg, me, target);
         if( random(me->query("combat_exp")) > (int)target->query("combat_exp")/2 )	
-	 {  msg = HIW "$NÖ»¾õÒ»µÀÑ£¹â´ÌµÃË«ÑÛÊ²Ã´¶¼¿´²»¼ûÁË£¬$n¼û×´´óÏ²Á¬ĞøÈıµ¶£¬´ÓÈı¸ö²»Í¬µÄ·½Ïò¿³À´£¡\n" NOR;	
+	 {  msg = HIW "$Nåªè§‰ä¸€é“çœ©å…‰åˆºå¾—åŒçœ¼ä»€ä¹ˆéƒ½çœ‹ä¸è§äº†ï¼Œ$nè§çŠ¶å¤§å–œè¿ç»­ä¸‰åˆ€ï¼Œä»ä¸‰ä¸ªä¸åŒçš„æ–¹å‘ç æ¥ï¼\n" NOR;	
 	    message_vision(msg, target,me);
 	     extra = me->query_skill("bingpo-blade",1) / 50;
 	    if(extra>6) extra = 6 ; target->start_busy(extra + count);
 	  }else{
-	       msg = "¿ÉÊÇ$n¿´ÆÆÁË$NµÄÆóÍ¼£¬ÍùÅÔÒ»ÉÁ¶ãÁË¹ıÈ¥¡£\n" NOR;
+	       msg = "å¯æ˜¯$nçœ‹ç ´äº†$Nçš„ä¼å›¾ï¼Œå¾€æ—ä¸€é—ªèº²äº†è¿‡å»ã€‚\n" NOR;
 	       message_vision(msg, me, target);
                me->start_busy(random(3));
 	       return 1;

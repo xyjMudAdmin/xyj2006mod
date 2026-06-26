@@ -1,16 +1,16 @@
 // horsetrainer2.c writted by jie 2001-2-5
-// ×øÆïÑµÁ·Ö®Èı£¬Ôö¼Ó×øÆïµÄÎäÑ§£¬µÀĞĞ
-// »¨·Ñgold
+// åéª‘è®­ç»ƒä¹‹ä¸‰ï¼Œå¢åŠ åéª‘çš„æ­¦å­¦ï¼Œé“è¡Œ
+// èŠ±è´¹gold
 // u/jie/horsetrainer3
 #include <ansi.h>
 inherit NPC;
 void create()
 {
-        set_name("Ğ¡Âí¹Ù", ({ "bimawen xiao", "xiao"}) );
-        set("gender", "Å®ĞÔ" );
-        set("title",HIY"ºò²¹åöÂíÎÂ"NOR);
+        set_name("å°é©¬å®˜", ({ "bimawen xiao", "xiao"}) );
+        set("gender", "å¥³æ€§" );
+        set("title",HIY"å€™è¡¥å¼¼é©¬æ¸©"NOR);
         set("age", 18);
-        set("long","Ò»¸öÆÄÓĞÁéĞÔµÄĞ¡ºïÑı£¬Ëı³£ºÍ×øÆïËº´ò(train)À´Ôö¼Ó×øÆïµÄÕ½¶·Á¦¡£\nÓÉÓÚÆëÌì´óÊ¥Ò²ÈÎ¹ı´Ë¼úÖ°£¬ËùÒÔåöÂíÎÂÒ»Ö°Ò»Ö±¿ÕĞü£¬Â»Ùºµ¹Ê®·Ö·áºñ¡£\n");
+        set("long","ä¸€ä¸ªé¢‡æœ‰çµæ€§çš„å°çŒ´å¦–ï¼Œå¥¹å¸¸å’Œåéª‘æ’•æ‰“(train)æ¥å¢åŠ åéª‘çš„æˆ˜æ–—åŠ›ã€‚\nç”±äºé½å¤©å¤§åœ£ä¹Ÿä»»è¿‡æ­¤è´±èŒï¼Œæ‰€ä»¥å¼¼é©¬æ¸©ä¸€èŒä¸€ç›´ç©ºæ‚¬ï¼Œç¦„ä¿¸å€’ååˆ†ä¸°åšã€‚\n");
         set("combat_exp", 5000);
         set("daoxing", 1000);
         set("attitude", "friendly");
@@ -40,12 +40,12 @@ void greeting(object ob)
         if( !ob || environment(ob) != environment() ) return;
         switch( random(5) ) {
                 case 0:
-                        say( "Ğ¡Âí¹ÙËµµÀ£ºÕâÎ»" + RANK_D->query_respect(ob)
-                                + "£¬ÈÃËüºÍÎÒ¶Ô´ò£¨train£©£¬Äã¸¶½ğ×Ó£¿\n");
+                        say( "å°é©¬å®˜è¯´é“ï¼šè¿™ä½" + RANK_D->query_respect(ob)
+                                + "ï¼Œè®©å®ƒå’Œæˆ‘å¯¹æ‰“ï¼ˆtrainï¼‰ï¼Œä½ ä»˜é‡‘å­ï¼Ÿ\n");
                         break;
                 case 1:
-                        say( "Ğ¡Âí¹ÙĞ¦µÀ£ºÕâÎ»" + RANK_D->query_respect(ob)
-                                + "£¬·ÅĞÄ£¡ÉË²»µ½ËüµÄ£¡\n");
+                        say( "å°é©¬å®˜ç¬‘é“ï¼šè¿™ä½" + RANK_D->query_respect(ob)
+                                + "ï¼Œæ”¾å¿ƒï¼ä¼¤ä¸åˆ°å®ƒçš„ï¼\n");
 
                         break;
         }
@@ -61,29 +61,29 @@ int do_train(string arg)
         string which;
         ob = this_player();
         if(ob->is_busy())
-        return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+        return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
         if (!ob->query("pet/pet_id"))
-        return notify_fail("Ğ¡Âí¹ÙµÀ£º£¢Äã²¢Ã»ÓĞ×øÆï£¬À´´ÕÊ²Ã´ÈÈÄÖ£¿£¢\n");
+        return notify_fail("å°é©¬å®˜é“ï¼šï¼‚ä½ å¹¶æ²¡æœ‰åéª‘ï¼Œæ¥å‡‘ä»€ä¹ˆçƒ­é—¹ï¼Ÿï¼‚\n");
         pet_id=ob->query("pet/pet_id");
         if( !objectp(pet_ob=present(pet_id, ob)) && 
                 !objectp(pet_ob=present(pet_id, environment(ob))))
-        return notify_fail("Ğ¡Âí¹ÙµÀ£º£¢ÄãµÄ×øÆïÃ»ºÍÄãÒ»ÆğÀ´Âğ£¿£¢\n");
+        return notify_fail("å°é©¬å®˜é“ï¼šï¼‚ä½ çš„åéª‘æ²¡å’Œä½ ä¸€èµ·æ¥å—ï¼Ÿï¼‚\n");
         if(pet_ob->query("owner") != ob->query("id")) 
-        return notify_fail("Ğ¡Âí¹ÙµÀ£º£¢ÄÇºÃÏó²»ÊÇÄãµÄ°É£¿£¢\n");
+        return notify_fail("å°é©¬å®˜é“ï¼šï¼‚é‚£å¥½è±¡ä¸æ˜¯ä½ çš„å§ï¼Ÿï¼‚\n");
         switch (random(2)){
         case 0: which = "combat_exp"; break;
         case 1: which = "daoxing"; break;
         }
-//ºÃ£¬ÎÒÃÇÏÖÔÚ»¨Ç®À´Ôö¼Ó×øÆïµÄwx, dh
+//å¥½ï¼Œæˆ‘ä»¬ç°åœ¨èŠ±é’±æ¥å¢åŠ åéª‘çš„wx, dh
         cost = to_int(sqrt(to_float(((int)pet_ob->query("combat_exp")+(int)pet_ob->query("combat_exp")+100))))/5;
         gold = present("gold_money", ob);
-        if(!gold) return notify_fail("ÄãÉíÉÏÃ»ÓĞ½ğ×Ó¡£\n");
+        if(!gold) return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰é‡‘å­ã€‚\n");
         if((int) gold->query_amount() < cost)
-        return notify_fail("ÄãÉíÉÏÃ»ÓĞ"+chinese_number(cost)+"Á½½ğ×Ó¡£\n");
+        return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰"+chinese_number(cost)+"ä¸¤é‡‘å­ã€‚\n");
         pet_ob->add(which,cost*50);
         pet_ob->save();
         gold->add_amount(-cost);
-        command("say ºÃÁË£¡ÏÂ´ÎÔÙ´ò£¡\n");
+        command("say å¥½äº†ï¼ä¸‹æ¬¡å†æ‰“ï¼\n");
         return 1;
 }
 

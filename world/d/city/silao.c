@@ -1,4 +1,4 @@
-// ³¤°²ËÀÀÎ   Beeby 7/17/2000
+// é•¿å®‰æ­»ç‰¢   Beeby 7/17/2000
 
 #include <ansi.h>
 
@@ -7,11 +7,11 @@ inherit ROOM;
 
 void create ()
 {
-        set ("short", "³¤°²ËÀÀÎ");
+        set ("short", "é•¿å®‰æ­»ç‰¢");
         set ("long", @LONG
-    ÕâÀïÊÇ³¤°²³ÇÖĞ¹ØÑºÖØ·¸µÄµØ·½£¬Ç½±ÚÉÏÕ´ÂúÁËÑª¼££¬Ô¶Ô¶´«À´·¸ÈË 
-±»¿½´òµÄ²Ò½ĞÉù, ÈÎºÎÈË½øÁËÕâ¸öµØ·½²»ÓÃÔÙÏë³öÈ¥ÁË¡£²»¹ıÇ½½ÇÓĞĞ©ÍÁ
-±È½ÏËÉ¶¯¡£
+    è¿™é‡Œæ˜¯é•¿å®‰åŸä¸­å…³æŠ¼é‡çŠ¯çš„åœ°æ–¹ï¼Œå¢™å£ä¸Šæ²¾æ»¡äº†è¡€è¿¹ï¼Œè¿œè¿œä¼ æ¥çŠ¯äºº 
+è¢«æ‹·æ‰“çš„æƒ¨å«å£°, ä»»ä½•äººè¿›äº†è¿™ä¸ªåœ°æ–¹ä¸ç”¨å†æƒ³å‡ºå»äº†ã€‚ä¸è¿‡å¢™è§’æœ‰äº›åœŸ
+æ¯”è¾ƒæ¾åŠ¨ã€‚
 LONG);
         set("exits", 
         ([ //sizeof() == 0
@@ -31,11 +31,11 @@ int do_wa(string arg)
 {
 	string msg;
 	if (this_player()->is_busy())
-	 return notify_fail("ÄãÕıÃ¦×ÅÄØ!\n");
+	 return notify_fail("ä½ æ­£å¿™ç€å‘¢!\n");
 	if (this_player()->query("kee")<50)
-	 return notify_fail("ÄãÒÑ¾«Æ£Á¦¾¡ÁË£¬»¹ÊÇÏÈĞİÏ¢Ò»ÏÂ°É!\n");
+	 return notify_fail("ä½ å·²ç²¾ç–²åŠ›å°½äº†ï¼Œè¿˜æ˜¯å…ˆä¼‘æ¯ä¸€ä¸‹å§!\n");
 	this_player()->add("kee",-50);
-	msg="$N¶×ÔÚµØÉÏÆ´ÃüµØÍÚÍÁ£¬ÊÔÍ¼ÍÚ³öÒ»µãµØµÀÀ´¡£\n";
+	msg="$Nè¹²åœ¨åœ°ä¸Šæ‹¼å‘½åœ°æŒ–åœŸï¼Œè¯•å›¾æŒ–å‡ºä¸€ç‚¹åœ°é“æ¥ã€‚\n";
 	message_vision(msg,this_player());
 	call_out("do_end",3,this_player());
 	this_player()->start_busy(3);	
@@ -54,15 +54,15 @@ int do_end(object me)
 	     file=get_dir(__DIR__"*.c");
 	     if (sizeof(file))
 	     {
-	     msg="²»ÖªÍÚÁË¶à³¤Ê±¼ä,$N×ÜËãÍÚÍ¨ÁËÒ»ÌõµØµÀ¡£\n"+
-		 "$N¸Ï½ô×êÁË³öÈ¥¡£\n";
+	     msg="ä¸çŸ¥æŒ–äº†å¤šé•¿æ—¶é—´,$Næ€»ç®—æŒ–é€šäº†ä¸€æ¡åœ°é“ã€‚\n"+
+		 "$Nèµ¶ç´§é’»äº†å‡ºå»ã€‚\n";
 	     message_vision(msg,me);
 	     msg=file[random(sizeof(file))];
 	     if (msg=="ground") msg="center";
               else if (msg=="prison") msg="center";
               else if (msg=="guan") msg="center";
  	     me->move(__DIR__+msg);
-	     msg="Ö»ÌıµÃºåµÄÒ»Éù£¬µØµÀÓÖËúÁË¡£\n";
+	     msg="åªå¬å¾—å“„çš„ä¸€å£°ï¼Œåœ°é“åˆå¡Œäº†ã€‚\n";
 	     message_vision(msg,me);
 	     if (me->query("mystartroom"))
 	       me->set("startroom",me->query("mystartroom"));
@@ -73,7 +73,7 @@ int do_end(object me)
 	   }
 	   default:
 	   {
-	     msg="ÃÅÍâÍ»È»ÏìÆğÒ»Õó½Å²½Éù£¬$NÏÅµÃ¸Ï½ô°ÑµØµÀ¸øÌîÉÏÁË¡£\n";
+	     msg="é—¨å¤–çªç„¶å“èµ·ä¸€é˜µè„šæ­¥å£°ï¼Œ$Nå“å¾—èµ¶ç´§æŠŠåœ°é“ç»™å¡«ä¸Šäº†ã€‚\n";
 	     message_vision(msg,me);
 	   }
 	}

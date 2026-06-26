@@ -2,18 +2,18 @@
 //("combat_exp")>100000||("age")>20)
 // literate >80
 // + dx,+ pot,+ literate
-// ÍíÉÏ¶ÁÊéµÄµØ·½
+// æ™šä¸Šè¯»ä¹¦çš„åœ°æ–¹
 inherit ROOM;
 #include <ansi.h>
 
 string *strs = ({
-        " »ìãç³õ·ÖÅÌ¹ÅÏÈ£¬Ì«¼«Á½ÒÇËÄÏóĞü£¬ \n",
-        " ×ÓÌì³óµØÈËÒú³ö£¬±Ü³ıÊŞ»¼ÓĞ³²ÏÍ¡£ \n",
-        " ìİÈËÈ¡»ğÃâÏÊÊ³£¬·üôË»­ØÔÒõÑôÇ°£¬ \n",
-        " ÉñÅ©ÖÎÊÀ³¢°Ù²İ£¬ĞùÔ¯ÀñÀÖ»éÒöÁª¡£ \n",
-        " ÉÙê»ÎåµÛÃñÎï¸·£¬ÓíÍõÖÎË®ºé²¨îÃ,  \n",
-        " ³ĞÆ½Ïí¹úÖÁËÄ°Ù£¬èîÍõÎŞµÀÇ¬À¤µß¡£ \n",
-        " ÖÜÊÒ¿ª»ùÁ¢µÛÍ¼£¬·ÖÃ©ÁĞÍÁ±¨¹¦Êâ.  \n",
+        " æ··æ²Œåˆåˆ†ç›˜å¤å…ˆï¼Œå¤ªæä¸¤ä»ªå››è±¡æ‚¬ï¼Œ \n",
+        " å­å¤©ä¸‘åœ°äººå¯…å‡ºï¼Œé¿é™¤å…½æ‚£æœ‰å·¢è´¤ã€‚ \n",
+        " ç‡§äººå–ç«å…é²œé£Ÿï¼Œä¼ç¾²ç”»å¦é˜´é˜³å‰ï¼Œ \n",
+        " ç¥å†œæ²»ä¸–å°ç™¾è‰ï¼Œè½©è¾•ç¤¼ä¹å©šå§»è”ã€‚ \n",
+        " å°‘æ˜Šäº”å¸æ°‘ç‰©é˜œï¼Œç¦¹ç‹æ²»æ°´æ´ªæ³¢è ²,  \n",
+        " æ‰¿å¹³äº«å›½è‡³å››ç™¾ï¼Œæ¡€ç‹æ— é“ä¹¾å¤é¢ ã€‚ \n",
+        " å‘¨å®¤å¼€åŸºç«‹å¸å›¾ï¼Œåˆ†èŒ…åˆ—åœŸæŠ¥åŠŸæ®Š.  \n",
      });
 void init();
 void check_time(object where);
@@ -22,17 +22,17 @@ void finish_dushu(object where);
      
 void create()
 {
-set ("short", "´ó ÌÆ Êé Ôº ");
+set ("short", "å¤§ å” ä¹¦ é™¢ ");
   set ("long", @LONG
 
-Õâ¸öµØ·½¾ÍÊÇ´óÌÆµÄÊéÔºÁË£¬ºÜ¶àĞÂÊÖµÄ¶ÁÊéĞ´×Ö¶¼ÊÇÕâÀï   
-Ç¿»¯(dushu)µÄ,Ô¶Ô¶¿´µ½¸öÅÆ×Ó,ÉÏÊé£º
+è¿™ä¸ªåœ°æ–¹å°±æ˜¯å¤§å”çš„ä¹¦é™¢äº†ï¼Œå¾ˆå¤šæ–°æ‰‹çš„è¯»ä¹¦å†™å­—éƒ½æ˜¯è¿™é‡Œ   
+å¼ºåŒ–(dushu)çš„,è¿œè¿œçœ‹åˆ°ä¸ªç‰Œå­,ä¸Šä¹¦ï¼š
 
-                ¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
-                ¡ù                  ¡ù
-                ¡ù    ´ó ÌÆ Êé Ôº    ¡ù
-                ¡ù                  ¡ù
-                ¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
+                â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
+                â€»                  â€»
+                â€»    å¤§ å” ä¹¦ é™¢    â€»
+                â€»                  â€»
+                â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
 
 LONG);
 
@@ -70,7 +70,7 @@ void check_time(object where)
 
 void dushu(object where)
 {
-message("channel:chat",HIY"¡¾Ì«Æ½Ê¢ÊÀ¡¿ºØÖªÕÂ£¨He zhizhang£©£º´óÌÆ¹ú×Ó¼à¿ªÊ¼ÊÚ¿Î!À´¶ÁÊé°É!\n"+NOR,users());
+message("channel:chat",HIY"ã€å¤ªå¹³ç››ä¸–ã€‘è´ºçŸ¥ç« ï¼ˆHe zhizhangï¼‰ï¼šå¤§å”å›½å­ç›‘å¼€å§‹æˆè¯¾!æ¥è¯»ä¹¦å§!\n"+NOR,users());
      where->set("start_dushu",1);
 } 
 
@@ -78,30 +78,30 @@ int do_dushu()
 { 
      object who=this_player();
      
-if (who->query("kee")<20||who->query("gin")<20) return notify_fail("¶ÁÊéÕâÃ´ÓÃ¹¦?»¹ÊÇÏÈÈ¥ĞİÏ¢ĞİÏ¢°É!\n");
-if (!who->query("family/family_name")) return notify_fail("ºØÖªÕÂ¶ÔÄãÒ¡Ò¡ÊÖËµ:ÔİÊ±²»ÊÕÃ»ÓĞ°İÊ¦µÄµÜ×Ó.\n");
+if (who->query("kee")<20||who->query("gin")<20) return notify_fail("è¯»ä¹¦è¿™ä¹ˆç”¨åŠŸ?è¿˜æ˜¯å…ˆå»ä¼‘æ¯ä¼‘æ¯å§!\n");
+if (!who->query("family/family_name")) return notify_fail("è´ºçŸ¥ç« å¯¹ä½ æ‘‡æ‘‡æ‰‹è¯´:æš‚æ—¶ä¸æ”¶æ²¡æœ‰æ‹œå¸ˆçš„å¼Ÿå­.\n");
      if(who->is_busy())
-        return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+        return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
      if(!this_object()->query("start_dushu"))
-        return notify_fail("ÍíÉÏ²Å¿ª¿Î,»¹²»µ½¶ÁÊéµÄÊ±ºòÄØ¡£\n");
-  //   if((int)who->query("combat_exp")<10000) return notify_fail("ÄãµÄÎäÑ§²»¹»½øÈë¹ú×Ó¼àµÄÌõ¼ş.\n");   
-     if((int)who->query_skill("literate",1)>80) return notify_fail("ÄãµÄ¶ÁÊéĞ´×ÖÒÑ¾­ÓĞÒ»¶¨ÔìÒèÁË.\n"); 
+        return notify_fail("æ™šä¸Šæ‰å¼€è¯¾,è¿˜ä¸åˆ°è¯»ä¹¦çš„æ—¶å€™å‘¢ã€‚\n");
+  //   if((int)who->query("combat_exp")<10000) return notify_fail("ä½ çš„æ­¦å­¦ä¸å¤Ÿè¿›å…¥å›½å­ç›‘çš„æ¡ä»¶.\n");   
+     if((int)who->query_skill("literate",1)>80) return notify_fail("ä½ çš„è¯»ä¹¦å†™å­—å·²ç»æœ‰ä¸€å®šé€ è¯£äº†.\n"); 
      if((int)who->query("combat_exp")>100000||(int)who->query("age")>20||(int)who->query("daoxing")>100000)
-        return notify_fail("Äã¶¼ÒÑ¾­³ÉÄêÁË,²»ÓÃÀ´ÕâÀï¶ÁÁË°É?\n");
-     tell_object( who,"ÄãµÍÃ¼´¹Ä¿£¬¿ÚÖĞÎ¢ËÌ£º"+strs[random( sizeof(strs) )] );
+        return notify_fail("ä½ éƒ½å·²ç»æˆå¹´äº†,ä¸ç”¨æ¥è¿™é‡Œè¯»äº†å§?\n");
+     tell_object( who,"ä½ ä½çœ‰å‚ç›®ï¼Œå£ä¸­å¾®é¢‚ï¼š"+strs[random( sizeof(strs) )] );
      who->start_busy(random(6));
      who->improve_skill(   "literate",random(  (int)( who->query("spi")+who->query("int") )  )   );
      who->add("daoxing",12);
      who->add("potential",5);
       who->receive_damage("kee",20);
        who->receive_damage("sen",20);
-     tell_object(who,"Äã¾õµÃ×Ô¼ºµÄÓÖÁË½âÁËĞ©ÊÀ½çµÄ·¢Õ¹Àú³Ì£¡\n");
+     tell_object(who,"ä½ è§‰å¾—è‡ªå·±çš„åˆäº†è§£äº†äº›ä¸–ç•Œçš„å‘å±•å†ç¨‹ï¼\n");
      return 1;
 }
 
 void finish_dushu(object where)
 {
-     tell_object(where,"ºØÖªÕÂ¿ÈËÔÁ½Éù,ËµµÀ:Ó¦¸ÃÏÂ¿ÎÀ²,½âÉ¢°É¡£\n");
+     tell_object(where,"è´ºçŸ¥ç« å’³å—½ä¸¤å£°,è¯´é“:åº”è¯¥ä¸‹è¯¾å•¦,è§£æ•£å§ã€‚\n");
      where->delete("start_dushu");
 }
 

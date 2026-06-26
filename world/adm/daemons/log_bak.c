@@ -11,20 +11,20 @@ inherit F_DBASE;
 
 int wiz_lock_level = WIZ_LOCK_LEVEL;
 string *banned_name = ({
-	"Äã", "ÎÒ", "Ëû", "Ëı", "Ëü", "Ëü", "½­ÔóÃñ", "µËĞ¡Æ½", "ÀîÅô", "ÖìéÅ»ù",
-	"×Ô¼º", "Ä³ÈË", "Ê¬Ìå", "ÎÒÃÇ","ÄãÃÇ", "ËûÃÇ", "´ó¼Ò","°Ö",
-	"ËûÂèµÄ", "È¥ÄãµÄ", "Ã«Ôó¶«", "Î×Ê¦", "ËûÄÌÄÌµÄ",
+	"ä½ ", "æˆ‘", "ä»–", "å¥¹", "å®ƒ", "å®ƒ", "æ±Ÿæ³½æ°‘", "é‚“å°å¹³", "æé¹", "æœ±æ¦•åŸº",
+	"è‡ªå·±", "æŸäºº", "å°¸ä½“", "æˆ‘ä»¬","ä½ ä»¬", "ä»–ä»¬", "å¤§å®¶","çˆ¸",
+	"ä»–å¦ˆçš„", "å»ä½ çš„", "æ¯›æ³½ä¸œ", "å·«å¸ˆ", "ä»–å¥¶å¥¶çš„",
 });
 
-string *default_name=({"ºï×Ó","ºüÀê", "ÀÏÊó", 
-	               "òßòÑ","¼×³æ","ºûµû","òåòå",
-		       "ó«òë","Æ°³æ","»È³æ","ó¬ó°",
-			"Å£", "ÀÏ»¢", "ÍÃ×Ó",
-			"¹·","Ã¨ßä","Ñò","Öí",
-			"ÂæÍÕ","ÎÚ¹ê","Éß","Óã¶ù",
-			"Â¹","Âí","Ï¬Å£"});
-string *default_prefix=({"Ğ¡","´ó","ÀÏ","°×","»Æ","ºÚ","»¨","»Ò",
-	"Ö½","Ä¾Í·","Ê¯Í·","Äà"});
+string *default_name=({"çŒ´å­","ç‹ç‹¸", "è€é¼ ", 
+	               "èœ»èœ“","ç”²è™«","è´è¶","èˆèˆ",
+		       "è³è‚","ç“¢è™«","è—è™«","èŸ‹èŸ€",
+			"ç‰›", "è€è™", "å…”å­",
+			"ç‹—","çŒ«å’ª","ç¾Š","çŒª",
+			"éª†é©¼","ä¹Œé¾Ÿ","è›‡","é±¼å„¿",
+			"é¹¿","é©¬","çŠ€ç‰›"});
+string *default_prefix=({"å°","å¤§","è€","ç™½","é»„","é»‘","èŠ±","ç°",
+	"çº¸","æœ¨å¤´","çŸ³å¤´","æ³¥"});
 
 
 void logind_user_log(); // mon 11/5/98
@@ -42,9 +42,9 @@ int check_legal_id(string arg);
 int check_legal_name(string arg);
 string dis_attr(int value);
 private void confirm_gift(string yn,object ob,object user);
-private void judge_freeze(object ob); //º¯ÊıÔ­ĞÎ ÓÃÀ´ÅĞ¶ÏÕËºÅÊÇ·ñ±»¶³½á
-int do_counter(); // ×Ü¹²µÇÂ½ÈËÊıÍ³¼Æ
-int check_legal_password(object ob,string arg); // ÑéÖ¤ÃÜÂë¿ÉĞĞĞÔ
+private void judge_freeze(object ob); //å‡½æ•°åŸå½¢ ç”¨æ¥åˆ¤æ–­è´¦å·æ˜¯å¦è¢«å†»ç»“
+int do_counter(); // æ€»å…±ç™»é™†äººæ•°ç»Ÿè®¡
+int check_legal_password(object ob,string arg); // éªŒè¯å¯†ç å¯è¡Œæ€§
 
 int howmany_user()
 {
@@ -64,7 +64,7 @@ int howmany_user()
 void create() 
 {
 	seteuid(getuid());
-	set("channel_id", "Á¬Ïß¾«Áé");
+	set("channel_id", "è¿çº¿ç²¾çµ");
         set("id", "logind");
 }
 
@@ -79,7 +79,7 @@ void logind_user_log()
             ((total=total_count)?total:user)+"\n"+
             user+"\n"+
             UPTIME_CMD->report_str()+"\n"+
-            "Î÷ÓÎ¼Ç2006¼Ç\n");
+            "è¥¿æ¸¸è®°2006è®°\n");
     call_out("logind_user_log",600);
 }
 
@@ -88,7 +88,7 @@ void logind_user_log()
 
 void logon(object ob)
 {
-// by canoe ·ÀÖ¹¶ñÒâreconnetÔì³ÉÏµÍ³±ÀÀ£
+// by canoe é˜²æ­¢æ¶æ„reconneté€ æˆç³»ç»Ÿå´©æºƒ
         object *online_user;
         int logon_cnt;
         int i;
@@ -103,14 +103,14 @@ void logon(object ob)
               
         if (logon_cnt > 15 ) {
 
-                write(HIW"ÇëÄãÉÔºòÔÙ½øÈë±¾MUD...... \n");
+                write(HIW"è¯·ä½ ç¨å€™å†è¿›å…¥æœ¬MUD...... \n");
                 destruct(ob);
                 return;
         }
-// by canoe ·ÀÖ¹¶ñÒâreconnetÔì³ÉÏµÍ³±ÀÀ£
+// by canoe é˜²æ­¢æ¶æ„reconneté€ æˆç³»ç»Ÿå´©æºƒ
 
 #ifdef GB_AND_BIG5
-    write("            Î÷ÓÎ¼Ç2006»¶Ó­ÄúÀ´·Ã£¡Ê¹ÓÃ¹ú±êÂëµÄÍæ¼ÒÇë¼üÈë£ºgb\n");
+    write("            è¥¿æ¸¸è®°2006æ¬¢è¿æ‚¨æ¥è®¿ï¼ä½¿ç”¨å›½æ ‡ç çš„ç©å®¶è¯·é”®å…¥ï¼šgb\n");
     write("         Welcome to "BLINK HIY"DTXYJ!"NOR" Select GB or BIG5 (gb/big5):");
     input_to( (: encoding :), ob );
 #else
@@ -130,7 +130,7 @@ private void encoding(string arg, object ob)
 	
 
 	if(!arg || arg=="") {
-	    write("\nSelect ¹ú±êÂë GB or ¤j¤­½X BIG5 (gb/big5):");
+	    write("\nSelect å›½æ ‡ç  GB or î˜ãçµ BIG5 (gb/big5):");
 	    input_to( (: encoding :), ob );
 	    return;
 	} else if(arg[0..0]=="g" || arg[0..0]=="G")
@@ -138,7 +138,7 @@ private void encoding(string arg, object ob)
 	else if(arg[0..0]=="b" || arg[0..0]=="B")
 	    encode=1;
 	else {
-	    write("\nSelect ¹ú±êÂë GB or ¤j¤­½X BIG5 (gb/big5):");
+	    write("\nSelect å›½æ ‡ç  GB or î˜ãçµ BIG5 (gb/big5):");
 	    input_to( (: encoding :), ob );
 	    return;
 	}
@@ -154,7 +154,7 @@ private void encoding(string arg, object ob)
 // try strict ban here...weiqi.
 
 	if ("/adm/daemons/band"->is_strict_banned(query_ip_number(ob)) == 1) {
-write(HIR"ÄúµÄµØÖ·ÔÚ±¾ MUD Ö®ĞÅÓş±»ÈËÆÆ»µÁË¡£\nÇëE-MAIL:torrow0812@21cn.comÉêÊö¡£\n"NOR);
+write(HIR"æ‚¨çš„åœ°å€åœ¨æœ¬ MUD ä¹‹ä¿¡èª‰è¢«äººç ´åäº†ã€‚\nè¯·E-MAIL:torrow0812@21cn.comç”³è¿°ã€‚\n"NOR);
 	   	destruct(ob);
 		log_file( "ALLCONT", sprintf("kicked out, strict_banned\n"));
 	   	return;
@@ -198,12 +198,12 @@ write(HIR"ÄúµÄµØÖ·ÔÚ±¾ MUD Ö®ĞÅÓş±»ÈËÆÆ»µÁË¡£\nÇëE-MAIL:torrow0812@21cn.comÉêÊö¡
 	   	online_num = sprintf("%d",ppl_cnt);
 	   	write_file(__DIR__"maxonline",online_num,1);
 	   }
-printf("Î÷ÓÎ¼Ç2006("HIY"×ÜÕ¾"NOR")ÏÖÓĞ×¢²áÍæ¼Ò"HIR"%s"NOR"Î»£¬¹²"HIW"%s"NOR"ÈË´Î·ÃÎÊ¡£\n",chinese_number(howmany_user()),chinese_number(do_counter()));
-printf("Î÷ÓÎ¼Ç2006("HIY"×ÜÕ¾"NOR")¿ªÕ¾ÒÔÀ´£¬×î¸ßÔÚÏßÊıÄ¿£º"HIY"%s"NOR" ÈË£¬Æ½¾ùÔÚÏßÊıÄ¿£º"HIY"%s"NOR" ÈË¡£\n",chinese_number(max_online),chinese_number(avg_online));
-	printf("Ä¿Ç°¹²ÓĞ"HIR"%s"NOR"Î»¹ÜÀíÈËÔ±¡¢"HIC"%s"NOR"Î»Íæ¼Ò£¬ÒÔ¼°"HIG"%s"NOR"Î»Ê¹ÓÃÕßÔÚ³¢ÊÔÁ¬Ïß¡£\n\n",
+printf("è¥¿æ¸¸è®°2006("HIY"æ€»ç«™"NOR")ç°æœ‰æ³¨å†Œç©å®¶"HIR"%s"NOR"ä½ï¼Œå…±"HIW"%s"NOR"äººæ¬¡è®¿é—®ã€‚\n",chinese_number(howmany_user()),chinese_number(do_counter()));
+printf("è¥¿æ¸¸è®°2006("HIY"æ€»ç«™"NOR")å¼€ç«™ä»¥æ¥ï¼Œæœ€é«˜åœ¨çº¿æ•°ç›®ï¼š"HIY"%s"NOR" äººï¼Œå¹³å‡åœ¨çº¿æ•°ç›®ï¼š"HIY"%s"NOR" äººã€‚\n",chinese_number(max_online),chinese_number(avg_online));
+	printf("ç›®å‰å…±æœ‰"HIR"%s"NOR"ä½ç®¡ç†äººå‘˜ã€"HIC"%s"NOR"ä½ç©å®¶ï¼Œä»¥åŠ"HIG"%s"NOR"ä½ä½¿ç”¨è€…åœ¨å°è¯•è¿çº¿ã€‚\n\n",
 		chinese_number(wiz_cnt), chinese_number(ppl_cnt), chinese_number(login_cnt) );
 rm("/log/counter_for_web");
-log_file("counter_for_web",sprintf("Ä¿Ç°¹²ÓĞ%sÎ»Î×Ê¦¡¢%sÎ»Íæ¼ÒÔÚÏßÉÏ£¬ÒÔ¼°%sÎ»Ê¹ÓÃÕß³¢ÊÔÁ¬ÏßÖĞ",
+log_file("counter_for_web",sprintf("ç›®å‰å…±æœ‰%sä½å·«å¸ˆã€%sä½ç©å®¶åœ¨çº¿ä¸Šï¼Œä»¥åŠ%sä½ä½¿ç”¨è€…å°è¯•è¿çº¿ä¸­",
                 chinese_number(wiz_cnt), chinese_number(ppl_cnt), chinese_number(login_cnt) ));
 login_cnt = 0;
 	// mon 11/7/98
@@ -218,7 +218,7 @@ login_cnt = 0;
 // reduce number of pending login users.
 #ifdef MAX_USERS
 	if(sizeof(usr)>(MAX_USERS+10)) {
-	    write("¶Ô²»Æğ£¬Î÷ÓÎ¼Ç2006µÄÍæ¼ÒÒÑ¾­Ì«¶àÁË£¬Çë´ı»á¶ùÔÙÀ´¡£\n");
+	    write("å¯¹ä¸èµ·ï¼Œè¥¿æ¸¸è®°2006çš„ç©å®¶å·²ç»å¤ªå¤šäº†ï¼Œè¯·å¾…ä¼šå„¿å†æ¥ã€‚\n");
 	    destruct(ob);
 	    return;
 	}
@@ -233,8 +233,8 @@ login_cnt = 0;
 #endif
         
 	//we do not welcome young kid playing mud. weiqi...971220.
-	write("¼øÓÚÑ§ÉúµÄÖ÷ÒªÈÎÎñÊÇÑ§Ï°£¬±¾ÓÎÏ·²»»¶Ó­ÖĞĞ¡Ñ§ÉúÀ´Íæ¡£\n");
-	write("ÄúÊÇ·ñÊÇÖĞĞ¡Ñ§Ñ§Éú»òÄêÁä¸üĞ¡£¿(yes/no)");
+	write("é‰´äºå­¦ç”Ÿçš„ä¸»è¦ä»»åŠ¡æ˜¯å­¦ä¹ ï¼Œæœ¬æ¸¸æˆä¸æ¬¢è¿ä¸­å°å­¦ç”Ÿæ¥ç©ã€‚\n");
+	write("æ‚¨æ˜¯å¦æ˜¯ä¸­å°å­¦å­¦ç”Ÿæˆ–å¹´é¾„æ›´å°ï¼Ÿ(yes/no)");
 	input_to( (: if_young :), ob );
 }
 
@@ -253,26 +253,26 @@ private void if_young(string arg, object ob)
         }
 
         if(arg=="\n" || arg=="") {
-	    write("ÄúÊÇ·ñÊÇÖĞĞ¡Ñ§Ñ§Éú»òÄêÁä¸üĞ¡£¿(yes/no)");
+	    write("æ‚¨æ˜¯å¦æ˜¯ä¸­å°å­¦å­¦ç”Ÿæˆ–å¹´é¾„æ›´å°ï¼Ÿ(yes/no)");
 	    input_to( (: if_young :), ob );
 	    return;
 	}
 
 	if( arg[0..0] == "y" || arg[0..0] == "Y" )
 	{
-		write("\nºÃ£¬¸Ï½ôÈ¥Ñ§Ï°²ÅÊÇÕıµÀÀí¡£\n");
+		write("\nå¥½ï¼Œèµ¶ç´§å»å­¦ä¹ æ‰æ˜¯æ­£é“ç†ã€‚\n");
 		destruct(ob);
 		return;
 	}
 
 	if( arg[0..0] != "n" && arg[0..0] != "N" ) {
-	    write("ÄúÊÇ·ñÊÇÖĞĞ¡Ñ§Ñ§Éú»òÄêÁä¸üĞ¡£¿(yes/no)");
+	    write("æ‚¨æ˜¯å¦æ˜¯ä¸­å°å­¦å­¦ç”Ÿæˆ–å¹´é¾„æ›´å°ï¼Ÿ(yes/no)");
 	    input_to( (: if_young :), ob );
 	    return;
 	}
 
 	cat(XYJ_SITES);
-	write("\nÄúµÄÓ¢ÎÄÃû×Ö£º£¨ĞÂÍæ¼ÒÇë¼üÈë new ×¢²á£©");
+	write("\næ‚¨çš„è‹±æ–‡åå­—ï¼šï¼ˆæ–°ç©å®¶è¯·é”®å…¥ new æ³¨å†Œï¼‰");
 	input_to( (: get_id :), ob);
 }
 
@@ -300,7 +300,7 @@ private void get_id(string arg, object ob)
 
 	arg = lower_case(arg);
 	if( !check_legal_id(arg)) {
-		write("ÄúµÄÓ¢ÎÄÃû×Ö£º");
+		write("æ‚¨çš„è‹±æ–‡åå­—ï¼š");
 		input_to("get_id", ob);
 		return;
 	}
@@ -314,7 +314,7 @@ private void get_id(string arg, object ob)
 		// i.e., ppl exist. (has nothing to do with whether it interactive) -- mon 3/15/99
 		//if( !ppl || !interactive(ppl) ) 
 		if( !ppl ) {
-		  write("¶Ô²»Æğ£¬Î÷ÓÎ¼Ç2006µÄÍæ¼ÒÒÑ¾­Ì«¶àÁË£¬Çë´ı»á¶ùÔÙÀ´¡£\n");
+		  write("å¯¹ä¸èµ·ï¼Œè¥¿æ¸¸è®°2006çš„ç©å®¶å·²ç»å¤ªå¤šäº†ï¼Œè¯·å¾…ä¼šå„¿å†æ¥ã€‚\n");
 		  destruct(ob);
 		  return;
 		} 
@@ -322,8 +322,8 @@ private void get_id(string arg, object ob)
 #endif
 
 	//if( wiz_level(arg) < wiz_lock_level ) {
-		//write("¶Ô²»Æğ£¬" + MUD_NAME + "Ä¿Ç°ÏŞÖÆÎ×Ê¦µÈ¼¶ " + WIZ_LOCK_LEVEL
-			//+ " ÒÔÉÏµÄÈË²ÅÄÜÁ¬Ïß¡£\n");
+		//write("å¯¹ä¸èµ·ï¼Œ" + MUD_NAME + "ç›®å‰é™åˆ¶å·«å¸ˆç­‰çº§ " + WIZ_LOCK_LEVEL
+			//+ " ä»¥ä¸Šçš„äººæ‰èƒ½è¿çº¿ã€‚\n");
 		//destruct(ob);
 		//return;
 	//}
@@ -366,7 +366,7 @@ private void get_id(string arg, object ob)
 	}
 
       if(NowLogin>=MaxLimit) {
-	      write(sprintf("¶Ô²»Æğ£¬´ÓÄãµÄIPµØÖ·²»ÄÜÍ¬Ê±µÇÂ¼%sÎ»ÈËÎï¡£\n",
+	      write(sprintf("å¯¹ä¸èµ·ï¼Œä»ä½ çš„IPåœ°å€ä¸èƒ½åŒæ—¶ç™»å½•%sä½äººç‰©ã€‚\n",
 		      chinese_number(MaxLimit+1)));
               destruct(ob);
               return;
@@ -385,24 +385,24 @@ private void get_id(string arg, object ob)
 //		confirm_id("Yes", ob);
 //		return;
 } else if (arg=="new") { // new player login
-                write("\nÇëÄú¸ø×Ô¼ºÈ¡Ò»¸öÓ¢ÎÄÃû×Ö£º");
+                write("\nè¯·æ‚¨ç»™è‡ªå·±å–ä¸€ä¸ªè‹±æ–‡åå­—ï¼š");
 		input_to("get_new_id",ob);
 		return;
 	} else if( file_size(ob->query_save_file() 
 		    + __SAVE_EXTENSION__) >= 0 ) {
 		if( ob->restore() ) {
 			judge_freeze(ob);  
-			write("\nÇëÊäÈëÃÜÂë(¹ÜÀíÃÜÂë»òµÇÂ½ÃÜÂë)£º");
+			write("\nè¯·è¾“å…¥å¯†ç (ç®¡ç†å¯†ç æˆ–ç™»é™†å¯†ç )ï¼š");
 			input_to("get_passwd", 1, ob);
 			return;
 		}
-		write("ÄúµÄÈËÎï´¢´æµµ³öÁËÒ»Ğ©ÎÊÌâ£¬ÇëÀûÓÃ±ğµÄÈËÎïÍ¨ÖªÎ×Ê¦´¦Àí¡£\n");
+		write("æ‚¨çš„äººç‰©å‚¨å­˜æ¡£å‡ºäº†ä¸€äº›é—®é¢˜ï¼Œè¯·åˆ©ç”¨åˆ«çš„äººç‰©é€šçŸ¥å·«å¸ˆå¤„ç†ã€‚\n");
 		destruct(ob);
 		return;
 	} 
 	
-        write("Ã»ÓĞÕâ¸öÍæ¼Ò£®£®£®\n");
-	write("ÄúµÄÓ¢ÎÄÃû×Ö£º£¨ĞÂÍæ¼ÒÇë¼üÈë new ×¢²á£©");
+        write("æ²¡æœ‰è¿™ä¸ªç©å®¶ï¼ï¼ï¼\n");
+	write("æ‚¨çš„è‹±æ–‡åå­—ï¼šï¼ˆæ–°ç©å®¶è¯·é”®å…¥ new æ³¨å†Œï¼‰");
 	input_to("get_id", ob);
 	return;
 }
@@ -411,7 +411,7 @@ private void judge_freeze(object ob)
         int freeze_time;        
       freeze_time=ob->query("freeze_time");
         if( time() < freeze_time ) {            
-write ("¶Ô²»Æğ£¬Õâ¸öÕËºÅÒÑ¾­±»¶³½á,»¹ÓĞ"+(freeze_time+3600-time())/3600 +"Ğ¡Ê±²ÅÄÜÊ¹ÓÃ¡£ \n");
+write ("å¯¹ä¸èµ·ï¼Œè¿™ä¸ªè´¦å·å·²ç»è¢«å†»ç»“,è¿˜æœ‰"+(freeze_time+3600-time())/3600 +"å°æ—¶æ‰èƒ½ä½¿ç”¨ã€‚ \n");
              destruct(ob);
              return;
         }       
@@ -422,7 +422,7 @@ private void get_new_id(string arg, object ob)
 object ppl, *body;  
    int id_count, i, nb=0;  
 // edit by canoe
-//ĞŞ¸Ä¶àÖØµÇÂ½
+//ä¿®æ”¹å¤šé‡ç™»é™†
 
         if(!ob) return;
 
@@ -437,14 +437,14 @@ object ppl, *body;
         }
 
         if(!arg) {
-                write("\nÇëÄú¸ø×Ô¼ºÈ¡Ò»¸öÓ¢ÎÄÃû×Ö£º");
+                write("\nè¯·æ‚¨ç»™è‡ªå·±å–ä¸€ä¸ªè‹±æ–‡åå­—ï¼š");
 		input_to("get_new_id", ob);
 		return;
         }
 
 	arg = lower_case(arg);
 	if( !check_legal_id(arg)) {
-                write("\nÇëÄú¸ø×Ô¼ºÈ¡Ò»¸öÓ¢ÎÄÃû×Ö£º");
+                write("\nè¯·æ‚¨ç»™è‡ªå·±å–ä¸€ä¸ªè‹±æ–‡åå­—ï¼š");
 		input_to("get_new_id", ob);
 		return;
 	}
@@ -457,20 +457,20 @@ object ppl, *body;
 
 	ppl = find_body(arg);
 	if(ppl || arg=="guest" || arg=="new") {
-	    write("Õâ¸öÃû×ÖÒÑ¾­±»±ğµÄÍæ¼ÒÊ¹ÓÃÁË£®£®£®");
-            write("\nÇëÄú¸ø×Ô¼ºÈ¡Ò»¸öÓ¢ÎÄÃû×Ö£º");
+	    write("è¿™ä¸ªåå­—å·²ç»è¢«åˆ«çš„ç©å®¶ä½¿ç”¨äº†ï¼ï¼ï¼");
+            write("\nè¯·æ‚¨ç»™è‡ªå·±å–ä¸€ä¸ªè‹±æ–‡åå­—ï¼š");
 	    input_to("get_new_id",ob);
 	    return;
 	}
 
 	if( file_size(ob->query_save_file() 
 		    + __SAVE_EXTENSION__) >= 0 ) {
-	    write("Õâ¸öÃû×ÖÒÑ¾­±»±ğµÄÍæ¼ÒÊ¹ÓÃÁË£®£®£®");
-            write("\nÇëÄú¸ø×Ô¼ºÈ¡Ò»¸öÓ¢ÎÄÃû×Ö£º");
+	    write("è¿™ä¸ªåå­—å·²ç»è¢«åˆ«çš„ç©å®¶ä½¿ç”¨äº†ï¼ï¼ï¼");
+            write("\nè¯·æ‚¨ç»™è‡ªå·±å–ä¸€ä¸ªè‹±æ–‡åå­—ï¼š");
 	    input_to("get_new_id",ob);
 	    return;
 // edit by canoe
-//ĞŞ¸Ä¶àÖØµÇÂ½ĞÂÈË
+//ä¿®æ”¹å¤šé‡ç™»é™†æ–°äºº
 	} 
         ob->set("new_player", 1);  
         body = children(LOGIN_OB);  
@@ -479,8 +479,8 @@ object ppl, *body;
           if( clonep(body[i]) && body[i]->query("id")==arg  
               && body[i]->query("new_player")==1 ) nb++;  
           if( nb>1 ) {  
-              write("¶Ô²»Æğ£¬ÒÑ¾­ÓĞÈËÔÚÓÃÕâ¸öÓ¢ÎÄÃû×Ö´´ÔìÈËÎïÁË£®£®£®\n");  
-              write("\nÇëÄú¸ø×Ô¼ºÈ¡Ò»¸öÓ¢ÎÄÃû×Ö£º");  
+              write("å¯¹ä¸èµ·ï¼Œå·²ç»æœ‰äººåœ¨ç”¨è¿™ä¸ªè‹±æ–‡åå­—åˆ›é€ äººç‰©äº†ï¼ï¼ï¼\n");  
+              write("\nè¯·æ‚¨ç»™è‡ªå·±å–ä¸€ä¸ªè‹±æ–‡åå­—ï¼š");  
               ob->delete("new_player");  
               input_to("get_new_id",ob);  
               return;  
@@ -496,28 +496,28 @@ private void get_passwd(string pass, object ob)
 {
 	string my_pass,id;
 	object user;
-        // by canoe ĞŞ¸ÄË«ÖØÃÜÂëµÇÂ½Ğ§¹û
+        // by canoe ä¿®æ”¹åŒé‡å¯†ç ç™»é™†æ•ˆæœ
         int pwdflag=0; 
         write("\n");
 	my_pass = ob->query("password");
 	
 	if( crypt(pass, my_pass) == my_pass)
 	{
-	write(HIY"\nÄúÊ¹ÓÃÁËµÇÂ½ÃÜÂë³É¹¦µÇÂ½£¡\n"NOR);
+	write(HIY"\næ‚¨ä½¿ç”¨äº†ç™»é™†å¯†ç æˆåŠŸç™»é™†ï¼\n"NOR);
 	pwdflag=1;
 	} 
 	my_pass=ob->query("super_password");
 	if(!pwdflag
 	&&crypt(pass, my_pass) ==my_pass )
 	{
-	write(HIR"\nÄúÊ¹ÓÃÁË¹ÜÀíÃÜÂë³É¹¦µÇÂ½£¡\nÎÒÃÇ½¨ÒéÄúÖ»ÓĞÔÚÃÜÂë±»µÁµÈÇé¿öÏÂ²ÅÊ¹ÓÃ¹ÜÀíÃÜÂëµÇÂ½£¡\n"NOR);
+	write(HIR"\næ‚¨ä½¿ç”¨äº†ç®¡ç†å¯†ç æˆåŠŸç™»é™†ï¼\næˆ‘ä»¬å»ºè®®æ‚¨åªæœ‰åœ¨å¯†ç è¢«ç›—ç­‰æƒ…å†µä¸‹æ‰ä½¿ç”¨ç®¡ç†å¯†ç ç™»é™†ï¼\n"NOR);
 	pwdflag=1;
 	}
 	if(!pwdflag
 	||!SECURITY_D->match_wiz_site(ob, query_ip_number(ob)) )
 	 {
-		write("ÃÜÂë´íÎó£¡");
-		write("ÇëÖØĞÂÁ¬Ïß£¬¼üÈëÕıÈ·µÄÃÜÂë»òÁíÈ¡Ò»¸öĞÂµÄÓ¢ÎÄÃû×Ö¡£\n");
+		write("å¯†ç é”™è¯¯ï¼");
+		write("è¯·é‡æ–°è¿çº¿ï¼Œé”®å…¥æ­£ç¡®çš„å¯†ç æˆ–å¦å–ä¸€ä¸ªæ–°çš„è‹±æ–‡åå­—ã€‚\n");
 		if((id=ob->query("id")) && member_array(id,
 			SECURITY_D->get_wizlist())!=-1)
 		  log_file("wizlogin",ctime(time())+" "+id+
@@ -529,10 +529,10 @@ private void get_passwd(string pass, object ob)
 		return;
 	}
 	// end
-	// by canoe ĞŞ¸ÄkickoutµÇÂ½Ê±¼äÏŞÖÆ
+	// by canoe ä¿®æ”¹kickoutç™»é™†æ—¶é—´é™åˆ¶
 	if(time()-(int)ob->query("kickout_time") < 600)
 			{
-			write("ÄãÏÖÔÚÃ»ÓĞ½øÈë¡¼Î÷ÓÎ¼Ç2006¡½µÄÈ¨Àû£¬ÇëÊ®·ÖÖÓºóÔÙÁªÏß¡£\n");
+			write("ä½ ç°åœ¨æ²¡æœ‰è¿›å…¥ã€–è¥¿æ¸¸è®°2006ã€—çš„æƒåˆ©ï¼Œè¯·ååˆ†é’Ÿåå†è”çº¿ã€‚\n");
 			destruct(ob);
 			return;
 			}
@@ -548,7 +548,7 @@ private void get_passwd(string pass, object ob)
 			reconnect(ob, user);
 			return;
 		}
-		write("ÄúÒª½«ÁíÒ»¸öÁ¬ÏßÖĞµÄÏàÍ¬ÈËÎï¸Ï³öÈ¥£¬È¡¶ø´úÖ®Âğ£¿(y/n)");
+		write("æ‚¨è¦å°†å¦ä¸€ä¸ªè¿çº¿ä¸­çš„ç›¸åŒäººç‰©èµ¶å‡ºå»ï¼Œå–è€Œä»£ä¹‹å—ï¼Ÿ(y/n)");
 		input_to("confirm_relogin", ob, user);
 		return;
 	}
@@ -564,7 +564,7 @@ private void get_passwd(string pass, object ob)
         destruct(user);
      }
    }
-   write("ÇëÄúÖØĞÂ´´ÔìÕâ¸öÈËÎï¡£\n");
+   write("è¯·æ‚¨é‡æ–°åˆ›é€ è¿™ä¸ªäººç‰©ã€‚\n");
    confirm_id("y", ob);
 }
 
@@ -574,7 +574,7 @@ private void confirm_relogin(string yn, object ob, object user)
 	object old_link;
 
 	if( yn=="" ) {
-		write("ÄúÒª½«ÁíÒ»¸öÁ¬ÏßÖĞµÄÏàÍ¬ÈËÎï¸Ï³öÈ¥£¬È¡¶ø´úÖ®Âğ£¿(y/n)");
+		write("æ‚¨è¦å°†å¦ä¸€ä¸ªè¿çº¿ä¸­çš„ç›¸åŒäººç‰©èµ¶å‡ºå»ï¼Œå–è€Œä»£ä¹‹å—ï¼Ÿ(y/n)");
 		input_to("confirm_relogin", ob, user);
 		return;
 	}	
@@ -582,12 +582,12 @@ private void confirm_relogin(string yn, object ob, object user)
 	if( (yn[0]!='y' && yn[0]!='Y') || !user ) {
 	    // user may be destructed during the process.
 	    // so I put in this check. mon 4/15/98
-		write("ºÃ°É£¬»¶Ó­ÏÂ´ÎÔÙÀ´¡£\n");
+		write("å¥½å§ï¼Œæ¬¢è¿ä¸‹æ¬¡å†æ¥ã€‚\n");
 		destruct(ob);
 		return;
 	} else {
-		tell_object(user, "ÓĞÈË´Ó±ğ´¦( " + query_ip_number(ob)
-			+ " )Á¬ÏßÈ¡´úÄãËù¿ØÖÆµÄÈËÎï¡£\n");
+		tell_object(user, "æœ‰äººä»åˆ«å¤„( " + query_ip_number(ob)
+			+ " )è¿çº¿å–ä»£ä½ æ‰€æ§åˆ¶çš„äººç‰©ã€‚\n");
 		log_file( "USAGE", sprintf("%s(%s) replaced by %s (%s)\n",
 		user->query("name"), user->query("id"),
 			query_ip_number(ob), ctime(time()) ) );
@@ -616,13 +616,13 @@ private void confirm_id(string yn, object ob)
 {
     /*
 	if( yn=="" ) {
-		write("Ê¹ÓÃÕâ¸öÃû×Ö½«»á´´ÔìÒ»¸öĞÂµÄÈËÎï£¬ÄúÈ·¶¨Âğ(y/n)£¿");
+		write("ä½¿ç”¨è¿™ä¸ªåå­—å°†ä¼šåˆ›é€ ä¸€ä¸ªæ–°çš„äººç‰©ï¼Œæ‚¨ç¡®å®šå—(y/n)ï¼Ÿ");
 		input_to("confirm_id", ob);
 		return;
 	}	
 
 	if( yn[0]!='y' && yn[0]!='Y' ) {
-		write("ºÃ°É£¬ÄÇÃ´ÇëÖØĞÂÊäÈëÄúµÄÓ¢ÎÄÃû×Ö£º");
+		write("å¥½å§ï¼Œé‚£ä¹ˆè¯·é‡æ–°è¾“å…¥æ‚¨çš„è‹±æ–‡åå­—ï¼š");
 		input_to("get_id", ob);
 		return;
 	}
@@ -631,13 +631,13 @@ private void confirm_id(string yn, object ob)
 
 	write( @TEXT
 
-ÇëÄú¸ø×Ô¼ºÏëÒ»¸ö·ûºÏ¡¼Î÷ÓÎ¼Ç2006¡½Éñ»°ÊÀ½çµÄÖĞÎÄÃû×Ö¡£Õâ
-¸öÃû×Ö½«´ú±íÄãÔÚÎ÷ÓÎ¼Ç2006ÖĞµÄÈËÎï£¬¶øÇÒÍùºó½«²»ÄÜÔÙ¸ü¸Ä¡£
-Çë²»ÒªÈ¡Ò»Ğ©²»ÑÅ»òÊÇÈİÒ×Ôì³ÉËûÈËÀ§ÈÅµÄÃû×Ö¡£
+è¯·æ‚¨ç»™è‡ªå·±æƒ³ä¸€ä¸ªç¬¦åˆã€–è¥¿æ¸¸è®°2006ã€—ç¥è¯ä¸–ç•Œçš„ä¸­æ–‡åå­—ã€‚è¿™
+ä¸ªåå­—å°†ä»£è¡¨ä½ åœ¨è¥¿æ¸¸è®°2006ä¸­çš„äººç‰©ï¼Œè€Œä¸”å¾€åå°†ä¸èƒ½å†æ›´æ”¹ã€‚
+è¯·ä¸è¦å–ä¸€äº›ä¸é›…æˆ–æ˜¯å®¹æ˜“é€ æˆä»–äººå›°æ‰°çš„åå­—ã€‚
 
 TEXT
 	);
-	write("ÄúµÄÖĞÎÄÃû×Ö£º");
+	write("æ‚¨çš„ä¸­æ–‡åå­—ï¼š");
 	ob->set_temp("get_name",0);
 	input_to("get_name", ob);
 }
@@ -655,12 +655,12 @@ private void get_name(string arg, object ob)
 		arg=default_prefix[random(sizeof(default_prefix))]+
 		    default_name[random(sizeof(default_name))];
 
-		write("ÒòÎªÄã²»ÄÜÊäÈëÊÊµ±µÄÖĞÎÄÃû×Ö£¬ÏµÍ³Ö¸¶¨ÄãµÄÃû×ÖÎª£º"+
+		write("å› ä¸ºä½ ä¸èƒ½è¾“å…¥é€‚å½“çš„ä¸­æ–‡åå­—ï¼Œç³»ç»ŸæŒ‡å®šä½ çš„åå­—ä¸ºï¼š"+
 			arg+"\n");
-		write("ÇëÔÚ½øÈëÓÎÏ·ºóÇëÎ×Ê¦°ïÖúĞŞ¸Ä¡£\n");
+		write("è¯·åœ¨è¿›å…¥æ¸¸æˆåè¯·å·«å¸ˆå¸®åŠ©ä¿®æ”¹ã€‚\n");
 
 	    } else {
-		write("ÄúµÄÖĞÎÄÃû×Ö£º");
+		write("æ‚¨çš„ä¸­æ–‡åå­—ï¼š");
 		input_to("get_name", ob);
 		return;
 	    }
@@ -668,9 +668,9 @@ private void get_name(string arg, object ob)
 // by canoe for suppwd
 	printf("%O\n", ob);
 	ob->set("name", arg);
-	write(HIG"\n×¢Òâ£ºÈËÎï¿ÚÁîĞŞ¸Ä¡¢µµ°¸±¸·İ¡¢×ÔÉ±µÈĞèÒª¹ÜÀíÃÜÂë£»\n\n"NOR);
-	write(HIR"      Ò»°ãÇé¿öÏÂ²»Óè¸ü¸Ä£¬ÇëÎñ±ØÍ×ÉÆ±£´æ¡£\n\n"NOR);
-	write(HIY"ÇëÉè¶¨ÄúµÄ¹ÜÀíÃÜÂë£º"NOR);
+	write(HIG"\næ³¨æ„ï¼šäººç‰©å£ä»¤ä¿®æ”¹ã€æ¡£æ¡ˆå¤‡ä»½ã€è‡ªæ€ç­‰éœ€è¦ç®¡ç†å¯†ç ï¼›\n\n"NOR);
+	write(HIR"      ä¸€èˆ¬æƒ…å†µä¸‹ä¸äºˆæ›´æ”¹ï¼Œè¯·åŠ¡å¿…å¦¥å–„ä¿å­˜ã€‚\n\n"NOR);
+	write(HIY"è¯·è®¾å®šæ‚¨çš„ç®¡ç†å¯†ç ï¼š"NOR);
 	input_to("get_super_password", 1, ob);
 }
 
@@ -678,12 +678,12 @@ private void get_super_password(string pass, object ob)
 {
 	write("\n");
 	if( !check_legal_password(ob,pass)) {
-		write(HIW"ÇëÖØĞÂÉè¶¨ÄúµÄÃÜÂë£º");
+		write(HIW"è¯·é‡æ–°è®¾å®šæ‚¨çš„å¯†ç ï¼š");
               	input_to("get_super_password", 1, ob);
 		return;
 	}
 	ob->set("super_password", crypt(pass,0) );
-	write(HIR"ÇëÔÙÊäÈëÒ»´ÎÄúµÄ¹ÜÀíÃÜÂë£¬ÒÔÈ·ÈÏÄúÃ»¼Ç´í£º"NOR);
+	write(HIR"è¯·å†è¾“å…¥ä¸€æ¬¡æ‚¨çš„ç®¡ç†å¯†ç ï¼Œä»¥ç¡®è®¤æ‚¨æ²¡è®°é”™ï¼š"NOR);
 	input_to("confirm_super_password", 1, ob);
 }
 private void confirm_super_password(string pass, object ob)
@@ -692,12 +692,12 @@ private void confirm_super_password(string pass, object ob)
 	write("\n");
 	old_pass = ob->query("super_password");
 	if( crypt(pass, old_pass)!=old_pass ) {
-		write(HIY"ÄúÁ½´ÎÊäÈëµÄ¹ÜÀíÃÜÂë²¢²»Ò»Ñù£¬ÇëÖØĞÂÉè¶¨Ò»´Î¹ÜÀíÃÜÂë£º"NOR);
+		write(HIY"æ‚¨ä¸¤æ¬¡è¾“å…¥çš„ç®¡ç†å¯†ç å¹¶ä¸ä¸€æ ·ï¼Œè¯·é‡æ–°è®¾å®šä¸€æ¬¡ç®¡ç†å¯†ç ï¼š"NOR);
 		input_to("get_super_password", 1, ob);
 		return;
 	}
-	write(HIC"ÓÎÏ·µÇÂ½ÃÜÂëÊÇÖ¸ÄúÃ¿´Î½øÈëÓÎÏ·Ê±±ØĞëÊäÈëµÄÃÜÂë¡£\n\n"NOR);
-	write(HIG"ÇëÉè¶¨ÄúµÄÓÎÏ·µÇÂ½ÃÜÂë£º"NOR);
+	write(HIC"æ¸¸æˆç™»é™†å¯†ç æ˜¯æŒ‡æ‚¨æ¯æ¬¡è¿›å…¥æ¸¸æˆæ—¶å¿…é¡»è¾“å…¥çš„å¯†ç ã€‚\n\n"NOR);
+	write(HIG"è¯·è®¾å®šæ‚¨çš„æ¸¸æˆç™»é™†å¯†ç ï¼š"NOR);
 	input_to("new_password", 1, ob);
 }
 // end
@@ -705,17 +705,17 @@ private void new_password(string pass, object ob)
 {
 	write("\n");
 	if( strlen(pass)<5 ) {
-		write("ÃÜÂëÖÁÉÙÒªÓÉÎå¸ö×Ö·û×é³É£¬ÇëÖØÉèÄúµÄÃÜÂë£º");
+		write("å¯†ç è‡³å°‘è¦ç”±äº”ä¸ªå­—ç¬¦ç»„æˆï¼Œè¯·é‡è®¾æ‚¨çš„å¯†ç ï¼š");
 		input_to("new_password", 1, ob);
 		return;
 	}
 	if( crypt(pass, ob->query("super_password"))==ob->query("super_password") ) {
-		write("ÄúµÄµÇÂ½ÃÜÂë²»ÄÜºÍ¹ÜÀíÃÜÂëÒ»Ñù£¬ÇëÖØÉèÄúµÄÃÜÂë£º");
+		write("æ‚¨çš„ç™»é™†å¯†ç ä¸èƒ½å’Œç®¡ç†å¯†ç ä¸€æ ·ï¼Œè¯·é‡è®¾æ‚¨çš„å¯†ç ï¼š");
 		input_to("new_password", 1, ob);
 		return;
 	}
 	ob->set("password", crypt(pass,0) );
-	write(HIY"ÇëÔÙÊäÈëÒ»´ÎÄúµÄÃÜÂë£¬ÒÔÈ·ÈÏÄúÃ»¼Ç´í£º"NOR);
+	write(HIY"è¯·å†è¾“å…¥ä¸€æ¬¡æ‚¨çš„å¯†ç ï¼Œä»¥ç¡®è®¤æ‚¨æ²¡è®°é”™ï¼š"NOR);
 	input_to("confirm_password", 1, ob);
 }
 
@@ -725,26 +725,26 @@ private void confirm_password(string pass, object ob)
 	write("\n");
 	old_pass = ob->query("password");
 	if( crypt(pass, old_pass)!=old_pass ) {
-		write("ÄúÁ½´ÎÊäÈëµÄÃÜÂë²¢²»Ò»Ñù£¬ÇëÖØĞÂÉè¶¨Ò»´ÎµÇÂ½ÃÜÂë£º");
+		write("æ‚¨ä¸¤æ¬¡è¾“å…¥çš„å¯†ç å¹¶ä¸ä¸€æ ·ï¼Œè¯·é‡æ–°è®¾å®šä¸€æ¬¡ç™»é™†å¯†ç ï¼š");
 		input_to("new_password", 1, ob);
 		return;
 	}
 
-	write("ÄúµÄµç×ÓÓÊ¼şµØÖ·£º");
+	write("æ‚¨çš„ç”µå­é‚®ä»¶åœ°å€ï¼š");
 	input_to("get_email",  ob);
 }
 
 private void get_email(string email, object ob)
 {
 	object user;
-        // By Canoe Ç¿µ÷emailÒ»¶¨ÒªÊäÈëÕıÈ·
+        // By Canoe å¼ºè°ƒemailä¸€å®šè¦è¾“å…¥æ­£ç¡®
         string id,addr;
         write("\n");
          if (email=="" || strsrch(email,".")==-1 
         || sscanf(email,"%s@%s",id,addr) !=2)
         {
-		write(HIC"µç×ÓÓÊ¼şµØÖ·ĞèÒªÊÇ id@dtxy.net µÄ¸ñÊ½¡£\n");
-		write(HIW"ÄúµÄµç×ÓÓÊ¼şµØÖ·£º"NOR);
+		write(HIC"ç”µå­é‚®ä»¶åœ°å€éœ€è¦æ˜¯ id@dtxy.net çš„æ ¼å¼ã€‚\n");
+		write(HIW"æ‚¨çš„ç”µå­é‚®ä»¶åœ°å€ï¼š"NOR);
 		input_to("get_email", ob);
 		return;
 	}
@@ -760,24 +760,24 @@ private void get_email(string email, object ob)
 	    return;
 	}
 
-	write("ÄúÒª°çÑİÄĞĞÔ(m)µÄ½ÇÉ«»òÅ®ĞÔ(f)µÄ½ÇÉ«£¿");
+	write("æ‚¨è¦æ‰®æ¼”ç”·æ€§(m)çš„è§’è‰²æˆ–å¥³æ€§(f)çš„è§’è‰²ï¼Ÿ");
 	input_to("get_gender", ob, user);
 }
 
 private void get_gender(string gender, object ob, object user)
 {
 	if( gender=="" ) {
-		write("ÄúÒª°çÑİÄĞĞÔ(m)µÄ½ÇÉ«»òÅ®ĞÔ(f)µÄ½ÇÉ«£¿");
+		write("æ‚¨è¦æ‰®æ¼”ç”·æ€§(m)çš„è§’è‰²æˆ–å¥³æ€§(f)çš„è§’è‰²ï¼Ÿ");
 		input_to("get_gender", ob, user);
 		return;
 	}
 
 	if( gender[0]=='m' || gender[0]=='M' )
-		user->set("gender", "ÄĞĞÔ");
+		user->set("gender", "ç”·æ€§");
 	else if( gender[0]=='f' || gender[0]=='F' )
-		user->set("gender", "Å®ĞÔ" );
+		user->set("gender", "å¥³æ€§" );
 	else {
-		write("¶Ô²»Æğ£¬ÄúÖ»ÄÜÑ¡ÔñÄĞĞÔ(m)»òÅ®ĞÔ(f)µÄ½ÇÉ«£º");
+		write("å¯¹ä¸èµ·ï¼Œæ‚¨åªèƒ½é€‰æ‹©ç”·æ€§(m)æˆ–å¥³æ€§(f)çš„è§’è‰²ï¼š");
 		input_to("get_gender", ob, user);
 		return;
 	}
@@ -796,7 +796,7 @@ object make_body(object ob)
         }
 	user = new(ob->query("body"));
 	if(!user) {
-		write("ÏÖÔÚ¿ÉÄÜÓĞÈËÕıÔÚĞŞ¸ÄÍæ¼ÒÎï¼şµÄ³ÌÊ½£¬ÎŞ·¨½øĞĞ¸´ÖÆ¡£\n");
+		write("ç°åœ¨å¯èƒ½æœ‰äººæ­£åœ¨ä¿®æ”¹ç©å®¶ç‰©ä»¶çš„ç¨‹å¼ï¼Œæ— æ³•è¿›è¡Œå¤åˆ¶ã€‚\n");
 		write(err+"\n");
 		return 0;
 	}
@@ -835,7 +835,7 @@ private void confirm_gift(string yn, object ob, object user)
 	user->set("no_gift",1);
 
 	    CHAR_D->setup_char(user); //setup user weight. mon 11/7/97
-	    user->set("title", "´óÌÆÓÎÃñ");
+	    user->set("title", "å¤§å”æ¸¸æ°‘");
 	    user->set("birthday", time() );
 	    user->set("potential", 99);
 	    user->set("food", user->max_food_capacity());
@@ -847,7 +847,7 @@ private void confirm_gift(string yn, object ob, object user)
 	    ob->set("last_from",query_ip_number(ob));
 	    ob->set("last_on",time());
 // edit by canoe
-//ĞŞ¸Ä¶àÖØµÇÂ½ĞÂÈË
+//ä¿®æ”¹å¤šé‡ç™»é™†æ–°äºº
 ob->delete("new_player");  
 //over
 
@@ -868,7 +868,7 @@ varargs void enter_world(object ob, object user, int silent)
 	string ip_from;
 	int num;
         ////////////
-	// Add for ÉÏÏßÍ¨Öª By Canoe 2001.03.29
+	// Add for ä¸Šçº¿é€šçŸ¥ By Canoe 2001.03.29
        int qqnum;
        string *qqfriends;
        object qqob;
@@ -883,7 +883,7 @@ varargs void enter_world(object ob, object user, int silent)
 
 	exec(user, ob);
 
-	write("\nÄ¿Ç°È¨ÏŞ£º" + wizhood(user) + "\n");
+	write("\nç›®å‰æƒé™ï¼š" + wizhood(user) + "\n");
 	user->setup();
 
 	// In case of new player, we save them here right aftre setup 
@@ -926,7 +926,7 @@ varargs void enter_world(object ob, object user, int silent)
 			startroom = START_ROOM;
 			user->set("startroom", START_ROOM);
 		}
-		// by canoe ĞŞ¸Ä¶àÎïÆ·Ê±Í»È»quit²»ÄÜ½ømud Bug
+		// by canoe ä¿®æ”¹å¤šç‰©å“æ—¶çªç„¶quitä¸èƒ½è¿›mud Bug
 		if(!environment(user))
 		       {
 		       	user->move(START_ROOM);
@@ -935,13 +935,13 @@ varargs void enter_world(object ob, object user, int silent)
 		}
 		// end
 				if(!wizardp(user) || !user->query("env/invisibility"))
-		tell_room(startroom, user->query("name") + "Á¬Ïß½øÈëÕâ¸öÊÀ½ç¡£\n",
+		tell_room(startroom, user->query("name") + "è¿çº¿è¿›å…¥è¿™ä¸ªä¸–ç•Œã€‚\n",
 			({user}));
 	     }
 	        if(file_size("/log/notice")>0){
-			write(CYN"     ¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô"HIR"Î÷ÓÎ¼Ç2006Á¬ÏßÍ¨Öª"NOR CYN"¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô\n");
+			write(CYN"     â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡"HIR"è¥¿æ¸¸è®°2006è¿çº¿é€šçŸ¥"NOR CYN"â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡\n");
           		write("     "+read_file("/log/notice"));
-   	  		write(CYN"     ¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô\n"NOR);        }
+   	  		write(CYN"     â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡\n"NOR);        }
    		mbx=ob->query_temp("mbox_ob");
 		if (!mbx) {
 		  mbx=new(MAILBOX_OB);
@@ -949,22 +949,22 @@ varargs void enter_world(object ob, object user, int silent)
                 }
 		num=mbx->query_new_mail();
 		if( num>0 ) {
-	          write( GRN + "\nÇ§ÀïÑÛ¸æËßÄã£ºÓĞÄú"
+	          write( GRN + "\nåƒé‡Œçœ¼å‘Šè¯‰ä½ ï¼šæœ‰æ‚¨"
 		    +chinese_number(num)+
-		    "·âĞÅ£¡Çëµ½ÄÏ³Ç¿ÍÕ»À´Ò»ÌË£®£®£®\n\n" + NOR);
+		    "å°ä¿¡ï¼è¯·åˆ°å—åŸå®¢æ ˆæ¥ä¸€è¶Ÿï¼ï¼ï¼\n\n" + NOR);
 		}
 		destruct(mbx);
 	      	ip_from="/adm/daemons/ipd"->seek_ip_address(query_ip_number(user));
 // add by canoe 2001-06-17
-// wizÉÏÏßÍ¨Öª
-   CHANNEL_D->do_channel( this_object(),wizardp(user)?"wiz":"sys",sprintf(NOR WHT "%sÓÉ " HIG "%s" NOR WHT "Á¬Ïß½øÈë,IPÀ´×Ô£º"HIG"%s"NOR,user->name()+"("+capitalize(user->query("id")) + ")", query_ip_number(user), ip_from)); 
-// over ÉÏÏßÍ¨Öª
+// wizä¸Šçº¿é€šçŸ¥
+   CHANNEL_D->do_channel( this_object(),wizardp(user)?"wiz":"sys",sprintf(NOR WHT "%sç”± " HIG "%s" NOR WHT "è¿çº¿è¿›å…¥,IPæ¥è‡ªï¼š"HIG"%s"NOR,user->name()+"("+capitalize(user->query("id")) + ")", query_ip_number(user), ip_from)); 
+// over ä¸Šçº¿é€šçŸ¥
 		}
 
 	UPDATE_D->check_user(user, 0);
 	TOPTEN_D->topten_checkplayer(user);
      //////////////////////////////////////////////////////
-     // Add for QQÉÏÏßÍ¨Öª By Canoe 2001.03.29
+     // Add for QQä¸Šçº¿é€šçŸ¥ By Canoe 2001.03.29
 	if(mapp(user->query("qq"))
 	   && sizeof(user->query("qq"))!=0
 	   &&!user->query("env/invisibility")) {
@@ -972,7 +972,7 @@ varargs void enter_world(object ob, object user, int silent)
 	 for(qqnum=0;qqnum<sizeof(qqfriends);qqnum++)
                 {
 				qqob=find_player(qqfriends[qqnum]);
-				tell_object(qqob,BLINK HIG+"´óÌÆĞÅÊ¹Í¨ÖªÄú£ºÄãµÄºÃÓÑ"+user->query("name")+"["+capitalize(user->query("id"))+"]ÉÏÏßÁË£¡£¡\n"+NOR);
+				tell_object(qqob,BLINK HIG+"å¤§å”ä¿¡ä½¿é€šçŸ¥æ‚¨ï¼šä½ çš„å¥½å‹"+user->query("name")+"["+capitalize(user->query("id"))+"]ä¸Šçº¿äº†ï¼ï¼\n"+NOR);
 		}
          }
      ////////////////////////////////////////////////////////
@@ -984,7 +984,7 @@ varargs void enter_world(object ob, object user, int silent)
         }
       }
     // by canoe
-    //  "/cmds/std/news"->check_news(user); // by canoe ĞŞ¸ÄÉÏÏßĞÂÎÅÍ¨Öª 
+    //  "/cmds/std/news"->check_news(user); // by canoe ä¿®æ”¹ä¸Šçº¿æ–°é—»é€šçŸ¥ 
     // end
     if ("/cmds/usr/pkgame"->query_pk() )
 		"/cmds/usr/pkgame"->main(user);
@@ -1009,11 +1009,11 @@ varargs void reconnect(object ob, object user, int silent)
 
 	user->reconnect();
 	if( !silent && !user->query("env/invisibility")) {
-		tell_room(environment(user), user->query("name") + "ÖØĞÂÁ¬Ïß»Øµ½Õâ¸öÊÀ½ç¡£\n",
+		tell_room(environment(user), user->query("name") + "é‡æ–°è¿çº¿å›åˆ°è¿™ä¸ªä¸–ç•Œã€‚\n",
 		({user}));
-		// By canoe ,wizµÇÂ½Í¨¸æ
+		// By canoe ,wizç™»é™†é€šå‘Š
 		CHANNEL_D->do_channel( this_object(),(wizardp(user)?"wiz" :"sys"),
-			sprintf("%sÓÉ%sÖØĞÂÁ¬Ïß½øÈë¡£", user->query("name")+"(" + capitalize(user->query("id")) + ")", query_ip_name(user)) );
+			sprintf("%sç”±%sé‡æ–°è¿çº¿è¿›å…¥ã€‚", user->query("name")+"(" + capitalize(user->query("id")) + ")", query_ip_name(user)) );
 	        // end
 	}
 	UPDATE_D->check_user(user, 1); // this is for reconnect.
@@ -1027,18 +1027,18 @@ int check_legal_id(string id)
 	i = strlen(id);
 	
 	if( (strlen(id) < 3) || (strlen(id) > 8 ) ) {
-		write("¶Ô²»Æğ£¬ÄãµÄÓ¢ÎÄÃû×Ö±ØĞëÊÇ 3 µ½ 8 ¸öÓ¢ÎÄ×ÖÄ¸¡£\n");
+		write("å¯¹ä¸èµ·ï¼Œä½ çš„è‹±æ–‡åå­—å¿…é¡»æ˜¯ 3 åˆ° 8 ä¸ªè‹±æ–‡å­—æ¯ã€‚\n");
 		return 0;
 	}
 	while(i--)
 		if( id[i]<'a' || id[i]>'z' ) {
-			write("¶Ô²»Æğ£¬ÄãµÄÓ¢ÎÄÃû×ÖÖ»ÄÜÓÃÓ¢ÎÄ×ÖÄ¸¡£\n");
+			write("å¯¹ä¸èµ·ï¼Œä½ çš„è‹±æ–‡åå­—åªèƒ½ç”¨è‹±æ–‡å­—æ¯ã€‚\n");
 			return 0;
 		}
 	legalid = explode(read_file(BANNED_ID), "\n");
 	for(i=0; i<sizeof(legalid); i++)   {
 	   if( id == legalid[i] )   {
-		  write("¶Ô²»Æğ£¬ÕâÖÖÃû×Ö»áÔì³ÉÆäËûÈËµÄÀ§ÈÅ¡£\n");
+		  write("å¯¹ä¸èµ·ï¼Œè¿™ç§åå­—ä¼šé€ æˆå…¶ä»–äººçš„å›°æ‰°ã€‚\n");
 		  return 0;
        }
 	}
@@ -1052,21 +1052,21 @@ int check_legal_name(string name)
 	i = strlen(name);
 	
 	if( (strlen(name) < 2) || (strlen(name) > 12 ) ) {
-		write("¶Ô²»Æğ£¬ÄãµÄÖĞÎÄÃû×Ö±ØĞëÊÇÒ»µ½Áù¸öÖĞÎÄ×Ö¡£\n");
+		write("å¯¹ä¸èµ·ï¼Œä½ çš„ä¸­æ–‡åå­—å¿…é¡»æ˜¯ä¸€åˆ°å…­ä¸ªä¸­æ–‡å­—ã€‚\n");
 		return 0;
 	}
 	while(i--) {
 		if( name[i]<=' ' ) {
-			write("¶Ô²»Æğ£¬ÄãµÄÖĞÎÄÃû×Ö²»ÄÜÓÃ¿ØÖÆ×Ö·û¡£\n");
+			write("å¯¹ä¸èµ·ï¼Œä½ çš„ä¸­æ–‡åå­—ä¸èƒ½ç”¨æ§åˆ¶å­—ç¬¦ã€‚\n");
 			return 0;
 		}
 		if( i%2==0 && !is_chinese(name[i..<0]) ) {
-			write("¶Ô²»Æğ£¬ÇëÄúÓÃ¡¸ÖĞÎÄ¡¹È¡Ãû×Ö¡£\n");
+			write("å¯¹ä¸èµ·ï¼Œè¯·æ‚¨ç”¨ã€Œä¸­æ–‡ã€å–åå­—ã€‚\n");
 			return 0;
 		}
 	}
 	if( member_array(name, banned_name)!=-1 ) {
-		write("¶Ô²»Æğ£¬ÕâÖÖÃû×Ö»áÔì³ÉÆäËûÈËµÄÀ§ÈÅ¡£\n");
+		write("å¯¹ä¸èµ·ï¼Œè¿™ç§åå­—ä¼šé€ æˆå…¶ä»–äººçš„å›°æ‰°ã€‚\n");
 		return 0;
 	}
 
@@ -1120,13 +1120,13 @@ int check_legal_password(object ob,string pass)
 	string id;
         i = strlen(pass);
         if( strlen(pass) <= 6)   {
-                write(WHT"¶Ô²»Æğ£¬ÄãµÄ¹ÜÀíÃÜÂë±ØĞë×îÉÙÆß¸ö×Ö·û¡£\n");
+                write(WHT"å¯¹ä¸èµ·ï¼Œä½ çš„ç®¡ç†å¯†ç å¿…é¡»æœ€å°‘ä¸ƒä¸ªå­—ç¬¦ã€‚\n");
                 return 0;
         }
 	id= ob->query("id");	
 	if ( strsrch(id, pass) != -1 || strsrch(pass,id) != -1)
 	{
-	write(WHT"¶Ô²»Æğ£¬ÄãµÄ¹ÜÀíÃÜÂëºÍÄãµÄÓ¢ÎÄÃû×ÖÌ«ÏóÁË¡£\n"NOR);
+	write(WHT"å¯¹ä¸èµ·ï¼Œä½ çš„ç®¡ç†å¯†ç å’Œä½ çš„è‹±æ–‡åå­—å¤ªè±¡äº†ã€‚\n"NOR);
                 return 0;
         }
 
@@ -1138,8 +1138,8 @@ int check_legal_password(object ob,string pass)
 	if( bigletter == 0 || smlletter == 0 || 
 	bigletter+smlletter == strlen(pass))
 {
-        write(WHT"ÄúµÄ¹ÜÀíÃÜÂë±ØĞè°üº¬´óĞ´" + RED"ºÍ" + WHT"Ğ¡Ğ´Ó¢ÎÄ×ÖÄ¸"
-		+ RED"ºÍ" + WHT"ÆäËüÌØÊâ·ûºÅ£¨Êı×Ö£¬±êµã£©¡£\n"NOR);
+        write(WHT"æ‚¨çš„ç®¡ç†å¯†ç å¿…éœ€åŒ…å«å¤§å†™" + RED"å’Œ" + WHT"å°å†™è‹±æ–‡å­—æ¯"
+		+ RED"å’Œ" + WHT"å…¶å®ƒç‰¹æ®Šç¬¦å·ï¼ˆæ•°å­—ï¼Œæ ‡ç‚¹ï¼‰ã€‚\n"NOR);
 	return 0;
 }
         return 1;

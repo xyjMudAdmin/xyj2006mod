@@ -4,10 +4,10 @@ inherit BULLETIN_BOARD;
 
 void create()
 {
- set_name("ĞÂÎÅ·¢²¼ÁôÑÔ°å", ({ "board" }) );
+ set_name("æ–°é—»å‘å¸ƒç•™è¨€æ¿", ({ "board" }) );
 set("location", "/d/wiz/newsroom");
  set("board_id", "ann_b");
-	set("long",	"ÕâÊÇÒ»¸ö¹©ÈËÁôÑÔ¼ÇÊÂµÄÁôÑÔ°å¡£\n" );
+	set("long",	"è¿™æ˜¯ä¸€ä¸ªä¾›äººç•™è¨€è®°äº‹çš„ç•™è¨€æ¿ã€‚\n" );
 	setup();
 	set("capacity", 100);
 	replace_program(BULLETIN_BOARD);

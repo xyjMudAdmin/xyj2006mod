@@ -5,10 +5,10 @@ inherit NPC;
 int ask_chen();
 void create()
 {
-  set_name("ÒóÎÂ½¿", ({"yin wenjiao", "yin", "wenjiao"}));
-  set("long", "Òó·òÈËÄËÊÇÒó¿ªÉ½Ö®Å®£¬ÐþÞÊÖ®Ä¸¡£\n");
-  set("title", "Óù´ÍÏÍ·òÈË");
-  set("gender", "Å®ÐÔ");
+  set_name("æ®·æ¸©å¨‡", ({"yin wenjiao", "yin", "wenjiao"}));
+  set("long", "æ®·å¤«äººä¹ƒæ˜¯æ®·å¼€å±±ä¹‹å¥³ï¼ŒçŽ„å¥˜ä¹‹æ¯ã€‚\n");
+  set("title", "å¾¡èµè´¤å¤«äºº");
+  set("gender", "å¥³æ€§");
   set("age", 50);
   set("per", 35);
   set("attitude", "peaceful");
@@ -27,7 +27,7 @@ void create()
   set("max_mana",300);
   set("force_factor",5);
   set("inquiry", ([
-        "³Â¹âÈï":   (: ask_chen :),
+        "é™ˆå…‰è•Š":   (: ask_chen :),
       ]));
   setup();
   carry_object("/d/obj/cloth/skirt")->wear();
@@ -37,16 +37,16 @@ void create()
 int ask_chen()
 {
         object ob = this_player();
-//by dragon ÅÐ¶ÏÊÇ·ñdntg over for laojunlu is the last one of dntg
+//by dragon åˆ¤æ–­æ˜¯å¦dntg over for laojunlu is the last one of dntg
         if(  ob->query("obstacle/jz") == "done" )
-	return notify_fail("ËûÊÇÎÒÕÉ·ò¡£");
+	return notify_fail("ä»–æ˜¯æˆ‘ä¸ˆå¤«ã€‚");
         
 	if( present("liu hong",environment() ))
-        return notify_fail("Õâ¸ö.......");
+        return notify_fail("è¿™ä¸ª.......");
 
         command("cry1");
         ob->set_temp("obstacle/jz_yin_asked",1);
-        command("say ÎÒºÃÃü¿à°¡£¬ÕÉ·òºÍ¶ù×Ó¶¼ËÀÁË¡£");
+        command("say æˆ‘å¥½å‘½è‹¦å•Šï¼Œä¸ˆå¤«å’Œå„¿å­éƒ½æ­»äº†ã€‚");
 	return 1;
            
 }
@@ -64,8 +64,8 @@ int accept_object(object who, object ob)
         {
         command("ah");
         command("nocry");
-        command("say ÄãÊÇ´ÓÄÄÄÃÀ´µÄ£¿ÎÒ¶ùÏÖÔÚÔõÃ´ÑùÁË¡£\n");
-        tell_room(environment(this_object()),HIR"ºöÈ»Áõºé£¬Àî±ë´³ÁË½øÀ´¡£\n"NOR);
+        command("say ä½ æ˜¯ä»Žå“ªæ‹¿æ¥çš„ï¼Ÿæˆ‘å„¿çŽ°åœ¨æ€Žä¹ˆæ ·äº†ã€‚\n");
+        tell_room(environment(this_object()),HIR"å¿½ç„¶åˆ˜æ´ªï¼ŒæŽå½ªé—¯äº†è¿›æ¥ã€‚\n"NOR);
         who->set_temp("obstacle/jz_given",1);
         call_out("liuhong_appear",1,who);
         return 1;

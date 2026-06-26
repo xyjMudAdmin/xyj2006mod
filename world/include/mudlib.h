@@ -3,13 +3,13 @@
 
 //  The base distribution mudlib name.  
 
-#define MUDLIB_NAME                             "Î÷ÓÎ¼Ç2006"
+#define MUDLIB_NAME                             "è¥¿æ¸¸è®°2006"
 #define MUDLIB_VERSION_NUMBER	"1.0"
 #define MUDLIB_VERSION			(MUDLIB_NAME + " " + MUDLIB_VERSION_NUMBER)
 
 #define INTERMUD_MUD_NAME               "DTXY"
-#define INTERMUD_NAME                   "Î÷ÓÎ¼Ç2006-×ÜÕ¾"
-#define CHINESE_MUD_NAME                "Î÷ÓÎ¼Ç2006-×ÜÕ¾"
+#define INTERMUD_NAME                   "è¥¿æ¸¸è®°2006-æ€»ç«™"
+#define CHINESE_MUD_NAME                "è¥¿æ¸¸è®°2006-æ€»ç«™"
 #define MUD_ADMIN                       "torrow0812@21cn.com"
 #define MUD_WEB                           "floveu.126.com"
 #define MUDLIB_ENCODING                    "GB"

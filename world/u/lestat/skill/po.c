@@ -1,5 +1,5 @@
-//lestat for À¥ÂØÉ½
-//2001 ÌìÁúÆÆ
+//lestat for æ˜†ä»‘å±±
+//2001 å¤©é¾™ç ´
  
 #include <ansi.h>
 
@@ -19,34 +19,34 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸ÌìÁúÆÆ¡¹?\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œå¤©é¾™ç ´ã€?\n");
         if(me->query_temp("BAIGU_perform")) 
-                return notify_fail("ÄãÒÑ¾­Ê¹³ö¡¸ÌìÁúÆÆ¡¹ÁË£¡\n");
+                return notify_fail("ä½ å·²ç»ä½¿å‡ºã€Œå¤©é¾™ç ´ã€äº†ï¼\n");
         if( time()-(int)me->query_temp("BAIGU_end") < 3 )
-                return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+                return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
 
         if(!me->is_fighting(target) )
-                return notify_fail("ÌìÁúÆÆÖ»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ!!\n");
+                return notify_fail("å¤©é¾™ç ´åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨!!\n");
 
         if((int)me->query("max_force") <1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") <50 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 /*
         if((int)me->query_skill("jueqingbian",1) <100)
-                return notify_fail("ÄãµÄ¾øÇé±Þ¼¶±ð»¹²»¹»Ê©Õ¹ÕâÒ»ÕÐÌìÁúÆÆ!!\n");
+                return notify_fail("ä½ çš„ç»æƒ…éž­çº§åˆ«è¿˜ä¸å¤Ÿæ–½å±•è¿™ä¸€æ‹›å¤©é¾™ç ´!!\n");
         if((int)me->query_skill("moondance",1) <100)
-                return notify_fail("ÄãµÄÀäÔÂÄýÏãÎèµÈ¼¶²»¹»!!\n");
+                return notify_fail("ä½ çš„å†·æœˆå‡é¦™èˆžç­‰çº§ä¸å¤Ÿ!!\n");
         if((int)me->query_skill("moonforce",1)<100)
-                return notify_fail("ÄãµÄÔ²ÔÂÐÄ·¨µÈ¼¶Ì«µÍ!!\n");
+                return notify_fail("ä½ çš„åœ†æœˆå¿ƒæ³•ç­‰çº§å¤ªä½Ž!!\n");
         if((int)me->query_skill("moonshentong",1) <100)
-                return notify_fail("ÄãµÄÔÂ¹¬ÏÉ·¨µÈ¼¶²»¹»!!\n");
-        if(me->query("family/family_name") != "ÔÂ¹¬" )
-                return notify_fail("ÄãÓë³ÕÃÎÎÞÔµ,ÁìÎò²»µ½±Þ·¨µÄ¾«Ëè!!\n");
+                return notify_fail("ä½ çš„æœˆå®«ä»™æ³•ç­‰çº§ä¸å¤Ÿ!!\n");
+        if(me->query("family/family_name") != "æœˆå®«" )
+                return notify_fail("ä½ ä¸Žç—´æ¢¦æ— ç¼˜,é¢†æ‚Ÿä¸åˆ°éž­æ³•çš„ç²¾é«“!!\n");
 */
         me->delete("env/brief_message");
         target->delete("env/brief_message");
@@ -54,7 +54,7 @@ int perform(object me, object target)
 //        ap = 2 + random(1);
         weapon=me->query_temp("weapon");
      msg = HIC
-"\n$NÄ¬ÔËÐþ×ÚÐÄ·¨£¬Í»È»Ë«ÕÆ±ä×¦£¬Ê¹³ö¿ªÌìÕÆ¾øÑ§"HIR"¡¸ÌìÁúÆÆ¡¹"HIC"£¬²½·¨Á¬Ãà£¬Èö³öÒ»Æ¬×¦Ó°´Ó°ë¿ÕÖÐ±ÆÏò$n!\n" NOR;
+"\n$Né»˜è¿çŽ„å®—å¿ƒæ³•ï¼Œçªç„¶åŒæŽŒå˜çˆªï¼Œä½¿å‡ºå¼€å¤©æŽŒç»å­¦"HIR"ã€Œå¤©é¾™ç ´ã€"HIC"ï¼Œæ­¥æ³•è¿žç»µï¼Œæ’’å‡ºä¸€ç‰‡çˆªå½±ä»ŽåŠç©ºä¸­é€¼å‘$n!\n" NOR;
     message_vision(msg, me, target);
 
 
@@ -70,7 +70,7 @@ int perform(object me, object target)
 void remove_effect(object me, int amount)
 {       
 	if ( me->query_temp("BAIGU_perform") ) {
-        message_vision(HIM"$N¶îÍ·ÉÏÃ°³ö¶¹´óµÄº¹Öé£¬²½·¨Öð½¥±ä»º¡£\n"NOR, me);
+        message_vision(HIM"$Né¢å¤´ä¸Šå†’å‡ºè±†å¤§çš„æ±—ç ï¼Œæ­¥æ³•é€æ¸å˜ç¼“ã€‚\n"NOR, me);
         me->delete_temp("BAIGU_perform");
         me->set_temp("BAIGU_end",time());
          }

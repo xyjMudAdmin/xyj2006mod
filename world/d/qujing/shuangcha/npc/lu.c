@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.3
 //  /d/qujing/shuangcha/npc/lu.c
 
@@ -8,15 +8,15 @@ inherit NPC;
 
 void create()
 {
-   set_name("Ã·»¨Â¹", ({ "meihua lu" }) );
-   set("race", "Ò°ÊŞ");
+   set_name("æ¢…èŠ±é¹¿", ({ "meihua lu" }) );
+   set("race", "é‡å…½");
    set("age", 3);
-   set("long", "Ò»Ö»²±×ÓºÜ³¤µÄÃ·»¨Â¹¡£\n");
+   set("long", "ä¸€åªè„–å­å¾ˆé•¿çš„æ¢…èŠ±é¹¿ã€‚\n");
    
    set("str", 32);
    set("dex", 36);
 
-   set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°½Å", "ºó½Å", "²±×Ó" }) );
+   set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰è„š", "åè„š", "è„–å­" }) );
    set("verbs", ({ "bite", "claw" }) );
 
    set("chat_msg", ({
@@ -33,7 +33,7 @@ int accept_object(object who, object ob)
 {
    if( ob->id("grass") ) {
      set_leader(who);
-     message("vision", name() + "ºÜ¸ßĞËµÄ³ÔÁËÄã¸øËüµÄ²İ¡£\n", environment());
+     message("vision", name() + "å¾ˆé«˜å…´çš„åƒäº†ä½ ç»™å®ƒçš„è‰ã€‚\n", environment());
      return 1;
    }
 }

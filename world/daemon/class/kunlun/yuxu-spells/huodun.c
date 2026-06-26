@@ -10,41 +10,41 @@ int cast(object me, object target)
         //always use the one who is fighting me as target.
 
         if( me->is_busy())
-                return notify_fail("ÄãÕıÃ¦×ÅÄØ£¬ÏÈÓ¦¸¶ÑÛÇ°µÄÊÂ°É¡£\n");
+                return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œå…ˆåº”ä»˜çœ¼å‰çš„äº‹å§ã€‚\n");
 
         if( (int)me->query("mana") < 100 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ï¼\n");
 
         if( (int)me->query("sen") < (int)me->query("max_sen")/5 )
-                return notify_fail("Äã¾«ÉñÌ«²î£¬ÄÑÒÔ¼¯ÖĞ¾«Á¦ÄîÖä¡£\n");
+                return notify_fail("ä½ ç²¾ç¥å¤ªå·®ï¼Œéš¾ä»¥é›†ä¸­ç²¾åŠ›å¿µå’’ã€‚\n");
 
         if( (int)me->query_skill("yuxu-spells", 1) < 20)
-                return notify_fail("ÄãÎ´ÔøÑ§»á»ğ¶İ¡£\n");
+                return notify_fail("ä½ æœªæ›¾å­¦ä¼šç«éã€‚\n");
 
         if(environment(me)->query("under_water"))
-                return notify_fail("ÄãÔÚË®ÖĞ£¬Ã»·¨Ê©ÓÃ»ğ¶İ£¡\n");
+                return notify_fail("ä½ åœ¨æ°´ä¸­ï¼Œæ²¡æ³•æ–½ç”¨ç«éï¼\n");
 
         ap=me->query_skill("spells")+me->query("max_mana")/10;
         if(target) dp=target->query_skill("spells")+target->query("max_mana")/10;
 
         if(!me->is_fighting() )
         {
-                message_vision(HIR"$NÏò¿ÕÖĞÅ×³öÒ»Æ¬»ğÉ³£¬Äî¾äÖä£¬ÉÁÈë»ğÖĞ²»¼ûÁË¡£\n"NOR,me);
+                message_vision(HIR"$Nå‘ç©ºä¸­æŠ›å‡ºä¸€ç‰‡ç«æ²™ï¼Œå¿µå¥å’’ï¼Œé—ªå…¥ç«ä¸­ä¸è§äº†ã€‚\n"NOR,me);
                 me->add("sen", -me->query("max_sen")/8);
                 me->add("mana", -80);
                 success=1;
         }
         else
         {
-                msg=HIR"¼¤Õ½ÖĞ£¬$NÍ»È»Ìø³öÕ½È¦£¬Ïò¿ÕÖĞÅ×Ò»°Ñ»ğÉ³£¬à«à«ÄîÁË¼¸¾äÖä¡£\n"NOR;
+                msg=HIR"æ¿€æˆ˜ä¸­ï¼Œ$Nçªç„¶è·³å‡ºæˆ˜åœˆï¼Œå‘ç©ºä¸­æŠ›ä¸€æŠŠç«æ²™ï¼Œå–ƒå–ƒå¿µäº†å‡ å¥å’’ã€‚\n"NOR;
                 if(random(ap+dp)>dp/2)
                 {
-                        msg+=HIR"Ö»Ìı$NºÈÁËÒ»Éù¡¸×ß£¡¡¹£¬ÈËÓ°ÒÑ¾­²»¼ûÁË¡£\n"NOR;
+                        msg+=HIR"åªå¬$Nå–äº†ä¸€å£°ã€Œèµ°ï¼ã€ï¼Œäººå½±å·²ç»ä¸è§äº†ã€‚\n"NOR;
                         me->add("sen", -me->query("max_sen")/6);
                         me->add("mana", -50);
                         success=1;
                 }
-                else msg+=HIR"µ«$nµÄÉíÓ°ÒÑ½ô½ô¸úÉÏ£¬½«$NÀ¹ÁËÏÂÀ´¡£\n"NOR;
+                else msg+=HIR"ä½†$nçš„èº«å½±å·²ç´§ç´§è·Ÿä¸Šï¼Œå°†$Næ‹¦äº†ä¸‹æ¥ã€‚\n"NOR;
                 me->add("mana", -50);
                 message_vision(msg, me, target);
         }
@@ -52,9 +52,9 @@ int cast(object me, object target)
         {
                 start="/d/kunlun/wuchang";
                 me->move(start);
-                message("vision", "Í»È»Ò»ÍÅ»ğ¹â·ÉÀ´£¬" +HIR+me->name()+"´ÓÖĞ×ßÁË³öÀ´¡£\n"NOR,
+                message("vision", "çªç„¶ä¸€å›¢ç«å…‰é£æ¥ï¼Œ" +HIR+me->name()+"ä»ä¸­èµ°äº†å‡ºæ¥ã€‚\n"NOR,
                                   environment(me), me);
-                tell_object(me, HIR"ÄãµÄÉíÓ°Í»È»³öÏÖÔÚÒ»ÍÅÁÒ»ğÖĞ¡£\n"NOR);
+                tell_object(me, HIR"ä½ çš„èº«å½±çªç„¶å‡ºç°åœ¨ä¸€å›¢çƒˆç«ä¸­ã€‚\n"NOR);
                 return 3+random(3);
         }
         return 5+random(5);

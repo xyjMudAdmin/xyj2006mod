@@ -1,15 +1,15 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 
 inherit NPC;
 
 string *names = ({
-  "[32möèÓã[m",
-  "[31möùÓã[m",
-  "[36m´óòş[m",
-  "[33m¾¨Óã[m",
+  "[32mé²¨é±¼[m",
+  "[31mé³„é±¼[m",
+  "[36må¤§èŸ’[m",
+  "[33mé²¸é±¼[m",
 });
 
 void create()
@@ -17,7 +17,7 @@ void create()
   int i = random(9)+1;
   string str;
   set_name(names[random(sizeof(names))], ({"fish"}));
-  set("gender", "ÄĞĞÔ");
+  set("gender", "ç”·æ€§");
   set("age", 30*i);
   set("attitude", "aggressive");
   set("combat_exp", 20000*i);

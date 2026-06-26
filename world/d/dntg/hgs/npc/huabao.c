@@ -2,12 +2,12 @@ inherit NPC;
 
 void create()
 {
-  set_name("花鸨", ({"hua bao","bird"}));
-  set("race", "野兽");
-  set("long","一只花鸨，乃鸟中至贱之物。\n");
+  set_name("鑺遍辅", ({"hua bao","bird"}));
+  set("race", "閲庡吔");
+  set("long","涓�鍙姳楦紝涔冮笩涓嚦璐变箣鐗┿�俓n");
   set("age", 20);
   set("combat_exp", 50000);
-  set("limbs", ({ "头部", "身体", "翅膀", "左脚","右脚", "尾巴" }) );
+  set("limbs", ({ "澶撮儴", "韬綋", "缈呰唨", "宸﹁剼","鍙宠剼", "灏惧反" }) );
   set("verbs", ({ "bite"}));
 
   set_skill("dodge", 20);

@@ -1,13 +1,13 @@
-//  ROOM:  /d/qujing/wuji/guankou.c �ؿ� �ڼ����ͳ��ٵĽ���
+//  ROOM:  /d/qujing/wuji/guankou.c 关口 乌鸡国和车迟的交界
 inherit ROOM;
 
 void create ()
 {
-  set ("short", "�ڼ����ؿ�");
+  set ("short", "乌鸡国关口");
   set ("long", @LONG
 
-�ڼ����Ĺؿ�,�������ǳ��ٹ�.�����������������̲�.����һ��
-��������.�߽��ػ�Ҳ�ֵ�����,ֻ����ͨ�����ȴ�ǲ�����.
+乌鸡国的关口,往西就是车迟国.几个兵将正在这里盘查.两国一向
+礼尚往来.边疆守护也乐得轻松,只是这通关文牒却是不可少.
 LONG);
 
   set("exits", ([ /* sizeof() == 2 */
@@ -26,12 +26,12 @@ int valid_leave (object who, string dir)
     {
       if (who->query("obstacle/wuji")!="done")
       {
-      return notify_fail ("һ��С����ס��˵��:��ȡ������ס,"
- 		+"Ҫ���ؿ��»���ͨ����뺡���\n");
+      return notify_fail ("一个小兵挡住你说到:“取经人且住,"
+ 		+"要过关恐怕还得通关文牒。”\n");
       }
       else
       {
-      tell_object(who,"��������һ��ߺ�:����ȥ����·;ңԶ,ʥɮ���ء���\n")  ;
+      tell_object(who,"几个兵将一起高呼:“此去西天路途遥远,圣僧保重。”\n")  ;
       }
     }
   }

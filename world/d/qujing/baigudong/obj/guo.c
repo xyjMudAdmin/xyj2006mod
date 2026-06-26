@@ -9,22 +9,22 @@ void init();
 void init()
 {
   if (!wizardp(this_player())) {
-    set("no_sell","ÕâÖÖ¹û×ÓÖµ¼¸¸öÇ®£¬ÂôÁËÒ²Ã»»¨Í·¡£\n");
+    set("no_sell","è¿™ç§æœå­å€¼å‡ ä¸ªé’±ï¼Œå–äº†ä¹Ÿæ²¡èŠ±å¤´ã€‚\n");
   }
   add_action("do_eat", "eat");
 }
 
 void create()
 {
-  set_name( GRN "Ò°Àî×Ó" NOR , ({"lizi", "guo"}));
+  set_name( GRN "é‡æå­" NOR , ({"lizi", "guo"}));
   set_weight(50);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "¿Å");
-    set("long", "Ò»¿ÅÇàÉ«µÄ¹ûÊµ£¬¿´ÉÏÈ¥»¹²»ÊÇºÜ³ÉÊì¡£\n");
+    set("unit", "é¢—");
+    set("long", "ä¸€é¢—é’è‰²çš„æœå®ï¼Œçœ‹ä¸Šå»è¿˜ä¸æ˜¯å¾ˆæˆç†Ÿã€‚\n");
     set("value", 0);
-    set("drug_type", "²¹Æ·");
+    set("drug_type", "è¡¥å“");
   }
   setup();
 }
@@ -37,7 +37,7 @@ int do_eat(string arg)
   me->set("sen", (int)me->query("max_sen"));
   me->set("food", (int)me->max_food_capacity());
   me->set("water", (int)me->max_water_capacity());
-  message_vision(HIG "$N°ÑÀî×ÓÒ»Ò§£¬ÍÛ£¬ÓÖËáÓÖÌğ£¬Î¶µÀÕæºÃ¡£$N¾«ÉñÒ»Õñ£¬Â·Í¾µÄĞÁ¿à¸Ğ¾õ¶¼Ã»ÁË¡£\n" NOR, me);
+  message_vision(HIG "$NæŠŠæå­ä¸€å’¬ï¼Œå“‡ï¼Œåˆé…¸åˆç”œï¼Œå‘³é“çœŸå¥½ã€‚$Nç²¾ç¥ä¸€æŒ¯ï¼Œè·¯é€”çš„è¾›è‹¦æ„Ÿè§‰éƒ½æ²¡äº†ã€‚\n" NOR, me);
   destruct(this_object());
   return 1;
 }

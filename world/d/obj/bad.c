@@ -1,39 +1,39 @@
-//¸ºÔð´æ·Å×ï·¸
+//è´Ÿè´£å­˜æ”¾ç½ªçŠ¯
 
 #include <ansi.h>
 #include "place.h"
 string* guainame=({
-        "ÍÁ·Ë","dacoit",
-        "Ç¿µÁ","robber",
-        "É±ÈË·¸","killer",
-        "µÁÄ¹Õß", "resurrecter",
-        "Í¨¼é·¸", "misconducter",
-        "×Ý»ð·¸", "incendiariser",
-        "¶ñ°Ô", "bully",
-        "ÇÀ½Ù·¸", "robber",
-        "²É»¨Ôô", "rascal",
-        "·è¿ñ£Ð£ËÕß", "crazy PKER",
+        "åœŸåŒª","dacoit",
+        "å¼ºç›—","robber",
+        "æ€äººçŠ¯","killer",
+        "ç›—å¢“è€…", "resurrecter",
+        "é€šå¥¸çŠ¯", "misconducter",
+        "çºµç«çŠ¯", "incendiariser",
+        "æ¶éœ¸", "bully",
+        "æŠ¢åŠ«çŠ¯", "robber",
+        "é‡‡èŠ±è´¼", "rascal",
+        "ç–¯ç‹‚ï¼°ï¼«è€…", "crazy PKER",
 });
         
 string* xianname=({
-        "ÇÀ½Ù·¸", "robber",
-        "ÍÁ·Ë","dacoit",
-        "Ç¿µÁ","robber",
-        "É±ÈË·¸","killer",
-    	"µÁÄ¹Õß", "resurrecter",
-        "Í¨¼é·¸", "misconducter",
-        "×Ý»ð·¸", "incendiariser",
-        "¶ñ°Ô", "bully",
-        "²É»¨Ôô", "rascal",
-        "·è¿ñ£Ð£ËÕß", "crzay PKER",
+        "æŠ¢åŠ«çŠ¯", "robber",
+        "åœŸåŒª","dacoit",
+        "å¼ºç›—","robber",
+        "æ€äººçŠ¯","killer",
+    	"ç›—å¢“è€…", "resurrecter",
+        "é€šå¥¸çŠ¯", "misconducter",
+        "çºµç«çŠ¯", "incendiariser",
+        "æ¶éœ¸", "bully",
+        "é‡‡èŠ±è´¼", "rascal",
+        "ç–¯ç‹‚ï¼°ï¼«è€…", "crzay PKER",
 
 });
 string* prename=({
-        "×ï´ó¶ñ¼« ",
-        "Ê®¶ñ²»Éâ ",
-        "×ï¸ÃÍòËÀ ",
-        "¹Ù¸®Í¨¼© ",
-        "ËÀÓÐÓà¹¼ ",
+        "ç½ªå¤§æ¶æž ",
+        "åæ¶ä¸èµ¦ ",
+        "ç½ªè¯¥ä¸‡æ­» ",
+        "å®˜åºœé€šç¼‰ ",
+        "æ­»æœ‰ä½™è¾œ ",
         });
 
 int add_new_yao( object me);
@@ -48,21 +48,21 @@ string query_yao(object me)
     
     if(mapp(bad=me->query("bad"))){
         if(me->query("mud_age")-me->query("bad_mudage")<480)
-         return ("²»ÊÇÈÃÄãÌæÎÒ×¥»Ø"+bad["place"]+"µÄ"+bad["name"]+"("+bad["id"]+")Ã´£¿\n");
+         return ("ä¸æ˜¯è®©ä½ æ›¿æˆ‘æŠ“å›ž"+bad["place"]+"çš„"+bad["name"]+"("+bad["id"]+")ä¹ˆï¼Ÿ\n");
         else{
-         command("ÄãÕæÊÇÃ»ÓÃ£¬ÎÒÔÙ¸øÄãÒ»´Î»ú»á£¡");
+         command("ä½ çœŸæ˜¯æ²¡ç”¨ï¼Œæˆ‘å†ç»™ä½ ä¸€æ¬¡æœºä¼šï¼");
 //         me->add("office_number",-1);
         }
     }
      if(me->query("mud_age")-me->query("bad_mudage")<60)
-        return ("ÓÐÀÍÄúÁË£¬ÄúÏÈÐÝÏ¢Ò»ÏÂ°É£¡");  
+        return ("æœ‰åŠ³æ‚¨äº†ï¼Œæ‚¨å…ˆä¼‘æ¯ä¸€ä¸‹å§ï¼");  
   
     add_new_yao(me);
     bad=me->query("bad");
     if(bad["type"]=="xian")
-       return ("ÏÖÓÐ"+bad["name"]+"("+bad["id"]+")Á÷´Üµ½"+bad["place"]+"Ò»´ø×ÌÈÅÃñÖÚ£¬\nÄãÂíÉÏ°ÑËûµÄÈËÍ·ÄÃÀ´¼ûÎÒ£¡\n"); 
+       return ("çŽ°æœ‰"+bad["name"]+"("+bad["id"]+")æµçªœåˆ°"+bad["place"]+"ä¸€å¸¦æ»‹æ‰°æ°‘ä¼—ï¼Œ\nä½ é©¬ä¸ŠæŠŠä»–çš„äººå¤´æ‹¿æ¥è§æˆ‘ï¼\n"); 
     else
-       return ("ÏÖÓÐ"+bad["name"]+"("+bad["id"]+")Á÷´Üµ½"+bad["place"]+"Ò»´ø×ÌÈÅÃñÖÚ£¬\nÄãÂíÉÏ°ÑËûµÄÈËÍ·ÄÃÀ´¼ûÎÒ£¡\n");
+       return ("çŽ°æœ‰"+bad["name"]+"("+bad["id"]+")æµçªœåˆ°"+bad["place"]+"ä¸€å¸¦æ»‹æ‰°æ°‘ä¼—ï¼Œ\nä½ é©¬ä¸ŠæŠŠä»–çš„äººå¤´æ‹¿æ¥è§æˆ‘ï¼\n");
 }
 
 int add_new_yao( object me)
@@ -121,7 +121,7 @@ int add_new_yao( object me)
     yaoname=({bad["id"]})+yaoname;
     if( me->query_temp("apply/name") )
         me->delete_temp("apply/name");    
-    yao->set_name(me->name()+"µÄ"+bad["name"],yaoname);
+    yao->set_name(me->name()+"çš„"+bad["name"],yaoname);
     yao->set("pre_killer",me);
     yao->init_skill(me->query("combat_exp"),me->query("daoxing"),my_exp,
          me->query("max_kee"),me->query("max_force"),

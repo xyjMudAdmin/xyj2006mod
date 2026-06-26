@@ -42,7 +42,7 @@ void autosave()
  object *user ;
  int i;
         user = users();
-        message("chat", HIY "×Ô¶¯¸üĞÂ»ÃÏëÎ÷ÌìTASKÈÎÎñ¡£\n"NOR, users());
+        message("chat", HIY "è‡ªåŠ¨æ›´æ–°å¹»æƒ³è¥¿å¤©TASKä»»åŠ¡ã€‚\n"NOR, users());
         for(i=0; i<sizeof(user); i++) 
         user[i]->save();
 }
@@ -62,13 +62,13 @@ object xu=load_object("/d/huanggong/npc/dachen2");
          i = random(sizeof(dirs));
 
          n =  (int)(sizeof(users())/7+random(sizeof(users())/7)+1);
-       message("system",HIW "¡¾ºÚ°µ±¦Âí¡¿:"+HIR+"É±ÊÖÃÇÌıÁî£¡ÑªÏ´ÄÇ¸öËùÎ½±¦ÂíÕæÉíËù´´ÔìµÄ»ÃÏëÊÀ½ç£¡\n"NOR, users());
+       message("system",HIW "ã€é»‘æš—å®é©¬ã€‘:"+HIR+"æ€æ‰‹ä»¬å¬ä»¤ï¼è¡€æ´—é‚£ä¸ªæ‰€è°“å®é©¬çœŸèº«æ‰€åˆ›é€ çš„å¹»æƒ³ä¸–ç•Œï¼\n"NOR, users());
         for(x=0;x<n;x++)
         {
  emery=new("/u/bmw/npc/pker.c");
         emery->random_go(me,dirs,i);
         }
-message("system",GRN"¡¾±¦ÂíÕæÉí¡¿£ºÏÖ¹²ÓĞ"+chinese_number(n)+"¸öÉ±ÊÖÕıÔÚ"+TASK_D->query_city(environment(find_living("guai shou")))+"×÷ÂÒ£¡\n"NOR,users());
+message("system",GRN"ã€å®é©¬çœŸèº«ã€‘ï¼šç°å…±æœ‰"+chinese_number(n)+"ä¸ªæ€æ‰‹æ­£åœ¨"+TASK_D->query_city(environment(find_living("guai shou")))+"ä½œä¹±ï¼\n"NOR,users());
         xu->set("mark",time());
         remove_call_out("check_guaiwu");
         call_out("check_guaiwu",10,xu);
@@ -91,13 +91,13 @@ void check_guaiwu(object xu)
 
       if(sizeof(filter_array(children(FILE),(:clonep:))) > 1)
        {      
-     message("system",GRN"¡¾±¦ÂíÕæÉí¡¿£º´ó¼Ò¼ÓÓÍ°¡£¬É±ÊÖ»¹Ã»ÓĞÉ±Íê£¡\n"NOR,users());
+     message("system",GRN"ã€å®é©¬çœŸèº«ã€‘ï¼šå¤§å®¶åŠ æ²¹å•Šï¼Œæ€æ‰‹è¿˜æ²¡æœ‰æ€å®Œï¼\n"NOR,users());
         remove_call_out("check_guaiwu");
         call_out("check_guaiwu",20,xu);
         }
         else 
         {
-  message("system",GRN"¡¾±¦ÂíÕæÉí¡¿£º¹§Ï²¸÷Î»É±ËÀËùÓĞµÄÉ±ÊÖ£¬¸ĞĞ»´ó¼Ò±£»¤ÁË»ÃÏëÊÀ½ç£¡£¡\n",users());
+  message("system",GRN"ã€å®é©¬çœŸèº«ã€‘ï¼šæ­å–œå„ä½æ€æ­»æ‰€æœ‰çš„æ€æ‰‹ï¼Œæ„Ÿè°¢å¤§å®¶ä¿æŠ¤äº†å¹»æƒ³ä¸–ç•Œï¼ï¼\n",users());
   remove_call_out("reward");
         call_out("reward",3);
        }
@@ -114,7 +114,7 @@ void end()
 
         if(sizeof(filter_array(children(FILE),(:clonep:)))>=1)
         {
-message("system",HIM"¡¾Ò¥ÑÔ¡¿Ä³ÈË£º»ÃÏëÎ÷ÌìµÄÊÀ½ç±»É±ÊÖÃÇõåõïÁË£¡\n"NOR,users());
+message("system",HIM"ã€è°£è¨€ã€‘æŸäººï¼šå¹»æƒ³è¥¿å¤©çš„ä¸–ç•Œè¢«æ€æ‰‹ä»¬è¹‚èºäº†ï¼\n"NOR,users());
         for(i=0;i<sizeof(user);i++)
          {
                 user[i]->delete("kill_guaishou");

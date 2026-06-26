@@ -1,6 +1,6 @@
 
 
-//#define CHINESE_MUD_NAME "Î÷ÓÎ¼Ç"
+//#define CHINESE_MUD_NAME "è¥¿æ¸¸è®°"
 #define PAWN		"/feature/pawn"
 #define F_BANKER		"/feature/banker"
 #define QUEST_OB		"/feature/quest_list"
@@ -9,6 +9,6 @@
 #define TOPTEN_RICH 	"/topten/rich.txt"
 #define TOPTEN_PKER	"/topten/pker.txt"
 #define TOPTEN_EXP	"/topten/exp.txt"
-#define RICH_TOP "Î÷ÓÎ¼ÇTOP TENÊ®´ó¸»ÈËÅÅĞĞ°ñ"
-#define PKER_TOP "Î÷ÓÎ¼ÇTOP TENÊ®´óÉ±ÈË¿ñÅÅĞĞ°ñ"
-#define EXP_TOP  "Î÷ÓÎ¼ÇTOP TENÊ®´óµÀĞĞ¸ßÊÖÅÅĞĞ°ñ"
+#define RICH_TOP "è¥¿æ¸¸è®°TOP TENåå¤§å¯Œäººæ’è¡Œæ¦œ"
+#define PKER_TOP "è¥¿æ¸¸è®°TOP TENåå¤§æ€äººç‹‚æ’è¡Œæ¦œ"
+#define EXP_TOP  "è¥¿æ¸¸è®°TOP TENåå¤§é“è¡Œé«˜æ‰‹æ’è¡Œæ¦œ"

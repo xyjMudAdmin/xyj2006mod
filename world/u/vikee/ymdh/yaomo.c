@@ -4,34 +4,34 @@
 inherit NPC;
 
 string *names1 = ({
-  "Ì¡",
-  "Â¹",
-  "âµ",
-  "¹·",
-  "Öí",
-  "ºï",
-  "áô",
-  "òþ",
+  "ç­",
+  "é¹¿",
+  "ç¾",
+  "ç‹—",
+  "çŒª",
+  "çŒ´",
+  "ç‹’",
+  "èŸ’",
 });
 
 string *names2 = ({
-  "Í·",
-  "Î²",
-  "½Å",
-  "×¦",
-  "×ì",
-  "ÑÀ",
+  "å¤´",
+  "å°¾",
+  "è„š",
+  "çˆª",
+  "å˜´",
+  "ç‰™",
 });
 
 string *names3 = ({
-  "»¢",
-  "Ê¨",
-  "±ª",
-  "ÐÜ",
-  "î¼",
-  "ÀÇ",
-  "±·",
-  "²ò",
+  "è™Ž",
+  "ç‹®",
+  "è±¹",
+  "ç†Š",
+  "ç½´",
+  "ç‹¼",
+  "ç‹ˆ",
+  "è±º",
 });
 
 int eff_dx;
@@ -46,7 +46,7 @@ void create()
   string str;
   str = names1[random(sizeof(names1))]+names2[random(sizeof(names2))]+names3[random(sizeof(names3))];
   set_name(str, ({"yao mo", "yao", "mo"}));
-  set("gender", "ÄÐÐÔ");
+  set("gender", "ç”·æ€§");
   set("attitude", "aggressive");
   set("chat_chance", 10);
   set("chat_msg", ({
@@ -126,13 +126,13 @@ void set_data()
 
   // mon 9/25/98
   j=(random(2)==0)?1:-1;
-  long="Ò»Í·"+name()+"£¬ÐÞÁ·ÁËÓÐ"+
+  long="ä¸€å¤´"+name()+"ï¼Œä¿®ç»ƒäº†æœ‰"+
       chinese_number((dx/1000/10)*10)+
-       "¶àÄêµÀÐÐ¡£Ëü";
+       "å¤šå¹´é“è¡Œã€‚å®ƒ";
   if(j==1) {
-      set("long",long+"Í¨ÌåÍ¸³öÒ»Ë¿ÏÉÆø¡£\n");
+      set("long",long+"é€šä½“é€å‡ºä¸€ä¸ä»™æ°”ã€‚\n");
   } else {
-      set("long",long+"»ìÉíÉÏÏÂÑýÆø±ÆÈË¡£\n");
+      set("long",long+"æ··èº«ä¸Šä¸‹å¦–æ°”é€¼äººã€‚\n");
   }
 
 }
@@ -174,11 +174,11 @@ void die()
 {
     object killer = this_object()->query_temp("last_damage_from");
         object ye;
-        message("vision",this_object()->query("name")+ "ËÀÁË¡£\n\n", environment());  
-        tell_object(killer,"ÄãµÃÁËÒ»°ÙÌìµÀÐÐ¡£\n");
+        message("vision",this_object()->query("name")+ "æ­»äº†ã€‚\n\n", environment());  
+        tell_object(killer,"ä½ å¾—äº†ä¸€ç™¾å¤©é“è¡Œã€‚\n");
         killer->add("counter",1);                          
         ye=new("/d/kaifeng/npc/ye.c");
-        ye->command_function("sldh "+killer->query("name")+"É±ËÀÁË" + this_object()->query("name")+"£¬µÃµ½ÁËÒ»°ÙÌìµÀÐÐ£¡\n");
+        ye->command_function("sldh "+killer->query("name")+"æ€æ­»äº†" + this_object()->query("name")+"ï¼Œå¾—åˆ°äº†ä¸€ç™¾å¤©é“è¡Œï¼\n");
     killer->add("daoxing",400);
         destruct(ye);
         destruct(this_object());

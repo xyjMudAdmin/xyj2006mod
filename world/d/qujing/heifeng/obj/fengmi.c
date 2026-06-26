@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 
@@ -8,13 +8,13 @@ inherit F_FOOD;
 
 void create()
 {
-        set_name("·äÃÛ", ({"feng mi", "fengmi","mi"}));
+        set_name("èœ‚èœœ", ({"feng mi", "fengmi","mi"}));
    set_weight(40);
    if (clonep())
      set_default_object(__FILE__);
    else {
-                set("long", "ÕâÊÇÃÛ·äĞÁÇÚÀÍ¶¯µÄ½á¹û¡£\n");
-                set("unit", "¿é");
+                set("long", "è¿™æ˜¯èœœèœ‚è¾›å‹¤åŠ³åŠ¨çš„ç»“æœã€‚\n");
+                set("unit", "å—");
      set("value", 100);
      set("food_remaining", 4);
      set("food_supply", 30);

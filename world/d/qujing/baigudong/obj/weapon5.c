@@ -4,9 +4,9 @@ inherit HAMMER;
 
 void create()
 {
-  set_name("·Û¹Ç´¸", ({ "qingsho chui", "chui", "hammer" }) );
+  set_name("ç²‰éª¨é”¤", ({ "qingsho chui", "chui", "hammer" }) );
   init_hammer(30);
-  set("unit", "°Ñ");
+  set("unit", "æŠŠ");
   set_weight(1500);
   if( clonep() )
      set_default_object(__FILE__);

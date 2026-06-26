@@ -1,5 +1,5 @@
 
-// Ó¦dxh½¨Òé ¸Ä¶¯ ÃüÖÐÂÊºÍdamage
+// åº”dxhå»ºè®® æ”¹åŠ¨ å‘½ä¸­çŽ‡å’Œdamage
 
 #include <ansi.h>
 inherit SSERVER;
@@ -13,28 +13,28 @@ int perform(object me, object target)
         if( !target ) target = offensive_target(me);
          if( !target || !target->is_character()
            || !me->is_fighting(target) || !living(target) )
-                return notify_fail("¡¸À×¶¯¾ÅÌì¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ¡£\n");
-        if(me->query("family/family_name")!="¶«º£Áú¹¬")
-                return notify_fail("·ÇÁú¹¬µÜ×Ó²»ÄÜÓÃ¡¸À×¶¯¾ÅÌì¡¹£¡\n");
+                return notify_fail("ã€Œé›·åŠ¨ä¹å¤©ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
+        if(me->query("family/family_name")!="ä¸œæµ·é¾™å®«")
+                return notify_fail("éžé¾™å®«å¼Ÿå­ä¸èƒ½ç”¨ã€Œé›·åŠ¨ä¹å¤©ã€ï¼\n");
         if( (int)me->query_skill("dragonfight", 1) < 100 ||
            (int)me->query_skill("unarmed", 1) < 100 
                              )
-                return notify_fail("ÄãÓÐµÄ¹¦·ò»¹²»¹»æµÊì£¬²»»áÊ¹ÓÃ¡¸À×¶¯¾ÅÌì¡¹¡£\n");
+                return notify_fail("ä½ æœ‰çš„åŠŸå¤«è¿˜ä¸å¤Ÿå¨´ç†Ÿï¼Œä¸ä¼šä½¿ç”¨ã€Œé›·åŠ¨ä¹å¤©ã€ã€‚\n");
         if(me->query_skill("force", 1) <100)
-                return notify_fail("ÒÔÄãÏÖÔÚµÄÄÚ¹¦ÐÞÎª»¹Ê¹²»³ö¡¸À×¶¯¾ÅÌì¡¹¡£\n");        
+                return notify_fail("ä»¥ä½ çŽ°åœ¨çš„å†…åŠŸä¿®ä¸ºè¿˜ä½¿ä¸å‡ºã€Œé›·åŠ¨ä¹å¤©ã€ã€‚\n");        
         if (me->query_skill_mapped("unarmed") != "dragonfight")
-                return notify_fail("ÄãÏÖÔÚÎÞ·¨Ê¹ÓÃ¡¸À×¶¯¾ÅÌì¡¹½øÐÐ¹¥»÷¡£\n");                                                                                 
+                return notify_fail("ä½ çŽ°åœ¨æ— æ³•ä½¿ç”¨ã€Œé›·åŠ¨ä¹å¤©ã€è¿›è¡Œæ”»å‡»ã€‚\n");                                                                                 
         if( (int)me->query("max_force") < 1200 )
-                return notify_fail("ÄãµÄÄÚÁ¦ÐÞÎªÌ«Èõ£¬²»ÄÜÊ¹ÓÃ¡¸À×¶¯¾ÅÌì¡¹£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¿®ä¸ºå¤ªå¼±ï¼Œä¸èƒ½ä½¿ç”¨ã€Œé›·åŠ¨ä¹å¤©ã€ï¼\n");
         if( (int)me->query("force") < 600 )
-                return notify_fail("ÄãµÄÕæÆø²»¹»£¡\n");
+                return notify_fail("ä½ çš„çœŸæ°”ä¸å¤Ÿï¼\n");
         if( time()-(int)me->query_temp("leidong_end") < 10 )
-                return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+                return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
                 
         me->set_temp("leidong_end",time());
-        msg = RED "\n Í»È»$N´óºÈÒ»Éù:¡¸À×¶¯¡¹,ÃæÉ«à§µÄ±äµÃÍ¨ºì,Ðë·¢½Ô·É,»ëÉíÉÏÏÂ³äÂúÉ±Æø,\n" NOR;
+        msg = RED "\n çªç„¶$Nå¤§å–ä¸€å£°:ã€Œé›·åŠ¨ã€,é¢è‰²å”°çš„å˜å¾—é€šçº¢,é¡»å‘çš†é£ž,æµ‘èº«ä¸Šä¸‹å……æ»¡æ€æ°”,\n" NOR;
         message_vision(msg, me, target); 
-       msg = YEL "\n        ¡°ÎË¡±µÄÒ»Éù£¬Ò»ÕÆÁè¿Õ»÷Ïò$nµÄÐØ¿Ú£¡\n" NOR;
+       msg = YEL "\n        â€œå—¡â€çš„ä¸€å£°ï¼Œä¸€æŽŒå‡Œç©ºå‡»å‘$nçš„èƒ¸å£ï¼\n" NOR;
 if (random(me->query("combat_exp")) > random((target->query("combat_exp")/2))
          )
         {
@@ -48,7 +48,7 @@ if (random(me->query("combat_exp")) > random((target->query("combat_exp")/2))
                 target->receive_wound("kee", damage/2);               
                 me->add("force", -(damage/4));
                 p = (int)target->query("kee")*100/(int)target->query("max_kee");
-                msg += damage_msg(damage, "ÄÚÉË");
+                msg += damage_msg(damage, "å†…ä¼¤");
                 msg += "( $n"+eff_status_msg(p)+" )\n";
                target->set_temp("last_damage_from", me);
                 if(me->query_skill("dragonfight", 1) > 119)
@@ -56,7 +56,7 @@ if (random(me->query("combat_exp")) > random((target->query("combat_exp")/2))
         } else 
         {       me->start_busy(3);
                 me->add("force", -200);                
-                msg += HIY"¿ÉÊÇ$p·üµØÒ»¹ö£¬¶ã¿ªÁË¶ÔÊÖµÄ¹¥»÷¡£\n"NOR;
+                msg += HIY"å¯æ˜¯$pä¼åœ°ä¸€æ»šï¼Œèº²å¼€äº†å¯¹æ‰‹çš„æ”»å‡»ã€‚\n"NOR;
         }
 
         message_vision(msg, me, target);
@@ -69,12 +69,12 @@ int perform2(object me, object target)
         string msg,weapon;
     weapon = me->query_temp("weapon");  
         if(!living(target)) 
-          return notify_fail("¶ÔÊÖÒÑ¾­²»ÄÜÔÙÕ½¶·ÁË¡£\n");
+          return notify_fail("å¯¹æ‰‹å·²ç»ä¸èƒ½å†æˆ˜æ–—äº†ã€‚\n");
         if( (int)me->query("force", 1) < 300 )
-                return notify_fail("Äã´ýÒªÔÙ³öµÚ¶þ»÷£¬È´·¢ÏÖ×Ô¼ºµÄÄÚÁ¦²»¹»ÁË£¡\n");     
-        msg = MAG "\nÖ»¼û$NÒÂÅÛ¹ÄÆð£¬ÁÔÁÔ·ÉÎè£¬Éí×ÓÁè¿Õ·ÉÆð£¬ÓÖÊÇÒ»Éù´óºð¡¸¾ÅÌì¡¹£¬\n" NOR;
+                return notify_fail("ä½ å¾…è¦å†å‡ºç¬¬äºŒå‡»ï¼Œå´å‘çŽ°è‡ªå·±çš„å†…åŠ›ä¸å¤Ÿäº†ï¼\n");     
+        msg = MAG "\nåªè§$Nè¡£è¢é¼“èµ·ï¼ŒçŒŽçŒŽé£žèˆžï¼Œèº«å­å‡Œç©ºé£žèµ·ï¼Œåˆæ˜¯ä¸€å£°å¤§å¼ã€Œä¹å¤©ã€ï¼Œ\n" NOR;
         message_vision(msg, me, target); 
-       msg = CYN "\n       ¡°»©¡±µÄ»Ó³ö¾Å¸ö¹âÈ¦£¬¾Ó¸ßÁÙÏÂ£¬Ö±Ïò$n±ÆÀ´¡£\n" NOR;
+       msg = CYN "\n       â€œå“—â€çš„æŒ¥å‡ºä¹ä¸ªå…‰åœˆï¼Œå±…é«˜ä¸´ä¸‹ï¼Œç›´å‘$né€¼æ¥ã€‚\n" NOR;
                 me->start_busy(1);
                 target->start_busy(1);
                 damage = (int)me->query_skill("dragonfight", 1);
@@ -88,7 +88,7 @@ int perform2(object me, object target)
                 target->receive_wound("kee", damage/2);
                 me->add("force", -random(damage/10));
                 p = (int)target->query("kee")*100/(int)target->query("max_kee");
-                msg += damage_msg(damage, "ÄÚÉË");
+                msg += damage_msg(damage, "å†…ä¼¤");
                 msg += "( $n"+eff_status_msg(p)+" )\n";
                target->set_temp("last_damage_from", me);
         message_vision(msg, me, target);

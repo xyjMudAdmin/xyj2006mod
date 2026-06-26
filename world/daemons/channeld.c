@@ -11,54 +11,54 @@ inherit F_DBASE;
 #define REMOTE_Q    "/adm/daemons/network/services/remote_q.c"
 
 mapping channels = ([
-	"sys":	([	"msg_speak": HIR "¡¾ÏµÍ³¡¿%s£º%s\n" NOR, "wiz_only": 1 ]),
-	"wiz":	([	"msg_speak": HIY "¡´Î×Ê¦ÆµµÀ¡µ%s£º%s\n" NOR,
-				"msg_emote": HIY "¡´Î×Ê¦ÆµµÀ¡µ%s\n" NOR,
+	"sys":	([	"msg_speak": HIR "ã€ç³»ç»Ÿã€‘%sï¼š%s\n" NOR, "wiz_only": 1 ]),
+	"wiz":	([	"msg_speak": HIY "ã€ˆå·«å¸ˆé¢‘é“ã€‰%sï¼š%s\n" NOR,
+				"msg_emote": HIY "ã€ˆå·«å¸ˆé¢‘é“ã€‰%s\n" NOR,
 				"wiz_only": 1
 			]),
-	"gwiz":	([	"msg_speak": HIW "¡ùÍø¼ÊÎ×Ê¦¡ù%s£º%s\n" NOR,
-				"msg_emote": HIW "¡ùÍø¼ÊÎ×Ê¦¡ù%s\n" NOR,
+	"gwiz":	([	"msg_speak": HIW "â€»ç½‘é™…å·«å¸ˆâ€»%sï¼š%s\n" NOR,
+				"msg_emote": HIW "â€»ç½‘é™…å·«å¸ˆâ€»%s\n" NOR,
 				"wiz_only": 1, "intermud": GWIZ, "channel": "CREATOR",
 				"filter": 1,
 				"intermud_emote": 1 ]),
-	"xyj":	([	"msg_speak": HIY "¡¶Î÷ÓÎ¼Ç¡·%s£º%s\n" NOR,
-				"msg_emote": HIY "¡¶Î÷ÓÎ¼Ç¡·%s\n" NOR,
+	"xyj":	([	"msg_speak": HIY "ã€Šè¥¿æ¸¸è®°ã€‹%sï¼š%s\n" NOR,
+				"msg_emote": HIY "ã€Šè¥¿æ¸¸è®°ã€‹%s\n" NOR,
 				"intermud": GCHANNEL, "channel": "xyj",
-				"filter": (:$1["MUDLIB"]=="»ÃÏëÎ÷Ìì" :) ]),
-	"es":	([	"msg_speak": WHT "¡ºÍø¼ÊÏÐÁÄ¡»%s£º%s\n" NOR,
-				"msg_emote": WHT "¡ºÍø¼ÊÏÐÁÄ¡»%s\n" NOR,
+				"filter": (:$1["MUDLIB"]=="å¹»æƒ³è¥¿å¤©" :) ]),
+	"es":	([	"msg_speak": WHT "ã€Žç½‘é™…é—²èŠã€%sï¼š%s\n" NOR,
+				"msg_emote": WHT "ã€Žç½‘é™…é—²èŠã€%s\n" NOR,
 				"intermud": GCHANNEL, "channel": "es",
 				"filter": 1 ]),
 
-        "sldh": ([      "msg_speak": HIC "¡¾Ë®Â½´ó»á¡¿%s£º%s\n" NOR,
-                                "msg_emote": HIC "¡¾Ë®Â½´ó»á¡¿%s\n" NOR,
+        "sldh": ([      "msg_speak": HIC "ã€æ°´é™†å¤§ä¼šã€‘%sï¼š%s\n" NOR,
+                                "msg_emote": HIC "ã€æ°´é™†å¤§ä¼šã€‘%s\n" NOR,
                          ]),
-        "jy":   ([      "msg_speak": HIC "¡¼" HIC"½»Ò×ÐÅÏ¢"HIC"¡½%s£º%s\n" NOR,
-				"msg_emote": HIC "¡¼" HIC"½»Ò×ÐÅÏ¢"HIC"¡½%s\n" NOR,
+        "jy":   ([      "msg_speak": HIC "ã€–" HIC"äº¤æ˜“ä¿¡æ¯"HIC"ã€—%sï¼š%s\n" NOR,
+				"msg_emote": HIC "ã€–" HIC"äº¤æ˜“ä¿¡æ¯"HIC"ã€—%s\n" NOR,
 			 ]),
 
-/*        "hxxt": ([      "msg_speak": HIC "¡¼"HIW"»ÃÏëÎ÷Ìì"HIC"¡½%s£º%s\n" NOR,
-				"msg_emote": HIC "¡¼"HIY"»ÃÏëÎ÷Ìì"HIC"¡½%s\n" NOR,
+/*        "hxxt": ([      "msg_speak": HIC "ã€–"HIW"å¹»æƒ³è¥¿å¤©"HIC"ã€—%sï¼š%s\n" NOR,
+				"msg_emote": HIC "ã€–"HIY"å¹»æƒ³è¥¿å¤©"HIC"ã€—%s\n" NOR,
                           ]),*/
-        "chat": ([      "msg_speak": HIC "¡¼"HIW"»ÃÏëÎ÷Ìì"HIC"¡½%s£º%s\n" NOR,
-                                "msg_emote": HIC "¡¼"HIY"»ÃÏëÎ÷Ìì"HIC"¡½%s\n" NOR,
+        "chat": ([      "msg_speak": HIC "ã€–"HIW"å¹»æƒ³è¥¿å¤©"HIC"ã€—%sï¼š%s\n" NOR,
+                                "msg_emote": HIC "ã€–"HIY"å¹»æƒ³è¥¿å¤©"HIC"ã€—%s\n" NOR,
 			 ]),
-	"rumor":([	"msg_speak": HIM "¡¼Ò¥ÑÔ¡½%s£º%s\n" NOR,
-				"msg_emote": HIM "¡¼Ò¥ÑÔ¡½%s\n" NOR,
-				"anonymous": "Ä³ÈË"
+	"rumor":([	"msg_speak": HIM "ã€–è°£è¨€ã€—%sï¼š%s\n" NOR,
+				"msg_emote": HIM "ã€–è°£è¨€ã€—%s\n" NOR,
+				"anonymous": "æŸäºº"
 			]),
-	"music":([	"msg_speak": HIM "¡ïÐÄóÏÀÖ¸®¡ï%s³ª×Å£º%s\n" NOR,
+	"music":([	"msg_speak": HIM "â˜…å¿ƒç¬™ä¹åºœâ˜…%så”±ç€ï¼š%s\n" NOR,
 			 ]),
 
-        "job": ([      "msg_speak": HIW "¡¼"HIG"ÈÎÎñ"HIW"¡½%s£º%s\n" NOR,
-				"msg_emote": HIW "¡¼"HIY"ÈÎÎñ"HIW"¡½%s\n" NOR,
+        "job": ([      "msg_speak": HIW "ã€–"HIG"ä»»åŠ¡"HIW"ã€—%sï¼š%s\n" NOR,
+				"msg_emote": HIW "ã€–"HIY"ä»»åŠ¡"HIW"ã€—%s\n" NOR,
 			 ]),
 ]);
 
 void create()
 {
 	seteuid(getuid());	// This is required to pass intermud access check.
-        set("channel_id", "ÆµµÀ¾«Áé");
+        set("channel_id", "é¢‘é“ç²¾çµ");
 }
 
 varargs int do_channel(object me, string verb, string arg, int emote,
@@ -87,7 +87,7 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 			return 0;
     // check if this channel support emote message. 
     if( emote && undefinedp(channels[verb]["msg_emote"])  ) {
-        write("¶Ô²»Æð£¬Õâ¸öÆµµÀ²»Ö§³Ö emote ¡£\n");
+        write("å¯¹ä¸èµ·ï¼Œè¿™ä¸ªé¢‘é“ä¸æ”¯æŒ emote ã€‚\n");
         return 1;
     }
 
@@ -95,7 +95,7 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 		time=time();
 		if(me->query("channel/chat_block") &&
 		  (time-me->query("channel/chat_block"))<0 )
-		   return notify_fail("ÄãµÄ½»Ì¸ÆµµÀ±»ÔÝÊ±¹Ø±ÕÁË¡£\n");
+		   return notify_fail("ä½ çš„äº¤è°ˆé¢‘é“è¢«æš‚æ—¶å…³é—­äº†ã€‚\n");
               
 	        count=me->query("channel/chat_count");
 		// if the channel arg contains too many lines,
@@ -110,13 +110,13 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 		  me->set("channel/last_chat",time);
 		  if (time==last_chat || count1>2) {
 		    me->set("channel/chat_block",time+180);
-		    return notify_fail("ÒòÎªÒ»´Î½²»°Ì«¶à£¬ÄãµÄ½»Ì¸ÆµµÀ±»ÔÝÊ±¹Ø±ÕÁË¡£\n");
+		    return notify_fail("å› ä¸ºä¸€æ¬¡è®²è¯å¤ªå¤šï¼Œä½ çš„äº¤è°ˆé¢‘é“è¢«æš‚æ—¶å…³é—­äº†ã€‚\n");
 		  }
 	        }
 		me->set("channel/chat_count",count);
 
 		if( arg==(string)me->query_temp("last_channel_msg") )
-			return notify_fail("ÓÃ½»Ì¸ÆµµÀËµ»°Çë²»ÒªÖØ¸´ÏàÍ¬µÄÑ¶Ï¢¡£\n");
+			return notify_fail("ç”¨äº¤è°ˆé¢‘é“è¯´è¯è¯·ä¸è¦é‡å¤ç›¸åŒçš„è®¯æ¯ã€‚\n");
 
 		// If we speaks something in this channel, then must tune it in.
 		tuned_ch = me->query("channels");
@@ -146,17 +146,17 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 			// prevent login  newbie to flood channels.
 			if(!wizardp(me)) {
 			    if(age<3600) return notify_fail(
-				    "ÄãÏÖÔÚ»¹²»ÄÜÊ¹ÓÃÕâ¸öÆµµÀ¡£\n");
+				    "ä½ çŽ°åœ¨è¿˜ä¸èƒ½ä½¿ç”¨è¿™ä¸ªé¢‘é“ã€‚\n");
 			    else if(age<86400) {
 				if((int)me->query("sen")<30) return 
 				    notify_fail
-					("ÄãÏÖÔÚ¾«Éñ²»×ã£¬²»ÄÜÊ¹ÓÃÕâ¸öÆµµÀ¡£\n");
+					("ä½ çŽ°åœ¨ç²¾ç¥žä¸è¶³ï¼Œä¸èƒ½ä½¿ç”¨è¿™ä¸ªé¢‘é“ã€‚\n");
 				me->add("sen",-5);
 			    }
 			}
 
                 REMOTE_Q->send_remote_q(site, verb, me->query("id"), id, vb);
-                write("ÍøÂ·Ñ¶Ï¢ÒÑËÍ³ö£¬ÇëÉÔºò¡£\n");
+                write("ç½‘è·¯è®¯æ¯å·²é€å‡ºï¼Œè¯·ç¨å€™ã€‚\n");
 
                 return 1;
 		      }
@@ -173,10 +173,10 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 		who = channels[verb]["anonymous"];
 		if (userp(me)) {
 		    if((int)me->query("sen")<50) return
-			notify_fail("ÄãÒÑ¾­Ã»ÓÐ¾«ÉñÉ¢²¼Ò¥ÑÔÁË¡£\n");
+			notify_fail("ä½ å·²ç»æ²¡æœ‰ç²¾ç¥žæ•£å¸ƒè°£è¨€äº†ã€‚\n");
 		    me->add("sen",-5);
                   do_channel( this_object(), "sys", 
-		    sprintf("Ò¥ÑÔ£º%s(%s)¡£", me->name(1),me->query("id")));
+		    sprintf("è°£è¨€ï¼š%s(%s)ã€‚", me->name(1),me->query("id")));
 		}
 	}
 	else if( userp(me) || !stringp(who = me->query("channel_id")) ) {
@@ -188,7 +188,7 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 	// Ok, now send the message to those people listening us.
 
 	ob = filter_array( users(), "filter_listener", this_object(), channels[verb] );
-	if( !arg ) arg = "£®£®£®";
+	if( !arg ) arg = "ï¼Žï¼Žï¼Ž";
 
 	len=strlen(arg);
 	while(len>1 && arg[len-1]=='\n')
@@ -221,11 +221,11 @@ varargs int do_channel(object me, string verb, string arg, int emote,
 	    // prevent login  newbie to flood channels.
 	    if(!wizardp(me)) {
 	      if(age<3600) return notify_fail(
-		    "ÄãÏÖÔÚ»¹²»ÄÜÊ¹ÓÃÕâ¸öÆµµÀ¡£\n");
+		    "ä½ çŽ°åœ¨è¿˜ä¸èƒ½ä½¿ç”¨è¿™ä¸ªé¢‘é“ã€‚\n");
 	      else if(age<86400) {
 		if((int)me->query("sen")<30) return 
 		    notify_fail
-			("ÄãÏÖÔÚ¾«Éñ²»×ã£¬²»ÄÜÊ¹ÓÃÕâ¸öÆµµÀ¡£\n");
+			("ä½ çŽ°åœ¨ç²¾ç¥žä¸è¶³ï¼Œä¸èƒ½ä½¿ç”¨è¿™ä¸ªé¢‘é“ã€‚\n");
 		me->add("sen",-5);
 	      }
 	    }

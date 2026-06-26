@@ -11,7 +11,7 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
 
-        me->set("title",HIC"大海无量"NOR);
+        me->set("title",HIC"澶ф捣鏃犻噺"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -34,7 +34,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "seashentong");
         me->map_skill("dodge", "dragonstep");
         me->map_skill("unarmed", "dragonfight");
-        create_family("东海龙宫", 2, "水族");
+        create_family("涓滄捣榫欏", 2, "姘存棌");
        set("chat_chance_combat", 60);
         set("chat_msg_combat", ({
         (: cast_spell, "freez" :),

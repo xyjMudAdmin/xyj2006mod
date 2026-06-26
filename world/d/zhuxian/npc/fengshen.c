@@ -4,8 +4,8 @@ int wind();
 inherit NPC;
 void create()
 {
-  set_name("·çÉñ", ({"feng shen", "fengshen", "shen"}));
-  set("gender", "ÄÐÐÔ");
+  set_name("é£Žç¥ž", ({"feng shen", "fengshen", "shen"}));
+  set("gender", "ç”·æ€§");
   set("attitude", "friendly");
   set("combat_exp", 3000000);
   set("daoxing", 3000000);
@@ -50,7 +50,7 @@ void create()
 int wind()
 {
 remove_call_out("hurting");
-message_vision( HIC "\n\n$NÊÖÒ»Ñï£¬Ò»Õó¿ñ·ç´µÆð£¡£¡\n\n" NOR,
+message_vision( HIC "\n\n$Næ‰‹ä¸€æ‰¬ï¼Œä¸€é˜µç‹‚é£Žå¹èµ·ï¼ï¼\n\n" NOR,
 this_object());
 call_out("hurting",random(10)+2);
 
@@ -62,7 +62,7 @@ int hurting()
         int i;
         int dam;
         object *inv;
-        message_vision( HIC "\n\n¿ñ·ç´µ¹ý£¬Á¬´óµØ¶¼¿ì±»´µÁÑ£¡£¡£¡\n\n",this_object());
+        message_vision( HIC "\n\nç‹‚é£Žå¹è¿‡ï¼Œè¿žå¤§åœ°éƒ½å¿«è¢«å¹è£‚ï¼ï¼ï¼\n\n",this_object());
         inv = all_inventory(environment(this_object()));
         for(i=sizeof(inv)-1; i>=0; i--)
         if( living(inv[i]))
@@ -83,9 +83,9 @@ void die()
 
 	rope = new(rp);
     if( environment() ) {
-    message("vision", "Ò»Õó¿ñ·ç¹Î¹ý£¬·çÉñÏûÊ§µÄÎÞÓ°ÎÞ×Ù£¬ÄãÍ»È»·¢ÏÖµØÉÏ¶àÁËÒ»Ñù¶«Î÷¡£\n", environment());
+    message("vision", "ä¸€é˜µç‹‚é£Žåˆ®è¿‡ï¼Œé£Žç¥žæ¶ˆå¤±çš„æ— å½±æ— è¸ªï¼Œä½ çªç„¶å‘çŽ°åœ°ä¸Šå¤šäº†ä¸€æ ·ä¸œè¥¿ã€‚\n", environment());
     }
     rope->move(environment(this_object()));
     destruct(this_object());
 }
-ÿ
+ï¿½

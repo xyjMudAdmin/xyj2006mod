@@ -3,25 +3,25 @@ int cast(object me, object target)
 {
         int invocation_time;
         object soldier;
-        if(me->query("family/family_name")!="´óÑ©É½")
-          return notify_fail("Äã²»»áÄñÓï£¬ÈçºÎÕÐ°ÙÇÝÏàÖú£¿£¡\n");
+        if(me->query("family/family_name")!="å¤§é›ªå±±")
+          return notify_fail("ä½ ä¸ä¼šé¸Ÿè¯­ï¼Œå¦‚ä½•æ‹›ç™¾ç¦½ç›¸åŠ©ï¼Ÿï¼\n");
 
         if( !me->is_fighting() )
-                return notify_fail("Ö»ÓÐÕ½¶·ÖÐ²ÅÄÜÕÙ»½»¤·¨¡£\n");
+                return notify_fail("åªæœ‰æˆ˜æ–—ä¸­æ‰èƒ½å¬å”¤æŠ¤æ³•ã€‚\n");
         invocation_time=60+(200-(int)me->query_skill("spells"));
         if(invocation_time<30) invocation_time=30;
         if((time()-me->query("last_invocation"))<invocation_time)
-            return notify_fail("Äã¸Õ½Ð¹ý»¤·¨£¬ËûÃÇ¶¼±»Äã½Ð·³ÁË£¡\n");
+            return notify_fail("ä½ åˆšå«è¿‡æŠ¤æ³•ï¼Œä»–ä»¬éƒ½è¢«ä½ å«çƒ¦äº†ï¼\n");
         if( (int)me->query("mana") < 150 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ï¼\n");
         if( (int)me->query("sen") < 80 )
-                return notify_fail("ÄãµÄ¾«ÉñÎÞ·¨¼¯ÖÐ£¡\n");
-       if (me->query_skill("dengxian-dafa",1)<40) return notify_fail("Äã»¹²»»áÄñÓï£¬ÈçºÎÕÐ°ÙÇÝÏàÖú£¿\n");
-      message_vision("$N×ìÀïß´ß´ÔûÔûµØËµÁËÒ»Í¨ÄñÓï¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žæ— æ³•é›†ä¸­ï¼\n");
+       if (me->query_skill("dengxian-dafa",1)<40) return notify_fail("ä½ è¿˜ä¸ä¼šé¸Ÿè¯­ï¼Œå¦‚ä½•æ‹›ç™¾ç¦½ç›¸åŠ©ï¼Ÿ\n");
+      message_vision("$Nå˜´é‡Œå½å½å–³å–³åœ°è¯´äº†ä¸€é€šé¸Ÿè¯­ã€‚\n");
         me->add("mana", -150);
         me->receive_damage("sen", 80);
         if( random(me->query("max_mana")) < 250 ) {
-                message("vision", "µ«ÊÇÊ²Ã´Ò²Ã»ÓÐ·¢Éú¡£\n",
+                message("vision", "ä½†æ˜¯ä»€ä¹ˆä¹Ÿæ²¡æœ‰å‘ç”Ÿã€‚\n",
 environment(me));
                 return 1;
         }
@@ -30,7 +30,7 @@ environment(me));
         soldier->move(environment(me));
    soldier->invocation(me);
         soldier->set_leader(me);
-        message_vision("$N¾ö¶¨¿ªÊ¼¸úËæ$nÒ»ÆðÐÐ¶¯¡£\n",soldier,me);
+        message_vision("$Nå†³å®šå¼€å§‹è·Ÿéš$nä¸€èµ·è¡ŒåŠ¨ã€‚\n",soldier,me);
         soldier->set_temp("invoker",me);
         me->set("last_invocation",time());
         me->start_busy(2+random(2));

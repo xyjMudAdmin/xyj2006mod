@@ -3,25 +3,25 @@
 inherit NPC;
 
 string *names = ({
-  "ÓñÊ¯ÅýÅÃ¾«",
-  "¾ÅÍ·ïô¼¦¾«",
-  "ºÚÉ½ÀÏÑý",
-  "¾ÅÎ²ºüÀê¾«",
-  "»ðÁéÊ¥Ä¸",
-  "¹êÁéÊ¥Ä¸",
-  "Ê¯í¶ÄïÄï",
+  "çŽ‰çŸ³çµç¶ç²¾",
+  "ä¹å¤´é›‰é¸¡ç²¾",
+  "é»‘å±±è€å¦–",
+  "ä¹å°¾ç‹ç‹¸ç²¾",
+  "ç«çµåœ£æ¯",
+  "é¾Ÿçµåœ£æ¯",
+  "çŸ³çŸ¶å¨˜å¨˜",
 });
 void create()
 {
    string str;
    set_name(HIB+names[random(sizeof(names))]+NOR, ({"lao yao", "lao", "yao"}));
-   set("long", "ÉîÉ½ÐÞÁ¶¶àÄêµÃµÀµÄÑý¾«¡£\n");
-//   set("title", HIR"Ê³ÈËÊÞ"NOR);
-   set("race", "Ò°ÊÞ");
+   set("long", "æ·±å±±ä¿®ç‚¼å¤šå¹´å¾—é“çš„å¦–ç²¾ã€‚\n");
+//   set("title", HIR"é£Ÿäººå…½"NOR);
+   set("race", "é‡Žå…½");
    set("age", 100+random(201));
    set("combat_exp", 5000000+random(500001));
    set("daoxing", 5000000+random(500001));
-   set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°×¦", "Î²°Í", "¶ÇÆ¤", "ºó×¦"}) );
+   set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰çˆª", "å°¾å·´", "è‚šçš®", "åŽçˆª"}) );
    set("verbs", ({ "bite", "claw"}) );
    set("attitude", "aggressive");
    set("per", 10);
@@ -66,8 +66,8 @@ void leave()
 {
 	object owner;
 	message("vision",
-		 name() + "ËµµÀ£ºÎÒÏÈÈ¥°Ñ´óÌÆ»ÊµÛÉ±ÁË£¡\n\n"
-		+ name() + "ÄîÄî¿Ú¾÷£¬Ò»Õó¿ñ·ç²»¼ûÁË¡£\n" , environment(),
+		 name() + "è¯´é“ï¼šæˆ‘å…ˆåŽ»æŠŠå¤§å”çš‡å¸æ€äº†ï¼\n\n"
+		+ name() + "å¿µå¿µå£è¯€ï¼Œä¸€é˜µç‹‚é£Žä¸è§äº†ã€‚\n" , environment(),
 		this_object() );
 	destruct(this_object());
 }*/
@@ -102,18 +102,18 @@ void die()
         ob = this_object();
         me = query_temp("last_damage_from");
         
-        message_vision(WHT"$N´ó½ÐÒ»Éù,Ìì¾øÎÒÒ²!!µ¹µØ¶øÍö¡£\n"NOR,ob,me);
+        message_vision(WHT"$Nå¤§å«ä¸€å£°,å¤©ç»æˆ‘ä¹Ÿ!!å€’åœ°è€Œäº¡ã€‚\n"NOR,ob,me);
         if( objectp(corpse = CHAR_D->make_corpse(this_object())) )
         corpse->move(environment(this_object()));
         if(!me) { destruct(ob); return; }
         else{
-        if((int)me->query("combat_exp") < 10000000)   {//ÓÐµãÎÊÌâ
-        message("vision", me->name() + "É±ËÀÊ³ÈËÑý¹Ö,ÐÞÎªÓÖÓÐËùÔö³¤¡£\n", me);
+        if((int)me->query("combat_exp") < 10000000)   {//æœ‰ç‚¹é—®é¢˜
+        message("vision", me->name() + "æ€æ­»é£Ÿäººå¦–æ€ª,ä¿®ä¸ºåˆæœ‰æ‰€å¢žé•¿ã€‚\n", me);
         me->add("combat_exp",1000);
         me->add("potential",1000);
         destruct(ob);
         }
-        message("vision", me->name() + "ÐÞÎªÔö¼ÓÁË¡£\n", me);
+        message("vision", me->name() + "ä¿®ä¸ºå¢žåŠ äº†ã€‚\n", me);
 //        me->add("score",2);
 //        me->add("shen",10);
         destruct(ob);

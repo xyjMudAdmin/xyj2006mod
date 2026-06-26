@@ -1,23 +1,23 @@
-// by ¾ÅÌì(take)
+// by ä¹å¤©(take)
 #include <ansi.h>
 #include <weapon.h>
 inherit SWORD;
 
 void create()
 {
-   set_name(HIR"Ø°Ê×"NOR, ({"bi shou", "shou", "bi"}));
+   set_name(HIR"åŒ•é¦–"NOR, ({"bi shou", "shou", "bi"}));
    set_weight(0);
    if (clonep())
      set_default_object(__FILE__);
    else {
-     set("unit", "°Ñ");
-     set("long", "ÕâÊÇÒ»°Ñ³äÂúĞ°¶ñµÄØ°Ê×,ÉÏÃæºÃÏñ»¹´ø×ÅÎ´¸ÉµÄÑª¼£¡£\n");
+     set("unit", "æŠŠ");
+     set("long", "è¿™æ˜¯ä¸€æŠŠå……æ»¡é‚ªæ¶çš„åŒ•é¦–,ä¸Šé¢å¥½åƒè¿˜å¸¦ç€æœªå¹²çš„è¡€è¿¹ã€‚\n");
      set("value", 0);
      set("material", "steel");
-     set("wield_msg", "$N´Ó¾±ÉÏÈ¡ÏÂÒ»°Ñ$nÎÕÔÚÊÖÖĞ¡£\n");
-     set("unwield_msg", "$N½«ÊÖÖĞµÄ$n´ø»Ø¾±ÉÏ¡£\n");
-set("no_drop","Äã¼ÈÈ»ÒªÁËËü,ºÎ±ØÈÓµô?\n");
-    set("no_give","´ÌÉ±ÑÅµäÄÈµÄĞ×Æ÷,ÄÄÄÜËæ±ã¸øÈË£¿\n");
+     set("wield_msg", "$Nä»é¢ˆä¸Šå–ä¸‹ä¸€æŠŠ$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+     set("unwield_msg", "$Nå°†æ‰‹ä¸­çš„$nå¸¦å›é¢ˆä¸Šã€‚\n");
+set("no_drop","ä½ æ—¢ç„¶è¦äº†å®ƒ,ä½•å¿…æ‰”æ‰?\n");
+    set("no_give","åˆºæ€é›…å…¸å¨œçš„å‡¶å™¨,å“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
 }
    init_sword(50);
    setup();
@@ -40,7 +40,7 @@ int do_stab(string arg)
 		call_out("applying",1,me);     
 	}
 	 else
-  return notify_fail ("Õâ°ÑØ°Ê×Ö»ÄÜÓÃÀ´´ÌÉ±ÑÅµäÄÈ.\n");
+  return notify_fail ("è¿™æŠŠåŒ•é¦–åªèƒ½ç”¨æ¥åˆºæ€é›…å…¸å¨œ.\n");
 	 
 return 1;
 
@@ -50,18 +50,18 @@ return 1;
 void applying (object me)
 {
   
-  message_vision (RED"\n$N¾²ÇÄÇÄµØ¿¿½üºÁÎŞ·À±¸µÄÅ®Éñ-ÑÅµäÄÈ\n",me);
-  message_vision (RED"\nÑÅµäÄÈ·¢ÏÖ$NÓĞµã²»¶Ô,ÕıÏëÕÅ¿ÚÑ¯ÎÊ$NµÄÀ´Òâ.\n",me);
-    message_vision (RED"\n\n$NÒ»¸ö¼ı²½³åÏòÅ®Éñ,½«Ğ°¶ñµÄØ°Ê×ÉîÉîµÄ²å½øÁËÑÅµäÄÈµÄĞØ¿Ú........\n",me);
+  message_vision (RED"\n$Né™æ‚„æ‚„åœ°é è¿‘æ¯«æ— é˜²å¤‡çš„å¥³ç¥-é›…å…¸å¨œ\n",me);
+  message_vision (RED"\né›…å…¸å¨œå‘ç°$Næœ‰ç‚¹ä¸å¯¹,æ­£æƒ³å¼ å£è¯¢é—®$Nçš„æ¥æ„.\n",me);
+    message_vision (RED"\n\n$Nä¸€ä¸ªç®­æ­¥å†²å‘å¥³ç¥,å°†é‚ªæ¶çš„åŒ•é¦–æ·±æ·±çš„æ’è¿›äº†é›…å…¸å¨œçš„èƒ¸å£........\n",me);
 	call_out("finish_kill",2,me);
 }
 
 void finish_kill(object me)
 {
-	message_vision (BLU"\n\n\nÑÅµäÄÈ¾ªÑÈµÄ¿´×ÅÄã,ÂıÂıµÄµ¹ÁËÏÂÈ¥!\n"NOR,me);
+	message_vision (BLU"\n\n\né›…å…¸å¨œæƒŠè®¶çš„çœ‹ç€ä½ ,æ…¢æ…¢çš„å€’äº†ä¸‹å»!\n"NOR,me);
     present("athena",environment(me))->unconcious();
-    message("channel:rumor", HIM + "¡¾Ò¥ÑÔ¡¿Ä³ÈË£ºÌıËµÅ®ÉñÑÅµäÄÈ±»"+me->query("family/family_name")+"µÄ"+HIY""+
-     me->query("name")+HIM"´ÌÉËÁË¡£\n"NOR,users());
+    message("channel:rumor", HIM + "ã€è°£è¨€ã€‘æŸäººï¼šå¬è¯´å¥³ç¥é›…å…¸å¨œè¢«"+me->query("family/family_name")+"çš„"+HIY""+
+     me->query("name")+HIM"åˆºä¼¤äº†ã€‚\n"NOR,users());
     destruct (this_object());
 }
  

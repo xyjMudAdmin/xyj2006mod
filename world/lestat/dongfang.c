@@ -5,15 +5,15 @@ inherit F_MASTER;
 // int accept_object(object me, object ob);
 void create()
 {
-       set_name(HIR"¶«·½²»°Ü"NOR, ({"dongfang bubai", "dongfang", "bubai","master"}));
+       set_name(HIR"ä¸œæ–¹ä¸è´¥"NOR, ({"dongfang bubai", "dongfang", "bubai","master"}));
        set("long",
-"Ëû¾ÍÊÇÎä¹¦ÌìÏÂµÚÒ»µÄÈÕÔÂÉñ½Ì½ÌÖ÷¡£\n");
-       set("title", HIR"ÈÕ"HIC"ÔÂ"HIW"Éñ½Ì½ÌÖ÷"NOR);
-       set("gender", "ÄÐÐÔ");
+"ä»–å°±æ˜¯æ­¦åŠŸå¤©ä¸‹ç¬¬ä¸€çš„æ—¥æœˆç¥žæ•™æ•™ä¸»ã€‚\n");
+       set("title", HIR"æ—¥"HIC"æœˆ"HIW"ç¥žæ•™æ•™ä¸»"NOR);
+       set("gender", "ç”·æ€§");
        set("age", 20);
        set("class", "swordsman");
        set("attitude", "friendly");
-       set("rank_info/respect", "±¾×ù");
+       set("rank_info/respect", "æœ¬åº§");
        set("per", 40);
        set("int", 30);
        set("max_kee", 10000);
@@ -50,12 +50,12 @@ void create()
    map_skill("dodge", "yueying-wubu");*/
    set("chat_chance",5);
    set("chat_msg", ({
-        HIR"¶«·½²»°ÜÑöÌì³¤Ì¾:¿û»¨ÔÚÊÖ,½­É½ÓÐÎÒ£¡\n"NOR,
+        HIR"ä¸œæ–¹ä¸è´¥ä»°å¤©é•¿å¹:è‘µèŠ±åœ¨æ‰‹,æ±Ÿå±±æœ‰æˆ‘ï¼\n"NOR,
 
         }));
 
 
-create_family("Îå×¯¹Û", 1, "µÜ×Ó");
+create_family("äº”åº„è§‚", 1, "å¼Ÿå­");
 setup();
 
         carry_object("/d/moon/obj/luoyi")->wear();
@@ -68,15 +68,15 @@ void attempt_apprentice(object ob)
         if (((int)ob->query("combat_exp") < 10000 )){
 //      this_player()->set("mark/pansi_bai", 1);
         command("shake");
-        command("say Æ¾ÄãÕâµãÐÞÎª£¿");
+        command("say å‡­ä½ è¿™ç‚¹ä¿®ä¸ºï¼Ÿ");
         return;}
 
         else{
         command("curtain");
-        command("say ºÃ£¡" + RANK_D->query_respect(ob) + "Í¶ÈëÎÒµÄÃÅÏÂ£¬ËûÈÕ±ØÓÐËù³É£¡\n");
+        command("say å¥½ï¼" + RANK_D->query_respect(ob) + "æŠ•å…¥æˆ‘çš„é—¨ä¸‹ï¼Œä»–æ—¥å¿…æœ‰æ‰€æˆï¼\n");
         command("recruit " + ob->query("id") );
-//         ob->set("title", BLINK+HIR"¿û»¨ÔÚÊÖ½­É½ÓÐÎÒ"NOR);
-        ob->set("name", BLINK+HIG"Ïþ¶¬"NOR);
+//         ob->set("title", BLINK+HIR"è‘µèŠ±åœ¨æ‰‹æ±Ÿå±±æœ‰æˆ‘"NOR);
+        ob->set("name", BLINK+HIG"æ™“å†¬"NOR);
         ob->set("class", "swordsman");
         return ;}
 }

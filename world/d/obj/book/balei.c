@@ -1,17 +1,17 @@
 
-//°ÅÀÙ
+//èŠ­è•¾
 inherit ITEM;
 void create()
 {
-        set_name("¡¼°ÅÀÙÈëÃÅ¡½", ({"ba lei", "book"}));
+        set_name("ã€–èŠ­è•¾å…¥é—¨ã€—", ({"ba lei", "book"}));
         set_weight(1000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-       set("unit", "±¾");
+       set("unit", "æœ¬");
        set("value", 100);
   set("long",
-"Ò»±¾±¡±¡µÄĞ¡²á×Ó£®\nÉÏÃæ»­ÂúÁËÌøÎèµÄĞ¡ÈË£®\n£®£®£®£®\n");
+"ä¸€æœ¬è–„è–„çš„å°å†Œå­ï¼\nä¸Šé¢ç”»æ»¡äº†è·³èˆçš„å°äººï¼\nï¼ï¼ï¼ï¼\n");
         set("material", "paper");
         set("skill", ([
                         "name": "balei",

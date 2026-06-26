@@ -1,5 +1,5 @@
 // taohua.c
-//tomcatÐÞ¸Ä  
+//tomcatä¿®æ”¹  
 #include <ansi.h>
 #include <skill.h>
 #include <weapon.h>
@@ -16,31 +16,31 @@ int perform(object me, object target)
         if( !target ) target = offensive_target(me);
 
 	if( !me->is_fighting() )
-		return notify_fail("¡¸ÌÒ»¨·ÉÎè¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ¡£\n");
+		return notify_fail("ã€Œæ¡ƒèŠ±é£žèˆžã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
 
         if( me->query_skill("zixia-shengong",1) < 100)
-            return notify_fail("ÄãµÄ×ÏÏ¼Éñ¹¦µÈ¼¶²»¹», ²»ÄÜÊ¹ÓÃ¡¸ÌÒ»¨·ÉÎè¡¹£¡\n");
+            return notify_fail("ä½ çš„ç´«éœžç¥žåŠŸç­‰çº§ä¸å¤Ÿ, ä¸èƒ½ä½¿ç”¨ã€Œæ¡ƒèŠ±é£žèˆžã€ï¼\n");
 
         if( me->query_skill("mindsword",1) < 100)
-            return notify_fail("ÄãµÄÌÒ»¨½£·¨µÈ¼¶²»¹», ²»ÄÜÊ¹ÓÃ¡¸ÌÒ»¨·ÉÎè¡¹£¡\n");
+            return notify_fail("ä½ çš„æ¡ƒèŠ±å‰‘æ³•ç­‰çº§ä¸å¤Ÿ, ä¸èƒ½ä½¿ç”¨ã€Œæ¡ƒèŠ±é£žèˆžã€ï¼\n");
 
         if( me->query("force") < 250 )
-            return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬ÎÞ·¨ÔËÓÃ¡¸ÌÒ»¨·ÉÎè¡¹£¡\n");
-	msg = HIY "$NÊ¹³öÌÒ»¨½£·¨¾ø¼¼¡¸ÌÒ»¨·ÉÎè¡¹£¬Éí·¨¶¸È»¼Ó¿ì¡£ÂäÓ¢çÍ·×£¡" NOR;
+            return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œæ— æ³•è¿ç”¨ã€Œæ¡ƒèŠ±é£žèˆžã€ï¼\n");
+	msg = HIY "$Nä½¿å‡ºæ¡ƒèŠ±å‰‘æ³•ç»æŠ€ã€Œæ¡ƒèŠ±é£žèˆžã€ï¼Œèº«æ³•é™¡ç„¶åŠ å¿«ã€‚è½è‹±ç¼¤çº·ï¼" NOR;
 	
          weapon = me->query_temp("weapon");
                  
 	 COMBAT_D->do_attack(me,target, weapon,TYPE_REGULAR);
-	 msg =  BLINK""+HIM"ÈËÃæÌÒ»¨£¡" NOR;
+	 msg =  BLINK""+HIM"äººé¢æ¡ƒèŠ±ï¼" NOR;
 	 message_vision(msg,me,target);
 	 COMBAT_D->do_attack(me,target, weapon,TYPE_REGULAR);
-	 msg =  BLINK""+HIR"Íò»¨ÆëÂä£¡" NOR;
+	 msg =  BLINK""+HIR"ä¸‡èŠ±é½è½ï¼" NOR;
          message_vision(msg,me,target);
 	 COMBAT_D->do_attack(me,target, weapon,TYPE_REGULAR);
-	 msg =  BLINK""+HIC"ÂþÌì»¨Óê£¡" NOR;
+	 msg =  BLINK""+HIC"æ¼«å¤©èŠ±é›¨ï¼" NOR;
          message_vision(msg,me,target);
          COMBAT_D->do_attack(me,target, weapon,TYPE_REGULAR);
-	 msg =  BLINK""+HIG"Âä»¨ÎÞÒâ£¡" NOR;
+	 msg =  BLINK""+HIG"è½èŠ±æ— æ„ï¼" NOR;
 	 message_vision(msg,me,target);
 	 COMBAT_D->do_attack(me,target, weapon,TYPE_REGULAR);
 	me->add("force", -50);

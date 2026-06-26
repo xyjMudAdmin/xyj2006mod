@@ -1,72 +1,72 @@
 
-//ÈıÇå½£·¨    
+//ä¸‰æ¸…å‰‘æ³•    
 //lestat modi for dtxy 2001
 
 inherit SKILL;
 #include <ansi.h>
 
 string* skill_head =({
-        "$NÉíĞÎÉÔÍË£¬Ê¹³öÒ»ÕĞ",
-        "$NÑöÌì³¤Ğ¦£¬¿´Ò²²»¿´£¬Ò»ÕĞ",
-        "$NÇáÇáÒ»Ô¾£¬Ê¹ÁË¸ö",
-        "$NÉñÌ¬ÓÆÏĞ£¬Ò»ÕĞ",
-        "$NÉíĞÎ×ª¸ö²»Í££¬Í»È»Ò»ÕĞ",
-        "$N½ÅÏÂÌ¤ÁË¸öÆßĞÇ²½£¬Ò»ÕĞ",
+        "$Nèº«å½¢ç¨é€€ï¼Œä½¿å‡ºä¸€æ‹›",
+        "$Nä»°å¤©é•¿ç¬‘ï¼Œçœ‹ä¹Ÿä¸çœ‹ï¼Œä¸€æ‹›",
+        "$Nè½»è½»ä¸€è·ƒï¼Œä½¿äº†ä¸ª",
+        "$Nç¥æ€æ‚ é—²ï¼Œä¸€æ‹›",
+        "$Nèº«å½¢è½¬ä¸ªä¸åœï¼Œçªç„¶ä¸€æ‹›",
+        "$Nè„šä¸‹è¸äº†ä¸ªä¸ƒæ˜Ÿæ­¥ï¼Œä¸€æ‹›",
 });
 
 string* skill_tail =({
-        "£¬ÊÖÖĞ$wÊÆÈô·ÉÆÙÏò$nÀ¹ÑüÒ»Õ¶",
-        "£¬ÊÖÖĞ$w¶Ô×¼$nµÄ$lÁè¿ÕÒ»Õ¶",
-        "£¬·´ÊÖ½«$w¶Ô×¼$n$lÒ»½£´ÌÈ¥",
-        "£¬ÊÖÖĞ$wÇáÃîµØ»®Ïò$nµÄ$l",
-        "£¬·´ÊÖ¶Ô×¼$n$lÒ»½£´ÌÈ¥",
-        "£¬³Ã$n×ªÉíÖ®¼Ê£¬»Ó³öÒ»½£",
+        "ï¼Œæ‰‹ä¸­$wåŠ¿è‹¥é£ç€‘å‘$næ‹¦è…°ä¸€æ–©",
+        "ï¼Œæ‰‹ä¸­$wå¯¹å‡†$nçš„$lå‡Œç©ºä¸€æ–©",
+        "ï¼Œåæ‰‹å°†$wå¯¹å‡†$n$lä¸€å‰‘åˆºå»",
+        "ï¼Œæ‰‹ä¸­$wè½»å¦™åœ°åˆ’å‘$nçš„$l",
+        "ï¼Œåæ‰‹å¯¹å‡†$n$lä¸€å‰‘åˆºå»",
+        "ï¼Œè¶$nè½¬èº«ä¹‹é™…ï¼ŒæŒ¥å‡ºä¸€å‰‘",
 });
 
 
 
 mapping *action = ({
-   ([   "action":     "$NÊ¹³öÒ»ÕĞ"+HIR"¡¸ĞÇºÓÓ°¶¯¡¹"NOR+"£¬½£¹âÉÁË¸²»¶¨£¬ÈôÓĞÈôÎŞµØ´ÌÏò$n$l",
+   ([   "action":     "$Nä½¿å‡ºä¸€æ‹›"+HIR"ã€Œæ˜Ÿæ²³å½±åŠ¨ã€"NOR+"ï¼Œå‰‘å…‰é—ªçƒä¸å®šï¼Œè‹¥æœ‰è‹¥æ— åœ°åˆºå‘$n$l",
      "dodge":     0,
      "parry":     15,
      "damage":     35,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
-   ([   "action":     "$NÉíĞÎ×ª¸ö²»Í££¬Í»È»Ò»ÕĞ"+HIY"¡¸Ò»µãÁéÏ¬¡¹"NOR+"Ê¹³ö£¬ÊÖÖĞ$w»®³öÒ»µÀÒø»¡£¬¾¶´Ì$n$l",
+   ([   "action":     "$Nèº«å½¢è½¬ä¸ªä¸åœï¼Œçªç„¶ä¸€æ‹›"+HIY"ã€Œä¸€ç‚¹çµçŠ€ã€"NOR+"ä½¿å‡ºï¼Œæ‰‹ä¸­$wåˆ’å‡ºä¸€é“é“¶å¼§ï¼Œå¾„åˆº$n$l",
      "dodge":     -10,
      "parry":     -15,
      "damage":     45,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
-   ([   "action":     "$N½ÅÏÂÌ¤ÁË¸öÆßĞÇ²½£¬Ò»ÕĞ"+HIM"¡¸¹ÅµÀÎ÷·ç¡¹"NOR+"ÊÖÖĞ$wÊÆÈô·ÉÆÙÏò$nÀ¹ÑüÒ»Õ¶",
+   ([   "action":     "$Nè„šä¸‹è¸äº†ä¸ªä¸ƒæ˜Ÿæ­¥ï¼Œä¸€æ‹›"+HIM"ã€Œå¤é“è¥¿é£ã€"NOR+"æ‰‹ä¸­$wåŠ¿è‹¥é£ç€‘å‘$næ‹¦è…°ä¸€æ–©",
      "dodge":     -5,
      "parry":     -15,
      "damage":     40,
-     "damage_type":   "ÅüÉË"
+     "damage_type":   "åŠˆä¼¤"
    ]),
-   ([   "action":     "µ«¼û$NÁ¬ÍË¼¸²½£¬ºöÈ»¼ä×İÉíÔ¾Æğ£¬ÊÖÖĞ$wÒ»Ê½"+HIW"¡¸²×º£ÔÂÃ÷¡¹"NOR+"¶Ô×¼$nµÄ$lÁè¿ÕÒ»Õ¶",
+   ([   "action":     "ä½†è§$Nè¿é€€å‡ æ­¥ï¼Œå¿½ç„¶é—´çºµèº«è·ƒèµ·ï¼Œæ‰‹ä¸­$wä¸€å¼"+HIW"ã€Œæ²§æµ·æœˆæ˜ã€"NOR+"å¯¹å‡†$nçš„$lå‡Œç©ºä¸€æ–©",
      "dodge":     -15,
      "parry":     -5,
      "damage":     50,
-     "damage_type":   "ÅüÉË"
+     "damage_type":   "åŠˆä¼¤"
    ]),
-   ([   "action":     "$NÇáÇáÒ»Ô¾£¬Ê¹ÁË¸ö"+HIB"¡¸³Ë·ç¹éÈ¥¡¹"NOR+"£¬È´ÔÚ×ªÉíÖ®¼Ê¶Ô×¼$n$lĞ±Ğ±»Ó³öÒ»½£",
+   ([   "action":     "$Nè½»è½»ä¸€è·ƒï¼Œä½¿äº†ä¸ª"+HIB"ã€Œä¹˜é£å½’å»ã€"NOR+"ï¼Œå´åœ¨è½¬èº«ä¹‹é™…å¯¹å‡†$n$læ–œæ–œæŒ¥å‡ºä¸€å‰‘",
      "dodge":     5,
      "parry":     -25,
      "damage":     35,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
-   ([   "action":     "$NÉñÌ¬ÓÆÏĞ£¬ÊÖÖĞ$wÆ¾¿ÕÒ»Ö¸£¬Ò»ÕĞ"+HIC"¡¸°×ÔÆÇ§ÔØ¡¹"NOR+"ÇáÃîµØ»®Ïò$nµÄ$l",
+   ([   "action":     "$Nç¥æ€æ‚ é—²ï¼Œæ‰‹ä¸­$wå‡­ç©ºä¸€æŒ‡ï¼Œä¸€æ‹›"+HIC"ã€Œç™½äº‘åƒè½½ã€"NOR+"è½»å¦™åœ°åˆ’å‘$nçš„$l",
      "dodge":     -10,
      "parry":     -10,
      "damage":     40,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
-   ([   "action":     "$NÊÖÖĞ$wÏòÍâÒ»·Ö£¬Ê¹Ò»ÕĞ"+HIG"¡¸Çú¾¶Í¨ÓÄ¡¹"NOR+"·´ÊÖ¶Ô×¼$n$lÒ»½£´ÌÈ¥",
+   ([   "action":     "$Næ‰‹ä¸­$wå‘å¤–ä¸€åˆ†ï¼Œä½¿ä¸€æ‹›"+HIG"ã€Œæ›²å¾„é€šå¹½ã€"NOR+"åæ‰‹å¯¹å‡†$n$lä¸€å‰‘åˆºå»",
      "dodge":     0,
      "parry":     -20,
      "damage":     35,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
 });
 
@@ -75,11 +75,11 @@ int valid_learn(object me)
    object ob;
 
    if( (int)me->query("max_force") < 50 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬Ã»ÓĞ°ì·¨Á·ÈıÇå½£·¨¡£\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œæ²¡æœ‰åŠæ³•ç»ƒä¸‰æ¸…å‰‘æ³•ã€‚\n");
 
    if( !(ob = me->query_temp("weapon"))
    ||   (string)ob->query("skill_type") != "sword" )
-     return notify_fail("Äã±ØĞëÏÈÕÒÒ»°Ñ½£²ÅÄÜÁ·½£·¨¡£\n");
+     return notify_fail("ä½ å¿…é¡»å…ˆæ‰¾ä¸€æŠŠå‰‘æ‰èƒ½ç»ƒå‰‘æ³•ã€‚\n");
 
    return 1;
 }
@@ -106,10 +106,10 @@ int practice_skill(object me)
 {
    if( (int)me->query("kee") < 30
    ||   (int)me->query("force") < 3 )
-     return notify_fail("ÄãµÄÄÚÁ¦»òÆø²»¹»£¬Ã»ÓĞ°ì·¨Á·Ï°ÈıÇå½£·¨¡£\n");
+     return notify_fail("ä½ çš„å†…åŠ›æˆ–æ°”ä¸å¤Ÿï¼Œæ²¡æœ‰åŠæ³•ç»ƒä¹ ä¸‰æ¸…å‰‘æ³•ã€‚\n");
    me->receive_damage("kee", 30);
    me->add("force", -3);
-   write("Äã°´×ÅËùÑ§Á·ÁËÒ»±éÈıÇå½£·¨¡£\n");
+   write("ä½ æŒ‰ç€æ‰€å­¦ç»ƒäº†ä¸€éä¸‰æ¸…å‰‘æ³•ã€‚\n");
    return 1;
 }
 string perform_action_file( string action)
@@ -123,21 +123,21 @@ void skill_improved(object me)
    int m_skill=me->query_skill("sanqing-jian",1);
 
    if(m_skill>200&&m_skill%10==0){
-     tell_object(me,HIW"Äã¶ÔÈıÇå½£µÄÁìÎò¼ÓÉîÁË£¬ÄãµÄÈıÇå½£½øÈëÁËÒ»¸öĞÂµÄ¾³½ç£¡\n"NOR);
+     tell_object(me,HIW"ä½ å¯¹ä¸‰æ¸…å‰‘çš„é¢†æ‚ŸåŠ æ·±äº†ï¼Œä½ çš„ä¸‰æ¸…å‰‘è¿›å…¥äº†ä¸€ä¸ªæ–°çš„å¢ƒç•Œï¼\n"NOR);
    if(me->query("zichuang/times")>7){
-        tell_object(me,HIW"È»¶øÄãµÄ¹¦·òÒÑ¾­Á·ÖÁ¶¥·å£¬²»ÄÜÔÙ´´³öĞÂÕĞÁË¡£\n"NOR);
+        tell_object(me,HIW"ç„¶è€Œä½ çš„åŠŸå¤«å·²ç»ç»ƒè‡³é¡¶å³°ï¼Œä¸èƒ½å†åˆ›å‡ºæ–°æ‹›äº†ã€‚\n"NOR);
         return;
      }
      if(random(me->query("kar"))<20){
-        tell_object(me,HIW"È»¶øÄãµÄĞÄÖĞ¾ÓÈ»²úÉúÁËÒ»ÖÖÊ§Âä¸Ğ£¡\n"NOR);
+        tell_object(me,HIW"ç„¶è€Œä½ çš„å¿ƒä¸­å±…ç„¶äº§ç”Ÿäº†ä¸€ç§å¤±è½æ„Ÿï¼\n"NOR);
         return;
      }
      if((random(me->query("int")/2)+(int)me->query_skill("literate")/50)<10){
-       tell_object(me,HIW"È»¶øÄãµÄĞÄÖĞÉıÆğÒ»ÖÖã°âêµÄ¸Ğ¾õ£¬·Â·ğÓĞÒ»Ë¿ÖØÒªµÄ¶«Î÷Ã»ÓĞ×¥×¡¡£\n"NOR);
+       tell_object(me,HIW"ç„¶è€Œä½ çš„å¿ƒä¸­å‡èµ·ä¸€ç§æƒ†æ€…çš„æ„Ÿè§‰ï¼Œä»¿ä½›æœ‰ä¸€ä¸é‡è¦çš„ä¸œè¥¿æ²¡æœ‰æŠ“ä½ã€‚\n"NOR);
        return;
      }
-     tell_object(me,HIW"ÄãÍ»È»¸£ÖÁĞÄÁé£¬¶ÔÈıÇå½£ÁìÎò³öÁËÒ»ÕĞĞÂµÄÓÃ·¨£¡\n"NOR);
-     tell_object(me,"ÇëÎªÕâÕĞÈ¡Ò»¸öÃû×Ö£º");
+     tell_object(me,HIW"ä½ çªç„¶ç¦è‡³å¿ƒçµï¼Œå¯¹ä¸‰æ¸…å‰‘é¢†æ‚Ÿå‡ºäº†ä¸€æ‹›æ–°çš„ç”¨æ³•ï¼\n"NOR);
+     tell_object(me,"è¯·ä¸ºè¿™æ‹›å–ä¸€ä¸ªåå­—ï¼š");
      input_to( (: call_other, __FILE__, "name_skill", me:));
    }
    return;
@@ -146,8 +146,8 @@ void skill_improved(object me)
 void name_skill(object me, string arg)
 {
    string *banned_name = ({
-                "Äã", "Äã", "ÎÒ", "Ëû", "Ëı", "Ëü", "°Ö", "Âè",
-                "Ò¯", "ÄÌ", "Î×Ê¦", "ÌìÉñ", "ÉñÏÉ",
+                "ä½ ", "ä½ ", "æˆ‘", "ä»–", "å¥¹", "å®ƒ", "çˆ¸", "å¦ˆ",
+                "çˆ·", "å¥¶", "å·«å¸ˆ", "å¤©ç¥", "ç¥ä»™",
         });
    mapping* m_actions;
    mapping m_act=([]);
@@ -165,10 +165,10 @@ void name_skill(object me, string arg)
    m_act+=(["parry" :content]);
    content=me->query("con")+2*me->query_skill("force",1)/10;
    m_act+=(["force" :content]);
-   m_act+=(["damage_type":"´ÌÉË"]);
+   m_act+=(["damage_type":"åˆºä¼¤"]);
 if (!arg || arg=="") 
      {
-          tell_object(me,"ÇëÎªÄãµÄĞÂÕĞÊ½È¡Ò»¸öÃû×Ö£º");
+          tell_object(me,"è¯·ä¸ºä½ çš„æ–°æ‹›å¼å–ä¸€ä¸ªåå­—ï¼š");
           input_to( (: call_other, __FILE__, "name_skill", me:));
           return;
      }
@@ -176,38 +176,38 @@ if (!arg || arg=="")
      {
                 if( arg[i]<=' ' ) 
                 {
-                        tell_object(me,"ÕĞÊ½Ãû×Ö²»ÄÜÊ¹ÓÃ¿ØÖÆ×ÖÔª£¬ÇëÖØĞÂÉè¶¨Ò»¸öÃû×Ö£º");
+                        tell_object(me,"æ‹›å¼åå­—ä¸èƒ½ä½¿ç”¨æ§åˆ¶å­—å…ƒï¼Œè¯·é‡æ–°è®¾å®šä¸€ä¸ªåå­—ï¼š");
                         input_to( (: call_other, __FILE__, "name_skill", me:));
                         return;
                 }
-                if(strsrch(arg, "¡¡") >= 0) 
+                if(strsrch(arg, "ã€€") >= 0) 
                 {
-                        tell_object(me,"ÕĞÊ½Ãû×Ö²»ÄÜÓĞ¿Õ¸ñ£¬ÇëÖØĞÂÉè¶¨Ò»¸öÃû×Ö£º");
+                        tell_object(me,"æ‹›å¼åå­—ä¸èƒ½æœ‰ç©ºæ ¼ï¼Œè¯·é‡æ–°è®¾å®šä¸€ä¸ªåå­—ï¼š");
                         input_to( (: call_other, __FILE__, "name_skill", me:));
                         return;
                 }
                 if( i%2==0 && !is_chinese(arg[i..<0]) ) 
                 {
-                        tell_object(me,"ÇëÄúÓÃ¡¸ÖĞÎÄ¡¹ÎªÄãµÄĞÂÕĞÊ½È¡Ãû×Ö£º");
+                        tell_object(me,"è¯·æ‚¨ç”¨ã€Œä¸­æ–‡ã€ä¸ºä½ çš„æ–°æ‹›å¼å–åå­—ï¼š");
                         input_to( (: call_other, __FILE__, "name_skill", me:));
                         return;
                 }
      }
      if( member_array(arg, banned_name)!=-1 ) 
      {
-     tell_object(me,"¶Ô²»Æğ£¬ÕâÖÖÃû×Ö»áÔì³ÉÆäËûÈËµÄÀ§ÈÅ¡£ÇëÖØĞÂÉè¶¨Ò»¸öÃû×Ö£º");
+     tell_object(me,"å¯¹ä¸èµ·ï¼Œè¿™ç§åå­—ä¼šé€ æˆå…¶ä»–äººçš„å›°æ‰°ã€‚è¯·é‡æ–°è®¾å®šä¸€ä¸ªåå­—ï¼š");
      input_to( (: call_other, __FILE__, "name_skill", me:));
      return;
      }
      if( (strlen(arg) < 8) || (strlen(arg) > 16 ) ) 
      {
-     tell_object(me,"¶Ô²»Æğ£¬ÕĞÊ½Ãû×Ö±ØĞëÊÇ £´ µ½ £¸ ¸öÖĞÎÄ×Ö£º");
+     tell_object(me,"å¯¹ä¸èµ·ï¼Œæ‹›å¼åå­—å¿…é¡»æ˜¯ ï¼” åˆ° ï¼˜ ä¸ªä¸­æ–‡å­—ï¼š");
      input_to( (: call_other, __FILE__, "name_skill", me:));
      return;
      }
-//   if(!arg||arg==" ")arg="ÈıÇå½£¾ø¼¼"+chinese_number(sizeof(m_actions)+1);
+//   if(!arg||arg==" ")arg="ä¸‰æ¸…å‰‘ç»æŠ€"+chinese_number(sizeof(m_actions)+1);
    m_act+=(["name":arg]);
-   msg= skill_head[random(sizeof(skill_head))]+BLINK+HIW"¡¸"+arg+"¡¹"NOR
+   msg= skill_head[random(sizeof(skill_head))]+BLINK+HIW"ã€Œ"+arg+"ã€"NOR
                   +skill_tail[random(sizeof(skill_tail))];
    m_act+=(["action":msg]);
    m_actions+=({m_act});

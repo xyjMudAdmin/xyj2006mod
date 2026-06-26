@@ -7,18 +7,18 @@ inherit NPC;
 
 void create()
 {
-	set_name(""HIY"Ò»Ò¶ÖªÇï"NOR"", ({"zong guan", "vikee"}));
-	set("long", "ËûÊÇ·¢ËÍ×°±¸µÄ×Ü¹ÜÒ»Ò¶ÖªÇï,Äã¿ÉÒÔ(list)²é¿´ÏëÒªµÄ¶«Î÷¡£\n");
-	set("gender", "ÄÐÐÔ");
+	set_name(""HIY"ä¸€å¶çŸ¥ç§‹"NOR"", ({"zong guan", "vikee"}));
+	set("long", "ä»–æ˜¯å‘é€è£…å¤‡çš„æ€»ç®¡ä¸€å¶çŸ¥ç§‹,ä½ å¯ä»¥(list)æŸ¥çœ‹æƒ³è¦çš„ä¸œè¥¿ã€‚\n");
+	set("gender", "ç”·æ€§");
 	set("age", 20);
 	set("per", 40);
-	set("title",""HIG"Î÷ÓÎ¼Ç2006×°±¸×Ü¹Ü");
+	set("title",""HIG"è¥¿æ¸¸è®°2006è£…å¤‡æ€»ç®¡");
 	set_skill("literate", 141);
 	set("chat_chance",20);
     set("chat_msg", ({
-        "Ò»Ò¶ÖªÇïÇáÉù¸æËßÄã£ºÄã¿ÉÒÔÓÃlistÖ¸ÁîÁÐ³öÏëÒªµÄ¶«Î÷£¡\n",
-        "Ò»Ò¶ÖªÇïÇáÉù¸æËßÄã£ºÄã¿ÉÒÔÓÃyaoÖ¸ÁîÏò×Ü¹ÜÎÒË÷È¡×°±¸¡£\n",
-        "Ò»Ò¶ÖªÇïºÜÉñÆøµÄËµ£ºÎÒ¾ÍÊÇ×Ü¹Ü£¬×Ü¹Ü¾ÍÊÇÎÒ£¡\n",		
+        "ä¸€å¶çŸ¥ç§‹è½»å£°å‘Šè¯‰ä½ ï¼šä½ å¯ä»¥ç”¨listæŒ‡ä»¤åˆ—å‡ºæƒ³è¦çš„ä¸œè¥¿ï¼\n",
+        "ä¸€å¶çŸ¥ç§‹è½»å£°å‘Šè¯‰ä½ ï¼šä½ å¯ä»¥ç”¨yaoæŒ‡ä»¤å‘æ€»ç®¡æˆ‘ç´¢å–è£…å¤‡ã€‚\n",
+        "ä¸€å¶çŸ¥ç§‹å¾ˆç¥žæ°”çš„è¯´ï¼šæˆ‘å°±æ˜¯æ€»ç®¡ï¼Œæ€»ç®¡å°±æ˜¯æˆ‘ï¼\n",		
         }));
 	setup();
 	carry_object("/d/obj/cloth/magua")->wear();
@@ -49,7 +49,7 @@ int do_fight(string arg)
 
   if (arg && present(arg,environment(who))==me)
   {
-	message_vision("$N¿´Ñù×ÓÏë´ò¼Ü£¬µ«Ò»Ò¶ÖªÇïºÜÓÐº­Ñø,²»ºÍ$N¶¯´Ö¡£\n",who,me);
+	message_vision("$Nçœ‹æ ·å­æƒ³æ‰“æž¶ï¼Œä½†ä¸€å¶çŸ¥ç§‹å¾ˆæœ‰æ¶µå…»,ä¸å’Œ$NåŠ¨ç²—ã€‚\n",who,me);
      return 1;
   }
   return 0;
@@ -62,7 +62,7 @@ int do_kill(string arg)
 
   if (arg && present(arg,environment(who))==me)
   {
-message_vision("$N¿´Ñù×ÓÏëÉ±ËÀÒ»Ò¶ÖªÇï£¬µ«Ò»Ò¶ÖªÇïÊÇÎÄ»¯ÈË,Ã»¸ú$NÒ»°ã¼ûÊ¶¡£\n",who,me);
+message_vision("$Nçœ‹æ ·å­æƒ³æ€æ­»ä¸€å¶çŸ¥ç§‹ï¼Œä½†ä¸€å¶çŸ¥ç§‹æ˜¯æ–‡åŒ–äºº,æ²¡è·Ÿ$Nä¸€èˆ¬è§è¯†ã€‚\n",who,me);
 
     return 1;
   }
@@ -74,7 +74,7 @@ int do_cast(string arg)
   object who = this_player();
   object me = this_object();
 
-  message_vision("$N¶Ô×ÅÒ»Ò¶ÖªÇï½á½á°Í°ÍµÄÄîÁË¼¸¾äÖäÓï£¬×Ô¼º¶¼¸Ð¾õÄÑÌýËÀÁË¡£\n",who,me);
+  message_vision("$Nå¯¹ç€ä¸€å¶çŸ¥ç§‹ç»“ç»“å·´å·´çš„å¿µäº†å‡ å¥å’’è¯­ï¼Œè‡ªå·±éƒ½æ„Ÿè§‰éš¾å¬æ­»äº†ã€‚\n",who,me);
 
   return 1;
 }
@@ -85,7 +85,7 @@ int do_steal(string arg)
   object who = this_player();
   object me = this_object();
 
-  message_vision("$NÏëÍµ¶«Î÷£¬µ«×ÜÊÇÓÐÔôÐÄÃ»Ôôµ¨¡£\n",who,me);
+  message_vision("$Næƒ³å·ä¸œè¥¿ï¼Œä½†æ€»æ˜¯æœ‰è´¼å¿ƒæ²¡è´¼èƒ†ã€‚\n",who,me);
 
   return 1;
 }
@@ -96,7 +96,7 @@ int do_ji(string arg)
   object who = this_player();
   object me = this_object();
 
-  message_vision("$NÏë¶ÔÒ»Ò¶ÖªÇï¼À·¨±¦£¬Ç°Ë¼ºóÏë£¬»¹ÊÇÃ»¸Ò¡£\n",who,me);
+  message_vision("$Næƒ³å¯¹ä¸€å¶çŸ¥ç§‹ç¥­æ³•å®ï¼Œå‰æ€åŽæƒ³ï¼Œè¿˜æ˜¯æ²¡æ•¢ã€‚\n",who,me);
 
   return 1;
 }
@@ -106,7 +106,7 @@ int do_throw(string arg)
   object who = this_player();
   object me = this_object();
 
-  message_vision("$NÌÍ³ö°µÆ÷£¬¿´ÁË¿´Ò»Ò¶ÖªÇï£¬ÐÅÐÄ²»×ã£¬ÓÖ°Ñ°µÆ÷ÊÕÁËÆðÀ´¡£\n",who,me);
+  message_vision("$NæŽå‡ºæš—å™¨ï¼Œçœ‹äº†çœ‹ä¸€å¶çŸ¥ç§‹ï¼Œä¿¡å¿ƒä¸è¶³ï¼ŒåˆæŠŠæš—å™¨æ”¶äº†èµ·æ¥ã€‚\n",who,me);
 
   return 1;
 }
@@ -115,15 +115,15 @@ int do_list(string arg)
 {
 	object who = this_player();
 	object me = this_object();
-  message("vision",""HIG"\n©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤
-          \n"HIY"¿ø¼×£º"HIC"
-          1.½ð¼×(armor)     2. Åû·ç(pifeng)   3.¶ÜÅÆ(shield)
-          4.Ìú¿ø(kui)       5. Õ½ÅÛ(cloth)    6.Ì¤ÔÆÑ¥(shoes)
-          \n"HIY"±øÆ÷£º"HIC" 
-          1.½µÄ§°ô(stick)   2. Çàºç½£(sword)  3.ÈíÁú½î(whip)
-          4.½ðµ¶(blade)     5. ¶ÌÌú×¦(zhua)   6.»ÆÍ­ìøÕÈ(staff)
-          7.Ðû»¨¸«(axe)     8. ÔÂÑÀ²ù(fork)   9.Ã·»¨´¸(hammer)
-"HIG"\n©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n"NOR"",who,me);
+  message("vision",""HIG"\nâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+          \n"HIY"ç›”ç”²ï¼š"HIC"
+          1.é‡‘ç”²(armor)     2. æŠ«é£Ž(pifeng)   3.ç›¾ç‰Œ(shield)
+          4.é“ç›”(kui)       5. æˆ˜è¢(cloth)    6.è¸äº‘é´(shoes)
+          \n"HIY"å…µå™¨ï¼š"HIC" 
+          1.é™é­”æ£’(stick)   2. é’è™¹å‰‘(sword)  3.è½¯é¾™ç­‹(whip)
+          4.é‡‘åˆ€(blade)     5. çŸ­é“çˆª(zhua)   6.é»„é“œç¦…æ–(staff)
+          7.å®£èŠ±æ–§(axe)     8. æœˆç‰™é“²(fork)   9.æ¢…èŠ±é”¤(hammer)
+"HIG"\nâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n"NOR"",who,me);
 
   return 1;
 }
@@ -135,95 +135,95 @@ int do_yao(string arg)
 	object who=this_player();
 	object me=this_object();
 	if (who->query("combat_exp")>500000)
-		return notify_fail("Æ¾ÄúµÄ¹¦·ò£¬»¹ÊÇ×Ô¼ºÈ¥´ò×°±¸°É! :P\n");
+		return notify_fail("å‡­æ‚¨çš„åŠŸå¤«ï¼Œè¿˜æ˜¯è‡ªå·±åŽ»æ‰“è£…å¤‡å§! :P\n");
     if (!arg)
-		return notify_fail("ÄãÏëÒªÊ²Ã´£¿±øÆ÷£¿»¹ÊÇ¿ø¼×£¿(±ÈÈç:yao sword)\n");
+		return notify_fail("ä½ æƒ³è¦ä»€ä¹ˆï¼Ÿå…µå™¨ï¼Ÿè¿˜æ˜¯ç›”ç”²ï¼Ÿ(æ¯”å¦‚:yao sword)\n");
 	else 
 	{
 		sscanf(arg,"%s",type);
 			switch(type)
 			{
-			//¿ø¼×
+			//ç›”ç”²
 			case "armor":
 				ob=new("/u/vikee/give/armor.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "pifeng":
 				ob=new("/u/vikee/give/pifeng.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "shield":
 				ob=new("/u/vikee/give/shield.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "shoes":
 				ob=new("/u/vikee/give/shoes.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "cloth":
 				ob=new("/u/vikee/give/cloth.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "kui":
 				ob=new("/u/vikee/give/kui.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
-				//±øÆ÷
+				//å…µå™¨
 			case "sword":
 				ob=new("/u/vikee/give/sword.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "whip":
 				ob=new("/u/vikee/give/whip.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "blade":
 				ob=new("/u/vikee/give/blade.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "stick":
 				ob=new("/u/vikee/give/stick.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "stick":
 				ob=new("/u/vikee/give/stick.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "fork":
 				ob=new("/u/vikee/give/fork.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "hammer":
 				ob=new("/u/vikee/give/hammer.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "axe":
 				ob=new("/u/vikee/give/axe.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "staff":
 				ob=new("/u/vikee/give/staff.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;
 			case "zhua":
 				ob=new("/u/vikee/give/zhua.c");
 				ob->move(who);
-				tell_object(who,"Ò»Ò¶ÖªÇï°Ñ"+ob->query("name")+"½»¸øÄã,²¢¸æËßÄã:´øºÃ£¬±ðÂÒ¶ªÅ¶£¡\n");
+				tell_object(who,"ä¸€å¶çŸ¥ç§‹æŠŠ"+ob->query("name")+"äº¤ç»™ä½ ,å¹¶å‘Šè¯‰ä½ :å¸¦å¥½ï¼Œåˆ«ä¹±ä¸¢å“¦ï¼\n");
 				break;           
 
 			}

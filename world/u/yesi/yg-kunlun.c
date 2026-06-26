@@ -1,5 +1,5 @@
 
-// À¥ÂØÑı¹Ö
+// æ˜†ä»‘å¦–æ€ª
 //lestat 2001
 
 inherit __DIR__"guai.c";
@@ -35,8 +35,8 @@ void set_skills(int max_value, int level)
         map_skill("spells", "yuxu-spells");
         map_skill("dodge", "lingyunbu");
         map_skill("unarmed", "kaitian-zhang");
-        create_family("À¥ÂØÉ½ÓñĞé¶´",2 , "µÜ×Ó");
-	set("title",HIW"ÌìÏÂÓĞÑ©"NOR);
+        create_family("æ˜†ä»‘å±±ç‰è™šæ´",2 , "å¼Ÿå­");
+	set("title",HIW"å¤©ä¸‹æœ‰é›ª"NOR);
         set("chat_chance_combat", 70);
         set("chat_msg_combat", ({
         (: perform_action,"sword", "xue" :),

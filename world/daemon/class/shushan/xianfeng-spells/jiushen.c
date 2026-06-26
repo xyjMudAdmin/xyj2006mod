@@ -16,34 +16,34 @@ int cast(object me, object target)
    ||   !target->is_character()
    ||   target->is_corpse()
    ||   target==me)
-     return notify_fail("ÄãÒª¶ÔË­Ê©¡¸¾ÆÉñ¡¹£¿\n");
+     return notify_fail("ä½ è¦å¯¹è°æ–½ã€Œé…’ç¥žã€ï¼Ÿ\n");
 
    if((int)me->query_skill("taoism", 1) < 100 )
-     return notify_fail("ÄãµÄÌìÊ¦ÏÉ·¨»ðºò²»¹»£¬ÄÄ¿ÉÄÜºô»½³ö¡¸¾ÆÉñ¡¹£¡\n");
+     return notify_fail("ä½ çš„å¤©å¸ˆä»™æ³•ç«å€™ä¸å¤Ÿï¼Œå“ªå¯èƒ½å‘¼å”¤å‡ºã€Œé…’ç¥žã€ï¼\n");
    if(!me->query("shushan/jiushen_master"))
-     return notify_fail("Äã»¹²»»á¡¸¾ÆÉñ¡¹ÕâÖÖ·¨Êõ£¡\n");
+     return notify_fail("ä½ è¿˜ä¸ä¼šã€Œé…’ç¥žã€è¿™ç§æ³•æœ¯ï¼\n");
 
    if((int)me->query("mana") < 500 )
-     return notify_fail("ÄãµÄ·¨Á¦²»¹»£¬ºô»½³ö¡¸¾ÆÉñ¡¹¿ÖÅÂÒ²Ã»ÓÐÊ²Ã´ÓÃ£¡\n");
+     return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼Œå‘¼å”¤å‡ºã€Œé…’ç¥žã€ææ€•ä¹Ÿæ²¡æœ‰ä»€ä¹ˆç”¨ï¼\n");
 
    if((int)me->query("sen") < 10 )
-     return notify_fail("ÄãÏÖÔÚÉñÖÇ²»Çå£¡\n");
+     return notify_fail("ä½ çŽ°åœ¨ç¥žæ™ºä¸æ¸…ï¼\n");
 
    me->set("mana", 0);
 
-   msg = HIR "$N¼¯ÖÐÈ«Éí¾«Æø£¬Í»È»±¬·¢£¬ºô»½³ö¡¸¾ÆÉñ¡¹£¬²úÉú¾ªÌì¶¯µØµÄÕð¶¯£¡\n" NOR;
+   msg = HIR "$Né›†ä¸­å…¨èº«ç²¾æ°”ï¼Œçªç„¶çˆ†å‘ï¼Œå‘¼å”¤å‡ºã€Œé…’ç¥žã€ï¼Œäº§ç”ŸæƒŠå¤©åŠ¨åœ°çš„éœ‡åŠ¨ï¼\n" NOR;
    msg = HIR "\n        
-                      ¡¶#
+                      ã€Š#
                       @  @_                  
-                    ¡¶    @    
+                    ã€Š    @    
                      @     @    
                      _*****_   
-                   ¡¶    Êñ  @  
+                   ã€Š    èœ€  @  
                    @         @   
-                    @   É½    @  
+                    @   å±±    @  
     _________________@_______@______         
-  ¡¶____________________________iiiiii)***  
-                              @¡¶^^^^^  *****
+  ã€Š____________________________iiiiii)***  
+                              @ã€Š^^^^^  *****
                                            ***\n"NOR;
 
    ap = me->query_skill("spells") ;
@@ -51,7 +51,7 @@ int cast(object me, object target)
    damage += (int)me->query("sen")/5 + ap + (int)me->query("mana_factor") - random((int)target->query("mana_factor"));
         damage = damage + random(damage);
         if (damage > 1200) damage = 1150+ random(75);
-        msg += HIC "½á¹û$n±»¡¸¾ÆÉñ¡¹ÕòÉË£¡\n" NOR;
+        msg += HIC "ç»“æžœ$nè¢«ã€Œé…’ç¥žã€é•‡ä¼¤ï¼\n" NOR;
         target->receive_wound("sen", damage, me);
         target->apply_condition("drunk",50);
    message_vision(msg, me, target);

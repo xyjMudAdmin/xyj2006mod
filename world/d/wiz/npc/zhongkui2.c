@@ -11,12 +11,12 @@ void punish(object);
 
 void create()
 {
-        set_name("жсь╦", ({"zhong kui", "zhongkui"}));
-        set("gender", "дппт" );
+        set_name("И▓÷И╕≈", ({"zhong kui", "zhongkui"}));
+        set("gender", "Г■╥Ф─╖" );
         set("age", 30);
         set("per", 5);//no rongmao description.
 
-        set("long", "нчхк╡╩ж╙╣дв╔╧М╢Соиё╛дЦеЖиокШв╪йгдЦ╦иакй╡ц╢╩╣йб║ё\n");
+        set("long", "Ф≈═Д╨╨Д╦█Г÷╔Г └Ф┼⌠И╛╪Е╓╖Д╩≥О╪▄Д╫═Г╒╟Д╦┼Д╩√Е┤├Ф≤╞Д╫═Е╧╡Д╨├Д╩─Д╧┬Е²▐Д╨▀Ц─┌\n");
         set("class", "taoist");
         set("combat_exp", 3000000);
         set("attitude", "peaceful");
@@ -64,9 +64,9 @@ void relay_channel(object ob, string channel, string msg)
 
 void punish(object ob)
 {
-        command_function("chat* ╨ЖлЩжсь╦р╩иЫе╜╨хё╨"+ob->query("name")+" ё╛уБ╢ндЦ©иеэ╡╩акак║ё");
-        message_vision(HIC"\n©ужп╥иобр╩╦ЫиЧвсё╛р╩об╬млвв║$N╣д╡╠вс║ё\n"NOR+CYN"$NиЛЁ╓иЮм╥║╒╥╜ве╟вяш╣ь╠╩мовъак║ё\n"NOR, ob);
+        command_function("chat* Е©╫Е░╛И▓÷И╕≈Д╦─Её╟Ф─▓Е√²О╪ "+ob->query("name")+" О╪▄Х©≥Ф╛║Д╫═Е▐╞Х╥▒Д╦█Д╨├Д╨├Ц─┌");
+        message_vision(HIC"\nГ╘╨Д╦╜Иё·Д╦▀Д╦─Ф═╧Г╩ЁЕ╜░О╪▄Д╦─Д╦▀Е╟╠Е╔≈Д╫▐$NГ └Х└√Е╜░Ц─┌\n"NOR+CYN"$NД╪╦И∙©Х┬▄Е╓╢Ц─│Г©╩Г²─Г≥╫Г°╪Е°╟Х╒╚Ф▀√Х╣╟Д╨├Ц─┌\n"NOR, ob);
         ob->move("/d/wiz/blackroom");
-        message_vision(CYN"жсь╦╣юё╨дЦ╣╗вс╡╩п║╟║ё╛бНхкё╛юой╣╢ТуБ╤Ыё║\n"NOR, ob);
-        message_vision(CYN"к╣веё╛иЧвср╩киё╛$N╠╩хстз╣ьио║ё\n"NOR, ob);
+        message_vision(CYN"И▓÷И╕≈И│⌠О╪ Д╫═Х┐├Е╜░Д╦█Е╟▐Е∙┼О╪▄И╙┌Д╨╨О╪▄Х─│Е╝·Е▒├Х©≥Е└©О╪│\n"NOR, ob);
+        message_vision(CYN"Х╞╢Г²─О╪▄Г╩ЁЕ╜░Д╦─Ф²╬О╪▄$NХ╒╚Ф┴■Е°╗Е°╟Д╦┼Ц─┌\n"NOR, ob);
 }

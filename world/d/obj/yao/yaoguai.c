@@ -10,9 +10,9 @@ int exp_reward, pot_reward;
 int other_kee=0, other_sen=0;
 
 string *death_msg= ({
-HIB"\n$n´ó½ĞÒ»Éù¡°Õâ´ÎÊÇÄãÓ®ÁË£¬ÏÂ´ÎÎÒÃÇ×ß×ÅÇÆ¡£¡£¡£¡±\n$nËµÍê£¬»¯×öÒ»µÀÇà¹â£¬Ö±³åÔÆÏöÈ¥ÁË£®£®£®\n"NOR,
-HIY"\n$NºÈµÀ£ºÄÇÀï×ß£¡\n$nÎŞ¿ÉÄÎºÎ£¬ÍùµØÏÂÒ»×ê£¬¾ÍÏûÊ§ÁË¡£\n"NOR,
-WHT"\n$n²Ò½ĞÒ»Éù£¬ËÀÁË¡£\n"NOR,
+HIB"\n$nå¤§å«ä¸€å£°â€œè¿™æ¬¡æ˜¯ä½ èµ¢äº†ï¼Œä¸‹æ¬¡æˆ‘ä»¬èµ°ç€ç§ã€‚ã€‚ã€‚â€\n$nè¯´å®Œï¼ŒåŒ–åšä¸€é“é’å…‰ï¼Œç›´å†²äº‘éœ„å»äº†ï¼ï¼ï¼\n"NOR,
+HIY"\n$Nå–é“ï¼šé‚£é‡Œèµ°ï¼\n$næ— å¯å¥ˆä½•ï¼Œå¾€åœ°ä¸‹ä¸€é’»ï¼Œå°±æ¶ˆå¤±äº†ã€‚\n"NOR,
+WHT"\n$næƒ¨å«ä¸€å£°ï¼Œæ­»äº†ã€‚\n"NOR,
 });
 
 int random_place(object me, string loc);
@@ -101,7 +101,7 @@ int random_place(object me, string loc)
                    continue;
 
                if(me->move(newob)) {
-                   message_vision("$N×ßÁË¹ıÀ´¡£\n",me);
+                   message_vision("$Nèµ°äº†è¿‡æ¥ã€‚\n",me);
                    return 1;
                }
              }
@@ -116,7 +116,7 @@ void leave()
       if(this_object()) { 
         if(environment())
           message("vision",HIB + name() + 
-                  "Éí×ÓÒ»»Î£¬±ä³ÉÒ»¹ÉÇàÑÌÉ¢È¥ÁË¡£\n" NOR,environment());
+                  "èº«å­ä¸€æ™ƒï¼Œå˜æˆä¸€è‚¡é’çƒŸæ•£å»äº†ã€‚\n" NOR,environment());
         destruct(this_object());
       }
       return;
@@ -146,15 +146,15 @@ string _invocation(object who, int level,string loc)
         dx=me->query("combat_exp");
             
         if(dx>=10000000)
-        title=title+HIY"ÍòÄê"NOR;
+        title=title+HIY"ä¸‡å¹´"NOR;
         else if(dx>=1000000)
-        title=title+HIW"Ç§Äê"NOR;
+        title=title+HIW"åƒå¹´"NOR;
         else if(dx>=100000)
-        title=title+HIB"°ÙÄê"NOR;
+        title=title+HIB"ç™¾å¹´"NOR;
         else if(dx>10000)
-        title=title+WHT"Ê®Äê"NOR;
+        title=title+WHT"åå¹´"NOR;
         else
-        title=title+MAG"Ğ¡Ğ¡"NOR;
+        title=title+MAG"å°å°"NOR;
             
             set("title",title);
 
@@ -199,7 +199,7 @@ string _invocation(object who, int level,string loc)
         guainame=me->query("name")+"("+me->query("id")+")";
         where=guainame;
         if(env)
-          where+="ÔÚ"+SHILI_D->query_chinese(query("pos"));
+          where+="åœ¨"+SHILI_D->query_chinese(query("pos"));
         return where;
 }
 /*
@@ -236,7 +236,7 @@ void die()
             if(environment(owner_ob)==environment() && living(owner_ob)) {
               message_vision(death_msg[random(sizeof(death_msg))],owner_ob,this_object());
             } else {
-                message_vision("$NËÀÁË¡£\n",this_object());
+                message_vision("$Næ­»äº†ã€‚\n",this_object());
             }
             owner_ob->delete("mieyao");
                     
@@ -259,10 +259,10 @@ void die()
           skill=give_reward(owner_ob);
           }
 
-          tell_object(owner_ob, HIR"\nÄãµÃµ½ÁË"NOR+FLA+COMBAT_D->chinese_daoxing(exp_r)
-             +NOR+HIY"µÀĞĞºÍ"NOR+FLA+chinese_number(pot_r)+NOR+ HIY"µãÇ±ÄÜ£¡\n"NOR);
+          tell_object(owner_ob, HIR"\nä½ å¾—åˆ°äº†"NOR+FLA+COMBAT_D->chinese_daoxing(exp_r)
+             +NOR+HIY"é“è¡Œå’Œ"NOR+FLA+chinese_number(pot_r)+NOR+ HIY"ç‚¹æ½œèƒ½ï¼\n"NOR);
        } else {
-            message_vision("$NËÀÁË¡£\n",this_object());
+            message_vision("$Næ­»äº†ã€‚\n",this_object());
        }
 
     destruct(this_object());
@@ -327,7 +327,7 @@ int strength()
     int i;  
       
     if(!random(2)&&is_fighting()&&query("kee")*100/query("max_kee")<50){
-         tell_room(environment(),query("name")+"ÑöÌì´ó½Ğ£º"+RED+"ÉÏ²Ô´ÍÎÒÁ¦Á¿£¡"+NOR+"\n×ªÑÛ±äµÃ¾«Éñ¶¶ËÓÆğÀ´¡£\n");
+         tell_room(environment(),query("name")+"ä»°å¤©å¤§å«ï¼š"+RED+"ä¸Šè‹èµæˆ‘åŠ›é‡ï¼"+NOR+"\nè½¬çœ¼å˜å¾—ç²¾ç¥æŠ–æ“èµ·æ¥ã€‚\n");
          i=query("bian_num")+1;
          set("bian_num",i);
          if(i==sizeof(ycolor))i=1;

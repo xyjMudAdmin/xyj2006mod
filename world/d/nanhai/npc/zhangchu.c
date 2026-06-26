@@ -1,5 +1,5 @@
 //Cracked by Roath
-// zhangchu.c ÕÆ³øÉ®º
+// zhangchu.c æŒå¨åƒ§ï¿½
 // By Dream Dec. 20, 1996
 
 inherit NPC;
@@ -12,8 +12,8 @@ string ask_dan(object who);
 
 void create()
 {
-	set_name("ÕÆ³øÉ®", ({ "zhangchu seng", "seng" }));
-	set("gender", "ÄĞĞÔ");
+	set_name("æŒå¨åƒ§", ({ "zhangchu seng", "seng" }));
+	set("gender", "ç”·æ€§");
 	set("age", 25);
 	set("attitude", "peaceful");
 	set("class", "bonze");
@@ -43,13 +43,13 @@ void create()
 //	}) );
 
 	set("inquiry", ([
-		"ÔÆÄÏ°×Ò©": (: ask_yao :),
-		"Áéµ¤": (: ask_dan :),
+		"äº‘å—ç™½è¯": (: ask_yao :),
+		"çµä¸¹": (: ask_dan :),
 	]) );
         set("apply/yaono", 10);
         set("apply/danno", 10);
 
-        create_family("ÄÏº£ÆÕÍÓÉ½", 4, "µÜ×Ó");
+        create_family("å—æµ·æ™®é™€å±±", 4, "å¼Ÿå­");
 	
 	setup();
 	add_money("silver", 20);
@@ -61,15 +61,15 @@ string ask_yao(object me)
 	object ob, who = this_player();
 	int number;
 
-        if (who->query("family/family_name") != "ÄÏº£ÆÕÍÓÉ½") 
-		return RANK_D->query_respect(who) +"Óë±¾ÃÅºÁÎŞÔ¨Ô´£¬ÎªÊ²Ã´ÎÊÆğÕâ¸ö£¿\n";
+        if (who->query("family/family_name") != "å—æµ·æ™®é™€å±±") 
+		return RANK_D->query_respect(who) +"ä¸æœ¬é—¨æ¯«æ— æ¸Šæºï¼Œä¸ºä»€ä¹ˆé—®èµ·è¿™ä¸ªï¼Ÿ\n";
 
-if (present("yunnan baiyao", who)) return "ÄãÉíÉÏ²»ÊÇÒÑ¾­ÓĞÔÆÄÏ°×Ò©ÁËÂğ£¬ÔõÃ´ÓÖÀ´Òª£¿\n";
+if (present("yunnan baiyao", who)) return "ä½ èº«ä¸Šä¸æ˜¯å·²ç»æœ‰äº‘å—ç™½è¯äº†å—ï¼Œæ€ä¹ˆåˆæ¥è¦ï¼Ÿ\n";
 	
-	if (!(number = me->query("apply/yaono"))) return "¶Ô²»Æğ£¬ÔÆÄÏ°×Ò©ÒÑ¾­È«²¿·¢·Å³öÈ¥ÁË¡£\n";
+	if (!(number = me->query("apply/yaono"))) return "å¯¹ä¸èµ·ï¼Œäº‘å—ç™½è¯å·²ç»å…¨éƒ¨å‘æ”¾å‡ºå»äº†ã€‚\n";
 	
 	if(member_array(who->query("id"),have_yao)!=-1)
-	    return "Äã²»ÊÇ¸Õ¸ÕÒª¹ıÂğ£¿\n";
+	    return "ä½ ä¸æ˜¯åˆšåˆšè¦è¿‡å—ï¼Ÿ\n";
 	have_yao+=({who->query("id")});
 
 	set("apply/yaono", --number);
@@ -77,7 +77,7 @@ if (present("yunnan baiyao", who)) return "ÄãÉíÉÏ²»ÊÇÒÑ¾­ÓĞÔÆÄÏ°×Ò©ÁËÂğ£¬ÔõÃ´ÓÖÀ
 	ob = new("/d/ourhome/obj/yunnandrug");
 	ob -> move(me);
 	command("give " + who->query("id") + " yunnan baiyao");
-	return "ÔÆÄÏ°×Ò©µÃÖ®²»Ò×£¬Òª½ÚÔ¼×ÅÓÃ¡£\n";
+	return "äº‘å—ç™½è¯å¾—ä¹‹ä¸æ˜“ï¼Œè¦èŠ‚çº¦ç€ç”¨ã€‚\n";
 }
 
 string ask_dan(object me)
@@ -85,15 +85,15 @@ string ask_dan(object me)
 	object ob, who = this_player();
 	int number;
 
-	if (who->query("family/family_name") != "ÄÏº£ÆÕÍÓÉ½")
-		return RANK_D->query_respect(who) +"Óë±¾ÃÅºÁÎŞÔ¨Ô´£¬ÎªÊ²Ã´ÎÊÆğÕâ¸ö£¿\n";
+	if (who->query("family/family_name") != "å—æµ·æ™®é™€å±±")
+		return RANK_D->query_respect(who) +"ä¸æœ¬é—¨æ¯«æ— æ¸Šæºï¼Œä¸ºä»€ä¹ˆé—®èµ·è¿™ä¸ªï¼Ÿ\n";
 
-	if (present("lingdan", who)) return "ÄãÉíÉÏ²»ÊÇÒÑ¾­ÓĞÁéµ¤ÁËÂğ£¬ÔõÃ´ÓÖÀ´Òª£¿\n";
+	if (present("lingdan", who)) return "ä½ èº«ä¸Šä¸æ˜¯å·²ç»æœ‰çµä¸¹äº†å—ï¼Œæ€ä¹ˆåˆæ¥è¦ï¼Ÿ\n";
 
-	if (!(number = me->query("apply/danno"))) return "¶Ô²»Æğ£¬Áéµ¤ÒÑ¾­È«²¿·¢·Å³öÈ¥ÁË¡£\n";
+	if (!(number = me->query("apply/danno"))) return "å¯¹ä¸èµ·ï¼Œçµä¸¹å·²ç»å…¨éƒ¨å‘æ”¾å‡ºå»äº†ã€‚\n";
 
 	if(member_array(who->query("id"),have_dan)!=-1)
-	    return "Äã²»ÊÇ¸Õ¸ÕÒª¹ıÂğ£¿\n";
+	    return "ä½ ä¸æ˜¯åˆšåˆšè¦è¿‡å—ï¼Ÿ\n";
 	have_dan+=({who->query("id")});
 
 	set("apply/danno", --number);
@@ -101,6 +101,6 @@ string ask_dan(object me)
 	ob = new("/d/nanhai/obj/lingdan");
 	ob -> move(me);
 	command("give " + who->query("id") + " lingdan");
-	return "Áéµ¤µÃÖ®²»Ò×£¬Òª½ÚÔ¼×ÅÓÃ¡£\n";
+	return "çµä¸¹å¾—ä¹‹ä¸æ˜“ï¼Œè¦èŠ‚çº¦ç€ç”¨ã€‚\n";
 }
 

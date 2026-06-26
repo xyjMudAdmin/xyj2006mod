@@ -7,14 +7,14 @@ int do_task();
 
 void create()
 {
-        set_name(HIW"Ì½±¦"HIG"Í¼"NOR, ({"tanbao tu","tu"}));
+        set_name(HIW"æŽ¢å®"HIG"å›¾"NOR, ({"tanbao tu","tu"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "ÕâÊÇÒ»¼þÓÃÓÚÑ°ÕÒ¶ªÊ§Îï¼þµÄÌ½±¦Í¼£¬Ëü¾ßÓÐ·Ç·²µÄÄ§Á¦¡£\n"+
-                            "ÄÜÓÃ(locate)ÃüÁîÕÒµ½ÎïÆ·µÄ´ó¸ÅÎ»ÖÃ£¡\n");
-                set("unit", "¼þ");
+                set("long", "è¿™æ˜¯ä¸€ä»¶ç”¨äºŽå¯»æ‰¾ä¸¢å¤±ç‰©ä»¶çš„æŽ¢å®å›¾ï¼Œå®ƒå…·æœ‰éžå‡¡çš„é­”åŠ›ã€‚\n"+
+                            "èƒ½ç”¨(locate)å‘½ä»¤æ‰¾åˆ°ç‰©å“çš„å¤§æ¦‚ä½ç½®ï¼\n");
+                set("unit", "ä»¶");
                 set("value", 300);
         }
 }
@@ -29,7 +29,7 @@ void init()
 int do_task()
 {
    string output;
-   output="Ì½±¦Í¼ÀïÍ»È»Ó³ÏÖ³öÒ»ÆªÓ¬Í·Ð¡×Ö£º\n\n"+"/adm/daemons/questd"->dyn_quest_list();
+   output="æŽ¢å®å›¾é‡Œçªç„¶æ˜ çŽ°å‡ºä¸€ç¯‡è‡å¤´å°å­—ï¼š\n\n"+"/adm/daemons/questd"->dyn_quest_list();
    this_player()->start_more(output);
    return 1;
 }
@@ -40,10 +40,10 @@ int do_locate(string arg)
 {
    if ( ! arg)
 
-   return notify_fail("locate <ÎïÆ·>\n");
+   return notify_fail("locate <ç‰©å“>\n");
    else
    if (this_player()->query("sen") < 15)
-   return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË¡£\n");
+   return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ã€‚\n");
    else
    "/adm/daemons/questd"->locate_quest(this_player(),arg);
    this_player()->add("sen",-5);

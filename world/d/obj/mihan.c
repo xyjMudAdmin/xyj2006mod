@@ -4,10 +4,10 @@ inherit ITEM;
 
 void create()
 {
-	set_name(RED"ÃÜº¯"NOR, ({ "mi han", "han" }) );
-	set("long", "ÕâÊÇÒ»ÕÅÃÜº¯¡£\n");
+	set_name(RED"å¯†å‡½"NOR, ({ "mi han", "han" }) );
+	set("long", "è¿™æ˜¯ä¸€å¼ å¯†å‡½ã€‚\n");
 	set_weight(3000);
-	set("unit", "ÕÅ");
+	set("unit", "å¼ ");
 	setup();
 }
 
@@ -16,10 +16,10 @@ string long()
 	object target;
 	
 	if(this_player()!=query("master"))
-		return "ÕâÊÇÒ»ÕÅÃÜº¯¡£\n";
+		return "è¿™æ˜¯ä¸€å¼ å¯†å‡½ã€‚\n";
 	if(objectp(target=query("target")))
-		return sprintf("ÕâÊÇÒ»ÕÅÌ«Æ½¹«Ö÷½ĞÄãËÍ¸ø%s(%s)µÄÃÜº¯¡£\n"
+		return sprintf("è¿™æ˜¯ä¸€å¼ å¤ªå¹³å…¬ä¸»å«ä½ é€ç»™%s(%s)çš„å¯†å‡½ã€‚\n"
 			, WHT+target->name(1)+NOR,
 			capitalize(target->query("id")));
-	return "ÕâÊÇÒ»ÕÅÃÜº¯¡£\n";
+	return "è¿™æ˜¯ä¸€å¼ å¯†å‡½ã€‚\n";
 }

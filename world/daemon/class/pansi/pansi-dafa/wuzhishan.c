@@ -1,4 +1,4 @@
-// wuzhishan.c,ÎåÖ¸É½
+// wuzhishan.c,äº”æŒ‡å±±
 #include <ansi.h>
 
 inherit SSERVER;
@@ -16,19 +16,19 @@ int cast(object me, object target)
 	||      !target->is_character()
 	||      target->is_corpse()
 	||      target==me)
-		return notify_fail("ÄãÒªÓÃÎåÖ¸É½ÕğË­£¿\n");
+		return notify_fail("ä½ è¦ç”¨äº”æŒ‡å±±éœ‡è°ï¼Ÿ\n");
 
 	if((int)me->query("mana") < 25+2*(int)me->query("mana_factor") )
-		return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 
 	if((int)me->query("sen") < 20 )
-		return notify_fail("ÄãÎŞ·¨¼¯ÖĞ¾«Á¦£¬±ğÔÒÖĞ×Ô¼ºÁË£¡\n");
+		return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼Œåˆ«ç ¸ä¸­è‡ªå·±äº†ï¼\n");
 
 	me->add("mana", -25-2*(int)me->query("mana_factor"));
 	me->receive_damage("sen", 10);
 
 	if( random(me->query("max_mana")) < 50 ) {
-		write("ºÃÏóÃ»·´Ó¦£¬ÔÙÀ´Ò»´Î°É£¡\n");
+		write("å¥½è±¡æ²¡ååº”ï¼Œå†æ¥ä¸€æ¬¡å§ï¼\n");
 		return 1;
 	}
 
@@ -43,15 +43,15 @@ int cast(object me, object target)
 			//damage adjustment
 		"both", 		
 			//damage type: could be "qi"/"kee", "shen"/"sen", ...default "both"
-		HIC "$N¿ÚÖĞÄîÁË¼¸¾äÖäÎÄ£¬°ë¿ÕÖĞ³öÏÖÒ»×ùÎåÖ¸É½£¬ºô£¡µØÒ»ÉùÏò$nµ±Í·ÔÒÏÂ£¡\n" NOR,
+		HIC "$Nå£ä¸­å¿µäº†å‡ å¥å’’æ–‡ï¼ŒåŠç©ºä¸­å‡ºç°ä¸€åº§äº”æŒ‡å±±ï¼Œå‘¼ï¼åœ°ä¸€å£°å‘$nå½“å¤´ç ¸ä¸‹ï¼\n" NOR,
 			//initial message
-		HIC "½á¹ûÔÒ¸öÕı×Å£¬²îµãÃ»°Ñ$nÑ¹±â£¡\n" NOR, 
+		HIC "ç»“æœç ¸ä¸ªæ­£ç€ï¼Œå·®ç‚¹æ²¡æŠŠ$nå‹æ‰ï¼\n" NOR, 
 			//success message
-		HIC "µ«ÊÇ$nÔÚÇ§¾ûÒ»·¢Ö®¼ÊÌøÁË¿ªÀ´¡£\n" NOR, 
+		HIC "ä½†æ˜¯$nåœ¨åƒé’§ä¸€å‘ä¹‹é™…è·³äº†å¼€æ¥ã€‚\n" NOR, 
 			//fail message
-		HIC "µ«ÊÇÎåÖ¸É½±»$nÒÔ·¨Á¦Ò»Òı£¬·´¶øÔÒµ½ÁË$NµÄ¶¥ÃÅ£¡\n" NOR, 
+		HIC "ä½†æ˜¯äº”æŒ‡å±±è¢«$nä»¥æ³•åŠ›ä¸€å¼•ï¼Œåè€Œç ¸åˆ°äº†$Nçš„é¡¶é—¨ï¼\n" NOR, 
 			//backfire initial message
-		HIC "½á¹ûÔÒ¸öÕı×Å£¬²îµãÃ»°Ñ$nÑ¹±â£¡\n" NOR
+		HIC "ç»“æœç ¸ä¸ªæ­£ç€ï¼Œå·®ç‚¹æ²¡æŠŠ$nå‹æ‰ï¼\n" NOR
 			//backfire hit message. note here $N and $n!!!
 	);
 

@@ -13,7 +13,7 @@ string chinese_daoxing(int);
 void create() {
     set_name(flowers[random(sizeof(flowers))], ({ "flower"}));
   set_weight(100);
-  set("unit", "¶ä");
+  set("unit", "æœµ");
   set("armor_prop/armor", 1);
   set("armor_prop/personality", 2);
   setup();
@@ -28,11 +28,11 @@ int do_eat(string arg) {
    int qn=0;
   int score=query("score");
   if (!arg) return 0;
-if (me->query("family/family_name")=="ÔÂ¹¬")
+if (me->query("family/family_name")=="æœˆå®«")
 score=random(score)*2;
 //added by vikee if the player belong to moon,get the double reward
   if (this_object()!=present(arg,me)) return 0;
-   message_vision(HIC"$N³ÔÏÂÒ»¶ä"+query("name")+HIC"£¬Ö»¾õµÃÏãÆøÆË±Ç£¬³İ¼Õ·Ò·¼¡£\n"NOR,me);
+   message_vision(HIC"$Nåƒä¸‹ä¸€æœµ"+query("name")+HIC"ï¼Œåªè§‰å¾—é¦™æ°”æ‰‘é¼»ï¼Œé½¿é¢ŠèŠ¬èŠ³ã€‚\n"NOR,me);
   if (query("target")==me && score>0) {
     me->add("daoxing",score);
   qn=score*(20+random(10))/100;
@@ -40,9 +40,9 @@ score=random(score)*2;
   if (me->query("potential")-me->query("learned_points")<1000) 
   me->add("potential",qn);
   
-  tell_object(me,HIC"ÄãµÃµ½ÁË"+chinese_daoxing(score)+"µÀĞĞ£¬"+qn+"µãÇ±ÄÜ¡£\n"NOR);
-//   message("system",HIG"¡¾ÅîÀ³ÏÉµº¡¿°Ù»¨ÏÉ×Ó(Baihua xianzi)£º"+me->query("name")+"Óë»¨ÏÉ×ÓÇĞ´èÎäÒÕ£¬µÃµ½"+chinese_daoxing(score)+"µÀĞĞºÍ"+chinese_number(qn)+"µãÇ±ÄÜ!\n"NOR,users());
-MONITOR_D->report_system_object_msg( me,HIG"Óë»¨ÏÉ×ÓÇĞ´èÎäÒÕ£¬µÃµ½"+chinese_daoxing(score)+"µÀĞĞºÍ"+chinese_number(qn)+"µãÇ±ÄÜ!\n"NOR);
+  tell_object(me,HIC"ä½ å¾—åˆ°äº†"+chinese_daoxing(score)+"é“è¡Œï¼Œ"+qn+"ç‚¹æ½œèƒ½ã€‚\n"NOR);
+//   message("system",HIG"ã€è“¬è±ä»™å²›ã€‘ç™¾èŠ±ä»™å­(Baihua xianzi)ï¼š"+me->query("name")+"ä¸èŠ±ä»™å­åˆ‡ç£‹æ­¦è‰ºï¼Œå¾—åˆ°"+chinese_daoxing(score)+"é“è¡Œå’Œ"+chinese_number(qn)+"ç‚¹æ½œèƒ½!\n"NOR,users());
+MONITOR_D->report_system_object_msg( me,HIG"ä¸èŠ±ä»™å­åˆ‡ç£‹æ­¦è‰ºï¼Œå¾—åˆ°"+chinese_daoxing(score)+"é“è¡Œå’Œ"+chinese_number(qn)+"ç‚¹æ½œèƒ½!\n"NOR);
   log_file("baihuagu",me->query("id")+" got "+score+" daoxing "+qn+" pots on "+ctime(time())+".\n");
   }
   destruct(this_object());
@@ -56,8 +56,8 @@ string chinese_daoxing(int gain) {
              day=(gain-year*1000)/4;
              hour=(gain-year*1000-day*4)*3;
              str="";
-             if(year) str=str+chinese_number(year)+"Äê";
-             if(day) str=str+chinese_number(day)+"Ìì";
-             if(hour) str=str+chinese_number(hour)+"Ê±³½";
+             if(year) str=str+chinese_number(year)+"å¹´";
+             if(day) str=str+chinese_number(day)+"å¤©";
+             if(hour) str=str+chinese_number(hour)+"æ—¶è¾°";
              return str;
 }

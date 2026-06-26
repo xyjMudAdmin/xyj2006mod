@@ -4,12 +4,12 @@ inherit F_UNIQUE;
 inherit BOOTS;
 void create()
 {
-        set_name("��Ӱ��ѥ", ({ "meiying shoes", "shoes" }));
+        set_name("魅影神靴", ({ "meiying shoes", "shoes" }));
         set_weight(1000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "˫");
+                set("unit", "双");
                 set("value", 10000);
 		  set("no_sell", 1);
 		  set("no_drop", 1);

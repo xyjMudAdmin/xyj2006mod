@@ -1,22 +1,22 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("¿³ÁÖµ¶", ({ "lindao" }) );
+        set_name("ç æ—åˆ€", ({ "lindao" }) );
         set_weight(4000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "±ú");
+                set("unit", "æŸ„");
                 set("value", 60);
                 set("jungle",1);
                 set("material", "iron");
-                set("owner_name", "¿³²ñµÀÊ¿");
+                set("owner_name", "ç æŸ´é“å£«");
           set("owner_id", "taoist");
-                set("long", "ÕâÊÇÒ»Ñ°³£µÄ¿³ÁÖµ¶£¬×¨ÃÅÓÃÀ´¿³Ğ¡Ê÷ºÍ¹àÄ¾£®\n");
+                set("long", "è¿™æ˜¯ä¸€å¯»å¸¸çš„ç æ—åˆ€ï¼Œä¸“é—¨ç”¨æ¥ç å°æ ‘å’ŒçŒæœ¨ï¼\n");
                 
         }
         

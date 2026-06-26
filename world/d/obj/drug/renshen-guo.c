@@ -1,4 +1,4 @@
-// renshen-guo.c ÈË²Î¹û
+// renshen-guo.c äººå‚æžœ
 // suppose to be able to be given and got,
 // please let me know before changing...weiqi980417
 
@@ -17,15 +17,15 @@ void init()
 
 void create()
 {
-        set_name(HIW "ÈË²Î¹û" NOR, ({"renshen guo", "renshenguo", "guo"}));
+        set_name(HIW "äººå‚æžœ" NOR, ({"renshen guo", "renshenguo", "guo"}));
         set_weight(100);
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ã¶");
-                set("long", "°×°×ÅÖÅÖµÄÒ»Ã¶ÈË²Î¹û¡£ÈýÇ§ÄêÒ»¿ª»¨£¬ÈýÇ§ÄêÒ»½á¹û£¬ÔÙÈýÇ§Äê²ÅµÃÊì£¬ÊµÊÇÌìµØ¼äµÄÁé±¦¡£\n");
+                set("unit", "æžš");
+                set("long", "ç™½ç™½èƒ–èƒ–çš„ä¸€æžšäººå‚æžœã€‚ä¸‰åƒå¹´ä¸€å¼€èŠ±ï¼Œä¸‰åƒå¹´ä¸€ç»“æžœï¼Œå†ä¸‰åƒå¹´æ‰å¾—ç†Ÿï¼Œå®žæ˜¯å¤©åœ°é—´çš„çµå®ã€‚\n");
                 set("value", 500000);
-                set("drug_type", "²¹Æ·");
+                set("drug_type", "è¡¥å“");
         }
   
         set("is_monitored",1);
@@ -38,9 +38,9 @@ int do_eat(string arg)
 
         object me = this_player();
   
-        if (!id(arg)) return notify_fail("ÄãÒª³ÔÊ²Ã´£¿\n");
-if ((string)environment(me)->query("short")=="ÓíÍõÁÖ" )
-return notify_fail("ÕâÀïÕâÃ´Î£ÏÕ»¹³ÔÊ²Ã´¶«Î÷°¡£¿\n");
+        if (!id(arg)) return notify_fail("ä½ è¦åƒä»€ä¹ˆï¼Ÿ\n");
+if ((string)environment(me)->query("short")=="ç¦¹çŽ‹æž—" )
+return notify_fail("è¿™é‡Œè¿™ä¹ˆå±é™©è¿˜åƒä»€ä¹ˆä¸œè¥¿å•Šï¼Ÿ\n");
 
         howmany = (int)me->query("rsg_eaten");
   
@@ -51,14 +51,14 @@ return notify_fail("ÕâÀïÕâÃ´Î£ÏÕ»¹³ÔÊ²Ã´¶«Î÷°¡£¿\n");
 
         me->set("rsg_eaten", howmany+1);
 
-        message_vision(HIW "$N°ÑÈË²Î¹ûÍù×ìÀïÒ»Èû£¬ÈÌ²»×¡´ó½ÐÒ»Éù£ºÈË²Î¹û°¡ÈË²Î¹û£¬²»À¢ÊÇÈË²Î¹û£¡ \nËµ°ÕÐË·ÜµÃ¶¼¿ìÔÎÁË¹ýÈ¥¡£\n" NOR, me);  
+        message_vision(HIW "$NæŠŠäººå‚æžœå¾€å˜´é‡Œä¸€å¡žï¼Œå¿ä¸ä½å¤§å«ä¸€å£°ï¼šäººå‚æžœå•Šäººå‚æžœï¼Œä¸æ„§æ˜¯äººå‚æžœï¼ \nè¯´ç½¢å…´å¥‹å¾—éƒ½å¿«æ™•äº†è¿‡åŽ»ã€‚\n" NOR, me);  
 
 //    me->set("obstacle/wuzhuang","done");
 
         //for live forever...
         if( me->query("rsg_eaten") >= 36 )
         {
-                me->announce_live_forever( me->query("name")+"¼á³Ö²»Ð¸µØ³ÔÈË²Î¹û£¬ÖÕÓÚÐÞ³ÉÁË²»¶éÂÖ»Ø£¬´Ó´ËÌø³öÈý½çÍâ£¬²»ÔÚÎåÐÐÖÐ£¬ÓÀÎÞÉúËÀ´óÏÞÁË£¡" );
+                me->announce_live_forever( me->query("name")+"åšæŒä¸æ‡ˆåœ°åƒäººå‚æžœï¼Œç»ˆäºŽä¿®æˆäº†ä¸å •è½®å›žï¼Œä»Žæ­¤è·³å‡ºä¸‰ç•Œå¤–ï¼Œä¸åœ¨äº”è¡Œä¸­ï¼Œæ°¸æ— ç”Ÿæ­»å¤§é™äº†ï¼" );
         }
 
 //         me->unconcious();

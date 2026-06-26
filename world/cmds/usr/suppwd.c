@@ -8,19 +8,19 @@ int main(object me, string arg)
    if( me != this_player(1) ) return 0;
    ob = me->query_temp("link_ob");
    if( !ob ) 
-   	return notify_fail("Äã²»ÊÇÓÉÕı³£Í¾¾¶½øÈëµÄ£¬²»ÄÜĞŞ¸Ä¹ÜÀíÃÜÂë£¡\n");
+   	return notify_fail("ä½ ä¸æ˜¯ç”±æ­£å¸¸é€”å¾„è¿›å…¥çš„ï¼Œä¸èƒ½ä¿®æ”¹ç®¡ç†å¯†ç ï¼\n");
    while( ob && ob->is_character() ) ob = ob->query_temp("link_ob");
-   write(HIG"\n×¢Òâ£ºÈËÎï¿ÚÁîĞŞ¸Ä¡¢µµ°¸±¸·İ¡¢×ÔÉ±µÈĞèÒª¹ÜÀíÃÜÂë£»\n\n"NOR);
-   write(HIR"      Ò»°ãÇé¿öÏÂ²»Óè¸ü¸Ä£¬ÇëÎñ±ØÍ×ÉÆ±£´æ¡£\n\n"NOR);
+   write(HIG"\næ³¨æ„ï¼šäººç‰©å£ä»¤ä¿®æ”¹ã€æ¡£æ¡ˆå¤‡ä»½ã€è‡ªæ€ç­‰éœ€è¦ç®¡ç†å¯†ç ï¼›\n\n"NOR);
+   write(HIR"      ä¸€èˆ¬æƒ…å†µä¸‹ä¸äºˆæ›´æ”¹ï¼Œè¯·åŠ¡å¿…å¦¥å–„ä¿å­˜ã€‚\n\n"NOR);
 	
    if(ob->query("super_password"))
    {
-   write("ÎªÁË°²È«Æğ¼û£¬ÇëÏÈÊäÈëÄúÔ­À´µÄ¹ÜÀíÃÜÂë£º");
+   write("ä¸ºäº†å®‰å…¨èµ·è§ï¼Œè¯·å…ˆè¾“å…¥æ‚¨åŸæ¥çš„ç®¡ç†å¯†ç ï¼š");
    input_to("get_old_pass", 1, ob);
    }
    else
    {
-   write("Äú»¹Ã»ÓĞÉè¶¨¹ÜÀíÃÜÂë£¬ÇëÄúÏÖÔÚÉè¶¨£º");
+   write("æ‚¨è¿˜æ²¡æœ‰è®¾å®šç®¡ç†å¯†ç ï¼Œè¯·æ‚¨ç°åœ¨è®¾å®šï¼š");
    input_to("get_new_pass",1,ob);
    }   
    return 1;
@@ -32,11 +32,11 @@ private void get_old_pass(string pass, object ob)
    write("\n");
    old_pass = ob->query("super_password");
    if( crypt(pass, old_pass)!=old_pass ) {
-     write("¹ÜÀíÃÜÂë´íÎó£¡\n");
-     MONITOR_D->report_system_object_msg(ob,"ĞŞ¸Ä¹ÜÀíÃÜÂë´íÎó£¡");
+     write("ç®¡ç†å¯†ç é”™è¯¯ï¼\n");
+     MONITOR_D->report_system_object_msg(ob,"ä¿®æ”¹ç®¡ç†å¯†ç é”™è¯¯ï¼");
      return;
    }
-   write("ÇëÊäÈëĞÂµÄ¹ÜÀíÃÜÂë£º");
+   write("è¯·è¾“å…¥æ–°çš„ç®¡ç†å¯†ç ï¼š");
    input_to("get_new_pass", 1, ob );
 }
 
@@ -44,11 +44,11 @@ private void get_new_pass(string pass, object ob)
 {
    write("\n");
         if( strlen(pass)<7 ) {
-                write("¹ÜÀíÃÜÂëÖÁÉÙÒªÓÉÆß¸ö×Ö·û×é³É£¬ÇëÖØÉèÄúµÄ¹ÜÀíÃÜÂë£º");
+                write("ç®¡ç†å¯†ç è‡³å°‘è¦ç”±ä¸ƒä¸ªå­—ç¬¦ç»„æˆï¼Œè¯·é‡è®¾æ‚¨çš„ç®¡ç†å¯†ç ï¼š");
                 input_to("get_new_pass", 1, ob);
                 return;
         }
-   write("\nÇëÔÙÊäÈëÒ»´ÎĞÂµÄ¹ÜÀíÃÜÂë£º");
+   write("\nè¯·å†è¾“å…¥ä¸€æ¬¡æ–°çš„ç®¡ç†å¯†ç ï¼š");
    input_to("confirm_new_pass", 1, ob, crypt(pass,0));
 }
 
@@ -56,25 +56,25 @@ private void confirm_new_pass(string pass, object ob, string new_pass)
 {
    write("\n");
    if( crypt(pass, new_pass)!=new_pass ) {
-     write("¶Ô²»Æğ£¬ÄúÊäÈëµÄ¹ÜÀíÃÜÂë²¢²»ÏàÍ¬£¬¼ÌĞøÊ¹ÓÃÔ­À´µÄ¹ÜÀíÃÜÂë¡£\n");
+     write("å¯¹ä¸èµ·ï¼Œæ‚¨è¾“å…¥çš„ç®¡ç†å¯†ç å¹¶ä¸ç›¸åŒï¼Œç»§ç»­ä½¿ç”¨åŸæ¥çš„ç®¡ç†å¯†ç ã€‚\n");
      return;
    }
    seteuid(getuid());
    if( !ob->set("super_password", new_pass) ) {
-     write("¹ÜÀíÃÜÂë±ä¸üÊ§°Ü£¡\n");
+     write("ç®¡ç†å¯†ç å˜æ›´å¤±è´¥ï¼\n");
      return;
    }
 
    ob->save();
-   write("¹ÜÀíÃÜÂë±ä¸ü³É¹¦¡£\n");
+   write("ç®¡ç†å¯†ç å˜æ›´æˆåŠŸã€‚\n");
 }
 
 int help(object me)
 {
    write(@HELP
-Ö¸Áî¸ñÊ½ : passwd
+æŒ‡ä»¤æ ¼å¼ : passwd
  
-Õâ¸öÖ¸Áî¿ÉÒÔĞŞ¸ÄÄãµÄÈËÎï¹ÜÀíÃÜÂë¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥ä¿®æ”¹ä½ çš„äººç‰©ç®¡ç†å¯†ç ã€‚
  
 HELP
     );

@@ -1,4 +1,4 @@
-// ÖÏÆø¾÷
+// çª’æ°”è¯€
 
 #include <ansi.h>
 
@@ -14,27 +14,27 @@ int perform(object me, object target)
 	if( !target
 	||	!target->is_character()
 	||	!me->is_fighting(target) )
-		return notify_fail("[ÖÏÆø¾÷]Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ\n");
+		return notify_fail("[çª’æ°”è¯€]åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨\n");
 
-	if(me->query("family/family_name") != "½«¾ü¸®")
-                return notify_fail(HIR"¡¸ÖÏÆø¾÷¡¹"+NOR"ÊÇ½«¾ü¸®²»´«Ö®ÃÜ£¡\n");
+	if(me->query("family/family_name") != "å°†å†›åºœ")
+                return notify_fail(HIR"ã€Œçª’æ°”è¯€ã€"+NOR"æ˜¯å°†å†›åºœä¸ä¼ ä¹‹å¯†ï¼\n");
 
 	myunarmed=(int)me->query_skill("changquan",1);
 	if(myunarmed<60) 
-		return notify_fail("ÄãµÄ³¤È­ÐÞÎª²»¹»Éî£¬ÎÞ·¨Ê¹ÓÃ[ÖÏÆø¾÷]¡£\n");
+		return notify_fail("ä½ çš„é•¿æ‹³ä¿®ä¸ºä¸å¤Ÿæ·±ï¼Œæ— æ³•ä½¿ç”¨[çª’æ°”è¯€]ã€‚\n");
 
 	if( target->is_busy() )
-		return notify_fail(target->name() + "Ä¿Ç°Õý×Ô¹Ë²»Ï¾£¬·Åµ¨¹¥»÷°É£¡\n");
+		return notify_fail(target->name() + "ç›®å‰æ­£è‡ªé¡¾ä¸æš‡ï¼Œæ”¾èƒ†æ”»å‡»å§ï¼\n");
 
-	msg = HIY "$NÊÕÈ­·¢Á¦£¬ÕÐ»¯³¤È­Ö®ÃØ°ÂÒå[ÖÏÆø¾÷]Ïò$n¹¥È¥£¡\n";
+	msg = HIY "$Næ”¶æ‹³å‘åŠ›ï¼Œæ‹›åŒ–é•¿æ‹³ä¹‹ç§˜å¥¥ä¹‰[çª’æ°”è¯€]å‘$næ”»åŽ»ï¼\n";
 
 	if( random(me->query("combat_exp")) > (int)target->query("combat_exp")/2 ) {
-		msg += HIB "$n±»Ò»ÕóÈ­·çÉ¨ÖÐ£¬ÉíÐÎ²»ÓÉÂýÁËÏÂÀ´¡£\n" NOR;
+		msg += HIB "$nè¢«ä¸€é˜µæ‹³é£Žæ‰«ä¸­ï¼Œèº«å½¢ä¸ç”±æ…¢äº†ä¸‹æ¥ã€‚\n" NOR;
 		delay = random(myunarmed/20);
 		target->start_busy(delay);
 		me->start_busy(random(3));
 	} else {
-		msg += HIG "¿ÉÊÇ$pÁ¬ÌøÁË¼¸²½£¬ÉÁ¿ªÁËÕâÕóÈ­·ç£¡\n" NOR;
+		msg += HIG "å¯æ˜¯$pè¿žè·³äº†å‡ æ­¥ï¼Œé—ªå¼€äº†è¿™é˜µæ‹³é£Žï¼\n" NOR;
 		me->start_busy(3);
 	}
 	message_vision(msg, me, target);

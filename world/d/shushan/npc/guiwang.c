@@ -1,11 +1,11 @@
 // modified by vikee 2000.11
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit NPC;
 
 void create()
 {
-        set_name("¹íÍõ", ({ "gui wang", "wang" }));
+        set_name("é¬¼ç‹", ({ "gui wang", "wang" }));
         set("title", "");
         set("age", 300);
         set("attitude", "aggressive");
@@ -54,9 +54,9 @@ void create()
 void die()
 {
         if( environment() ) {
-        message("sound", CYN"\n¹íÍõµÀ£º¡°ÇëÔ­ÁÂÎÒ£¬ÒòÎªÕâÀïµÄÑı¾«¶¼ÈÏÎªÖ»ÒªÄÜ³Ô¾Å°Ù¾ÅÊ®¾Å¸öÑı¾«\n»òÕßÒ»°Ù¸öÈËÀà¾Í¿ÉÒÔ³öÈ¥£¬ËùÒÔ...¡±\n", environment());
-        message("sound", "\n¹íÍõÓÖµÀ£º¡°´ÓÄãÉíÉÏ£¬ÎÒ·¢ÏÖÁËÏ£Íû£¬Ï£ÍûÄãÄÜ¹»´øÎÒÃÇÀë¿ªÕâ¸öËş...Ç°ÃæÈç¹ûÓĞÂé·³µÄ»°£¬¾¡¹ÜÕÒÎÒ£¡¡±\n", environment());
-        message("sound", "\n¹íÍõÏûÊ§µÃÎŞÓ°ÎŞ×Ù...\n"NOR, environment());
+        message("sound", CYN"\né¬¼ç‹é“ï¼šâ€œè¯·åŸè°…æˆ‘ï¼Œå› ä¸ºè¿™é‡Œçš„å¦–ç²¾éƒ½è®¤ä¸ºåªè¦èƒ½åƒä¹ç™¾ä¹åä¹ä¸ªå¦–ç²¾\næˆ–è€…ä¸€ç™¾ä¸ªäººç±»å°±å¯ä»¥å‡ºå»ï¼Œæ‰€ä»¥...â€\n", environment());
+        message("sound", "\né¬¼ç‹åˆé“ï¼šâ€œä»ä½ èº«ä¸Šï¼Œæˆ‘å‘ç°äº†å¸Œæœ›ï¼Œå¸Œæœ›ä½ èƒ½å¤Ÿå¸¦æˆ‘ä»¬ç¦»å¼€è¿™ä¸ªå¡”...å‰é¢å¦‚æœæœ‰éº»çƒ¦çš„è¯ï¼Œå°½ç®¡æ‰¾æˆ‘ï¼â€\n", environment());
+        message("sound", "\né¬¼ç‹æ¶ˆå¤±å¾—æ— å½±æ— è¸ª...\n"NOR, environment());
         }
         destruct(this_object());
 }

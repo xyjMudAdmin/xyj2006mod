@@ -4,10 +4,10 @@ inherit "/d/wiz/no_get.c";
 
 void create()
 {
-        set("short", "Ê÷´ÔÖĞ");
+        set("short", "æ ‘ä¸›ä¸­");
         set("long", @LONG
 
-ÕâÀïÂúµØÌÒ»¨,·¢³öÕóÕóÃÔÏã,ÕæÏëÌÉÔÚ»¨°ê´ÓÖĞºÃºÃË¯Ò»¾õ.
+è¿™é‡Œæ»¡åœ°æ¡ƒèŠ±,å‘å‡ºé˜µé˜µè¿·é¦™,çœŸæƒ³èººåœ¨èŠ±ç“£ä»ä¸­å¥½å¥½ç¡ä¸€è§‰.
 LONG
         );
         
@@ -29,8 +29,8 @@ void init() {
   ::init();
 }
 int do_sleep() {
-  if (this_player()->query("family/family_name")=="ÅÌË¿¶´") return 0;
-  write("»¨ÏãÒ»ÕóÕóÆ®À´,Äã·­À´¸²È¥Ôõ÷áÒ²Ë¯²»×Å¡£\n");
+  if (this_player()->query("family/family_name")=="ç›˜ä¸æ´") return 0;
+  write("èŠ±é¦™ä¸€é˜µé˜µé£˜æ¥,ä½ ç¿»æ¥è¦†å»æ€éº½ä¹Ÿç¡ä¸ç€ã€‚\n");
   this_player()->start_busy(random(2));
   return 1;
 }

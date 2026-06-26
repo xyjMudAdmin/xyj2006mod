@@ -21,7 +21,7 @@ string give_reward(object me) {
   }
   if(inc==1) {
     me->set_skill(selected,level+1);
-    tell_object(me,HIY+FLA"\nÄãµÃµ½ÁËÒ»¼¶"NOR+FLA+ to_chinese(selected) +NOR+ HIY+FLA"¡£\n"NOR);
+    tell_object(me,HIY+FLA"\nä½ å¾—åˆ°äº†ä¸€çº§"NOR+FLA+ to_chinese(selected) +NOR+ HIY+FLA"ã€‚\n"NOR);
     return selected;
   }
   return "none";

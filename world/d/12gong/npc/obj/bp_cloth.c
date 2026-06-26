@@ -6,12 +6,12 @@ inherit CLOTH;
 
 void create()
 {
-   set_name("ˮƿʥ��", ({ "shuiping shengyi" }) );
+   set_name("水瓶圣衣", ({ "shuiping shengyi" }) );
    set_weight(3000);
    if( clonep() )
      set_default_object(__FILE__);
    else {
-     set("unit", "��");
+     set("unit", "件");
      set("material", "steel");
      set("armor_prop/armor",70);
    }

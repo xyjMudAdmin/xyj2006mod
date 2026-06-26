@@ -6,17 +6,17 @@ inherit ITEM;
 
 void create()
 {
-        set_name("¡¼°Ù¼ÒĞÕ¡½", ({"baijiaxing", "book"}));
+        set_name("ã€–ç™¾å®¶å§“ã€—", ({"baijiaxing", "book"}));
         set_weight(1000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "±¾");
+                set("unit", "æœ¬");
                 set("value", 100);
         set("long",
-"Ò»±¾±¡±¡µÄĞ¡²á×Ó£®\nÕÔÇ®ËïÀî£¬ÖÜÎâ³ÂÍõ£®\n£®£®£®£®\n");
+"ä¸€æœ¬è–„è–„çš„å°å†Œå­ï¼\nèµµé’±å­™æï¼Œå‘¨å´é™ˆç‹ï¼\nï¼ï¼ï¼ï¼\n");
         set("material", "paper");
-        set("owner_name", "¿ïÎÄÕı");
+        set("owner_name", "åŒ¡æ–‡æ­£");
           set("owner_id", "kuang wenzheng");
         set("skill", ([
                         "name": "literate",

@@ -3,10 +3,10 @@
 inherit ROOM;
 void create()
 {
- set("short", HIY"½£Õó"NOR);
+ set("short", HIY"å‰‘é˜µ"NOR);
 set("long", @LONG
     
-ÕâÀïÓĞÎŞÊı°Ñ½££¬¶¼ÊÇµ¹¹ÒÆğÀ´µÄ¡£
+è¿™é‡Œæœ‰æ— æ•°æŠŠå‰‘ï¼Œéƒ½æ˜¯å€’æŒ‚èµ·æ¥çš„ã€‚
   
 LONG );
      set("exits/east", __DIR__"jinmigong"+(string)random(8));
@@ -27,12 +27,12 @@ void init()
   delete("exits/out");
   if(this_player()->query_temp("shendian/jinmigong_kill") >= 2)
     {
-        message_vision(HIY"\nÉ²ÄÇ¼äËùÓĞµÄ½£¶¼ÏûÊ§ÁË£¬³ö¿Ú³öÏÖÁË¡£\n\n"NOR,this_player());
+        message_vision(HIY"\nåˆ¹é‚£é—´æ‰€æœ‰çš„å‰‘éƒ½æ¶ˆå¤±äº†ï¼Œå‡ºå£å‡ºç°äº†ã€‚\n\n"NOR,this_player());
      set("exits/out", __DIR__"zhenwai");
     } 
  if (!((this_player()->query_temp("shendian/jinmigong") == "begin") || (this_player()->query("id") == "shen jiang")))
    {
-    message_vision(HIW"\nÆñÓĞ´ËÀí£¬$NÊÇÔõÃ´½øÀ´µÄ£¿³öÈ¥£¡\n\n"NOR,this_player());
+    message_vision(HIW"\nå²‚æœ‰æ­¤ç†ï¼Œ$Næ˜¯æ€ä¹ˆè¿›æ¥çš„ï¼Ÿå‡ºå»ï¼\n\n"NOR,this_player());
     this_player()->move("/d/city/kezhan");
    }
  if (this_player()->query_temp("shendian/jinmigong") == "begin")
@@ -44,7 +44,7 @@ void init()
         for(i=0; i<sizeof(inv); i++) 
         {
                 if( inv[i]->query_unique() ) {
-message_vision(HIW"Í»È»¼ä£¬$n»¯Ò»µÀ°×¹â·ÉÈ¥£¬ÎŞÓ°ÎŞ×Ù£¡\n"NOR,inv[i]);
+message_vision(HIW"çªç„¶é—´ï¼Œ$nåŒ–ä¸€é“ç™½å…‰é£å»ï¼Œæ— å½±æ— è¸ªï¼\n"NOR,inv[i]);
                         destruct(inv[i]);
                 }
         }
@@ -57,14 +57,14 @@ int check_hp(object who)
   if (random(6)==1 && who->query("sen") > 50 )
     {
         who->add("sen",-(110+random(50)));
-   message_vision(HIY"\nà²£¬Ò»°Ñ½£´ÓÅÔ±ß·ÉÁË³öÀ´£¬´©¹ı$NµÄÉíÌå¡£\n\n"NOR,who);
+   message_vision(HIY"\nå—–ï¼Œä¸€æŠŠå‰‘ä»æ—è¾¹é£äº†å‡ºæ¥ï¼Œç©¿è¿‡$Nçš„èº«ä½“ã€‚\n\n"NOR,who);
      COMBAT_D->report_sen_status(who);
     }
   if ( (100*(who->query("kee")))/(who->query("max_kee")) <= 10)
     {
-     message_vision(HIY"$N±»ÔúµÄÑªÈâÄ£ºı£¬ÔÙÒ²Ö§³Å²»×¡ÁË¡£\n"NOR,who);
+     message_vision(HIY"$Nè¢«æ‰çš„è¡€è‚‰æ¨¡ç³Šï¼Œå†ä¹Ÿæ”¯æ’‘ä¸ä½äº†ã€‚\n"NOR,who);
      who->delete_temp("last_damage_from");
-     who->set_temp("death_msg", "ÔÚ½£ÕóÖĞ±»É±ËÀÁË¡£\n");
+     who->set_temp("death_msg", "åœ¨å‰‘é˜µä¸­è¢«æ€æ­»äº†ã€‚\n");
      who->die();
      who->save();
      return 1;
@@ -79,7 +79,7 @@ int do_cast (string arg)
   if (who->query_temp("shendian/tumigong")=="begin" && 
              (arg=="escape" || arg=="shuidun" || arg=="tudun"))
      {
-      tell_object(who,"ÕâÀï²»ÄÜÌÓÉú£¡\n");
+      tell_object(who,"è¿™é‡Œä¸èƒ½é€ƒç”Ÿï¼\n");
       return 1;
      }
   else return 0;

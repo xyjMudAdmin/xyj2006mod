@@ -1,4 +1,4 @@
-// lingzhi.c Ç§ÄêÁéÖ¥
+// lingzhi.c åƒå¹´çµèŠ
 //
 
 #include <ansi.h>
@@ -13,23 +13,23 @@ void init();
 void init()
 {
   if (!wizardp(this_player())) {
-    set("no_get","ÄãÊÖÀïÒ»ËÉ"+this_object()->query("name")+"´ÓÖ¸¼ä»¬Âä£¡\n");
-//     set("no_get","ÄãÊÖÀïÒ»ËÉ"+this_object()->query("name")+"´ÓÖ¸¼ä»¬Âä£¡\n");
-    set("no_give","ÕâÃ´Õä¹óµÄÒ©£¬ÄÄÄÜËæ±ã¸øÈË£¿\n");
-    set("no_drop","ÕâÃ´±¦¹óµÄµ¤Ò©£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
-    set("no_sell","·²ÈËÄÄÀïÖªµÀ"+this_object()->query("name")+"µÄ¼ÛÖµ£¿»¹ÊÇ×Ô¼ºÁô×Å°É¡£\n");
+    set("no_get","ä½ æ‰‹é‡Œä¸€æ¾"+this_object()->query("name")+"ä»æŒ‡é—´æ»‘è½ï¼\n");
+//     set("no_get","ä½ æ‰‹é‡Œä¸€æ¾"+this_object()->query("name")+"ä»æŒ‡é—´æ»‘è½ï¼\n");
+    set("no_give","è¿™ä¹ˆçè´µçš„è¯ï¼Œå“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
+    set("no_drop","è¿™ä¹ˆå®è´µçš„ä¸¹è¯ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
+    set("no_sell","å‡¡äººå“ªé‡ŒçŸ¥é“"+this_object()->query("name")+"çš„ä»·å€¼ï¼Ÿè¿˜æ˜¯è‡ªå·±ç•™ç€å§ã€‚\n");
   }                                    
     add_action("do_eat", "eat");
     call_out("destroy", 120);
 }
 void create()
 {
-    set_name(HIB"º¬Ğ¦°ë²½µß"NOR, ({"hanxiao banbudian", "dan"}));
+    set_name(HIB"å«ç¬‘åŠæ­¥é¢ "NOR, ({"hanxiao banbudian", "dan"}));
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-        set("unit", "¿Å");
-        set("long", "ÕâÊÇÏãÄÎ¶ùÁ¶µÄÒ»¿ÅÁéµ¤£¬¾İËµÊÇÉ±ÈË±Ø±¸Ö®Á¼Ò©¡£\n");
+        set("unit", "é¢—");
+        set("long", "è¿™æ˜¯é¦™å¥ˆå„¿ç‚¼çš„ä¸€é¢—çµä¸¹ï¼Œæ®è¯´æ˜¯æ€äººå¿…å¤‡ä¹‹è‰¯è¯ã€‚\n");
 		set("value", 0);
 	}
 	  set("is_monitored",1);
@@ -43,18 +43,18 @@ int do_eat(string arg)
   howold = (int)me->query("mud_age") + (int)me->query("age_modify");
         if (me->query("lestatgift/giftt"))
         {  
-           tell_object(me,"ÄãÎªÊ²Ã´ÕâÃ´Ì°ĞÄÄØ?\n");
+           tell_object(me,"ä½ ä¸ºä»€ä¹ˆè¿™ä¹ˆè´ªå¿ƒå‘¢?\n");
            destruct(this_object()); 
            return 1;
         }
         me->set("lestatgift/gift",1);
         me->save();
   	if (!id(arg))
-	return notify_fail("ÄãÒª³ÔÊ²Ã´£¿\n");
+	return notify_fail("ä½ è¦åƒä»€ä¹ˆï¼Ÿ\n");
 
     this_player()->add("combat_exp", 50000);
     this_player()->add("potential",100000);
-    message_vision("$N³ÔÏÂÒ»¿ÅºÚ÷î÷îµÄÍèÒ©£¬Í»È»·ÅÁË¸öÏìÆ¨ !\n", this_player());
+    message_vision("$Nåƒä¸‹ä¸€é¢—é»‘é»é»çš„ä¸¸è¯ï¼Œçªç„¶æ”¾äº†ä¸ªå“å± !\n", this_player());
 	  if( howold > 1382400 ) {
     me->add("age_modify", -1200);
     me->add("age_modify_time", 1);

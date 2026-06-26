@@ -11,11 +11,11 @@ void init()
 
 void create()
 {
-   set_name(HIY"½ðµÛÇÉ¿ËÁ¦"NOR+"", ({"chocolate", "ice", "qiaokeli"}));
-                  set("unit", "¿é");
-                  set("long", MAG"½ðµÛÇÉ¿ËÁ¦£¬Ö»¸ø×î°®µÄÈË¡£\n"NOR);
+   set_name(HIY"é‡‘å¸å·§å…‹åŠ›"NOR+"", ({"chocolate", "ice", "qiaokeli"}));
+                  set("unit", "å—");
+                  set("long", MAG"é‡‘å¸å·§å…‹åŠ›ï¼Œåªç»™æœ€çˆ±çš„äººã€‚\n"NOR);
                 set("value", 0);
-                set("drug_type", "ÁãÊ³");
+                set("drug_type", "é›¶é£Ÿ");
         setup();
 }
 
@@ -23,8 +23,8 @@ int do_eat(string arg)
 {
 object me = this_player();
         if (!id(arg))
-                return notify_fail("ÄãÒª³ÔÊ²Ã´£¿\n");
-message_vision(MAG"$NÒ»¿Ú½«ÇÉ¿ËÁ¦³ÔÁËÏÂ¶Ç£¬¶ÙÊ±ÐÄ¾²Éñâù£¬²»¾õµÃÌÕ×íÁËÆðÀ´£¡\n"NOR, this_player())
+                return notify_fail("ä½ è¦åƒä»€ä¹ˆï¼Ÿ\n");
+message_vision(MAG"$Nä¸€å£å°†å·§å…‹åŠ›åƒäº†ä¸‹è‚šï¼Œé¡¿æ—¶å¿ƒé™ç¥žæ€¡ï¼Œä¸è§‰å¾—é™¶é†‰äº†èµ·æ¥ï¼\n"NOR, this_player())
 ;
 me->set("water",1000);
 me->set("food",1000);

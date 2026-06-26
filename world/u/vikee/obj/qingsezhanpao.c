@@ -8,13 +8,13 @@ inherit CLOTH;
 
 void create()
 {
-	set_name(HIC"ÇàË¿Õ½ÅÛ"NOR, ({"qingse zhanpao", "color cloth", "pao" }) );
-	set("long", "´ËÄËÒ»Ò¶ÖªÇï»¤ÉíÕ½ÅÛ£¬ÓÃ¾¡±ÏÉúÄÚÁ¦Á·ÖÆ¶ø³É¡£\n");
+	set_name(HIC"é’ä¸æˆ˜è¢"NOR, ({"qingse zhanpao", "color cloth", "pao" }) );
+	set("long", "æ­¤ä¹ƒä¸€å¶çŸ¥ç§‹æŠ¤èº«æˆ˜è¢ï¼Œç”¨å°½æ¯•ç”Ÿå†…åŠ›ç»ƒåˆ¶è€Œæˆã€‚\n");
 	set_weight(0);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "¼ş");
+		set("unit", "ä»¶");
 		set("material", "cloth");
 		set("armor_prop/armor", 500);
 		set("armor_prop/dodge", 500);

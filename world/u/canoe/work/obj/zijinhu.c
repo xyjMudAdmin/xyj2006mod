@@ -2,14 +2,14 @@
 inherit ITEM;
 void create()
 {
-        set_name(HIY"×Ï½ğÁ¶Ñıºø"NOR, ({"zijin hu"}));
+        set_name(HIY"ç´«é‡‘ç‚¼å¦–å£¶"NOR, ({"zijin hu"}));
 	set_weight(100);
 	if(clonep())
     		set_default_object(__FILE__);
   	else {
 
-        set("long","Ò»ºìµÃ·¢ÁÁµÄ×Ï½ğºø£¬·Ç³£ÌÌÊÖ¡£ÌıËµÄÜÓĞ½µÑı·üÄ§Ö®ÄÜ¡£\n");
-        set("unit", "¸ö");
+        set("long","ä¸€çº¢å¾—å‘äº®çš„ç´«é‡‘å£¶ï¼Œéå¸¸çƒ«æ‰‹ã€‚å¬è¯´èƒ½æœ‰é™å¦–ä¼é­”ä¹‹èƒ½ã€‚\n");
+        set("unit", "ä¸ª");
         set("value", 0);
 	set("no_put",1);
 	set("no_sell",1);

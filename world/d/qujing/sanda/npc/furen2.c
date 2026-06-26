@@ -1,5 +1,5 @@
 //Cracked by Roath
-// ÑıÉñÖ®Õù  £±¡££°
+// å¦–ç¥ä¹‹äº‰  ï¼‘ã€‚ï¼
 //  happ@YSZZ 2000.4.13
 
 #include <ansi.h>
@@ -8,8 +8,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÀÏ¸¾ÈË", ({"fu ren", "fu", "ren"}));
-  set("gender", "Å®ĞÔ");
+  set_name("è€å¦‡äºº", ({"fu ren", "fu", "ren"}));
+  set("gender", "å¥³æ€§");
   set("age", 80);
   set("con", 20);
   set("cor", 20);
@@ -60,13 +60,13 @@ void die()
 
   if (ob->query_temp("obstacle/sanda_nuzi_killed"))
 {
-  command("say ÎÒ²»ÊÇÑı¾«°¡¡£");
-  tell_object(ob,"ÈçÀ´·ğ×æÔÚÄã¶ú±ßµÍÓï£ºÉËº¦ÎŞ¹¼£¬ÄãµÄµÀĞĞ¼õÉÙÒ»Äê£¡\n");
+  command("say æˆ‘ä¸æ˜¯å¦–ç²¾å•Šã€‚");
+  tell_object(ob,"å¦‚æ¥ä½›ç¥–åœ¨ä½ è€³è¾¹ä½è¯­ï¼šä¼¤å®³æ— è¾œï¼Œä½ çš„é“è¡Œå‡å°‘ä¸€å¹´ï¼\n");
         ob->add("daoxing", -1000);
   ::die();
 }
 
-  message_vision ("\n$NÒ»Éù²Ò½Ğ£¬ÆË·­ÔÚµØËÀÁË¡£\n",me);
+  message_vision ("\n$Nä¸€å£°æƒ¨å«ï¼Œæ‰‘ç¿»åœ¨åœ°æ­»äº†ã€‚\n",me);
   command ("drop zhu zhang");
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(where);

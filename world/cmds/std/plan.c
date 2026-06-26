@@ -2,8 +2,8 @@
    cmds/usr/plan.c
    Created by Ammy@YSZZ
    /2001/04/13
-   ÓÃÀ´ĞŞ¸Ä¸öÈËËµÃ÷µµ(plan)
-   planÏŞÒ»ĞĞ£¬80¸ö×ÖÄ¸ÒÔÄÚ
+   ç”¨æ¥ä¿®æ”¹ä¸ªäººè¯´æ˜æ¡£(plan)
+   plané™ä¸€è¡Œï¼Œ80ä¸ªå­—æ¯ä»¥å†…
  */ 
 
 #include <ansi.h>
@@ -27,11 +27,11 @@ int main(object me, string arg)
 
         while( ob && ob->is_character() ) ob = ob->query_temp("link_ob");
 
-        if( !arg ) return notify_fail("Ö¸Áî¸ñÊ½£ºplan <ÃèÊö>\n");
+        if( !arg ) return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šplan <æè¿°>\n");
 
         txt = explode(arg, "\n");
         if( (wizardp(me) && sizeof(txt) > 20) || sizeof(txt) > 10  )
-                return notify_fail("Çë½«Äú¶Ô×Ô¼ºµÄÃèÊö¿ØÖÆÔÚ°ËĞĞÒÔÄÚ¡£\n");
+                return notify_fail("è¯·å°†æ‚¨å¯¹è‡ªå·±çš„æè¿°æ§åˆ¶åœ¨å…«è¡Œä»¥å†…ã€‚\n");
 
         arg = implode(txt, "\n") + "\n";
 
@@ -62,12 +62,12 @@ int main(object me, string arg)
 
 
         if( !ob->set("plan", arg) ) {
-                write("ËµÃ÷µµÉè¶¨Ê§°Ü£¡\n");
+                write("è¯´æ˜æ¡£è®¾å®šå¤±è´¥ï¼\n");
                 return 0;
         }
 
         ob->save();
-        write("ËµÃ÷µµÉè¶¨³É¹¦!\n");
+        write("è¯´æ˜æ¡£è®¾å®šæˆåŠŸ!\n");
         return 1;
         
 }
@@ -75,11 +75,11 @@ int main(object me, string arg)
 int help()
 {
         write(@TEXT
-Ö¸Áî¸ñÊ½£ºplan <ÃèÊö>
+æŒ‡ä»¤æ ¼å¼ï¼šplan <æè¿°>
 
-Õâ¸öÖ¸ÁîÈÃÄãÊ¹ÓÃÎ÷ÓÎ¼Ç2006ÔÚÏß²éÑ¯Ê±£¬ÃèÊö½«ÏÔÊ¾ÔÚ¸öÈËËµÃ÷µµÀïÃæ
-Í¨³£µ±ÄãµÄËµÃ÷µµ³¬¹ıÒ»ĞĞÊ±¿ÉÒÔÓÃ to plan µÄ·½Ê½À´ÊäÈë¡£ÔÚplan
-ÀïÃæÖ§³ÖANSIÑÕÉ«£¬ÖÁÓÚÔõÃ´ÊäÈë£¬×ÔÒÑ¿´°É!
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ ä½¿ç”¨è¥¿æ¸¸è®°2006åœ¨çº¿æŸ¥è¯¢æ—¶ï¼Œæè¿°å°†æ˜¾ç¤ºåœ¨ä¸ªäººè¯´æ˜æ¡£é‡Œé¢
+é€šå¸¸å½“ä½ çš„è¯´æ˜æ¡£è¶…è¿‡ä¸€è¡Œæ—¶å¯ä»¥ç”¨ to plan çš„æ–¹å¼æ¥è¾“å…¥ã€‚åœ¨plan
+é‡Œé¢æ”¯æŒANSIé¢œè‰²ï¼Œè‡³äºæ€ä¹ˆè¾“å…¥ï¼Œè‡ªå·²çœ‹å§!
 TEXT
         );
         return 1;

@@ -52,19 +52,19 @@
 
 inherit F_DBASE;
 
-static int httpSock;
-static int persistent;
-static int accesses;
+nosave int httpSock;
+nosave int persistent;
+nosave int accesses;
 
-static mapping sockets;
-static mapping resolve_pending;
+nosave mapping sockets;
+nosave mapping resolve_pending;
 
-static string *months;
+nosave string *months;
 
-static mapping bad_cmd = BAD_CMD;
-static mapping access_denied = ACCESS_DENIED;
-static mapping not_found = NOT_FOUND;
-static mapping bad_gateway = BAD_GATEWAY;
+nosave mapping bad_cmd = BAD_CMD;
+nosave mapping access_denied = ACCESS_DENIED;
+nosave mapping not_found = NOT_FOUND;
+nosave mapping bad_gateway = BAD_GATEWAY;
 
 
 protected string common_date(int t);
@@ -92,7 +92,7 @@ int query_accesses()
 void create()
 { 
         seteuid( ROOT_UID );
-        set("channel_id","ÏµÍ³¾«Áé");
+        set("channel_id","ç³»ç»Ÿç²¾çµ");
         accesses = 0;
         set_persistent(1);
         months = ({"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct",
@@ -100,7 +100,7 @@ void create()
         sockets = ([]);
         resolve_pending = ([]);
         log_info(LOG_HTTP_ERR, "Created when uptime = " + uptime() + "\n");
-        CHANNEL_D->do_channel(this_object(), "sys", "ÍøÒ³·şÎñÆ÷Æô¶¯³É¹¦.");
+        CHANNEL_D->do_channel(this_object(), "sys", "ç½‘é¡µæœåŠ¡å™¨å¯åŠ¨æˆåŠŸ.");
         call_out("setup", 5);
 }
 
@@ -533,7 +533,7 @@ int restore_data()
 
 void remove()
 {
-        CHANNEL_D->do_channel(this_object(), "sys", "ÍøÒ³·şÎñÆ÷ÒÑ¾­ÖÕÖ¹.");
+        CHANNEL_D->do_channel(this_object(), "sys", "ç½‘é¡µæœåŠ¡å™¨å·²ç»ç»ˆæ­¢.");
         socket_close(httpSock);
 }
 

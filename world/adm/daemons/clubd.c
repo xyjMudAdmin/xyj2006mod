@@ -1,9 +1,9 @@
 //Cracked by Roath
-// ÓÃÀ´¼ÇÂ¼¶îÍâÉí·ÖÓÃµÄ..
-// Ä¿Ç°Ö§Ô®µÄ°ï»á:
-// dragon ¿ñÁú
-// moon ÔÂ×å
-// sky ÌìµØ»á
+// ç”¨æ¥è®°å½•é¢å¤–èº«åˆ†ç”¨çš„..
+// ç›®å‰æ”¯æ´çš„å¸®ä¼š:
+// dragon ç‹‚é¾™
+// moon æœˆæ—
+// sky å¤©åœ°ä¼š
 // info:
 // ([
 //    level:
@@ -24,13 +24,13 @@ mapping club_leader;
 private mapping club_detail = 
 ([
 	"dragon" : 	([
-				"name" :	"Ìı·çÂ¥",
+				"name" :	"å¬é£æ¥¼",
 				"mark" :	"dragon necklace",
 				"file" :	"/d/obj/club/dragon_mark",
 			]),
 
       "tianxia" :         ([
-                                "name" :        "ÌìÏÂ»á",
+                                "name" :        "å¤©ä¸‹ä¼š",
                                 "mark" :        "tianxia ling",
                                 "file" :        "/open/always/sky_mark",
                                 "file" :        "/d/obj/club/tianxia_mark",
@@ -38,7 +38,7 @@ private mapping club_detail =
 
 /*
 	"moon" : 	([
-				"name" :	"ÔÂ×å",
+				"name" :	"æœˆæ—",
 				"mark" :	"ring of moon-soul",
 				"file" :	"/open/always/moon_mark",
 			]),
@@ -62,17 +62,17 @@ void create()
         	if( !mapp(club_leader) ) club_leader = ([]);
         	club_detail=([
 			"dragon" : 	([
-						"name" :	"Ìı·çÂ¥",
+						"name" :	"å¬é£æ¥¼",
 						"mark" :	"dragon necklace",
 						"file" :	"/d/obj/club/dragon_mark",
 					]),
 /*			"sky" :	        ([
-						"name" :	"ÌìµØ»á",
+						"name" :	"å¤©åœ°ä¼š",
 						"mark" :	"ring of heaven and earth",
 						"file" :	"/open/always/sky_mark",
 					]),
 			"moon" : 	([
-						"name" :	"ÔÂ×å",
+						"name" :	"æœˆæ—",
 						"mark" :	"ring of moon-soul",
 						"file" :	"/open/always/moon_mark",
 					]),
@@ -117,7 +117,7 @@ varargs string show_club_members(string type)
 		}
 		else
 		{
-			return "Ã»ÓĞ´Ë°ï»á¼ÍÂ¼¡£\n";
+			return "æ²¡æœ‰æ­¤å¸®ä¼šçºªå½•ã€‚\n";
 		}
 		
 	list+="\n";
@@ -130,10 +130,10 @@ void clear_all()
 	ob=this_player();
 	if( wiz_level(ob)<=wiz_level("(arch)") || !userp(ob) )
 	{
-		write("ÄãÃ»ÓĞ×ã¹»µÄÈ¨ÏŞÇå³ı°ï»á¼ÍÂ¼£¡\n");
+		write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„æƒé™æ¸…é™¤å¸®ä¼šçºªå½•ï¼\n");
 		return;
 	}
-	write("ÕâÑù»áÇå³ıËùÓĞµÄ°ï»á¼ÍÂ¼£¡  È·¶¨ÒªÇå³ıÂğ£¿(y/n)");
+	write("è¿™æ ·ä¼šæ¸…é™¤æ‰€æœ‰çš„å¸®ä¼šçºªå½•ï¼  ç¡®å®šè¦æ¸…é™¤å—ï¼Ÿ(y/n)");
 	input_to("comfirm_clear_all", ob);
 }
 
@@ -141,16 +141,16 @@ private void comfirm_clear_all(string yn, object ob)
 {
 	if( yn!="y" && yn!="Y" )
 	{
-		write("È¡Ïû£¡\n");
+		write("å–æ¶ˆï¼\n");
 		return;
 	}
 	
-	log_file( "CLUB", sprintf("[%s] %s(%s) Çå³ıËùÓĞµÄ°ï»á¼ÍÂ¼¡£\n±¸·İ×ÊÑ¶:\n%s\n",  ctime(time()),
+	log_file( "CLUB", sprintf("[%s] %s(%s) æ¸…é™¤æ‰€æœ‰çš„å¸®ä¼šçºªå½•ã€‚\nå¤‡ä»½èµ„è®¯:\n%s\n",  ctime(time()),
 		ob->query("name"),getuid(ob), show_club_members("all")) );
 	
 	club_record=([]);
 	save();
-	write("°ï»á×ÊÑ¶ÒÑÈ«²¿É¾³ı¡£\n");
+	write("å¸®ä¼šèµ„è®¯å·²å…¨éƒ¨åˆ é™¤ã€‚\n");
 	return;
 }
 
@@ -161,22 +161,22 @@ void clear_record(string club)
 	ob=this_player();
 	if( wiz_level(ob)<wiz_level("(arch)") || !userp(ob) )
 	{
-		write("ÄãÃ»ÓĞ×ã¹»µÄÈ¨ÏŞÇå³ı°ï»á¼ÍÂ¼£¡\n");
+		write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„æƒé™æ¸…é™¤å¸®ä¼šçºªå½•ï¼\n");
 		return;
 	}
 	if(!mapp(club_record) || sizeof(club_record)<1)
 	{
-		write("Ä¿Ç°Ã»ÓĞ°ï»á¼ÍÂ¼¡£\n");
+		write("ç›®å‰æ²¡æœ‰å¸®ä¼šçºªå½•ã€‚\n");
 		return;	
 	}
 	clubs=keys(club_record);
 	if(sizeof(clubs)<1 || member_array(club,clubs)==-1)
 	{
-		write("Ã»ÓĞÕâ¸ö°ï»á¼ÍÂ¼¡£\n");
+		write("æ²¡æœ‰è¿™ä¸ªå¸®ä¼šçºªå½•ã€‚\n");
 		return;
 	}
 	
-	write("ÕâÑù»áÇå³ı"+club+"µÄ°ï»á¼ÍÂ¼£¡  È·¶¨ÒªÇå³ıÂğ£¿(y/n)");
+	write("è¿™æ ·ä¼šæ¸…é™¤"+club+"çš„å¸®ä¼šçºªå½•ï¼  ç¡®å®šè¦æ¸…é™¤å—ï¼Ÿ(y/n)");
 	input_to("comfirm_clear",club, ob);
 }
 
@@ -184,16 +184,16 @@ private void comfirm_clear(string yn,string club, object ob)
 {
 	if( yn!="y" && yn!="Y" )
 	{
-		write("È¡Ïû£¡\n");
+		write("å–æ¶ˆï¼\n");
 		return;
 	}
 	
-	log_file( "CLUB", sprintf("[%s] %s(%s) Çå³ı %s µÄ°ï»á¼ÍÂ¼¡£\n±¸·İ×ÊÑ¶:\n%s\n",  ctime(time()),
+	log_file( "CLUB", sprintf("[%s] %s(%s) æ¸…é™¤ %s çš„å¸®ä¼šçºªå½•ã€‚\nå¤‡ä»½èµ„è®¯:\n%s\n",  ctime(time()),
 		ob->query("name"),getuid(ob), club , show_club_members(club)) );
 	
 	club_record[club]=([]);
 	save();
-	write("["+club+"]°ï»á×ÊÑ¶ÒÑÉ¾³ı¡£\n");
+	write("["+club+"]å¸®ä¼šèµ„è®¯å·²åˆ é™¤ã€‚\n");
 	return;
 }
 
@@ -203,22 +203,22 @@ void remove_club(string club)
 	ob=this_player();
 	if( wiz_level(ob)<wiz_level("(arch)") || !userp(ob) )
 	{
-		write("ÄãÃ»ÓĞ×ã¹»µÄÈ¨ÏŞÇå³ı°ï»á¼ÍÂ¼£¡\n");
+		write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„æƒé™æ¸…é™¤å¸®ä¼šçºªå½•ï¼\n");
 		return;
 	}
 	if(!mapp(club_record) || sizeof(club_record)<1)
 	{
-		write("Ä¿Ç°Ã»ÓĞ°ï»á¼ÍÂ¼¡£\n");
+		write("ç›®å‰æ²¡æœ‰å¸®ä¼šçºªå½•ã€‚\n");
 		return;	
 	}
 
 	if(undefinedp(club_record[club]))
 	{
-		write("Ã»ÓĞÕâ¸ö°ï»á¼ÍÂ¼¡£\n");
+		write("æ²¡æœ‰è¿™ä¸ªå¸®ä¼šçºªå½•ã€‚\n");
 		return;
 	}
 	
-	write("ÕâÑù»áÇå³ı"+club+"°ï»á£¡  È·¶¨ÒªÇå³ıÂğ£¿(y/n)");
+	write("è¿™æ ·ä¼šæ¸…é™¤"+club+"å¸®ä¼šï¼  ç¡®å®šè¦æ¸…é™¤å—ï¼Ÿ(y/n)");
 	input_to("comfirm_remove",club, ob);
 }
 
@@ -226,16 +226,16 @@ private void comfirm_remove(string yn,string club, object ob)
 {
 	if( yn!="y" && yn!="Y" )
 	{
-		write("È¡Ïû£¡\n");
+		write("å–æ¶ˆï¼\n");
 		return;
 	}
 	
-	log_file( "CLUB", sprintf("[%s] %s(%s) É¾³ı %s °ï»á¡£\n±¸·İ×ÊÑ¶:\n%s\n",  ctime(time()),
+	log_file( "CLUB", sprintf("[%s] %s(%s) åˆ é™¤ %s å¸®ä¼šã€‚\nå¤‡ä»½èµ„è®¯:\n%s\n",  ctime(time()),
 		ob->query("name"),getuid(ob), club , show_club_members(club)) );
 	
 	map_delete(club_record, club);
 	save();
-	write("["+club+"]°ï»áÒÑÉ¾³ı¡£\n");
+	write("["+club+"]å¸®ä¼šå·²åˆ é™¤ã€‚\n");
 	return;
 }
 
@@ -245,17 +245,17 @@ int add_club(string club)
 	ob=this_player();
 	if( wiz_level(ob)<wiz_level("(arch)") || !userp(ob) )
 	{
-		write("ÄãÃ»ÓĞ×ã¹»µÄÈ¨ÏŞÔö¼Ó°ï»á£¡\n");
+		write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„æƒé™å¢åŠ å¸®ä¼šï¼\n");
 		return 0;
 	}
 
 	if(!undefinedp(club_record[club]))
 	{
-		write("ÒÑ¾­ÓĞÕâ¸ö°ï»áÁË¡£\n");
+		write("å·²ç»æœ‰è¿™ä¸ªå¸®ä¼šäº†ã€‚\n");
 		return 0;
 	}
 	club_record[club]=([]);
-	write("ĞÂÔö°ï»áOK£¡["+club+"]\n");
+	write("æ–°å¢å¸®ä¼šOKï¼["+club+"]\n");
 	save();
 	return 1;
 }
@@ -293,7 +293,7 @@ mapping query_club_detail(string club)
 string query_club_leader(string club)
 {
 	if(!undefinedp(club_leader[club])) return club_leader[club];
-	else return "ÎŞ´Ë°ï»á»òÊÇ´Ë°ï»áÎ´Éè¶¨°ïÖ÷\n";
+	else return "æ— æ­¤å¸®ä¼šæˆ–æ˜¯æ­¤å¸®ä¼šæœªè®¾å®šå¸®ä¸»\n";
 }
 
 void set_club_leader(string club,string id)
@@ -303,25 +303,25 @@ void set_club_leader(string club,string id)
 
 	if(!mapp(club_record) || sizeof(club_record)<1)
 	{
-		write("Ä¿Ç°Ã»ÓĞ°ï»á¼ÍÂ¼¡£\n");
+		write("ç›®å‰æ²¡æœ‰å¸®ä¼šçºªå½•ã€‚\n");
 		return;	
 	}
 
 	if(undefinedp(club_record[club]))
 	{
-		write("Ã»ÓĞÕâ¸ö°ï»á¼ÍÂ¼¡£\n");
+		write("æ²¡æœ‰è¿™ä¸ªå¸®ä¼šçºªå½•ã€‚\n");
 		return;
 	}
 	
 	if( wiz_level(ob)<wiz_level("(arch)") && query_club_leader(club)!=getuid(ob) )
 	{
-		write("ÄãÃ»ÓĞ×ã¹»µÄÈ¨ÏŞÉè¶¨°ï»áÁìĞä£¡\n");
+		write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„æƒé™è®¾å®šå¸®ä¼šé¢†è¢–ï¼\n");
 		return;
 	}
 	club_leader[club]=id;
 	save();
-	write("°ï»á["+club+"]ÁìĞäÉè¶¨Îª["+id+"]...OK!\n");
-	log_file( "CLUB", sprintf("[%s] %s(%s) Éè¶¨ %s °ï»áĞÂÁìĞä %s¡£\n",  ctime(time()),
+	write("å¸®ä¼š["+club+"]é¢†è¢–è®¾å®šä¸º["+id+"]...OK!\n");
+	log_file( "CLUB", sprintf("[%s] %s(%s) è®¾å®š %s å¸®ä¼šæ–°é¢†è¢– %sã€‚\n",  ctime(time()),
 		ob->query("name"),getuid(ob), club , id) );
 	return;
 }
@@ -344,7 +344,7 @@ int set_member(string club,string id,mapping info)
 	clubs=keys(club_record);
 	if(member_array(club,clubs)==-1)
 	{
-		notify_fail("Ã»ÓĞ"+club+"Õâ¸ö°ï»á!!\n");
+		notify_fail("æ²¡æœ‰"+club+"è¿™ä¸ªå¸®ä¼š!!\n");
 		return 0;
 	}
 	club_record[club][id]=info;
@@ -358,13 +358,13 @@ int add_member(string club_id,string member_id,mapping info)
 	clubs=keys(club_record);
 	if(member_array(club_id,clubs)==-1)
 	{
-		notify_fail("Ã»ÓĞÕâ¸ö°ï»á!!\n");
+		notify_fail("æ²¡æœ‰è¿™ä¸ªå¸®ä¼š!!\n");
 		return 0;
 	}
 	if(!undefinedp(club_record[club_id][member_id]))
 	{
-		notify_fail("Õâ¸öÈËÒÑ¾­¼ÓÈë´Ë°ï»áÁË!!\n");
-		return 0;	//ÒÑ¾­ÓĞ´Ë³ÉÔ±
+		notify_fail("è¿™ä¸ªäººå·²ç»åŠ å…¥æ­¤å¸®ä¼šäº†!!\n");
+		return 0;	//å·²ç»æœ‰æ­¤æˆå‘˜
 	}
 	club_record[club_id][member_id]=info;
 	save();
@@ -377,13 +377,13 @@ int remove_member(string club_id,string member_id)
 	clubs=keys(club_record);
 	if(member_array(club_id,clubs)==-1)
 	{
-		notify_fail("Ã»ÓĞÕâ¸ö°ï»á!!\n");
+		notify_fail("æ²¡æœ‰è¿™ä¸ªå¸®ä¼š!!\n");
 		return 0;
 	}
 	if(undefinedp(club_record[club_id][member_id]))
 	{
-		notify_fail("´ËÈË²¢Ã»ÓĞ¼ÓÈëÕâ¸ö°ï»á!!\n");
-		return 0;	//ÎŞ´Ë³ÉÔ±
+		notify_fail("æ­¤äººå¹¶æ²¡æœ‰åŠ å…¥è¿™ä¸ªå¸®ä¼š!!\n");
+		return 0;	//æ— æ­¤æˆå‘˜
 	}
 	map_delete(club_record[club_id], member_id);
         save();
@@ -394,15 +394,15 @@ int check_member(string club,string id)
 {
 	if(undefinedp(club_record[club]))
 	{
-		notify_fail("Ã»ÓĞÕâ¸ö°ï»á!!\n");
+		notify_fail("æ²¡æœ‰è¿™ä¸ªå¸®ä¼š!!\n");
 		return 0;
 	}
 	if(undefinedp(club_record[club][id]))
 	{
-		notify_fail("´ËÈË²¢Ã»ÓĞ¼ÓÈëÕâ¸ö°ï»á!!\n");
+		notify_fail("æ­¤äººå¹¶æ²¡æœ‰åŠ å…¥è¿™ä¸ªå¸®ä¼š!!\n");
 		return 0;
 	}
-	if(!undefinedp(club_record[club][id]["level"])) return (int)club_record[club][id]["level"]; //´«»Ø°ï»áµÈ¼¶
+	if(!undefinedp(club_record[club][id]["level"])) return (int)club_record[club][id]["level"]; //ä¼ å›å¸®ä¼šç­‰çº§
 	else return 1;
 }
 
@@ -423,8 +423,8 @@ string *club_members(string club)
 	
 	if(undefinedp(club_record[club]))
 	{
-		notify_fail("Ã»ÓĞÕâ¸ö°ï»á!!\n");
-		return ({"Ã»ÓĞ´Ë°ï»á\n"});
+		notify_fail("æ²¡æœ‰è¿™ä¸ªå¸®ä¼š!!\n");
+		return ({"æ²¡æœ‰æ­¤å¸®ä¼š\n"});
 	}
 	
 	members=keys(club_record[club]);

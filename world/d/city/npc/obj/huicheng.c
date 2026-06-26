@@ -5,14 +5,14 @@ inherit ITEM;
 
 void create()
 {
-        set_name("»Ø³Ç·û", ({"huicheng seal", "seal", "fu"}));
+        set_name("å›åŸç¬¦", ({"huicheng seal", "seal", "fu"}));
 	set_weight(100);
 	if(clonep())
     		set_default_object(__FILE__);
   	else {
 
-        set("long","Ò»ÕÅ»­ÉÏÁË·ûÖäµÄÌÒ·ûÖ½£¬ÖĞÑëÓĞ¸ö´ó´óµÄ¡°»Ø³Ç¡±×Ö¡£\n");
-        set("unit", "ÕÅ");
+        set("long","ä¸€å¼ ç”»ä¸Šäº†ç¬¦å’’çš„æ¡ƒç¬¦çº¸ï¼Œä¸­å¤®æœ‰ä¸ªå¤§å¤§çš„â€œå›åŸâ€å­—ã€‚\n");
+        set("unit", "å¼ ");
        set("value", 3000);
 	set("no_put",1);
 	set("no_sell",1);
@@ -38,31 +38,31 @@ int do_ji(string arg)
 	if(!arg || (arg!="huicheng seal"
                         && arg!="seal"
                         && arg!="fu") )
-		return notify_fail("ÄãÒª¼ÀÊ²Ã´£¿\n");
+		return notify_fail("ä½ è¦ç¥­ä»€ä¹ˆï¼Ÿ\n");
 		
 	if(me->is_busy())
-		return notify_fail("ÄãÕıÃ¦×ÅÄØ£¬ÎŞ·¨¼À»Ø³Ç·û¡£\n");
+		return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œæ— æ³•ç¥­å›åŸç¬¦ã€‚\n");
 	if( where->query("no_magic"))
-		return notify_fail("ÕâÀï²»ÄÜ¼À»Ø³Ç·û¡£\n");
+		return notify_fail("è¿™é‡Œä¸èƒ½ç¥­å›åŸç¬¦ã€‚\n");
       
          if(me->query_temp("in_tiaozhan"))
-                return notify_fail("Äã»¹ÔÚÌôÕ½ÖĞ£¬ÔõÃ´ÄÜÀë¿ªÄØ£¿\n");
+                return notify_fail("ä½ è¿˜åœ¨æŒ‘æˆ˜ä¸­ï¼Œæ€ä¹ˆèƒ½ç¦»å¼€å‘¢ï¼Ÿ\n");
         
 	if( (int)me->query("mana") < 100 )
-		return notify_fail("ÄãµÄ·¨Á¦²»ÄÜ¿ØÖÆ»Ø³Ç·û¡£\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸èƒ½æ§åˆ¶å›åŸç¬¦ã€‚\n");
 	if( (int)me->query("sen") < 100 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬ºÜÄÑ¼İÔ¦»Ø³Ç·û¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥ä¸è¶³ï¼Œå¾ˆéš¾é©¾é©­å›åŸç¬¦ã€‚\n");
         if(me->query_temp("in_tiaozhan"))
-               return notify_fail("Äã»¹ÔÚÌôÕ½ÖĞ£¬ÔõÃ´ÄÜÀë¿ªÄØ£¿\n");
+               return notify_fail("ä½ è¿˜åœ¨æŒ‘æˆ˜ä¸­ï¼Œæ€ä¹ˆèƒ½ç¦»å¼€å‘¢ï¼Ÿ\n");
 
-	message_vision(HIC"\n$N´óº°Ò»Éù¡°×ß¡±£¬ÊÖÒ»»Ó£¬¼À³öÁËÒ»ÕÅ»Ø³Ç·û¡£¡£¡£\n"NOR, me);
-        message_vision(HIC"Ö»¼û·çÉ³Õ§Æğ£¬$N»¯×öÒ»Õó¿ñ·ç,ºôĞ¥¶øÈ¥¡£\n"NOR, me);
+	message_vision(HIC"\n$Nå¤§å–Šä¸€å£°â€œèµ°â€ï¼Œæ‰‹ä¸€æŒ¥ï¼Œç¥­å‡ºäº†ä¸€å¼ å›åŸç¬¦ã€‚ã€‚ã€‚\n"NOR, me);
+        message_vision(HIC"åªè§é£æ²™ä¹èµ·ï¼Œ$NåŒ–åšä¸€é˜µç‹‚é£,å‘¼å•¸è€Œå»ã€‚\n"NOR, me);
        me->set("mana",0);
         me->start_busy(2+random(2));
         me->move("/d/city/kezhan");
-        message("vision", HIC"Ò»Õó·ÉÉ³×ßÊ¯¹ıºó£¬"+me->name()+"µÄÉíÓ°Í»È»³öÏÖÔÚÄãÃæÇ°¡£\n"NOR,
+        message("vision", HIC"ä¸€é˜µé£æ²™èµ°çŸ³è¿‡åï¼Œ"+me->name()+"çš„èº«å½±çªç„¶å‡ºç°åœ¨ä½ é¢å‰ã€‚\n"NOR,
 				  environment(me), me);
-		tell_object(me, HIC"¿ñ·ç¹ıºó£¬Äã×ÜËãÊÇ»ØÀ´ÁË¡£\n"NOR);
+		tell_object(me, HIC"ç‹‚é£è¿‡åï¼Œä½ æ€»ç®—æ˜¯å›æ¥äº†ã€‚\n"NOR);
 	destruct(seal);
 	return 1;
 	

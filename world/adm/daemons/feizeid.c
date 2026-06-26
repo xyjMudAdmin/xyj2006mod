@@ -5,24 +5,24 @@
 inherit F_DBASE;
 
 string *families = ({
-  "´óÑ©É½",
-  "·½´çÉ½ÈıĞÇ¶´",
-  "ÔÂ¹¬",
-  "ÄÏº£ÆÕÍÓÉ½",
-  "ÑÖÂŞµØ¸®",
-  "ÅÌË¿¶´",
-  "½«¾ü¸®",
-  "¶«º£Áú¹¬",
-  "Ïİ¿ÕÉ½ÎŞµ×¶´",
-  "Îå×¯¹Û",
-  "»ğÔÆ¶´",
-  "ÊñÉ½ÅÉ",
-  "´óÌÆ»Ê¹¬",
-  "ÎÚ¼¦¹ú",
-  "±¦Ïó¹ú",
-  "ÌìóÃ¹ú",
-  "Å®¶ù¹ú",
-  "Óñ»ªÏØ",
+  "å¤§é›ªå±±",
+  "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´",
+  "æœˆå®«",
+  "å—æµ·æ™®é™€å±±",
+  "é˜ç½—åœ°åºœ",
+  "ç›˜ä¸æ´",
+  "å°†å†›åºœ",
+  "ä¸œæµ·é¾™å®«",
+  "é™·ç©ºå±±æ— åº•æ´",
+  "äº”åº„è§‚",
+  "ç«äº‘æ´",
+  "èœ€å±±æ´¾",
+  "å¤§å”çš‡å®«",
+  "ä¹Œé¸¡å›½",
+  "å®è±¡å›½",
+  "å¤©ç«ºå›½",
+  "å¥³å„¿å›½",
+  "ç‰åå¿",
 });
 
 string *feizei=({"fei-putuo","fei-moon","fei-wzg","fei-shushan","fei-hyd",
@@ -32,8 +32,8 @@ string *feizei=({"fei-putuo","fei-moon","fei-wzg","fei-shushan","fei-hyd",
 void create()
 {
         seteuid(ROOT_UID);
-        set("channel_id", "ÄÚ´æ¾«Áé");
-        CHANNEL_D->do_channel( this_object(), "sys", "\nÃÅÅÉÌôĞÆÏµÍ³ÒÑ¾­Æô¶¯¡£\n"); 
+        set("channel_id", "å†…å­˜ç²¾çµ");
+        CHANNEL_D->do_channel( this_object(), "sys", "\né—¨æ´¾æŒ‘è¡…ç³»ç»Ÿå·²ç»å¯åŠ¨ã€‚\n"); 
         set("name","");
         remove_call_out("choose_npc");
         call_out("choose_npc",10);
@@ -45,7 +45,7 @@ void choose_npc()
         object *list, newob;
         string str,m_name;
         string smp;
-        smp  = "ÕòÉ½Ö®±¦";
+        smp  = "é•‡å±±ä¹‹å®";
                    
         j = random(sizeof(families));
         k = random(sizeof(families));
@@ -56,101 +56,101 @@ void choose_npc()
         
         switch(families[k])
         {
-                case "·½´çÉ½ÈıĞÇ¶´":
-                        m_name="ÆĞÌáÀÏ×æ";//
+                case "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´":
+                        m_name="è©æè€ç¥–";//
                         newob->carry_object("/d/npc/obj/stick");
-						smp = "Åùö¨¹÷";
+						smp = "éœ¹é›³æ£";
                         break;
-                case "ÔÂ¹¬":
-                        m_name="Î÷ÍõÄ¸";//
+                case "æœˆå®«":
+                        m_name="è¥¿ç‹æ¯";//
                         newob->carry_object("/d/npc/obj/windyshoes");
-                                                smp = "¼²·çÑ¥";
+                                                smp = "ç–¾é£é´";
                         break;
-                case "ÑÖÂŞµØ¸®":
-                        m_name="µØ²ØÍõÆĞÈø";//
+                case "é˜ç½—åœ°åºœ":
+                        m_name="åœ°è—ç‹è©è¨";//
                         newob->carry_object("/d/npc/obj/whip2");
-						smp = "ÁÒ»ğ±Ş";
+						smp = "çƒˆç«é­";
                         break;
-                case "Ïİ¿ÕÉ½ÎŞµ×¶´":
-                        m_name="ÓñÊó¾«";//
+                case "é™·ç©ºå±±æ— åº•æ´":
+                        m_name="ç‰é¼ ç²¾";//
                         newob->carry_object("/d/npc/obj/blade");
-						smp = "Ñıµ¶";
+						smp = "å¦–åˆ€";
                         break;
-                case "½«¾ü¸®":
-                        m_name="°×·¢ÀÏÈË";//
+                case "å°†å†›åºœ":
+                        m_name="ç™½å‘è€äºº";//
                         newob->carry_object("/d/npc/obj/axe");
-						smp = "¹í¸«";
+						smp = "é¬¼æ–§";
                            break;
-                case "»ğÔÆ¶´":
-                        m_name="»Æ·É»¢";//
+                case "ç«äº‘æ´":
+                        m_name="é»„é£è™";//
                         newob->carry_object("/d/npc/obj/spear");
-						smp = "»ğÄ§Ç¹";
+						smp = "ç«é­”æª";
                         break;
-                case "´óÑ©É½":
-                        m_name="´óÅôÃ÷Íõ";//
+                case "å¤§é›ªå±±":
+                        m_name="å¤§é¹æ˜ç‹";//
                         newob->carry_object("/d/npc/obj/qin");
-						smp = "ÌìÄ§ÇÙ";
+						smp = "å¤©é­”ç´";
                         break;
-                case "Îå×¯¹Û":
-                        m_name="ÕòÔª´óÏÉ";
+                case "äº”åº„è§‚":
+                        m_name="é•‡å…ƒå¤§ä»™";
                         newob->carry_object("/d/npc/obj/dragonxiao");
-                        smp = "ÅÌÁúóï";
+                        smp = "ç›˜é¾™ç®«";
                         break;
-                case "ÄÏº£ÆÕÍÓÉ½":
-                        m_name="ÎÄÊâÆĞÈø";//
+                case "å—æµ·æ™®é™€å±±":
+                        m_name="æ–‡æ®Šè©è¨";//
                         newob->carry_object("/d/npc/obj/staff");
-						smp = "Æß±¦ìøÕÈ";
+						smp = "ä¸ƒå®ç¦…æ–";
                         break;
-                case "¶«º£Áú¹¬":
-                        m_name="Âè×æÄïÄï";//
+                case "ä¸œæµ·é¾™å®«":
+                        m_name="å¦ˆç¥–å¨˜å¨˜";//
                         newob->carry_object("/d/npc/obj/fork");
-						smp = "ÉñË®²æ";
+						smp = "ç¥æ°´å‰";
                         break;
-                case "ÅÌË¿¶´":
-                        m_name="×ÏÏ¼ÏÉ×Ó";//
+                case "ç›˜ä¸æ´":
+                        m_name="ç´«éœä»™å­";//
                         newob->carry_object("/d/npc/obj/necklace");
-						smp = "ÑªÁáçç";
+						smp = "è¡€ç²ç‘";
                         break;
-                case "ÊñÉ½ÅÉ":
-                        m_name="ÊñÉ½½£Ê¥";//
+                case "èœ€å±±æ´¾":
+                        m_name="èœ€å±±å‰‘åœ£";//
                         newob->carry_object("/d/npc/obj/armor");
-						smp = "»Æ½ğÕ½¼×";
+						smp = "é»„é‡‘æˆ˜ç”²";
                         break;
-                case "´óÌÆ»Ê¹¬":
-                        m_name="ÌÆÌ«×Ú";//
+                case "å¤§å”çš‡å®«":
+                        m_name="å”å¤ªå®—";//
                         newob->carry_object("/d/npc/obj/mace");
-                        smp = "³ıÄ§ïµ";
+                        smp = "é™¤é­”é”";
                         break;
-                case  "ÎÚ¼¦¹ú":
-                        m_name="ÎÚ¼¦¹ú¹úÍõ";//
+                case  "ä¹Œé¸¡å›½":
+                        m_name="ä¹Œé¸¡å›½å›½ç‹";//
                         newob->carry_object("/d/npc/obj/kui");
-                        smp = "×Ï½ğ¹Ú";
+                        smp = "ç´«é‡‘å† ";
                         break;
-                case  "±¦Ïó¹ú":
-                        m_name="±¦Ïó¹ú¹úÍõ";//
+                case  "å®è±¡å›½":
+                        m_name="å®è±¡å›½å›½ç‹";//
                         newob->carry_object("/d/npc/obj/magua");
-                        smp = "Ìì²õÒÂ";
+                        smp = "å¤©è‰è¡£";
                         break;
-                case  "ÌìóÃ¹ú":
-                        m_name="ÌìóÃ¹ú¹úÍõ";//
+                case  "å¤©ç«ºå›½":
+                        m_name="å¤©ç«ºå›½å›½ç‹";//
                         newob->carry_object("/d/npc/obj/pifeng");
-                        smp = "°×ºüÅû·ç";
+                        smp = "ç™½ç‹æŠ«é£";
                         break;
-                case  "Å®¶ù¹ú":
-                        m_name="Å®¶ù¹ú¹úÍõ";//
+                case  "å¥³å„¿å›½":
+                        m_name="å¥³å„¿å›½å›½ç‹";//
                         newob->carry_object("/d/npc/obj/jing");
-                        smp = "·âºç½í";
+                        smp = "å°è™¹å·¾";
                         break;
-                case  "Óñ»ªÏØ":
-                        m_name="Óñ»ªÏØÏØÁî";//
+                case  "ç‰åå¿":
+                        m_name="ç‰åå¿å¿ä»¤";//
                         newob->carry_object("/d/npc/obj/shield");
-                        smp = "Ç¬À¤¶Ü";
+                        smp = "ä¹¾å¤ç›¾";
                         break;
                         
         }
-// message("system",HIW"¡¾"+HIR+"ÌìÍ¥¿ì±¨"+HIW+"¡¿"+HIY+m_name+NOR"£ºÏÖÓĞÃÉÃæ·ÉÔôµÁ×ß"+smp+"£¬ÏÖÒÑÌÓ´ÜÖÁ"+families[j]+"Ò»´ø¡£\n"NOR,users());
+// message("system",HIW"ã€"+HIR+"å¤©åº­å¿«æŠ¥"+HIW+"ã€‘"+HIY+m_name+NOR"ï¼šç°æœ‰è’™é¢é£è´¼ç›—èµ°"+smp+"ï¼Œç°å·²é€ƒçªœè‡³"+families[j]+"ä¸€å¸¦ã€‚\n"NOR,users());
 
-message("system",PTEXT(HIY"¡¾"+NOR+"ÌìÍ¥Í¨¼©Áî"+HIY+"¡¿"+NOR+"Ç§ÀïÑÛ"+NOR"£º×òÒ¹Ò»Ñı¹ÖµÁ×ß"+HIC+m_name+HIW+smp+NOR"£¬ÏÖÕıÔÚ"+HIM+families[j]+NOR"Ò»´øÌÓ´Ü¡£\n"NOR),users());remove_call_out("choose_npc");
+message("system",PTEXT(HIY"ã€"+NOR+"å¤©åº­é€šç¼‰ä»¤"+HIY+"ã€‘"+NOR+"åƒé‡Œçœ¼"+NOR"ï¼šæ˜¨å¤œä¸€å¦–æ€ªç›—èµ°"+HIC+m_name+HIW+smp+NOR"ï¼Œç°æ­£åœ¨"+HIM+families[j]+NOR"ä¸€å¸¦é€ƒçªœã€‚\n"NOR),users());remove_call_out("choose_npc");
           call_out("choose_npc",600);
        
 }

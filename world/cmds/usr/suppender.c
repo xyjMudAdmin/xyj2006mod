@@ -9,13 +9,13 @@ int main(object me, string arg)
 	object ob;
 	
 	if( !me->is_fighting() )
-		return notify_fail("Í¶½µ£¿ÏÖÔÚÃ»ÓĞÈËÔÚ´òÄã°¡....£¿\n");
+		return notify_fail("æŠ•é™ï¼Ÿç°åœ¨æ²¡æœ‰äººåœ¨æ‰“ä½ å•Š....ï¼Ÿ\n");
 	if( me->is_busy() )
-		return notify_fail("ÄãÕıÃ¦×ÅÄØ£¬²»ÄÜÍ¶½µ¡£\n");	
+		return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œä¸èƒ½æŠ•é™ã€‚\n");	
 
  if ( me->is_fight() )      {
-		message_vision("$NÏò$nÇóÈÄ£¬µ«ÊÇ$n´óÉùËµµÀ£º"
-			+ RANK_D->query_rude(me) + "·Ï»°ÉÙËµ£¬ÄÉÃüÀ´£¡\n", me, ob);
+		message_vision("$Nå‘$næ±‚é¥¶ï¼Œä½†æ˜¯$nå¤§å£°è¯´é“ï¼š"
+			+ RANK_D->query_rude(me) + "åºŸè¯å°‘è¯´ï¼Œçº³å‘½æ¥ï¼\n", me, ob);
 		return 1;
 	}
 
@@ -25,15 +25,15 @@ int main(object me, string arg)
 	else
 		me->set("score", 0);
 
-	message_vision( HIW "\n$NËµµÀ£º¡¸²»´òÁË£¬²»´òÁË£¬ÎÒÍ¶½µ....¡£¡¹\n\n" NOR, me);
+	message_vision( HIW "\n$Nè¯´é“ï¼šã€Œä¸æ‰“äº†ï¼Œä¸æ‰“äº†ï¼Œæˆ‘æŠ•é™....ã€‚ã€\n\n" NOR, me);
 	return 1;
 }
 int help(object me)
 {
   write(@HELP
-Ö¸Áî¸ñÊ½ : surrender
+æŒ‡ä»¤æ ¼å¼ : surrender
  
-Õâ¸öÖ¸Áî¿ÉÒÔÈÃÄãÏòµĞÈËÍ¶½µ¶øÖÕÖ¹Õ½¶·¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥è®©ä½ å‘æ•ŒäººæŠ•é™è€Œç»ˆæ­¢æˆ˜æ–—ã€‚
  
 HELP
     );

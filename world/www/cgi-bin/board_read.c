@@ -40,7 +40,7 @@ string gateway(string arg) {
                 select = 1;
 
         if( undefinedp(vaild_board[board]) )
-                return sprintf("%s<p>ÁôÑÔ°å(%s)²»´æÔÚ¡£</p>", str_h,board,str_f);
+                return sprintf("%s<p>ç•™è¨€æ¿(%s)ä¸å­˜åœ¨ã€‚</p>", str_h,board,str_f);
 
         set("board_id",board);
         setup();
@@ -77,9 +77,9 @@ void setup() {
 string short()
 {
         if( !pointerp(notes) || !sizeof(notes) )
-                return " [ Ã»ÓĞÈÎºÎÁôÑÔ ]";
+                return " [ æ²¡æœ‰ä»»ä½•ç•™è¨€ ]";
 
-        return sprintf("[ ¹² %d ÕÅÁôÑÔ ]", sizeof(notes) );
+        return sprintf("[ å…± %d å¼ ç•™è¨€ ]", sizeof(notes) );
 }
 
 string long(int arg)
@@ -89,10 +89,10 @@ string long(int arg)
         string id,name;
 
 	msg="<table border='0' width='95%'><tr>";
-	msg+="<td width='33%' align='left' nowrap><font face='ËÎÌå' style='font-size:9pt'>";
+	msg+="<td width='33%' align='left' nowrap><font face='å®‹ä½“' style='font-size:9pt'>";
 	msg+="<a href='board_list.c'>";
 	msg+="<img src='http://202.102.208.206/datang/mud/image/open.gif' alt='All Forums' height=15 width=15 border='0'>";
-	msg+="&nbsp;ÁôÑÔ°åÖ÷ÌâÒ³Ãæ</a><br>";
+	msg+="&nbsp;ç•™è¨€æ¿ä¸»é¢˜é¡µé¢</a><br>";
         msg+="<img src='http://202.102.208.206/datang/mud/image/open_topic.gif' height=15 width=15 border='0'>";
         msg+="<img src='http://202.102.208.206/datang/mud/image/open_topic.gif' height=15 width=15 border='0'>";
 	msg+=sprintf(
@@ -101,10 +101,10 @@ string long(int arg)
 		query("name")
 	 );
 
-    	msg+="<td align='center' width='33%'><font face='ËÎÌå' style='font-size:9pt'>";
-	msg+="<center><font face='ËÎÌå' style='font-size:9pt'>";
-	msg+="<img src='http://202.102.208.206/datang/mud/image/open_topic.gif' alt='ĞÂÌû×Ó' height=15 width=15 border=0>";
-	//msg+=sprintf("&nbsp;<a href='post?%s&%s&p'>¼ÓÈëĞÂÌû</a>&nbsp;</font></center>",query("board_id"),query("name"));
+    	msg+="<td align='center' width='33%'><font face='å®‹ä½“' style='font-size:9pt'>";
+	msg+="<center><font face='å®‹ä½“' style='font-size:9pt'>";
+	msg+="<img src='http://202.102.208.206/datang/mud/image/open_topic.gif' alt='æ–°å¸–å­' height=15 width=15 border=0>";
+	//msg+=sprintf("&nbsp;<a href='post?%s&%s&p'>åŠ å…¥æ–°å¸–</a>&nbsp;</font></center>",query("board_id"),query("name"));
     	msg+="</font></td>";
     	msg+="<td align='center' width='33%'></td></tr><tr><td colspan=2></td>";
 	msg+="<td align='right'>&nbsp;</td></tr></table>";
@@ -129,12 +129,12 @@ string long(int arg)
     	msg+="<table border='0' width='100%' cellspacing='1' cellpadding='4'>";	
     	msg+="
     	<tr>
-        <td align='center' bgcolor='#fafafa'><b><font face='ËÎÌå' style='font-size:9pt'>&nbsp;</font></b></td>
-       	<td align='center' bgcolor='#fafafa'><b><font face='ËÎÌå' style='font-size:9pt' color='green'>ĞòºÅ</font></b></td>
-        <td align='center' bgcolor='#fafafa'><b><font face='ËÎÌå' style='font-size:9pt' color='green'>±êÌâ</font></b></td>
-        <td align='center' bgcolor='#fafafa'><b><font face='ËÎÌå' style='font-size:9pt' color='green'>×÷Õß</font></b></td>
-        <td align='center' bgcolor='#fafafa'><b><font face='ËÎÌå' style='font-size:9pt' color='green'>ÔÄ¶Á´ÎÊı</font></b></td>
-        <td align='center' bgcolor='#fafafa'><b><font face='ËÎÌå' style='font-size:9pt' color='green'>·¢±íÊ±¼ä</font></b></td>
+        <td align='center' bgcolor='#fafafa'><b><font face='å®‹ä½“' style='font-size:9pt'>&nbsp;</font></b></td>
+       	<td align='center' bgcolor='#fafafa'><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>åºå·</font></b></td>
+        <td align='center' bgcolor='#fafafa'><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>æ ‡é¢˜</font></b></td>
+        <td align='center' bgcolor='#fafafa'><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>ä½œè€…</font></b></td>
+        <td align='center' bgcolor='#fafafa'><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>é˜…è¯»æ¬¡æ•°</font></b></td>
+        <td align='center' bgcolor='#fafafa'><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>å‘è¡¨æ—¶é—´</font></b></td>
         </tr>";
     	
         for( i=eof; i+1>bof; i-- ){
@@ -142,7 +142,7 @@ string long(int arg)
 	if (sscanf(notes[i]["author"],"%s(%s)",name,id) !=2)
 	{
 		id="guest";
-		name="ÑıÉñ¿ÍÈË";
+		name="å¦–ç¥å®¢äºº";
 	}	 
                 msg += sprintf(
         "<tr>"
@@ -150,17 +150,17 @@ string long(int arg)
         "<img src='http://202.102.208.206/datang/mud/image/read.gif' height=15 width=15 border=0 hspace=0 alt='New Topic'>"
         "</td>"
         "<td bgcolor='whitesmoke' valign='top' align='center'>"
-        "<font face='ËÎÌå' style='font-size:9pt'>%d</font>"
+        "<font face='å®‹ä½“' style='font-size:9pt'>%d</font>"
         "</td>"
         "<td bgcolor='whitesmoke' valign='top' align='left'"
-        "<font face='ËÎÌå' style='font-size:9pt'>"
+        "<font face='å®‹ä½“' style='font-size:9pt'>"
         "<a href=board_read?%s&%d>%s %s</a></font></td>"
         "<td bgcolor='whitesmoke' valign='top' align='center'>"
-        "<font face='ËÎÌå' style='font-size:9pt'><a href=finger?id=%s>%s&nbsp;[%s]</a></font></td>"
+        "<font face='å®‹ä½“' style='font-size:9pt'><a href=finger?id=%s>%s&nbsp;[%s]</a></font></td>"
         "<td bgcolor='whitesmoke' valign='top' align='center'>"
-        "<font face='ËÎÌå' style='font-size:9pt'>num</font></td>"
+        "<font face='å®‹ä½“' style='font-size:9pt'>num</font></td>"
         "<td bgcolor='whitesmoke' valign='top' align='center'>"
-        "<font face='ËÎÌå' style='font-size:9pt'>%s</font></td>"                
+        "<font face='å®‹ä½“' style='font-size:9pt'>%s</font></td>"                
         "</tr>"
         ,
                         i+1,
@@ -178,17 +178,17 @@ string long(int arg)
         msg +=  sprintf(
                         "&nbsp;<a href=board_read?%s&0&%d>%s</a>&nbsp;"
 "&nbsp;<a href=post?%s&%s&p></a>&nbsp"
-                        "&nbsp;<a href=board_list>Ñ¡ÔñÁôÑÔ°å</a>&nbsp"
+                        "&nbsp;<a href=board_list>é€‰æ‹©ç•™è¨€æ¿</a>&nbsp"
                         "&nbsp;<a href=board_read?%s&0&%d>%s</a>&nbsp"
                         "</td></td><tr></table>",
                         query("board_id"),
                         bof == 0 ? 9999 : eof - 20 + 1,
-                        bof == 0 ? "×îºóÒ»Ò³>>" : "<<ÉÏÒ»Ò³",
+                        bof == 0 ? "æœ€åä¸€é¡µ>>" : "<<ä¸Šä¸€é¡µ",
                         query("board_id"),
                         query("name"),
                         query("board_id"),
                         eof == sizeof(notes)-1 ? 20 : eof + 20 + 1,
-                        eof == sizeof(notes)-1 ? "<<µÚÒ»Ò³" : "ÏÂÒ»Ò³>>",
+                        eof == sizeof(notes)-1 ? "<<ç¬¬ä¸€é¡µ" : "ä¸‹ä¸€é¡µ>>",
 
                         );
 
@@ -203,10 +203,10 @@ string read(int arg)
         myid = query("board_id");
 
         if( !pointerp(notes) || !sizeof(notes) )
-                return "<p align=center>ÁôÑÔ°åÉÏÄ¿Ç°Ã»ÓĞÈÎºÎÁôÑÔ¡£</p>";
+                return "<p align=center>ç•™è¨€æ¿ä¸Šç›®å‰æ²¡æœ‰ä»»ä½•ç•™è¨€ã€‚</p>";
 
         if( num < 1 || num > sizeof(notes) )
-                return "<p align=center>Ã»ÓĞÕâÕÅÁôÑÔ¡£</p>";
+                return "<p align=center>æ²¡æœ‰è¿™å¼ ç•™è¨€ã€‚</p>";
 
         num--;
         msg = explode(notes[num]["msg"],"\n");
@@ -214,13 +214,13 @@ string read(int arg)
                 note_body += sprintf("%s<br>",msg[i]);
         }
 
-        if( note_body=="" ) note_body= "ÎŞÄÚÈİ¡£<br>";
+        if( note_body=="" ) note_body= "æ— å†…å®¹ã€‚<br>";
 
 	
 	body="<table border='0' width='95%'>";
 	body+="<tr>";
-	body+="<td width='50%' align='left' nowrap><font face='ËÎÌå' style='font-size:9pt'>";
-	body+="<img src='http://202.102.208.206/datang/mud/image/open.gif' height=15 width=15 border='0'>&nbsp;<a href='board_list.c'>ÁôÑÔ°åÖ÷ÌâÒ³Ãæ</a><br>";
+	body+="<td width='50%' align='left' nowrap><font face='å®‹ä½“' style='font-size:9pt'>";
+	body+="<img src='http://202.102.208.206/datang/mud/image/open.gif' height=15 width=15 border='0'>&nbsp;<a href='board_list.c'>ç•™è¨€æ¿ä¸»é¢˜é¡µé¢</a><br>";
 	body+="<img src='http://202.102.208.206/datang/mud/image/open.gif' height=15 width=15 border='0'>";
 	body+="<img src='http://202.102.208.206/datang/mud/image/open.gif' height=15 width=15 border='0'>";
 
@@ -234,11 +234,11 @@ string read(int arg)
 	body +="<img src='http://202.102.208.206/datang/mud/image/open_topic.gif' height=15 width=15 border='0'>";
 	body+=sprintf("&nbsp;<font color=blue>%s</font></font></td>",notes[num]["title"]);
 	body+="<td align='center' width='50%'>";
-	body+="<font face='ËÎÌå' style='font-size:9pt'>";  
+	body+="<font face='å®‹ä½“' style='font-size:9pt'>";  
 	body+="<img src='http://202.102.208.206/datang/mud/image/open.gif' height=15 width=15 border=0>";
-	//body+=sprintf("&nbsp;<a href='post?%s&%s&p'>¼ÓÈëĞÂÌû</a>&nbsp;",query("board_id"),query("name")); 
+	//body+=sprintf("&nbsp;<a href='post?%s&%s&p'>åŠ å…¥æ–°å¸–</a>&nbsp;",query("board_id"),query("name")); 
  	body+="<img src='http://202.102.208.206/datang/mud/image/open.gif' height=15 width=15 border=0>";
- 	//body+=sprintf("&nbsp;<a href='post?%s&%s&r&%s'>»Ø¸´Ìû×Ó</a>&nbsp;",query("board_id"),query("name"),notes[num]["title"]);
+ 	//body+=sprintf("&nbsp;<a href='post?%s&%s&r&%s'>å›å¤å¸–å­</a>&nbsp;",query("board_id"),query("name"),notes[num]["title"]);
  	body+="<br></td></tr>";
 
 	body+="<br></table>";
@@ -249,15 +249,15 @@ string read(int arg)
 	<td bgcolor='black'>
 	<table border='0' width='100%' cellspacing='1' cellpadding='4'>
 	<tr>
-	<td align='center' bgcolor='#fafafa' width='100'  nowrap><b><font face='ËÎÌå' style='font-size:9pt' color='green'>×÷Õß</font></b></td>
-	<td align='center' bgcolor='#fafafa' width='100%' ><b><font face='ËÎÌå' style='font-size:9pt' color='green'>ÄÚÈİ</font></b></td>
+	<td align='center' bgcolor='#fafafa' width='100'  nowrap><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>ä½œè€…</font></b></td>
+	<td align='center' bgcolor='#fafafa' width='100%' ><b><font face='å®‹ä½“' style='font-size:9pt' color='green'>å†…å®¹</font></b></td>
 	<td align=right bgcolor='#fafafa' nowrap>&nbsp;</td>
 	</tr>
 	";
 	if (sscanf(notes[num]["author"],"%s(%s)",name,id) !=2)
 	{
 		id="guest";
-		name="ÑıÉñ¿ÍÈË";
+		name="å¦–ç¥å®¢äºº";
 	}	 
 	body+=sprintf(
 	"<tr><td bgcolor='whitesmoke' valign='top'>"
@@ -265,21 +265,21 @@ string read(int arg)
 	"</td>"
 	"<td bgcolor='whitesmoke' colspan='2'valign='top'>"
 	"<img src='http://202.119.144.5/~mudadm/mudweb/icon_posticon.gif' border='0' hspace='3'>"
-	"<font color='black' face='ËÎÌå' style='font-size:9pt'>"
-	"·¢±í×Ô&nbsp;-&nbsp;%s</font>" 
+	"<font color='black' face='å®‹ä½“' style='font-size:9pt'>"
+	"å‘è¡¨è‡ª&nbsp;-&nbsp;%s</font>" 
         "&nbsp;<a href=finger?id=%s>"
-        "<img src='http://202.119.144.5/~mudadm/mudweb/icon_profile.gif' height=15 width=15 alt='ÓÃ»§×ÊÁÏ' border='0' align='absmiddle' hspace='6'>"
+        "<img src='http://202.119.144.5/~mudadm/mudweb/icon_profile.gif' height=15 width=15 alt='ç”¨æˆ·èµ„æ–™' border='0' align='absmiddle' hspace='6'>"
         "</a>" 
         "&nbsp;<a href=mail?%s>"
         "<img src='http://202.119.144.5/~mudadm/mudweb/icon_email.gif' height=15 width=15 alt='Email' border='0' align='absmiddle' hspace='6'>"
         "</a>" 
         "&nbsp;<a href=post?%s&%s&r&%s>"
-        //"<img src='http://202.119.144.5/~mudadm/mudweb/icon_reply_topic.gif' height=15 width=15 alt='»Ø¸´/ÒıÓÃ' border='0' align='absmiddle' hspace='6'>"
+        //"<img src='http://202.119.144.5/~mudadm/mudweb/icon_reply_topic.gif' height=15 width=15 alt='å›å¤/å¼•ç”¨' border='0' align='absmiddle' hspace='6'>"
         "</a>" 
         "<hr noshade size='1'>"
-	"<font color='black' face='ËÎÌå' style='font-size:9pt'>"
+	"<font color='black' face='å®‹ä½“' style='font-size:9pt'>"
 	"%s</font>"
-	"<br><br>------<br>¡ù Origin : Î÷ÓÎ¼Ç2006×ÜÕ¾ < 202.102.208.188 6666 >"
+	"<br><br>------<br>â€» Origin : è¥¿æ¸¸è®°2006æ€»ç«™ < 202.102.208.188 6666 >"
 	"<br>From: %s",
 		lower_case(id),name,id,
 		ctime(notes[num]["time"]),
@@ -298,18 +298,18 @@ string read(int arg)
 	num ++;
         body += sprintf(
                         "&nbsp;&nbsp;<a href=board_read?%s&%d>%s</a>"
-                        "&nbsp;&nbsp;<a href=board_read?%s&0&%d>·µ»Ø%s</a>"
+                        "&nbsp;&nbsp;<a href=board_read?%s&0&%d>è¿”å›%s</a>"
                         "&nbsp;&nbsp;<a href=board_read?%s&%d>%s</a>"
                         "&nbsp;",
                         query("board_id"),
                         num == 1 ? sizeof(notes) : num-1,
-                        num == 1 ? "×îºóÒ»Æª>>" : "<<ÉÏÒ»Æª",
+                        num == 1 ? "æœ€åä¸€ç¯‡>>" : "<<ä¸Šä¸€ç¯‡",
                         query("board_id"),
                         num,
                         query("name"),
                         query("board_id"),
                         num == sizeof(notes) ? 1 : num+1,
-                        num == sizeof(notes) ? "<<µÚÒ»Æª" : "ÏÂÒ»Æª>>",
+                        num == sizeof(notes) ? "<<ç¬¬ä¸€ç¯‡" : "ä¸‹ä¸€ç¯‡>>",
 
                         );
 	body+="</td></tr></table>";

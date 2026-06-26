@@ -5,16 +5,16 @@ inherit SSERVER;
 int scribe(object me,object ob)
 {
 	object seal;
-        if(me->query("family/family_name")!="½«¾ü¸®")
-                return notify_fail("Äã²»ÊÇ½«¾ü¸®µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
+        if(me->query("family/family_name")!="å°†å†›åºœ")
+                return notify_fail("ä½ ä¸æ˜¯å°†å†›åºœå¼Ÿå­ï¼Œä¸èƒ½ä½¿ç”¨è¿™é¡¹æŠ€èƒ½ï¼\n");
 
 	if( (int)me->query("mana") < 100)
-		return notify_fail("ÄãµÄ·¨Á¦²»×ã¡£\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸è¶³ã€‚\n");
 	if( (int)me->query("sen") < 100)
-		return notify_fail("ÄãµÄ¾«ÉñÎÞ·¨¼¯ÖÐ¡£\n");
+		return notify_fail("ä½ çš„ç²¾ç¥žæ— æ³•é›†ä¸­ã€‚\n");
 	
 	
-	message_vision("$NÒ§ÆÆÊÖÖ¸£¬ÉìÊÖÔÚÌÒ·ûÖ½ÉÏ»­ÁË¼¸ÏÂ¡£\n", me);
+	message_vision("$Nå’¬ç ´æ‰‹æŒ‡ï¼Œä¼¸æ‰‹åœ¨æ¡ƒç¬¦çº¸ä¸Šç”»äº†å‡ ä¸‹ã€‚\n", me);
 	
 	destruct(ob);
 

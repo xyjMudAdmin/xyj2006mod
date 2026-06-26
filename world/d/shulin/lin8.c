@@ -3,11 +3,11 @@ inherit ROOM;
 int do_enter(string arg);
 void create()
 {
-        set("short", "Ê÷ÁÖ");
+        set("short", "æ ‘æ—");
         set("long", @LONG
-ÖÕÓÚ×ß³öÁËÊ÷ÁÖ£¬Äã²»½û³¤³¤µÄËÉÁË¿ÚÆø¡£ºÍìãµÄÑô¹âÕÕÔÚÄã
-µÄÉíÉÏ£¬Ê¹Äã¸Ğµ½ÎŞ±ÈµÄÎÂÅ¯¡£ÄÏ±ßÊÇÒ»×ù¸ßËÊµÄÊ¯É½£¬É½ÉÏÓôÓô
-²Ô²Ô£¬ÉúÂúÊ÷Ä¾¡£É½ÏÂËÆºõÓĞ¸öĞ¡¶´(cave)¡£
+ç»ˆäºèµ°å‡ºäº†æ ‘æ—ï¼Œä½ ä¸ç¦é•¿é•¿çš„æ¾äº†å£æ°”ã€‚å’Œç…¦çš„é˜³å…‰ç…§åœ¨ä½ 
+çš„èº«ä¸Šï¼Œä½¿ä½ æ„Ÿåˆ°æ— æ¯”çš„æ¸©æš–ã€‚å—è¾¹æ˜¯ä¸€åº§é«˜è€¸çš„çŸ³å±±ï¼Œå±±ä¸Šéƒéƒ
+è‹è‹ï¼Œç”Ÿæ»¡æ ‘æœ¨ã€‚å±±ä¸‹ä¼¼ä¹æœ‰ä¸ªå°æ´(cave)ã€‚
 LONG );
         set("outdoors", "xiakedao");
         set("exits", ([
@@ -25,21 +25,21 @@ int do_enter(string arg)
  object room;
  object who = this_player();
  if(!arg || arg != "cave")
-    return notify_fail("ÄãÒª½øÄÄÀï£¿\n");
+    return notify_fail("ä½ è¦è¿›å“ªé‡Œï¼Ÿ\n");
 if(random(who->query_kar())>25 && who->query("max_mana")>1000)
  {
   if(!( room = find_object(__DIR__"valley")) )
                 room = load_object(__DIR__"valley");
                 if(objectp(room))
              {
-              message_vision("$N×ê³öÁËĞ¡¶´£¬ÑÛÇ°»íÈ»Ò»ÁÁ£¬Ô­À´ÊÇ¸ö¿ªÂúÏÊ»¨µÄĞ¡É½¹È£¡\n",who);
+              message_vision("$Né’»å‡ºäº†å°æ´ï¼Œçœ¼å‰è±ç„¶ä¸€äº®ï¼ŒåŸæ¥æ˜¯ä¸ªå¼€æ»¡é²œèŠ±çš„å°å±±è°·ï¼\n",who);
               who->move(room);
              }
          return 1;
      }
      else
 {
-message_vision("$NÊÔ×ÅÍù¶´ÀïÅÀ£¬Í»È»Ò»¹Éº®·ç´µÀ´£¬$NÈ«Éí¶¼±»¶³½©ÁË£¡\n",who);
+message_vision("$Nè¯•ç€å¾€æ´é‡Œçˆ¬ï¼Œçªç„¶ä¸€è‚¡å¯’é£å¹æ¥ï¼Œ$Nå…¨èº«éƒ½è¢«å†»åƒµäº†ï¼\n",who);
 who->recieve_damage(who->query("kee")/5);
 who->recieve_wound(who->query("max_kee")/5);
 who->start_busy(5);

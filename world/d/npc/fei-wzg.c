@@ -10,7 +10,7 @@ void set_skills()
 
 	int j;
         j= 200+random(150); 
-        create_family("Îå×¯¹Û", 3, "µÜ×Ó"); 
+        create_family("äº”åº„è§‚", 3, "å¼Ÿå­"); 
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);

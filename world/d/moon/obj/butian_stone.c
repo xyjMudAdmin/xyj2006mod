@@ -8,12 +8,12 @@ void announce(object who)
     if(!this_object()) return;
     if(!who) return;
     CHANNEL_D->do_channel(this_object(), "rumor", 
-            who->query("name")+"µÃµ½ÁË"+name()+"£¡\n");
+            who->query("name")+"å¾—åˆ°äº†"+name()+"ï¼\n");
 }
 
 void create()
 {
-        set_name(HIY "Îå"+ HIR "²Ê" + HIM "²¹" + HIC"Ìì"+ HIW"Ê¯" NOR, ({"butian stone", "stone", "shi"}));
+        set_name(HIY "äº”"+ HIR "å½©" + HIM "è¡¥" + HIC"å¤©"+ HIW"çŸ³" NOR, ({"butian stone", "stone", "shi"}));
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
@@ -21,9 +21,9 @@ void create()
                 set("no_sell",1);
                 set("no_put",1);
                 set("value",0);
-                set("unit","¿Å");
+                set("unit","é¢—");
                 set("long",
-"Ò»¿ÅÎå²ÊçÍ·×µÄĞ¡Ê¯×Ó£¬ËÆºõ×ĞÏ¸¶ËÏê(duanxiang)Ö®ÏÂ»á·¢³öÒì²Ê¡£\n");
+"ä¸€é¢—äº”å½©ç¼¤çº·çš„å°çŸ³å­ï¼Œä¼¼ä¹ä»”ç»†ç«¯è¯¦(duanxiang)ä¹‹ä¸‹ä¼šå‘å‡ºå¼‚å½©ã€‚\n");
         }
         set("is_monitored",1);
         setup();
@@ -44,54 +44,54 @@ int do_study(string arg)
         if( !arg || (arg!="butian stone"
                         && arg!="stone"
                         && arg!="shi") )
-                return notify_fail("ÄãÒªÃşÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æ‘¸ä»€ä¹ˆï¼Ÿ\n");
  if( (int)me->query_skill("butian-force",1) >= 50)
- return notify_fail("ÄãµÄ²¹ÌìĞÄ·¨¹ı¸ß£¬Îå²Ê²¹ÌìÊ¯ÄÚµÄÁéÆøÒÔ¶ÔÄãºÀÎŞ×÷ÓÃÁË¡£\n");
-        if(!me->query("m_success/²¹ÌìÊ¯"))
-                return notify_fail("Îå²Ê²¹ÌìÊ¯µÄÁéÆøÏÔÊ¾ÄãÃ»ÓĞ¸£ÔµÎüÈ¡ÌìµØÈÕÔÂ¾«»ª¡£\n");
-        if(!me->query("m_success/µÃµ½²¹ÌìĞÄ·¨")){
-                message_vision("$NÏ¸Ï¸¶ËÏê$n£¬Ö»¼û$nÀïÃæÔ½À´Ô½Éîåä£¬ºÃÏó²ØÁË¸ö´óÇ§ÊÀ½ç¡£
-$N¸Ğ¾õÕû¸öÉíÌåÒª»¯ÈëÆäÖĞ£¬µ¤ÌïÒ»ÈÈ£¬Ò»¹ÉÅ¯Å¯µÄÈÈÁ÷Á÷×ªËÄÖ«°Ùº¡¡£\n",me,this_object());
+ return notify_fail("ä½ çš„è¡¥å¤©å¿ƒæ³•è¿‡é«˜ï¼Œäº”å½©è¡¥å¤©çŸ³å†…çš„çµæ°”ä»¥å¯¹ä½ è±ªæ— ä½œç”¨äº†ã€‚\n");
+        if(!me->query("m_success/è¡¥å¤©çŸ³"))
+                return notify_fail("äº”å½©è¡¥å¤©çŸ³çš„çµæ°”æ˜¾ç¤ºä½ æ²¡æœ‰ç¦ç¼˜å¸å–å¤©åœ°æ—¥æœˆç²¾åã€‚\n");
+        if(!me->query("m_success/å¾—åˆ°è¡¥å¤©å¿ƒæ³•")){
+                message_vision("$Nç»†ç»†ç«¯è¯¦$nï¼Œåªè§$né‡Œé¢è¶Šæ¥è¶Šæ·±é‚ƒï¼Œå¥½è±¡è—äº†ä¸ªå¤§åƒä¸–ç•Œã€‚
+$Næ„Ÿè§‰æ•´ä¸ªèº«ä½“è¦åŒ–å…¥å…¶ä¸­ï¼Œä¸¹ç”°ä¸€çƒ­ï¼Œä¸€è‚¡æš–æš–çš„çƒ­æµæµè½¬å››è‚¢ç™¾éª¸ã€‚\n",me,this_object());
 //   me->set_skill("butian-force",j);
    me->add_skill("butian-force",j);
-                tell_object(me,"ÄãµÃµ½ÁË"+chinese_number(j)+"¶Î²¹ÌìĞÄ·¨¡£\n");
-                me->set("m_success/µÃµ½²¹ÌìĞÄ·¨",1);
+                tell_object(me,"ä½ å¾—åˆ°äº†"+chinese_number(j)+"æ®µè¡¥å¤©å¿ƒæ³•ã€‚\n");
+                me->set("m_success/å¾—åˆ°è¡¥å¤©å¿ƒæ³•",1);
                 return 1;
                 }
                 
         if( (int)me->query_skill("force",1) < 20)
-                return notify_fail("ÄãµÄÄÚ¹¦ĞÄ·¨²»¹»£¬»¹¸ĞÊÜ²»µ½Îå²Ê²¹ÌìÊ¯µÄÁéÆø¡£\n");
+                return notify_fail("ä½ çš„å†…åŠŸå¿ƒæ³•ä¸å¤Ÿï¼Œè¿˜æ„Ÿå—ä¸åˆ°äº”å½©è¡¥å¤©çŸ³çš„çµæ°”ã€‚\n");
         if( (int)me->query_skill("butian-force",1) >= 50)
-                return notify_fail("ÄãµÄ²¹ÌìĞÄ·¨¹ı¸ß£¬Îå²Ê²¹ÌìÊ¯ÄÚµÄÁéÆøÒÔ¶ÔÄãºÀÎŞ×÷ÓÃÁË¡£\n");
+                return notify_fail("ä½ çš„è¡¥å¤©å¿ƒæ³•è¿‡é«˜ï¼Œäº”å½©è¡¥å¤©çŸ³å†…çš„çµæ°”ä»¥å¯¹ä½ è±ªæ— ä½œç”¨äº†ã€‚\n");
         if( (int)me->query_skill("spells",1) < 20)
-                return notify_fail("ÄãµÄ·¨ÊõĞŞÑø²»¹»£¬»¹ÁìÎò²»µ½Îå²Ê²¹ÌìÊ¯ÄÚµÄÁéÆø¡£\n");
+                return notify_fail("ä½ çš„æ³•æœ¯ä¿®å…»ä¸å¤Ÿï¼Œè¿˜é¢†æ‚Ÿä¸åˆ°äº”å½©è¡¥å¤©çŸ³å†…çš„çµæ°”ã€‚\n");
         if( (int)me->query("kee") < 30)
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬ÔÙÁ·»áÔÎµ¹¹ıÈ¥¡£\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œå†ç»ƒä¼šæ™•å€’è¿‡å»ã€‚\n");
         if( (int)me->query("sen") < 30)
-                return notify_fail("ÄãµÄ¾«Éñ²»¼Ã£¬ÔÙÁ·»á»èÃÔ¹ıÈ¥¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥ä¸æµï¼Œå†ç»ƒä¼šæ˜è¿·è¿‡å»ã€‚\n");
         if( (int)me->query("force") <30)
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¬ÔÙÁ·ÓĞº¦ÎŞÒæ¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼Œå†ç»ƒæœ‰å®³æ— ç›Šã€‚\n");
         i=(int)me->query_kar()*(int)me->query("spi")*4;
         if( i>3000 ){
                 i=3000;
         }
 
         if( (int)this_object()->query("learned") >= i) {
-                message_vision("$NÊÖÖĞµÄ$nÍ»·¢Æß²ÊÖ®¹â£¬Ò»µÀÏ¼¹â¹ıºó±ãÊ§È¥ÁËÑÕÉ«¡£\n",me,this_object());
+                message_vision("$Næ‰‹ä¸­çš„$nçªå‘ä¸ƒå½©ä¹‹å…‰ï¼Œä¸€é“éœå…‰è¿‡åä¾¿å¤±å»äº†é¢œè‰²ã€‚\n",me,this_object());
                 if( pearl=new("/d/sea/obj/pearl")){
                         pearl->move(me);
                 }
                 destruct(this_object());
                 return 1;
         }
-        message_vision("$NÏ¸Ï¸¶ËÏê$n£¬Ö»¼û¼¸ÂÆµ­µ­Ï¼¹âÁ÷ÈëÕÆÖĞ¡£\n",me,this_object());
+        message_vision("$Nç»†ç»†ç«¯è¯¦$nï¼Œåªè§å‡ ç¼•æ·¡æ·¡éœå…‰æµå…¥æŒä¸­ã€‚\n",me,this_object());
         me->improve_skill("butian-force", random((int)me->query_int()/3 + (int)me->query_spi()/3)+1+random(8));
         me->receive_damage("kee",5);
         me->receive_damage("sen",30);
         me->add("force",-10);
         this_object()->add("learned",1);
 
-        write("Äã¶Ô²¹ÌìĞÄ·¨µÄÁìÎòËÆºõÓÖÉîÁËÒ»²ã¡£\n");
+        write("ä½ å¯¹è¡¥å¤©å¿ƒæ³•çš„é¢†æ‚Ÿä¼¼ä¹åˆæ·±äº†ä¸€å±‚ã€‚\n");
         return 1;
 }
 

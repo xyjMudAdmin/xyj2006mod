@@ -1,4 +1,4 @@
-// xiaobutian.c Ð¡²¹Ìì
+// xiaobutian.c å°è¡¥å¤©
 // written by mind 2001/2
 // /daemon/class/sanxian/butian-force/xiaobutian.c
 
@@ -6,25 +6,25 @@
 
 int exert(object me, object target, int amount)
 {
-        if( (string)me->query("family/family_name")!="Èý½çÉ¢ÏÉ")
-                return notify_fail("Äã·ÇÉ¢ÏÉ£¬²»ÄÜÔË×ªÐ¡²¹ÌìÐÄ·¨£¡\n");
+        if( (string)me->query("family/family_name")!="ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ éžæ•£ä»™ï¼Œä¸èƒ½è¿è½¬å°è¡¥å¤©å¿ƒæ³•ï¼\n");
         if( target != me ) return 
-                notify_fail("ÄãÖ»ÄÜ¶Ô×Ô¼ºÔË×ªÐ¡²¹ÌìÐÄ·¨£¡\n");
+                notify_fail("ä½ åªèƒ½å¯¹è‡ªå·±è¿è½¬å°è¡¥å¤©å¿ƒæ³•ï¼\n");
 
         if( me->is_fighting() )
-                return notify_fail("Õ½¶·ÖÐ²»ÄÜÔË×ªÐ¡²¹ÌìÐÄ·¨£¡\n");
+                return notify_fail("æˆ˜æ–—ä¸­ä¸èƒ½è¿è½¬å°è¡¥å¤©å¿ƒæ³•ï¼\n");
 
         if( (int)me->query("force") < 400 )
-                return notify_fail("ÄãµÄÕæÆø²»¹»¡£\n");
+                return notify_fail("ä½ çš„çœŸæ°”ä¸å¤Ÿã€‚\n");
 
         if( (int)me->query("eff_kee") < (int)me->query("max_kee") / 4 )
-                return notify_fail("ÄãÒÑ¾­ÊÜÉË¹ýÖØ£¬Ö»ÅÂÒ»ÔËÕæÆø±ãÓÐÉúÃüÎ£ÏÕ£¡\n");
+                return notify_fail("ä½ å·²ç»å—ä¼¤è¿‡é‡ï¼Œåªæ€•ä¸€è¿çœŸæ°”ä¾¿æœ‰ç”Ÿå‘½å±é™©ï¼\n");
         if( (int)me->query("eff_sen") < (int)me->query("max_sen") / 4 )
-                return notify_fail("ÄãÒÑ¾­ÊÜÉË¹ýÖØ£¬Ö»ÅÂÒ»ÔËÕæÆø±ãÓÐÉúÃüÎ£ÏÕ£¡\n");
+                return notify_fail("ä½ å·²ç»å—ä¼¤è¿‡é‡ï¼Œåªæ€•ä¸€è¿çœŸæ°”ä¾¿æœ‰ç”Ÿå‘½å±é™©ï¼\n");
 
-        write( HIW "ÄãÄÚÊÓÇ±Ôª£¬Ò»ÊÖÖ¸Ìì£¬Ò»ÊÖµãµØ£¬¿ªÊ¼ÔË×ªÐ¡²¹ÌìÐÄ·¨¡£\n" NOR);
+        write( HIW "ä½ å†…è§†æ½œå…ƒï¼Œä¸€æ‰‹æŒ‡å¤©ï¼Œä¸€æ‰‹ç‚¹åœ°ï¼Œå¼€å§‹è¿è½¬å°è¡¥å¤©å¿ƒæ³•ã€‚\n" NOR);
         message("vision",
-                HIW + me->name() + "Ò»ÊÖÖ¸Ìì£¬Ò»ÊÖµãµØ£¬ÎüÈ¡ÌìµØÈÕÔÂ¾«»ª£¬²»¾Ã£¬Éñ²É·ÉÑï£¬¾«Éñ¶¶ËÓ¡£\n" NOR,
+                HIW + me->name() + "ä¸€æ‰‹æŒ‡å¤©ï¼Œä¸€æ‰‹ç‚¹åœ°ï¼Œå¸å–å¤©åœ°æ—¥æœˆç²¾åŽï¼Œä¸ä¹…ï¼Œç¥žé‡‡é£žæ‰¬ï¼Œç²¾ç¥žæŠ–æ“žã€‚\n" NOR,
                 environment(me), me);
 
         me->receive_curing("kee", (int)me->query("max_kee"));

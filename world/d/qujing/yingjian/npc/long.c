@@ -5,9 +5,9 @@ inherit NPC;
 
 void create()
 {
-          set_name("Ð¡°×Áú", ({"bai long","long","dragon"}));
-          set("long","Ëû±¾ÊÇÎ÷º£ÁúÍõ°½ÈòÖ®×Ó£¬Òò·¸ÁËÄæØõÖ®×ï£¬±»±áÏÂÈË¼ä¡£\n");
-          set("gender", "ÄÐÐÔ");
+          set_name("å°ç™½é¾™", ({"bai long","long","dragon"}));
+          set("long","ä»–æœ¬æ˜¯è¥¿æµ·é¾™çŽ‹æ•–é—°ä¹‹å­ï¼Œå› çŠ¯äº†é€†ä»µä¹‹ç½ªï¼Œè¢«è´¬ä¸‹äººé—´ã€‚\n");
+          set("gender", "ç”·æ€§");
           set("age", 23);
           set("per",30);        
           set("combat_exp", 500000);
@@ -71,9 +71,9 @@ void kill_ob (object ob)
 
 void move_to_cave (object me)
 {
-        tell_room(environment(me),HIY"Ð¡°×ÁúÒ¡ÉíÒ»±ä£¬±äµÃºÍÐ¡ÓãÃçÒ»Ä£Ò»Ñù¡£\n"NOR);
-        tell_room(environment(me),"Ð¡°×ÁúÌÓÅÜÊ§°Ü.....\n");
-        this_object()->set_name("[31mÐ¡ÓãÃç[m",({"xiao yumiao","fish"}));
+        tell_room(environment(me),HIY"å°ç™½é¾™æ‘‡èº«ä¸€å˜ï¼Œå˜å¾—å’Œå°é±¼è‹—ä¸€æ¨¡ä¸€æ ·ã€‚\n"NOR);
+        tell_room(environment(me),"å°ç™½é¾™é€ƒè·‘å¤±è´¥.....\n");
+        this_object()->set_name("[31må°é±¼è‹—[m",({"xiao yumiao","fish"}));
 }
 void die ()
 {
@@ -85,7 +85,7 @@ void die ()
     ob->set_temp("obstacle/long_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("\nÖ»¼ûÐ¡ÓãÃçË»½ÐÒ»Éù£¬³åÌì¶øÆð£¬Ô­À´ÊÇÌõÕæÁú¡£\n",ob);
+  message_vision ("\nåªè§å°é±¼è‹—å˜¶å«ä¸€å£°ï¼Œå†²å¤©è€Œèµ·ï¼ŒåŽŸæ¥æ˜¯æ¡çœŸé¾™ã€‚\n",ob);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",3,me);

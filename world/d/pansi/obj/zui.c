@@ -1,18 +1,18 @@
 //Cracked by Roath
-// zui.c ×íÉúÃÎËÀ
+// zui.c é†‰ç”Ÿæ¢¦æ­»
 
 inherit ITEM;
 inherit F_LIQUID;
 #include <ansi.h>
 void create()
 {
-	set_name(HIG"×íÉúÃÎËÀ"NOR, ({"zui", "bottle"}));
+	set_name(HIG"é†‰ç”Ÿæ¢¦æ­»"NOR, ({"zui", "bottle"}));
 	set_weight(1000);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("long", "¾İËµºÈÁËËü,¿ÉÒÔÈÃÈËÍü¼ÇÒ»ÇĞ°§ÉË¡£\n");
-		set("unit", "Æ¿");
+		set("long", "æ®è¯´å–äº†å®ƒ,å¯ä»¥è®©äººå¿˜è®°ä¸€åˆ‡å“€ä¼¤ã€‚\n");
+		set("unit", "ç“¶");
 		set("value", 5000);
 		set("realzui",1);
 		set("max_liquid", 500);
@@ -22,7 +22,7 @@ void create()
 	// we set it to contain wine at the beginning
 	set("liquid", ([
 		"type": "water",
-		"name": "ÇåË®",
+		"name": "æ¸…æ°´",
 		"remaining": 400,
 		"drunk_apply": 400,
 	]));

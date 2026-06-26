@@ -1,6 +1,6 @@
 inherit ITEM;
 inherit F_FOOD;
-string *first_name = ({ "ÖíÍ·","Å£Í·","ÑòÍ·"});
+string *first_name = ({ "çŒªå¤´","ç‰›å¤´","ç¾Šå¤´"});
 
 void create()
 {
@@ -12,8 +12,8 @@ void create()
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»¸öÇåÕôÊÞÍ·¡£\n");
-                set("unit", "¸ö");
+                set("long", "ä¸€ä¸ªæ¸…è’¸å…½å¤´ã€‚\n");
+                set("unit", "ä¸ª");
                 set("value", 0);
                 set("food_remaining", 8);
                 set("food_supply", 100);

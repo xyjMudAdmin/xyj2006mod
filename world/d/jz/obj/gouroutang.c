@@ -6,13 +6,13 @@ inherit F_LIQUID;
 #include <ansi.h>
 void create()
 {
-        set_name(YEL"¹·ÈâÌÀ"NOR, ({"gourou tang", "tang"}));
+        set_name(YEL"ç‹—è‚‰æ±¤"NOR, ({"gourou tang", "tang"}));
         set_weight(700);
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»¸öÂúÂúÒ»Íë¹·ÈâÌÀµÄ´óº£Íë£¬¹»ºÈÒ»ÆøµÄÁË¡£\n");
-                set("unit", "Íë");
+                set("long", "ä¸€ä¸ªæ»¡æ»¡ä¸€ç¢—ç‹—è‚‰æ±¤çš„å¤§æµ·ç¢—ï¼Œå¤Ÿå–ä¸€æ°”çš„äº†ã€‚\n");
+                set("unit", "ç¢—");
                 set("value", 200);
                 set("max_liquid", 15);
         }
@@ -21,7 +21,7 @@ void create()
         // we set it to contain wine at the beginning
         set("liquid", ([
                 "type": "water",
-                "name": "¹·ÈâÌÀ",
+                "name": "ç‹—è‚‰æ±¤",
                 "remaining": 25,
                 "drunk_apply": 5,
         ]));

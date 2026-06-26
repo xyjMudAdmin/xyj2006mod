@@ -6,15 +6,15 @@ inherit CLOTH;
 
 void create()
 {
-  set_name("ÈËÆ¤", ({"renpi","cloth"}));
+  set_name("äººçš®", ({"renpi","cloth"}));
   set_weight(1000);
   if( clonep() )
     set_default_object(__FILE__);
   else
   {
-    set("long", "Ò»ÕÅÑªÁÜÁÜµÄÈËÆ¤¡£\n");
+    set("long", "ä¸€å¼ è¡€æ·‹æ·‹çš„äººçš®ã€‚\n");
     set("material", "cloth");
-    set("unit", "ÕÅ");
+    set("unit", "å¼ ");
     set("value", 1000);
     set("armor_prop/armor", 10);
   }

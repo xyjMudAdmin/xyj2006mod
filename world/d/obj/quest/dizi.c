@@ -1,20 +1,20 @@
 //Cracked by Roath
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 
 #include <task.h>
 void create()
 {
-        set_name("Ä¾µÑ×Ó", ({"mu dizi", "dizi"}));
+        set_name("æœ¨ç¬›å­", ({"mu dizi", "dizi"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "º«Ïæ×ÓĞ¡Ê±ºò×îÏ²»¶´µµÑ×Ó£¬ÄÇÊ±Ã»ÓĞÇ®£¬¾Í×Ô¼º×öÁË¸öÄ¾µÑ×Ó¡£\n");
-                set("unit", "Ö§");
-               set("owner_name","º«Ïæ×Ó");
+                set("long", "éŸ©æ¹˜å­å°æ—¶å€™æœ€å–œæ¬¢å¹ç¬›å­ï¼Œé‚£æ—¶æ²¡æœ‰é’±ï¼Œå°±è‡ªå·±åšäº†ä¸ªæœ¨ç¬›å­ã€‚\n");
+                set("unit", "æ”¯");
+               set("owner_name","éŸ©æ¹˜å­");
                set("owner_id","han xiangzi");
         }
 }

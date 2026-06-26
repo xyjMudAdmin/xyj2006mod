@@ -4,7 +4,7 @@ int start_change(string arg);
 
 void create()
 {
-       set_name("ÊñÉ½½ÓÒı", ({"shi zhe"}));
+       set_name("èœ€å±±æ¥å¼•", ({"shi zhe"}));
        setup();
 }
 
@@ -20,11 +20,11 @@ int start_change(string arg)
 			int sword,force,spells,dodge;
 			object who=this_player();
            if (who->query_temp("shushan/changed")=="done")
-            return notify_fail("ÄãÒÑ¾­×ª»»Íê±Ï£¬ÊÇÊñÉ½ÃÅÏÂÁË¡£\n");
+            return notify_fail("ä½ å·²ç»è½¬æ¢å®Œæ¯•ï¼Œæ˜¯èœ€å±±é—¨ä¸‹äº†ã€‚\n");
 		    
 			
-if ((who->query("family/family_name")!="ÊñÉ½") && (who->query("family/family_name")!="ÊñÉ½½£ÅÉ"))
-			return notify_fail("Äã·ÇÊñÉ½ÃÅÏÂ£¬ÎŞ·¨×ª»»¡£\n");
+if ((who->query("family/family_name")!="èœ€å±±") && (who->query("family/family_name")!="èœ€å±±å‰‘æ´¾"))
+			return notify_fail("ä½ éèœ€å±±é—¨ä¸‹ï¼Œæ— æ³•è½¬æ¢ã€‚\n");
 			
 
 
@@ -43,10 +43,10 @@ if ((who->query("family/family_name")!="ÊñÉ½") && (who->query("family/family_nam
 			who->set_skill("sevensteps",dodge);
 			who->map_skill("force", "zixia-shengong");
 			who->map_skill("spells","taoism");
-			who->set("family/family_name","ÊñÉ½½£ÅÉ");
+			who->set("family/family_name","èœ€å±±å‰‘æ´¾");
 			command("smile");
 			command("pat"+who->query("id"));
-			command("say ×ª»»Íê±Ï!");
+			command("say è½¬æ¢å®Œæ¯•!");
 			who->set_temp("shushan/changed","done");
 
 return 1;

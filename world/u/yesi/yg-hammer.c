@@ -22,7 +22,7 @@ void set_skills(int max_value, int level)
 	map_skill("staff", "lunhui-zhang");
 	map_skill("parry", "lunhui-zhang");
 	map_skill("dodge", "lotusmove");
-	create_family("ÄÏº£ÆÕÍÓÉ½",3 , "µÜ×Ó");
+	create_family("å—æµ·æ™®é™€å±±",3 , "å¼Ÿå­");
 	set("class", "bonze");
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));

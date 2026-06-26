@@ -3,10 +3,10 @@ inherit NPC;
 string ask_book();
 void create()
 {
-        set_name("ÀÏÕß", ({"old man","lao zhe","man"}));
-        set("gender", "ÄĞĞÔ");
+        set_name("è€è€…", ({"old man","lao zhe","man"}));
+        set("gender", "ç”·æ€§");
         set("age", 58);
-        set("long","Ò»¸öÄêÓØ¹ÅÏ¡µÄÀÏÈË£¬ÌıËµËû¾Í°®Ìæ±ğÈËĞ´×´Ö½£¬¶ø´ò±¨²»Æ½¡£");
+        set("long","ä¸€ä¸ªå¹´è¿‚å¤ç¨€çš„è€äººï¼Œå¬è¯´ä»–å°±çˆ±æ›¿åˆ«äººå†™çŠ¶çº¸ï¼Œè€Œæ‰“æŠ¥ä¸å¹³ã€‚");
         set("attitude", "friendly");
         set("per", 30);
         set("str", 30);
@@ -15,8 +15,8 @@ void create()
         set("max_kee",300);
         set("max_sen",300);
         set("inquiry", ([
-                "¸æ×´" : (: ask_book :),
-                "×´Ö½" : (: ask_book :),
+                "å‘ŠçŠ¶" : (: ask_book :),
+                "çŠ¶çº¸" : (: ask_book :),
                         ]) );
         setup();
 }
@@ -27,8 +27,8 @@ string ask_book()
         ob = new("/d/jz/obj/paper");
         if(me->query("bellicosity")>100) {
         ob->move(this_player());
-        return "¿´À´ÄúºÃÏóÓĞÑªº£Éî³ğ£¬ÕâÓĞĞ´ºÃµÄ×´Ö½£¬¸æ×´È¥°É¡£";
+        return "çœ‹æ¥æ‚¨å¥½è±¡æœ‰è¡€æµ·æ·±ä»‡ï¼Œè¿™æœ‰å†™å¥½çš„çŠ¶çº¸ï¼Œå‘ŠçŠ¶å»å§ã€‚";
                                           }
         else
-        return "Æ½°×ÎŞ¹Ê£¬¸æÊ²Ã´×´°¡£¡";
+        return "å¹³ç™½æ— æ•…ï¼Œå‘Šä»€ä¹ˆçŠ¶å•Šï¼";
 }

@@ -66,23 +66,23 @@ int main(object me, string arg)
 
    //   Check for existence of source and dest directories
    if(!directory_exists(fpath)) {
-        write("Cp: Ã»ÓĞÕâ¸öÄ¿Â¼ : " + fpath + "\n");
+        write("Cp: æ²¡æœ‰è¿™ä¸ªç›®å½• : " + fpath + "\n");
         return 1; 
     }
  
    if(!directory_exists(tpath)) {
-        write("Cp: Ã»ÓĞÕâ¸öÄ¿Â¼ : " + tpath + "\n");
+        write("Cp: æ²¡æœ‰è¿™ä¸ªç›®å½• : " + tpath + "\n");
         return 1; 
    }
 
    if((int)master()->valid_read(fpath, me, "cp") == 0) {
-       printf("Cp: È¨ÏŞ²»ÔÊĞí¶Á%s.\n",
-          (fpath == "" ? "¸ùÄ¿Â¼" : fpath));
+       printf("Cp: æƒé™ä¸å…è®¸è¯»%s.\n",
+          (fpath == "" ? "æ ¹ç›®å½•" : fpath));
        return 1; }
  
    if((int)master()->valid_write(tpath, me, "cp") == 0) {
-        printf("Cp: È¨ÏŞ²»ÔÊĞíĞ´%s.\n",
-          (tpath == "" ? "¸ùÄ¿Â¼" : tpath));
+        printf("Cp: æƒé™ä¸å…è®¸å†™%s.\n",
+          (tpath == "" ? "æ ¹ç›®å½•" : tpath));
         return 1; 
    }
 
@@ -95,11 +95,11 @@ int main(object me, string arg)
    //   Check to see if any files match the pattern
 
    if(!files || !sizeof(files)) {
-        write("Cp:  Ã»ÓĞÕâÑùµÄÓÃ·¨ : " + from + "\n");
+        write("Cp:  æ²¡æœ‰è¿™æ ·çš„ç”¨æ³• : " + from + "\n");
         return 1;
    }
  
-   //   Èç¹û¸´ÖÆ¶à¸öÎÄ¼ş£¬Ôò°Ñ"to"ÊÓÎªÒ»¸öÄ¿±êÄ¿Â¼
+   //   å¦‚æœå¤åˆ¶å¤šä¸ªæ–‡ä»¶ï¼Œåˆ™æŠŠ"to"è§†ä¸ºä¸€ä¸ªç›®æ ‡ç›®å½•
  
    if(sizeof(files) > 1) {
 
@@ -107,19 +107,19 @@ int main(object me, string arg)
 
         if(!directory_exists(tpath)) {
           if (!rflag){
-            write("Cp: Ã»ÓĞÕâ¸öÄ¿Â¼ : " + tpath + "\n");
+            write("Cp: æ²¡æœ‰è¿™ä¸ªç›®å½• : " + tpath + "\n");
             return 1; 
          }else mkdir(tpath);
         }
 
        if(tpath == fpath) {
-           write("Cp: Õâ²»ÊÇ°×ÕÛÌÚÂğ£¿\n");
+           write("Cp: è¿™ä¸æ˜¯ç™½æŠ˜è…¾å—ï¼Ÿ\n");
            return 1; 
        }
    }
  
    if(sscanf(tpath, fpath + "%s", tmp1) == 1 && tmp1 != "" && rflag) {
-       write("Cp: ²»ÄÜµİ¹é¸´ÖÆ¡£\n");
+       write("Cp: ä¸èƒ½é€’å½’å¤åˆ¶ã€‚\n");
        return 1; 
    }
  
@@ -129,7 +129,7 @@ int main(object me, string arg)
  
         if(!file_exists(fpath + files[0]) &&
            !directory_exists(fpath + files[0])) {
-        write("Cp: " + fpath + files[0] + " ÎÄ¼ş²»´æÔÚ.\n");
+        write("Cp: " + fpath + files[0] + " æ–‡ä»¶ä¸å­˜åœ¨.\n");
         return 1; }
  
         if(directory_exists(to)) 
@@ -146,7 +146,7 @@ int main(object me, string arg)
    for(loop=0; loop<sizeof(files); loop++) 
      cp_file(fpath + files[loop], tpath + files[loop], rflag, iflag, silent);
  
-   if(silent)  write("Cp: ÎÄ¼ş¸´ÖÆÍê³É¡£\n");
+   if(silent)  write("Cp: æ–‡ä»¶å¤åˆ¶å®Œæˆã€‚\n");
  
 return 1; }
  
@@ -157,14 +157,14 @@ protected int cp_file(string from, string to, int rflag, int iflag, int silent) 
    //  Block if source and destination are equivalent
  
    if(from == to) {
-   write("Cp: °×ÕÛÌÚ...\n");
+   write("Cp: ç™½æŠ˜è…¾...\n");
    return 1; }
 
   //   Check to see if source file/dir does exist
   //   Shouldn't need this ... but just in case. :)
 
    if(file_size(from) == -1) {
-   write("Cp: " + from + " ÎÄ¼ş²»´æÔÚ.\n");
+   write("Cp: " + from + " æ–‡ä»¶ä¸å­˜åœ¨.\n");
    return 1; }
  
    //  If source file request is a directory
@@ -184,32 +184,32 @@ protected int cp_file(string from, string to, int rflag, int iflag, int silent) 
         }
  
         else {
-        if(!silent)  write("²»ÄÜ¸´ÖÆ: " + from + " ÊÇÒ»¸öÄ¿Â¼¡£\n");
+        if(!silent)  write("ä¸èƒ½å¤åˆ¶: " + from + " æ˜¯ä¸€ä¸ªç›®å½•ã€‚\n");
         return 1; }
  
         rmdir( from[0..strlen(from)-2] );
 
         if(!silent)
-        write("¸´ÖÆÄ¿Â¼½á¹¹: " + from + " --> " + to + "\n");
+        write("å¤åˆ¶ç›®å½•ç»“æ„: " + from + " --> " + to + "\n");
         return 1; }
 
    //  If to file already exists and the iflag is set ... block copy
  
    if(iflag && file_exists(to)) {
-   if(!silent) write("Ä¿±êÎÄ¼ş: " + to + " ÒÑ¾­´æÔÚ¡£\n");
+   if(!silent) write("ç›®æ ‡æ–‡ä»¶: " + to + " å·²ç»å­˜åœ¨ã€‚\n");
    return 1; }
  
    //  Attempt to copy the file to new location
     if (cp(from,to))
         if(!silent)  write("" + from + " ---> " + to + "...ok.\n");
     else
-        if(!silent)  write("" + from + " ---> " + to + "Ê§°Ü£¡\n");
+        if(!silent)  write("" + from + " ---> " + to + "å¤±è´¥ï¼\n");
         
 	return 1; 
 }
  
 
-//  ·µ»ØÎÄ¼şËùÔÚµÄÄ¿Â¼
+//  è¿”å›æ–‡ä»¶æ‰€åœ¨çš„ç›®å½•
 
 protected string get_path(string str)
 {
@@ -244,17 +244,17 @@ protected string get_file(string str) {
 int help(object me)
 {
   write(@HELP
-Ö¸Áî¸ñÊ½: cp [-rsfi] <Ô´ÎÄ¼ş> <Ä¿±êÎÄ¼ş>
+æŒ‡ä»¤æ ¼å¼: cp [-rsfi] <æºæ–‡ä»¶> <ç›®æ ‡æ–‡ä»¶>
  
-    ´ËÖ¸Áî¿ÉÒÔ¸´ÖÆÎÄ¼ş¡£
+    æ­¤æŒ‡ä»¤å¯ä»¥å¤åˆ¶æ–‡ä»¶ã€‚
     
     
-    Õâ¸öÖ¸ÁîÔÊĞíÊ¹ÓÃÍ¨Åä·û*ºÍ?¸´ÖÆ¸ü¶àµÄÎÄ¼ş£¬¿ÉÒÔÊ¹ÓÃÒÔÏÂ²ÎÊı£º
+    è¿™ä¸ªæŒ‡ä»¤å…è®¸ä½¿ç”¨é€šé…ç¬¦*å’Œ?å¤åˆ¶æ›´å¤šçš„æ–‡ä»¶ï¼Œå¯ä»¥ä½¿ç”¨ä»¥ä¸‹å‚æ•°ï¼š
     
-    -r : ¸´ÖÆ°üÀ¨×ÓÄ¿Â¼µÄÎÄ¼ş¡£²¢ÒÔ¸²¸ÇµÄĞÎÊ½¸ÄĞ´ÒÑ¾­´æÔÚµÄÄ¿±êÎÄ¼ş¡£
-    -i : ±ÜÃâÊ¹ÓÃ¸²¸Ç·½Ê½¸ÄĞ´Ä¿±êÎÄ¼ş¡£
-    -f : Ç¿ÖÆÊ¹ÓÃ¸²¸Ç·½Ê½¸ÄĞ´ÒÑ¾­´æÔÚµÄÎÄ¼ş¡£
-    -s : Ê¹ÓÃ¼Å¾²·½Ê½¸´ÖÆÎÄ¼ş¡£
+    -r : å¤åˆ¶åŒ…æ‹¬å­ç›®å½•çš„æ–‡ä»¶ã€‚å¹¶ä»¥è¦†ç›–çš„å½¢å¼æ”¹å†™å·²ç»å­˜åœ¨çš„ç›®æ ‡æ–‡ä»¶ã€‚
+    -i : é¿å…ä½¿ç”¨è¦†ç›–æ–¹å¼æ”¹å†™ç›®æ ‡æ–‡ä»¶ã€‚
+    -f : å¼ºåˆ¶ä½¿ç”¨è¦†ç›–æ–¹å¼æ”¹å†™å·²ç»å­˜åœ¨çš„æ–‡ä»¶ã€‚
+    -s : ä½¿ç”¨å¯‚é™æ–¹å¼å¤åˆ¶æ–‡ä»¶ã€‚
     
 
 HELP

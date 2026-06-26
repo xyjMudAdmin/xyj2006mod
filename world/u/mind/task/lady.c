@@ -4,11 +4,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("Ã·Ô§Ñì", ({"mei yuanyan", "mei"}));
-  set("title", "»¤¹¬Å®Ê¹");
-  set("gender", "Å®ÐÔ");
+  set_name("æ¢…é¸³é¸¯", ({"mei yuanyan", "mei"}));
+  set("title", "æŠ¤å®«å¥³ä½¿");
+  set("gender", "å¥³æ€§");
   set("age", 42);
-  set("long", "Ò»Î»¿´»¤Î÷Áº¹¬µîµÄÅ®Ê¹³¼¡£\n");
+  set("long", "ä¸€ä½çœ‹æŠ¤è¥¿æ¢å®«æ®¿çš„å¥³ä½¿è‡£ã€‚\n");
   set("combat_exp", 30000);
   set_skill("snowsword", 40);
   set_skill("sword", 40);
@@ -38,10 +38,10 @@ int accept_object(object me, object ob)
         object lw;
         lw=new("/u/mind/lwbook.c");
         
- if((string)ob->query("name")=="¼ÞÒÂ" )
+ if((string)ob->query("name")=="å«è¡£" )
         {
          command("smile");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓÐÐÄÈË£¬ÎÒ¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œæˆ‘å°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
         lw->move(me);
         

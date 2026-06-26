@@ -6,29 +6,29 @@ void create()
 {
       
 
-        set_name(RED "¡ù"HIG"´ó»°Î÷ÓÎ¼ÍÄî±®"RED"¡ù" NOR, ({ "jinian bei","bei" }) );
+        set_name(RED "â€»"HIG"å¤§è¯è¥¿æ¸¸çºªå¿µç¢‘"RED"â€»" NOR, ({ "jinian bei","bei" }) );
         
-        set("unit", "±¾");
-        set("long", "ÕâÊÇÒ»¿éÓÃÀ´¼ÍÂ¼´ó»°Î÷ÓÎ³ÉÃûÈËÎïµÄÊ¯±®£¬°éËæ×Å·ÃÏÉÇóµÀµÄ
-·ç·çÓêÓê£¬ËêÔÂµÄÁ÷ÊÅ£¬Ê¯±®ÒÀ¾É¡£¶øÉÏµÄÃû×ÖÈ´»»ÁË
-Ò»´úÓÖÒ»´ú¡£Ê¯±®ÉÏ¿ÌÂ¼×Å£º
+        set("unit", "æœ¬");
+        set("long", "è¿™æ˜¯ä¸€å—ç”¨æ¥çºªå½•å¤§è¯è¥¿æ¸¸æˆåäººç‰©çš„çŸ³ç¢‘ï¼Œä¼´éšç€è®¿ä»™æ±‚é“çš„
+é£Žé£Žé›¨é›¨ï¼Œå²æœˆçš„æµé€ï¼ŒçŸ³ç¢‘ä¾æ—§ã€‚è€Œä¸Šçš„åå­—å´æ¢äº†
+ä¸€ä»£åˆä¸€ä»£ã€‚çŸ³ç¢‘ä¸Šåˆ»å½•ç€ï¼š
 
-             Ò»£º"CYN"´ó»°Î÷ÓÎÊ®´ó"YEL"¸»ºÀ"NOR"
-             ¶þ£º"CYN"´ó»°Î÷ÓÎÊ®´ó"YEL"½âÃÔ¸ßÊÖ"NOR"
-             Èý£º"CYN"´ó»°Î÷ÓÎÊ®´ó"HIR"P K ¿ñÄ§"NOR"
-             ËÄ£º"CYN"´ó»°Î÷ÓÎÊ®´ó"HIR"N K ¸ßÊÖ"NOR"
-             Îå£º"CYN"´ó»°Î÷ÓÎÊ®´ó"HIC"ÎäÑ§¸ßÊÖ"NOR"
-             Áù£º"CYN"´ó»°Î÷ÓÎÊ®´ó"RED"µÀÐÐ¸ßÊÖ"NOR"
-             Æß£º"CYN"´ó»°Î÷ÓÎÊ®´ó"HIR"ÄÚÁ¦¸ßÊÖ"NOR"
-             °Ë£º"CYN"´ó»°Î÷ÓÎ"HIM"Ê®´óÃÀÅ®"NOR"    
-             ¾Å£º"CYN"´ó»°Î÷ÓÎÊ®´ó"GRN"ÀÏÇ°±²"NOR"
-             Ê®£º"CYN"´ó»°Î÷ÓÎÊ®´ó"GRN"TASK¸ßÊÖ"NOR"  
+             ä¸€ï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"YEL"å¯Œè±ª"NOR"
+             äºŒï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"YEL"è§£è¿·é«˜æ‰‹"NOR"
+             ä¸‰ï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"HIR"P K ç‹‚é­”"NOR"
+             å››ï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"HIR"N K é«˜æ‰‹"NOR"
+             äº”ï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"HIC"æ­¦å­¦é«˜æ‰‹"NOR"
+             å…­ï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"RED"é“è¡Œé«˜æ‰‹"NOR"
+             ä¸ƒï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"HIR"å†…åŠ›é«˜æ‰‹"NOR"
+             å…«ï¼š"CYN"å¤§è¯è¥¿æ¸¸"HIM"åå¤§ç¾Žå¥³"NOR"    
+             ä¹ï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"GRN"è€å‰è¾ˆ"NOR"
+             åï¼š"CYN"å¤§è¯è¥¿æ¸¸åå¤§"GRN"TASKé«˜æ‰‹"NOR"  
              
              
              
              
                                            
-Äã¿ÉÒÔÓÃ(read ±êºÅ)À´·­¿´¼ÇÔØ¡£\n");       
+ä½ å¯ä»¥ç”¨(read æ ‡å·)æ¥ç¿»çœ‹è®°è½½ã€‚\n");       
         
         set("material","steel");
         set_weight(8888888);
@@ -44,19 +44,19 @@ int do_read(string arg)
 {
        string str;
 	if(!arg||arg=="") 
-	   return notify_fail("ÄãÒªÔÄ¶ÁÄÄÒ»ÏîÅÅÐÐ£¿\n");
+	   return notify_fail("ä½ è¦é˜…è¯»å“ªä¸€é¡¹æŽ’è¡Œï¼Ÿ\n");
 switch(arg)
 	{
-		case "Ò»": arg ="rich";break;
-		case "¶þ": arg = "quests";break;
-		case "Èý": arg = "pker";break;
-		case "ËÄ": arg = "nker";break;
-		case "Îå": arg = "exp";break;
-		case "Áù": arg = "dx";break;
-		case "Æß": arg = "force";break;
-		case "°Ë": arg = "per";break;
-		case "¾Å": arg = "age";break;
-		case "Ê®": arg = "task";break;		   
+		case "ä¸€": arg ="rich";break;
+		case "äºŒ": arg = "quests";break;
+		case "ä¸‰": arg = "pker";break;
+		case "å››": arg = "nker";break;
+		case "äº”": arg = "exp";break;
+		case "å…­": arg = "dx";break;
+		case "ä¸ƒ": arg = "force";break;
+		case "å…«": arg = "per";break;
+		case "ä¹": arg = "age";break;
+		case "å": arg = "task";break;		   
 		default : arg = "none";break;
 	}
 	str="/adm/daemons/toptend"->topten_query(arg);

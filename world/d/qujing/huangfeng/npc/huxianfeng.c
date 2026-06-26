@@ -4,12 +4,12 @@
 inherit NPC;
 void create()
 {
-	set_name("»¢ÏÈ·æ", ({"hu xianfeng", "hu", "xianfeng"}));
-	set("gender", "ÄÐÐÔ" );
+	set_name("è™Žå…ˆé”‹", ({"hu xianfeng", "hu", "xianfeng"}));
+	set("gender", "ç”·æ€§" );
 	set("age", 43);
 	set("per", 112);//no rongmao description.
 	set("str", 50);
-	set("long", "»Æ·ç´óÍõ²¿ÏÂµÄÇ°Â·ÏÈ·æ£¬ÊÇ»Æ·ç´óÍõ×îµÃÁ¦µÄÖúÊÖ¡£\nÎäÒÕ¸ßÇ¿£¬×öÊÂ¸É¾»ÀûÂä£¬ÓÖÉÆÓÚÅÄÂíÆ¨£¬\nËùÒÔÕâ»Æ·çÉ½ÉÏËûÊÇÒ»ÈËÖ®ÏÂÍòÈËÖ®ÉÏ¡£\n");
+	set("long", "é»„é£Žå¤§çŽ‹éƒ¨ä¸‹çš„å‰è·¯å…ˆé”‹ï¼Œæ˜¯é»„é£Žå¤§çŽ‹æœ€å¾—åŠ›çš„åŠ©æ‰‹ã€‚\næ­¦è‰ºé«˜å¼ºï¼Œåšäº‹å¹²å‡€åˆ©è½ï¼Œåˆå–„äºŽæ‹é©¬å±ï¼Œ\næ‰€ä»¥è¿™é»„é£Žå±±ä¸Šä»–æ˜¯ä¸€äººä¹‹ä¸‹ä¸‡äººä¹‹ä¸Šã€‚\n");
 	set("class", "yaomo");
 	set("combat_exp", 800000);
 	set("attitude", "peaceful");
@@ -50,7 +50,7 @@ void die()
   object where = environment(me);
   object ob = new ("/d/qujing/huangfeng/obj/hupi");
 
-  message_vision ("$N²Ò½ÐÉùÖÐ·­Éíµ¹µØ£¬ÇáÑÌ¹ý´¦£¬Ö»ÁôÏÂÒ»ÕÅÀÏ»¢Æ¤¡£\n",me);
+  message_vision ("$Næƒ¨å«å£°ä¸­ç¿»èº«å€’åœ°ï¼Œè½»çƒŸè¿‡å¤„ï¼Œåªç•™ä¸‹ä¸€å¼ è€è™Žçš®ã€‚\n",me);
   ob->move(where);
   destruct(me);
 }

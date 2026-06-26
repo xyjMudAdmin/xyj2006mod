@@ -1,6 +1,6 @@
 // suit.c
-// Î×Ê¦¹¤×÷·ş£¬ÓĞºÜ¶àÔ½È¨µÄµØ·½
-// ÈçÓÉ´Ë·ş¶ø·¢ÉúµÄÎÊÌâ±¾Õ¾¸Å²»¸ºÔğ¡£
+// å·«å¸ˆå·¥ä½œæœï¼Œæœ‰å¾ˆå¤šè¶Šæƒçš„åœ°æ–¹
+// å¦‚ç”±æ­¤æœè€Œå‘ç”Ÿçš„é—®é¢˜æœ¬ç«™æ¦‚ä¸è´Ÿè´£ã€‚
 
 #include <mudlib.h>
 #include <ansi.h>
@@ -22,25 +22,25 @@ int main(object me, string arg);
 void create()
 {
        seteuid(getuid());
-       set_name(HIW"Î×Ê¦¹¤×÷·ş"NOR,({"wizard suit","suit" }));
+       set_name(HIW"å·«å¸ˆå·¥ä½œæœ"NOR,({"wizard suit","suit" }));
        set("long",@LONG
-¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
-¡ù  Ãü  Áî  ¡ù    ÓÃ       ·¨   ¡ù    Ëµ        Ã÷    ¡ù
-¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
-¡ùbianxing  ¡ùbianxing <id>     ¡ù¸øÈË×ö±äĞÔÊÖÊõ      ¡ù
-¡ùxing      ¡ùxing <id>         ¡ùÈÃÄ³ÈËËÕĞÑ          ¡ù
-¡ùhun       ¡ùhun  <id>         ¡ùÈÃÄ³ÈËÔÎµ¹          ¡ù
-¡ùfeng      ¡ùfeng <id>         ¡ù·â¶³Ä³ÈË            ¡ù
-¡ùjiefeng   ¡ùjiefeng <id>      ¡ù½â·âÄ³ÈË            ¡ù
-¡ùage       ¡ùage <id> <s>      ¡ùĞŞ¸ÄÄêÁä            ¡ù
-¡ùlevel     ¡ùlevel <id>        ¡ù²é¿´ÈËÎïµÄÕ½¶·Á¦    ¡ù
-¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
+â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
+â€»  å‘½  ä»¤  â€»    ç”¨       æ³•   â€»    è¯´        æ˜    â€»
+â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
+â€»bianxing  â€»bianxing <id>     â€»ç»™äººåšå˜æ€§æ‰‹æœ¯      â€»
+â€»xing      â€»xing <id>         â€»è®©æŸäººè‹é†’          â€»
+â€»hun       â€»hun  <id>         â€»è®©æŸäººæ™•å€’          â€»
+â€»feng      â€»feng <id>         â€»å°å†»æŸäºº            â€»
+â€»jiefeng   â€»jiefeng <id>      â€»è§£å°æŸäºº            â€»
+â€»age       â€»age <id> <s>      â€»ä¿®æ”¹å¹´é¾„            â€»
+â€»level     â€»level <id>        â€»æŸ¥çœ‹äººç‰©çš„æˆ˜æ–—åŠ›    â€»
+â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
 LONG
        );
        if(clonep())
            set_default_object(__FILE__);
        else{
-           set("unit","¼ş");
+           set("unit","ä»¶");
            seteuid(geteuid());
            set("material", "cloth");
            set("armor_prop/armor", 10000);
@@ -49,7 +49,7 @@ LONG
            }
        setup();
 }
-// ÃüÁîÖ±´ı
+// å‘½ä»¤ç›´å¾…
 void init()
 {
        if( wizardp(environment()) ) {
@@ -65,52 +65,52 @@ void init()
 }
 
 
-// AGE ÄêÁä
+// AGE å¹´é¾„
 int age(string str)
 {
         object me,target;
         string name;
         int level;
         me=this_player();
-        if(!str) return notify_fail("age sb Ôö¼ÓµÄÄê¼Í.\n");
+        if(!str) return notify_fail("age sb å¢åŠ çš„å¹´çºª.\n");
         if(sscanf(str,"%s %d",name,level)==2)   {
         if(!(target=present(name,environment(me))))
-                return notify_fail("Ã»¶ùÃ»ÓĞÕâÃ´¸öÈË¡£\n");
+                return notify_fail("æ²¡å„¿æ²¡æœ‰è¿™ä¹ˆä¸ªäººã€‚\n");
         target->add("mud_age",86400*level);
         target->add("age",level);
-        write("ĞŞ¸Ä"+WHT+target->query("name")+NOR+"£¬Äê¼ÍÔö¼Ó"+HIR+(string)level+NOR+"Ëê¡£\n",this_object());
+        write("ä¿®æ”¹"+WHT+target->query("name")+NOR+"ï¼Œå¹´çºªå¢åŠ "+HIR+(string)level+NOR+"å²ã€‚\n",this_object());
         return 1;
         }
         else
-        return notify_fail("age sb. Ôö¼ÓµÄÄê¼Í¡£\n");
+        return notify_fail("age sb. å¢åŠ çš„å¹´çºªã€‚\n");
 }
 
-// °ÑÈË·â×¡
+// æŠŠäººå°ä½
 int fengplayer (string str)
 {
   object ob;
-  if(str=="kittt") return notify_fail("ÄãÊÇ²»ÊÇÏëËÀ°¡£¡\n");
+  if(str=="kittt") return notify_fail("ä½ æ˜¯ä¸æ˜¯æƒ³æ­»å•Šï¼\n");
   if (!str) return notify_fail("feng <id>\n");
        ob = LOGIN_D->find_body(str);
-  if (!ob) return notify_fail("ÓĞÕâ¸öÈËÂğ?\n");
-  tell_object(ob,"ÄãµÄÑÛ¾¦Í»È»Ò»Æ¬Ä£ºı£¬ºÃÏóÓĞÈËÃÉ×¡ÄãÁË...\n");
+  if (!ob) return notify_fail("æœ‰è¿™ä¸ªäººå—?\n");
+  tell_object(ob,"ä½ çš„çœ¼ç›çªç„¶ä¸€ç‰‡æ¨¡ç³Šï¼Œå¥½è±¡æœ‰äººè’™ä½ä½ äº†...\n");
   ob->set_temp("block_msg/all",1);
-  ob->disable_player(HIR "<Ê§È¥Öª¾õÖĞ>" NOR);      
+  ob->disable_player(HIR "<å¤±å»çŸ¥è§‰ä¸­>" NOR);      
   return 1;    
 }
-// °ÑÈË½â·â
+// æŠŠäººè§£å°
 int jiefengplayer (string str)
 {
   object ob;
   if (!str) return notify_fail("jiefeng <id>\n");
        ob = LOGIN_D->find_body(str);
-  if (!ob) return notify_fail("ÓĞÕâ¸öÈËÂğ?\n");   
+  if (!ob) return notify_fail("æœ‰è¿™ä¸ªäººå—?\n");   
   ob->set_temp("block_msg/all",0);
   ob->enable_player(); 
-  tell_object(ob,"ÓĞÈËºÜÄãËµµÀ£º¡°¹§Ï²·¢²Æ¡±£¬ÄãÖÕÓÚ¿ÉÒÔ...\n");
+  tell_object(ob,"æœ‰äººå¾ˆä½ è¯´é“ï¼šâ€œæ­å–œå‘è´¢â€ï¼Œä½ ç»ˆäºå¯ä»¥...\n");
   return 1;
 }
-//  XING Ê¹ÈËËÕĞÑ
+//  XING ä½¿äººè‹é†’
 int xing (string str)
 {
   object who;
@@ -118,48 +118,48 @@ int xing (string str)
   who = LOGIN_D->find_body(str);
   if (!who){ 
   if (!(who=present (lower_case(str), environment(this_player()))) )
-    return notify_fail ("Ã»ÓĞ"+str+"Ñ½£¿\n");}
+    return notify_fail ("æ²¡æœ‰"+str+"å‘€ï¼Ÿ\n");}
   who->remove_call_out("revive");
   who->revive();
   who->reincarnate();
   return 1;
 }
-// HUN Ê¹ÈË»èµ¹
+// HUN ä½¿äººæ˜å€’
 int hun (string str)
 {
   object who;
-  if (!str) return notify_fail ("Äã·èÁË£¬°Ñ×Ô¼ºÅªÔÎ£¡\n");
+  if (!str) return notify_fail ("ä½ ç–¯äº†ï¼ŒæŠŠè‡ªå·±å¼„æ™•ï¼\n");
   who = LOGIN_D->find_body(str);
   if (!who){ 
   if (!(who=present (lower_case(str), environment(this_player()))) )
-    return notify_fail ("Ã»ÓĞ"+str+"Ñ½£¿\n");}
+    return notify_fail ("æ²¡æœ‰"+str+"å‘€ï¼Ÿ\n");}
   who->remove_call_out("unconcious");
   who->unconcious();
   who->announce();
   return 1;
 }
-//  BX ±äĞÔÊÖÊõ
+//  BX å˜æ€§æ‰‹æœ¯
 int bx(string arg)
 {
   object bxid,me;
   me=this_player();
-  if(arg=="kittt") return notify_fail("ÄãÄÌÄÌµÄÏëËÀ°¡£¡\n");
+  if(arg=="kittt") return notify_fail("ä½ å¥¶å¥¶çš„æƒ³æ­»å•Šï¼\n");
   if (arg!=NULL_VALUE){
     bxid = LOGIN_D->find_body(arg);
-    if (!bxid) return notify_fail("ÔÚÍøÉÏºÃÏóÃ»Õâ¸öÈËÑ½£¡\n");
+    if (!bxid) return notify_fail("åœ¨ç½‘ä¸Šå¥½è±¡æ²¡è¿™ä¸ªäººå‘€ï¼\n");
     }
   if (arg) {
-    if(arg=="kittt") return notify_fail("ÄãÏëËÀ°¡£¡\n");
-    if(bxid->query("gender")=="Å®ĞÔ") bxid->set( "gender", "ÄĞĞÔ" );
-    else bxid->set( "gender", "Å®ĞÔ" );
-    message("shout", HIM "¡¾Ò¥ÑÔ¡¿Ä³ÈË£ºÌıËµ"+me->query("name")+"³É¹¦µÄ¶Ô" 
-    +bxid->query("name")+"½øĞĞÁËÒ»´Î±äĞÔÊÖÊõ¡£\n" NOR,users());
+    if(arg=="kittt") return notify_fail("ä½ æƒ³æ­»å•Šï¼\n");
+    if(bxid->query("gender")=="å¥³æ€§") bxid->set( "gender", "ç”·æ€§" );
+    else bxid->set( "gender", "å¥³æ€§" );
+    message("shout", HIM "ã€è°£è¨€ã€‘æŸäººï¼šå¬è¯´"+me->query("name")+"æˆåŠŸçš„å¯¹" 
+    +bxid->query("name")+"è¿›è¡Œäº†ä¸€æ¬¡å˜æ€§æ‰‹æœ¯ã€‚\n" NOR,users());
     bxid->save();
     return 1;
   }
 }
 
-// nicksĞŞ¸Ä
+// nicksä¿®æ”¹
 int nicks(string arg)
 {
         string dest;
@@ -169,36 +169,36 @@ int nicks(string arg)
         if(sscanf(arg,"-title %s,%s",dest,arg)==2)
         {
                 if(!wizardp(me))
-                        return notify_fail("Õâ¸ö¹¦ÄÜÖ»ÄÜÓÉÎ×Ê¦Ê¹ÓÃ¡£\n");
+                        return notify_fail("è¿™ä¸ªåŠŸèƒ½åªèƒ½ç”±å·«å¸ˆä½¿ç”¨ã€‚\n");
                 if(wiz_level(me)<wiz_level("(arch)")&&(dest!="me"&&dest!=me->query("id")))
-                        return notify_fail("ÄãµÄÈ¨ÏŞ²»¹»½øĞĞÕâ¸ö²Ù×÷¡£\n");
-                return wiz_set(dest,arg,"title",1)?1:notify_fail("ÃüÁîÊ§°Ü¡£\n");
+                        return notify_fail("ä½ çš„æƒé™ä¸å¤Ÿè¿›è¡Œè¿™ä¸ªæ“ä½œã€‚\n");
+                return wiz_set(dest,arg,"title",1)?1:notify_fail("å‘½ä»¤å¤±è´¥ã€‚\n");
         }
         if(sscanf(arg,"-name %s,%s",dest,arg)==2)
         {
                 if(!wizardp(me))
-                        return notify_fail("Õâ¸ö¹¦ÄÜÖ»ÄÜÓÉÎ×Ê¦Ê¹ÓÃ¡£\n");
+                        return notify_fail("è¿™ä¸ªåŠŸèƒ½åªèƒ½ç”±å·«å¸ˆä½¿ç”¨ã€‚\n");
                 if(wiz_level(me)<wiz_level("(arch)")&&(dest!="me"&&dest!=me->query("id")))
-                        return notify_fail("ÄãµÄÈ¨ÏŞ²»¹»½øĞĞÕâ¸ö²Ù×÷¡£\n");
-                return wiz_set(dest,arg,"title",1)?1:notify_fail("ÃüÁîÊ§°Ü¡£\n");
+                        return notify_fail("ä½ çš„æƒé™ä¸å¤Ÿè¿›è¡Œè¿™ä¸ªæ“ä½œã€‚\n");
+                return wiz_set(dest,arg,"title",1)?1:notify_fail("å‘½ä»¤å¤±è´¥ã€‚\n");
         }  
         if(sscanf(arg,"-id %s,%s",dest,arg)==2)
         {
                 if(wiz_level(me)<wiz_level("(arch)"))
-                        return notify_fail("Õâ¸ö²Ù×÷Ö»ÄÜÓÉÌìÉñÖ´ĞĞ¡£\n");
-                return wiz_set(dest,arg,"id",0)?1:notify_fail("ÃüÁîÊ§°Ü¡£\n");
+                        return notify_fail("è¿™ä¸ªæ“ä½œåªèƒ½ç”±å¤©ç¥æ‰§è¡Œã€‚\n");
+                return wiz_set(dest,arg,"id",0)?1:notify_fail("å‘½ä»¤å¤±è´¥ã€‚\n");
         }
         if(sscanf(arg,"-nick %*s")==1)
                 sscanf(arg,"-nick %s",arg);
         if(sscanf(arg,"%s,%s",dest,arg)==2)
         {
                 if(wiz_level(me)<wiz_level("(apprentice)"))
-                        return notify_fail("Õâ¸ö²Ù×÷Ö»ÄÜÓÉĞ¡Î×ÒÔÉÏ¼¶±ğµÄÎ×Ê¦Ö´ĞĞ¡£\n");
-                return wiz_set(dest,arg,"nickname",1)?1:notify_fail("ÃüÁîÊ§°Ü¡£\n");
+                        return notify_fail("è¿™ä¸ªæ“ä½œåªèƒ½ç”±å°å·«ä»¥ä¸Šçº§åˆ«çš„å·«å¸ˆæ‰§è¡Œã€‚\n");
+                return wiz_set(dest,arg,"nickname",1)?1:notify_fail("å‘½ä»¤å¤±è´¥ã€‚\n");
         }
         if( strlen(replace_color(arg,0)) > 70 )
-                return notify_fail("´ÂºÅÌ«³¤ÁË£¬ÇëÄãÏëÒ»¸ö¶ÌÒ»µãµÄ¡¢ÏìÁÁÒ»µãµÄ¡£\n");
-        return wiz_set("me",arg,"nickname",1)?1:notify_fail("ÃüÁîÊ§°Ü¡£\n");
+                return notify_fail("ç»°å·å¤ªé•¿äº†ï¼Œè¯·ä½ æƒ³ä¸€ä¸ªçŸ­ä¸€ç‚¹çš„ã€å“äº®ä¸€ç‚¹çš„ã€‚\n");
+        return wiz_set("me",arg,"nickname",1)?1:notify_fail("å‘½ä»¤å¤±è´¥ã€‚\n");
         write("Ok.\n");
         return 1;
 }
@@ -213,23 +213,23 @@ int wiz_set(string str1,string str2,string prop,int color_flag)
                         if(!objectp(ob=find_player(str1)))
                                 if(!objectp(ob=find_living(str1)))
                                 {
-                                        tell_object(me,"²»ÄÜ·¢ÏÖ²Ù×÷¶ÔÏó("+str1+")£¡\n");
+                                        tell_object(me,"ä¸èƒ½å‘ç°æ“ä½œå¯¹è±¡("+str1+")ï¼\n");
                                         return 0;
                                 }
         if(wiz_level(me)<wiz_level(ob))
         {
-                tell_object(me,"ÄãµÄÈ¨ÏŞ²»¹»£¡\n");
+                tell_object(me,"ä½ çš„æƒé™ä¸å¤Ÿï¼\n");
                 return 0;
         }
         if((prop=="title"&&wizardp(me))||prop=="nickname")
                 if(str2=="cancel")
                 {
                         ob->delete(prop);
-                        message_vision("$NµÄ"+prop+"±»Çå³ıÁË¡£\n",ob);
+                        message_vision("$Nçš„"+prop+"è¢«æ¸…é™¤äº†ã€‚\n",ob);
                         return 1;
                 }
         str2=replace_color(str2,color_flag);
-        message_vision("$NµÄ"+prop+"±»Éè¶¨Îª:"+str2+"\n",ob);
+        message_vision("$Nçš„"+prop+"è¢«è®¾å®šä¸º:"+str2+"\n",ob);
         ob->set(prop,str2);
         return 1;
 }

@@ -14,7 +14,7 @@ string gateway()
         
         str =str_h;
         str+="<p align=center><br><br>";
-        str+="<font color=#FF0000>Sorry£¬³ÌĞòÖÆ×÷ÖĞ£¬Ôİ²»¿ÉÓÃ!</font><br><br><br><br></p>";
+        str+="<font color=#FF0000>Sorryï¼Œç¨‹åºåˆ¶ä½œä¸­ï¼Œæš‚ä¸å¯ç”¨!</font><br><br><br><br></p>";
         str+=str_f;
         return str;
 }

@@ -3,8 +3,8 @@ inherit NPC;
 void create()
 {
 
-        set_name("ÊØÎÀ", ({ "guard" }) );
-        set("race", "ÈËÀà");
+        set_name("å®ˆå«", ({ "guard" }) );
+        set("race", "äººç±»");
         set("age", 3000);
         set("str", 20);
         set("cor", 30);
@@ -67,8 +67,8 @@ int do_cast(string arg)
 {
         object who = this_player();
         object me = this_object(); 
-	message_vision("$NÕÅ¿ª×ì£¬½á½á°É°ÉµØÄîÁË¼¸ÉùÖäÓï¡£\n", who);
-        message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who); 
+	message_vision("$Nå¼ å¼€å˜´ï¼Œç»“ç»“å§å§åœ°å¿µäº†å‡ å£°å’’è¯­ã€‚\n", who);
+        message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who); 
         return 1;
 }        
 
@@ -76,8 +76,8 @@ int do_exert(string arg)
 {               
         object who = this_player();
         object me = this_object();
-	message_vision("$N¹í¹íËîËîµØÒ»ÔËÆø¡£\n",who);
-        message_vision("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who); 
+	message_vision("$Né¬¼é¬¼ç¥Ÿç¥Ÿåœ°ä¸€è¿æ°”ã€‚\n",who);
+        message_vision("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who); 
         return 1;
 }
 
@@ -85,8 +85,8 @@ int do_perform(string arg)
 {
         object who = this_player();
         object me = this_object();
-	message_vision("$NÁ³É«²»´ó¶Ô£¬ºÃÏó¶¯ÁËÉ±»ú£¡\n", who);
-        message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who);  
+	message_vision("$Nè„¸è‰²ä¸å¤§å¯¹ï¼Œå¥½è±¡åŠ¨äº†æ€æœºï¼\n", who);
+        message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who);  
         return 1;
 } 
 
@@ -94,7 +94,7 @@ int do_ji(string arg)
 {
         object who = this_player();
         object me = this_object();
-	message_vision("$NÍµÍµ°ÑÊÖÉì½ø»³Àï£¬ÏëÓÃÊ²Ã´·¨±¦£¡\n", who);
-        message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·¡£\n", me, who);  
+	message_vision("$Nå·å·æŠŠæ‰‹ä¼¸è¿›æ€€é‡Œï¼Œæƒ³ç”¨ä»€ä¹ˆæ³•å®ï¼\n", who);
+        message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ã€‚\n", me, who);  
         return 1;
 }

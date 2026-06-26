@@ -5,17 +5,17 @@ inherit ROOM;
 
 void create()
 {
-	set("short", "º¦³æµçĞÅ¾Ö");
+	set("short", "å®³è™«ç”µä¿¡å±€");
 	set("long", @LONG
 
-    ÕâÀïÊÇº¦³æµçĞÅ¾Ö¡£(instructions)Ã
+    è¿™é‡Œæ˜¯å®³è™«ç”µä¿¡å±€ã€‚(instructions)ï¿½
 
 LONG
 	);
 	set("item_desc", ([ /* sizeof() == 1 */
   "instructions" : "
-    ÅÆ×ÓÉÏĞ´µÀ£º
-    ÇëÏò¶şÊ®°ËĞÇÆ°³æĞ¡½ãÑ¯ÎÊ¼ÄĞÅ»òÊÕĞÅµÄ³ÌĞò¡£
+    ç‰Œå­ä¸Šå†™é“ï¼š
+    è¯·å‘äºŒåå…«æ˜Ÿç“¢è™«å°å§è¯¢é—®å¯„ä¿¡æˆ–æ”¶ä¿¡çš„ç¨‹åºã€‚
 
 ",
 ]));
@@ -35,7 +35,7 @@ int valid_leave(object me, string dir)
 	object mbox;
 
 	if( mbox = me->query_temp("mbox_ob") ) {
-		tell_object(me, "Äã½«ĞÅÏä½»»Ø¸ø¶şÊ®°ËĞÇÆ°³æĞ¡½ã¡£\n");
+		tell_object(me, "ä½ å°†ä¿¡ç®±äº¤å›ç»™äºŒåå…«æ˜Ÿç“¢è™«å°å§ã€‚\n");
 		destruct(mbox);
 	}
 	return 1;

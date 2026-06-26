@@ -5,20 +5,20 @@ inherit WRISTS;
 
 void create()
 {
-  set_name("öÌ½ğÍóÁ´", ({ "liujin wanlian", "wanlian", "wrists" }));
+  set_name("éé‡‘è…•é“¾", ({ "liujin wanlian", "wanlian", "wrists" }));
   set("weight", 200);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Èç¹ûÄãÕÒµ½ÏÂÃæ£¶Ñù¶«Î÷£º
-    1¡¢ÈíÏãĞ¬
-    2¡¢ÏãÄÒ
-    3¡¢»¨È¹×Ó
-    4¡¢·ï¹Ú
-    5¡¢ÓñÅå
-    6¡¢×êÊ¯½äÖ¸
-È»ºó¾Í¿ÉÒÔÎªÅ®¶ù¹úÃ·Ô§Ñì¶¨ÖÆ(dingzhi)Ò»Ì×¼ŞÒÂ¡£\n");
-    set("unit", "¸ö");
+    set("long", "å¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼–æ ·ä¸œè¥¿ï¼š
+    1ã€è½¯é¦™é‹
+    2ã€é¦™å›Š
+    3ã€èŠ±è£™å­
+    4ã€å‡¤å† 
+    5ã€ç‰ä½©
+    6ã€é’»çŸ³æˆ’æŒ‡
+ç„¶åå°±å¯ä»¥ä¸ºå¥³å„¿å›½æ¢…é¸³é¸¯å®šåˆ¶(dingzhi)ä¸€å¥—å«è¡£ã€‚\n");
+    set("unit", "ä¸ª");
     set("value", 5000);
     set("material", "gold");
     set("armor_prop/armor", 1);
@@ -42,12 +42,12 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == HIR"ÏãÄÒ"NOR) {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == RED"ÈíÏãĞ¬"NOR) {jiding = 1; jiding1 = inv[i];}
-                        if(inv[i]->query("name") == "»¨È¹×Ó") {dusi = 1; dusi1 = inv[i];}
-                        if(inv[i]->query("name") == "·ï¹Ú") {zhugan = 1;  zhugan1 = inv[i];}
-                        if(inv[i]->query("name") == "ÓñÅå") {dongsun = 1; dongsun1 = inv[i];}
-                        if(inv[i]->query("name") == "×êÊ¯½äÖ¸") {shucai = 1; shucai1 = inv[i];}
+                        if(inv[i]->query("name") == HIR"é¦™å›Š"NOR) {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == RED"è½¯é¦™é‹"NOR) {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "èŠ±è£™å­") {dusi = 1; dusi1 = inv[i];}
+                        if(inv[i]->query("name") == "å‡¤å† ") {zhugan = 1;  zhugan1 = inv[i];}
+                        if(inv[i]->query("name") == "ç‰ä½©") {dongsun = 1; dongsun1 = inv[i];}
+                        if(inv[i]->query("name") == "é’»çŸ³æˆ’æŒ‡") {shucai = 1; shucai1 = inv[i];}
                         
                         
                         
@@ -63,13 +63,13 @@ if( geng && jiding && dusi && zhugan && dongsun && shucai)
         
         jiayi = new("/d/city/obj/jiayi");
         jiayi->move(me);
-message_vision("$NÓĞ°åÓĞÑÛµØ°ÑÒÂ¡¢È¹¡¢ÊÎÎïµÈÕûÀí³öÒ»Ì×¼ŞÒÂ£¡\n",this_player());
+message_vision("$Næœ‰æ¿æœ‰çœ¼åœ°æŠŠè¡£ã€è£™ã€é¥°ç‰©ç­‰æ•´ç†å‡ºä¸€å¥—å«è¡£ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$NÎÅÁËÎÅÕâĞ©Å®¶ù¼Ò¶«Î÷£¬¾õµÃºÃÏã¡£\n",this_player());
+message_vision("$Né—»äº†é—»è¿™äº›å¥³å„¿å®¶ä¸œè¥¿ï¼Œè§‰å¾—å¥½é¦™ã€‚\n",this_player());
 
 return 1;
 }

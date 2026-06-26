@@ -1,5 +1,5 @@
 // vote command..
-// Rewritten by Sunyc@Kync xajh.7758.com 5555 2001Äê8ÔÂ30ÈÕ
+// Rewritten by Sunyc@Kync xajh.7758.com 5555 2001å¹´8æœˆ30æ—¥
 // All Copyrights.
 
 #include <ansi.h>
@@ -9,25 +9,25 @@
 inherit F_SAVE;
 inherit F_CLEAN_UP;
 
-/*È¡µÃ±êÌâ*/
+/*å–å¾—æ ‡é¢˜*/
 int get_subject(string arg);
-/*È¡µÃÑ¡ÏîÊıÄ¿*/
+/*å–å¾—é€‰é¡¹æ•°ç›®*/
 int get_choice_number(string arg);
-/*È¡µÃÑ¡ÏîÄÚÈİ*/
+/*å–å¾—é€‰é¡¹å†…å®¹*/
 int get_choice(string return_choice);
-/*°ïÖú*/
+/*å¸®åŠ©*/
 int help(object me);
-/*Í¶Æ±*/
+/*æŠ•ç¥¨*/
 int do_vote(int i,string arg);
-/*É¾³ı¶¯Òé*/
+/*åˆ é™¤åŠ¨è®®*/
 int do_del_vote(int i);
-/*ÒÔÏÂÊÇ³£ÓÃ±äÁ¿*/
+/*ä»¥ä¸‹æ˜¯å¸¸ç”¨å˜é‡*/
 int number,number1;
 string subject,return_choice;
 mapping choice=([]);
 object ob=this_object();
 string *letters=({"!","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"});
-/*Êı¾İ°å*/
+/*æ•°æ®æ¿*/
 object data=load_object("/d/wiz/obj/vote_ban");
 
 void create() { seteuid(getuid()); }
@@ -40,39 +40,39 @@ int main(object me, string arg)
     if (sscanf(arg,"%d %s",i,choice)==2)
     {
 	if (((int)me->query("combat_exp")<300000) && !wizardp(me))
-	    return notify_fail("ÄãµÄÌõ¼ş»¹²»¹»²ÎÓë¶¯ÒéÍ¶Æ±¡£\n");
-	if(wizardp(me)) return notify_fail("Î×Ê¦½ûÖ¹²ÎÓëÍ¶Æ±¡£\n");
-	if(i<=0) return notify_fail("¹ÊÒâµ·ÂÒÊÇÒªÊÜ³Í·£µÄ¡£\n");
-	if (!data->query_data()) return notify_fail("¸ù±¾Ã»ÓĞÒ»¸ö¶¯Òé£¬Í¶Ê²Ã´Æ±°¡£¡\n");
-	if (i>sizeof(data->query_data())) return notify_fail("ÓĞÕâ¸öºÅÂëÂï£¿\n");
-	if (!data->query_data()[i-1]["choice"][choice]) return notify_fail("ÓĞÕâ¸öÑ¡ÏîÂï£¿\n");
+	    return notify_fail("ä½ çš„æ¡ä»¶è¿˜ä¸å¤Ÿå‚ä¸åŠ¨è®®æŠ•ç¥¨ã€‚\n");
+	if(wizardp(me)) return notify_fail("å·«å¸ˆç¦æ­¢å‚ä¸æŠ•ç¥¨ã€‚\n");
+	if(i<=0) return notify_fail("æ•…æ„æ£ä¹±æ˜¯è¦å—æƒ©ç½šçš„ã€‚\n");
+	if (!data->query_data()) return notify_fail("æ ¹æœ¬æ²¡æœ‰ä¸€ä¸ªåŠ¨è®®ï¼ŒæŠ•ä»€ä¹ˆç¥¨å•Šï¼\n");
+	if (i>sizeof(data->query_data())) return notify_fail("æœ‰è¿™ä¸ªå·ç å˜›ï¼Ÿ\n");
+	if (!data->query_data()[i-1]["choice"][choice]) return notify_fail("æœ‰è¿™ä¸ªé€‰é¡¹å˜›ï¼Ÿ\n");
 	if (member_array(me->query("id"),data->query_choice()[i-1]["id"])!=-1)
-	    return notify_fail("ÄãÒÑ¾­Í¶¹ıÆ±ÁË¡£\n");
+	    return notify_fail("ä½ å·²ç»æŠ•è¿‡ç¥¨äº†ã€‚\n");
 	do_vote(i,choice);
 	return 1;
     }
     else    if(sscanf(arg,"%d",num)==1)
     {
-	if(!data->query_data()) return notify_fail("Ä¿Ç°Ã»ÓĞÈÎºÎ¶¯Òé¡£\n");
-	if(num>sizeof(data->query_data())) return notify_fail("Ã»ÓĞÕâ¸ö±àºÅ¡£\n");
+	if(!data->query_data()) return notify_fail("ç›®å‰æ²¡æœ‰ä»»ä½•åŠ¨è®®ã€‚\n");
+	if(num>sizeof(data->query_data())) return notify_fail("æ²¡æœ‰è¿™ä¸ªç¼–å·ã€‚\n");
 	data->do_list(num-1);
 	return 1;
     }
     else    if(arg=="list") {
-	if(!data->query_data()) return notify_fail("Ä¿Ç°Ã»ÓĞÈÎºÎ¶¯Òé¡£\n");
+	if(!data->query_data()) return notify_fail("ç›®å‰æ²¡æœ‰ä»»ä½•åŠ¨è®®ã€‚\n");
 	data->do_list(-1);
 	return 1;
     }
     else    if(arg=="add" && wizardp(me)) {
-	if(sizeof(data->query_data())>5) return notify_fail("Ä¿Ç°¶¯ÒéÊıÄ¿¹ı¶à£¬»¹ÊÇµÈµÈ°É¡£\n");
-	write("ÇåÉè¶¨Ò»¸ö±êÌâ£º");
+	if(sizeof(data->query_data())>5) return notify_fail("ç›®å‰åŠ¨è®®æ•°ç›®è¿‡å¤šï¼Œè¿˜æ˜¯ç­‰ç­‰å§ã€‚\n");
+	write("æ¸…è®¾å®šä¸€ä¸ªæ ‡é¢˜ï¼š");
 	input_to("get_subject");
 	return 1;
     }
     else   if(sscanf(arg,"del %d",num)==1)
     {
-	if((mapping)data->query_data()==([])) return notify_fail("Ä¿Ç°Ã»ÓĞÈÎºÎ¶¯Òé¡£\n");
-	if(num>sizeof(data->query_data())) return notify_fail("Ã»ÓĞÕâ¸ö±àºÅ¡£\n");
+	if((mapping)data->query_data()==([])) return notify_fail("ç›®å‰æ²¡æœ‰ä»»ä½•åŠ¨è®®ã€‚\n");
+	if(num>sizeof(data->query_data())) return notify_fail("æ²¡æœ‰è¿™ä¸ªç¼–å·ã€‚\n");
 	data->del(num-1);
 	return 1;
     }
@@ -85,11 +85,11 @@ int get_subject(string arg)
     if(arg!="") 
     {
 	subject=arg;
-	write("ÇåÉè¶¨Ñ¡Ïî¸öÊı£º");
+	write("æ¸…è®¾å®šé€‰é¡¹ä¸ªæ•°ï¼š");
 	input_to("get_choice_number",0);
 	return 1;
     }
-    write("ÇëÉè¶¨Ò»¸öÌâÄ¿£º");
+    write("è¯·è®¾å®šä¸€ä¸ªé¢˜ç›®ï¼š");
     input_to("get_subject");
     return 1;
 }
@@ -106,12 +106,12 @@ void choice(int i)
     if(i>number) 
     {	
 	data->add_vote(me->short(1),ctime(time()),subject,choice);
-	message("channel:chat",HIG+"¡¾±í¾ö¡¿"+this_player()->name(1)+"Ïò"+MUD_NAME+"Ìá½»ÁËÒ»·İ¶¯Òé¡£\n"NOR,users());
+	message("channel:chat",HIG+"ã€è¡¨å†³ã€‘"+this_player()->name(1)+"å‘"+MUD_NAME+"æäº¤äº†ä¸€ä»½åŠ¨è®®ã€‚\n"NOR,users());
 	number1=0;
 	number=0;
 	return;
     }
-    write("ÇëÄúÊäÈëµÚ"+i+"¸öÑ¡ÏîµÄ½éÉÜ£º");
+    write("è¯·æ‚¨è¾“å…¥ç¬¬"+i+"ä¸ªé€‰é¡¹çš„ä»‹ç»ï¼š");
     input_to("get_choice");
     return;
 }
@@ -119,7 +119,7 @@ int get_choice_number(string arg)
 {
     if(!arg || sscanf(arg,"%d",number)!=1)
     {    
-	write("ÇëÄúÉè¶¨Ñ¡ÏîµÄ¸öÊı£º");
+	write("è¯·æ‚¨è®¾å®šé€‰é¡¹çš„ä¸ªæ•°ï¼š");
 	input_to("get_choice_number");
 	return 1;
     }
@@ -130,7 +130,7 @@ int get_choice(string arg)
 {
     if(arg=="")
     {
-	write("ÇëÄú´ÓĞÂÊäÈëÑ¡Ïî½éÉÜ£º");
+	write("è¯·æ‚¨ä»æ–°è¾“å…¥é€‰é¡¹ä»‹ç»ï¼š");
 	input_to("get_choice");
 	return 1;
     }
@@ -141,23 +141,23 @@ int get_choice(string arg)
 int do_vote(int j,string arg)
 {
     object me=this_player();
-    message("channel:chat",HIG+"¡¾±í¾ö¡¿"+this_player()->name(1)+"Ïò"+MUD_NAME+"µÚ"+j+"ºÅ¶¯ÒéÌá½»ÁËÒ»Æ±¡£\n"NOR,users());
+    message("channel:chat",HIG+"ã€è¡¨å†³ã€‘"+this_player()->name(1)+"å‘"+MUD_NAME+"ç¬¬"+j+"å·åŠ¨è®®æäº¤äº†ä¸€ç¥¨ã€‚\n"NOR,users());
     data->add_vote_piao(j,arg,me->query("id"));
     return 1;
 }
 int help(object me)
 {
     write(@HELP
-Ö¸Áî¸ñÊ½ : 
-×îĞÂµÄvote1ÏµÍ³Ö§³ÖÒÔÏÂÃüÁî£º
-Íæ¼Ò£º
-vote1 list   			    ²ì¿´µ±Ç°µÄ¶¯ÒéÁĞ±í
-vote1 <¶¯Òé±àºÅ> <Ñ¡Ïî>              ÏòÒ»Ìõ¶¯ÒéÍ¶Æ±
-vote1 <¶¯Òé±àºÅ>                    ²ì¿´¶¯ÒéµÄ¾ßÌåÇé¿ö
+æŒ‡ä»¤æ ¼å¼ : 
+æœ€æ–°çš„vote1ç³»ç»Ÿæ”¯æŒä»¥ä¸‹å‘½ä»¤ï¼š
+ç©å®¶ï¼š
+vote1 list   			    å¯Ÿçœ‹å½“å‰çš„åŠ¨è®®åˆ—è¡¨
+vote1 <åŠ¨è®®ç¼–å·> <é€‰é¡¹>              å‘ä¸€æ¡åŠ¨è®®æŠ•ç¥¨
+vote1 <åŠ¨è®®ç¼–å·>                    å¯Ÿçœ‹åŠ¨è®®çš„å…·ä½“æƒ…å†µ
 
-Î×Ê¦£º
-vote1 add   			    Ôö¼ÓÒ»Ìõ¶¯Òé
-vote1 del <¶¯Òé±àºÅ>                 É¾³ıÒ»Ìõ¶¯Òé
+å·«å¸ˆï¼š
+vote1 add   			    å¢åŠ ä¸€æ¡åŠ¨è®®
+vote1 del <åŠ¨è®®ç¼–å·>                 åˆ é™¤ä¸€æ¡åŠ¨è®®
 HELP);
     return 1;
 }

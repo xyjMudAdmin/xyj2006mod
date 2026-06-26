@@ -1,4 +1,4 @@
-// ºÍÆ½È¨ÕÈ
+// å’Œå¹³æƒæ–
 // by canoe
 
 #include <ansi.h>
@@ -6,13 +6,13 @@ inherit ITEM;
 
 void create()
 {
-        set_name(HIY"ºÍÆ½È¨ÕÈ" NOR, ({"staff" }) );
+        set_name(HIY"å’Œå¹³æƒæ–" NOR, ({"staff" }) );
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ù");
-              set("long","ÊÀ½çºÍÆ½ÍòËê£¡£¡\n");
+                set("unit", "æ ¹");
+              set("long","ä¸–ç•Œå’Œå¹³ä¸‡å²ï¼ï¼\n");
                 set("value", 0);
         }
         setup();
@@ -37,16 +37,16 @@ int do_use(string arg)
                 //return notify_fail("it's so irony, you are fighting ya!!\n");
 
         ob = all_inventory(environment(me));
- message_vision(HIY "$N¿ÈËÔÒ»Éù£¬ÍşÑÏµØ¾ÙÆğÁËºÍÆ½È¨ÕÈ£¬È¨ÕÈ·¢³öÈáºÍµÄÏé¹â£¡\n" NOR,me);
+ message_vision(HIY "$Nå’³å—½ä¸€å£°ï¼Œå¨ä¸¥åœ°ä¸¾èµ·äº†å’Œå¹³æƒæ–ï¼Œæƒæ–å‘å‡ºæŸ”å’Œçš„ç¥¥å…‰ï¼\n" NOR,me);
 
         ob = all_inventory(environment(me));
         for(i=0; i<sizeof(ob); i++) {
                 if( !living(ob[i]) || !ob[i]->is_fighting() ) continue;
-       message_vision(CYN "ÔÚÈ¨ÕÈµÄÏé¹âÏÂ£¬$NÂúÁ³À¢¾ÎµØÍ£Ö¹ÁËÕ½¶·¡£\n"NOR ,ob[i]);
+       message_vision(CYN "åœ¨æƒæ–çš„ç¥¥å…‰ä¸‹ï¼Œ$Næ»¡è„¸æ„§ç–šåœ°åœæ­¢äº†æˆ˜æ–—ã€‚\n"NOR ,ob[i]);
              ob[i]->remove_all_killer();
                 add("num",1);
         }
-                if(!query("num")) write("Ã»¶¼Ã»ÓĞÈË´ò¼Ü£¬Äã·¢Ê²÷á·è£¿\n");
+                if(!query("num")) write("æ²¡éƒ½æ²¡æœ‰äººæ‰“æ¶ï¼Œä½ å‘ä»€éº½ç–¯ï¼Ÿ\n");
                         else delete("num");
                 return 1;
 }

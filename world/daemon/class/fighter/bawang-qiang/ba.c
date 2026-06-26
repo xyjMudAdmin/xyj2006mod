@@ -21,24 +21,24 @@ int perform(object me, object target)
         if( me->query_temp("bawang") )  {remove_effect(me);return 1;}
         
         if( time()-(int)me->query_temp("bawang_end") < 10 )
-                   return notify_fail("ÄãÏÖÔÚÕæÆø²»´¿¡£\n");
+                   return notify_fail("ä½ çŽ°åœ¨çœŸæ°”ä¸çº¯ã€‚\n");
                    
-        if (skill_force < 60) return notify_fail("ÄãµÄÀäÈªÉñ¹¦ÐÞÎª²»¹»£¬ÔËÐÐ²»ÁË°Ô×Ö¾÷¡£\n");
+        if (skill_force < 60) return notify_fail("ä½ çš„å†·æ³‰ç¥žåŠŸä¿®ä¸ºä¸å¤Ÿï¼Œè¿è¡Œä¸äº†éœ¸å­—è¯€ã€‚\n");
         
         if (me->query_skill_mapped("force")!="lengquan-force")
-            return notify_fail("°Ô×Ö¾÷±ØÐëÅäºÏÀäÈªÉñ¹¦²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("éœ¸å­—è¯€å¿…é¡»é…åˆå†·æ³‰ç¥žåŠŸæ‰èƒ½ä½¿ç”¨ã€‚\n");
                 
         if((int)me->query_skill("bawang-qiang", 1) < 120)
-                return notify_fail("ÄãµÄ°ÔÍõÇ¹·¨¼¶±ð»¹²»¹»£¬ÔËÐÐ²»ÁË°Ô×Ö¾÷¡£\n");
+                return notify_fail("ä½ çš„éœ¸çŽ‹æžªæ³•çº§åˆ«è¿˜ä¸å¤Ÿï¼Œè¿è¡Œä¸äº†éœ¸å­—è¯€ã€‚\n");
 
                       
             if( (int)me->query("force") < 150 )      
-            return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+            return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
         
 		        
         me->add("force", -skill_force);
        
-        message_vision(HIR"$NÁ¦¹áË«±Û£¬ÔËÐÐÆðÀäÈªÉñ¹¦£¬ÊÖÖÐ"+weapon->name()+HIR"·¢³öÒ»ÕóÁúÒ÷£¡\n" NOR, me);
+        message_vision(HIR"$NåŠ›è´¯åŒè‡‚ï¼Œè¿è¡Œèµ·å†·æ³‰ç¥žåŠŸï¼Œæ‰‹ä¸­"+weapon->name()+HIR"å‘å‡ºä¸€é˜µé¾™åŸï¼\n" NOR, me);
         me->add_temp("apply/damage",attack_amount);  
 	me->add_temp("apply/spear",attack_amount);
 	me->add_temp("apply/courage",30);
@@ -81,7 +81,7 @@ void remove_effect(object me)
         remove_call_out("check");
         remove_call_out("remove_effect");
         me->delete_temp("bawang");
-        tell_object(me, "Äã½«ÀäÈªÉñ¹¦ÊÕ»Øµ¤Ìï¡£\n");
+        tell_object(me, "ä½ å°†å†·æ³‰ç¥žåŠŸæ”¶å›žä¸¹ç”°ã€‚\n");
         me->set_temp("bawang_end",time());
         me->set_temp("perform_end",time()+2);
 }

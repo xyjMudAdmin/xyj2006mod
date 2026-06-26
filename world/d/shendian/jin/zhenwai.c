@@ -3,10 +3,10 @@
 inherit ROOM;
 void create ()
 {
-set ("short", HIY"╫ёуСмБ"NOR);
+set ("short", HIY"Е┴▒И≤╣Е╓√"NOR);
 set ("long", @LONG
 
-╣ьиоспй╡ц╢╤╚нВиаиа╥╒╧Бё╛т╜ю╢йгр╩вП╫П╥П║ё
+Е°╟Д╦┼Ф°┴Д╩─Д╧┬Д╦°Х╔©И≈╙И≈╙Е▐▒Е┘┴О╪▄Е▌÷Ф²╔Ф≤╞Д╦─Е╟┼И┤▒Д╫⌡Ц─┌
 
 LONG);
   set("exits", ([ /* sizeof() == 1 */

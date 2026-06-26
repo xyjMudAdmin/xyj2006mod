@@ -20,28 +20,28 @@ int perform(object me)
         snowsword_skill= me->query_skill("snowsword",1);
                        
                                
-        if( skill < 100 )  return notify_fail("ÄãµÄÔ²ÔÂÐÄ·¨ÐÞÎª²»¹»¡£\n");
-        if( sword_skill < 80 )  return notify_fail("ÄãµÄ»ù±¾½£·¨Î´¹»´¿Êì¡£\n");
-        if( snowsword_skill < 120 )  return notify_fail("ÄãµÄ·ç»ØÑ©Îè½£·¨Î´¹»´¿Êì¡£\n");
+        if( skill < 100 )  return notify_fail("ä½ çš„åœ†æœˆå¿ƒæ³•ä¿®ä¸ºä¸å¤Ÿã€‚\n");
+        if( sword_skill < 80 )  return notify_fail("ä½ çš„åŸºæœ¬å‰‘æ³•æœªå¤Ÿçº¯ç†Ÿã€‚\n");
+        if( snowsword_skill < 120 )  return notify_fail("ä½ çš„é£Žå›žé›ªèˆžå‰‘æ³•æœªå¤Ÿçº¯ç†Ÿã€‚\n");
         
         if( me->query_temp("huifeng") ) 
           {remove_effect(me);return 1;}
           
         if (me->query_skill_mapped("force")!="moonforce")
-            return notify_fail("¡¸»Ø·ç¡¹±ØÐëÅäºÏÔ²ÔÂÐÄ·¨²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œå›žé£Žã€å¿…é¡»é…åˆåœ†æœˆå¿ƒæ³•æ‰èƒ½ä½¿ç”¨ã€‚\n");
         
-//        if(me->query("family/family_name") != "ÔÂ¹¬")
-//               return notify_fail("[»Ø·ç]ÊÇÔÂ¹¬²»´«Ö®ÃÜ£¡\n");     
+//        if(me->query("family/family_name") != "æœˆå®«")
+//               return notify_fail("[å›žé£Ž]æ˜¯æœˆå®«ä¸ä¼ ä¹‹å¯†ï¼\n");     
         
         if( time()-(int)me->query_temp("huifeng_end") < 10 )
-                return notify_fail("ÄãÏÖÔÚÕæÆø²»´¿£¡\n");       
+                return notify_fail("ä½ çŽ°åœ¨çœŸæ°”ä¸çº¯ï¼\n");       
                
         
         if( (int)me->query("force") < skill )     
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
  
         me->add("force", -skill);
-        message_vision(HIG "$N°ÑÔ²ÔÂÐÄ·¨ÔÚÌåÄÚÔËÐÐÒ»ÖÜ£¬Ö»¾õµÃÈ«ÉíÇáÆ®Æ®µÄ£¬ËÆºõ¿ÉÒÔËæ·çÆ®Æð£¡\n" NOR, me);
+        message_vision(HIG "$NæŠŠåœ†æœˆå¿ƒæ³•åœ¨ä½“å†…è¿è¡Œä¸€å‘¨ï¼Œåªè§‰å¾—å…¨èº«è½»é£˜é£˜çš„ï¼Œä¼¼ä¹Žå¯ä»¥éšé£Žé£˜èµ·ï¼\n" NOR, me);
         me->set_temp("huifeng", 1);
         me->set_temp("huifeng_time",skill);
         me->add_temp("apply/dodge",skill/6);
@@ -83,7 +83,7 @@ void remove_effect(object me)
         me->add_temp("apply/dodge",-skill/6);
         me->add_temp("apply/dodge");
         me->delete_temp("apply/sword");
-        tell_object(me, GRN"Äã½«Ô²ÔÂÐÄ·¨ÊÕ»Øµ¤Ìï¡£\n"NOR);
+        tell_object(me, GRN"ä½ å°†åœ†æœˆå¿ƒæ³•æ”¶å›žä¸¹ç”°ã€‚\n"NOR);
 }
 
 void huifeng_effect(object me, object victim)
@@ -95,7 +95,7 @@ void huifeng_effect(object me, object victim)
           { ini_damage_apply = me->query_temp("apply/damage");
             ini_attack_apply = me->query_temp("apply/attack");
             me->add_temp("huifeng",1);
-            message_vision(HIG"\n$NÒ»½£Âä¿Õ£¬ÔÚ°ë¿ÕÖÐÑüÉíÒ»Å¤£¬Ïò$nÓÖ¹¥³öÒ»ÕÐ£¡\n"NOR,me,victim);
+            message_vision(HIG"\n$Nä¸€å‰‘è½ç©ºï¼Œåœ¨åŠç©ºä¸­è…°èº«ä¸€æ‰­ï¼Œå‘$nåˆæ”»å‡ºä¸€æ‹›ï¼\n"NOR,me,victim);
             me->add_temp("apply/damage",30);
             me->add_temp("apply/attack",skill);
             damage = COMBAT_D->do_attack(me, victim, me->query_temp("weapon"));         
@@ -103,7 +103,7 @@ void huifeng_effect(object me, object victim)
                
    if( damage <= 0 )
           {
-           message_vision(HIG"\n$NµÄÔ²ÔÂÕæÆøÔÚÌåÄÚÑ¸ËÙÁ÷×ª£¬ÊÖÍóÒ»Å¤£¬ÉíËæ½£Æ®,ÔÚ¼¸ºõ²»¿ÉÄÜµÄ½Ç¶ÈÔÙ¶È³öÕÐ£¡\n"NOR,me);
+           message_vision(HIG"\n$Nçš„åœ†æœˆçœŸæ°”åœ¨ä½“å†…è¿…é€Ÿæµè½¬ï¼Œæ‰‹è…•ä¸€æ‰­ï¼Œèº«éšå‰‘é£˜,åœ¨å‡ ä¹Žä¸å¯èƒ½çš„è§’åº¦å†åº¦å‡ºæ‹›ï¼\n"NOR,me);
            me->add_temp("apply/damage",30);
            me->add_temp("apply/attack",skill);
            COMBAT_D->do_attack(me, victim, me->query_temp("weapon"));         

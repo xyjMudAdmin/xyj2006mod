@@ -16,22 +16,22 @@ int main(object me, string arg)
 	mixed no_give;
 
     if(this_player()->is_busy())
-	   return notify_fail("ÄãÕıÃ¦×ÅÄØ£®£®£®\n");
+	   return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼ï¼ï¼\n");
 				 
-	if(!arg) return notify_fail("ÄãÒª¸øË­Ê²Ã´¶«Î÷£¿\n");
+	if(!arg) return notify_fail("ä½ è¦ç»™è°ä»€ä¹ˆä¸œè¥¿ï¼Ÿ\n");
 
        if (userp(me)&& !wizardp(me) ){
         if (uptime()- me->query_temp("last_give_time/give") < 3)
-                  return notify_fail(WHT"ÄãÕıÃ¦×Å...... \n"NOR);
+                  return notify_fail(WHT"ä½ æ­£å¿™ç€...... \n"NOR);
         me->set_temp("last_give_time/give",uptime());
              }
 	if( sscanf(arg, "%s to %s", item, target)==2
 	|| sscanf(arg, "%s %s", target, item)==2 );
-	else return notify_fail("ÄãÒª¸øË­Ê²Ã´¶«Î÷£¿\n");
+	else return notify_fail("ä½ è¦ç»™è°ä»€ä¹ˆä¸œè¥¿ï¼Ÿ\n");
 
 
 	if(!objectp(who = present(target, environment(me))) || !living(who))
-		return notify_fail("ÕâÀïÃ»ÓĞÕâ¸öÈË¡£\n");
+		return notify_fail("è¿™é‡Œæ²¡æœ‰è¿™ä¸ªäººã€‚\n");
 
 	if( me == who )  {
 		write("Ok.\n");
@@ -41,17 +41,17 @@ int main(object me, string arg)
 
 	if(sscanf(item, "%d %s", amount, item)==2) {
 		if( !objectp(obj = present(item, me)) )	
-			return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+			return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
     if( no_give=obj->query("no_give") )
            { if(userp(who)||!obj->query("canoe"))
-			return notify_fail( stringp(no_give) ? no_give : "ÕâÑù¶«Î÷²»ÄÜËæÒâ¶ªÆú¡£\n");
+			return notify_fail( stringp(no_give) ? no_give : "è¿™æ ·ä¸œè¥¿ä¸èƒ½éšæ„ä¸¢å¼ƒã€‚\n");
          }
 		if( !obj->query_amount() )	
-			return notify_fail( obj->name() + "²»ÄÜ±»·Ö¿ª¸øÈË¡£\n");
+			return notify_fail( obj->name() + "ä¸èƒ½è¢«åˆ†å¼€ç»™äººã€‚\n");
 		if( amount < 1 )
-			return notify_fail("¶«Î÷µÄÊıÁ¿ÖÁÉÙÊÇÒ»¸ö¡£\n");
+			return notify_fail("ä¸œè¥¿çš„æ•°é‡è‡³å°‘æ˜¯ä¸€ä¸ªã€‚\n");
 		if( amount > obj->query_amount() ) 
-			return notify_fail("ÄãÃ»ÓĞÄÇÃ´¶àµÄ" + obj->name() + "¡£\n");
+			return notify_fail("ä½ æ²¡æœ‰é‚£ä¹ˆå¤šçš„" + obj->name() + "ã€‚\n");
 		else if( amount == (int)obj->query_amount() )
 			return do_give(me, obj, who);
 		else {
@@ -77,10 +77,10 @@ int main(object me, string arg)
 	}
 
 	if(!objectp(obj = present(item, me)))
-		return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+		return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
 	if( no_give=obj->query("no_give") )
            { if(userp(who)||!obj->query("canoe"))
-                        return notify_fail( stringp(no_give) ? no_give : "ÕâÑù¶«Î÷²»ÄÜËæÒâ¶ªÆú¡£\n");
+                        return notify_fail( stringp(no_give) ? no_give : "è¿™æ ·ä¸œè¥¿ä¸èƒ½éšæ„ä¸¢å¼ƒã€‚\n");
          }
 	return do_give(me, obj, who);
 }
@@ -91,28 +91,28 @@ int do_give(object me, object obj, object who)
 	object	*inv;
 	mixed no_give;
     if(me->is_busy())
-	   return notify_fail("ÄãÕıÃ¦×ÅÄØ£®£®£®\n");
+	   return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼ï¼ï¼\n");
     
     if(who->is_busy())
-	   return notify_fail("¶Ô·½ÕıÃ¦×ÅÄØ£¬Ã»Ê±¼äÀíÄã£®£®£®\n");
+	   return notify_fail("å¯¹æ–¹æ­£å¿™ç€å‘¢ï¼Œæ²¡æ—¶é—´ç†ä½ ï¼ï¼ï¼\n");
 
     if( no_give=obj->query("no_give") )
            { if(userp(who)||!obj->query("canoe"))
-                        return notify_fail( stringp(no_give) ? no_give : "ÕâÑù¶«Î÷²»ÄÜËæÒâ¶ªÆú¡£\n");
+                        return notify_fail( stringp(no_give) ? no_give : "è¿™æ ·ä¸œè¥¿ä¸èƒ½éšæ„ä¸¢å¼ƒã€‚\n");
          }
 	if (QUEST->quest_give (me, who, obj)) {
-		message_vision("$N¸ø$nÒ»"+obj->query("unit")+obj->name()+"¡£\n",me,who);
+		message_vision("$Nç»™$nä¸€"+obj->query("unit")+obj->name()+"ã€‚\n",me,who);
 		if(userp(who)) {
 		    if(who->query("env/no_accept") ||
 			    !obj->move(who)) {
-			message_vision("$NÒ»²»Ğ¡ĞÄ£¬$nµôµ½µØÉÏ²»¼ûÁË¡£\n",
+			message_vision("$Nä¸€ä¸å°å¿ƒï¼Œ$næ‰åˆ°åœ°ä¸Šä¸è§äº†ã€‚\n",
 				who, obj);
 			destruct(obj);
 		    } else {
-		        message_vision("$NÓÉÖÔµØÏò$nµÀĞ»¡£\n",who,me);
+		        message_vision("$Nç”±è¡·åœ°å‘$né“è°¢ã€‚\n",who,me);
 		    }
 		} else {
-		    message_vision("$NÓÉÖÔµØÏò$nµÀĞ»¡£\n",who,me);
+		    message_vision("$Nç”±è¡·åœ°å‘$né“è°¢ã€‚\n",who,me);
 		    destruct(obj);
 		}
 		return 1;
@@ -120,17 +120,17 @@ int do_give(object me, object obj, object who)
 
 // no_accept should be in do_give Bula    
         if(who->query("env/no_accept"))
-           return notify_fail("¶Ô·½ºÃÏó²»Ô¸ÒâÊÕÏÂÄãµÄ¶«Î÷¡£\n");
+           return notify_fail("å¯¹æ–¹å¥½è±¡ä¸æ„¿æ„æ”¶ä¸‹ä½ çš„ä¸œè¥¿ã€‚\n");
 
         if( !interactive(who)) {
 		if( !(is_accept=who->accept_object(me, obj)) )
-			return notify_fail("¶Ô·½²»ÒªÄãµÄ¶«Î÷¡£\n");
+			return notify_fail("å¯¹æ–¹ä¸è¦ä½ çš„ä¸œè¥¿ã€‚\n");
 		if( is_accept == 2 )
 			return 1;
 	}
 
 	if( !userp(who) && obj->value() ) { // give money to npc
-		message_vision("$NÄÃ³ö" + obj->short() + "¸ø$n¡£\n", me, who);
+		message_vision("$Næ‹¿å‡º" + obj->short() + "ç»™$nã€‚\n", me, who);
 		destruct(obj);
 		return 1;
 	} else if( obj->move(who) ) {
@@ -139,15 +139,15 @@ int do_give(object me, object obj, object who)
 		  unit=obj->query_temp("unit");
                 else
 		  unit=obj->query("unit");
-                if(strlen(unit)<2) unit="¸ö";
-		printf("Äã¸ø%sÒ»%s%s¡£\n", who->name(), unit,
+                if(strlen(unit)<2) unit="ä¸ª";
+		printf("ä½ ç»™%sä¸€%s%sã€‚\n", who->name(), unit,
 			obj->name());
-		message("vision", sprintf("%s¸øÄãÒ»%s%s¡£\n", me->name(),
+		message("vision", sprintf("%sç»™ä½ ä¸€%s%sã€‚\n", me->name(),
 			unit, obj->name()), who );
-		message("vision", sprintf("%s¸ø%sÒ»%s%s¡£\n", me->name(), who->name(),
+		message("vision", sprintf("%sç»™%sä¸€%s%sã€‚\n", me->name(), who->name(),
 			unit, obj->name()), environment(me), ({me, who}) );
         if (wizardp(me)&&!wizardp(who)&&me->query("id")!="take"){
-message("channel:chat",HIG"¡¾¸øÓè¾«Áé¡¿Ä³ÈË£º"+"¾İËµ"+me->query("name")+"¸øÁËÍæ¼Ò "HIW+who->query("name")+HIG" Ò»"+obj->query("unit")+obj->name()+"¡£\n"NOR,users());
+message("channel:chat",HIG"ã€ç»™äºˆç²¾çµã€‘æŸäººï¼š"+"æ®è¯´"+me->query("name")+"ç»™äº†ç©å®¶ "HIW+who->query("name")+HIG" ä¸€"+obj->query("unit")+obj->name()+"ã€‚\n"NOR,users());
 	        }	
 		if(!userp(who) && !userp(obj)) destruct(obj); // mon 4/25/98
 me->start_busy(1);
@@ -158,13 +158,13 @@ me->start_busy(1);
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : give <ÎïÆ·Ãû³Æ> to <Ä³ÈË>
-      »ò : give <Ä³ÈË> <ÎïÆ·Ãû³Æ>
+æŒ‡ä»¤æ ¼å¼ : give <ç‰©å“åç§°> to <æŸäºº>
+      æˆ– : give <æŸäºº> <ç‰©å“åç§°>
  
-Õâ¸öÖ¸Áî¿ÉÒÔÈÃÄã½«Ä³ÑùÎïÆ·¸ø±ğÈË, µ±È», Ê×ÏÈÄãÒªÓµÓĞÕâÑùÎïÆ·.
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥è®©ä½ å°†æŸæ ·ç‰©å“ç»™åˆ«äºº, å½“ç„¶, é¦–å…ˆä½ è¦æ‹¥æœ‰è¿™æ ·ç‰©å“.
 
-²»½ÓÊÜÊ± : set no_accept <ÈÎÒâÖµ>
-ÖØĞÂ½ÓÊÜ : unset no_accept
+ä¸æ¥å—æ—¶ : set no_accept <ä»»æ„å€¼>
+é‡æ–°æ¥å— : unset no_accept
 HELP
     );
     return 1;

@@ -2,7 +2,7 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "б╬оице" );   
+  set ("short", "Ф┬╝Д╩≥И≈╗" );   
 
     set("exits", ([ 
                "northeast" : __DIR__"tianjue",

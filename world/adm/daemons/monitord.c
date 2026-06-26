@@ -10,7 +10,7 @@ inherit F_DBASE;
 void create()
 {
 	seteuid(getuid());
-	set("name", "¼à¿Ø¾«Áé");
+	set("name", "ç›‘æ§ç²¾çµ");
 	set("id", "monitord");
 }
 

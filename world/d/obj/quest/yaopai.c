@@ -2,14 +2,14 @@ inherit ITEM;
 #include <task.h>
 void create()
 {
-  set_name("Ñ²É½ÑüÅÆ", ({ "xunshan yaopai", "yaopai" }));
+  set_name("å·¡å±±è…°ç‰Œ", ({ "xunshan yaopai", "yaopai" }));
   set_weight(1000);
-  set("long", "ÕâÊÇÒ»¸ö±ªÍ·É½Ğ¡ÑıÑ²É½µÄÑüÅÆ¡£\n" );
+  set("long", "è¿™æ˜¯ä¸€ä¸ªè±¹å¤´å±±å°å¦–å·¡å±±çš„è…°ç‰Œã€‚\n" );
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "Ö»");
-    set("owner_name","µó×ê¹Å¹Ö");
+    set("unit", "åª");
+    set("owner_name","åˆé’»å¤æ€ª");
                  set("owner_id","diaozuan guguai");
   }
   setup();

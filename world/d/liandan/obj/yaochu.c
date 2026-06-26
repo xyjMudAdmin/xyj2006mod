@@ -1,4 +1,4 @@
-//ÕâÖÖ¸ú»·¾³ÓĞ¹ØµÄ¶«Î÷,busyÔ½¶à,bugÔ½ÉÙ
+//è¿™ç§è·Ÿç¯å¢ƒæœ‰å…³çš„ä¸œè¥¿,busyè¶Šå¤š,bugè¶Šå°‘
 
 #include <ansi.h>
 inherit ITEM;
@@ -11,14 +11,14 @@ void init()
 
 void create()
 {
-	set_name("Ò©³ú", ({"yao chu", "chu"}));
+	set_name("è¯é”„", ({"yao chu", "chu"}));
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("unit", "°Ñ");
-		set("no_drop","²»ÒªÂÒ¶ª£¬Õâ¶«Î÷´òµ½ÈË»áÍ´µÄ,Ã»´òµ½ÈË,ÔÒµ½»¨»¨²İ²İÒ²²»ºÃ£¡\n");
+		set("unit", "æŠŠ");
+		set("no_drop","ä¸è¦ä¹±ä¸¢ï¼Œè¿™ä¸œè¥¿æ‰“åˆ°äººä¼šç—›çš„,æ²¡æ‰“åˆ°äºº,ç ¸åˆ°èŠ±èŠ±è‰è‰ä¹Ÿä¸å¥½ï¼\n");
 		set("no_put",1);
-		set("long", "ÕâÊÇÒ»°ÑºÜÖØµÄÒ©³ú£¬Äã¿ÉÒÔÓÃËüÀ´ÍÚÒ©£¨dig yao£©¡£\n");
+		set("long", "è¿™æ˜¯ä¸€æŠŠå¾ˆé‡çš„è¯é”„ï¼Œä½ å¯ä»¥ç”¨å®ƒæ¥æŒ–è¯ï¼ˆdig yaoï¼‰ã€‚\n");
 		set("value", 5000);
 	}
 	setup();
@@ -27,24 +27,24 @@ void create()
 int do_wayao(string arg)
 {       object ob;
         object me=this_player();
-        if (me->is_busy()||me->query_temp("pending/exercising")) return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ¡£\n");
-        if (!arg||arg!="yao") return notify_fail("ÄãÒªÍÚÊ²Ã´ÄØ£¿£¡\n");
-        if (me->is_fighting())	return notify_fail("Õ½¶·ÖĞ»¹Ïë¸ÉÊ²Ã´£¬ÕÒËÀ°¡£¿£¡\n");
-        if (me->query("combat_exp") < 300000) return notify_fail("ÄãµÄÎä¹¦ĞŞÎª»¹²»×ã¹»ÄÃÆğÕâ°ÑÒ©³ú.\n");
-        if ((me->query("sen") < 200)) return notify_fail("ÄãµÄ¾«Á¦²»ÄÜ¼¯ÖĞ£¬ÍÚÁËÒ²ÊÇ°×ÍÚ£¡\n");
-        if (me->query("kee") < 400 ) return notify_fail("ÄãÌ«ÀÛÁË£¬ÔõÃ´¶¼ÄÃ²»¶¯Õâ°ÑÒ©³ú£¡\n");
-        if (present("baicao xian", environment(me))) return notify_fail("µ±ÈË¼ÒÃæÍµÒ©,²»ºÃ°É£¡\n");
-        if (present("zhengui yaocai", environment(this_object()))||present("putong yaocai",environment(this_object()))) return notify_fail("±ğ²»Öª×ã,ÄãÒÑ¾­ÍÚµ½Ò©ÁË£¡\n");
-        if(environment(this_object()) != me)  return notify_fail("ÄãÊÇÔÚ¿´±ğÈËÍÚ°É£¿\n");
+        if (me->is_busy()||me->query_temp("pending/exercising")) return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢ã€‚\n");
+        if (!arg||arg!="yao") return notify_fail("ä½ è¦æŒ–ä»€ä¹ˆå‘¢ï¼Ÿï¼\n");
+        if (me->is_fighting())	return notify_fail("æˆ˜æ–—ä¸­è¿˜æƒ³å¹²ä»€ä¹ˆï¼Œæ‰¾æ­»å•Šï¼Ÿï¼\n");
+        if (me->query("combat_exp") < 300000) return notify_fail("ä½ çš„æ­¦åŠŸä¿®ä¸ºè¿˜ä¸è¶³å¤Ÿæ‹¿èµ·è¿™æŠŠè¯é”„.\n");
+        if ((me->query("sen") < 200)) return notify_fail("ä½ çš„ç²¾åŠ›ä¸èƒ½é›†ä¸­ï¼ŒæŒ–äº†ä¹Ÿæ˜¯ç™½æŒ–ï¼\n");
+        if (me->query("kee") < 400 ) return notify_fail("ä½ å¤ªç´¯äº†ï¼Œæ€ä¹ˆéƒ½æ‹¿ä¸åŠ¨è¿™æŠŠè¯é”„ï¼\n");
+        if (present("baicao xian", environment(me))) return notify_fail("å½“äººå®¶é¢å·è¯,ä¸å¥½å§ï¼\n");
+        if (present("zhengui yaocai", environment(this_object()))||present("putong yaocai",environment(this_object()))) return notify_fail("åˆ«ä¸çŸ¥è¶³,ä½ å·²ç»æŒ–åˆ°è¯äº†ï¼\n");
+        if(environment(this_object()) != me)  return notify_fail("ä½ æ˜¯åœ¨çœ‹åˆ«äººæŒ–å§ï¼Ÿ\n");
         if (environment(me)->query_temp("wayao1"))
         {
         me->start_busy(random(3)+1);
-        message_vision("$N»Ó¶¯Ò©³ú¡°ºôßê¡¢ºôßê¡±µØÔÚµØÉÏÍÚÁËÆğÀ´,ËÆºõÔÚÕÒÊ²Ã´¶«Î÷¡£\n",me);
+        message_vision("$NæŒ¥åŠ¨è¯é”„â€œå‘¼å“§ã€å‘¼å“§â€åœ°åœ¨åœ°ä¸ŠæŒ–äº†èµ·æ¥,ä¼¼ä¹åœ¨æ‰¾ä»€ä¹ˆä¸œè¥¿ã€‚\n",me);
         me->add("kee",-100);
         me->add("sen",-50);
             if(random(7)<3)
       {
-        message_vision(HIY"¿ÕÖĞÒ»Éù¶ÏºÈ:ºÎ·½ÑıÄõ,¸ÒÀ´ÉñÅ©Ò©ÆÔÈöÒ°?°Ù²İÏÉ¼İ×ÅÏéÔÆ¸ÏÀ´$NÃæÇ°¡£\n"NOR,me);
+        message_vision(HIY"ç©ºä¸­ä¸€å£°æ–­å–:ä½•æ–¹å¦–å­½,æ•¢æ¥ç¥å†œè¯åœƒæ’’é‡?ç™¾è‰ä»™é©¾ç€ç¥¥äº‘èµ¶æ¥$Né¢å‰ã€‚\n"NOR,me);
         ob=new(__DIR__"baicaoxian1.c");
         ob->copyskill(ob,me);
         ob->move(environment(me));
@@ -55,12 +55,12 @@ int do_wayao(string arg)
       else
       if (random(5)<2||!me->query_temp("killed_zi"))
       {
-          message_vision(CYN"Ò»·¬ÍÚ¾ò£¬ÆÕÍ¨Ò©²Ä¾ÍÊÇÎÆË¿²»¶¯,¼ÌĞøÍÚ°É :) \n"NOR,me);
+          message_vision(CYN"ä¸€ç•ªæŒ–æ˜ï¼Œæ™®é€šè¯æå°±æ˜¯çº¹ä¸ä¸åŠ¨,ç»§ç»­æŒ–å§ :) \n"NOR,me);
       }
       else
       {
-        message_vision(YEL"$NÍÚÁË°ëÌì£¬ÖÕÓÚ°ÑÄÇ¿ÅÒ©²ÄĞ¡ĞÄÒíÒíµØ¾òÁË³öÀ´¡£\n"NOR,me);
-        message_vision(YEL"Ò©²İµ¹ÊÇÍÚµ½ÁË£¬¿ÉÏ§Ò©³úÈ´²»Ğ¡Åö»µÁË¡£\n"NOR,me);
+        message_vision(YEL"$NæŒ–äº†åŠå¤©ï¼Œç»ˆäºæŠŠé‚£é¢—è¯æå°å¿ƒç¿¼ç¿¼åœ°æ˜äº†å‡ºæ¥ã€‚\n"NOR,me);
+        message_vision(YEL"è¯è‰å€’æ˜¯æŒ–åˆ°äº†ï¼Œå¯æƒœè¯é”„å´ä¸å°ç¢°åäº†ã€‚\n"NOR,me);
         new(__DIR__"putongyaocai")->move(me);
         me->delete_temp("killed_zi");
         environment(me)->add_temp("wayao1",-1);
@@ -73,12 +73,12 @@ int do_wayao(string arg)
    	if (environment(me)->query_temp("wayao2"))
         {
         me->start_busy(1+random(4));
-        message_vision(CYN"$N»Ó¶¯Ò©³ú¿ªÊ¼ÔÚµØÉÏÍÚÁËÆğÀ´¡£\n"NOR,me);
+        message_vision(CYN"$NæŒ¥åŠ¨è¯é”„å¼€å§‹åœ¨åœ°ä¸ŠæŒ–äº†èµ·æ¥ã€‚\n"NOR,me);
         me->add("kee",-150);
         me->add("sen",-70);
              if(random(7)<4)
       {
-        tell_room(environment(me),HIY"¿ÕÖĞÒ»Éù¶ÏºÈ:ºÎ·½ÑıÄõ,¸ÒÀ´ÉñÅ©Ò©ÆÔÈöÒ°?°Ù²İÏÉ¼İ×ÅÏéÔÆ¸ÏÀ´.\n"NOR );
+        tell_room(environment(me),HIY"ç©ºä¸­ä¸€å£°æ–­å–:ä½•æ–¹å¦–å­½,æ•¢æ¥ç¥å†œè¯åœƒæ’’é‡?ç™¾è‰ä»™é©¾ç€ç¥¥äº‘èµ¶æ¥.\n"NOR );
         ob=new(__DIR__"baicaoxian2.c");
         ob->copyskill(ob,me);
         ob->move(environment(me));
@@ -89,12 +89,12 @@ int do_wayao(string arg)
       else
       if (random(5)<2||!me->query_temp("killed_zi"))
       {
-          message_vision(CYN"Ò»·¬ÍÚ¾ò£¬Õä¹óÒ©²Ä¾ÍÊÇÎÆË¿²»¶¯,¼ÌĞøÍÚ°É :) \n"NOR,me);
+          message_vision(CYN"ä¸€ç•ªæŒ–æ˜ï¼Œçè´µè¯æå°±æ˜¯çº¹ä¸ä¸åŠ¨,ç»§ç»­æŒ–å§ :) \n"NOR,me);
       }
       else
       {
-        message_vision(YEL"$NÍÚÁË°ëÌì£¬ÖÕÓÚ°ÑÄÇ¿ÅÒ©²ÄĞ¡ĞÄÒíÒíµØ¾òÁË³öÀ´¡£\n"NOR,me);
-        message_vision(YEL"Ò©²İµ¹ÊÇÍÚµ½ÁË£¬¿ÉÏ§Ò©³úÈ´²»Ğ¡Åö»µÁË¡£\n"NOR,me);
+        message_vision(YEL"$NæŒ–äº†åŠå¤©ï¼Œç»ˆäºæŠŠé‚£é¢—è¯æå°å¿ƒç¿¼ç¿¼åœ°æ˜äº†å‡ºæ¥ã€‚\n"NOR,me);
+        message_vision(YEL"è¯è‰å€’æ˜¯æŒ–åˆ°äº†ï¼Œå¯æƒœè¯é”„å´ä¸å°ç¢°åäº†ã€‚\n"NOR,me);
         new(__DIR__"zhenguiyaocai")->move(me);
         me->delete_temp("killed_zi");
         environment(me)->add_temp("wayao2",-1);
@@ -103,5 +103,5 @@ int do_wayao(string arg)
       }
        	return 1;
     }
-      return notify_fail("ÕâÀïÊ²Ã´¶¼Ã»ÓĞ,Ô­À´ÊÇÄã¿´»¨ÁËÑÛ¡£\n");
+      return notify_fail("è¿™é‡Œä»€ä¹ˆéƒ½æ²¡æœ‰,åŸæ¥æ˜¯ä½ çœ‹èŠ±äº†çœ¼ã€‚\n");
 }

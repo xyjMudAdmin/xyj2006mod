@@ -1,18 +1,18 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-       set_name("ÌìÍ¯ËÂ´È±¯µ¶µ¶Æ×",({"dao pu"}));
+       set_name("å¤©ç«¥å¯ºæ…ˆæ‚²åˆ€åˆ€è°±",({"dao pu"}));
         set_weight(20);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-            set("long","ÕâÊÇÕã½­Û´ÏØÌìÍ¯ËÂÃØÃÅ¾ø¼¼´È±¯µ¶µÄ²ĞÈ±µ¶Æ×¡£\n");
-                set("unit", "±¾");
-          set("owner_name", "´È±¯ºÍÉĞ");
+            set("long","è¿™æ˜¯æµ™æ±Ÿé„å¿å¤©ç«¥å¯ºç§˜é—¨ç»æŠ€æ…ˆæ‚²åˆ€çš„æ®‹ç¼ºåˆ€è°±ã€‚\n");
+                set("unit", "æœ¬");
+          set("owner_name", "æ…ˆæ‚²å’Œå°š");
           set("owner_id", "cibei heshang");
         }
 }

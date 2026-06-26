@@ -6,15 +6,15 @@ inherit RANK_D;
 
 void create()
 {
-  set_name("Ë®¾§Çò", ({ "shuijing qiu", "ball" }) );
+  set_name("æ°´æ™¶çƒ", ({ "shuijing qiu", "ball" }) );
   set_weight(250);
   if( clonep() )
     set_default_object(__FILE__);
   else {
     set("long", @LONG
-Ò»¸ö¾§Ó¨Í¸ÁÁµÄË®¾§¿ÉÒÔÓÃÀ´detect 1-10À´Ì½²éÎ´ÖªµÄÊÂ.
+ä¸€ä¸ªæ™¶è¹é€äº®çš„æ°´æ™¶å¯ä»¥ç”¨æ¥detect 1-10æ¥æ¢æŸ¥æœªçŸ¥çš„äº‹.
 LONG);
-    set("unit", "¸ö");
+    set("unit", "ä¸ª");
       set("value",1000);
   }
   setup();
@@ -33,23 +33,23 @@ int do_detect(string arg)
   string msg_id;
   string rumor_msg,rumor_id;
   me=this_player();
-  if (!arg) return notify_fail("ÄãÖ»ÄÜ²é1-10Ìõ\n");
-  if (sscanf(arg,"%d",j)!=1) return notify_fail("ÄãÖ»ÄÜ²é1-10Ìõ\n");	
-  if (j<1 || j>10) return notify_fail("ÄãÖ»ÄÜ²é1-10Ìõ\n");
+  if (!arg) return notify_fail("ä½ åªèƒ½æŸ¥1-10æ¡\n");
+  if (sscanf(arg,"%d",j)!=1) return notify_fail("ä½ åªèƒ½æŸ¥1-10æ¡\n");	
+  if (j<1 || j>10) return notify_fail("ä½ åªèƒ½æŸ¥1-10æ¡\n");
   j=CHANNEL_D->query("rumor_point")-j+1;
   if (j<=0) j+=10;
   write(CHANNEL_D->query("rumor_point"));
   if (! rumor_msg=CHANNEL_D->query_rumor_msg(j)) 
-    return notify_fail("ÄãÏë´òÌıÊ²Ã´?\n");
-  message_vision("$N±§×ÅË®¾§Çòà«à«ÄîÁË¼¸¾äÖäÓï¡£\n",this_player());
-  write(HIM"ÄãÏòË®¾§Çë½Ì:¸Õ²Å'"+rumor_msg+"'ÊÇË­ËµµÄ£¿\n"NOR);
+    return notify_fail("ä½ æƒ³æ‰“å¬ä»€ä¹ˆ?\n");
+  message_vision("$NæŠ±ç€æ°´æ™¶çƒå–ƒå–ƒå¿µäº†å‡ å¥å’’è¯­ã€‚\n",this_player());
+  write(HIM"ä½ å‘æ°´æ™¶è¯·æ•™:åˆšæ‰'"+rumor_msg+"'æ˜¯è°è¯´çš„ï¼Ÿ\n"NOR);
   rumor_id=CHANNEL_D->query_rumor_id(j);
   if (rumor_id=="none")
    {
-     write(HIM"Ë®¾§Çò»Ø´ğÄã:'Ìì»ú²»¿ÉĞ¹Â¶'\n"NOR);
+     write(HIM"æ°´æ™¶çƒå›ç­”ä½ :'å¤©æœºä¸å¯æ³„éœ²'\n"NOR);
      return 1;
    }
-  write(HIM"Ë®¾§Çò»º»º×ª¶¯£¬½¥½¥³öÏÖÁËÒ»¸öÈËÓ°¡£\n");
-  write(HIM"Äã×ĞÏ¸Ò»¿´£¬Ô­À´ÊÇ"HIR+rumor_id+"!\n"NOR);
+  write(HIM"æ°´æ™¶çƒç¼“ç¼“è½¬åŠ¨ï¼Œæ¸æ¸å‡ºç°äº†ä¸€ä¸ªäººå½±ã€‚\n");
+  write(HIM"ä½ ä»”ç»†ä¸€çœ‹ï¼ŒåŸæ¥æ˜¯"HIR+rumor_id+"!\n"NOR);
   return 1;
 }

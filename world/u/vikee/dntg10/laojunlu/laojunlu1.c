@@ -5,5 +5,5 @@ inherit "/d/dntg/laojunlu/laojunlu.c";
 void create()
 {
   ::create();
-  set("short", "¿²¹¬");
+  set("short", "åå®«");
 }

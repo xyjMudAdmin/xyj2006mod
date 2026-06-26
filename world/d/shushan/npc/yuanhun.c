@@ -1,13 +1,13 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit NPC;
 
 void create()
 {
-        set_name("Ô©»ê", ({ "yuan hun", "yuanhun" }));
-        set("title", "ÊñÉ½Ç°±²");
-        set("race","ÈËÀà");
+        set_name("å†¤é­‚", ({ "yuan hun", "yuanhun" }));
+        set("title", "èœ€å±±å‰è¾ˆ");
+        set("race","äººç±»");
         set("age", 99);
         set("attitude", "aggressive");
         set("str", 40);
@@ -61,10 +61,10 @@ void die()
         ob->move(environment(me));
 
         if( environment() ) {
-        message("sound", CYN"\nÔ©»êÉ¢ÁË...", environment());
-        message("sound", "\nÒ»¸öÉñÃØÅ®º¢³öÏÖÔÚÑÌÎíÀï...", environment());
-        message("sound", "\nÅ®º¢µÀ£º¡°¼¸Ê®ÄêÁË£¬¸¸Ç×ÖÕÓÚ¿ÉÒÔ°²Ï¢ÁË£¬Õâ°ÑÆßĞÇ½£¾ÍËÍ¸øÄãÀ²¡£¡±", environment());
-        message("sound", "\nÅ®º¢ËµÍêÏûÊ§ÔÚÃÔÎíÖĞ...\n"NOR, environment());
+        message("sound", CYN"\nå†¤é­‚æ•£äº†...", environment());
+        message("sound", "\nä¸€ä¸ªç¥ç§˜å¥³å­©å‡ºç°åœ¨çƒŸé›¾é‡Œ...", environment());
+        message("sound", "\nå¥³å­©é“ï¼šâ€œå‡ åå¹´äº†ï¼Œçˆ¶äº²ç»ˆäºå¯ä»¥å®‰æ¯äº†ï¼Œè¿™æŠŠä¸ƒæ˜Ÿå‰‘å°±é€ç»™ä½ å•¦ã€‚â€", environment());
+        message("sound", "\nå¥³å­©è¯´å®Œæ¶ˆå¤±åœ¨è¿·é›¾ä¸­...\n"NOR, environment());
         }
         destruct(this_object());
 }

@@ -2,8 +2,8 @@
 inherit NPC;
 void create()
 {
-set_name(""HIR"¹«Õý·¨¹Ù"NOR"", ({"judger"}));
-set("gender", "ÄÐÐÔ");
+set_name(""HIR"å…¬æ­£æ³•å®˜"NOR"", ({"judger"}));
+set("gender", "ç”·æ€§");
 set("age", 20);
 set("per", 30);
  set("combat_exp", 5000);

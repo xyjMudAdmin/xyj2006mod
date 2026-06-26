@@ -11,7 +11,7 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
 
-        set("title",HIY"ÌìµØÍ¬ÊÙ"NOR);
+        set("title",HIY"å¤©åœ°åŒå¯¿"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -34,7 +34,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "taiyi");
         me->map_skill("dodge", "baguazhen");
         me->map_skill("unarmed", "wuxing-quan");
-        create_family("Îå×¯¹Û", 3, "µÜ×Ó");
+        create_family("äº”åº„è§‚", 3, "å¼Ÿå­");
         set("chat_chance_combat", 60);
         set("chat_msg_combat", ({
         (: cast_spell, "zhenhuo" :),

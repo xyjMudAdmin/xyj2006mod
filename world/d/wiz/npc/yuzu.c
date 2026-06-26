@@ -6,15 +6,15 @@
 inherit NPC;
 
 string *msg_d = ({
-                      "ËûÂèµÄ","ÄãÂèµÄ","ÉµB","ÎÒ²Ù","²ÙÄã","ºÍÄãÂèË¯","ÓÐ»îµÄÃ»ÓÐ","Ã»ËÀ»á£¿",
-                      "²Ù£¡","²Ù!","fuck","FUCK","Fuck","æ»×Ó","ÓÐÃ»ÓÐ»îµÄ","ÏëËÀ?","shit","SHIT","Shit",
-                      "fUck","FUcK","FUCk","FuCk","¹í¶ù×Ó","SHit","sHit","SHIt","ShiT",
-                      "ÄãÄÌÄÌµÄ","ºÍÄãÂè×ö°®","ËýÂèµÄ","ÄãÒ¯Ò¯µÄ","ÓÐÃ»ÓÐ´­ÆøµÄ","cao","CAO","Cao",
-                      "·ÅÄãÂèµÄÆ¨","²ÙÄãÂè","ÈÕËÀÄã","¸ÉÄãÄï","Ã»ËÀ»Ø£¿","¹ÏÍÞ×Ó","¹ÏµÄ","¹ÏÅú",
-                      "¸ÉÄãÄï","²ÙÄã½ã","¹·Æ¨wiz","¹·wiz","ÆÆwiz","ËÀwiz","ÈÕËÀÄã",
-                      "¸ÉÄãÂè","¸ÉÄãµÄ","£æ£õ£ã£ë","£Æ£Õ£Ã£Ë","F u c k","f u c k","µ°×Ó","ÄãÂè","Äãµù",
-                      "¿¿£¡","¿¿!","ÎÒ¿¿","·ÅÆ¨","³ÔÊº","²ÙÄãÂè","´òÅÚ","6mang","´ó±ã","Ð¡±ã","caobi",
-                      "ÊÖÒù","Òù",});
+                      "ä»–å¦ˆçš„","ä½ å¦ˆçš„","å‚»B","æˆ‘æ“","æ“ä½ ","å’Œä½ å¦ˆç¡","æœ‰æ´»çš„æ²¡æœ‰","æ²¡æ­»ä¼šï¼Ÿ",
+                      "æ“ï¼","æ“!","fuck","FUCK","Fuck","å©Šå­","æœ‰æ²¡æœ‰æ´»çš„","æƒ³æ­»?","shit","SHIT","Shit",
+                      "fUck","FUcK","FUCk","FuCk","é¬¼å„¿å­","SHit","sHit","SHIt","ShiT",
+                      "ä½ å¥¶å¥¶çš„","å’Œä½ å¦ˆåšçˆ±","å¥¹å¦ˆçš„","ä½ çˆ·çˆ·çš„","æœ‰æ²¡æœ‰å–˜æ°”çš„","cao","CAO","Cao",
+                      "æ”¾ä½ å¦ˆçš„å±","æ“ä½ å¦ˆ","æ—¥æ­»ä½ ","å¹²ä½ å¨˜","æ²¡æ­»å›žï¼Ÿ","ç“œå¨ƒå­","ç“œçš„","ç“œæ‰¹",
+                      "å¹²ä½ å¨˜","æ“ä½ å§","ç‹—å±wiz","ç‹—wiz","ç ´wiz","æ­»wiz","æ—¥æ­»ä½ ",
+                      "å¹²ä½ å¦ˆ","å¹²ä½ çš„","ï½†ï½•ï½ƒï½‹","ï¼¦ï¼µï¼£ï¼«","F u c k","f u c k","è›‹å­","ä½ å¦ˆ","ä½ çˆ¹",
+                      "é ï¼","é !","æˆ‘é ","æ”¾å±","åƒå±Ž","æ“ä½ å¦ˆ","æ‰“ç‚®","6mang","å¤§ä¾¿","å°ä¾¿","caobi",
+                      "æ‰‹æ·«","æ·«",});
                       
 
 void punish(object);
@@ -23,13 +23,13 @@ int give_quest();
 
 void create()
 {
-        set_name("ºÚÉ½ÀÏÑý", ({"heishan laoyao", "laoyao", "yao"}));
-        set("title", WHT"¡¸Î÷ÓÎ¼Ç2006Ñ²²éÊ¹¡¹"NOR);
-        set("gender", "ÄÐÐÔ" );
+        set_name("é»‘å±±è€å¦–", ({"heishan laoyao", "laoyao", "yao"}));
+        set("title", WHT"ã€Œè¥¿æ¸¸è®°2006å·¡æŸ¥ä½¿ã€"NOR);
+        set("gender", "ç”·æ€§" );
         set("age", 30);
         set("per", 12);//no rongmao description.
 
-        set("long", "Ò»¸öÉñÃØµÄÓü×ä£¬ÄãÅöÉÏËû×¼ÊÇÄã¸ÉÁËÊ²Ã´»µÊÂ¡£\n");
+        set("long", "ä¸€ä¸ªç¥žç§˜çš„ç‹±å’ï¼Œä½ ç¢°ä¸Šä»–å‡†æ˜¯ä½ å¹²äº†ä»€ä¹ˆåäº‹ã€‚\n");
         set("class", "taoist");
         set("combat_exp", 3000000);
         set("attitude", "peaceful");
@@ -49,7 +49,7 @@ void create()
         set("force_factor", 120);
         set("mana_factor", 150);
         set("inquiry", ([
-//		"×¥¹í"	:	(: give_quest :),
+//		"æŠ“é¬¼"	:	(: give_quest :),
 	]));        
         setup();
         if( clonep() ) CHANNEL_D->register_relay_channel("rumor");
@@ -73,7 +73,7 @@ void relay_channel(object ob, string channel, string msg)
         for(i=0; i<sizeof(msg_d); i++)
         {
         	msg=replace_string(msg, " ", "");
-        	msg=replace_string(msg, "¡¡", "");
+        	msg=replace_string(msg, "ã€€", "");
             if( strsrch(msg, msg_d[i]) >= 0)
                    {
                     call_out("punish",1,ob);
@@ -89,14 +89,14 @@ void punish(object ob)
       if(ob->is_fighting()||ob->is_busy())
     {
     call_out("punish", 1, ob); return; }
-        command_function("chat* ºöÌýºÚÉ½ÀÏÑýÒ»ÉùÅ­ºÈ£º"+ob->query("name")+" £¬Õâ´ÎÄã¿ÉÅÜ²»ÁËÁË¡£");
-        message_vision(HIR"¿ÕÖÐ·ÉÏÂÒ»¸ùÉþ×Ó£¬Ò»ÏÂ¾ÍÌ××¡$NµÄ²±×Ó¡£\n"NOR+CYN"$NÉì³¤ÉàÍ·¡¢·­×Å°×ÑÛµØ±»ÍÏ×ßÁË¡£\n"NOR, ob);
+        command_function("chat* å¿½å¬é»‘å±±è€å¦–ä¸€å£°æ€’å–ï¼š"+ob->query("name")+" ï¼Œè¿™æ¬¡ä½ å¯è·‘ä¸äº†äº†ã€‚");
+        message_vision(HIR"ç©ºä¸­é£žä¸‹ä¸€æ ¹ç»³å­ï¼Œä¸€ä¸‹å°±å¥—ä½$Nçš„è„–å­ã€‚\n"NOR+CYN"$Nä¼¸é•¿èˆŒå¤´ã€ç¿»ç€ç™½çœ¼åœ°è¢«æ‹–èµ°äº†ã€‚\n"NOR, ob);
         
 		ob->move("/d/wiz/qiushi");
-		        message_vision(HIW"ºÚÉ½ÀÏÑý¶Ô$NÑÏÀ÷µÀ£º¸Ò¿Ú³öÎÛÑÔ»àÓï£¿ÔÚ´ËµØÀÏÀÏÊµÊµ¸øÎÒ¶××Å¡£\n", ob);
-        message_vision(HIW"Ëµ×Å£¬Éþ×ÓÒ»ËÉ£¬$N±»ÈÓÔÚµØÉÏ¡£\n"NOR, ob);
+		        message_vision(HIW"é»‘å±±è€å¦–å¯¹$Nä¸¥åŽ‰é“ï¼šæ•¢å£å‡ºæ±¡è¨€ç§½è¯­ï¼Ÿåœ¨æ­¤åœ°è€è€å®žå®žç»™æˆ‘è¹²ç€ã€‚\n", ob);
+        message_vision(HIW"è¯´ç€ï¼Œç»³å­ä¸€æ¾ï¼Œ$Nè¢«æ‰”åœ¨åœ°ä¸Šã€‚\n"NOR, ob);
         command("fool");
-        command("say ÓÖ×¥µ½Ò»¸ö¡£");
+        command("say åˆæŠ“åˆ°ä¸€ä¸ªã€‚");
 }
 /*
 int give_quest()
@@ -107,7 +107,7 @@ int give_quest()
 	who=this_player();
 	if((time()-who->query("catch_ghost/last_time"))<300)
 	{
-		command("say ÏÖÔÚ»¹Ëã±È½ÏÌ«Æ½£¬ÄãÏÈÈ¥ÐªÁË°É¡£");
+		command("say çŽ°åœ¨è¿˜ç®—æ¯”è¾ƒå¤ªå¹³ï¼Œä½ å…ˆåŽ»æ­‡äº†å§ã€‚");
 		return 1;
 	}
 	seal=new("/d/city/obj/seal");
@@ -118,7 +118,7 @@ int give_quest()
 	seal->move(who);
 	who->set("catch_ghost/last_time", time());
 	command("nod");
-	message_vision("$N¶Ô$nËµµÀ£ºÕâÕÅ·û¸øÄã£¬Äã¿´¿´·ûÉÏÐ´µÄ·ûºÅÈ¥×¥¹í°É¡£\n", 
+	message_vision("$Nå¯¹$nè¯´é“ï¼šè¿™å¼ ç¬¦ç»™ä½ ï¼Œä½ çœ‹çœ‹ç¬¦ä¸Šå†™çš„ç¬¦å·åŽ»æŠ“é¬¼å§ã€‚\n", 
 	this_object(), who);
 	return 1;
 }
@@ -132,32 +132,32 @@ int accept_object(object who, object ob)
 		who!=ob->query("master"))
 		return 0;
 	command("nod");
-	message_vision("$N¶Ô$nËµµÀ£ººÜºÃ£¡\n", this_object(), who);
+	message_vision("$Nå¯¹$nè¯´é“ï¼šå¾ˆå¥½ï¼\n", this_object(), who);
 	times=who->query_temp("catch_ghost");
 	reward=800+random(200)*times+200*times;
-	msg="±»½±ÀøÁË";
+	msg="è¢«å¥–åŠ±äº†";
 	switch(random(3))
 	{
 		case 0:
 			who->add("wuxue_exp", reward);
 			who->add("catch_ghost/cache/wuxue", reward);
-			msg+=chinese_number(reward)+"µãÎäÑ§¡£\n";
+			msg+=chinese_number(reward)+"ç‚¹æ­¦å­¦ã€‚\n";
 			break;
 		case 1:
 			who->add("combat_exp", reward);
 			who->add("catch_ghost/cache/dx", reward);
-			msg+=COMBAT_D->chinese_daoxing(reward)+"µÀÐÐ¡£\n";
+			msg+=COMBAT_D->chinese_daoxing(reward)+"é“è¡Œã€‚\n";
 			break;
 		default:
 			who->add("potential", reward/4);
 			who->add("catch_ghost/cache/pot", reward/4);
-			msg+=chinese_number(reward/4)+"µãÇ±ÄÜ¡£\n";
+			msg+=chinese_number(reward/4)+"ç‚¹æ½œèƒ½ã€‚\n";
 	}
 	who->add_temp("catch_ghost", 1);
 	if(who->query_temp("catch_ghost")>9)
 		who->set_temp("catch_ghost", 0);
-        MONITOR_D->report_system_object_msg(who, "[×¥¹í]"+msg);
-        tell_object(who, "Äã"+msg);
+        MONITOR_D->report_system_object_msg(who, "[æŠ“é¬¼]"+msg);
+        tell_object(who, "ä½ "+msg);
         return 1;
 }
 */

@@ -1,19 +1,19 @@
 //Cracked by Roath
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("ÆÆÑ¥×Ó", ({"po xuezi", "boot"}));
+        set_name("ç ´é´å­", ({"po xuezi", "boot"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "¶Ï×ã¹íËÀÖ®Ç°ÌìÌì´©µÄĞ¬×Ó¡£\n");
-                set("unit", "Ë«");
-               set("owner_name","¶Ï×ã¹í");
+                set("long", "æ–­è¶³é¬¼æ­»ä¹‹å‰å¤©å¤©ç©¿çš„é‹å­ã€‚\n");
+                set("unit", "åŒ");
+               set("owner_name","æ–­è¶³é¬¼");
                set("owner_id","duanzu gui");
         }
 }

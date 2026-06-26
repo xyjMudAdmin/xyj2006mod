@@ -1,5 +1,5 @@
 // dizang.c
-// hell µÄ·¨Êõ
+// hell çš„æ³•æœ¯
 #include <ansi.h>
 
 inherit SSERVER;
@@ -10,31 +10,31 @@ int cast(object me, object target)
         int damage, ap, dp;
 
         if( !target ) target = offensive_target(me);
-        if(me->query("family/family_name")!="ÑÖÂÞµØ¸®")
-                return notify_fail("Äã²»ÊÇµØ¸®µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
+        if(me->query("family/family_name")!="é˜Žç½—åœ°åºœ")
+                return notify_fail("ä½ ä¸æ˜¯åœ°åºœå¼Ÿå­ï¼Œä¸èƒ½ä½¿ç”¨è¿™é¡¹æŠ€èƒ½ï¼\n");
 
         if( !target
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒªÇëµØ²ØÆÐÈøÖÆ²ÃË­£¿\n");
+                return notify_fail("ä½ è¦è¯·åœ°è—è©è¨åˆ¶è£è°ï¼Ÿ\n");
 
         if((int)me->query("mana") < 200+(int)me->query("mana_factor") )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("sen") < 50 )
-                return notify_fail("ÄãÎÞ·¨¼¯ÖÐ¾«Á¦ºô»½µØ²ØÆÐÈø£¡\n");
+                return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›å‘¼å”¤åœ°è—è©è¨ï¼\n");
 
         me->add("mana", -100-(int)me->query("mana_factor"));
         me->receive_damage("sen", 50);
 
         if( random(me->query("max_mana")) < 100 ) {
-                write("ÄãÊ§°ÜÁË£¡\n");
+                write("ä½ å¤±è´¥äº†ï¼\n");
                 return 1;
         }
 
         msg = HIY
-"$N¿ÚÖÐÄîÁË¼¸¾äÖäÎÄ£¬ò¯³ÏµØÆíÇóµØ²ØÆÐÈøÖú$NÓùµÐ¡£\nÒ»ÕóÑÌÎíÖÐµØ²ØÆÐÈøÏÖÐÎÁË¡£ÊÖÖÐµÄ¸¿ÁúË÷¹îÒìµØ³éÏò$n£¡\n" NOR;
+"$Nå£ä¸­å¿µäº†å‡ å¥å’’æ–‡ï¼Œè™”è¯šåœ°ç¥ˆæ±‚åœ°è—è©è¨åŠ©$Nå¾¡æ•Œã€‚\nä¸€é˜µçƒŸé›¾ä¸­åœ°è—è©è¨çŽ°å½¢äº†ã€‚æ‰‹ä¸­çš„ç¼šé¾™ç´¢è¯¡å¼‚åœ°æŠ½å‘$nï¼\n" NOR;
 
         ap = me->query_skill("spells");
         ap = ( ap * ap * ap / (4 * 400) ) * (int)me->query("sen");
@@ -50,7 +50,7 @@ random((int)target->query("eff_sen") / 2);
                 if( damage > 0 ) {
 //finally damage also depends on enabled spells level.
                 damage +=random((damage*(int)me->query_skill("spells"))/100);
-                        msg += HIC "½á¹û$n±»³é¸öÕý×Å£¬Ñª»¨·É½¦£¬ÊÜÉË²»Çá£¡\n" NOR;
+                        msg += HIC "ç»“æžœ$nè¢«æŠ½ä¸ªæ­£ç€ï¼Œè¡€èŠ±é£žæº…ï¼Œå—ä¼¤ä¸è½»ï¼\n" NOR;
                         target->receive_damage("sen", damage, me);
                         target->receive_wound("sen", damage/3, me);
                         target->receive_damage("kee", damage, me);
@@ -60,7 +60,7 @@ random((int)target->query("eff_sen") / 2);
             else {
 //here, cast failed and the target's mana_factor will be added to the previous 
 //damage to hurt yourself:(...note, damage<0.
-                        msg += HIC "½á¹û¸¿ÁúË÷±»$nÒÔ·¨Á¦·´¼¤£¬·´¶ø³éÖÐÁË$N£¡\n" NOR;
+                        msg += HIC "ç»“æžœç¼šé¾™ç´¢è¢«$nä»¥æ³•åŠ›åæ¿€ï¼Œåè€ŒæŠ½ä¸­äº†$Nï¼\n" NOR;
                 damage -= (int)target->query("mana_factor");
                 damage -=random((-damage*(int)target->query_skill("spells"))/100);
                         me->receive_damage("sen", -damage, target);
@@ -71,12 +71,12 @@ random((int)target->query("eff_sen") / 2);
             }
              } 
         else
-                msg += "µ«ÊÇ±»$n¶ã¿ªÁË¡£\n";
+                msg += "ä½†æ˜¯è¢«$nèº²å¼€äº†ã€‚\n";
 
         message_vision(msg, me, target);
         if( damage > 0 ) COMBAT_D->report_status(target);
         else if( damage < 0 ) COMBAT_D->report_status(me);
-//damage=0 corresponding to "µ«ÊÇ±»$n¶ã¿ªÁË¡£\n"--no report.    
+//damage=0 corresponding to "ä½†æ˜¯è¢«$nèº²å¼€äº†ã€‚\n"--no report.    
 
         if( !target->is_fighting(me) ) {
                 if( living(target) ) {

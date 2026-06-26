@@ -14,7 +14,7 @@ int filter_listener(object ob);
 void ready_to_start()
 {
         remove_call_out("process_story");
-        call_out("start_story", 1800);//¼ä¸ôÊ±¼ä
+        call_out("start_story", 1800);//é—´éš”æ—¶é—´
 }
 void go_on_process(object ob)
 {
@@ -26,8 +26,8 @@ void go_on_process(object ob)
 void create()
 {
         seteuid(ROOT_UID);
-        set("channel_id", "ÊÂ¼þ¾«Áé");
-        CHANNEL_D->do_channel( this_object(), "sys", "ÊÂ¼þÏµÍ³ÒÑ¾­Æô¶¯¡£");
+        set("channel_id", "äº‹ä»¶ç²¾çµ");
+        CHANNEL_D->do_channel( this_object(), "sys", "äº‹ä»¶ç³»ç»Ÿå·²ç»å¯åŠ¨ã€‚");
 
         history = allocate_mapping(sizeof(story_name));
         ready_to_start();
@@ -48,7 +48,7 @@ void start_story(string name)
         object ob;
         int i;
         ready_to_start();
-        CHANNEL_D->do_channel( this_object(), "sys", "ÊÂ¼þÏµÍ³¿ªÊ¼Ñ¡ÔñÊÂ¼þ¡£");
+        CHANNEL_D->do_channel( this_object(), "sys", "äº‹ä»¶ç³»ç»Ÿå¼€å§‹é€‰æ‹©äº‹ä»¶ã€‚");
 	if (!name) {
         for (i = 0; i < 12; i++)
         {
@@ -66,7 +66,7 @@ void start_story(string name)
         if (i >= 12) return;
 	}
 
-        CHANNEL_D->do_channel( this_object(), "sys", "ÊÂ¼þÏµÍ³Ñ¡ÔñÁËÊÂ¼þ(" + name + ")¡£");
+        CHANNEL_D->do_channel( this_object(), "sys", "äº‹ä»¶ç³»ç»Ÿé€‰æ‹©äº†äº‹ä»¶(" + name + ")ã€‚");
 
         name = "/story/" + name;
         if (ob = find_object(name))
@@ -100,7 +100,7 @@ void process_story(object ob)
         step++;
 
         prompt = ob->prompt();
-if (! prompt) prompt = HIY "¡¾"HIY"´óÌÆÒÝÊÂ"HIY"¡¿ " NOR;
+if (! prompt) prompt = HIY "ã€"HIY"å¤§å”é€¸äº‹"HIY"ã€‘ " NOR;
         if (functionp(line)) catch(line = evaluate(line));
         if (stringp(line))
         {
@@ -151,8 +151,8 @@ void give_gift(string gift, int amount, string msg)
                         ob->move(env);
                 }
                 CHANNEL_D->do_channel( this_object(),
-                        "sys", sprintf(NOR WHT "ÔùÆ·%s" NOR WHT "µôµ½ÁË"
-                                HIC "%s" NOR WHT "(%O" NOR WHT ")¡£\n" NOR,
+                        "sys", sprintf(NOR WHT "èµ å“%s" NOR WHT "æŽ‰åˆ°äº†"
+                                HIC "%s" NOR WHT "(%O" NOR WHT ")ã€‚\n" NOR,
                                ob->name(), env->query("short"), env));
         }
 }

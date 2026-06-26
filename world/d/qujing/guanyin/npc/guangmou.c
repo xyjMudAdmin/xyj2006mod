@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥žè¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼Žï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 
@@ -6,9 +6,9 @@ inherit NPC;
 
 void create()
 {
-       set_name("¹ãÄ±", ({ "guangmou seng", "seng" }));
-   set("long", "Ò»Î»ÄêÇáµÄÉ®ÈË£¬Á³ÉÏ×ÜÊÇ´ø×ÅÈÈÇéµÄÐ¦ÈÝ¡£\nËû¸ºÔðÔÚ´ËÓ­½ÓÇ°À´²Îìø½øÏãµÄ¿ÍÈË¡£\n");
-   set("gender", "ÄÐÐÔ");
+       set_name("å¹¿è°‹", ({ "guangmou seng", "seng" }));
+   set("long", "ä¸€ä½å¹´è½»çš„åƒ§äººï¼Œè„¸ä¸Šæ€»æ˜¯å¸¦ç€çƒ­æƒ…çš„ç¬‘å®¹ã€‚\nä»–è´Ÿè´£åœ¨æ­¤è¿ŽæŽ¥å‰æ¥å‚ç¦…è¿›é¦™çš„å®¢äººã€‚\n");
+   set("gender", "ç”·æ€§");
    set("age", 25);
    set("attitude", "peaceful");
    set("class", "bonze");
@@ -52,5 +52,5 @@ void init()
 void greeting(object ob)
 {
    if( !ob || !present(ob, environment(this_object())) ) return;
-       say( "¹ãÄ±ºÏÊ²µÀ£º°¢ÃÖÍÓ·ð£¬ÕâÎ»" + RANK_D->query_respect(ob) + ",ÊÇÀ´ÐÞÉÆÔµµÄÂð?\n");
+       say( "å¹¿è°‹åˆä»€é“ï¼šé˜¿å¼¥é™€ä½›ï¼Œè¿™ä½" + RANK_D->query_respect(ob) + ",æ˜¯æ¥ä¿®å–„ç¼˜çš„å—?\n");
 }

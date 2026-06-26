@@ -1,4 +1,4 @@
-// roar.c ·ğÃÅÊ¨×Óºğ
+// roar.c ä½›é—¨ç‹®å­å¼
 // Modified by Venus Oct.1997
 
 #include <ansi.h>
@@ -11,10 +11,10 @@ int exert(object me, object target)
     int i, skill, damage;
 
     if( (int)me->query("force") < 600 )
-        return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+        return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 
     if( environment(me)->query("no_fight") )
-        return notify_fail("ÔÚÕâÀï²»ÄÜ¹¥»÷ËûÈË¡£\n");
+        return notify_fail("åœ¨è¿™é‡Œä¸èƒ½æ”»å‡»ä»–äººã€‚\n");
 
     skill = me->query_skill("force");
 
@@ -22,7 +22,7 @@ int exert(object me, object target)
     me->receive_damage("kee", 20);
     me->start_busy(2+random(4));
     message_vision(
-    HIR "$NÉîÉîµØÎüÒ»àíÆø£¬ÕæÁ¦±Å·¢£¬·¢³öÒ»Éù¾ªÌì¶¯µØµÄ¾Şºğ: »¹²»ÊøÊÖ¾ÍÇÜ £¡\n" NOR, me);
+    HIR "$Næ·±æ·±åœ°å¸ä¸€å›—æ°”ï¼ŒçœŸåŠ›è¿¸å‘ï¼Œå‘å‡ºä¸€å£°æƒŠå¤©åŠ¨åœ°çš„å·¨å¼: è¿˜ä¸æŸæ‰‹å°±æ“’ ï¼\n" NOR, me);
 
     ob = all_inventory(environment(me));
     for(i=0; i<sizeof(ob); i++) {
@@ -34,7 +34,7 @@ int exert(object me, object target)
       ob[i]->receive_damage("kee", damage * 2 );
       if( (int)ob[i]->query("force") < skill * 2 )
        {  ob[i]->receive_wound("sen", damage);
-          tell_object(ob[i], "Äã¾õµÃÑÛÇ°Ò»Õó½ğĞÇÂÒÃ°£¬¸Îµ¨¾çÁÒ£¬²»½û±»ÏÅµÃÌ±µ¹ÔÚµØÉÏ!\n");
+          tell_object(ob[i], "ä½ è§‰å¾—çœ¼å‰ä¸€é˜µé‡‘æ˜Ÿä¹±å†’ï¼Œè‚èƒ†å‰§çƒˆï¼Œä¸ç¦è¢«å“å¾—ç˜«å€’åœ¨åœ°ä¸Š!\n");
           ob[i]->start_busy(3+random(4));
        }   
    }

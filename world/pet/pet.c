@@ -1,11 +1,11 @@
 // By Canoe 2001-06-11
-// Ôö¼Ó³èÎï´æµµÃüÁî
-// ¼õÉÙ³èÎïanswerÃüÁî
-// Ôö¼Ó³è°®\±Ş´ò\ÅãÁ·\Î¹Ñø ÃüÁî
+// å¢åŠ å® ç‰©å­˜æ¡£å‘½ä»¤
+// å‡å°‘å® ç‰©answerå‘½ä»¤
+// å¢åŠ å® çˆ±\é­æ‰“\é™ªç»ƒ\å–‚å…» å‘½ä»¤
 //     dote\flog\peilian\feed
 //    sloth\cool\tonicity\zhongcheng
-//    ÀÁ¶è ¡¢Àä¾²¡¢Ç¿×³¡¢ÖÒ³Ï  
-// blockº¯ÊıÊÇ¸ö¹«ÓĞº¯Êı,
+//    æ‡’æƒ° ã€å†·é™ã€å¼ºå£®ã€å¿ è¯š  
+// blockå‡½æ•°æ˜¯ä¸ªå…¬æœ‰å‡½æ•°,
 
 #include <ansi.h>
 inherit NPC;
@@ -18,31 +18,31 @@ private static int can_save=1;
 void create()
 {       
       seteuid(getuid());
-        set_name("³èÎï", ({"pet"}) );
-           set("gender", "Å®ĞÔ");
-        set("race","Ò°ÊŞ");
+        set_name("å® ç‰©", ({"pet"}) );
+           set("gender", "å¥³æ€§");
+        set("race","é‡å…½");
         set("age", 1);
-        set("base_name","ÍÃ");
+        set("base_name","å…”");
         set("attitude", "friendly");
-        set("long","Ğ¡¼Ò»ï¡£Ïà¹ØÃüÁî£ºpeilian dote feed flog\n");
+        set("long","å°å®¶ä¼™ã€‚ç›¸å…³å‘½ä»¤ï¼špeilian dote feed flog\n");
         set("combat_exp", 100);
         set("daoxing",100);
-        set("str",3);//Á¦Á¿
+        set("str",3);//åŠ›é‡
         set("str",3);
         set("cor",3);
-        set("per",3);//ÈİÃ²
-        set("spi",3);//ÁéĞÔ
+        set("per",3);//å®¹è²Œ
+        set("spi",3);//çµæ€§
         if(query("sloth"))
-        set("cps",3+(int)query("sloth")/100);//Àä¾²
+        set("cps",3+(int)query("sloth")/100);//å†·é™
         else set("cps",3);
         if((int)query("cool")>(int)query("sloth"))
-        set("con",3+((int)query("cool")-(int)query("sloth"))/100);//ÌåÖÊ
+        set("con",3+((int)query("cool")-(int)query("sloth"))/100);//ä½“è´¨
         else set("con",3);
-        if(!query("zhongcheng")) set("zhongcheng",100);// ÖÒ³Ï
+        if(!query("zhongcheng")) set("zhongcheng",100);// å¿ è¯š
         set("owner","canoe");
-        set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°½Å", "áá½Å", "Î²°Í" }) );
+        set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰è„š", "å¾Œè„š", "å°¾å·´" }) );
           set("verbs", ({ "bite", "claw" }) );
-        set("ride/msg", "Æï");
+        set("ride/msg", "éª‘");
         set("ride/dodge", 20);
         set_temp("apply/attack", 60);
         set_temp("apply/armor", 60);
@@ -82,18 +82,18 @@ int block(object me,object pet)
 {     
       if(pet->query("owner")!=me->query("id")) 
           {
-           write("³èÎï²»ÈÏÊ¶Äã,ÅÂ±»Äã¹ÕÂô,¾ï×Å×ì²»¸ÒÀíÄã¡£\n"); 
+           write("å® ç‰©ä¸è®¤è¯†ä½ ,æ€•è¢«ä½ æ‹å–,æ’…ç€å˜´ä¸æ•¢ç†ä½ ã€‚\n"); 
            return 0;
           } 
       if(me->is_busy()|| me->query_temp("pending/exercising")||me->is_fight()) 
            {
-           write("ÄãÕıÃ¦×ÅÄØ¡£\n");
+           write("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
            return 0;
            }  
       if(environment(me)->query("no_fight")  ||
       	 environment(me)->query("no_magic") )
       	   {
-      	   write("°²È«Çø½ûÖ¹¶ºÅª³èÎï¡£\n");
+      	   write("å®‰å…¨åŒºç¦æ­¢é€—å¼„å® ç‰©ã€‚\n");
       	   return 0;
       	   }
       else return 1;  
@@ -131,14 +131,14 @@ void init()
 {
         add_action("do_kill",({"kill","fight","steal"}));
         add_action("do_mount","mount");
-        add_action("do_gongji","gongji");//½Ğ×øÆïÈ¥¹¥»÷ ok
-        add_action("do_teach","teach");// Ïò×øÆï´«ÊÚÎä¹¦  ok
-        add_action("do_shape","shape");// ²é¿´×øÆï  ok
-        add_action("do_dote","dote");// ³è°®pet  ok
-        add_action("do_flog","flog");// ±Ş´òpet  ok
-        add_action("do_cundang","cundang");// ³èÎïsave ok
-        add_action("do_feed","feed");// Î¹Ñøpet ok 
-        add_action("do_peilian","peilian");// ÅãÁ· ok
+        add_action("do_gongji","gongji");//å«åéª‘å»æ”»å‡» ok
+        add_action("do_teach","teach");// å‘åéª‘ä¼ æˆæ­¦åŠŸ  ok
+        add_action("do_shape","shape");// æŸ¥çœ‹åéª‘  ok
+        add_action("do_dote","dote");// å® çˆ±pet  ok
+        add_action("do_flog","flog");// é­æ‰“pet  ok
+        add_action("do_cundang","cundang");// å® ç‰©save ok
+        add_action("do_feed","feed");// å–‚å…»pet ok 
+        add_action("do_peilian","peilian");// é™ªç»ƒ ok
 }
 
 int do_mount(string arg)
@@ -152,7 +152,7 @@ int do_mount(string arg)
      who->set_temp("pet",1);
      return 0;
      }
-     message_vision("$n×ó¶ãÓÒÉÁ£¬$NÀÛµÃÂúÍ·´óº¹Ò²Ã»ÆïÉÏÈ¥¡£\n",who,me);
+     message_vision("$nå·¦èº²å³é—ªï¼Œ$Nç´¯å¾—æ»¡å¤´å¤§æ±—ä¹Ÿæ²¡éª‘ä¸Šå»ã€‚\n",who,me);
      return 1;
 }
 int do_kill(string arg)
@@ -176,20 +176,20 @@ int do_kill(string arg)
           switch(verb) {
             case "kill":
               tell_object(environment(this_object()),
-                who->query("name")+"Æ´ÃüµØ¿ŞÁËÆğÀ´£ºÖ÷ÈË£¬"+
-                me->query("name")+"ÒªÉ±ÎÒ£®£®£®¿ì»ØÀ´Ñ½£¡\n");
+                who->query("name")+"æ‹¼å‘½åœ°å“­äº†èµ·æ¥ï¼šä¸»äººï¼Œ"+
+                me->query("name")+"è¦æ€æˆ‘ï¼ï¼ï¼å¿«å›æ¥å‘€ï¼\n");
               break;
             case "fight":
 
               tell_object(environment(this_object()),
-                who->query("name")+"¿ŞÁËÆğÀ´£ºÖ÷ÈË£¬"+
-                me->query("name")+"ÒªÇÀÎÒµÄÌÇ³Ô£®£®£®¿ì»ØÀ´Ñ½£¡\n");
+                who->query("name")+"å“­äº†èµ·æ¥ï¼šä¸»äººï¼Œ"+
+                me->query("name")+"è¦æŠ¢æˆ‘çš„ç³–åƒï¼ï¼ï¼å¿«å›æ¥å‘€ï¼\n");
               break;
             case "steal":
 
               tell_object(environment(this_object()),
-                who->query("name")+"¿ŞÁËÆğÀ´£ºÖ÷ÈË£¬"+
-                me->query("name")+"ÒªÍµ³ÔÎÒµÄÌÇ£¡\n");
+                who->query("name")+"å“­äº†èµ·æ¥ï¼šä¸»äººï¼Œ"+
+                me->query("name")+"è¦å·åƒæˆ‘çš„ç³–ï¼\n");
               break;
           }
         }
@@ -202,12 +202,12 @@ void relay_emote(object ob, string verb)
 
         switch(verb) {
         case "kick":
-                command("say Ö÷ÈË¡«¡«£¬Ö÷ÈË¡«¡«£¬"  + ob->query("name") + "ÌßÎÒÒ®£¡");
+                command("say ä¸»äººï½ï½ï¼Œä¸»äººï½ï½ï¼Œ"  + ob->query("name") + "è¸¢æˆ‘è€¶ï¼");
                 command("kick " + ob->query("id"));
                         break;
         case "slap":
-                command("say Ö÷ÈË¡«¡«£¬Ö÷ÈË¡«¡«£¬"  + ob->query("name") +
-"´òÎÒÒ®£¬ºÃÍ´°¡¡«¡«¡«¡«");
+                command("say ä¸»äººï½ï½ï¼Œä¸»äººï½ï½ï¼Œ"  + ob->query("name") +
+"æ‰“æˆ‘è€¶ï¼Œå¥½ç—›å•Šï½ï½ï½ï½");
                 command("slap " + ob->query("id"));
                         break;
         case "hit":
@@ -226,7 +226,7 @@ void relay_whisper(object me, string msg)
         if (me->query("id")!=query("owner"))
         {
                 message_vision((string)this_object()->query("name")
-                        + "ÒÉ»óµØ¿´×Å$N¡£\n", me);
+                        + "ç–‘æƒ‘åœ°çœ‹ç€$Nã€‚\n", me);
                 return;
         }
         if( strsrch(msg, "chat") != -1 ||
@@ -258,25 +258,25 @@ int do_teach(string arg)
         me = this_player();
           who = this_object();
         if(!myskill = me->query_skill(arg,1))
-        return notify_fail("ÕâÏî¼¼ÄÜÄãºÃÏó»¹²»»áÄØ£¡\n");
+        return notify_fail("è¿™é¡¹æŠ€èƒ½ä½ å¥½è±¡è¿˜ä¸ä¼šå‘¢ï¼\n");
         if(arg != "unarmed" && arg != "parry" && arg != "dodge")
-        return notify_fail("ËüÑ§²»»áÕâÏî¼¼ÄÜµÄ£¡\n");
+        return notify_fail("å®ƒå­¦ä¸ä¼šè¿™é¡¹æŠ€èƒ½çš„ï¼\n");
           if(who->query("owner")==me->query("id")) {
         itskill = query_skill(arg,1);
         if(myskill <= itskill)
-        return notify_fail(name()+"ÒÔ³°Ğ¦µÄÄ¿¹âÍû×ÅÄã¡£\n");
+        return notify_fail(name()+"ä»¥å˜²ç¬‘çš„ç›®å…‰æœ›ç€ä½ ã€‚\n");
         if((int)me->query("potential")-(int)me->query("learned_points") < 1)
-        return notify_fail("ÄãµÄÇ±ÄÜ²»¹»£¡\n");
+        return notify_fail("ä½ çš„æ½œèƒ½ä¸å¤Ÿï¼\n");
         gin_cost = 100/ (int)me->query_int();
         if((int)me->query("gin") < gin_cost)
-        return notify_fail("ÄãÏÔÈ»Ì«ÀÛÁËÃ»ÓĞ°ì·¨½Ì£¡\n");
+        return notify_fail("ä½ æ˜¾ç„¶å¤ªç´¯äº†æ²¡æœ‰åŠæ³•æ•™ï¼\n");
         me->receive_damage("gin",gin_cost);
         me->add("potential",-1);
         amount = (int)me->query_int() * (int)me->query_int()/100;
-        message_vision(sprintf("$N²»ÑáÆä·³µØ½Ì$n¡¸%s¡¹¡£\n",to_chinese(arg)),me,this_object());
+        message_vision(sprintf("$Nä¸åŒå…¶çƒ¦åœ°æ•™$nã€Œ%sã€ã€‚\n",to_chinese(arg)),me,this_object());
         
         improve_skill(arg,amount);
-        message_vision(sprintf("$NËÆºõÕæµÄÑ§»áÁËÒ»Ğ©¡¸%s¡¹£¡\n",to_chinese(arg)),this_object());
+        message_vision(sprintf("$Nä¼¼ä¹çœŸçš„å­¦ä¼šäº†ä¸€äº›ã€Œ%sã€ï¼\n",to_chinese(arg)),this_object());
           }
         return 1;
 }
@@ -304,13 +304,13 @@ int do_shape(string arg)
         int at_pt,pa_pt,do_pt;
         my = query_entire_dbase();
         if((int)query("tonicity")>(int)query("sloth"))
-        set("str",3+((int)query("tonicity")-(int)query("sloth"))/100);//ëöÁ¦
+        set("str",3+((int)query("tonicity")-(int)query("sloth"))/100);//è†‚åŠ›
         if((int)query("zhongcheng")>(int)query("sloth"))
-        set("cor",3+((int)query("zhongcheng")-(int)query("sloth"))/100);//Ğ×ĞÔ
+        set("cor",3+((int)query("zhongcheng")-(int)query("sloth"))/100);//å‡¶æ€§
         set("ride/dodge", 20+(int)query_skill("dodge",1)/2);
         set_temp("apply/attack", 60+query("tonicity")/100);
         set_temp("apply/armor", 60+query("cool")/100);
-        printf("¾«£º%s%3d/ %3d %s(%3d%%)"NOR"  Æø£º%s%3d/ %3d %s(%3d%%)"NOR"  Éñ£º%s%3d/ %3d %s(%3d%%)\n"+NOR,
+        printf("ç²¾ï¼š%s%3d/ %3d %s(%3d%%)"NOR"  æ°”ï¼š%s%3d/ %3d %s(%3d%%)"NOR"  ç¥ï¼š%s%3d/ %3d %s(%3d%%)\n"+NOR,
                 status_color(my["gin"], my["eff_gin"]), my["gin"],my["eff_gin"],
                 status_color(my["eff_gin"], my["max_gin"]),     my["eff_gin"] * 100 / my["max_gin"],
                 status_color(my["kee"], my["eff_kee"]), my["kee"], my["eff_kee"],
@@ -318,19 +318,19 @@ int do_shape(string arg)
                 status_color(my["sen"], my["eff_sen"]), my["sen"], my["eff_sen"],
                 status_color(my["eff_sen"], my["max_sen"]),     my["eff_sen"] * 100 / my["max_sen"]
         );              
-        printf("Ö÷ÈË£º %s\t¾­Ñé£º %d\tµÀĞĞ£º %d\n",
+        printf("ä¸»äººï¼š %s\tç»éªŒï¼š %d\té“è¡Œï¼š %d\n",
         my["owner"], my["combat_exp"],my["daoxing"]
         );
-        printf("ëöÁ¦£º %d\tµ¨Ê¶£º %d\t¶¨Á¦£º %d\t¸ù¹Ç£º %d\n",
+        printf("è†‚åŠ›ï¼š %d\tèƒ†è¯†ï¼š %d\tå®šåŠ›ï¼š %d\tæ ¹éª¨ï¼š %d\n",
         query_str(), query_cor(),query_cps(),query_con(),
         );
-        printf("Àä¾²£º %d\tÇ¿×³£º %d\tÀÁ¶è£º %d\tÖÒ³Ï£º %d\n",
+        printf("å†·é™ï¼š %d\tå¼ºå£®ï¼š %d\tæ‡’æƒ°ï¼š %d\tå¿ è¯šï¼š %d\n",
         query("cool"),query("tonicity"), query("sloth"),query("zhongcheng"),
         );
         at_pt= COMBAT_D->skill_power(this_object(), "unarmed", 1)/100;
         pa_pt= COMBAT_D->skill_power(this_object(), "unarmed", 2);
         do_pt= COMBAT_D->skill_power(this_object(), "dodge", 2);
-        printf("¹¥»÷Á¦£º %d ·ÀÓùÁ¦£º %d ¸½¼Ó¹¥»÷£º %d\t¸½¼Ó·ÀÓù£º %d\n\n",
+        printf("æ”»å‡»åŠ›ï¼š %d é˜²å¾¡åŠ›ï¼š %d é™„åŠ æ”»å‡»ï¼š %d\té™„åŠ é˜²å¾¡ï¼š %d\n\n",
         at_pt+1, pa_pt/2+do_pt/2+1,query_temp("apply/attack"),query_temp("apply/armor")
         );
         printf("/cmds/usr/skillspet"->pet_skill(this_object()));
@@ -344,10 +344,10 @@ int do_cundang()
 	me=this_player();
 	if(pet->query("owner")==me->query("id"))
 	 { 
-        	if(pet->save()) message_vision("$N´æµµ³É¹¦!\n",pet);
-        	else message_vision("$N´æµµÊ§°Ü!\n",pet);
+        	if(pet->save()) message_vision("$Nå­˜æ¡£æˆåŠŸ!\n",pet);
+        	else message_vision("$Nå­˜æ¡£å¤±è´¥!\n",pet);
          }
-        else write(HIW"ÕâÀïÓĞÄãµÄ³èÎï?\n"NOR);
+        else write(HIW"è¿™é‡Œæœ‰ä½ çš„å® ç‰©?\n"NOR);
         return 1;
 }
 
@@ -359,39 +359,39 @@ int do_feed()
        object pet = this_object();
        me = this_player();
         //if ( !arg || !(feeob=present(arg, me)) )
-        //   return notify_fail("ÄãÒª¸øËüÎ¹Ê²Ã´³Ô£¿\n");
+        //   return notify_fail("ä½ è¦ç»™å®ƒå–‚ä»€ä¹ˆåƒï¼Ÿ\n");
         //else if (arg != "grass") 
-        //   return notify_fail("Õâ¶«Î÷³èÎï³Ô²»ÁË¡£\n");  
+        //   return notify_fail("è¿™ä¸œè¥¿å® ç‰©åƒä¸äº†ã€‚\n");  
       if(block(me,pet))
         { 
                 if (me->query("kee")>50)  me->add("kee",-50); 
                 else
                    {
-                   message_vision("$NÑµÁ·¹ı¶È£¬ĞÄÀï½»´á£¬ÔÎÁË¡£\n", me,pet);
+                   message_vision("$Nè®­ç»ƒè¿‡åº¦ï¼Œå¿ƒé‡Œäº¤ç˜ï¼Œæ™•äº†ã€‚\n", me,pet);
                    me->unconcious();
                    return 1;
                    }
          //       destruct(feeob);
-                message_vision("$N¸ø$nÎ¹ÁËÒ»Ğ©Ê³Îï£¬$n½ò½òÓĞÎ¶µÄ³ÔÁËÆğÀ´¡£\n", me,pet);
+                message_vision("$Nç»™$nå–‚äº†ä¸€äº›é£Ÿç‰©ï¼Œ$næ´¥æ´¥æœ‰å‘³çš„åƒäº†èµ·æ¥ã€‚\n", me,pet);
                 me->start_busy(random(2)+1);
                 if ( random(5) != 0 )
                 {
                 pet->add("zhongcheng",random(5)+1);
-                message_vision("$nÇ×êÇµØ¿¿½ü$N,$nµÄÖÒ³Ï¶ÈÔö¼ÓÁË.\n",me,pet);
+                message_vision("$näº²æ˜µåœ°é è¿‘$N,$nçš„å¿ è¯šåº¦å¢åŠ äº†.\n",me,pet);
                        if(random(50)==0)
                        {
                        petskill=pet->query_skill("dodge",1);
                        petskill-=1;
                        if (petskill<0) petskill=0;
                        pet->set_skill("dodge",petskill);
-                       message_vision("$N³ÔÌ«¶à¶ø·¢ÅÖÁË¡£\n",pet);
+                       message_vision("$Nåƒå¤ªå¤šè€Œå‘èƒ–äº†ã€‚\n",pet);
                        }
                 }
                 else
                   {
                   pet->add("zhongcheng",-random(10));
                   if(pet->query("zhongcheng")<0) pet->set("zhongcheng",0);
-                  message_vision("$n³ÔÁË»µ¶«Î÷,À­¶Ç×ÓÁË.ÉúÆøµØ¿´×Å$N¡£\n",me,pet);
+                  message_vision("$nåƒäº†åä¸œè¥¿,æ‹‰è‚šå­äº†.ç”Ÿæ°”åœ°çœ‹ç€$Nã€‚\n",me,pet);
                   }
        }
       return 1;
@@ -407,27 +407,27 @@ int do_dote()
                 if (me->query("kee")>50)  me->add("kee",-50); 
                 else
                    {
-                   message_vision("$NÑµÁ·¹ı¶È£¬ĞÄÀï½»´á£¬ÔÎÁË¡£\n", me,pet);
+                   message_vision("$Nè®­ç»ƒè¿‡åº¦ï¼Œå¿ƒé‡Œäº¤ç˜ï¼Œæ™•äº†ã€‚\n", me,pet);
                    me->unconcious();
                    return 1;
                    }
-                message_vision("$N³è°®µØÅÄÁËÅÄ$nµÄÍ·£¬Ç£×ÅËüÉ¢²½¡£\n", me,pet);
+                message_vision("$Nå® çˆ±åœ°æ‹äº†æ‹$nçš„å¤´ï¼Œç‰µç€å®ƒæ•£æ­¥ã€‚\n", me,pet);
                 me->start_busy(random(2)+1);
                 if ( random(5) != 0 )
                 {
                 pet->add("zhongcheng",random(20)+1);
-                message_vision("$nÇ×êÇµØ¿¿½ü$N,$nµÄÖÒ³Ï¶ÈÔö¼ÓÁË¡£\n",me,pet);
+                message_vision("$näº²æ˜µåœ°é è¿‘$N,$nçš„å¿ è¯šåº¦å¢åŠ äº†ã€‚\n",me,pet);
                        if(random(50)==0)
                        {
                        if(pet->query("zhongcheng")>49) pet->add("zhongcheng",-50);
                        else pet->set("zhongcheng",0);
-                       message_vision("$NĞÄÇé²»ºÃ£¬²»ÀíÄãÁË¡£\n",pet);
+                       message_vision("$Nå¿ƒæƒ…ä¸å¥½ï¼Œä¸ç†ä½ äº†ã€‚\n",pet);
                        }
                 }
                 else
                   {
                   pet->add("sloth",random(10));
-                  message_vision("$n±äÀÁÁË¡£\n",me,pet);
+                  message_vision("$nå˜æ‡’äº†ã€‚\n",me,pet);
                   }
        }
       return 1;
@@ -443,36 +443,36 @@ int do_flog()
                 if(random(pet->query("zhongcheng"))<20)
                    {
                    me->star_busy(2);
-                   message_vision("$nËÆºõ²»Ì«Ìı$NµÄ»°ÁË¡£\n", me,pet);
+                   message_vision("$nä¼¼ä¹ä¸å¤ªå¬$Nçš„è¯äº†ã€‚\n", me,pet);
                    return 1;
                    }
                 
                 if (me->query("kee")>100)  me->add("kee",-100); 
                 else
                    {
-                   message_vision("$NÑµÁ·¹ı¶È£¬ĞÄÀï½»´á£¬ÔÎÁË¡£\n", me,pet);
+                   message_vision("$Nè®­ç»ƒè¿‡åº¦ï¼Œå¿ƒé‡Œäº¤ç˜ï¼Œæ™•äº†ã€‚\n", me,pet);
                    me->unconcious();
                    return 1;
                    }
-                message_vision("$NÍşÑÏµØ¿´×Å$n£¬ÊÖÖĞ±Ş×ÓºÁ²»ÁôÇéµØ±Ş´ò$n¡£\n", me,pet);
+                message_vision("$Nå¨ä¸¥åœ°çœ‹ç€$nï¼Œæ‰‹ä¸­é­å­æ¯«ä¸ç•™æƒ…åœ°é­æ‰“$nã€‚\n", me,pet);
                 me->start_busy(random(2)+1);
                 if ( random(5) != 0 )
                 {
                 pet->add("cool",random(15)+1);
                 pet->add("zhongcheng",-1);
                 pet->add("combat_exp",random(10)+1);
-                message_vision("$n³ÔÁ¦µØ×óÅ²ÓÒÉÁ£¬¿´À´¾­ÑéÔö¼ÓÁË¡£\n",me,pet);
+                message_vision("$nåƒåŠ›åœ°å·¦æŒªå³é—ªï¼Œçœ‹æ¥ç»éªŒå¢åŠ äº†ã€‚\n",me,pet);
                        if(random(50)==0)
                        {
                        if(pet->query("zhongcheng")>49) pet->add("zhongcheng",-50);
                        else pet->set("zhongcheng",0);
-                       message_vision("$N±»Äã´òÅÂÁË£¬¶ÔÄãºÜÊ§Íû¡£\n",pet);
+                       message_vision("$Nè¢«ä½ æ‰“æ€•äº†ï¼Œå¯¹ä½ å¾ˆå¤±æœ›ã€‚\n",pet);
                        }
                 }
                 else
                   {
                   pet->add("cool",-random(10));
-                  message_vision("$nÑµÁ·¹ı¶È£¬ÉíÌå×´¿öÇ·¼ÑÁË¡£\n",me,pet);
+                  message_vision("$nè®­ç»ƒè¿‡åº¦ï¼Œèº«ä½“çŠ¶å†µæ¬ ä½³äº†ã€‚\n",me,pet);
                   }
        }
       return 1;
@@ -488,35 +488,35 @@ int do_peilian()
                if(random(pet->query("zhongcheng"))<20)
                    {
                    me->star_busy(2);
-                   message_vision("$nËÆºõ²»Ì«Ìı$NµÄ»°ÁË¡£\n", me,pet);
+                   message_vision("$nä¼¼ä¹ä¸å¤ªå¬$Nçš„è¯äº†ã€‚\n", me,pet);
                    return 1;
                    }
                if (me->query("kee")>200)  me->add("kee",-200); 
                 else
                    {
-                   message_vision("$NÑµÁ·¹ı¶È£¬ĞÄÀï½»´á£¬ÔÎÁË¡£\n", me,pet);
+                   message_vision("$Nè®­ç»ƒè¿‡åº¦ï¼Œå¿ƒé‡Œäº¤ç˜ï¼Œæ™•äº†ã€‚\n", me,pet);
                    me->unconcious();
                    return 1;
                    }
-                message_vision("$N°Ñ$n´øµ½ÑµÁ·³¡£¬Ç××ÔºÍ$nÒ»ÆğÁ·¹¦¡£\n", me,pet);
+                message_vision("$NæŠŠ$nå¸¦åˆ°è®­ç»ƒåœºï¼Œäº²è‡ªå’Œ$nä¸€èµ·ç»ƒåŠŸã€‚\n", me,pet);
                 me->start_busy(random(2)+1);
                 if ( random(5) != 0 )
                 {
                 pet->add("tonicity",random(15)+1);
                 pet->add("sloth",random(3));
                 pet->add("daoxing",random(10)+1);
-                message_vision("$n¾­¹ıÑµÁ·£¬¸ü¼ÓÇ¿×³ÁË¡£\n",me,pet);
+                message_vision("$nç»è¿‡è®­ç»ƒï¼Œæ›´åŠ å¼ºå£®äº†ã€‚\n",me,pet);
                        if(random(50)==0)
                        {
                        if(pet->query("zhongcheng")>49) pet->add("zhongcheng",-50);
                        else pet->set("zhongcheng",0);
-                       message_vision("$NÀÛµÃ°ëËÀ£¬¶ÔÄãµÄÖÒ³Ï¶È½µµÍÁË¡£\n",pet);
+                       message_vision("$Nç´¯å¾—åŠæ­»ï¼Œå¯¹ä½ çš„å¿ è¯šåº¦é™ä½äº†ã€‚\n",pet);
                        }
                 }
                 else
                   {
                   pet->add("zhongcheng",-random(10));
-                  message_vision("$nÑµÁ·¹ı¶È£¬¿ªÊ¼²»¿ªĞÄÁË¡£\n",me,pet);
+                  message_vision("$nè®­ç»ƒè¿‡åº¦ï¼Œå¼€å§‹ä¸å¼€å¿ƒäº†ã€‚\n",me,pet);
                   }
        }
       return 1;

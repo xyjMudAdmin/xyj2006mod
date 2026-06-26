@@ -1,16 +1,16 @@
 inherit SKILL;
 #include <ansi.h>
 string *dodge_msg = ({
-     "$nÒ»ÕÐ"+BLINK""+HIG"¡¸ÇåË®³Ø±ßÃ÷ÔÂ¡¹"NOR+"£¬$NÖ»¾õÑÛÇ°Ò»»¨£¬²»¼ûÁË$nµÄÉíÓ°¡£\n",
-     "$nÒ»ÕÐ"+HIG"¡¸ÂÌÁøµÌÅÏÌÒ»¨¡¹"NOR+"£¬ÉíÐÎÎ¢»Î£¬ÓÐ¾ªÎÞÏÕµØ±Ü¿ªÁË$NÕâÒ»ÕÐ¡£\n",
-     "Ö»¼û$nÉí×ÓÏòºóÒ»·­£¬Ò»ÕÐ"+BLINK""+HIG"¡¸±ðÊÇÒ»°ã·çÎ¶¡¹"NOR+"£¬ºóµ´¶øÆð£¬ÂÓÏòÒ»ÅÔ¡£\n",
-     "$n¿ÉÊÇ$nÒ»¸ö"+BLINK""+HIG"¡¸Áè¿Õ¼¸Æ¬·ÉÏ¼¡¹"NOR+"£¬³¤Ðä·­·É£¬¶ã¹ý$NÕâÒ»ÕÐ¡£\n",
+     "$nä¸€æ‹›"+BLINK""+HIG"ã€Œæ¸…æ°´æ± è¾¹æ˜Žæœˆã€"NOR+"ï¼Œ$Nåªè§‰çœ¼å‰ä¸€èŠ±ï¼Œä¸è§äº†$nçš„èº«å½±ã€‚\n",
+     "$nä¸€æ‹›"+HIG"ã€Œç»¿æŸ³å ¤ç•”æ¡ƒèŠ±ã€"NOR+"ï¼Œèº«å½¢å¾®æ™ƒï¼Œæœ‰æƒŠæ— é™©åœ°é¿å¼€äº†$Nè¿™ä¸€æ‹›ã€‚\n",
+     "åªè§$nèº«å­å‘åŽä¸€ç¿»ï¼Œä¸€æ‹›"+BLINK""+HIG"ã€Œåˆ«æ˜¯ä¸€èˆ¬é£Žå‘³ã€"NOR+"ï¼ŒåŽè¡è€Œèµ·ï¼ŒæŽ å‘ä¸€æ—ã€‚\n",
+     "$nå¯æ˜¯$nä¸€ä¸ª"+BLINK""+HIG"ã€Œå‡Œç©ºå‡ ç‰‡é£žéœžã€"NOR+"ï¼Œé•¿è¢–ç¿»é£žï¼Œèº²è¿‡$Nè¿™ä¸€æ‹›ã€‚\n",
 });
 int valid_enable(string usage) { return (usage=="dodge"); }
 int valid_learn(object me)
 {
         if( (int)me->query("spi") < 10 )
-                return notify_fail("ÄãµÄÁéÐÔ²»¹»£¬Ã»ÓÐ°ì·¨Á·ÁèÔÆ²½¡£\n");
+                return notify_fail("ä½ çš„çµæ€§ä¸å¤Ÿï¼Œæ²¡æœ‰åŠžæ³•ç»ƒå‡Œäº‘æ­¥ã€‚\n");
         return 1;
 }
 string query_dodge_msg(string limb)
@@ -20,7 +20,7 @@ string query_dodge_msg(string limb)
 int practice_skill(object me)
 {
         if( (int)me->query("sen") < 30 )
-                return notify_fail("ÄãµÄ¾«ÉñÌ«²îÁË£¬²»ÄÜÁ·ÁèÔÆ²½¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žå¤ªå·®äº†ï¼Œä¸èƒ½ç»ƒå‡Œäº‘æ­¥ã€‚\n");
         me->receive_damage("sen", 30);
         return 1;
 }

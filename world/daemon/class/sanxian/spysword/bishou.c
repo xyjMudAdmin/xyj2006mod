@@ -8,51 +8,51 @@ int perform(object me, object target)
         int extra,i,dlkm,temp_extra;
         object weapon;
        if (!(wizardp(me))) {
-       if((string)me->query("family/family_name") != "Èý½çÉ¢ÏÉ")
-                return notify_fail("ÄãµÄ´Ì¿Í½£·¨²»ÊÇÇ×´«£¬²»ÄÜÊ¹³ö[Í¼ÇîØ°ÏÖ]£¡\n");
+       if((string)me->query("family/family_name") != "ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ çš„åˆºå®¢å‰‘æ³•ä¸æ˜¯äº²ä¼ ï¼Œä¸èƒ½ä½¿å‡º[å›¾ç©·åŒ•çŽ°]ï¼\n");
        }
         extra = me->query_skill("spysword",1);
         temp_extra=extra;
-if(me->query("force") < 1000||me->query("mana")<1000||me->query("max_force")<1200) return notify_fail("ÄãµÄ×´Ì¬²»ºÃ£¬ÎÞ·¨Ê¹³ö[Í¼ÇîØ°ÏÖ]¡£\n");
-        if ( extra < 120) return notify_fail("ÄãµÄ´Ì¿Í½£·¨¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»¹ÓÐÒ»¶¨ÄÑ¶È£¡\n");
+if(me->query("force") < 1000||me->query("mana")<1000||me->query("max_force")<1200) return notify_fail("ä½ çš„çŠ¶æ€ä¸å¥½ï¼Œæ— æ³•ä½¿å‡º[å›¾ç©·åŒ•çŽ°]ã€‚\n");
+        if ( extra < 120) return notify_fail("ä½ çš„åˆºå®¢å‰‘æ³•çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›è¿˜æœ‰ä¸€å®šéš¾åº¦ï¼\n");
         if( (int)me->query_skill("sword", 1) < 120)
-                return notify_fail("ÄãµÄ½£·¨»¹Ç·È±ÊìÁ·£¬ÎÞ·¨µÃÐÄÓ¦ÊÖ¡£\n");
+                return notify_fail("ä½ çš„å‰‘æ³•è¿˜æ¬ ç¼ºç†Ÿç»ƒï¼Œæ— æ³•å¾—å¿ƒåº”æ‰‹ã€‚\n");
         if( !target ) target = offensive_target(me);
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("£ÛÍ¼ÇîØ°ÏÖ£ÝÖ»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ¡£\n");
-       if(time()-me->query_temp("bishou_end")<4) return notify_fail("´Ì¿Í½£·¨²»ÄÜÓÃµÃÕâÃ´Æµ·±£¡\n");         
+                return notify_fail("ï¼»å›¾ç©·åŒ•çŽ°ï¼½åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
+       if(time()-me->query_temp("bishou_end")<4) return notify_fail("åˆºå®¢å‰‘æ³•ä¸èƒ½ç”¨å¾—è¿™ä¹ˆé¢‘ç¹ï¼\n");         
         me->set_temp("bishou_end",time());
         weapon = me->query_temp("weapon");
-        msg = HIW "\n$NÍ»È»ÊÕÆðÊÖÖÐ"+ weapon->name()+ HIW"£¬ÇÄÎÞÉùÏ¢µØ×ßµ½$nÉí±ß£¡\n" NOR;
+        msg = HIW "\n$Nçªç„¶æ”¶èµ·æ‰‹ä¸­"+ weapon->name()+ HIW"ï¼Œæ‚„æ— å£°æ¯åœ°èµ°åˆ°$nèº«è¾¹ï¼\n" NOR;
         message_vision(msg,me,target);
         me->add_temp("apply/attack",temp_extra/5);
         me->add_temp("apply/damage",temp_extra/5);
           dlkm = random(5)+2;
         for(i=1;i<=dlkm;i++)
         {msg="";
-         if(i==1)  msg = HIG "\n£Û´Ì¿Í½£·¨£Ý-- °×ºç¹áÈÕ£¡\n" NOR;
-         else if(i==2)  msg = HIR "\n£Û´Ì¿Í½£·¨£Ý-- Á÷ÑªÎå²½£¡\n" NOR;
-         else if(i==3)  msg = HIY "\n£Û´Ì¿Í½£·¨£Ý-- ÌìÏÂçÉËØ£¡\n" NOR;
+         if(i==1)  msg = HIG "\nï¼»åˆºå®¢å‰‘æ³•ï¼½-- ç™½è™¹è´¯æ—¥ï¼\n" NOR;
+         else if(i==2)  msg = HIR "\nï¼»åˆºå®¢å‰‘æ³•ï¼½-- æµè¡€äº”æ­¥ï¼\n" NOR;
+         else if(i==3)  msg = HIY "\nï¼»åˆºå®¢å‰‘æ³•ï¼½-- å¤©ä¸‹ç¼Ÿç´ ï¼\n" NOR;
          else     {  
-                   msg = HIW "\n£Û´Ì¿Í½£·¨£Ý--½ûÕÐ-- Í¼ÇîØ°Ê×ÏÖ£¡" NOR;
+                   msg = HIW "\nï¼»åˆºå®¢å‰‘æ³•ï¼½--ç¦æ‹›-- å›¾ç©·åŒ•é¦–çŽ°ï¼" NOR;
                        target->receive_wound("sen",extra);
                      target->receive_wound("kee",extra);
-                   me->receive_heal("kee",extra); // grin£¬²¹×Ô¼ºµÄÆø
+                   me->receive_heal("kee",extra); // grinï¼Œè¡¥è‡ªå·±çš„æ°”
                   }
         message_vision(msg,me,target);
         if(random((int)me->query("combat_exp")) >(int)target->query("combat_exp")/2)
               {
-                msg =HIC"\nµÃÊÖÁË£¡"NOR;
+                msg =HIC"\nå¾—æ‰‹äº†ï¼"NOR;
                 switch(random(3)) {
-                        case 0:{ msg += YEL "$n¶ãÉÁ²»¼°£¬±»"+ weapon->name()+ YEL "´Ì¸öÕý×Å£¡ÏÊÑª´ÓÐØ¿Úãéãé¶ø³ö£¡\n" NOR;
+                        case 0:{ msg += YEL "$nèº²é—ªä¸åŠï¼Œè¢«"+ weapon->name()+ YEL "åˆºä¸ªæ­£ç€ï¼é²œè¡€ä»Žèƒ¸å£æ±©æ±©è€Œå‡ºï¼\n" NOR;
                                       break;};
                                 
-                        case 1:{ msg += MAG "Õ£ÑÛ¼ä£¬$NÊÖÖÐµÄ"+ weapon->name()+MAG "ÎÞÉùÎÞÏ¢µØ´ÌÖÐÁË$nµÄÑü²¿£¡\n" NOR;
+                        case 1:{ msg += MAG "çœ¨çœ¼é—´ï¼Œ$Næ‰‹ä¸­çš„"+ weapon->name()+MAG "æ— å£°æ— æ¯åœ°åˆºä¸­äº†$nçš„è…°éƒ¨ï¼\n" NOR;
                                       break;};
                                 
-                        case 2:{ msg += HIM "$nÍ»È»Í·²¿Ò»Õó¾çÍ´£¬Ô­À´±»$NÊÖÉÏµÄ"+ weapon->name()+HIM "ºÝºÝ´ÌÉË£¡\n" NOR;
+                        case 2:{ msg += HIM "$nçªç„¶å¤´éƒ¨ä¸€é˜µå‰§ç—›ï¼ŒåŽŸæ¥è¢«$Næ‰‹ä¸Šçš„"+ weapon->name()+HIM "ç‹ ç‹ åˆºä¼¤ï¼\n" NOR;
                                        break;};                               
                               }
                   if (extra>300) extra=300;

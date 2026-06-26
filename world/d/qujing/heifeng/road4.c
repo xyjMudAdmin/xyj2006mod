@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.3
 //  /d/qujing/heifeng/shanlu1.c
 
@@ -7,11 +7,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Æ½Ì¨");
+  set ("short", "å¹³å°");
   set ("long", @LONG
 
-ÕâÊÇÉ½ÉÏµÄÒ»¸ö±È½ÏÆ½Ì¹µÄµØ·½£¬¾­³£ÓĞÈË×øÔÚÕâĞİÏ¢£¬×øÔÚ
-Õâ£¬É½ÉÏµÄ¾°É«¾¡ÊÕÑÛµ×£¬°×ÔÆ£¬É½´¨£¬ºÓÁ÷£¬ÕæÄËÈË¼äÏÉ¾³¡£
+è¿™æ˜¯å±±ä¸Šçš„ä¸€ä¸ªæ¯”è¾ƒå¹³å¦çš„åœ°æ–¹ï¼Œç»å¸¸æœ‰äººååœ¨è¿™ä¼‘æ¯ï¼Œååœ¨
+è¿™ï¼Œå±±ä¸Šçš„æ™¯è‰²å°½æ”¶çœ¼åº•ï¼Œç™½äº‘ï¼Œå±±å·ï¼Œæ²³æµï¼ŒçœŸä¹ƒäººé—´ä»™å¢ƒã€‚
 
 LONG);
 
@@ -35,16 +35,16 @@ int valid_leave(object me, string dir)
         if ( dir =="south" ) {
 
         if( objectp(present("baiyi xiushi", environment(me))))
-        return notify_fail("°×ÒÂĞãÊ¿ÉìÊÖÀ¹×¡ÁËÄã£¡\n");
+        return notify_fail("ç™½è¡£ç§€å£«ä¼¸æ‰‹æ‹¦ä½äº†ä½ ï¼\n");
         if( objectp(present("xiao yao", environment(me)))
          && !me->query_temp("fired") 
          && !me->query("obstacle/hf") )
 
-        return notify_fail("ºöÈ»Ğ¡Ñıµ²×¡ÄãµÄÈ¥Â·¡£\n");
+        return notify_fail("å¿½ç„¶å°å¦–æŒ¡ä½ä½ çš„å»è·¯ã€‚\n");
         
        if (! me->query_temp("apply/name") ||
-        me->query_temp("apply/name")[0] != "½ğ³Ø³¤ÀÏ")
-        return notify_fail("ºöÈ»Ğ¡Ñıµ²×¡ÄãµÄÈ¥Â·¡£\n");
+        me->query_temp("apply/name")[0] != "é‡‘æ± é•¿è€")
+        return notify_fail("å¿½ç„¶å°å¦–æŒ¡ä½ä½ çš„å»è·¯ã€‚\n");
        
          }
         return ::valid_leave(me, dir);

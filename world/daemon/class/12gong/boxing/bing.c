@@ -1,6 +1,6 @@
 // bing.c 
 
-// È¡×Ôfy3Ö®ÂéÆÅº®Á·
+// å–è‡ªfy3ä¹‹éº»å©†å¯’ç»ƒ
 #include <ansi.h>
 inherit SSERVER;
 int perform(object me, object target)
@@ -9,29 +9,29 @@ int perform(object me, object target)
         int attackp, defendp;
 	if( target == me ) target = offensive_target(me);
 	if( !target || !target->is_character() )
-		return notify_fail("ÄãÒª¶ÔË­Ê¹ÓÃ¡°±ùĞÄ¾÷¡±£¿\n");
+		return notify_fail("ä½ è¦å¯¹è°ä½¿ç”¨â€œå†°å¿ƒè¯€â€ï¼Ÿ\n");
 	if( !me->is_fighting(target) )
-		return notify_fail("¡°±ùĞÄ¾÷¡±Ö»¿ÉÒÔÔÚÕ½¶·ÖĞÊ¹ÓÃ£¡\n");
+		return notify_fail("â€œå†°å¿ƒè¯€â€åªå¯ä»¥åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
 	if( objectp(me->query_temp("weapon")) )
-		return notify_fail("Äã±ØĞë¿ÕÊÖ²ÅÄÜÊ¹ÓÃ¡°±ùĞÄ¾÷¡±£¡\n");
+		return notify_fail("ä½ å¿…é¡»ç©ºæ‰‹æ‰èƒ½ä½¿ç”¨â€œå†°å¿ƒè¯€â€ï¼\n");
 //	if( (int)me->query_skill("beiming-zhenqi", 1) < 110 )
-//		return notify_fail("ÄãµÄ±±Ú¤ÕæÆø¹¦Á¦²»¹»£¬²»ÄÜÊ¹ÓÃ¡°±ùĞÄ¾÷¡±¡£\n");
+//		return notify_fail("ä½ çš„åŒ—å†¥çœŸæ°”åŠŸåŠ›ä¸å¤Ÿï¼Œä¸èƒ½ä½¿ç”¨â€œå†°å¿ƒè¯€â€ã€‚\n");
 	if( (int)me->query("force",1) < 270 )
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬²»ÄÜÊ¹ÓÃ¡°±ùĞÄ¾÷¡±¡£\n");
-	if(target->query("disable_type") == HIW "<¶³½©ÖĞ>" NOR)
-		return notify_fail("ÄãÏÖÔÚ²¢²»ĞèÒªÊ¹ÓÃ¡°±ùĞÄ¾÷¡±¡£\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œä¸èƒ½ä½¿ç”¨â€œå†°å¿ƒè¯€â€ã€‚\n");
+	if(target->query("disable_type") == HIW "<å†»åƒµä¸­>" NOR)
+		return notify_fail("ä½ ç°åœ¨å¹¶ä¸éœ€è¦ä½¿ç”¨â€œå†°å¿ƒè¯€â€ã€‚\n");
 	attackp = me->query_skill("boxing", 1);
 	defendp = target->query_skill("force") + target->query_skill("dodge");
-	message_vision( HIW"$NÄæÔË±±Ú¤ÕæÆø£¬ÕÆÖĞÄı³öÎŞÊı¾§Ó¨ÉÁË¸µÄ±ù¾§£¬ÔÚº®¹âÉÁÒ«ÖĞ£¬Ïò$nÏ®À´£¡\n\n"NOR, me, target );
+	message_vision( HIW"$Né€†è¿åŒ—å†¥çœŸæ°”ï¼ŒæŒä¸­å‡å‡ºæ— æ•°æ™¶è¹é—ªçƒçš„å†°æ™¶ï¼Œåœ¨å¯’å…‰é—ªè€€ä¸­ï¼Œå‘$nè¢­æ¥ï¼\n\n"NOR, me, target );
 	if( attackp > defendp / 5 + random(defendp) / 5 ) {
-		message_vision( HIW"ÎŞÊıÉÁÒ«µÄ±ù¾§Î§ÈÆ×Å$nµÄÈ«Éí£¬½¥½¥Äı¾Û³É±ù¿é£¬½«$n¶³ÔÚÆäÖĞ£¡\n"NOR, me, target );
+		message_vision( HIW"æ— æ•°é—ªè€€çš„å†°æ™¶å›´ç»•ç€$nçš„å…¨èº«ï¼Œæ¸æ¸å‡èšæˆå†°å—ï¼Œå°†$nå†»åœ¨å…¶ä¸­ï¼\n"NOR, me, target );
 //		seteuid(ROOT_UID);
-		target->disable_player(HIW"<¶³½©ÖĞ>"NOR);
+		target->disable_player(HIW"<å†»åƒµä¸­>"NOR);
 		target->set_temp("block_msg/all", 1);
                 call_out("remove_frozen", 7 + random((int)me->query_skill("boxing", 1) / 10), target);
 	}
 	else {
-		message_vision("µ«ÊÇ±»$n¶ã¿ªÁË¡£\n", me, target);
+		message_vision("ä½†æ˜¯è¢«$nèº²å¼€äº†ã€‚\n", me, target);
 	}
 	target->kill_ob(me);
 	me->add("force", -270);
@@ -44,7 +44,7 @@ void remove_frozen(object me)
 	me->set_temp("block_msg/all", 0);
 	me->set("disable_type", 0);
 	if ( !me->is_ghost() )
-	message_vision(HIR "$N·¢³öÒ»ÉùÅ­ºğ£¬Ë«±ÛÒ»Õñ£¬½«ÖÜÉíÄı¾ÛµÄ±ù¿éÕğµÃ·ÛËé£¡£¡\n\n" NOR, me);
+	message_vision(HIR "$Nå‘å‡ºä¸€å£°æ€’å¼ï¼ŒåŒè‡‚ä¸€æŒ¯ï¼Œå°†å‘¨èº«å‡èšçš„å†°å—éœ‡å¾—ç²‰ç¢ï¼ï¼\n\n" NOR, me);
 
 }
 

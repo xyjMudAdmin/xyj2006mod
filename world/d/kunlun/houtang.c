@@ -2,11 +2,11 @@ inherit ROOM;
 
 void create()
 {
-        set("short", "ºóÌÃ");
+        set("short", "åå ‚");
         set("long", @LONG
-ÕâÊÇÒ»¼äÊ¯ÊÒ£¬ÀïÃæÖ»ÓĞÒ»Î»ÀÏµÀ³¤¡£ËÄÖÜÈ«ÊÇÊ¯±Ú£¬
-    Ö»ÓĞµÀ³¤ÉíºóÓĞÒ»¸ùºÜÏ¸µÄÉşË÷(rope)Í¨ÏòÁíÍâÒ»±ß£¬
-    Äã¿ÉÒÔÊÔÊÔ(climb) ¡£
+è¿™æ˜¯ä¸€é—´çŸ³å®¤ï¼Œé‡Œé¢åªæœ‰ä¸€ä½è€é“é•¿ã€‚å››å‘¨å…¨æ˜¯çŸ³å£ï¼Œ
+    åªæœ‰é“é•¿èº«åæœ‰ä¸€æ ¹å¾ˆç»†çš„ç»³ç´¢(rope)é€šå‘å¦å¤–ä¸€è¾¹ï¼Œ
+    ä½ å¯ä»¥è¯•è¯•(climb) ã€‚
 
 LONG );
        set("exits", ([
@@ -22,8 +22,8 @@ LONG );
 }
 int valid_leave(object me,string dir)
 {
-        if(dir=="down" && (!me->query("family") || (me->query("family/family_name")!="À¥ÂØÉ½ÓñĞé¶´")) && present("niang",environment(me))) 
-             return notify_fail("¹ã³É×ÓÉìÊÖµ²×¡ÁËÄãµÄÈ¥Â·£¬ËµµÀ£ºÄÇÀïÊÇÎÒÊ¦¸µĞŞµÀµÄµØ·½£¬ÍâÈË²»µÃÈëÄÚ£¡\n");
+        if(dir=="down" && (!me->query("family") || (me->query("family/family_name")!="æ˜†ä»‘å±±ç‰è™šæ´")) && present("niang",environment(me))) 
+             return notify_fail("å¹¿æˆå­ä¼¸æ‰‹æŒ¡ä½äº†ä½ çš„å»è·¯ï¼Œè¯´é“ï¼šé‚£é‡Œæ˜¯æˆ‘å¸ˆå‚…ä¿®é“çš„åœ°æ–¹ï¼Œå¤–äººä¸å¾—å…¥å†…ï¼\n");
         return ::valid_leave(me,dir);
 }
 void init()
@@ -38,18 +38,18 @@ int do_climb(string arg)
         me=this_player();
 
         if ( !arg || ((arg != "rope") ))
-                return notify_fail("ÄãÒªÍùÄÄÈ¥£¿\n");
+                return notify_fail("ä½ è¦å¾€å“ªå»ï¼Ÿ\n");
         else if(me->query("kee")<50)   
           {
            me->unconcious();
-           message_vision("$NÉìÊÖÀ­×¡ÉşË÷£¬ÂıÂıÅÀÁË¹ıÈ¥¡£\n",me);
+           message_vision("$Nä¼¸æ‰‹æ‹‰ä½ç»³ç´¢ï¼Œæ…¢æ…¢çˆ¬äº†è¿‡å»ã€‚\n",me);
           }
         else
           {
            me->add("kee",-50); 
-           message_vision("$NÇáÇáÒ»Ìø£¬Ö»¼ûËÄÖÜÒ»Æ¬ÃÔÃ£¡£\n",me);
+           message_vision("$Nè½»è½»ä¸€è·³ï¼Œåªè§å››å‘¨ä¸€ç‰‡è¿·èŒ«ã€‚\n",me);
            me->move("/d/kunlun/hundun");
-           tell_room(environment(me),"Ö»¼û"+me->name()+"´ÓÃÜÊÒµÄÄÇ±ßÅÀÁËÉÏÀ´¡£\n", me);
+           tell_room(environment(me),"åªè§"+me->name()+"ä»å¯†å®¤çš„é‚£è¾¹çˆ¬äº†ä¸Šæ¥ã€‚\n", me);
            return 1;
            }
         return 1;

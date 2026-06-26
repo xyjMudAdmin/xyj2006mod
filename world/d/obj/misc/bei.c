@@ -6,26 +6,26 @@ inherit ITEM;
 
 void create()
 {
-   set_name( HIG "¡ù"+HIC+"Î×Ê¦¼ÍÄî±®"+HIG+"¡ù" NOR , ({ "jinian bei" }) );
+   set_name( HIG "â€»"+HIC+"å·«å¸ˆçºªå¿µç¢‘"+HIG+"â€»" NOR , ({ "jinian bei" }) );
    set_weight(200000);
    set("long", @LONG
-ÕâÊÇÎªÏÉÂÂÇéÔµµÄ´´ÊÀÓ¢ĞÛÃÇÊ÷Á¢µÄ¼ÍÄî±®
-ÒÔÏÂÊÇËûÃÇµÄÃû×Ö£º
+è¿™æ˜¯ä¸ºä»™ä¾£æƒ…ç¼˜çš„åˆ›ä¸–è‹±é›„ä»¬æ ‘ç«‹çš„çºªå¿µç¢‘
+ä»¥ä¸‹æ˜¯ä»–ä»¬çš„åå­—ï¼š
 
-            ¡î: Éñ    Áú (  cnd  )
-            ¡î: ÓÎÏ·ÍÃ×Ó ( guoth )
-            ¡î: Ò»Ò¶ÖªÇï ( vikee )
-            ¡î: Óê    µã (yudian )
-            ¡î: °Ë ´ó Íõ ( caoji )
-            ¡î: ÂÌ ÎŞ ³£ (greenwc)
-            ¡î: ºì    ¶¹ (hongdou)
+            â˜†: ç¥    é¾™ (  cnd  )
+            â˜†: æ¸¸æˆå…”å­ ( guoth )
+            â˜†: ä¸€å¶çŸ¥ç§‹ ( vikee )
+            â˜†: é›¨    ç‚¹ (yudian )
+            â˜†: å…« å¤§ ç‹ ( caoji )
+            â˜†: ç»¿ æ—  å¸¸ (greenwc)
+            â˜†: çº¢    è±† (hongdou)
 
-         Ï£ÍûÄúÒ²ÄÜ³ÉÎªÀï±ßÆäÖĞµÄÒ»Ô±
+         å¸Œæœ›æ‚¨ä¹Ÿèƒ½æˆä¸ºé‡Œè¾¹å…¶ä¸­çš„ä¸€å‘˜
 LONG);
        if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "×ù");
+                set("unit", "åº§");
                 set("material", "stone");
                 set("value", 2000);
                 set("no_get", 1);

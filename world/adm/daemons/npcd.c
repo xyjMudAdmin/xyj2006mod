@@ -66,9 +66,9 @@ void init_npc_skill(object ob, int lvl)
                 
 }
 
-string *nations = ({ "ÖĞ¹ú", "ÑÅµäÊ¥³Ç", "¹ê´È", "ºÉÀ¼", "ÌìóÃ", "ÃÉ¹Å",
-                     "¶íÂŞË¹", "Ó¢¼ªÀû", "·¨À¼Î÷", "Î÷°àÑÀ", "ÆÏÌÑÑÀ",
-                     "±ÈÀûÊ±", "Ëş¼ª¿ËË¹Ì¹", "¹şÉ³¿ËË¹Ì¹", "ÎÚ×È±ğ¿ËË¹Ì¹" });
+string *nations = ({ "ä¸­å›½", "é›…å…¸åœ£åŸ", "é¾Ÿæ…ˆ", "è·å…°", "å¤©ç«º", "è’™å¤",
+                     "ä¿„ç½—æ–¯", "è‹±å‰åˆ©", "æ³•å…°è¥¿", "è¥¿ç­ç‰™", "è‘¡è„ç‰™",
+                     "æ¯”åˆ©æ—¶", "å¡”å‰å…‹æ–¯å¦", "å“ˆæ²™å…‹æ–¯å¦", "ä¹Œå…¹åˆ«å…‹æ–¯å¦" });
 
 // generate a npc with nation & skill level
 object create_npc(string nation, int lvl)
@@ -77,28 +77,28 @@ object create_npc(string nation, int lvl)
 
         switch (nation)
         {
-        case "ÖĞ¹ú":
+        case "ä¸­å›½":
                 ob = new(CLASS_D("generate") + "/chinese");
                 NPC_D->generate_cn_name(ob);
                 break;
-        case "ÑÅµäÊ¥³Ç":
+        case "é›…å…¸åœ£åŸ":
                 ob = new(CLASS_D("generate") + "/japanese");
                 NPC_D->generate_jp_name(ob);
                 break;
-        case "»¨Øİ×ÓÄ£":
-        case "¹ê´È":
-        case "Ó¢¼ªÀû":
-        case "·¨À¼Î÷":
-        case "Î÷°àÑÀ":
-        case "ÆÏÌÑÑÀ":
-        case "±ÈÀûÊ±":
-        case "ºÉÀ¼":
-        case "ÌìóÃ":
-        case "¶íÂŞË¹":
-        case "Ëş¼ª¿ËË¹Ì¹":
-        case "¹şÉ³¿ËË¹Ì¹":
-        case "ÎÚ×È±ğ¿ËË¹Ì¹":
-        case "ÃÉ¹Å":
+        case "èŠ±å‰Œå­æ¨¡":
+        case "é¾Ÿæ…ˆ":
+        case "è‹±å‰åˆ©":
+        case "æ³•å…°è¥¿":
+        case "è¥¿ç­ç‰™":
+        case "è‘¡è„ç‰™":
+        case "æ¯”åˆ©æ—¶":
+        case "è·å…°":
+        case "å¤©ç«º":
+        case "ä¿„ç½—æ–¯":
+        case "å¡”å‰å…‹æ–¯å¦":
+        case "å“ˆæ²™å…‹æ–¯å¦":
+        case "ä¹Œå…¹åˆ«å…‹æ–¯å¦":
+        case "è’™å¤":
                 return 0;
         }
 
@@ -124,11 +124,11 @@ object create_challenger()
 
         max_level++;
 
-        // Ã»ÓĞÖĞ¹úÌôÕ½Õß
-        n = nations - ({ "ÖĞ¹ú" });
+        // æ²¡æœ‰ä¸­å›½æŒ‘æˆ˜è€…
+        n = nations - ({ "ä¸­å›½" });
 
         // temp: only japanese challenger
-        n = ({ "ÑÅµäÊ¥³Ç" });
+        n = ({ "é›…å…¸åœ£åŸ" });
         return create_npc(n[random(sizeof(n))], 1 + random(max_level));
 }
 

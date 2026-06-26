@@ -5,13 +5,13 @@ inherit F_MASTER;
 
 void create()
 {
-  set_name("´óÊÆÖÁÆĞÈø", ({"dashizhi pusa", "dashizhi", "dashi", "pusa"}));
+  set_name("å¤§åŠ¿è‡³è©è¨", ({"dashizhi pusa", "dashizhi", "dashi", "pusa"}));
   set ("long", @LONG
-ÄÏÎŞ°¢ÃÖÍÓ·ğ´ÎÍ½£¬¹ÛÊÀÒôÆĞÈøµÄÊ¦µÜ£¬Èı
-ÈË²¢³ÆÎ÷·½ÈıÉñ¡£
+å—æ— é˜¿å¼¥é™€ä½›æ¬¡å¾’ï¼Œè§‚ä¸–éŸ³è©è¨çš„å¸ˆå¼Ÿï¼Œä¸‰
+äººå¹¶ç§°è¥¿æ–¹ä¸‰ç¥ã€‚
 LONG);
-  set("title", "Î÷·½ÈıÉñÖ®");
-  set("gender", "ÄĞĞÔ");
+  set("title", "è¥¿æ–¹ä¸‰ç¥ä¹‹");
+  set("gender", "ç”·æ€§");
   set("age", 400);
   set("str", 40);
   set("per", 40);
@@ -53,7 +53,7 @@ LONG);
 	set("combat_exp", 2000000);
 	set("daoxing", 10000000);
 
-	create_family("ÄÏº£ÆÕÍÓÉ½", 1, "ÆĞÈø");
+	create_family("å—æµ·æ™®é™€å±±", 1, "è©è¨");
   setup();
 
 	carry_object("/d/obj/weapon/hammer/falun2")->wield();
@@ -62,7 +62,7 @@ LONG);
 
 int accept_fight(object me)
 {
-  command("say Ê©Ö÷ÍæĞ¦ÁË\n");
+  command("say æ–½ä¸»ç©ç¬‘äº†\n");
 return 0;
 }
 
@@ -70,16 +70,16 @@ int attempt_apprentice(object ob)
 {
 	string myname=RANK_D->query_respect(ob);
             if (!((string)ob->query("bonze/class") =="bonze" )) {
-		command("say ÎÒ·ğÃÅÉñÍ¨¹ã´ó£¬" + RANK_D->query_respect(ob) + "Óû³ÉÕı¹û£¬ÏÈÈëÎÒÃÅ¡£\n");
+		command("say æˆ‘ä½›é—¨ç¥é€šå¹¿å¤§ï¼Œ" + RANK_D->query_respect(ob) + "æ¬²æˆæ­£æœï¼Œå…ˆå…¥æˆ‘é—¨ã€‚\n");
 return 0;
 }
 if ((int)ob->query_skill("buddhism")< 100) 
 {
-      command("say Ê©Ö÷¶Ô·ğ·¨µÄÑĞ¾¿»¹²»¹»¾«Éî£¡");
+      command("say æ–½ä¸»å¯¹ä½›æ³•çš„ç ”ç©¶è¿˜ä¸å¤Ÿç²¾æ·±ï¼");
 return 0;
 }
 	command("pat " + ob->query("id") );
-	command("say ºÃ£¡Õâ²ÅÊÇÎÒ·ğÃÅµÄºÃµÜ×Ó¡£Ö»Òª¶à¼ÓÅ¬Á¦£¬¶¨¿ÉÔç³ÉÕı¹û¡£\n");
+	command("say å¥½ï¼è¿™æ‰æ˜¯æˆ‘ä½›é—¨çš„å¥½å¼Ÿå­ã€‚åªè¦å¤šåŠ åŠªåŠ›ï¼Œå®šå¯æ—©æˆæ­£æœã€‚\n");
 	command("recruit " + ob->query("id") );
 	return;	
 }
@@ -87,9 +87,9 @@ return 0;
 void die()
 {
         if( environment() ) {
-        message("sound", "\n\n´óÊÆÖÁÆĞÈøÒ¡Í·Ì¾µÀ£ºÔ©Äõ£¡ÕæÊÇÔ©Äõ£¡n\n", environment());
+        message("sound", "\n\nå¤§åŠ¿è‡³è©è¨æ‘‡å¤´å¹é“ï¼šå†¤å­½ï¼çœŸæ˜¯å†¤å­½ï¼n\n", environment());
         command("sigh");
-        message("sound", "\n´óÊÆÖÁÆĞÈø¼İÏéÔÆ£¬µÇ²ÊÎí£¬¾¶ÍùÎ÷·½È¥ÁË¡£¡£¡£\n\n", environment());
+        message("sound", "\nå¤§åŠ¿è‡³è©è¨é©¾ç¥¥äº‘ï¼Œç™»å½©é›¾ï¼Œå¾„å¾€è¥¿æ–¹å»äº†ã€‚ã€‚ã€‚\n\n", environment());
 }
 
 	destruct(this_object());

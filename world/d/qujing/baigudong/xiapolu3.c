@@ -4,12 +4,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ÏÂÆÂÂ·");
+  set ("short", "ä¸‹å¡è·¯");
   set ("long", @LONG
 
-    ËÄÖÜ¾²ÇÄÇÄµÄ£¬Ã»ÓÐÒ»µãÉùÒô£¬¿ÕÆøËÆºõÄý¼¯²»¶¯ÁË£¬
-Â·ÅÔÓÐ¼¸¿ÃÒ°Àî×ÓÊ÷(tree),²»ÖªµÀÊ÷ÉÏ»¹ÓÐÃ»ÓÐ¹ûÊµ£¬
-¿ÉÒÔÒ¡¶¯¿´¿´ÓÐÃ»ÓÐ¹û×Ó¡£
+    å››å‘¨é™æ‚„æ‚„çš„ï¼Œæ²¡æœ‰ä¸€ç‚¹å£°éŸ³ï¼Œç©ºæ°”ä¼¼ä¹Žå‡é›†ä¸åŠ¨äº†ï¼Œ
+è·¯æ—æœ‰å‡ æ£µé‡ŽæŽå­æ ‘(tree),ä¸çŸ¥é“æ ‘ä¸Šè¿˜æœ‰æ²¡æœ‰æžœå®žï¼Œ
+å¯ä»¥æ‘‡åŠ¨çœ‹çœ‹æœ‰æ²¡æœ‰æžœå­ã€‚
   
 LONG);
 
@@ -35,17 +35,17 @@ int do_yao(string arg)
   object ob;
   object here=environment(me);
   int num=0;
-  if(!arg) return notify_fail("ÄãÒªÒ¡Ê²Ã´?\n");
-    if((arg!="tree")&&(arg!="Ê÷")&&(arg!="shu"))
-       return notify_fail("ÄãÒªÒ¡Ê²Ã´?\n");
+  if(!arg) return notify_fail("ä½ è¦æ‘‡ä»€ä¹ˆ?\n");
+    if((arg!="tree")&&(arg!="æ ‘")&&(arg!="shu"))
+       return notify_fail("ä½ è¦æ‘‡ä»€ä¹ˆ?\n");
    if((num=me->query_temp("baigudong/guo"))>3) 
      {
       me->receive_damage("kee",20);
-      return notify_fail("ÄãÊ¹¾¢Ò¡ÁËÒ¡Ê÷£¬Ã»ÓÐ¹û×ÓµôÏÂÀ´¡£¿´À´ÊÇÃ»ÓÐ¹û×ÓÁË!\n");
+      return notify_fail("ä½ ä½¿åŠ²æ‘‡äº†æ‘‡æ ‘ï¼Œæ²¡æœ‰æžœå­æŽ‰ä¸‹æ¥ã€‚çœ‹æ¥æ˜¯æ²¡æœ‰æžœå­äº†!\n");
      } 
     num+=1;
     me->set_temp("baigudong/guo",num);
-    message_vision("ÄãÊ¹¾¢Ò¡ÁËÒ¡Ê÷£¬Ñ½£¬µôÏÂÀ´Ò»¸öÒ°¹û¡£\n",me);
+    message_vision("ä½ ä½¿åŠ²æ‘‡äº†æ‘‡æ ‘ï¼Œå‘€ï¼ŒæŽ‰ä¸‹æ¥ä¸€ä¸ªé‡Žæžœã€‚\n",me);
     me->receive_damage("kee",35);
    ob=new("/d/qujing/baigudong/obj/guo");
    ob->move(here);

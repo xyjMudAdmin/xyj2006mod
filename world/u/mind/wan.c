@@ -6,10 +6,10 @@ inherit F_VENDOR_SALE;
 void create()
 {
   reload("zhuzi_wan_koufu");
-  set_name("Íò¿Ú¸£", ({"wan koufu", "wan"}));
+  set_name("ä¸‡å£ç¦", ({"wan koufu", "wan"}));
   set("shop_id", ({"wankoufu", "wan", "koufu"}));
-  set("gender", "ÄÐÐÔ");
-  set("shop_title", "Íò¿Ú¸£");
+  set("gender", "ç”·æ€§");
+  set("shop_title", "ä¸‡å£ç¦");
   set("combat_exp", 10000);
   set("age", 50);
   set("per", 34);
@@ -65,10 +65,10 @@ int accept_object(object me, object ob)
         object lw;
         lw=new("/u/mind/lwbook.c");
         
- if((string)ob->query("name")=="ÍÅÔ²ÑçÏ¯" )
+ if((string)ob->query("name")=="å›¢åœ†å®´å¸­" )
         {
          command("smile");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓÐÐÄÈË£¬°³¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œä¿ºå°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
         lw->move(me);
         

@@ -4,15 +4,15 @@ inherit ITEM;
 
 void create()
 {
-        set_name(MAG"×Ï¾§Ê¯"NOR, ({"zijing shi", "zijing", "shi"}));
+        set_name(MAG"ç´«æ™¶çŸ³"NOR, ({"zijing shi", "zijing", "shi"}));
 	set_weight(1);
 	if( clonep() )
     		set_default_object(__FILE__);
   	else {
 		set("no_sell",1);
 		set("value",0);
-		set("unit","¿Å");
-		set("long","Æß²ÊË®¾§Ö®Ò»¡£\n");
+		set("unit","é¢—");
+		set("long","ä¸ƒå½©æ°´æ™¶ä¹‹ä¸€ã€‚\n");
 	}
 	setup();
 }
@@ -43,7 +43,7 @@ void destruct_me(object where, object me)
 	object pearl;
         if( pearl=new("/d/npc/obj/jingshi"))
         	pearl->move(where);
-	message_vision("$NÊÖÖĞµÄ$nÍ»Õ¨ÁÑ¿ªÀ´£¬Ò»µÀÏ¼¹â¹ıºó±ãÊ§È¥ÁËÑÕÉ«¡£\n",where,me);
+	message_vision("$Næ‰‹ä¸­çš„$nçªç‚¸è£‚å¼€æ¥ï¼Œä¸€é“éœå…‰è¿‡åä¾¿å¤±å»äº†é¢œè‰²ã€‚\n",where,me);
 	destruct(me);
 }
 int do_combine()
@@ -53,22 +53,22 @@ int do_combine()
 	a=this_object();
 
 	if( (int)me->query("force") < 2000)
-		return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¬ºÜÄÑ·¢»ÓÆß²ÊË®¾§µÄÍşÁ¦¡£\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼Œå¾ˆéš¾å‘æŒ¥ä¸ƒå½©æ°´æ™¶çš„å¨åŠ›ã€‚\n");
 	if( (int)me->query("mana") < 2000)
-		return notify_fail("ÄãµÄ·¨Á¦²»×ã£¬²»ÄÜ¶´Ï¤Æß²ÊË®¾§µÄ¶¯Ïò¡£\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸è¶³ï¼Œä¸èƒ½æ´æ‚‰ä¸ƒå½©æ°´æ™¶çš„åŠ¨å‘ã€‚\n");
 
 	 if ( !(b=present("huangjing shi",me)))
-                return notify_fail("Äã½«ÊÖÖĞË®¾§Ê¯°ÚÅªÁË¼¸ÏÂ£¬È´Ò»ÎŞËù»ñ£¬´ó¸Å»¹Ã»ÓĞÊÕ¼¯¹»¡£\n");
+                return notify_fail("ä½ å°†æ‰‹ä¸­æ°´æ™¶çŸ³æ‘†å¼„äº†å‡ ä¸‹ï¼Œå´ä¸€æ— æ‰€è·ï¼Œå¤§æ¦‚è¿˜æ²¡æœ‰æ”¶é›†å¤Ÿã€‚\n");
         if ( !(c=present("hongjing shi",me)))
-                return notify_fail("Äã½«ÊÖÖĞË®¾§Ê¯°ÚÅªÁË¼¸ÏÂ£¬È´Ò»ÎŞËù»ñ£¬´ó¸Å»¹Ã»ÓĞÊÕ¼¯¹»¡£\n");
+                return notify_fail("ä½ å°†æ‰‹ä¸­æ°´æ™¶çŸ³æ‘†å¼„äº†å‡ ä¸‹ï¼Œå´ä¸€æ— æ‰€è·ï¼Œå¤§æ¦‚è¿˜æ²¡æœ‰æ”¶é›†å¤Ÿã€‚\n");
         if ( !(d=present("chengjing shi",me)))
-                return notify_fail("Äã½«ÊÖÖĞË®¾§Ê¯°ÚÅªÁË¼¸ÏÂ£¬È´Ò»ÎŞËù»ñ£¬´ó¸Å»¹Ã»ÓĞÊÕ¼¯¹»¡£\n");
+                return notify_fail("ä½ å°†æ‰‹ä¸­æ°´æ™¶çŸ³æ‘†å¼„äº†å‡ ä¸‹ï¼Œå´ä¸€æ— æ‰€è·ï¼Œå¤§æ¦‚è¿˜æ²¡æœ‰æ”¶é›†å¤Ÿã€‚\n");
         if ( !(e=present("lanjing shi",me)))
-                return notify_fail("Äã½«ÊÖÖĞË®¾§Ê¯°ÚÅªÁË¼¸ÏÂ£¬È´Ò»ÎŞËù»ñ£¬´ó¸Å»¹Ã»ÓĞÊÕ¼¯¹»¡£\n");
+                return notify_fail("ä½ å°†æ‰‹ä¸­æ°´æ™¶çŸ³æ‘†å¼„äº†å‡ ä¸‹ï¼Œå´ä¸€æ— æ‰€è·ï¼Œå¤§æ¦‚è¿˜æ²¡æœ‰æ”¶é›†å¤Ÿã€‚\n");
         if ( !(f=present("lvjing shi",me)))
-                return notify_fail("Äã½«ÊÖÖĞË®¾§Ê¯°ÚÅªÁË¼¸ÏÂ£¬È´Ò»ÎŞËù»ñ£¬´ó¸Å»¹Ã»ÓĞÊÕ¼¯¹»¡£\n");
+                return notify_fail("ä½ å°†æ‰‹ä¸­æ°´æ™¶çŸ³æ‘†å¼„äº†å‡ ä¸‹ï¼Œå´ä¸€æ— æ‰€è·ï¼Œå¤§æ¦‚è¿˜æ²¡æœ‰æ”¶é›†å¤Ÿã€‚\n");
         if ( !(g=present("baijing shi",me)))
-                return notify_fail("Äã½«ÊÖÖĞË®¾§Ê¯°ÚÅªÁË¼¸ÏÂ£¬È´Ò»ÎŞËù»ñ£¬´ó¸Å»¹Ã»ÓĞÊÕ¼¯¹»¡£\n");
+                return notify_fail("ä½ å°†æ‰‹ä¸­æ°´æ™¶çŸ³æ‘†å¼„äº†å‡ ä¸‹ï¼Œå´ä¸€æ— æ‰€è·ï¼Œå¤§æ¦‚è¿˜æ²¡æœ‰æ”¶é›†å¤Ÿã€‚\n");
 
 	if( real=new("/d/npc/obj/jingshireal")){
 		destruct(b);
@@ -78,7 +78,7 @@ int do_combine()
                 destruct(f);
                 destruct(g);
 	real->move(me);
-	message_vision("$N½«ÊÖÖĞË®¾§Ê¯°´Ììî¸Ö®Õó°ÚºÃ£¬Ö»¼û¼¸µÀÏ¼¹âÂÓ¹ı£¬7¿ÅË®¾§Ê¯¾ÓÈ»ºÏÎªÒ»Ìå¡£\n",me);
+	message_vision("$Nå°†æ‰‹ä¸­æ°´æ™¶çŸ³æŒ‰å¤©ç½¡ä¹‹é˜µæ‘†å¥½ï¼Œåªè§å‡ é“éœå…‰æ è¿‡ï¼Œ7é¢—æ°´æ™¶çŸ³å±…ç„¶åˆä¸ºä¸€ä½“ã€‚\n",me);
 	destruct(a);
 	}
 	return 1;

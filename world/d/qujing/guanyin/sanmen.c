@@ -4,17 +4,17 @@ int test_player (object who);
 
 void create ()
 {
-  set ("short", "ÈıÃÅ");
+  set ("short", "ä¸‰é—¨");
   set ("long", @LONG
 
-Õâ¶ùÊÇ»­¶°µñÁº£¬Ã÷´°²Ê»§¡£ÕæÊÇ±ğÓĞ¶´Ìì¡£
+è¿™å„¿æ˜¯ç”»æ ‹é›•æ¢ï¼Œæ˜çª—å½©æˆ·ã€‚çœŸæ˜¯åˆ«æœ‰æ´å¤©ã€‚
 LONG);
  
   set("exits", ([
         "north"  : __DIR__"ermen",
         "south"  : __DIR__"dating",
       ]));
-  create_door("north", "Ê¯ÃÅ", "south", DOOR_CLOSED);
+  create_door("north", "çŸ³é—¨", "south", DOOR_CLOSED);
   setup();
   "obj/board/shibei_b"->foo();
 }
@@ -27,7 +27,7 @@ int valid_leave(object me, string dir)
 		ob0 = present("yao guai",environment(me));
 		if (!ob0)
 			yao->move(environment(me));
-	        return notify_fail("´ÓÃÅºóÉÁ³ö¸öĞ¡ÑıºÈµÀ£ºÊ²Ã´ÈË£¬µ½´¦Ï¹´³£¬ÕÒËÀ°¡£¡\n");
+	        return notify_fail("ä»é—¨åé—ªå‡ºä¸ªå°å¦–å–é“ï¼šä»€ä¹ˆäººï¼Œåˆ°å¤„çé—¯ï¼Œæ‰¾æ­»å•Šï¼\n");
         }
 	}
         return ::valid_leave(me, dir);
@@ -43,9 +43,9 @@ int test_player (object who)
   if (sizeof(names) < 1)
     return 0;
   name = names[0];
-  if (name == "ÁèĞé×Ó")
+  if (name == "å‡Œè™šå­")
     return 1;
-  if (name == "Ñı¹Ö")
+  if (name == "å¦–æ€ª")
     return 1;
   return 0;
 }

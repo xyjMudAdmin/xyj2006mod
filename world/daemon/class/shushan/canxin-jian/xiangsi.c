@@ -17,54 +17,54 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸ÏàË¼Èý½£¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œç›¸æ€ä¸‰å‰‘ã€ï¼Ÿ\n");
 
         if(!me->is_fighting())
-                return notify_fail("¡¸ÏàË¼Èý½£¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œç›¸æ€ä¸‰å‰‘ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
         
-        if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-                return notify_fail("·ÇÊñÉ½²»ÄÜÓÃ¡¸ÏàË¼Èý½£¡¹£¡\n");
+        if(me->query("family/family_name")!="èœ€å±±æ´¾")
+                return notify_fail("éžèœ€å±±ä¸èƒ½ç”¨ã€Œç›¸æ€ä¸‰å‰‘ã€ï¼\n");
         
         if((int)me->query("faith") < 500 )
-                return notify_fail("ÄãµÄÃÅÅÉÖÒ³Ï¶È²»¹»£¡\n");
+                return notify_fail("ä½ çš„é—¨æ´¾å¿ è¯šåº¦ä¸å¤Ÿï¼\n");
 //if(me->query("shushan/ask_zuidao_go") !=1 )
-//return notify_fail("Ã»ÓÐÉËÐÄµÄÌå»á£¬ÓÃ²»ÁË²øÃàµÄ¡¸ÏàË¼Èý½£¡¹£¡\n");
+//return notify_fail("æ²¡æœ‰ä¼¤å¿ƒçš„ä½“ä¼šï¼Œç”¨ä¸äº†ç¼ ç»µçš„ã€Œç›¸æ€ä¸‰å‰‘ã€ï¼\n");
         
         if (me->query_skill_mapped("force")!="zixia-shengong")
-        	return notify_fail("¡¸ÏàË¼Èý½£¡¹±ØÐëÒÔ×ÏÏ¼Éñ¹¦×öµ××Ó£¡\n");
+        	return notify_fail("ã€Œç›¸æ€ä¸‰å‰‘ã€å¿…é¡»ä»¥ç´«éœžç¥žåŠŸåšåº•å­ï¼\n");
         	
         if((int)me->query("max_force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 300 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
         if((int)me->query("sen") < 300 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 if((int)me->query_skill("zixia-shengong", 1) < 100)
-                return notify_fail("ÄãµÄ×ÏÏ¼Éñ¹¦ÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„ç´«éœžç¥žåŠŸä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
  if((int)me->query_skill("canxin-jian", 1) < 100)
-                return notify_fail("ÄãµÄ²ÐÐÄ½£ÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
-        message_vision(MAG"$N¼¯Ë¼ÄýÉñ£¬ÃÍµØÊ©³ö²ÐÐÄ½£µÄ¾øÕÐ¡¸ÏàË¼Èý½£¡¹£¬Ïò$nÁ¬Ðø·¢¶¯½ø¹¥£¡\n"NOR,me,target);
+                return notify_fail("ä½ çš„æ®‹å¿ƒå‰‘ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
+        message_vision(MAG"$Né›†æ€å‡ç¥žï¼ŒçŒ›åœ°æ–½å‡ºæ®‹å¿ƒå‰‘çš„ç»æ‹›ã€Œç›¸æ€ä¸‰å‰‘ã€ï¼Œå‘$nè¿žç»­å‘åŠ¨è¿›æ”»ï¼\n"NOR,me,target);
         me->set("xiangsi", 8);
 	COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
 	switch (random(4))
         {
          case 0:
               {
-               message_vision(HIG"$n±»½£ÒâÖÐµÄÏàË¼Ö®¿à¸ÐÈ¾£¬ÉíÖÐÇé¶¾£¡\n"NOR,me,target);
+               message_vision(HIG"$nè¢«å‰‘æ„ä¸­çš„ç›¸æ€ä¹‹è‹¦æ„ŸæŸ“ï¼Œèº«ä¸­æƒ…æ¯’ï¼\n"NOR,me,target);
                target->apply_condition("xiangsi",20);
                break;
                }
          case 1:
               {
-               message_vision(HIG"Ò»¹É¾ÆÆø³åÏò$n£¬$nËÆºõÓÐÁËµã¾ÆÒâ£¡\n"NOR,me,target);
+               message_vision(HIG"ä¸€è‚¡é…’æ°”å†²å‘$nï¼Œ$nä¼¼ä¹Žæœ‰äº†ç‚¹é…’æ„ï¼\n"NOR,me,target);
                target->apply_condition("drunk",20);
                break;
               } 
          case 2:
               {
-               message_vision(HIG"ÎÊÊÀ¼äÇéÎªºÎÎï£¿\n"NOR,me,target);
-               message_vision(HIG"ÃÎÎÞºÛ£¬Ëæ·çÊÅ£¬ÏÉÁéÈçÔÂ³¤°é¾ý£®\n"NOR,me,target);  
+               message_vision(HIG"é—®ä¸–é—´æƒ…ä¸ºä½•ç‰©ï¼Ÿ\n"NOR,me,target);
+               message_vision(HIG"æ¢¦æ— ç—•ï¼Œéšé£Žé€ï¼Œä»™çµå¦‚æœˆé•¿ä¼´å›ï¼Ž\n"NOR,me,target);  
                target->apply_condition("xiang_air",20);
                break;
               }
@@ -79,20 +79,20 @@ if((int)me->query_skill("zixia-shengong", 1) < 100)
         {
          case 0:
               {
-               message_vision(HIG"$n±»½£ÒâÖÐµÄÏàË¼Ö®¿à¸ÐÈ¾£¬ÉíÖÐÇé¶¾£¡\n"NOR,me,target);
+               message_vision(HIG"$nè¢«å‰‘æ„ä¸­çš„ç›¸æ€ä¹‹è‹¦æ„ŸæŸ“ï¼Œèº«ä¸­æƒ…æ¯’ï¼\n"NOR,me,target);
                target->apply_condition("xiangsi",20);
                break;
               }
          case 1:
               {
-               message_vision(HIG"Ò»¹É¾ÆÆø³åÏò$n£¬$nËÆºõÓÐÁËµã¾ÆÒâ£¡\n"NOR,me,target);
+               message_vision(HIG"ä¸€è‚¡é…’æ°”å†²å‘$nï¼Œ$nä¼¼ä¹Žæœ‰äº†ç‚¹é…’æ„ï¼\n"NOR,me,target);
                target->apply_condition("drunk",20);
                break;
               }
          case 2:
               {
-               message_vision(HIG"ÎÊÊÀ¼äÇéÎªºÎÎï£¿\n"NOR,me,target);
-               message_vision(HIG"ÃÎÎÞºÛ£¬Ëæ·çÊÅ£¬ÏÉÁéÈçÔÂ³¤°é¾ý£®\n"NOR,me,target);
+               message_vision(HIG"é—®ä¸–é—´æƒ…ä¸ºä½•ç‰©ï¼Ÿ\n"NOR,me,target);
+               message_vision(HIG"æ¢¦æ— ç—•ï¼Œéšé£Žé€ï¼Œä»™çµå¦‚æœˆé•¿ä¼´å›ï¼Ž\n"NOR,me,target);
                target->apply_condition("xiang_air",20);
                break;
               }
@@ -107,20 +107,20 @@ if((int)me->query_skill("zixia-shengong", 1) < 100)
         {
          case 0:
               {
-               message_vision(HIG"$n±»½£ÒâÖÐµÄÏàË¼Ö®¿à¸ÐÈ¾£¬ÉíÖÐÇé¶¾£¡\n"NOR,me,target);
+               message_vision(HIG"$nè¢«å‰‘æ„ä¸­çš„ç›¸æ€ä¹‹è‹¦æ„ŸæŸ“ï¼Œèº«ä¸­æƒ…æ¯’ï¼\n"NOR,me,target);
                target->apply_condition("xiangsi",20);
                break;
               }
          case 1:
               {
-               message_vision(HIG"Ò»¹É¾ÆÆø³åÏò$n£¬$nËÆºõÓÐÁËµã¾ÆÒâ£¡\n"NOR,me,target);
+               message_vision(HIG"ä¸€è‚¡é…’æ°”å†²å‘$nï¼Œ$nä¼¼ä¹Žæœ‰äº†ç‚¹é…’æ„ï¼\n"NOR,me,target);
                target->apply_condition("drunk",20);
                break;
               }
          case 2:
               {
-               message_vision(HIG"ÎÊÊÀ¼äÇéÎªºÎÎï£¿\n"NOR,me,target);
-               message_vision(HIG"ÃÎÎÞºÛ£¬Ëæ·çÊÅ£¬ÏÉÁéÈçÔÂ³¤°é¾ý£®\n"NOR,me,target);  
+               message_vision(HIG"é—®ä¸–é—´æƒ…ä¸ºä½•ç‰©ï¼Ÿ\n"NOR,me,target);
+               message_vision(HIG"æ¢¦æ— ç—•ï¼Œéšé£Žé€ï¼Œä»™çµå¦‚æœˆé•¿ä¼´å›ï¼Ž\n"NOR,me,target);  
                target->apply_condition("xiang_air",20);
                break;
               }
@@ -131,7 +131,7 @@ if((int)me->query_skill("zixia-shengong", 1) < 100)
         }
 	me->delete("xiangsi");
         me->start_busy(1+random(2));
-        message_vision(HIG"$NµÄ¡¸ÏàË¼Èý½£¡¹ÓÃ¹¦Íê±Ï£¬Æø»Øµ¤Ìï,»º»ºÊÕ¹¦.\n"NOR,me,target);
+        message_vision(HIG"$Nçš„ã€Œç›¸æ€ä¸‰å‰‘ã€ç”¨åŠŸå®Œæ¯•ï¼Œæ°”å›žä¸¹ç”°,ç¼“ç¼“æ”¶åŠŸ.\n"NOR,me,target);
         message_vision(msg,me,target);
         me->add("kee", -50);
         me->add("force", -100);

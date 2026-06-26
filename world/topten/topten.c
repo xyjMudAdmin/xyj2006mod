@@ -8,7 +8,7 @@ int main(object me, string arg)
 	int i;
 	seteuid(geteuid(me));
 	if (!arg||arg=="")
-		return notify_fail("指令格式 : topten <类型>\n");
+		return notify_fail("鎸囦护鏍煎紡 : topten <绫诲瀷>\n");
 	str=TOPTEN_D->topten_query(arg);
 	write(str+"\n");
 	return 1;
@@ -17,7 +17,7 @@ int main(object me, string arg)
 int help(object me)
 {
 write(@HELP
-指令格式 : topten <类型> <玩家ID>
+鎸囦护鏍煎紡 : topten <绫诲瀷> <鐜╁ID>
 HELP
     );
     return 1;

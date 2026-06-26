@@ -4,11 +4,11 @@ inherit NPC;
 #include <ansi.h>
 void create()
 {
-        set_name("Àî±ë", ({"li biao","libiao","li"}));
-        set("gender", "ÄÐÐÔ");
+        set_name("æŽå½ª", ({"li biao","libiao","li"}));
+        set("gender", "ç”·æ€§");
         set("age", 38);
-        set("title","½­ÖÝÖªÒ¯");
-        set("long","Ò»¸öÉíÇ¿Á¦×³µÄÄÐÈË£¬ÔõÃ´¿´Ò²²»ÏóÖªÒ¯¡£");
+        set("title","æ±Ÿå·žçŸ¥çˆ·");
+        set("long","ä¸€ä¸ªèº«å¼ºåŠ›å£®çš„ç”·äººï¼Œæ€Žä¹ˆçœ‹ä¹Ÿä¸è±¡çŸ¥çˆ·ã€‚");
         set("attitude", "friendly");
         set("per", 10);
         set("str", 40);
@@ -44,7 +44,7 @@ void die ()
     ob->set_temp("obstacle/jz_libiao_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("Àî±ëËÀÁË¡£\n",me);
+  message_vision ("æŽå½ªæ­»äº†ã€‚\n",me);
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(environment(me));
   load_object("/obj/empty");

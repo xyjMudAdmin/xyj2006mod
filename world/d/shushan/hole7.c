@@ -1,13 +1,13 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit ROOM;                                                        
                                                                      
 void create ()                                                       
 {                                                                    
-  set ("short", HIM"ÕòËþÖù"NOR);                                   
+  set ("short", HIM"é•‡å¡”æŸ±"NOR);                                   
   set ("long", @LONG                                                 
-ÄãÔÚÕòÑýËþµÄÖÐÐÄ£¬ÄãÕæµÄÏë°ÑËüÕâ¸ùÖù×Ó¸ø´òËé(break)¡£                                           
+ä½ åœ¨é•‡å¦–å¡”çš„ä¸­å¿ƒï¼Œä½ çœŸçš„æƒ³æŠŠå®ƒè¿™æ ¹æŸ±å­ç»™æ‰“ç¢Ž(break)ã€‚                                           
 LONG);                                                          
                                                                      
     set("exits", ([ /* sizeof() == 1 */                              
@@ -30,26 +30,26 @@ int do_break(string arg)
         object me = this_player();
 
         if (me->query("nyj/shushan")=="done")
-                return notify_fail("Äã¾È¹ýÁé¶ù£¬»¹À´ÕâÀï¸ÉÂï£¿\n");
+                return notify_fail("ä½ æ•‘è¿‡çµå„¿ï¼Œè¿˜æ¥è¿™é‡Œå¹²å˜›ï¼Ÿ\n");
         if (query("exits/out"))
-                return notify_fail("ÕòËþ¾ÞÖùÒÑ¾­ÆÆÁË¡£\n");
+                return notify_fail("é•‡å¡”å·¨æŸ±å·²ç»ç ´äº†ã€‚\n");
         if (objectp(present("dragon", environment(me))))
-        return notify_fail("Äã»¹ÊÇÏÈ°ÑÁú¸ø¸ÉÁË°É£¿\n");
+        return notify_fail("ä½ è¿˜æ˜¯å…ˆæŠŠé¾™ç»™å¹²äº†å§ï¼Ÿ\n");
         if (!arg || (arg != "hole"))
-                return notify_fail("ÄãÒª´òËéÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æ‰“ç¢Žä»€ä¹ˆï¼Ÿ\n");
 
         if(!( room = find_object(__DIR__"tower")) )
                 room = load_object(__DIR__"tower");
         if(objectp(room))
         {
                 room->delete("exits");
-                room->set("long","ÕòÑýËþÒÑ¾­µ¹ÁË£¬ÒªÀë¿ªÖ»ÄÜ·É¡£(fly)\n");                                      
+                room->set("long","é•‡å¦–å¡”å·²ç»å€’äº†ï¼Œè¦ç¦»å¼€åªèƒ½é£žã€‚(fly)\n");                                      
                 set("exits/out", __DIR__"tower");
-                message_vision("$NÓÃ¾¡È«Á¦£¬°ÑÕòËþÖù´òËé£¡\n", this_player());
-                write(CYN"ÕÔÁé¶ùµÀ£º¡°¿ì³öÈ¥£¬åÐÒ£¸ç¸çÔÚµÈÎÒÃÇÄØ£¡¡±\n");
-                write("¹íÍõÍ»È»³öÏÖÔÚÒ»ÕóÑÌÎíÖ®ÖÐ¡£\n");
-                write("¹íÍõµÀ£º¡°ÁË²»Æð£¬ÕâÀï¼¸°ÙÄêÀ´´ÓÃ»ÓÐÉúÎïÄÜ³É¹¦ÌÓÀë£¬ÎÒ¿´Äã»¹ÊÇµÚÒ»¸ö£¡¡±\n");
-                write("¹íÍõÍ»È»ÏûÊ§ÔÚÒ»ÕóÑÌÎíÖ®ÖÐ¡£\n"NOR);                              
+                message_vision("$Nç”¨å°½å…¨åŠ›ï¼ŒæŠŠé•‡å¡”æŸ±æ‰“ç¢Žï¼\n", this_player());
+                write(CYN"èµµçµå„¿é“ï¼šâ€œå¿«å‡ºåŽ»ï¼Œé€é¥å“¥å“¥åœ¨ç­‰æˆ‘ä»¬å‘¢ï¼â€\n");
+                write("é¬¼çŽ‹çªç„¶å‡ºçŽ°åœ¨ä¸€é˜µçƒŸé›¾ä¹‹ä¸­ã€‚\n");
+                write("é¬¼çŽ‹é“ï¼šâ€œäº†ä¸èµ·ï¼Œè¿™é‡Œå‡ ç™¾å¹´æ¥ä»Žæ²¡æœ‰ç”Ÿç‰©èƒ½æˆåŠŸé€ƒç¦»ï¼Œæˆ‘çœ‹ä½ è¿˜æ˜¯ç¬¬ä¸€ä¸ªï¼â€\n");
+                write("é¬¼çŽ‹çªç„¶æ¶ˆå¤±åœ¨ä¸€é˜µçƒŸé›¾ä¹‹ä¸­ã€‚\n"NOR);                              
         }
 
         return 1;

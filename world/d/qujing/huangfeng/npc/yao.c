@@ -4,13 +4,13 @@
 inherit NPC;
 
 string *names = ({
-  "Ñ©ÀÇ¹Ö",
-  "Òøºü¾«",
-  "Ò°±ª¹Ö",
-  "½ÆÃâ¾«",
-  "ºÚµñ¹Ö",
-  "°×Â¹¹Ö",
-  "ÇàÉß¾«",
+  "é›ªç‹¼æ€ª",
+  "é“¶ç‹ç²¾",
+  "é‡è±¹æ€ª",
+  "ç‹¡å…ç²¾",
+  "é»‘é›•æ€ª",
+  "ç™½é¹¿æ€ª",
+  "é’è›‡ç²¾",
 });
 
 void create()
@@ -18,7 +18,7 @@ void create()
   int i = random(9)+1;
   string str;
   set_name(names[random(sizeof(names))], ({"yao jing", "yao", "jing"}));
-  set("gender", "ÄĞĞÔ");
+  set("gender", "ç”·æ€§");
   set("age", 30*i);
   set("combat_exp", 30000*i);
   set("per", 10);

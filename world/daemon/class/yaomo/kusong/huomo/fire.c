@@ -7,15 +7,15 @@ int exert(object me, object target)
         object *ob;
         int i, skill, damage, force;
 
-        if(me->query("family/family_name")!="╩Птф╤╢")
-return notify_fail("║╟хЩн╤уФ╩П║╠ж╩сп╩Птф╤╢цехк╡е©иртсцё║\n");
+        if(me->query("family/family_name")!="Г│╚Д╨▒Ф╢·")
+return notify_fail("Б─°Д╦┴Е▒ЁГ°÷Г│╚Б─²Е▐╙Ф°┴Г│╚Д╨▒Ф╢·И≈╗Д╨╨Ф┴█Е▐╞Д╩╔Г■╗О╪│\n");
         if( !me->is_fighting() )
-                return notify_fail("хЩн╤уФ╩Пж╩дэтзу╫╤╥жпй╧сц║ё\n");
+                return notify_fail("Д╦┴Е▒ЁГ°÷Г│╚Е▐╙Х┐╫Е°╗Ф┬≤Ф√≈Д╦╜Д╫©Г■╗Ц─┌\n");
 
         if( (int)me->query("force") < 200 )
-                return notify_fail("дЦ╣ддза╕╡╩╧╩║ё\n");
+                return notify_fail("Д╫═Г └Е├┘Е┼⌡Д╦█Е╓÷Ц─┌\n");
 	if( (int)me->query("kee") < 100)
-		return notify_fail("дЦ╣да╕фЬ╡╩╧╩ак║ё\n");
+		return notify_fail("Д╫═Г └Е┼⌡Ф╟■Д╦█Е╓÷Д╨├Ц─┌\n");
 
         skill = me->query_skill("force");
 	force = me->query("max_force");
@@ -24,8 +24,8 @@ return notify_fail("║╟хЩн╤уФ╩П║╠ж╩сп╩Птф╤╢цехк╡е©иртсцё║\n");
 	me->receive_wound("kee", 30);
 
         me->start_busy(5);
-	message_vision(HIR "\n$Nмк╨Са╫╡╫ё╛х╜м╥тз╠гвсиотрака╫обё╛╤ый╠ойя╙ж╠ц╟\n
-╨Жх╩╢с$N©зжпЁЕЁЖ╨ЛЁх╩фхЩ╣ю╩ПяФиуоРкЫсп╣дхкё║\n\n"NOR, me);
+	message_vision(HIR "\n$NИ──Е░▌Д╦╓Ф╜╔О╪▄Ф▀ЁЕ╓╢Е°╗И╪╩Е╜░Д╦┼Г═╦Д╨├Д╦╓Д╦▀О╪▄И║©Ф≈╤И╡°Х║─Г⌡╢Е├▓\n
+Е©╫Г└╤Д╩▌$NЕ▐ёД╦╜Е├╡Е┤╨Г╨╒Ф╘≥И╩└Д╦┴И│⌠Г│╚Г└╟Г┐╖Е░▒Ф┴─Ф°┴Г └Д╨╨О╪│\n\n"NOR, me);
         ob = all_inventory(environment(me));
         for(i=0; i<sizeof(ob); i++) {
                 if( !living(ob[i]) || ob[i]==me ) continue;
@@ -36,7 +36,7 @@ return notify_fail("║╟хЩн╤уФ╩П║╠ж╩сп╩Птф╤╢цехк╡е©иртсцё║\n");
                         ob[i]->receive_damage("kee", damage);
                         if( (int)ob[i]->query("force") < skill * 2 )
                                 ob[i]->receive_wound("kee", damage/2);
-                        tell_object(ob[i], "╫А╧ШдЦ╠╩иу╣ц╫╧м╥юц╤Нё║n");
+                        tell_object(ob[i], "Г╩⌠Ф·°Д╫═Х╒╚Г┐╖Е╬≈Г└╕Е╓╢Г┐┌И╒²О╪│n");
                 }
 		COMBAT_D->report_status(ob[i]);		
                 if( userp(ob[i]) ) ob[i]->fight_ob(me);

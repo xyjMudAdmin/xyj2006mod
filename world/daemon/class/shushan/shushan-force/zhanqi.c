@@ -8,19 +8,19 @@ int exert(object me, object target)
         skill = me->query_skill("shushan-force",1);
 	 if( skill > 250 ) { skill=250;}
         if( target != me ) 
-		return notify_fail("你只能对自己使用。\n");
+		return notify_fail("浣犲彧鑳藉鑷繁浣跨敤銆俓n");
 
         if( (int)me->query("force") < skill*2 )     
-		return notify_fail("你的内力不够。\n");
+		return notify_fail("浣犵殑鍐呭姏涓嶅銆俓n");
 
         if( (int)me->query_temp("zhanqi") ) 
-		return notify_fail("你已经在运功中了。\n");
+		return notify_fail("浣犲凡缁忓湪杩愬姛涓簡銆俓n");
 
         me->add("force", -skill);
         me->receive_damage("kee", 50);
 
         message_vision(
-                HIM "$N微一凝神，运起蜀山心法，一股天罡战气从丹天直冲天顶。\n" NOR, me);
+                HIM "$N寰竴鍑濈锛岃繍璧疯渶灞卞績娉曪紝涓�鑲″ぉ缃℃垬姘斾粠涓瑰ぉ鐩村啿澶╅《銆俓n" NOR, me);
 
         me->add_temp("apply/attack", skill/5);
 	 me->add_temp("apply/strength", skill/5);
@@ -36,6 +36,6 @@ void remove_effect(object me, int amount)
     me->add_temp("apply/attack", - amount);
     me->add_temp("apply/strength", - amount);
     me->delete_temp("zhanqi");
-    tell_object(me, HIM"你的天罡战气循环一周天完毕，将内力收回丹田。\n"NOR);
+    tell_object(me, HIM"浣犵殑澶╃健鎴樻皵寰幆涓�鍛ㄥぉ瀹屾瘯锛屽皢鍐呭姏鏀跺洖涓圭敯銆俓n"NOR);
 }
 

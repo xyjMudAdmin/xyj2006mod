@@ -6,11 +6,11 @@ int do_liandan();
 
 void create()
 {
-        set_name(YEL"Ð¡µÀÍ¯"NOR, ({"dao tong", "tong"}));
-        set("gender", "ÄÐÐÔ");
+        set_name(YEL"å°é“ç«¥"NOR, ({"dao tong", "tong"}));
+        set("gender", "ç”·æ€§");
         set("age", 16);
         set("long", 
-                "Á¶µ¤·¿ÀïµÄÐ¡µÀÍ¯£¬¸øÔ­ÁÏ¸øÁËËû£¬Äã²ÅÄÜÁ¶µ¤(liandan)¡£\n");
+                "ç‚¼ä¸¹æˆ¿é‡Œçš„å°é“ç«¥ï¼Œç»™åŽŸæ–™ç»™äº†ä»–ï¼Œä½ æ‰èƒ½ç‚¼ä¸¹(liandan)ã€‚\n");
         set("attitude", "peaceful");             
         
         set("combat_exp", 1500);
@@ -21,7 +21,7 @@ void create()
         set_skill("parry", 10);          
 
         set("inquiry", ([
-                "Á¶µ¤" : (: do_liandan :),
+                "ç‚¼ä¸¹" : (: do_liandan :),
         ]) );
        
         setup();
@@ -32,12 +32,12 @@ int do_liandan()
 {      
         object me;
         me = this_player(); 
-    //    if (!me->query("ÆÀ¼Û/shenxian"))
+    //    if (!me->query("è¯„ä»·/shenxian"))
     //    {
-   //            command("say Ö»ÓÐÉñÏÉ²ÅÄÜÁ¶µ¤£¬ÄãÏÈÈ¥ÎÊÎÊÎäÇúÐÇ¾ý°É¡£\n");
+   //            command("say åªæœ‰ç¥žä»™æ‰èƒ½ç‚¼ä¸¹ï¼Œä½ å…ˆåŽ»é—®é—®æ­¦æ›²æ˜Ÿå›å§ã€‚\n");
     //           return 1;
    //      }
-              command("say ¸øÎÒºÏÊÊµÄÔ­ÁÏ¾ÍÄÜÔÚÕâÀïÁ¶µ¤(liandan)ÁË¡£\n");
+              command("say ç»™æˆ‘åˆé€‚çš„åŽŸæ–™å°±èƒ½åœ¨è¿™é‡Œç‚¼ä¸¹(liandan)äº†ã€‚\n");
                return 1;     
    
 }
@@ -45,33 +45,33 @@ int accept_object(object me, object ob)
 {
         int n;
         string na=ob->query("name");
-       //if (na==HIW"±ÌÅº"NOR||na==YEL"½»Àæ"NOR||na==RED"»ðÔæ"NOR||na==YEL "â¨ºïÌÒ"NOR) n=200;
+       //if (na==HIW"ç¢§è—•"NOR||na==YEL"äº¤æ¢¨"NOR||na==RED"ç«æž£"NOR||na==YEL "çŒ•çŒ´æ¡ƒ"NOR) n=200;
          
-       // else if ((na==HIW"ÈË²Î¹û"NOR&&ob->query("canoe"))||na=="ÆßÒ¶ÇíÖ¥²Ý"NOR) n=400; 
+       // else if ((na==HIW"äººå‚æžœ"NOR&&ob->query("canoe"))||na=="ä¸ƒå¶ç¼èŠè‰"NOR) n=400; 
         
- if(na==YEL"ÆÕÍ¨Ò©²Ä"NOR&&ob->query("canoe")) n=2000;
-                  // query("canoe") Éí·Ý¼ø¶¨
-        else if (na==HIY"Õä¹óÒ©²Ä"NOR&&ob->query("canoe")) n=4000;
+ if(na==YEL"æ™®é€šè¯æ"NOR&&ob->query("canoe")) n=2000;
+                  // query("canoe") èº«ä»½é‰´å®š
+        else if (na==HIY"çè´µè¯æ"NOR&&ob->query("canoe")) n=4000;
         
         else{ 
-         	   command("say Äã±ðÀ´ÃÉÎÒÀ²£¬ÕâÊÇÉÏºÃµÄÔ­ÁÏÂð£¿\n");
+         	   command("say ä½ åˆ«æ¥è’™æˆ‘å•¦ï¼Œè¿™æ˜¯ä¸Šå¥½çš„åŽŸæ–™å—ï¼Ÿ\n");
         	    return 0;
       	    }
       	    
-       // if (!me->query("ÆÀ¼Û/shenxian"))
+       // if (!me->query("è¯„ä»·/shenxian"))
        // {
-       //        command("say Ö»ÓÐÉñÏÉ²ÅÄÜÁ¶µ¤£¬ÄãÏÈÈ¥ÎÊÎÊÎäÇúÐÇ¾ý°É¡£\n");
+       //        command("say åªæœ‰ç¥žä»™æ‰èƒ½ç‚¼ä¸¹ï¼Œä½ å…ˆåŽ»é—®é—®æ­¦æ›²æ˜Ÿå›å§ã€‚\n");
        //        return 0;
        //  }
         if (me->query_temp("yxld") )
              {
-             command("say ÉÏ´ÎµÄÏÉµ¤¶¼Ã»ÓÐÁ¶Íê£¬ÔõÃ´ÓÖÀ´Á¶ÁË£¿\n");
+             command("say ä¸Šæ¬¡çš„ä»™ä¸¹éƒ½æ²¡æœ‰ç‚¼å®Œï¼Œæ€Žä¹ˆåˆæ¥ç‚¼äº†ï¼Ÿ\n");
              return 0;
              }
         
       	  
-        message_vision("Ð¡µÀÍ¯½Ó¹ý"+na+"ÂéÀûµØÍ¶½øÁËµ¤Â¯¡£\n"NOR,me);
-    	message_vision(CYN"Ð¡µÀÍ¯ËµµÀ£º$N,Äã¿ÉÒÔ¿ªÊ¼Á¶(liandan)ÁË£¬¼Ç×¡£ºÁ¶(liandan)µÄ´ÎÊýÔ½¶à£¬½±ÀøÔ½¶àµÄ¡£\nÈç¹û²»Á¶ÁËÇëÓÃstopÍ£Ö¹£¬µ«ÊÇÃ»ÓÐ½±ÀøµÄÅ¶¡£\n"NOR,me);  
+        message_vision("å°é“ç«¥æŽ¥è¿‡"+na+"éº»åˆ©åœ°æŠ•è¿›äº†ä¸¹ç‚‰ã€‚\n"NOR,me);
+    	message_vision(CYN"å°é“ç«¥è¯´é“ï¼š$N,ä½ å¯ä»¥å¼€å§‹ç‚¼(liandan)äº†ï¼Œè®°ä½ï¼šç‚¼(liandan)çš„æ¬¡æ•°è¶Šå¤šï¼Œå¥–åŠ±è¶Šå¤šçš„ã€‚\nå¦‚æžœä¸ç‚¼äº†è¯·ç”¨stopåœæ­¢ï¼Œä½†æ˜¯æ²¡æœ‰å¥–åŠ±çš„å“¦ã€‚\n"NOR,me);  
     	me->set_temp("yxld",1);
     	me->set_temp("ldwp",n);      
     	call_out("destroying", 1, this_object(), ob);

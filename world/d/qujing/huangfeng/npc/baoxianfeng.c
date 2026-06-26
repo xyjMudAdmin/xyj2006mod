@@ -4,12 +4,12 @@
 inherit NPC;
 void create()
 {
-	set_name("±ªÏÈ·æ", ({"bao xianfeng", "bao", "xianfeng"}));
-	set("gender", "ÄĞĞÔ" );
+	set_name("è±¹å…ˆé”‹", ({"bao xianfeng", "bao", "xianfeng"}));
+	set("gender", "ç”·æ€§" );
 	set("age", 43);
 	set("per", 112);//no rongmao description.
 	set("str", 50);
-	set("long", "»Æ·ç´óÍõ²¿ÏÂµÄÇ°Â·ÏÈ·æ£¬ÊÇ»Æ·ç´óÍõ×îµÃÁ¦µÄÖúÊÖ¡£\n¾«Ã÷¸ÉÁ·£¬ºÍ»¢ÏÈ·æÒ»Í¬,ÊÇ»Æ·ç´óÍõµÄ×óÓÒÊÖÖ®Ò»\n");
+	set("long", "é»„é£å¤§ç‹éƒ¨ä¸‹çš„å‰è·¯å…ˆé”‹ï¼Œæ˜¯é»„é£å¤§ç‹æœ€å¾—åŠ›çš„åŠ©æ‰‹ã€‚\nç²¾æ˜å¹²ç»ƒï¼Œå’Œè™å…ˆé”‹ä¸€åŒ,æ˜¯é»„é£å¤§ç‹çš„å·¦å³æ‰‹ä¹‹ä¸€\n");
 	set("class", "yaomo");
 	set("combat_exp", 800000);
 	set("attitude", "peaceful");

@@ -4,8 +4,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("¹¬±ø", ({ "gong bing", "bing" }) );
-  set("gender", "ÄÐÐÔ");
+  set_name("å®«å…µ", ({ "gong bing", "bing" }) );
+  set("gender", "ç”·æ€§");
   set("age", 35);
   set("combat_exp", 60000+random(20000));
   set("daoxing", 20000);
@@ -30,4 +30,3 @@ void create()
 }
 
 
-ÿ

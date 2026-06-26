@@ -1,13 +1,13 @@
 //Cracked by Roath
-//����ɽ���ɡ�dhxy-evil 2000.7.5
+//【蜀山剑派】dhxy-evil 2000.7.5
 inherit ROOM;                                                        
                                                                      
 void create ()                                                       
 {                                                                    
-  set ("short", "����");                                   
+  set ("short", "竹林");                                   
   set ("long", @LONG                                                 
- ���ܳ��������ӣ���Ӱ���ģ������Ӱ���أ��㲻���е������ľ�������
- Ҳ���ɵļӿ��˼��֡�                                           
+ 四周长满了竹子，绿影婆裟，宛如鬼影重重，你不禁感到暗暗心惊，脚下
+ 也不由的加快了几分。                                           
 LONG);                                                          
                                                                      
     set("exits", ([ /* sizeof() == 1 */                              

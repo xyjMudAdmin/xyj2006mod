@@ -2,9 +2,9 @@ inherit BULLETIN_BOARD;
 
 void create()
 {
-	set_name("±ÈÎäÁôÑÔ°å", ({ "board" }) );
+	set_name("æ¯”æ­¦ç•™è¨€æ¿", ({ "board" }) );
 	set("location", "/d/city/giftroom");
-	set("long",	"ÕâÊÇÒ»¸ö¹©ÈË¼ÇÂ¼±ÈÎä´ó»áÊÂÒËµÄÁôÑÔ°å¡£\n" );
+	set("long",	"è¿™æ˜¯ä¸€ä¸ªä¾›äººè®°å½•æ¯”æ­¦å¤§ä¼šäº‹å®œçš„ç•™è¨€æ¿ã€‚\n" );
 set("board_id", "biwuboard");
 	setup();
 	set("capacity", 200);

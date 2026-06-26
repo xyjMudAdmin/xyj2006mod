@@ -1,4 +1,4 @@
-// ½«¾ü¸®ÑİÎä³¡
+// å°†å†›åºœæ¼”æ­¦åœº
 //2001 by lestat
 
 inherit ROOM;
@@ -10,21 +10,21 @@ int do_yanwu();
 
 void create ()
 {
-  set ("short", "Á·Îä³¡");
+  set ("short", "ç»ƒæ­¦åœº");
   set ("long", @LONG
-¿ÕÀ«µÄ³¡µØÉÏÆÌÂúÁËÏ¸Ï¸µÄ»ÆÍÁ£¬ÕıºÃÊÊºÏÑİÎä(yanwu)¡£ËÄÃæÓĞ¼¸
-¸öÇØ¸®¼Ò½«ÕıÔÚÁ·Îä¡£Ê÷ÒñÀï£¬Ò»Î»¹Ü¼Ò´ò°çµÄÈËÕıÔÚ±³×ÅÊÖ¹Û¿´£¬
-»¹²»Ê±×ßÉÏÇ°È¥Ö¸µãÒ»¶ş¡£³¡µØ±ßÉÏ¹Ò×Å¼¸¸ö´óÉ³´ü(sandbags)£¬²»
-ÖªÓĞÊ²Ã´ÓÃ´¦¡£Î÷ÃæÓĞ¼äÆÆ°ÜµÄĞ¡Îİ£¬ÃÅ´°¶¼·âËÀÁË£¬Óë½«¾ü¸®ÀïÆä
-ËüµÄ·¿Éá¸ñ¸ñ²»Èë¡£
+ç©ºé˜”çš„åœºåœ°ä¸Šé“ºæ»¡äº†ç»†ç»†çš„é»„åœŸï¼Œæ­£å¥½é€‚åˆæ¼”æ­¦(yanwu)ã€‚å››é¢æœ‰å‡ 
+ä¸ªç§¦åºœå®¶å°†æ­£åœ¨ç»ƒæ­¦ã€‚æ ‘è«é‡Œï¼Œä¸€ä½ç®¡å®¶æ‰“æ‰®çš„äººæ­£åœ¨èƒŒç€æ‰‹è§‚çœ‹ï¼Œ
+è¿˜ä¸æ—¶èµ°ä¸Šå‰å»æŒ‡ç‚¹ä¸€äºŒã€‚åœºåœ°è¾¹ä¸ŠæŒ‚ç€å‡ ä¸ªå¤§æ²™è¢‹(sandbags)ï¼Œä¸
+çŸ¥æœ‰ä»€ä¹ˆç”¨å¤„ã€‚è¥¿é¢æœ‰é—´ç ´è´¥çš„å°å±‹ï¼Œé—¨çª—éƒ½å°æ­»äº†ï¼Œä¸å°†å†›åºœé‡Œå…¶
+å®ƒçš„æˆ¿èˆæ ¼æ ¼ä¸å…¥ã€‚
 LONG);
 
   set("item_desc", ([ /* sizeof() == 3 */
-  "window" : "ÃÅ´°¶¼±»·âËÀÁË£¬Ç½ÉÏºÃÏóÓĞĞ©´¸ÔÒµÄºÛ¼££®\n",
+  "window" : "é—¨çª—éƒ½è¢«å°æ­»äº†ï¼Œå¢™ä¸Šå¥½è±¡æœ‰äº›é”¤ç ¸çš„ç—•è¿¹ï¼\n",
   "door" : "
-ÃÅ´°¶¼±»·âËÀÁË£¬Ç½ÉÏºÃÏóÓĞĞ©´¸ÔÒµÄºÛ¼££®\n",
+é—¨çª—éƒ½è¢«å°æ­»äº†ï¼Œå¢™ä¸Šå¥½è±¡æœ‰äº›é”¤ç ¸çš„ç—•è¿¹ï¼\n",
   "sandbags" : "
-¼¸¸ö³ÁÖØµÄÉ³´ü£¬¿ÉÒÔÊÔ×Å´ò´ò(da)¿´¡£\n",
+å‡ ä¸ªæ²‰é‡çš„æ²™è¢‹ï¼Œå¯ä»¥è¯•ç€æ‰“æ‰“(da)çœ‹ã€‚\n",
 ]));
   set("outdoors", 1);
   set("exits", ([ /* sizeof() == 4 */
@@ -63,17 +63,17 @@ if(phase==4&&query("yanwu")) finish_yan(where);
 }
 void yan_wu(object where)
 {
-message("channel:es",CYN+"¡ó"RED"´óÌÆ½«¾ü¸®"CYN"¡ó"WHT"³ÌÒ§½ğ[Cheng yaojin]"CYN"£º´óÌÆ½«¾ü¸®ÖÚ½«ÑİÎä³¡µã±ø¡£\n"+NOR,users());
-tell_object(where,"ÇØ¸»º°µÀ;ÖÚ½«Ê¿¼¯ºÏ¿ªÊ¼ÑİÎä¡£\n");
-tell_object(where,"Õ½¹ÄÉùÉù,Ò»Æ¬½«Ê¿µÄÄÅº°ÉùÕğ¶úÓûÁû¡£\n");
+message("channel:es",CYN+"â—‡"RED"å¤§å”å°†å†›åºœ"CYN"â—‡"WHT"ç¨‹å’¬é‡‘[Cheng yaojin]"CYN"ï¼šå¤§å”å°†å†›åºœä¼—å°†æ¼”æ­¦åœºç‚¹å…µã€‚\n"+NOR,users());
+tell_object(where,"ç§¦å¯Œå–Šé“;ä¼—å°†å£«é›†åˆå¼€å§‹æ¼”æ­¦ã€‚\n");
+tell_object(where,"æˆ˜é¼“å£°å£°,ä¸€ç‰‡å°†å£«çš„å‘å–Šå£°éœ‡è€³æ¬²è‹ã€‚\n");
    set("yanwu",1);
 }
 void finish_yan(object where)
 {
-   tell_object(where,"ÇØ¸»´óÉùº°µÀ:ÖÚ½«Ê¿ĞÁ¿àÁË¡£\n");
+   tell_object(where,"ç§¦å¯Œå¤§å£°å–Šé“:ä¼—å°†å£«è¾›è‹¦äº†ã€‚\n");
    set("yanwu",0);
 //     set ("long", @LONG
-//    ¿ÕÀ«µÄ³¡µØÉÏÕûÕûÆëÆëÕ¾ÂúÁË·½Õó,Õ½¹ÄÉùÉù,ìºÆìÕĞÕ¹¡£
+//    ç©ºé˜”çš„åœºåœ°ä¸Šæ•´æ•´é½é½ç«™æ»¡äº†æ–¹é˜µ,æˆ˜é¼“å£°å£°,æ—Œæ——æ‹›å±•ã€‚
 //LONG);
 }
 int do_yanwu()
@@ -82,16 +82,16 @@ int do_yanwu()
    object me=this_player();
 
    if(me->is_busy())
-      return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+      return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
    if(!query("yanwu"))
-      return notify_fail("½«¾ü¸®»¹Ã»ÓĞ¿ªÊ¼µã±ø,ÄãÒ»¸öÈËÑİµÄÊ²Ã´Îä¡£\n");
+      return notify_fail("å°†å†›åºœè¿˜æ²¡æœ‰å¼€å§‹ç‚¹å…µ,ä½ ä¸€ä¸ªäººæ¼”çš„ä»€ä¹ˆæ­¦ã€‚\n");
 
- if((string)me->query("family/family_name")!="½«¾ü¸®")
-      return notify_fail("·Ç½«¾ü¸®½«Ê¿²»µÃÑİÎä¡£\n");
+ if((string)me->query("family/family_name")!="å°†å†›åºœ")
+      return notify_fail("éå°†å†›åºœå°†å£«ä¸å¾—æ¼”æ­¦ã€‚\n");
    if(me->query("faith")>40000)
-      return notify_fail("ÄãÒÑ¾­¹¦Ñ«×¿Ô½,²»ÓÃÑİÎäÁË¡£\n");
+      return notify_fail("ä½ å·²ç»åŠŸå‹‹å“è¶Š,ä¸ç”¨æ¼”æ­¦äº†ã€‚\n");
 
-    tell_object(me,"ÄãËæ×ÅÉùÉùÕ½¹ÄÓëÖÚ½«Ê¿Ò»ÆğÑİÎä¡£\n");
+    tell_object(me,"ä½ éšç€å£°å£°æˆ˜é¼“ä¸ä¼—å°†å£«ä¸€èµ·æ¼”æ­¦ã€‚\n");
    me->start_busy(5);
    me->improve_skill("lengquan-force",random((int)(me->query("spi")+me->query("int"))/2));
    me->improve_skill("baguazhou",random((int)(me->query("spi")+me->query("int"))/2));
@@ -109,32 +109,32 @@ int do_da(string arg)
   int unarmedskll=(int)(me->query_skill("unarmed", 1)/2);
   int maxlevel, exp=(int)me->query("combat_exp");
  
-  if( !arg || !((arg == "sandbags") || (arg == "É³´ü")))
-    return notify_fail("ÄãÒª´òÊ²Ã´£¿\n");
+  if( !arg || !((arg == "sandbags") || (arg == "æ²™è¢‹")))
+    return notify_fail("ä½ è¦æ‰“ä»€ä¹ˆï¼Ÿ\n");
   if( me->query("kee") < (int)(me->query("max_kee")/5))
-    return notify_fail("ÔÙ´òÏÂÈ¥Äã»áÀÛËÀµÄ£¡\n");
+    return notify_fail("å†æ‰“ä¸‹å»ä½ ä¼šç´¯æ­»çš„ï¼\n");
   if( me->query_temp("weapon") || me->query_temp("secondary_weapon") )
-    return notify_fail("ÓÃ±øÆ÷»á°ÑÉ³´ü´ò»µµÄ£¡\n");
-  if (!((string)me->query("family/family_name")=="½«¾ü¸®"))
+    return notify_fail("ç”¨å…µå™¨ä¼šæŠŠæ²™è¢‹æ‰“åçš„ï¼\n");
+  if (!((string)me->query("family/family_name")=="å°†å†›åºœ"))
     {
-      message_vision("$NÒ»È­ÏòÉ³´ü´òÈ¥£¬¿ÉÊÇÉ³´üÒ»¶¯²»¶¯¡£\n", me);
+      message_vision("$Nä¸€æ‹³å‘æ²™è¢‹æ‰“å»ï¼Œå¯æ˜¯æ²™è¢‹ä¸€åŠ¨ä¸åŠ¨ã€‚\n", me);
     }
   else
     {
-      message_vision("$NÓÃ¾¡Á¦ÆøÏòÉ³´ü´òÈ¥£¬´òµÃÉ³´üÖ±»Î¡£\n", me);
+      message_vision("$Nç”¨å°½åŠ›æ°”å‘æ²™è¢‹æ‰“å»ï¼Œæ‰“å¾—æ²™è¢‹ç›´æ™ƒã€‚\n", me);
       if (exp*10 <= (unarmedskll*unarmedskll*unarmedskll))
    {
      me->receive_damage("kee", (int)me->query("max_kee")/10);
-     return notify_fail("ÄãµÄµÀĞĞ²»¹»¸ß£¬²»ÄÜ´Ó´òÉ³´üÖĞÑ§µ½ĞÂÖª¡£\n");
+     return notify_fail("ä½ çš„é“è¡Œä¸å¤Ÿé«˜ï¼Œä¸èƒ½ä»æ‰“æ²™è¢‹ä¸­å­¦åˆ°æ–°çŸ¥ã€‚\n");
    }
       if (unarmedskll*2<((int)me->query("con")+(int)me->query("str"))*3)
    {
      me->improve_skill("unarmed", random((int)(me->query("con")+me->query("str"))*20));
-     tell_object(me, "ÄãÁìÎò³öÒ»Ğ©»ù±¾È­½Å·½ÃæµÄÇÏÃÅ¡£\n");
+     tell_object(me, "ä½ é¢†æ‚Ÿå‡ºä¸€äº›åŸºæœ¬æ‹³è„šæ–¹é¢çš„çªé—¨ã€‚\n");
    }
       else
    {
-     tell_object(me, "ÄãÔÚÉ³´üÉÏ·ÑÁË°ëÌì¾¢£¬¿ÉÊÇÊ²Ã´Ò²Ã»ÓĞÑ§µ½¡£\n");
+     tell_object(me, "ä½ åœ¨æ²™è¢‹ä¸Šè´¹äº†åŠå¤©åŠ²ï¼Œå¯æ˜¯ä»€ä¹ˆä¹Ÿæ²¡æœ‰å­¦åˆ°ã€‚\n");
    }
     }
   me->receive_damage("kee", (int)me->query("max_kee")/10);
@@ -146,20 +146,20 @@ int do_hammer(string arg)
   object me;
   me=this_player();
   if ( !present("hammer", me) || (arg != "door"))
-    return notify_fail("Äã»ÓÆğÈ­Í·ÍùÇ½ÉÏÔÒÈ¥£¬ßÀ£®£®£®£®ºÃÏóÍ¦ÌÛ£¡\n");
+    return notify_fail("ä½ æŒ¥èµ·æ‹³å¤´å¾€å¢™ä¸Šç ¸å»ï¼Œå‘ƒï¼ï¼ï¼ï¼å¥½è±¡æŒºç–¼ï¼\n");
   else
-    message_vision("$N»ÓÎè´ó´¸£¬ÍùÇ½ÉÏÔÒÈ¥£®\n", me);
-  if((int)me->query_temp("mark/½«¾ü") < 1)
+    message_vision("$NæŒ¥èˆå¤§é”¤ï¼Œå¾€å¢™ä¸Šç ¸å»ï¼\n", me);
+  if((int)me->query_temp("mark/å°†å†›") < 1)
     {
-    me->set_temp("mark/½«¾ü", 1);
+    me->set_temp("mark/å°†å†›", 1);
   }
-  me->add_temp("mark/½«¾ü", 1);
+  me->add_temp("mark/å°†å†›", 1);
   me->receive_damage("kee", 40);
-  if((int)me->query_temp("mark/½«¾ü") > 5)
+  if((int)me->query_temp("mark/å°†å†›") > 5)
     {
-    message_vision("$N°ÑÇ½ÔÒ¿ªÁËÒ»¸ö¶´£¬Á¬Ã¦×êÁË½øÈ¥£®\n", me);
-    me->set_temp("mark/½«¾ü", 1);
-    me->set_temp("mark/½«¾ü½ûµØ", 1);
+    message_vision("$NæŠŠå¢™ç ¸å¼€äº†ä¸€ä¸ªæ´ï¼Œè¿å¿™é’»äº†è¿›å»ï¼\n", me);
+    me->set_temp("mark/å°†å†›", 1);
+    me->set_temp("mark/å°†å†›ç¦åœ°", 1);
     me->move("/d/jjf/mishi");
     return 1;
   }

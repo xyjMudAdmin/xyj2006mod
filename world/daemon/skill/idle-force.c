@@ -5,16 +5,16 @@ inherit SKILL;
 string level_description(int level)
 {
 	if ( level < 10 )
-		return BLU "·¢´ô³õÊ¼" NOR;
+		return BLU "å‘å‘†åˆå§‹" NOR;
 	else if ( level < 20 )
-		return HIB "½¥Èë´ôÍ¾" NOR;
+		return HIB "æ¸å…¥å‘†é€”" NOR;
 	else if ( level < 30 )
-		return YEL "ÈÕ¼û´ôÖÍ" NOR;
+		return YEL "æ—¥è§å‘†æ»ž" NOR;
 	else if ( level < 40 )
-		return CYN "´ôÍ·´ôÄÔ" NOR;
+		return CYN "å‘†å¤´å‘†è„‘" NOR;
 	else if ( level< 50 )
-		return HIW "´ôÈôÄ¾¼¦" NOR;
+		return HIW "å‘†è‹¥æœ¨é¸¡" NOR;
 	else 
-		return HIR "ÎÞ¿É¾ÈÒ©" NOR;
+		return HIR "æ— å¯æ•‘è¯" NOR;
 }
 

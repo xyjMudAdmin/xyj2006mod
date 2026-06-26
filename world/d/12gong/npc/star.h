@@ -22,8 +22,8 @@ void powerup()
 {
         object me = this_object();
         random(2)?
-        me->command_function("chat 雅典娜，赐予我力量吧！\n"):
-        me->command_function("chat 小宇宙！爆发吧！\n");
+        me->command_function("chat 闆呭吀濞滐紝璧愪簣鎴戝姏閲忓惂锛乗n"):
+        me->command_function("chat 灏忓畤瀹欙紒鐖嗗彂鍚э紒\n");
         me->set("kee",query("max_kee"));
         me->set("eff_kee",query("max_kee"));
         me->set("sen",query("max_sen"));
@@ -40,7 +40,7 @@ if (me->query_temp("last_damage_from")&&me->query_temp("my_killer"))
 {
     if(me->query_temp("last_damage_from")!=me->query_temp("my_killer"))
 {
-     message_vision("你们以多取胜，我不奉陪了.\n",me);
+     message_vision("浣犱滑浠ュ鍙栬儨锛屾垜涓嶅闄簡.\n",me);
     destruct(this_object());
 }
 }

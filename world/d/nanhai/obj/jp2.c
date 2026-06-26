@@ -1,8 +1,8 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
-// jingping.c ¾»Æ¿ 
+// jingping.c å‡€ç“¶ 
 
 inherit ITEM;
 inherit F_LIQUID;
@@ -10,13 +10,13 @@ inherit F_LIQUID;
 
 void create()
 {
-   set_name("¾»Æ¿", ({"jingping", "bottle"}));
+   set_name("å‡€ç“¶", ({"jingping", "bottle"}));
    set_weight(1000);
    if (clonep())
      set_default_object(__FILE__);
    else {
-     set("long", "ÄÏº£¹ÛÒôÊ¢Ë®µÄ¾»Æ¿¡£\n");
-     set("unit", "¸ö");
+     set("long", "å—æµ·è§‚éŸ³ç››æ°´çš„å‡€ç“¶ã€‚\n");
+     set("unit", "ä¸ª");
      set("value", 5000);
      set("max_liquid", 500);
    }
@@ -25,7 +25,7 @@ void create()
    // we set it to contain wine at the beginning
    set("liquid", ([
      "type": "water",
-     "name": "Ê¥Ë®",
+     "name": "åœ£æ°´",
      "remaining": 10,
      "drunk_apply": 20,
    ]));
@@ -42,19 +42,19 @@ int do_pour(string arg)
 
 
         if( ! arg || arg != "water" )
-                return notify_fail("ÄãÒª°ÑÊ²Ã´´Ó¾²Æ¿ÖĞµ¹³öÀ´£¿\n");
+                return notify_fail("ä½ è¦æŠŠä»€ä¹ˆä»é™ç“¶ä¸­å€’å‡ºæ¥ï¼Ÿ\n");
         if( !environment(environment())->query("killed") )
-                return notify_fail("ÕâÀïÓÃ²»×Å¾»Æ¿¡£\n");                
+                return notify_fail("è¿™é‡Œç”¨ä¸ç€å‡€ç“¶ã€‚\n");                
          if( environment(environment())->query("killer")!=ob->query("id") )
-                 return notify_fail("Õâ¿ÃÊ÷¿É²»ÊÇÄã¿³µÄÅ¶!\n");     
+                 return notify_fail("è¿™æ£µæ ‘å¯ä¸æ˜¯ä½ ç çš„å“¦!\n");     
         if( query("liquid/remaining") < 1 )
-                return notify_fail("Æ¿×ÓÖĞµÄÊ¥Ë®ÒÑ¾­±»ºÈ¹âÁË¡£\n");
+                return notify_fail("ç“¶å­ä¸­çš„åœ£æ°´å·²ç»è¢«å–å…‰äº†ã€‚\n");
 
-        if( environment(environment())->query("short") != "¹ûÊ÷ÉÏ" )
-                return notify_fail("Äã±ğÍüÁË×Ô¼ºÒªÈ¥¸ÉÂïµÄ£¿\n");
+        if( environment(environment())->query("short") != "æœæ ‘ä¸Š" )
+                return notify_fail("ä½ åˆ«å¿˜äº†è‡ªå·±è¦å»å¹²å˜›çš„ï¼Ÿ\n");
 
-        message_vision("$N°Ñ¾²Æ¿ÖĞµÄË®ÂıÂıµÄµ¹ÉÏÊéÉÏ£¬Ææ¼£·¢ÉúÁË¡£\n",ob);
-        message_vision("ÈË²Î¹ûÊ÷ÂíÉÏ¾Í·¢³öÁËÄÛÑ¿¡£\n",ob);
+        message_vision("$NæŠŠé™ç“¶ä¸­çš„æ°´æ…¢æ…¢çš„å€’ä¸Šä¹¦ä¸Šï¼Œå¥‡è¿¹å‘ç”Ÿäº†ã€‚\n",ob);
+        message_vision("äººå‚æœæ ‘é©¬ä¸Šå°±å‘å‡ºäº†å«©èŠ½ã€‚\n",ob);
         remove_call_out("reware");
         call_out("reward",3,ob);
         return 1;
@@ -75,10 +75,10 @@ void reward(object ob)
   ob->add("obstacle/number",1);
   ob->set("obstacle/wuzhuang","done");
         ob->add("daoxing",i+8000);
-  message("channel:chat",HIC"¡¾ÏĞÁÄ¡¿ÕòÔª´óÏÉ(Zhenyuan daxian)£º"+name+"Îå×¯¹Û¾È»îÈË²Î¹ûÊ÷¡£\n"NOR,users());
-  tell_object (ob,"ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀĞĞ£¡\n");
+  message("channel:chat",HIC"ã€é—²èŠã€‘é•‡å…ƒå¤§ä»™(Zhenyuan daxian)ï¼š"+name+"äº”åº„è§‚æ•‘æ´»äººå‚æœæ ‘ã€‚\n"NOR,users());
+  tell_object (ob,"ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   ob->save();
   ob->delete_temp("kill_tree");
   destruct(this_object());

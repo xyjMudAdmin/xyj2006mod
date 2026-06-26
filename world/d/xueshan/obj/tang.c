@@ -7,10 +7,10 @@ int do_he(string);
 
 void create() 
   {
-   set_name(YEL "ŒÂœ…Ã¿" NOR,({"tang"}));
-   set("long","“ªÕÎª®ª®¬Ã¬Ãµƒ"+this_object()->query("name")+"£¨≥¢≥¢(he)Œ∂µ¿£ø\n");
+   set_name(YEL "‰∫î‰ªôÊ±§" NOR,({"tang"}));
+   set("long","‰∏ÄÁ¢óËä±Ëä±ÁªøÁªøÁöÑ"+this_object()->query("name")+"ÔºåÂ∞ùÂ∞ù(he)Âë≥ÈÅìÔºü\n");
    set_weight(50);
-   set("unit","ÕÎ");
+   set("unit","Á¢ó");
    setup();
   }
 
@@ -23,23 +23,23 @@ int do_he(string arg)
   {
    object me=this_object();
    object who=this_player();
-   if( !this_object()->id(arg) ) return notify_fail("ƒ„œÎ∫»…∂£ø\n");
-   message_vision("$N∂À∆"+me->query("name")+"πæ‡Ωπæ‡Ωµƒ∫»¡Àœ¬»•°£\n", who);
-   if ( me->query("prices")<= 0 )  message_vision("µ´ ≤√¥◊ÃŒ∂“≤√ª≥¢≥ˆ¿¥°£\n", who);
+   if( !this_object()->id(arg) ) return notify_fail("‰Ω†ÊÉ≥ÂñùÂï•Ôºü\n");
+   message_vision("$NÁ´ØËµ∑"+me->query("name")+"ÂíïÂòüÂíïÂòüÁöÑÂñù‰∫Ü‰∏ãÂéª„ÄÇ\n", who);
+   if ( me->query("prices")<= 0 )  message_vision("‰ΩÜ‰ªÄ‰πàÊªãÂë≥‰πüÊ≤°Â∞ùÂá∫Êù•„ÄÇ\n", who);
    else if ( (int)who->query_skill("ningxie-force", 1) < 10 
    || (int)who->query_skill("ningxie-force", 1) > 199  )  
      {
-      message_vision("$N÷ª∏–µΩ“ª’Û∂Ò–ƒ£¨ÃÏ–¸µÿ◊™°£\n", who);
+      message_vision("$NÂè™ÊÑüÂà∞‰∏ÄÈòµÊÅ∂ÂøÉÔºåÂ§©ÊÇ¨Âú∞ËΩ¨„ÄÇ\n", who);
       who->unconcious();
      }
    else 
      {
-      message_vision("$Nø‡µ√ÃÈ¿·∫·¡˜£¨«ø»Ã◊≈√ªÕ¬≥ˆ¿¥°£\n", who);
+      message_vision("$NËã¶ÂæóÊ∂ïÊ≥™Ê®™ÊµÅÔºåÂº∫ÂøçÁùÄÊ≤°ÂêêÂá∫Êù•„ÄÇ\n", who);
       who->improve_skill("ningxie-force", me->query("prices"));
-      tell_object(who,"ƒ„÷ª∏–µΩ∏πƒ⁄»Á”– ˝ Æ∞—–°µ∂‘⁄¬“‘‹¬“¥Ã£¨ƒ„ πæ°¡À¡¶∆¯£¨"
-         +"≤≈Ω´∂æÃ¿µƒ“©¡¶ÕÍ»´ªØΩ‚°£\n");
-      tell_object(who, YEL "ƒ„µƒ±˘π»ƒ˝—™π¶‘ˆº”¡À"
-         +chinese_number(me->query("prices"))+"µ„£°\n" NOR);
+      tell_object(who,"‰Ω†Âè™ÊÑüÂà∞ËÖπÂÜÖÂ¶ÇÊúâÊï∞ÂçÅÊääÂ∞èÂàÄÂú®‰π±Êîí‰π±Âà∫Ôºå‰Ω†‰ΩøÂ∞Ω‰∫ÜÂäõÊ∞îÔºå"
+         +"ÊâçÂ∞ÜÊØíÊ±§ÁöÑËçØÂäõÂÆåÂÖ®ÂåñËß£„ÄÇ\n");
+      tell_object(who, YEL "‰Ω†ÁöÑÂÜ∞Ë∞∑ÂáùË°ÄÂäüÂ¢ûÂä†‰∫Ü"
+         +chinese_number(me->query("prices"))+"ÁÇπÔºÅ\n" NOR);
      } 
    destruct(me);
    return 1;

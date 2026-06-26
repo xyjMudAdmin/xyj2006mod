@@ -5,20 +5,20 @@
 inherit F_DBASE;
 
 string *families = ({
-  "´óÑ©É½",
-  "·½´çÉ½ÈıĞÇ¶´",
-  "À¥ÂØÉ½ÓñĞé¶´",
-  "ÄÏº£ÆÕÍÓÉ½",
-  "ÑÖÂŞµØ¸®",
-  "ÅÌË¿¶´",
-  "½«¾ü¸®",
-  "¶«º£Áú¹¬",
-  "Îå×¯¹Û",
-  "Ïİ¿ÕÉ½ÎŞµ×¶´",
-  "»ğÔÆ¶´",
-  "Èı½çÉ¢ÏÉ",
-  "ÔÂ¹¬",
-  "ÊñÉ½ÅÉ",
+  "å¤§é›ªå±±",
+  "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´",
+  "æ˜†ä»‘å±±ç‰è™šæ´",
+  "å—æµ·æ™®é™€å±±",
+  "é˜ç½—åœ°åºœ",
+  "ç›˜ä¸æ´",
+  "å°†å†›åºœ",
+  "ä¸œæµ·é¾™å®«",
+  "äº”åº„è§‚",
+  "é™·ç©ºå±±æ— åº•æ´",
+  "ç«äº‘æ´",
+  "ä¸‰ç•Œæ•£ä»™",
+  "æœˆå®«",
+  "èœ€å±±æ´¾",
 });
 
 void create()
@@ -63,62 +63,62 @@ void choose_mpc()
         
         switch(families[k])
         {
-                case "·½´çÉ½ÈıĞÇ¶´":
-                        m_name="ÆĞÌáÀÏ×æ(Master puti)";//
+                case "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´":
+                        m_name="è©æè€ç¥–(Master puti)";//
                         break;
-                case "À¥ÂØÉ½ÓñĞé¶´":
-                        m_name="¹ã³É×Ó(Guang chengzi)";//
+                case "æ˜†ä»‘å±±ç‰è™šæ´":
+                        m_name="å¹¿æˆå­(Guang chengzi)";//
                         break;
-                case "ÑÖÂŞµØ¸®":
-                        m_name="µØ²ØÍõÆĞÈø(Dizang pusa)";//
+                case "é˜ç½—åœ°åºœ":
+                        m_name="åœ°è—ç‹è©è¨(Dizang pusa)";//
                         break;
-                case "Ïİ¿ÕÉ½ÎŞµ×¶´":
-                        m_name="±ÌÊó¾«(Bi shu)";//
+                case "é™·ç©ºå±±æ— åº•æ´":
+                        m_name="ç¢§é¼ ç²¾(Bi shu)";//
                         break;
-                case "½«¾ü¸®":
-                        m_name="³ÌÒ§½ğ(Cheng yaojin)";//
+                case "å°†å†›åºœ":
+                        m_name="ç¨‹å’¬é‡‘(Cheng yaojin)";//
                         break;
-                case "»ğÔÆ¶´":
-                        m_name="Å£Ä§Íõ(Niu mowang)";//
+                case "ç«äº‘æ´":
+                        m_name="ç‰›é­”ç‹(Niu mowang)";//
                         break;
-                case "´óÑ©É½":
-                        m_name="¿×È¸¹«Ö÷(Kongque gongzhu)";//
+                case "å¤§é›ªå±±":
+                        m_name="å­”é›€å…¬ä¸»(Kongque gongzhu)";//
                         break;
-                case "Îå×¯¹Û":
-                        m_name="ÕòÔª´óÏÉ(Zhenyuan daxian)";
+                case "äº”åº„è§‚":
+                        m_name="é•‡å…ƒå¤§ä»™(Zhenyuan daxian)";
                         break;
-                case "ÄÏº£ÆÕÍÓÉ½":
-                        m_name="ÉÆ²ÆÍ¯×Ó(Shancai tongzi)";//
+                case "å—æµ·æ™®é™€å±±":
+                        m_name="å–„è´¢ç«¥å­(Shancai tongzi)";//
                         break;
-                case "¶«º£Áú¹¬":
-                        m_name="°½¹ã(Ao guang)";//
+                case "ä¸œæµ·é¾™å®«":
+                        m_name="æ•–å¹¿(Ao guang)";//
                         break;
-                case "ÅÌË¿¶´":
-                        m_name="×ÏÏ¼ÏÉ×Ó(Zixia xianzi)";//
+                case "ç›˜ä¸æ´":
+                        m_name="ç´«éœä»™å­(Zixia xianzi)";//
                         break;
-                case "ÊñÉ½ÅÉ":
-                        m_name="ÀîåĞÒ£(Li xiaoyao)";//
+                case "èœ€å±±æ´¾":
+                        m_name="æé€é¥(Li xiaoyao)";//
                         break;
-                case "Èı½çÉ¢ÏÉ":
-                        m_name="ÖĞÉ½·ò×Ó(Zhongshan fuzi)";//
+                case "ä¸‰ç•Œæ•£ä»™":
+                        m_name="ä¸­å±±å¤«å­(Zhongshan fuzi)";//
                        break;
-		case "ÔÂ¹¬":
-                        m_name="Î÷ÍõÄ¸(Xi wangmu)";//
+		case "æœˆå®«":
+                        m_name="è¥¿ç‹æ¯(Xi wangmu)";//
                        break;
         }
         if (ppl)
         {
         if (j != k)
-        message("system",HIW"¡¼"+HIR+families[k]+HIW+"¡½"+HIY+m_name+CYN"£ºÓĞ"+HIM+chinese_number(ppl)+CYN"Ãû"+HIW+families[j]+CYN"´Ì¿ÍÕıÔÚ±¾ÃÅ×ÌÊÂ£¬ÖÚµÜ×ÓËÙ»Ø»¤·¨¡£\n"NOR,users());
+        message("system",HIW"ã€–"+HIR+families[k]+HIW+"ã€—"+HIY+m_name+CYN"ï¼šæœ‰"+HIM+chinese_number(ppl)+CYN"å"+HIW+families[j]+CYN"åˆºå®¢æ­£åœ¨æœ¬é—¨æ»‹äº‹ï¼Œä¼—å¼Ÿå­é€Ÿå›æŠ¤æ³•ã€‚\n"NOR,users());
         else
-        message("system",HIW"¡¼"+HIR+families[k]+HIW+"¡½"+HIY+m_name+CYN"£º±¾ÅÉ"+HIM+chinese_number(ppl)+CYN"Ãû²»Ğ¢µÜ×Ó£¬ÆÛÊ¦Ãğ×æ£¬ÖÚµÜ×ÓËÙ»Ø»¤·¨¡£\n"NOR,users());
+        message("system",HIW"ã€–"+HIR+families[k]+HIW+"ã€—"+HIY+m_name+CYN"ï¼šæœ¬æ´¾"+HIM+chinese_number(ppl)+CYN"åä¸å­å¼Ÿå­ï¼Œæ¬ºå¸ˆç­ç¥–ï¼Œä¼—å¼Ÿå­é€Ÿå›æŠ¤æ³•ã€‚\n"NOR,users());
         remove_call_out("choose_mpc");
         call_out("choose_mpc",250);
         }
         else
         {
-        message("system",HIG"¡¼´óÌÆÊ¢ÊÀ¡½Ì«Æ½¹«Ö÷¡¸°¦¡¹µÄÒ»ÉùÌ¾ÁË¿ÚÆø¡£\n"NOR,users());
-        message("system",HIG"¡¼´óÌÆÊ¢ÊÀ¡½Ì«Æ½¹«Ö÷(taiping gongzhu)£º³¤°²ÔÂÏÂ,Ò»ºøÇå¾Æ,Ò»Ê÷Àæ»¨!\n"NOR,users());
+        message("system",HIG"ã€–å¤§å”ç››ä¸–ã€—å¤ªå¹³å…¬ä¸»ã€Œå”‰ã€çš„ä¸€å£°å¹äº†å£æ°”ã€‚\n"NOR,users());
+        message("system",HIG"ã€–å¤§å”ç››ä¸–ã€—å¤ªå¹³å…¬ä¸»(taiping gongzhu)ï¼šé•¿å®‰æœˆä¸‹,ä¸€å£¶æ¸…é…’,ä¸€æ ‘æ¢¨èŠ±!\n"NOR,users());
         remove_call_out("choose_mpc");
         call_out("choose_mpc",60);
         }

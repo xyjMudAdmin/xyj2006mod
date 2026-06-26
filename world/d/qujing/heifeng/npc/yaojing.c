@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/npc/xiaoyao.c
 
@@ -9,10 +9,10 @@ void create()
 {
   string str;
   int i = random(4)+1;
-  set_name("Ñı¾«", ({"yao jing","yao", "jing"}));
-  set("gender", "ÄĞĞÔ");
+  set_name("å¦–ç²¾", ({"yao jing","yao", "jing"}));
+  set("gender", "ç”·æ€§");
   set("age", 20*i);
-  set("long","Ò»¸öÊØ¶´µÄÑı¾«¡£\n");
+  set("long","ä¸€ä¸ªå®ˆæ´çš„å¦–ç²¾ã€‚\n");
   set("combat_exp", 20000*i);
   set("per", 15);
   set_skill("parry", 20*i);

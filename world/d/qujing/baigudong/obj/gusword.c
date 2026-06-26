@@ -6,16 +6,16 @@ inherit SWORD;
 
 void create()
 {
-	set_name("Áé¹Ç½£", ({ "linggu sword", "jian", "sword" }) );
+	set_name("çµéª¨å‰‘", ({ "linggu sword", "jian", "sword" }) );
 	set_weight(4000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "°Ñ");
+		set("unit", "æŠŠ");
 		set("value", 5000);
 		set("material", "steel");
-		set("long", "Õâ°Ñ½£¾İËµÊÇÓÃÈËÑªµ±¼ÀÆ·£¬¶ÍÁ¶¶ø³É¡£\n");
-		set("wield_msg", "Ò»µÀÑª¹âÉÁ¹ı£¬$NÊÖÖĞÒÑ¶àÁË°Ñ$n¡£\n");
+		set("long", "è¿™æŠŠå‰‘æ®è¯´æ˜¯ç”¨äººè¡€å½“ç¥­å“ï¼Œé”»ç‚¼è€Œæˆã€‚\n");
+		set("wield_msg", "ä¸€é“è¡€å…‰é—ªè¿‡ï¼Œ$Næ‰‹ä¸­å·²å¤šäº†æŠŠ$nã€‚\n");
 	}
 	init_sword(35);
 	setup();

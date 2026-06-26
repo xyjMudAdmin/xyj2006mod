@@ -8,12 +8,12 @@ void check_time(object where);
 int do_hear();
 void create ()
 {
-  set ("short", "ÑÖÂÞ±¦µî");
+  set ("short", "é˜Žç½—å®æ®¿");
   set ("long", @LONG
 
-ÕâÀï±ãÊÇÃûÎÅÌìÏÂ£¬ÁîÈËÌáÆðÐÄ¾ªµ¨º®µÄÑÖÂÞµØ¸®¡£ÈËËÀºó¶¼»á
-ÔÚÕâÀïÊÜµ½Ó¦ÓÐµÄ´¦ÖÃ¡£ÕýÇ°Ò»ÕÅ´ó×À£¬ºóÃæ×ø×ÅÑÖÂÞÍõ£¬ÅÔ±ß
-Á¢×Å´ÞÅÐ¹Ù¡£
+è¿™é‡Œä¾¿æ˜¯åé—»å¤©ä¸‹ï¼Œä»¤äººæèµ·å¿ƒæƒŠèƒ†å¯’çš„é˜Žç½—åœ°åºœã€‚äººæ­»åŽéƒ½ä¼š
+åœ¨è¿™é‡Œå—åˆ°åº”æœ‰çš„å¤„ç½®ã€‚æ­£å‰ä¸€å¼ å¤§æ¡Œï¼ŒåŽé¢åç€é˜Žç½—çŽ‹ï¼Œæ—è¾¹
+ç«‹ç€å´”åˆ¤å®˜ã€‚
 LONG);
 
   set("exits", ([ /* sizeof() == 1 */
@@ -50,14 +50,14 @@ if(phase==7&&query("jiangjing")) finish_jing(where);
 
 void jiang_jing(object where)
 {
-message("channel:es",CYN+"¡ó"RED"ÑÖÂÞµØ¸®"CYN"¡ó"WHT"ÑÖÂÞÍõ[Yanluo wang]"CYN"£ºÑÖÂÞÐ¡¹íËÙµ½ÑÖÂÞ±¦µîÌý¾­¡£\n"+NOR,users());
-tell_object(where,"ÑÖÂÞÍõº°µÀ;Ð¡¹í¼¯ºÏ¿ªÊ¼½²¾­¡£\n");
-tell_object(where,"Ò»Ê±¹íÆøÉ­É­,ËÄÃæÒõ·çÉ·É·£¬ºÃ²»ÏÅÈË¡£\n");
+message("channel:es",CYN+"â—‡"RED"é˜Žç½—åœ°åºœ"CYN"â—‡"WHT"é˜Žç½—çŽ‹[Yanluo wang]"CYN"ï¼šé˜Žç½—å°é¬¼é€Ÿåˆ°é˜Žç½—å®æ®¿å¬ç»ã€‚\n"+NOR,users());
+tell_object(where,"é˜Žç½—çŽ‹å–Šé“;å°é¬¼é›†åˆå¼€å§‹è®²ç»ã€‚\n");
+tell_object(where,"ä¸€æ—¶é¬¼æ°”æ£®æ£®,å››é¢é˜´é£Žç…žç…žï¼Œå¥½ä¸å“äººã€‚\n");
     set("jiangjing",1);
 }
 void finish_jing(object where)
 {
-  tell_object(where,"ÑÖÂÞÍõÀÊÉùµÀ:µÜ×ÓÃÇÐÁ¿àÁË¡£\n");
+  tell_object(where,"é˜Žç½—çŽ‹æœ—å£°é“:å¼Ÿå­ä»¬è¾›è‹¦äº†ã€‚\n");
    set("jiangjing",0);
    }
 int do_hear()
@@ -66,15 +66,15 @@ int do_hear()
    object me=this_player();
 
    if(me->is_busy())
-      return notify_fail("ÄãÕýÃ¦×ÅÄØ¡£\n");
+      return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
   if(!query("jiangjing"))
-     return notify_fail("ÑÖÂÞµØ¸®»¹Ã»ÓÐ¿ªÊ¼½²¾­ÄØ¡£\n");
+     return notify_fail("é˜Žç½—åœ°åºœè¿˜æ²¡æœ‰å¼€å§‹è®²ç»å‘¢ã€‚\n");
 
- if((string)me->query("family/family_name")!="ÑÖÂÞµØ¸®")
-      return notify_fail("·ÇÑÖÂÞµØ¸®Ð¡¹í²»µÃÔÚ´ËÌý¾­¡£\n");
+ if((string)me->query("family/family_name")!="é˜Žç½—åœ°åºœ")
+      return notify_fail("éžé˜Žç½—åœ°åºœå°é¬¼ä¸å¾—åœ¨æ­¤å¬ç»ã€‚\n");
    if(me->query("faith")>40000)
-      return notify_fail("ÄãÒÑ¾­ÓÐÒ»¶¨¹¦µ×,²»ÓÃÔÙÌýÁË¡£\n");
-       tell_object(me,"ÄãÌý×ÅÌý×ÅËÆºõÈôÓÐËùÎò¡£\n");
+      return notify_fail("ä½ å·²ç»æœ‰ä¸€å®šåŠŸåº•,ä¸ç”¨å†å¬äº†ã€‚\n");
+       tell_object(me,"ä½ å¬ç€å¬ç€ä¼¼ä¹Žè‹¥æœ‰æ‰€æ‚Ÿã€‚\n");
   me->start_busy(5);
    me->improve_skill("tonsillit",random((int)(me->query("spi")+me->query("int"))/2));
    me->improve_skill("gouhunshu",random((int)(me->query("spi")+me->query("int"))/2));

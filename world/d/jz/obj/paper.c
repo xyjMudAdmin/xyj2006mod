@@ -3,13 +3,13 @@
 inherit ITEM;
 void create()
 {
-        set_name("×´Ö½", ({"zhuang zhi", "paper"}));
+        set_name("çŠ¶çº¸", ({"zhuang zhi", "paper"}));
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "ÕÅ");
-                set("long","ÕâÊÇÒ»ÕÅ×´Ö½£¬ÉÏÃæÃÜÃÜÂéÂéµÄĞ´ÁËÒ»Ğ©¶«Î÷£®\n");
+                set("unit", "å¼ ");
+                set("long","è¿™æ˜¯ä¸€å¼ çŠ¶çº¸ï¼Œä¸Šé¢å¯†å¯†éº»éº»çš„å†™äº†ä¸€äº›ä¸œè¥¿ï¼\n");
                 set("material", "paper");
         }
 }

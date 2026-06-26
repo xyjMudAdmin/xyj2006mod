@@ -17,27 +17,27 @@ int perform(object me, object target)
    ||   !target->is_character()
    ||   target->is_corpse()
    ||   target==me)
-     return notify_fail("Äã¶ÔË­Ê©Õ¹Â®É½ÉıÁú°Ô£¿\n");
-      if (!target->is_fighting(me))             return notify_fail("Ö»ÓĞÔÚÕ½¶·ÖĞ²Å¿ÉÒÔÊ¹ÓÃ¡¸Â®É½ÉıÁú°Ô¡¹£¡\n");
+     return notify_fail("ä½ å¯¹è°æ–½å±•åºå±±å‡é¾™éœ¸ï¼Ÿ\n");
+      if (!target->is_fighting(me))             return notify_fail("åªæœ‰åœ¨æˆ˜æ–—ä¸­æ‰å¯ä»¥ä½¿ç”¨ã€Œåºå±±å‡é¾™éœ¸ã€ï¼\n");
              
-   if(!wizardp(me)&&(string)me->query("family/family_name") != "¶«º£Áú¹¬" )
-        return notify_fail("ÄãÓÖ²»ÊÇ¶«º£µÜ×Ó£¬²»»áÂ®É½ÉıÁú°Ô¡£\n");
+   if(!wizardp(me)&&(string)me->query("family/family_name") != "ä¸œæµ·é¾™å®«" )
+        return notify_fail("ä½ åˆä¸æ˜¯ä¸œæµ·å¼Ÿå­ï¼Œä¸ä¼šåºå±±å‡é¾™éœ¸ã€‚\n");
    if((int)me->query_skill("dragonfight", 1) < 100)
-         return notify_fail("ÄãµÄÁúĞÎ²«»÷ĞŞÎª²»Éî£¬Ê©Õ¹²»³öÂ®É½ÉıÁú°Ô¡£\n");
+         return notify_fail("ä½ çš„é¾™å½¢æå‡»ä¿®ä¸ºä¸æ·±ï¼Œæ–½å±•ä¸å‡ºåºå±±å‡é¾™éœ¸ã€‚\n");
    if( time()-(int)me->query_temp("ba_end") < 5 )
-                return notify_fail("Äã¸ÕÓÃ¹ı¡¸Â®É½ÉıÁú°Ô¡¹,ÄÚÏ¢»¹ÎŞ·¨µ÷Õû£¡\n");
+                return notify_fail("ä½ åˆšç”¨è¿‡ã€Œåºå±±å‡é¾™éœ¸ã€,å†…æ¯è¿˜æ— æ³•è°ƒæ•´ï¼\n");
    if((int)me->query("force") < 1000 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 
    if((int)me->query("sen") < 100 )
-     return notify_fail("ÄãÏÖÔÚÉñÖÇ²»Çå£¡\n");
+     return notify_fail("ä½ ç°åœ¨ç¥æ™ºä¸æ¸…ï¼\n");
 
    me->add("force", -200);
    me->receive_damage("sen", 100);
    me->delete("env/brief_message");
    target->delete("env/brief_message");
    weapon=me->query_temp("weapon");
-   message_vision(HIB"$NÄ¬ÔË±Ìº£ÉñÍ¨£¬Éí·¨Ò»Õ¹£¬¾¹È»Ê¹³ö"HIC"¡¸Â®É½ÉıÁú°Ô¡¹"HIB"ÉáÉíÆËÏò$n£¡\n"NOR,me,target);
+   message_vision(HIB"$Né»˜è¿ç¢§æµ·ç¥é€šï¼Œèº«æ³•ä¸€å±•ï¼Œç«Ÿç„¶ä½¿å‡º"HIC"ã€Œåºå±±å‡é¾™éœ¸ã€"HIB"èˆèº«æ‰‘å‘$nï¼\n"NOR,me,target);
    COMBAT_D->do_attack(me, target, weapon);
    COMBAT_D->do_attack(me, target, weapon);
    COMBAT_D->do_attack(me, target, weapon);
@@ -45,11 +45,11 @@ int perform(object me, object target)
    i/=50;
    if( i < 1 ) 
    {
-   msg = HIY "$N´óºÈÒ»Éù¡ºÉıÁú¡»£¬½á¹ûÊ²Ã´Ò²Ã»ÓĞ·¢Éú£¡\n\n" NOR;  
+   msg = HIY "$Nå¤§å–ä¸€å£°ã€å‡é¾™ã€ï¼Œç»“æœä»€ä¹ˆä¹Ÿæ²¡æœ‰å‘ç”Ÿï¼\n\n" NOR;  
    message_vision(msg, me, target);
    }
    if (i>9) i=9;
-   msg = HIC "$N´óºÈÒ»Éù¡ºÉıÁú¡»£¬"+chinese_number(i)+"ÌõÉñÁú×Ô¾ÅÌì¶øÆğ£¬Ö±·É$n£¡\n\n" NOR;  
+   msg = HIC "$Nå¤§å–ä¸€å£°ã€å‡é¾™ã€ï¼Œ"+chinese_number(i)+"æ¡ç¥é¾™è‡ªä¹å¤©è€Œèµ·ï¼Œç›´é£$nï¼\n\n" NOR;  
    message_vision(msg, me, target);
    where=environment(target);
    for(j=1;j<=i;j++)
@@ -84,8 +84,8 @@ void check(object me,object target)
 string msg;
 if (!target||target->query("eff_kee")<0 || !living(target))  
 {
-msg=HIM+me->name()+"¾¹È»Ê¹³öÁË¶«º£ÃØ´«µÄ"NOR+HIC"¡¸Â®É½ÉıÁú°Ô¡¹"+HIM"£¬¿´À´ÓÖÓĞÈËËÀÔÚÕâÖÖ°ÔµÀµÄÈ­ÊõÖ®ÏÂ¡£";
-                      message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+msg+"\n"NOR,users());
+msg=HIM+me->name()+"ç«Ÿç„¶ä½¿å‡ºäº†ä¸œæµ·ç§˜ä¼ çš„"NOR+HIC"ã€Œåºå±±å‡é¾™éœ¸ã€"+HIM"ï¼Œçœ‹æ¥åˆæœ‰äººæ­»åœ¨è¿™ç§éœ¸é“çš„æ‹³æœ¯ä¹‹ä¸‹ã€‚";
+                      message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£ã€‘æŸäººï¼š"+msg+"\n"NOR,users());
                        }
 }
 

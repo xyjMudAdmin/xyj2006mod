@@ -27,8 +27,8 @@ void set_skills(int max_value, int level)
 	map_skill("whip", "hellfire-whip");
 	map_skill("parry", "zhuihun-sword");
 	map_skill("dodge", "ghost-steps");
-	create_family("ÑÖÂŞµØ¸®",2 , "µÜ×Ó");
-	set("title",HIB"ÓÄÚ¤Á¶ÆøÊ¿"NOR);
+	create_family("é˜ç½—åœ°åºœ",2 , "å¼Ÿå­");
+	set("title",HIB"å¹½å†¥ç‚¼æ°”å£«"NOR);
 	set("force_factor", query_skill("force")/3);
 	set("mana_factor", query_skill("spells",1));
 	set("chat_chance_combat", 30);

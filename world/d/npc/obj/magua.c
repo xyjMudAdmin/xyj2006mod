@@ -6,13 +6,13 @@ inherit CLOTH;
 
 void create()
 {
-        set_name(HIY"Ìì²õÒÂ"NOR, ({ "magua"}));
+        set_name(HIY"å¤©è‰è¡£"NOR, ({ "magua"}));
         set_weight(300);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-		set("long", "ÓÃÌì²õµÄË¿ÖÆ³ÉµÄÂí¹Ó£®\n");
-                set("unit", "¼ş");
+		set("long", "ç”¨å¤©è‰çš„ä¸åˆ¶æˆçš„é©¬è¤‚ï¼\n");
+                set("unit", "ä»¶");
                 set("value", 0);
                 set("no_give",1);
                 set("no_zm",1);

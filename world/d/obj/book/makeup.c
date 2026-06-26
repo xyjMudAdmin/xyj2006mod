@@ -2,15 +2,15 @@
 inherit ITEM;
 void create()
 {
-        set_name(HIM "Ì´ÏãÉÈ" NOR , ({"tanxiang shan", "shan"}));
+        set_name(HIM "æª€é¦™æ‰‡" NOR , ({"tanxiang shan", "shan"}));
         set_weight(600);
-        set("no_give","ÕâÃ´Õä¹óµÄ±¦±´£¬ÄÄÄÜËæ±ã¸øÈË£¿\n");
-        set("no_drop","ÕâÃ´ºÃµÄ±¦±´£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
+        set("no_give","è¿™ä¹ˆçè´µçš„å®è´ï¼Œå“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
+        set("no_drop","è¿™ä¹ˆå¥½çš„å®è´ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
-                set("long", "Ò»°ÑÏãÆøÆË±ÇµÄÌ´ÏãÉÈ£¬ÉÈÃæÉÏÃÜÃÜÂéÂéĞ´ÂúÁËÒ»±Ê¾êĞãµÄÓ¬Í·Ğ¡¿¬¡£\n");
+                set("unit", "æŠŠ");
+                set("long", "ä¸€æŠŠé¦™æ°”æ‰‘é¼»çš„æª€é¦™æ‰‡ï¼Œæ‰‡é¢ä¸Šå¯†å¯†éº»éº»å†™æ»¡äº†ä¸€ç¬”å¨Ÿç§€çš„è‡å¤´å°æ¥·ã€‚\n");
         set("material", "paper");
         set("skill", ([
                         "name": "makeup",

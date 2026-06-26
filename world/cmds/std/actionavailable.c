@@ -50,7 +50,7 @@ int room_path(object me, object ob)
 
 	if(!objectp(ob)) return 1;
 	
-	if(stringp(tmp=ob->query_menu(me,0)))//Èç¹û¶ÔÏóÄÜ½âÊÍ²Ëµ¥£¬ÔòÖ±½Ó·µ»Ø²Ëµ¥
+	if(stringp(tmp=ob->query_menu(me,0)))//å¦‚æžœå¯¹è±¡èƒ½è§£é‡Šèœå•ï¼Œåˆ™ç›´æŽ¥è¿”å›žèœå•
 	{
 		write(tmp);
 		return 1;
@@ -64,64 +64,64 @@ int room_path(object me, object ob)
 	}
 
 //	if(ob->query_temp("apply/name")) name=ob->query_temp("apply/name");
-	tmp=TMI("mbegin "+ob->name(1)+";"+id)+TMI("mitem ¹Û²ì$U;look "+id);
+	tmp=TMI("mbegin "+ob->name(1)+";"+id)+TMI("mitem è§‚å¯Ÿ$U;look "+id);
 	if(living(ob))
 	{
 		if(interactive(ob))
 		{
-			tmp+=TMI("mitem ¸æËß$U...;tell "+id+" ...")+TMI("mitem ¶Ô$U¶úÓï...;whisper "+id+" ...");
+			tmp+=TMI("mitem å‘Šè¯‰$U...;tell "+id+" ...")+TMI("mitem å¯¹$Uè€³è¯­...;whisper "+id+" ...");
 			if(id==me->query_temp("reply"))
-				write(TMI("mitem »Ø´ð$U...;reply ..."));
+				write(TMI("mitem å›žç­”$U...;reply ..."));
 		}
 
-		tmp+=(me->query_leader()==ob)?TMI("mitem Í£Ö¹¸úËæ$U;follow none"):TMI("mitem ¸úËæ$U;follow "+id);
+		tmp+=(me->query_leader()==ob)?TMI("mitem åœæ­¢è·Ÿéš$U;follow none"):TMI("mitem è·Ÿéš$U;follow "+id);
 		if(!environment(me)->query("no_fight"))
 		{
-			tmp+=TMI("mitem Óë$UÇÐ´è;fight "+id);
+			tmp+=TMI("mitem ä¸Ž$Uåˆ‡ç£‹;fight "+id);
 			if ((int)ob->query("age") > 17 || !interactive(ob))
-				tmp+=TMI("mitem ¹¥»÷$U;hit "+id)+TMI("mitem É±ËÀ$U;kill "+id)+TMI("mitem ÍµÏ®$U;touxi "+id)+TMI("mitem Íµ$UµÄ...;steal ... from "+id);
+				tmp+=TMI("mitem æ”»å‡»$U;hit "+id)+TMI("mitem æ€æ­»$U;kill "+id)+TMI("mitem å·è¢­$U;touxi "+id)+TMI("mitem å·$Uçš„...;steal ... from "+id);
 		}
 		if(ob->query("inquiry")) {
 			str=keys(ob->query("inquiry"));
 			for(i=0; i<sizeof(str); i++)
-				tmp+=TMI("mitem Ïò$U´òÌý¹ØÓÚ"+str[i]+"µÄÐÅÏ¢;ask "+id+" about "+str[i]+"");
+				tmp+=TMI("mitem å‘$Uæ‰“å¬å…³äºŽ"+str[i]+"çš„ä¿¡æ¯;ask "+id+" about "+str[i]+"");
 		}
-		tmp+=TMI("mitem ¸ø$U...¶«Î÷;give ... to "+id );
-		if(me->query("family/family_name") == "Ø¤°ï" ) {
+		tmp+=TMI("mitem ç»™$U...ä¸œè¥¿;give ... to "+id );
+		if(me->query("family/family_name") == "ä¸å¸®" ) {
 			if ( me->query_skill("checking",1) >= 10 )
-				tmp+=TMI("mitem ´òÌ½...µÄ¼¼ÄÜ;check ...");
-			if(ob->query("family/family_name") != "Ø¤°ï" )
-				tmp+=TMI("mitem ÆòÌÖ$UµÄ...;beg ... from "+id);
+				tmp+=TMI("mitem æ‰“æŽ¢...çš„æŠ€èƒ½;check ...");
+			if(ob->query("family/family_name") != "ä¸å¸®" )
+				tmp+=TMI("mitem ä¹žè®¨$Uçš„...;beg ... from "+id);
 		}
 		if(ob->query("vendor_goods")) {
-			tmp+=TMI("mitem ²éÑ¯$U³öÊÛµÄ¶«Î÷;list");
-			tmp+=TMI("mitem Ïò$UÂò...;buy ...");
+			tmp+=TMI("mitem æŸ¥è¯¢$Uå‡ºå”®çš„ä¸œè¥¿;list");
+			tmp+=TMI("mitem å‘$Uä¹°...;buy ...");
 		}
 		if(ob->query("dealer")=="pawn") {
 			if(!ob->query("vendor_goods")) {
-				tmp+=TMI("mitem ²éÑ¯$U³öÊÛµÄ¶«Î÷;list");
-				tmp+=TMI("mitem Ïò$UÂò...;buy ...");
+				tmp+=TMI("mitem æŸ¥è¯¢$Uå‡ºå”®çš„ä¸œè¥¿;list");
+				tmp+=TMI("mitem å‘$Uä¹°...;buy ...");
 			}
-			tmp+=TMI("mitem ¹À¼Û...;value ...");
-			tmp+=TMI("mitem Âô...¸ø$U;sell ...");
-			tmp+=TMI("mitem µäµ±...¸ø$U;pawn ...");
+			tmp+=TMI("mitem ä¼°ä»·...;value ...");
+			tmp+=TMI("mitem å–...ç»™$U;sell ...");
+			tmp+=TMI("mitem å…¸å½“...ç»™$U;pawn ...");
 			if(me->query("pawns"))
-				tmp+=TMI("mitem Êê»ØÎïÆ·...;redeem ...");
+				tmp+=TMI("mitem èµŽå›žç‰©å“...;redeem ...");
 		}
 		if(ob->query("dealer")=="bank") {
-			tmp+=TMI("mitem ¶Ò»»»õ±Ò;convert ...");
-			tmp+=TMI("mitem ´æÇ®;deposit ...");
+			tmp+=TMI("mitem å…‘æ¢è´§å¸;convert ...");
+			tmp+=TMI("mitem å­˜é’±;deposit ...");
 			if(me->query("money")) {
-				tmp+=TMI("mitem ²éÑ¯´æ¿î;check");
-				tmp+=TMI("mitem È¡Ç®;withdraw ...");
+				tmp+=TMI("mitem æŸ¥è¯¢å­˜æ¬¾;check");
+				tmp+=TMI("mitem å–é’±;withdraw ...");
 			}
 		}
 		if(me->query("family/master_name")!=ob->name(1)) {
 			if(ob->is_master())
-				tmp+=TMI("mitem °Ý$UÎªÊ¦;bai "+id);
+				tmp+=TMI("mitem æ‹œ$Uä¸ºå¸ˆ;bai "+id);
 		} else {
-			tmp+=TMI("mitem ÏòÊ¦¸¸$U¿ÄÍ·;bai "+id);
-			tmp+=TMI("mitem ²éÑ¯Ê¦¸¸$U¼¼ÄÜ;skills "+id);
+			tmp+=TMI("mitem å‘å¸ˆçˆ¶$Uç£•å¤´;bai "+id);
+			tmp+=TMI("mitem æŸ¥è¯¢å¸ˆçˆ¶$UæŠ€èƒ½;skills "+id);
 			if(ob->query_skills() && me->query("jing")>=1
 				&& (int)me->query("potential")>(int)me->query("learned_points")) {
 				skills=ob->query_skills();
@@ -134,28 +134,28 @@ int room_path(object me, object ob)
 							&& my_skill*my_skill*my_skill/10>(int)me->query("combat_exp") )
 							continue;
 						if(skills[str[i]]>my_skill && str[i]!="idle")
-							tmp+=TMI("mitem Ñ§Ï°"+to_chinese(str[i])+";learn "+id+" "+str[i]+" ...");
+							tmp+=TMI("mitem å­¦ä¹ "+to_chinese(str[i])+";learn "+id+" "+str[i]+" ...");
 					} else
-					tmp+=TMI("mitem Ñ§Ï°"+to_chinese(str[i])+";learn "+id+" "+str[i]+" ...");
+					tmp+=TMI("mitem å­¦ä¹ "+to_chinese(str[i])+";learn "+id+" "+str[i]+" ...");
 				}
 			}
 		}
 	} else {
 		if(!ob->query("no_get"))
-			tmp+=TMI("mitem °Ñ$U¼ñÆðÀ´;get "+id);
+			tmp+=TMI("mitem æŠŠ$Uæ¡èµ·æ¥;get "+id);
 		if(ob->is_container()) {
 			inv = all_inventory(ob);
 			if(sizeof(inv)) {
-				tmp+=TMI("mitem °Ñ$UÀïµÄ¶«Î÷¶¼ÄÃ³öÀ´;get all from "+id);
-				tmp+=TMI("mitem ´Ó$UÀïÄÃ³ö...;get ... from "+id);
+				tmp+=TMI("mitem æŠŠ$Ué‡Œçš„ä¸œè¥¿éƒ½æ‹¿å‡ºæ¥;get all from "+id);
+				tmp+=TMI("mitem ä»Ž$Ué‡Œæ‹¿å‡º...;get ... from "+id);
 			}
-			tmp+=TMI("mitem °Ñ...×°½ø$UÀï;put ... in "+id);
+			tmp+=TMI("mitem æŠŠ...è£…è¿›$Ué‡Œ;put ... in "+id);
 		}
 		if(id=="board") {
-			tmp+=TMI("mitem ¶ÁÐÂµÄÁôÑÔ;read new");
-			tmp+=TMI("mitem ¶ÁµÚ...ÌõÁôÑÔ;read ...");
-			tmp+=TMI("mitem Ð´ÐÂµÄÁôÑÔ;post ...");
-			tmp+=TMI("mitem É¾³ýÁôÑÔ...;discard ...");
+			tmp+=TMI("mitem è¯»æ–°çš„ç•™è¨€;read new");
+			tmp+=TMI("mitem è¯»ç¬¬...æ¡ç•™è¨€;read ...");
+			tmp+=TMI("mitem å†™æ–°çš„ç•™è¨€;post ...");
+			tmp+=TMI("mitem åˆ é™¤ç•™è¨€...;discard ...");
 		}
 	}
 	tmp+=TMI("mendd");
@@ -170,52 +170,52 @@ int user_path(object me, object ob)
 
 	if(!objectp(ob)) return 1;
 	
-	if(stringp(tmp=ob->query_menu(me,1)))//Èç¹û¶ÔÏóÄÜ½âÊÍ²Ëµ¥£¬ÔòÖ±½Ó·µ»Ø²Ëµ¥
+	if(stringp(tmp=ob->query_menu(me,1)))//å¦‚æžœå¯¹è±¡èƒ½è§£é‡Šèœå•ï¼Œåˆ™ç›´æŽ¥è¿”å›žèœå•
 	{
 		write(tmp);
 		return 1;
 	}
 	
 	id=ob->query("id");
-	tmp=TMI("mbegin "+ob->name(1)+";"+id)+TMI("mitem ¹Û²ì$U;look "+id);
+	tmp=TMI("mbegin "+ob->name(1)+";"+id)+TMI("mitem è§‚å¯Ÿ$U;look "+id);
 
 	if(!ob->query("no_drop"))
-		tmp+=TMI("mitem ¶ªÆú$U;drop "+id);
+		tmp+=TMI("mitem ä¸¢å¼ƒ$U;drop "+id);
 
 	if(!ob->query("no_give"))
-		tmp+=TMI("mitem °Ñ$U¸ø...;give "+id+" to ...");
+		tmp+=TMI("mitem æŠŠ$Uç»™...;give "+id+" to ...");
 
 	if(ob->query("liquid")) {
 		if(ob->query("liquid/remaining"))
-			tmp+=TMI("mitem ºÈ$U;drink "+id);
+			tmp+=TMI("mitem å–$U;drink "+id);
 		if(environment(me)->query("resource/water"))
-			tmp+=TMI("mitem °Ñ$U×°ÂúË®;fill "+id);
+			tmp+=TMI("mitem æŠŠ$Uè£…æ»¡æ°´;fill "+id);
 	}
 	
 	if(ob->query("food_remaining"))
-		tmp+=TMI("mitem ³Ô$U;eat "+id);
+		tmp+=TMI("mitem åƒ$U;eat "+id);
 		
 	if(ob->is_container()) {
-		tmp+=TMI("mitem °Ñ$UÀïµÄ¶«Î÷¶¼ÄÃ³öÀ´;get all from "+id);
-		tmp+=TMI("mitem ´Ó$UÀïÄÃ³ö...;get ... from "+id);
-		tmp+=TMI("mitem °Ñ...×°½ø$UÀï;put ... in "+id);
+		tmp+=TMI("mitem æŠŠ$Ué‡Œçš„ä¸œè¥¿éƒ½æ‹¿å‡ºæ¥;get all from "+id);
+		tmp+=TMI("mitem ä»Ž$Ué‡Œæ‹¿å‡º...;get ... from "+id);
+		tmp+=TMI("mitem æŠŠ...è£…è¿›$Ué‡Œ;put ... in "+id);
 	}
 	if(mapp(prop=ob->query("armor_prop"))&& stringp(ob->query("armor_type")) ) {
 		if(!ob->query("equipped"))
-			tmp+=TMI("mitem ´©ÉÏ$U;wear "+id);
+			tmp+=TMI("mitem ç©¿ä¸Š$U;wear "+id);
 		else
-			tmp+=TMI("mitem ÍÑÏÂ$U;remove "+id);
+			tmp+=TMI("mitem è„±ä¸‹$U;remove "+id);
 	}
 
 	if(mapp(prop=ob->query("weapon_prop")) && stringp(ob->query("skill_type"))) {
 		if(!ob->query("equipped"))
-			tmp+=TMI("mitem ×°±¸$U;wield "+id);
+			tmp+=TMI("mitem è£…å¤‡$U;wield "+id);
 		else
-			tmp+=TMI("mitem ½â³ý×°±¸$U;unwield "+id);
+			tmp+=TMI("mitem è§£é™¤è£…å¤‡$U;unwield "+id);
 	}
 
 	if(ob->query("skill"))
-		tmp+=TMI("mitem ¶Á$U;study "+id);
+		tmp+=TMI("mitem è¯»$U;study "+id);
 	tmp+=TMI("mendd");
 	tell_object(me,tmp);
 	return 1;

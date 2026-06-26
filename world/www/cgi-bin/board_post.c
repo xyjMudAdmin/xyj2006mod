@@ -8,7 +8,7 @@
 	www/cgi-bin/board_post.c
 	modified by ammy@YSZZ
 	2001/04/12
-	¸ÄÉÆ½çÃæ¼°²¿·Ö¹¦ÄÜ
+	æ”¹å–„ç•Œé¢åŠéƒ¨åˆ†åŠŸèƒ½
 */	
  
 
@@ -57,44 +57,44 @@ string gateway(string args) {
         mapping vaild_boards; 
         string sucess;   
 
-        if( !args ) return result("ÇëÄúÏÈÌíºÃ±í¸ñ¡£0 ");
+        if( !args ) return result("è¯·æ‚¨å…ˆæ·»å¥½è¡¨æ ¼ã€‚0 ");
 
         if( sscanf(args,"board=%s&method=%s?id=%s&pass=%s&title=%s&text=%s&submit=%s",
                                         board,method,id,pass,title,text,submit) != 7 )
-// ÒòÎªpost.c ÖĞsubmitÖµÒ»²¢´«³ö
-// ¹ÊÔö¼Ó submitÓÃÀ´½ÓÊÕ¶àÓà²¿·Ö
+// å› ä¸ºpost.c ä¸­submitå€¼ä¸€å¹¶ä¼ å‡º
+// æ•…å¢åŠ  submitç”¨æ¥æ¥æ”¶å¤šä½™éƒ¨åˆ†
 // Ammy@YSZZ 2001/04/12/                                     
-                return result("ÇëÄúÏÈÌíºÃ±í¸ñ¡£1 ");
+                return result("è¯·æ‚¨å…ˆæ·»å¥½è¡¨æ ¼ã€‚1 ");
 
         vaild_boards = ("/www/cgi-bin/board_list.c")->query_boards();
         if( undefinedp(vaild_boards[board]) )
-                return result("ÇëÄúÏÈÌíºÃ±í¸ñ¡£ 2");
+                return result("è¯·æ‚¨å…ˆæ·»å¥½è¡¨æ ¼ã€‚ 2");
 
         if( !vaild_boards[board][1] )
-                return result( sprintf("%sÊÇÖ»¶ÁĞÍ
-£¬²»ÄÜ·¢±íÎÄÕÂ¡£",vaild_boards[board][0])     );
+                return result( sprintf("%sæ˜¯åªè¯»å‹
+ï¼Œä¸èƒ½å‘è¡¨æ–‡ç« ã€‚",vaild_boards[board][0])     );
 
         ob = new(LOGIN_OB);
         ob->set("id", id);
 
         if( !ob->restore() )
-                return result("Ã»ÓĞÕâ¸öÍæ¼Ò£¬»òÎ´ÌîÍ×±í¸ñ¡£");
+                return result("æ²¡æœ‰è¿™ä¸ªç©å®¶ï¼Œæˆ–æœªå¡«å¦¥è¡¨æ ¼ã€‚");
 
         password = ob->query("password");
         if( crypt(pass, password) != password )
-                return result("ÃÜÂë´íÎó£¬»òÎ´ÌîÍ×±í¸ñ¡£");
+                return result("å¯†ç é”™è¯¯ï¼Œæˆ–æœªå¡«å¦¥è¡¨æ ¼ã€‚");
         post(
 board,method,sprintf("%s(%s)",ob->query("name"),id),HTML_encode(title),HTML_encode(text
 ) );
         destruct(ob);
 	
-	sucess="<html><head><title>³É¹¦·¢±í</title>";
+	sucess="<html><head><title>æˆåŠŸå‘è¡¨</title>";
 	sucess+=sprintf(
 	"<meta http-equiv='refresh' content='1;URL=/cgi-bin/board_read?%s&0&9999'>",
 	board);
 	sucess+="</head><body bgcolor='#FFFFFF' text='#000000'>";
-	sucess+="<p align=center><br><br><br>ÁôÑÔ³É¹¦¼ÓÈë£¬Ğ»Ğ»ÄúµÄ²ÎÓë.<br>";
-	sucess+="Ò»ÃëÖÓºó×Ô¶¯·µ»ØÁôÑÔ°å¡­¡­<br></p>";
+	sucess+="<p align=center><br><br><br>ç•™è¨€æˆåŠŸåŠ å…¥ï¼Œè°¢è°¢æ‚¨çš„å‚ä¸.<br>";
+	sucess+="ä¸€ç§’é’Ÿåè‡ªåŠ¨è¿”å›ç•™è¨€æ¿â€¦â€¦<br></p>";
 	sucess+="</body></html>";	
         return sucess;
 
@@ -121,7 +121,7 @@ private string HTML_encode(string str)
                                         retval += " ";
                                         break;
                                 case '?':
-                                        retval += "£¿";
+                                        retval += "ï¼Ÿ";
                                         break;
                                 case '<':
                                         retval += "&lt;";
@@ -150,11 +150,11 @@ void post(string id,string method,string who,string title,string text)
         note = allocate_mapping(5);
         note["title"] = title;
 	if (method=="r") note["sx"] = "Re:";        
-        else note["sx"] = "¡ô";
+        else note["sx"] = "â—†";
         note["author"] = who;
         note["msg"] = text;
         note["time"] = time();
-        note["ip"] = "Web ä¯ÀÀ";
+        note["ip"] = "Web æµè§ˆ";
 
         if( !pointerp(notes) || !sizeof(notes) )
                 notes = ({ note });

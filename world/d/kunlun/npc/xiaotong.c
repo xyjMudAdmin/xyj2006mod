@@ -1,16 +1,16 @@
 inherit NPC;
 void create()
 {
-        set_name("Ð¡Í¯", ({"xiao tong", "tong"}));
-        set("gender", "ÄÐÐÔ" );
+        set_name("å°ç«¥", ({"xiao tong", "tong"}));
+        set("gender", "ç”·æ€§" );
         set("age", 16);
-        set("long", "Ò»¸ö¿É°®µÄÐ¡ÏÉÍ¯¡£\n");
+        set("long", "ä¸€ä¸ªå¯çˆ±çš„å°ä»™ç«¥ã€‚\n");
         set("class", "shen");
         set("combat_exp", 10000);
   set("daoxing", 20000);
 
         set("attitude", "peaceful");
-        set("title", "Ð¡ÏÉÍ¯");
+        set("title", "å°ä»™ç«¥");
         set_skill("unarmed", 40);
         set_skill("dodge", 40);
         set_skill("parry", 40);
@@ -27,7 +27,7 @@ void init()
 
         ::init();
 
-        if ( ((int)ob->query("env/invisibility")  == 0) && ((string)environment(me)->query("short")==" [0;1;33mÓ [1mñ [1mÐ [1mé [1m¶ [1m´ [1mÈ [1më [1m¿ [1mÚ [0m") )
+        if ( ((int)ob->query("env/invisibility")  == 0) && ((string)environment(me)->query("short")==" [0;1;33mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [1mï¿½ [0m") )
         {
                 remove_call_out("greeting");
                 call_out("greeting", 1, ob);
@@ -39,11 +39,11 @@ void greeting(object ob)
         if( !ob || environment(ob) != environment() ) return;
 
         if ( (int)ob->query("combat_exp")>500000 )
-                command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Ê§Ó­ÁË£¬»¶Ó­À´ÎÒÃÇÓñÐé¶´£¡\n");
+                command("say è¿™ä½" + RANK_D->query_respect(ob) + "å¤±è¿Žäº†ï¼Œæ¬¢è¿Žæ¥æˆ‘ä»¬çŽ‰è™šæ´žï¼\n");
         else if ( (int)ob->query("combat_exp")>100000 )
-                command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Ê§Ó­ÁË£¬¿ìÇë×ø£¡»¶Ó­À´ÎÒÃÇÓñÐé¶´£¡\n");
+                command("say è¿™ä½" + RANK_D->query_respect(ob) + "å¤±è¿Žäº†ï¼Œå¿«è¯·åï¼æ¬¢è¿Žæ¥æˆ‘ä»¬çŽ‰è™šæ´žï¼\n");
         else if ( (int)ob->query("combat_exp")>10000 )
-                command("say ÕâÎ»" + RANK_D->query_respect(ob) + "£¬Çë×ø£¡ÓÃ²è£¡\n");
+                command("say è¿™ä½" + RANK_D->query_respect(ob) + "ï¼Œè¯·åï¼ç”¨èŒ¶ï¼\n");
         else if ( (int)ob->query("combat_exp")>1000 )
                 command("hi " + ob->query("id"));       
         else

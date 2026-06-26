@@ -2,11 +2,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "�����");
+  set ("short", "青草坡");
   set ("long", @LONG
 
-��������Խ��Խ�ܣ���ǰ���޵�·��ѭ������ż��Ұ�����
-С���ܹ�������ϤϤ���µ�������
+这里的青草越来越密，眼前已无道路可循。草中偶有野兔类的
+小兽跑过，发出悉悉嗦嗦的声音。
 LONG);
   set("exits", ([ /* sizeof() == 4 */
   "northeast" : __DIR__"jiandi2", 

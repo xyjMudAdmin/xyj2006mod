@@ -33,14 +33,14 @@ int fuming(object who)
     
     if(this_object()->query("class")!=who->query("class")||!who->query("longquest/name")){
         command("shake");
-        command("say ÄãÒª¸´Ê²Ã´Ãü£¿");
+        command("say ä½ è¦å¤ä»€ä¹ˆå‘½ï¼Ÿ");
         return 1;
     }
     
     if(who->query("longquest/index")!=who->query("longquest/count"))
     {
         command("angry");
-        command("say ÈÎÎñ»¹Ã»Íê³É¾ÍÀ´¸´Ãü£¬ÄãÊÇ²»ÊÇ²»Ïë×öÁË£¡");
+        command("say ä»»åŠ¡è¿˜æ²¡å®Œæˆå°±æ¥å¤å‘½ï¼Œä½ æ˜¯ä¸æ˜¯ä¸æƒ³åšäº†ï¼");
         return 1;
     }
     
@@ -53,7 +53,7 @@ int fuming(object who)
     who->add("potential",reward/2+random(reward/2));
     who->delete("longquest");
     command("smile");
-    command("say ¹§Ï²ÄãÍê³ÉÁËÒ»ÏîÈÎÎñ£¬ÄãµÄµÀĞĞÌá¸ßÁË£¡");
+    command("say æ­å–œä½ å®Œæˆäº†ä¸€é¡¹ä»»åŠ¡ï¼Œä½ çš„é“è¡Œæé«˜äº†ï¼");
     return 1;
 }
 

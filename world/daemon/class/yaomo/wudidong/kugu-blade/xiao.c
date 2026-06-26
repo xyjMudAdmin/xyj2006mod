@@ -1,5 +1,5 @@
-//µ¶½£Ð¦
-//lestat for ¿Ý¹Çµ¶ perform
+//åˆ€å‰‘ç¬‘
+//lestat for æž¯éª¨åˆ€ perform
 #include <ansi.h>
 #include <combat.h>
 inherit SSERVER;
@@ -11,9 +11,9 @@ int perform(object me, object target)
       if (!weapon) return 0;
       if( !target ) target = offensive_target(me);
       if( !target || !target->is_character()||target->is_corpse()||target==me)
-          return notify_fail("ÄãÒª¹¥»÷Ë­£¿\n");
-      if(me->query("family/family_name")!="ÏÝ¿ÕÉ½ÎÞµ×¶´")
-          return notify_fail("¡°µ¶½£Ð¦¡±Ö»ÓÐÎÞµ×¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+          return notify_fail("ä½ è¦æ”»å‡»è°ï¼Ÿ\n");
+      if(me->query("family/family_name")!="é™·ç©ºå±±æ— åº•æ´ž")
+          return notify_fail("â€œåˆ€å‰‘ç¬‘â€åªæœ‰æ— åº•æ´žé—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
       if ( me->query_skill("moonforce",1)     
 		|| me->query_skill("ningxie-force",1)
 		|| me->query_skill("lengquan-force",1)
@@ -27,36 +27,36 @@ int perform(object me, object target)
 		|| me->query_skill("xuanzong-force",1)
 		|| me->query_skill("butian-force",1)
 		|| me->query_skill("jiuyin-xinjing",1))
-          return notify_fail("Äã²»ÏÈÉ¢ÁË±ðÅÉÄÚ¹¦£¬ÔõÄÜÑ§µ¶½£Ð¦£¿£¡\n");
+          return notify_fail("ä½ ä¸å…ˆæ•£äº†åˆ«æ´¾å†…åŠŸï¼Œæ€Žèƒ½å­¦åˆ€å‰‘ç¬‘ï¼Ÿï¼\n");
       if( time()-(int)me->query_temp("xiao_end") < 5 )
-          return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+          return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
       if (!target->is_fighting(me))
-          return notify_fail("ÄãÃÇÃ»ÓÐÔÚ´ò¼Ü£¡\n");
+          return notify_fail("ä½ ä»¬æ²¡æœ‰åœ¨æ‰“æž¶ï¼\n");
       if (target->is_busy())
-          return notify_fail("¶Ô·½Ôç¾ÍÊÖÃ¦½ÅÂÒÁË£¬·Åµ¨¹¥»÷°É£¡\n");
+          return notify_fail("å¯¹æ–¹æ—©å°±æ‰‹å¿™è„šä¹±äº†ï¼Œæ”¾èƒ†æ”»å‡»å§ï¼\n");
       if (me->query_skill("huntian-qigong",1)<100)
-          return notify_fail("ÄãµÄÄÚ¹¦Ì«²î£¬»¹²»»áÒÔ½£·¨Óùµ¶¡£\n");
+          return notify_fail("ä½ çš„å†…åŠŸå¤ªå·®ï¼Œè¿˜ä¸ä¼šä»¥å‰‘æ³•å¾¡åˆ€ã€‚\n");
       if (me->query_skill("kugu-blade",1)<100) 
-          return notify_fail("Äã»¹ÊÇÏÈ°Ñ¾«Á¦¼¯ÖÐÔÚ¿Ý¹Çµ¶·¨ÉÏ°É¡£\n");
+          return notify_fail("ä½ è¿˜æ˜¯å…ˆæŠŠç²¾åŠ›é›†ä¸­åœ¨æž¯éª¨åˆ€æ³•ä¸Šå§ã€‚\n");
       if (me->query_skill("yinfeng-zhua",1)<100) 
-          return notify_fail("ÄãµÄÒõ·ç×¦Ì«²î£¬Ç¿ÔËÉñ¹¦²»ÊÇÐ¦ËÀÈËÁË¡£\n");
+          return notify_fail("ä½ çš„é˜´é£Žçˆªå¤ªå·®ï¼Œå¼ºè¿ç¥žåŠŸä¸æ˜¯ç¬‘æ­»äººäº†ã€‚\n");
       if (me->query_skill("qixiu-jian",1)<100)
-         return notify_fail("ÄãµÄÆßÐÞ½£·¨ÄÇÃ´ÀÃ£¬»¹ºÃÒâË¼¼ÐÔÚµ¶·¨ÖÐÏÖÑÛ£¿\n");
+         return notify_fail("ä½ çš„ä¸ƒä¿®å‰‘æ³•é‚£ä¹ˆçƒ‚ï¼Œè¿˜å¥½æ„æ€å¤¹åœ¨åˆ€æ³•ä¸­çŽ°çœ¼ï¼Ÿ\n");
       if (me->query_skill_mapped("force")!="huntian-qigong")
-            return notify_fail("µ¶½£Ð¦±ØÐëÅäºÏ»ìÌìÆø¹¦²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("åˆ€å‰‘ç¬‘å¿…é¡»é…åˆæ··å¤©æ°”åŠŸæ‰èƒ½ä½¿ç”¨ã€‚\n");
       if (me->query_skill_mapped("unarmed")!="yinfeng-zhua")
-            return notify_fail("µ¶½£Ð¦±ØÐëÅäºÏÒõ·ç×¦²ÅÄÜ·¢»ÓÍþÁ¦¡£\n");
+            return notify_fail("åˆ€å‰‘ç¬‘å¿…é¡»é…åˆé˜´é£Žçˆªæ‰èƒ½å‘æŒ¥å¨åŠ›ã€‚\n");
       if (me->query_skill_mapped("sword")!="qixiu-jian")
-            return notify_fail("µ¶½£Ð¦±ØÐëÅäºÏÆßÐÞ½£²ÅÄÜ·¢»ÓÍþÁ¦¡£\n");
+            return notify_fail("åˆ€å‰‘ç¬‘å¿…é¡»é…åˆä¸ƒä¿®å‰‘æ‰èƒ½å‘æŒ¥å¨åŠ›ã€‚\n");
       if (me->query("force")<800)
-           return notify_fail("ÄãÄÚÁ¦²»¼Ì£¬ÄÑÒÔ³öÕÐ¡£\n");
+           return notify_fail("ä½ å†…åŠ›ä¸ç»§ï¼Œéš¾ä»¥å‡ºæ‹›ã€‚\n");
 
     me->add("force", -100);
     seteuid(getuid());
-////³ö½£
-//   target->start_busy(1);//¶¨×¡¶ÔÊÖ·ÀÖ¹¶ªÊ§Í¬Ê±Æðµ½Ôö¼ÓÃüÖÐµÄ×÷ÓÃ.
+////å‡ºå‰‘
+//   target->start_busy(1);//å®šä½å¯¹æ‰‹é˜²æ­¢ä¸¢å¤±åŒæ—¶èµ·åˆ°å¢žåŠ å‘½ä¸­çš„ä½œç”¨.
     me->set("actions", (: call_other, SKILL_D("qixiu-jian"), "query_action" :) );   
-    message_vision(HIB"$NÄ¬ÔË»ìÌìÆø¹¦£¬Í»È»¼äÊ¹³öÆßÐÞ½£·¨£¬ÊÖÖÐ"+weapon->name()+HIB"Ö±È¡$n£¡\n"NOR,me,target);
+    message_vision(HIB"$Né»˜è¿æ··å¤©æ°”åŠŸï¼Œçªç„¶é—´ä½¿å‡ºä¸ƒä¿®å‰‘æ³•ï¼Œæ‰‹ä¸­"+weapon->name()+HIB"ç›´å–$nï¼\n"NOR,me,target);
     weapon->set_temp("original/use_apply_skill",weapon->query("use_apply_skill"));
     weapon->set_temp("original/skill_type",weapon->query("apply/skill_type"));
     weapon->set("use_apply_skill",1);
@@ -72,9 +72,9 @@ int perform(object me, object target)
     me->add_temp("apply/attack",-enhance);
     me->add_temp("apply/damage",-damage);
     me->reset_action();
-////³öÕÆ
+////å‡ºæŽŒ
     me->set("actions", (: call_other, SKILL_D("yinfeng-zhua"), "query_action" :) );   
-    message_vision(HIC"\n$N²»µÈÕÐÊ½ÓÃÀÏ£¬¹îÒìÒ»Ð¦£¬Á¢¿ÌÊÕµ¶³ö×¦£¬Ò»¹ÉÒõ·çÖ±ÆË$n£¡\n"NOR,me,target);
+    message_vision(HIC"\n$Nä¸ç­‰æ‹›å¼ç”¨è€ï¼Œè¯¡å¼‚ä¸€ç¬‘ï¼Œç«‹åˆ»æ”¶åˆ€å‡ºçˆªï¼Œä¸€è‚¡é˜´é£Žç›´æ‰‘$nï¼\n"NOR,me,target);
     //weapon->unequip();
     weapon->set_temp("original/use_apply_skill",weapon->query("use_apply_skill"));
     weapon->set_temp("original/skill_type",weapon->query("apply/skill_type"));
@@ -92,8 +92,8 @@ int perform(object me, object target)
     me->add_temp("apply/damage",-damage);
     //weapon->wield();
     if (target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
-                       {str=target->name()+HIM"±»"+me->name()+"ÓÃÏÝ¿ÕÉ½¾øÑ§"NOR+HIC"¡¸µ¶½£Ð¦¡¹"+HIM"´òËÀÁË£¬¾ÝËµ"+target->name()+"µ½ËÀÁ³ÉÏ»¹¹Ò×ÅÎ¢Ð¦£¡";
-	                 message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+                       {str=target->name()+HIM"è¢«"+me->name()+"ç”¨é™·ç©ºå±±ç»å­¦"NOR+HIC"ã€Œåˆ€å‰‘ç¬‘ã€"+HIM"æ‰“æ­»äº†ï¼Œæ®è¯´"+target->name()+"åˆ°æ­»è„¸ä¸Šè¿˜æŒ‚ç€å¾®ç¬‘ï¼";
+	                 message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
 	               }
     me->reset_action();
     me->set_temp("xiao_end",time());

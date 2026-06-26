@@ -1,4 +1,4 @@
-//½£ÕÆ
+//å‰‘æŽŒ
 // write by yesi
 //yeahsi@21cn.com
 
@@ -16,39 +16,39 @@ int perform(object me, object target)
       if (!weapon) return 0;
       if( !target ) target = offensive_target(me);
       if( !target || !target->is_character()||target->is_corpse()||target==me)
-          return notify_fail("ÄãÒª¹¥»÷Ë­£¿\n");
+          return notify_fail("ä½ è¦æ”»å‡»è°ï¼Ÿ\n");
       if (!me->is_fighting())
-             return notify_fail("½£ÕÆÖ»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+             return notify_fail("å‰‘æŽŒåªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
       
      if( time()-(int)me->query_temp("jianzhang_end") < 3 )
-                return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+                return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
      
      if (me->query_temp("jianmang"))
-           return notify_fail("ÄãÕýÔÚÊ©ÓÃ½£Ã¢£¬Ã»ÓÐÓàÁ¦³ö½£ÕÆ£¡\n");
+           return notify_fail("ä½ æ­£åœ¨æ–½ç”¨å‰‘èŠ’ï¼Œæ²¡æœ‰ä½™åŠ›å‡ºå‰‘æŽŒï¼\n");
            
      if( time()-(int)me->query_temp("jianmang_end") < 5 )
-                   return notify_fail("ÄãÏÖÔÚÕæÆø²»´¿¡£\n");      
-     //if(me->query("family/family_name") != "Îå×¯¹Û")
-       //         return notify_fail("[½£ÕÆ]ÊÇÎå×¯¹Û²»´«Ö®ÃÜ£¡\n");
+                   return notify_fail("ä½ çŽ°åœ¨çœŸæ°”ä¸çº¯ã€‚\n");      
+     //if(me->query("family/family_name") != "äº”åº„è§‚")
+       //         return notify_fail("[å‰‘æŽŒ]æ˜¯äº”åº„è§‚ä¸ä¼ ä¹‹å¯†ï¼\n");
                 
      if (me->query_skill("sanqing-jian",1)<100)
-          return notify_fail("ÄãµÄÈýÇå½£·¨Ì«²î£¬»¹²»»á³ö½£ÕÆ¡£\n");
+          return notify_fail("ä½ çš„ä¸‰æ¸…å‰‘æ³•å¤ªå·®ï¼Œè¿˜ä¸ä¼šå‡ºå‰‘æŽŒã€‚\n");
       if (me->query_skill("wuxing-quan",1)<100) 
-          return notify_fail("ÄãµÄÎåÐÐÈ­Ì«²î£¬»¹²»»á³ö½£ÕÆ¡£\n");
+          return notify_fail("ä½ çš„äº”è¡Œæ‹³å¤ªå·®ï¼Œè¿˜ä¸ä¼šå‡ºå‰‘æŽŒã€‚\n");
     if (me->query_skill("zhenyuan-force",1)<60)
-        return notify_fail("ÄãµÄÕòÔªÉñ¹¦ÐÞÎª²»¹»£¬»¹²»»á³ö½£ÕÆ¡£\n");
+        return notify_fail("ä½ çš„é•‡å…ƒç¥žåŠŸä¿®ä¸ºä¸å¤Ÿï¼Œè¿˜ä¸ä¼šå‡ºå‰‘æŽŒã€‚\n");
      if (me->query_skill_mapped("force")!="zhenyuan-force")
-            return notify_fail("½£ÕÆ±ØÐëÅäºÏÕòÔªÉñ¹¦²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("å‰‘æŽŒå¿…é¡»é…åˆé•‡å…ƒç¥žåŠŸæ‰èƒ½ä½¿ç”¨ã€‚\n");
      if (me->query_skill_mapped("unarmed")!="wuxing-quan")
-            return notify_fail("½£ÕÆ±ØÐëÅäºÏÎåÐÐÈ­²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("å‰‘æŽŒå¿…é¡»é…åˆäº”è¡Œæ‹³æ‰èƒ½ä½¿ç”¨ã€‚\n");
       if (me->query("force")<100)
-           return notify_fail("ÄãÄÚÁ¦²»¼Ì£¬ÄÑÒÔ³öÕÐ¡£\n");
+           return notify_fail("ä½ å†…åŠ›ä¸ç»§ï¼Œéš¾ä»¥å‡ºæ‹›ã€‚\n");
      
     me->add("force", -100);
     seteuid(getuid());
     me->set("actions", (: call_other, SKILL_D("wuxing-quan"), "query_action" :) );
    
-    message_vision(HIC"\n$NÔËÆðÕòÔªÉñ¹¦£¬Ã»µÈÕÐÊ½ÓÃÀÏ£¬½ÅÌ¤°ËØÔ£¬ÉíÐÎÒ»ÏÂ×ª¹ýÒ»±ß£¬½ô½Ó×ÅÊÕ½£³öÕÆ¡£\n"NOR,me);
+    message_vision(HIC"\n$Nè¿èµ·é•‡å…ƒç¥žåŠŸï¼Œæ²¡ç­‰æ‹›å¼ç”¨è€ï¼Œè„šè¸å…«å¦ï¼Œèº«å½¢ä¸€ä¸‹è½¬è¿‡ä¸€è¾¹ï¼Œç´§æŽ¥ç€æ”¶å‰‘å‡ºæŽŒã€‚\n"NOR,me);
     //weapon->unequip();
     weapon->set_temp("original/use_apply_skill",weapon->query("use_apply_skill"));
     weapon->set_temp("original/skill_type",weapon->query("apply/skill_type"));
@@ -66,8 +66,8 @@ int perform(object me, object target)
     me->add_temp("apply/damage",-damage);
     //weapon->wield();
     if (target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
-                       {str=target->name()+"±»"+me->name()+"ÓÃÎå×¯¹Û¾øÕÐ¡¸½£ÕÆ¡¹´òËÀÁË£¬ÔÚÂúÉí½£ºÛÖÐ»¹¸¡ÏÖ¼¸¸öÎÚºÚµÄÕÆÓ¡£¡";
-	                 message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+                       {str=target->name()+"è¢«"+me->name()+"ç”¨äº”åº„è§‚ç»æ‹›ã€Œå‰‘æŽŒã€æ‰“æ­»äº†ï¼Œåœ¨æ»¡èº«å‰‘ç—•ä¸­è¿˜æµ®çŽ°å‡ ä¸ªä¹Œé»‘çš„æŽŒå°ï¼";
+	                 message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
 	               }
     me->reset_action();
     me->set_temp("jianzhang_end",time());

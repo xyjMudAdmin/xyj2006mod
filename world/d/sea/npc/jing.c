@@ -8,13 +8,13 @@ int create_pai(object ob);
 
 void create()
 {
-       set_name("¾¨ÎŞµĞ", ({"jing wudi", "jing"}));
+       set_name("é²¸æ— æ•Œ", ({"jing wudi", "jing"}));
 
-set("long","Éí¸ß°ËÕÉ£¬°ò´óÑüÔ²£®ºÅ³Æ¶«º£µÚÒ»ÓÂÊ¿¡£
-Ë®×åĞèÓĞËû·¢µÄÑüÅÆ²ÅÄÜ×ÔÓÉ³öÈëÓÚË®¾§¹¬ÖĞ¡£\n");
-       set("gender", "ÄĞĞÔ");
+set("long","èº«é«˜å…«ä¸ˆï¼Œè†€å¤§è…°åœ†ï¼å·ç§°ä¸œæµ·ç¬¬ä¸€å‹‡å£«ã€‚
+æ°´æ—éœ€æœ‰ä»–å‘çš„è…°ç‰Œæ‰èƒ½è‡ªç”±å‡ºå…¥äºæ°´æ™¶å®«ä¸­ã€‚\n");
+       set("gender", "ç”·æ€§");
        set("age", 56);
-        set("title", "½«¾ü");
+        set("title", "å°†å†›");
         set("per", 10);
         set("str", 1000);
 	set("con", 30);
@@ -51,9 +51,9 @@ set("long","Éí¸ß°ËÕÉ£¬°ò´óÑüÔ²£®ºÅ³Æ¶«º£µÚÒ»ÓÂÊ¿¡£
 	set("mana_factor", 40);
 	set("have", 3);
 
-    create_family("¶«º£Áú¹¬", 2, "Ë®×å");
+    create_family("ä¸œæµ·é¾™å®«", 2, "æ°´æ—");
         set("inquiry", ([
-                "ÑüÅÆ": (: give_me :),
+                "è…°ç‰Œ": (: give_me :),
                 "pai": (: give_me :),
         ]) );
 
@@ -86,13 +86,13 @@ int give_me(object ob)
 	me=this_object();
 	pai=new("/d/sea/obj/pai");
 
-	if( (string)who->query("family/family_name")!="¶«º£Áú¹¬" ) {
+	if( (string)who->query("family/family_name")!="ä¸œæµ·é¾™å®«" ) {
 		if( (int)who->query_temp("pending/ask_time") >= 3) {
-			message_vision("$NÍ»È»ÌøÆğ£¬¶ñºİºİµÄµÉ×Å$nËµ£º¿´À´ÄãÊÇ²»Ïë»îÁË£¡\n", me, who);
+			message_vision("$Nçªç„¶è·³èµ·ï¼Œæ¶ç‹ ç‹ çš„çªç€$nè¯´ï¼šçœ‹æ¥ä½ æ˜¯ä¸æƒ³æ´»äº†ï¼\n", me, who);
 			command("kill " + who->query("id"));
 			return 1;
 			}
-		message_vision("$NĞ±Ğ±µØî©ÁË$nÒ»ÑÛ£¬Ëµ£º´Ë²»×ãÎªÍâÈËµÀÒ²£¡\n", me, who);
+		message_vision("$Næ–œæ–œåœ°çŸäº†$nä¸€çœ¼ï¼Œè¯´ï¼šæ­¤ä¸è¶³ä¸ºå¤–äººé“ä¹Ÿï¼\n", me, who);
 		who->add_temp("pending/ask_time", 1);
 		return 1;
 	}     
@@ -103,22 +103,22 @@ int give_me(object ob)
 		return 1;
 	}
         if( (int)who->query("faith")< 500 ) {
-                message_vision("$NºÜÒÉ»óµØ¿´×ÅÄãËµµ½£ºÄãĞÂÀ´µÄ°É?ÎÒËÆºõÃ»¼û¹ıÄã¡£\n",me);
+                message_vision("$Nå¾ˆç–‘æƒ‘åœ°çœ‹ç€ä½ è¯´åˆ°ï¼šä½ æ–°æ¥çš„å§?æˆ‘ä¼¼ä¹æ²¡è§è¿‡ä½ ã€‚\n",me);
                 return 1;
            }
        if( (int)who->query("jing_time")>time() )
            {
-             message_vision("$NÒ¡ÁËÒ¡Í·£ºÄã¸Õ²Å²»ÊÇÒÑ¾­Òª¹ıÁËÂğ£¿\n",me);
+             message_vision("$Næ‘‡äº†æ‘‡å¤´ï¼šä½ åˆšæ‰ä¸æ˜¯å·²ç»è¦è¿‡äº†å—ï¼Ÿ\n",me);
              return 1;
             }
        if(objectp(present("yao pai",who)))
            {
-           	message_vision("$NºÜÒÉ»óµØ¿´×ÅÄãËµµ½£ºÄãÉíÉÏ²»ÊÇÒÑ¾­ÓĞÁËÂğ¡£\n",me);
+           	message_vision("$Nå¾ˆç–‘æƒ‘åœ°çœ‹ç€ä½ è¯´åˆ°ï¼šä½ èº«ä¸Šä¸æ˜¯å·²ç»æœ‰äº†å—ã€‚\n",me);
            	return 1;
            }
 	if( (int)me->query("have") ){
 		command("nod "+who->query("id"));
-		message_vision(CYN"$NÄÃ³öÒ»Ö»ÑüÅÆ¸ø$n¡£\n"NOR,me,who);
+		message_vision(CYN"$Næ‹¿å‡ºä¸€åªè…°ç‰Œç»™$nã€‚\n"NOR,me,who);
 		me->add("have", -1);
 		pai->set("obj_owner",who->query("id"));
 		pai->move(who);
@@ -129,7 +129,7 @@ int give_me(object ob)
 		return 1;
 		}
 	}
-	message_vision("$N¶Ô$nÎŞÄÎµÄÒ»ÉìÊÖ£¬Ëµ£º½ñÈÕÑüÅÆÒÑ·¢ÍêÁË£¬Ã÷ÈÕÔÙÀ´Áì°É¡£\n", me, who);
+	message_vision("$Nå¯¹$næ— å¥ˆçš„ä¸€ä¼¸æ‰‹ï¼Œè¯´ï¼šä»Šæ—¥è…°ç‰Œå·²å‘å®Œäº†ï¼Œæ˜æ—¥å†æ¥é¢†å§ã€‚\n", me, who);
 	return 1;
 }
 

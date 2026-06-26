@@ -9,26 +9,26 @@ inherit SSERVER;
 int cast(object me, object target)
 {
         int lvl;
-        if( target ) return notify_fail("±Õ¹ØĞŞÁ¶Ö»ÄÜ¶Ô×Ô¼ºÊ¹ÓÃ¡£\n");
+        if( target ) return notify_fail("é—­å…³ä¿®ç‚¼åªèƒ½å¯¹è‡ªå·±ä½¿ç”¨ã€‚\n");
         if( me->query("max_mana") < 900 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
         lvl = (int) me->query_skill("mysticism",1);
         if( me->query("faith") <= 900000 )
-                return notify_fail("¶Ô²»Æğ,½üÆÚÔİÊ±²»ÄÜÓÃÕâ¸öÃüÁî£¡\n");
+                return notify_fail("å¯¹ä¸èµ·,è¿‘æœŸæš‚æ—¶ä¸èƒ½ç”¨è¿™ä¸ªå‘½ä»¤ï¼\n");
         me->add("mana", -50);
         me->receive_damage("sen", 100);
-        message_vision(HIW "$NÅÌÏ¥¶ø×ù£¬¿ªÊ¼±Õ¹ØĞŞÁ¶¾²Ë¼Èë¶¨ ...\n" NOR, me);
+        message_vision(HIW "$Nç›˜è†è€Œåº§ï¼Œå¼€å§‹é—­å…³ä¿®ç‚¼é™æ€å…¥å®š ...\n" NOR, me);
         if( random(me->query_skill("spells")) > (int)me->query_int() * 4) {
                if( random(me->query("max_mana")) < (int)me->query("mana") / 2) {
                         me->set_skill("mysticism", lvl -1 );
-                        write( HIR "Äã¾õµÃÄÔÖĞÒ»Æ¬»ìÂÒ£¬ÄãµÄĞşĞşÉñ»ú½µµÍÁË£¡\n" NOR );
+                        write( HIR "ä½ è§‰å¾—è„‘ä¸­ä¸€ç‰‡æ··ä¹±ï¼Œä½ çš„ç„ç„ç¥æœºé™ä½äº†ï¼\n" NOR );
                         return 1;
                 }
                         me->set_skill("mysticism", lvl + 1);
-                        write( HIW "ÄãµÄĞşĞşÉñ»úÌá¸ßÁË£¡\n" NOR );
+                        write( HIW "ä½ çš„ç„ç„ç¥æœºæé«˜äº†ï¼\n" NOR );
                         return 1;
         }
-        write("¿ÉÊÇÄãÖ»¾õµÃÒ»ÎŞËù»ñ¡£\n");
+        write("å¯æ˜¯ä½ åªè§‰å¾—ä¸€æ— æ‰€è·ã€‚\n");
         return 1;
 }
 

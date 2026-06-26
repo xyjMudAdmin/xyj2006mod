@@ -6,9 +6,9 @@ inherit DAGGER;
 
 void create()
 {
-  set_name(HIB"–ﬁ¬ﬁ"+HIR"÷Æ◊¶"NOR, ({ HIR"xiuluo zhua"NOR, "zhua" }) );
+  set_name(HIB"‰øÆÁΩó"+HIR"‰πãÁà™"NOR, ({ HIR"xiuluo zhua"NOR, "zhua" }) );
   init_dagger(25);
-  set("unit", "∏˘");
+  set("unit", "Ê†π");
   set_weight(300);
  set("no_sell", 1);
  set("no_drop", 1);
@@ -20,7 +20,7 @@ void create()
     set("value", 0);
     set("material", "bone");
   }
-   set("wield_msg","$Nƒ√∆$nŒ’‘⁄ ÷¿Ô£¨∏–æıµΩ∞¢–ﬁ¬ﬁµƒ¡¶¡ø°£\n");
+   set("wield_msg","$NÊãøËµ∑$nÊè°Âú®ÊâãÈáåÔºåÊÑüËßâÂà∞Èòø‰øÆÁΩóÁöÑÂäõÈáè„ÄÇ\n");
   setup();
 }
 int init()
@@ -53,7 +53,7 @@ int do_wield (string arg)
 
 if (arg = "zhua" ||  arg = "xiuluo zhua" )
   {
-  msg = "$N◊∞±∏…œ"+name+"£¨≤ª”…µƒ–ƒÃ¯º”ÀŸ°£\n"; 
+  msg = "$NË£ÖÂ§á‰∏ä"+name+"Ôºå‰∏çÁî±ÁöÑÂøÉË∑≥Âä†ÈÄü„ÄÇ\n"; 
   zhua->set("wield_msg",msg);
   // remove_call_out("longzhua");
  call_out("longzhua",5,me,zhua);
@@ -69,7 +69,7 @@ int do_unwield (string arg)
 
 if (arg = "zhua" || arg = "long zhua")
 {
-  msg = "$NΩ´"+name+"∑≈¡Àœ¬¿¥£¨–ƒ÷–∂Ÿ ±«·À…–Ì∂‡°≠°≠\n"; 
+  msg = "$NÂ∞Ü"+name+"Êîæ‰∫Ü‰∏ãÊù•ÔºåÂøÉ‰∏≠È°øÊó∂ËΩªÊùæËÆ∏Â§ö‚Ä¶‚Ä¶\n"; 
   zhua->set("unequip_msg",msg);
   remove_call_out("longzhua");
 }
@@ -88,12 +88,12 @@ void longzhua(object who,object ob)
  if( ! present( target,environment(who)) ) return ;    
         inv=all_inventory(target);
         if(!sizeof(inv))        {
- message_vision(HIR"\n$N"+HIY"…Ì…œ“—æ≠√ª”–∂´Œ˜¿≤£°\n"NOR,target);
+ message_vision(HIR"\n$N"+HIY"Ë∫´‰∏äÂ∑≤ÁªèÊ≤°Êúâ‰∏úË•øÂï¶ÔºÅ\n"NOR,target);
     }
         else    {
                 thing=inv[random(sizeof(inv))];
                 thing->move(who);
-message_vision(HIB"\n–ﬁ¬ﬁ"+HIR"÷Æ◊¶"+HIW"∑…¡À≥ˆ»•£¨¥”"+HIR"$N"+HIW"…Ì…œÀ—µΩ"+thing->query("unit")+HIY+" " +thing->query("name")+HIW" "+"£°\n"NOR,target);
+message_vision(HIB"\n‰øÆÁΩó"+HIR"‰πãÁà™"+HIW"È£û‰∫ÜÂá∫ÂéªÔºå‰ªé"+HIR"$N"+HIW"Ë∫´‰∏äÊêúÂà∞"+thing->query("unit")+HIY+" " +thing->query("name")+HIW" "+"ÔºÅ\n"NOR,target);
         }
 call_out("longzhua",7,who,ob);
 }

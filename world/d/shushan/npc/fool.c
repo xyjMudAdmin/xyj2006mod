@@ -1,12 +1,12 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit NPC;
 
 void create()
 {
-        set_name("±¿¹í", ({ "fool" }));
-        set("title", "Ë¼¿¼¼¸°ÙÄê");
+        set_name("ç¬¨é¬¼", ({ "fool" }));
+        set("title", "æ€è€ƒå‡ ç™¾å¹´");
         set("age", 150);
         set("attitude", "peaceful");
         set("int", 1);
@@ -16,7 +16,7 @@ void create()
         set("max_sen", 2000);
         set("chat_chance", 20);
         set("chat_msg", ({
-                "±¿¹íà«à«µÀ£º¡°ÎÒÏëÁË¼¸°ÙÄê£¬µ½µ×ÎÒ¸ÃÏÈÌ¤³öÓÒ½Å»¹ÊÇÏÈÌ¤³ö×ó½ÅÄØ£¿ÄãÄÜ»Ø´ð(answer)ÎÒÂð£¿¡±\n",
+                "ç¬¨é¬¼å–ƒå–ƒé“ï¼šâ€œæˆ‘æƒ³äº†å‡ ç™¾å¹´ï¼Œåˆ°åº•æˆ‘è¯¥å…ˆè¸å‡ºå³è„šè¿˜æ˜¯å…ˆè¸å‡ºå·¦è„šå‘¢ï¼Ÿä½ èƒ½å›žç­”(answer)æˆ‘å—ï¼Ÿâ€\n",
         }));
    add_temp("apply/damage", 20);
    add_temp("apply/armor", 20);
@@ -30,8 +30,8 @@ void die()
         ob->move(environment(me));
 
         if( environment() ) {
-        message("sound", "\n±¿¹íµ¹ÏÂÈ¥ÁË...", environment());
-        message("sound", "\nµ«ºÜ¿ìÓÖÕ¾ÆðÀ´ÁË...\n", environment());
+        message("sound", "\nç¬¨é¬¼å€’ä¸‹åŽ»äº†...", environment());
+        message("sound", "\nä½†å¾ˆå¿«åˆç«™èµ·æ¥äº†...\n", environment());
         }
         destruct(me);
 }
@@ -45,12 +45,12 @@ int do_answer(string arg)
 {
         object who = this_player();
         object me = this_object();
-        if( !present("fbook", who)) return notify_fail("ÄãËäÈ»´ÏÃ÷£¬µ«²»ÖªµÀ´ð°¸£¡\n");
-        message_vision(CYN"ÊéÖÐÏÉ»Ø´ð£º¡°Õâ¸öÎÊÌâºÜ¼òµ¥£¬ÄÇÄã°Ñ½Å¿³¶Ï¾Í¿ÉÒÔÀ²¡±£¡\n", this_player());
+        if( !present("fbook", who)) return notify_fail("ä½ è™½ç„¶èªæ˜Žï¼Œä½†ä¸çŸ¥é“ç­”æ¡ˆï¼\n");
+        message_vision(CYN"ä¹¦ä¸­ä»™å›žç­”ï¼šâ€œè¿™ä¸ªé—®é¢˜å¾ˆç®€å•ï¼Œé‚£ä½ æŠŠè„šç æ–­å°±å¯ä»¥å•¦â€ï¼\n", this_player());
         command("idiot "+ me->query("id"));
         command("papaya "+ me->query("id"));
         command("die "+ me->query("id"));
-        write("Ëµ°Õ£¬±¿¹íÏûÊ§µÃÎÞÓ°ÎÞ×Ù£¡\n"NOR);
+        write("è¯´ç½¢ï¼Œç¬¨é¬¼æ¶ˆå¤±å¾—æ— å½±æ— è¸ªï¼\n"NOR);
         destruct(me);
         return 1;
 }

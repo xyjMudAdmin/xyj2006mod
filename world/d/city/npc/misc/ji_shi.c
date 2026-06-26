@@ -10,11 +10,11 @@ string look_sign();
   
 void create() 
 { 
-        set("short", "³¤ °² ºÚ ÊĞ"); 
+        set("short", "é•¿ å®‰ é»‘ å¸‚"); 
         set("long", @LONG 
-ÕâÀïÊÇ³¤°²³Ç¼¯ÊĞ¡£Âú½ÖµÄµêÆÌ¶¼¹Ò×ÅÒ»ÍÅÍÅ¡¢Ò»´Ø´ØµÄÑò½Ç·çµÆ¡£ 
-Ò»Éù½ÓÒ»ÉùµÄ½ĞÂôÉùÔÚ¸÷¸ö½Ö¿Ú¡¢Ğ¡ÏïÉî´¦´Ëºô±ËÓ¦£¬Á¬Ãà²»¾ø¡£¼¯
-ÊĞµÄ Èë¿Ú´¦£¬¹Ò×ÅÒ»¿éÅÆ×Ó(sign)¡£ 
+è¿™é‡Œæ˜¯é•¿å®‰åŸé›†å¸‚ã€‚æ»¡è¡—çš„åº—é“ºéƒ½æŒ‚ç€ä¸€å›¢å›¢ã€ä¸€ç°‡ç°‡çš„ç¾Šè§’é£ç¯ã€‚ 
+ä¸€å£°æ¥ä¸€å£°çš„å«å–å£°åœ¨å„ä¸ªè¡—å£ã€å°å··æ·±å¤„æ­¤å‘¼å½¼åº”ï¼Œè¿ç»µä¸ç»ã€‚é›†
+å¸‚çš„ å…¥å£å¤„ï¼ŒæŒ‚ç€ä¸€å—ç‰Œå­(sign)ã€‚ 
 LONG 
         ); 
   
@@ -22,9 +22,9 @@ LONG
   
         set("item_desc", ([ 
                 "sign": @TEXT 
-ÔÚÕâÀïÄã¿ÉÒÔ×öÏÂÃæµÄÊÂÇé¡£ 
+åœ¨è¿™é‡Œä½ å¯ä»¥åšä¸‹é¢çš„äº‹æƒ…ã€‚ 
   
-join        ¿ªÊ¼×öÉúÒâ 
+join        å¼€å§‹åšç”Ÿæ„ 
   
 TEXT 
         ]) ); 
@@ -53,40 +53,40 @@ void init()
   
 int do_join(string arg) 
 { 
-       string *name = ({ "Ë½ÑÎ","Ë®¹û","Ê³Æ·","³Â¾Æ","ÏÊ»¨","²İÒ©","ÃºÌ¿", 
-                "¹Å¶­","Öé±¦","ÓñÆ÷","×Ö»­","Ä¾²Ä","ÖñÆ÷","ÎäÆ÷","ÌúÆ÷","Å©¾ß", 
-                "ÂíÆ¥","²¼Æ¥","´ÉÆ÷","ÔÓ»õ", });
+       string *name = ({ "ç§ç›","æ°´æœ","é£Ÿå“","é™ˆé…’","é²œèŠ±","è‰è¯","ç…¤ç‚­", 
+                "å¤è‘£","ç å®","ç‰å™¨","å­—ç”»","æœ¨æ","ç«¹å™¨","æ­¦å™¨","é“å™¨","å†œå…·", 
+                "é©¬åŒ¹","å¸ƒåŒ¹","ç“·å™¨","æ‚è´§", });
         object me; 
         string tempstr, namestr; 
   
         me = this_player(); 
   
         if(me->query_temp("working") == 1) 
-                return notify_fail("ÄãÒÑ¾­ÔÚ··Âôµ±ÖĞÁË£¡\n"); 
+                return notify_fail("ä½ å·²ç»åœ¨è´©å–å½“ä¸­äº†ï¼\n"); 
   
 //yudian prevent too many dummy
         if(me->query("combat_exp") < 100000) 
-                return notify_fail("²»ÎñÕıÒµ£¡»¹²»°ÑÎä¹¦Á·ºÃ£¡\n"); 
+                return notify_fail("ä¸åŠ¡æ­£ä¸šï¼è¿˜ä¸æŠŠæ­¦åŠŸç»ƒå¥½ï¼\n"); 
         if(me->query("daoxing") < 100000) 
-                return notify_fail("²»ÎñÕıÒµ£¡»¹²»°ÑµÀĞĞÁ·ºÃ£¡\n"); 
+                return notify_fail("ä¸åŠ¡æ­£ä¸šï¼è¿˜ä¸æŠŠé“è¡Œç»ƒå¥½ï¼\n"); 
 
         namestr = name[random(sizeof(name))]; 
-        tempstr = "$N¿ªÊ¼··Âô" + namestr + "....\n"; 
+        tempstr = "$Nå¼€å§‹è´©å–" + namestr + "....\n"; 
         message_vision(tempstr, me); 
   
-        if( namestr == "Ë½ÑÎ" ) { 
-                tempstr = "¹Ù±ø°Ñ$N×½ÁËÆğÀ´£º¡°··Âô" + namestr + 
-                        "£¿Õâ¿ÉÊÇ¿³Í·µÄ×ïÃû£¡¡±\n"; 
+        if( namestr == "ç§ç›" ) { 
+                tempstr = "å®˜å…µæŠŠ$Næ‰äº†èµ·æ¥ï¼šâ€œè´©å–" + namestr + 
+                        "ï¼Ÿè¿™å¯æ˜¯ç å¤´çš„ç½ªåï¼â€\n"; 
                 message_vision(tempstr, me); 
-                if( random(10) == 0 ) {         // ´òÈë´óÀÎ 
+                if( random(10) == 0 ) {         // æ‰“å…¥å¤§ç‰¢ 
                         me->set("startroom", START_ROOM ); 
                         me->move( __DIR__"dalao" ); 
-                        set("name", "¹Ù¸®"); 
+                        set("name", "å®˜åºœ"); 
                         set("id", "guanfu"); 
-                        set("channel_id","´óÌÆ¸æÊ¾");
+                        set("channel_id","å¤§å”å‘Šç¤º");
                         CHANNEL_D->do_channel(this_object(), "chat", 
-                                HIY+me->name() + "··Âô" + namestr + 
-                                "£¬±»´òÈë´óÀÎ£¬µÈºòÇïºó´¦Õ¶£¡£¡£¡"NOR ); 
+                                HIY+me->name() + "è´©å–" + namestr + 
+                                "ï¼Œè¢«æ‰“å…¥å¤§ç‰¢ï¼Œç­‰å€™ç§‹åå¤„æ–©ï¼ï¼ï¼"NOR ); 
                 } 
                 else { 
                         if( random(20) == 0 ) { 
@@ -112,16 +112,16 @@ case 8: tempstr = "/d/sea/maze" + ( random(7));
                                 } 
                             
                                 me->set("startroom", tempstr ); 
-tempstr = "$NÌÍ³öºñºñÒ»µşÒøÆ±¶Ô¹Ù±øËµ£º´óÒ¯ĞĞĞĞºÃ°É£¬ÎÒ¼Ò»¹ÓĞ°ËÊ®ËêµÄÀÏÄïÄØ....\n" 
-        + "¹Ù±ø½«ÒøÆ±Ò»°ÑÇÀ¹ı£¬·ÅÈë»³ÖĞ£¬Ì½ÁËÌ½Í·£¬¼ûµ½×óÓÒÎŞÈË£¬ºÈµÀ£ºÕâÃ´ÉÙ£¡\n" 
-        + "¹Ù±øÒ»½Å½«$NÌßµ½¾ÅÏöÔÆÍâ£º¡°½ĞÄã··Âô" + namestr + "£¡ÏÂ»ØÔÙ×½Íù£¬¿³Í·£¡¡± \n"; 
+tempstr = "$Næå‡ºåšåšä¸€å é“¶ç¥¨å¯¹å®˜å…µè¯´ï¼šå¤§çˆ·è¡Œè¡Œå¥½å§ï¼Œæˆ‘å®¶è¿˜æœ‰å…«åå²çš„è€å¨˜å‘¢....\n" 
+        + "å®˜å…µå°†é“¶ç¥¨ä¸€æŠŠæŠ¢è¿‡ï¼Œæ”¾å…¥æ€€ä¸­ï¼Œæ¢äº†æ¢å¤´ï¼Œè§åˆ°å·¦å³æ— äººï¼Œå–é“ï¼šè¿™ä¹ˆå°‘ï¼\n" 
+        + "å®˜å…µä¸€è„šå°†$Nè¸¢åˆ°ä¹éœ„äº‘å¤–ï¼šâ€œå«ä½ è´©å–" + namestr + "ï¼ä¸‹å›å†æ‰å¾€ï¼Œç å¤´ï¼â€ \n"; 
                                 message_vision(tempstr, me); 
                                me->move( tempstr ); 
                         } 
                         else {                  
                                 me->set("startroom", START_ROOM ); 
-tempstr = "¹Ù±øÒ»½Å°Ñ$NÌßÁË³öÀ´£º¡°½ĞÄã··Âô" + namestr 
-        + "£¡ÏÂ»ØÔÙ×½Íù£¬¿³Í·£¡¡±\n"; 
+tempstr = "å®˜å…µä¸€è„šæŠŠ$Nè¸¢äº†å‡ºæ¥ï¼šâ€œå«ä½ è´©å–" + namestr 
+        + "ï¼ä¸‹å›å†æ‰å¾€ï¼Œç å¤´ï¼â€\n"; 
                                 message_vision(tempstr, me); 
                                me->move( START_ROOM ); 
                         } 
@@ -143,7 +143,7 @@ private void compelete_join(object me)
         if (!me) return; 
         me->delete_temp("working"); 
         if( present(me) ) { 
-                message_vision("$N¿ªÕ¹ÉúÒâ£¬ÈËËäÈ»ÀÛ»µÁË£¬µ«ÊÇÊÕÒæ²»Ğ¡¡£\n", me);  
+                message_vision("$Nå¼€å±•ç”Ÿæ„ï¼Œäººè™½ç„¶ç´¯åäº†ï¼Œä½†æ˜¯æ”¶ç›Šä¸å°ã€‚\n", me);  
                 me->add("kee", -25); 
                 me->add("sen", -25); 
                 me->add("potential", (me->query("combat_exp") >= 15000) ? 
@@ -156,8 +156,8 @@ private void compelete_join(object me)
                 ob = new("/obj/money/silver"); 
                 ob->set_amount(n+1); 
                 ob->move(me); 
-                tell_object(me, "ÄãµÄÇ±ÄÜºÍµÀĞĞÔö¼ÓÁË£¡\n"); 
-                tell_object(me, sprintf("Äã×¬µ½"HIW"%s"NOR"Á½Òø×Ó¡£\n", chinese_number(n+1))); 
+                tell_object(me, "ä½ çš„æ½œèƒ½å’Œé“è¡Œå¢åŠ äº†ï¼\n"); 
+                tell_object(me, sprintf("ä½ èµšåˆ°"HIW"%s"NOR"ä¸¤é“¶å­ã€‚\n", chinese_number(n+1))); 
         } 
   
         return; 
@@ -168,7 +168,7 @@ int do_quit(object me)
         me = this_player();
 	if(me->query_temp("working"))
 	{
-	write("ÉúÒâ»¹Ã»×öÍê£¬¾ÍÏëÁï£¿\n");
+	write("ç”Ÿæ„è¿˜æ²¡åšå®Œï¼Œå°±æƒ³æºœï¼Ÿ\n");
 	return 1;
          }
 else return 0;

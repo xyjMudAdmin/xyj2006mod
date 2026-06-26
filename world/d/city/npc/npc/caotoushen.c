@@ -1,17 +1,17 @@
 #include <ansi.h>
 // creat by canoe 
-// ´òÄñ²»ÖĞµÄ³Í·£
+// æ‰“é¸Ÿä¸ä¸­çš„æƒ©ç½š
 inherit NPC;
 void create()
 {
-  set_name("²İÍ·Éñ", ({"caotou shen","shen"}));
-  set("gender", "ÄĞĞÔ");
+  set_name("è‰å¤´ç¥", ({"caotou shen","shen"}));
+  set("gender", "ç”·æ€§");
   set("age", 20+random(20));
   set("con", 20);
   set("cor", 20);
   set("int", 20);
   set("per", 20);
-  set("long", "ËûÊÇ×¨¹ÜÕâ¸öÔ°ÁÖµÄ²İÍ·ÉñÖĞµÄÒ»¸ö¡£\n");
+  set("long", "ä»–æ˜¯ä¸“ç®¡è¿™ä¸ªå›­æ—çš„è‰å¤´ç¥ä¸­çš„ä¸€ä¸ªã€‚\n");
   set("attitude", "peaceful");
   set("combat_exp", 30000);
    set_skill("dodge", 25+random(30));
@@ -38,13 +38,13 @@ call_out("dest", 120);
 int dest()
 {
 remove_call_out("dest");
-message_vision(HIB"$NÍÂÁË¿ÚÍÙÄ­ËµµÀ:ÄÌÄÌµÄ,±ğÈÃÎÒ¿´µ½Äã!×ªÉíÒşÈë²İ´Ô¡£\n"NOR,this_object());
+message_vision(HIB"$Nåäº†å£å”¾æ²«è¯´é“:å¥¶å¥¶çš„,åˆ«è®©æˆ‘çœ‹åˆ°ä½ !è½¬èº«éšå…¥è‰ä¸›ã€‚\n"NOR,this_object());
 destruct (this_object());
 }
 void die ()
 {
         object me = this_object();
-        message_vision ("\n$Nà²µÄÒ»Éù,ÌÓ»ØÊ÷ÁÖÁË......\n",me);
+        message_vision ("\n$Nå—–çš„ä¸€å£°,é€ƒå›æ ‘æ—äº†......\n",me);
         destruct (me);
         return ;
   

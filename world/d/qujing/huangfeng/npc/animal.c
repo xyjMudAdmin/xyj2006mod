@@ -4,10 +4,10 @@
 inherit NPC;
 
 string *names = ({
-  "Ğ¡ËÉÊó",
-  "Ğ¡Ò°ÍÃ",
-  "Ğ¡Ò°Ã¨",
-  "Ğ¡´Ìâ¬",
+  "å°æ¾é¼ ",
+  "å°é‡å…”",
+  "å°é‡çŒ«",
+  "å°åˆºçŒ¬",
 });
 
 string *ids = ({
@@ -21,14 +21,14 @@ void create()
 {
   int i = random(sizeof(names));
   set_name(names[i], ({ids[i]}));
-  set("race", "Ò°ÊŞ");
+  set("race", "é‡å…½");
   set("age", 6);
   set("str", 30);
   set("cor", 26); 
   set("combat_exp",50);
   set_skill("dodge",20);
   set_skill("unarmed",10);
-  set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°×¦", "ºó½Å", "Î²°Í" }) );
+  set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰çˆª", "åè„š", "å°¾å·´" }) );
   set("verbs", ({ "bite", "claw" }) );
   setup();
 }

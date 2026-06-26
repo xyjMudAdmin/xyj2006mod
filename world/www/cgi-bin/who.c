@@ -2,7 +2,7 @@
 	www/cgi-bin/who.c
 	Created by Ammy@YSZZ
 	2001/04/13
-	ÔÚÏßÓÃ»§ÁĞ±í£¬¿ÉÒÔ¼Ó²ÎÊı-lÏÔÊ¾ÏêÏ¸Çé¿ö
+	åœ¨çº¿ç”¨æˆ·åˆ—è¡¨ï¼Œå¯ä»¥åŠ å‚æ•°-læ˜¾ç¤ºè¯¦ç»†æƒ…å†µ
 */	
 
 #include <net/daemons.h>
@@ -26,7 +26,7 @@ string gateway(string arg)
         str_f="/www/cgi-bin/inc_footer.c"->gateway();
         
         str =str_h;
-        str +="<br><br><div align=center>¡ù&nbsp;"+MUD_NAME+"¡ùÄ¿Ç°ÔÚÏßµÄÍæ¼Ò</div>";
+        str +="<br><br><div align=center>â€»&nbsp;"+MUD_NAME+"â€»ç›®å‰åœ¨çº¿çš„ç©å®¶</div>";
         str += "<table border=0 width='95%' cellspacing=0 cellpadding=0 align=center>";
         str += "<tr><td bgcolor='black'> ";
         str +="<table border=0 width='100%' cellspacing=1 cellpadding=4>";
@@ -53,12 +53,12 @@ string gateway(string arg)
 			
                         str += sprintf("<td>"+
                         	"%20s&nbsp;%s&nbsp;%s&nbsp;%s&nbsp;%s&nbsp;[%s]</td>"
-                        	"<td><a href=finger?id=%s>²éÑ¯</a></td></tr>",
+                        	"<td><a href=finger?id=%s>æŸ¥è¯¢</a></td></tr>",
                                 RANK_D->query_rank(list[i]),
                                 " ",
 				list[i]->query("bang/bang_nick")?
 				list[i]->query("bang/bang_name")+list[i]->query("bang/bang_nick"):
-				"ÎŞ°ïÅÉÈËÊ¿",
+				"æ— å¸®æ´¾äººå£«",
                                 list[i]->query("title"),
                                 list[i]->query("name"),
                                 list[i]->query("id"),
@@ -94,8 +94,8 @@ string gateway(string arg)
         }				
 
         
-        str +="<div align=right><br>¡í<font color=red>"+CHINESE_D->chinese_number(ppl_cnt)+ "</font>Î»Ê¹ÓÃÕßÁ¬ÏßÖĞ";
-	str +="&nbsp;&nbsp;ÏêÏ¸Çé¿ö²éÑ¯Çë<a href=who?-l>µãÕâ¶ù</a>&nbsp;&nbsp;&nbsp;&nbsp;</div>";
+        str +="<div align=right><br>â„–<font color=red>"+CHINESE_D->chinese_number(ppl_cnt)+ "</font>ä½ä½¿ç”¨è€…è¿çº¿ä¸­";
+	str +="&nbsp;&nbsp;è¯¦ç»†æƒ…å†µæŸ¥è¯¢è¯·<a href=who?-l>ç‚¹è¿™å„¿</a>&nbsp;&nbsp;&nbsp;&nbsp;</div>";
         str = str;
         str += str_f;
         return str;

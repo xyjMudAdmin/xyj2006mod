@@ -3,11 +3,11 @@ inherit ROOM;
 
 void create ()
 {
-        set ("short", "ÂŞººËş");
+        set ("short", "ç½—æ±‰å¡”");
         set ("long", @LONG
 
 
-                        ·ğ
+                        ä½›
 
 
 LONG);
@@ -35,8 +35,8 @@ LONG);
 
 int valid_leave(object me, string dir)
 {
-if (me->query("family/family_name") != "ÄÏº£ÆÕÍÓÉ½" && dir == "westup")
+if (me->query("family/family_name") != "å—æµ·æ™®é™€å±±" && dir == "westup")
 if(objectp(present("luo han", environment(me))))
-return notify_fail("ÂŞººÉìÊÖµ²×¡ÁËÄãµÄÈ¥Â·¡£\n");   
+return notify_fail("ç½—æ±‰ä¼¸æ‰‹æŒ¡ä½äº†ä½ çš„å»è·¯ã€‚\n");   
 return ::valid_leave(me, dir);
 }

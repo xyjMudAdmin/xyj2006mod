@@ -5,12 +5,12 @@ inherit SWORD;
 //inherit F_UNIQUE;
 void create()
 {
-    set_name(HIW"ÏÉ½£"NOR, ({ "xian jian", "sword","jian" }) );
+    set_name(HIW"ä»™å‰‘"NOR, ({ "xian jian", "sword","jian" }) );
     set_weight(20000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-        	set("unit", "±ú");
+        	set("unit", "æŸ„");
 //                set("unique", 1);
         	set("no_drop",1);
                 set("no_put",1);
@@ -18,9 +18,9 @@ void create()
                 set("no_give",1);
         
          set("material", "iron");
-        	set("long", "ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÏÉ½£");
-        	set("wield_msg","Ö±Èç½ÃÁúÍÌË®£¬³¤ºç¹ÚÈÕÒ»°ã£¬$nÒÑÔÚ$NÊÖÖĞ£¬ÌìµØÎªÖ®±äÉ«¡£\n");
-        	set("unwield_msg", "$N½«$n²å»ØÑü¼ä£¬»ª¹â¶ÙÁ²£¬ÌìµØ¼äÖ»ÎÅÁúÃù¡£\n");
+        	set("long", "ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šä»™å‰‘");
+        	set("wield_msg","ç›´å¦‚çŸ«é¾™åæ°´ï¼Œé•¿è™¹å† æ—¥ä¸€èˆ¬ï¼Œ$nå·²åœ¨$Næ‰‹ä¸­ï¼Œå¤©åœ°ä¸ºä¹‹å˜è‰²ã€‚\n");
+        	set("unwield_msg", "$Nå°†$næ’å›è…°é—´ï¼Œåå…‰é¡¿æ•›ï¼Œå¤©åœ°é—´åªé—»é¾™é¸£ã€‚\n");
 //            set("is_monitored",1);
 	}
         init_sword(100+random(100));

@@ -9,12 +9,12 @@ void do_something();
 
 void create()
 {
-	set_name("Ì«Æ½¹«Ö÷", ({"taiping gongzhu", "taiping", "gongzhu"}));
+	set_name("å¤ªå¹³å…¬ä¸»", ({"taiping gongzhu", "taiping", "gongzhu"}));
 	set("age", 32);
-	set("gender", "Å®ĞÔ");
+	set("gender", "å¥³æ€§");
 	set("per", 20);
-	set("long", "Ëı±ãÊÇ´óÌÆÌì³¯Ì«Æ½¹«Ö÷£¬½­ºşÖĞµÄÄÜÈËÒìÊ¿¶¼ÕùÏàÍ¶¿¿Æä¸®ÖĞ¡£\nÓÈÆä½üÄêÕĞ±øÂòÂí£¬Ò°ĞÄ²»Ğ¡¡£\n");
-//	set("title", "³¤°²ÀÖ·»ÀÏ°åÄï");
+	set("long", "å¥¹ä¾¿æ˜¯å¤§å”å¤©æœå¤ªå¹³å…¬ä¸»ï¼Œæ±Ÿæ¹–ä¸­çš„èƒ½äººå¼‚å£«éƒ½äº‰ç›¸æŠ•é å…¶åºœä¸­ã€‚\nå°¤å…¶è¿‘å¹´æ‹›å…µä¹°é©¬ï¼Œé‡å¿ƒä¸å°ã€‚\n");
+//	set("title", "é•¿å®‰ä¹åŠè€æ¿å¨˜");
 	set("attitude", "friendly");
 
 	set("combat_exp", 40000);
@@ -33,16 +33,16 @@ void create()
 
 	set("quest_type", "captor");
 	set("inquiry", ([
-		"name" : "ÎûÎû...Á¬ÎÒÌ«Æ½¹«Ö÷Äã¶¼²»ÖªµÀ...\n",
-		"here" : "àÅ...ÌìÏÂÃÀ¾°²»Ê¤Êı£¬³¤°²´Ë´¦×î·±»ª¡£\n",
-		"Îè¼Ë" : (: apply_dancer :),
-		"ÎèÅ®" : (: apply_dancer :),
-		"¸è¼Ë" : (: apply_dancer :),
-		"¸èÅ®" : (: apply_dancer :),
+		"name" : "å˜»å˜»...è¿æˆ‘å¤ªå¹³å…¬ä¸»ä½ éƒ½ä¸çŸ¥é“...\n",
+		"here" : "å—¯...å¤©ä¸‹ç¾æ™¯ä¸èƒœæ•°ï¼Œé•¿å®‰æ­¤å¤„æœ€ç¹åã€‚\n",
+		"èˆå¦“" : (: apply_dancer :),
+		"èˆå¥³" : (: apply_dancer :),
+		"æ­Œå¦“" : (: apply_dancer :),
+		"æ­Œå¥³" : (: apply_dancer :),
 		"leave" : (: answer_leaving :),
-		"Àë¿ª" : (: answer_leaving :),
+		"ç¦»å¼€" : (: answer_leaving :),
 		"mihan": (:give_quest:),
-		"ÃÜº¯": (:give_quest:),
+		"å¯†å‡½": (:give_quest:),
 	]) );
 
 	setup();
@@ -61,36 +61,36 @@ void do_something()
 string apply_dancer(object me)
 {
 	me=this_player();
-	if( (string)me->query("gender") == "ÄĞĞÔ" ) 
+	if( (string)me->query("gender") == "ç”·æ€§" ) 
 	{
-		return "Õâ¾ÍÒª¿´¸óÏÂµÄ±¾ÊÂÁË£¬ÎÒ¿É°ï²»ÉÏ¶àÉÙÃ¦¡£\n";
+		return "è¿™å°±è¦çœ‹é˜ä¸‹çš„æœ¬äº‹äº†ï¼Œæˆ‘å¯å¸®ä¸ä¸Šå¤šå°‘å¿™ã€‚\n";
 	}
 	else
 	{
 		if( (string)me->query("class") == "dancer" )
-			return "ºÃºÃ¸É°É£¬ÒÔºó²»³î¼Ş²»ÉÏºÃÈË¼Ò¡£\n";
+			return "å¥½å¥½å¹²å§ï¼Œä»¥åä¸æ„å«ä¸ä¸Šå¥½äººå®¶ã€‚\n";
 
 		if( (int)me->query("age") >= 30 )
-			return "ËêÔÂ²»ÈÄÈË£¬¹ÃÄï»¹ÊÇÁíÑ°ËüÂ·°É¡£\n";
+			return "å²æœˆä¸é¥¶äººï¼Œå§‘å¨˜è¿˜æ˜¯å¦å¯»å®ƒè·¯å§ã€‚\n";
 
-		message_vision("Ì«Æ½¹«Ö÷¿´ÁË$NÒ»ÑÛÌ¾µÀ£ºÕâÍë·¹¿É²»ÊÇÈİÒ×³ÔµÄ¡£\n", me);	
+		message_vision("å¤ªå¹³å…¬ä¸»çœ‹äº†$Nä¸€çœ¼å¹é“ï¼šè¿™ç¢—é¥­å¯ä¸æ˜¯å®¹æ˜“åƒçš„ã€‚\n", me);	
 		me->set_temp("dancer_applied", 1);
-		return "¹ÃÄï¹ûÕæÊÇÏÂÁË¾öĞÄ£¿(yes)\n";
+		return "å§‘å¨˜æœçœŸæ˜¯ä¸‹äº†å†³å¿ƒï¼Ÿ(yes)\n";
 	}
 }
 
 string answer_leaving(object me)
 {
 	me=this_player();
-	if( (string)me->query("gender") == "ÄĞĞÔ" ) 
+	if( (string)me->query("gender") == "ç”·æ€§" ) 
 	{
-		return "¿ì¹ö£¬¹öµÃÔ¶Ô¶µÄ£¡\n";
+		return "å¿«æ»šï¼Œæ»šå¾—è¿œè¿œçš„ï¼\n";
 	}
 	else
 	{
 		if( (string)me->query("class") == "dancer" )
-			return "¼ÈÈë´ËÃÅ£¬´ó¼Ò¶¼ÖªµÀÁË£¬Àë²»Àë¿ªÓÖÓĞÊ²Ã´·Ö±ğÄØ£¿\n";
-		else return "¿ì×ß°É£¬ÕâÀï±¾À´¾Í²»ÊÇÅ®ÈËÍæµÄµØ·½¡£\n";
+			return "æ—¢å…¥æ­¤é—¨ï¼Œå¤§å®¶éƒ½çŸ¥é“äº†ï¼Œç¦»ä¸ç¦»å¼€åˆæœ‰ä»€ä¹ˆåˆ†åˆ«å‘¢ï¼Ÿ\n";
+		else return "å¿«èµ°å§ï¼Œè¿™é‡Œæœ¬æ¥å°±ä¸æ˜¯å¥³äººç©çš„åœ°æ–¹ã€‚\n";
 	}
 }
 
@@ -112,8 +112,8 @@ int do_yes(string arg)
 	
 	if(me->query_temp("dancer_applied")) 
 	{
-		message_vision("$N´ğµÀ£ºÎÒ¶¼ÏëÇå³şÁË£¡\n\n", me);
-		message_vision("Ì«Æ½¹«Ö÷ÅÄÁËÅÄ$NµÄÍ·µÀ£ººÃºÃ¸É£¡Ö»ÒªÄÜÅöÉÏºÃÔËÆø£¬ÈÙ»ª¸»¹ó´¹ÊÖ¿ÉµÃ£¡\n", me);
+		message_vision("$Nç­”é“ï¼šæˆ‘éƒ½æƒ³æ¸…æ¥šäº†ï¼\n\n", me);
+		message_vision("å¤ªå¹³å…¬ä¸»æ‹äº†æ‹$Nçš„å¤´é“ï¼šå¥½å¥½å¹²ï¼åªè¦èƒ½ç¢°ä¸Šå¥½è¿æ°”ï¼Œè£åå¯Œè´µå‚æ‰‹å¯å¾—ï¼\n", me);
 		me->delete_temp("dancer_applied");
 		me->set("class", "dancer");
 		return 1;

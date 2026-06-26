@@ -6,15 +6,15 @@ string ask_cancel();
 
 void create()
 {
-        set_name("¹ã³É×Ó", ({ "guang chengzi", "guang", "master" }));
-        set("title", "ÔªÊ¼Ìì×ğ´óµÜ×Ó");   
+        set_name("å¹¿æˆå­", ({ "guang chengzi", "guang", "master" }));
+        set("title", "å…ƒå§‹å¤©å°Šå¤§å¼Ÿå­");   
         set("long", @LONG
-ÔªÊ¼Ìì×ğ´óµÜ×Ó¡£
+å…ƒå§‹å¤©å°Šå¤§å¼Ÿå­ã€‚
 LONG);
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("age", 55);
         set("attitude", "peaceful");
-        set("rank_info/self", "±¾ÏÉ");
+        set("rank_info/self", "æœ¬ä»™");
         set("class", "shen");
     
     set("max_kee", 1000);
@@ -52,10 +52,10 @@ LONG);
 
         set("inquiry", ([
            "cancel": (: ask_cancel :),
-//"½µÑı": (: ask_mieyao :);
+//"é™å¦–": (: ask_mieyao :);
                 ]) );
 
-        create_family("À¥ÂØÉ½ÓñĞé¶´", 2, "µÜ×Ó");
+        create_family("æ˜†ä»‘å±±ç‰è™šæ´", 2, "å¼Ÿå­");
 
         setup();
         carry_object("/obj/money/gold");
@@ -65,11 +65,11 @@ LONG);
 void attempt_apprentice(object ob)
 {
         if (((int)ob->query_skill("yuxu-spells", 1) < 140 )) {
-                command("say " + RANK_D->query_respect(ob) + "ÄãµÄÓñĞéÏÉ·¨»¹²»¹»µÈ¼¶£¬ÔÙÈ¥Á·Á·°É¡£\n");
+                command("say " + RANK_D->query_respect(ob) + "ä½ çš„ç‰è™šä»™æ³•è¿˜ä¸å¤Ÿç­‰çº§ï¼Œå†å»ç»ƒç»ƒå§ã€‚\n");
                 return;
         }
         command("nod");
-        command("say ÕâÎ»ÏÉĞÖÓĞ¿ÉÔìÖ®²Å£¬ÎÒ¾ÍÊÕÁËÄã°É¡£\n");
+        command("say è¿™ä½ä»™å…„æœ‰å¯é€ ä¹‹æ‰ï¼Œæˆ‘å°±æ”¶äº†ä½ å§ã€‚\n");
 
         command("recruit " + ob->query("id") );
         return; 
@@ -79,11 +79,11 @@ string ask_mieyao()
 {
     object who=this_player();
         
-    if((string)who->query("family/family_name")=="À¥ÂØÉ½ÓñĞé¶´") {
-      command("say ÃğÑı³ıÄ§£¬ÄËÎÒÏÉ¼ÒĞŞÁ¶Ö®µÀ¡£");
+    if((string)who->query("family/family_name")=="æ˜†ä»‘å±±ç‰è™šæ´") {
+      command("say ç­å¦–é™¤é­”ï¼Œä¹ƒæˆ‘ä»™å®¶ä¿®ç‚¼ä¹‹é“ã€‚");
       return "/d/obj/mieyao"->query_yao(who);
     }
-    return ("·ÇÎÒÃÅÈË,ºÎ¹ÊÀ´´Ë?\n");
+    return ("éæˆ‘é—¨äºº,ä½•æ•…æ¥æ­¤?\n");
 }
 
 string ask_cancel()
@@ -99,10 +99,10 @@ if((int)me->query_temp("m_mieyao"))
       me->delete("secmieyao/place");
       me->delete("secmieyao/name");
       me->delete("secmieyao/id");
-     return ("Ã»ÓÃµÄ¶«Î÷£¡");
+     return ("æ²¡ç”¨çš„ä¸œè¥¿ï¼");
 }
 else
 {
-     return ("ÄãÓĞÈÎÎñÂğ£¿£¡");
+     return ("ä½ æœ‰ä»»åŠ¡å—ï¼Ÿï¼");
 }
 }

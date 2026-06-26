@@ -1,15 +1,15 @@
 
-//xiaowu.c Ñ°ÀîåĞÒ£
+//xiaowu.c å¯»æé€é¥
 inherit ROOM;
 int do_open(string arg);
 void create()
 {
-        set("short", "Ğ¡Ã©Îİ");
+        set("short", "å°èŒ…å±‹");
         set("long", @LONG
-ÕâÊÇÒ»¸ö¼òÂªµÄĞ¡Ã©Îİ£¬¶«ÃæÇ½ÉÏ¹Ò×ÅÒ»±ú±¦½££¬ÏëÀ´Ö÷ÈËµ±ÄêÒ²ÊÇß³ßå·çÔÆ¡£
-Î÷ÃæÇ½ÉÏÌù×ÅÒ»Ê×Ê«£º
-        ÏÉÁéµºÉÏ±ğ¶´Ìì£¬³ØÖĞ¹ÂÁ«°éÔÂÃß¡£
-        Ò»³¯·çÓêÂäË®Ãæ£¬Ô¸¾ıÊ°µÃÏ§ÏàÁ¯¡£
+è¿™æ˜¯ä¸€ä¸ªç®€é™‹çš„å°èŒ…å±‹ï¼Œä¸œé¢å¢™ä¸ŠæŒ‚ç€ä¸€æŸ„å®å‰‘ï¼Œæƒ³æ¥ä¸»äººå½“å¹´ä¹Ÿæ˜¯å±å’¤é£äº‘ã€‚
+è¥¿é¢å¢™ä¸Šè´´ç€ä¸€é¦–è¯—ï¼š
+        ä»™çµå²›ä¸Šåˆ«æ´å¤©ï¼Œæ± ä¸­å­¤è²ä¼´æœˆçœ ã€‚
+        ä¸€æœé£é›¨è½æ°´é¢ï¼Œæ„¿å›æ‹¾å¾—æƒœç›¸æ€œã€‚
 LONG
         );
    set("exits", ([
@@ -29,12 +29,12 @@ int do_open(string arg)
  object who=this_player();
  object ob;
 
- if(who->is_busy()) return notify_fail("ÄãÕıÃ¦×ÅÄØ£¡\n");
- if(!arg || arg != "ÃÜµÀ")
-           return notify_fail("ÄãÒª´ò¿ªÊ²Ã´£¿\n");
+ if(who->is_busy()) return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼\n");
+ if(!arg || arg != "å¯†é“")
+           return notify_fail("ä½ è¦æ‰“å¼€ä»€ä¹ˆï¼Ÿ\n");
  if( (int) who->query("force_factor") >= 100 )
  {
-  write("´ò¿ªÁËÎ÷ÃæµÄÒ»ÉÈ°µÃÅ¡£\n");
+  write("æ‰“å¼€äº†è¥¿é¢çš„ä¸€æ‰‡æš—é—¨ã€‚\n");
          if( !query("exits/west") ) {
        set("exits/west", __DIR__"xiaowu2");
          call_out("close_path", 5);
@@ -43,7 +43,7 @@ int do_open(string arg)
  }
  else
  {
-  write("ÊÔ×ÅÍÆÁËÍÆÇ½£¬µ«Ã»ÓĞÊ²Ã´¶¯¾²¡£\n");
+  write("è¯•ç€æ¨äº†æ¨å¢™ï¼Œä½†æ²¡æœ‰ä»€ä¹ˆåŠ¨é™ã€‚\n");
   return 1;
  }
 }
@@ -53,9 +53,9 @@ int valid_leave(object me, string dir)
         int i;
 if( dir == "west" && ob=present("servent", this_object()))
  {
- message_vision("$N¶Ô$nºÈµÀ£ºÏë½øÈ¥£¿Ô×ÁËÎÒÔÙËµ£¡£¡\n", ob,me);
+ message_vision("$Nå¯¹$nå–é“ï¼šæƒ³è¿›å»ï¼Ÿå®°äº†æˆ‘å†è¯´ï¼ï¼\n", ob,me);
  ob->kill_ob(me);
- return notify_fail("¿ìÌÓ£¡\n");
+ return notify_fail("å¿«é€ƒï¼\n");
  }
  else
   return 1;
@@ -63,6 +63,6 @@ if( dir == "west" && ob=present("servent", this_object()))
 void close_path()
 {
         if( !query("exits/west") ) return;
-        message("vision","°µÃÅÓÖ¿¦àêÒ»Éù¹ØÉÏÁË¡£\n",this_object() );
+        message("vision","æš—é—¨åˆå–€åš“ä¸€å£°å…³ä¸Šäº†ã€‚\n",this_object() );
         delete("exits/west");
 }

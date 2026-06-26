@@ -5,16 +5,16 @@ inherit F_MASTER;
 string ask_for_leave();
 void create()
 {
-       set_name("ÏãÏã", ({"xiang xiang", "xiang","master"}));
+       set_name("é¦™é¦™", ({"xiang xiang", "xiang","master"}));
        set("long",
-"Å£Ä§ÍõµÄÃÃÃÃ,ÎåÔÀÉ½Ò»Õ½Ö®ºóÓëÆäĞÖ´óÁ¦Å£Ä§Íõ¾öÁÑ,¸úËæÌÒ»¨Äï×Ó´ºÊ®ÈıÄïÀ´µ½
-Õâ»¨¹ûÉ½,Òş¾ÓÔÚÌÒÁÖÖ®ºóµÄÅÌË¿¶´ÄÚ,¾­³£ÔÚÕâÀï²ÉÌÒ¡£\n");
-       set("title", "ÅÌË¿¶´µÚÈı´úµÜ×Ó");
-       set("gender", "Å®ĞÔ");
+"ç‰›é­”ç‹çš„å¦¹å¦¹,äº”å²³å±±ä¸€æˆ˜ä¹‹åä¸å…¶å…„å¤§åŠ›ç‰›é­”ç‹å†³è£‚,è·Ÿéšæ¡ƒèŠ±å¨˜å­æ˜¥åä¸‰å¨˜æ¥åˆ°
+è¿™èŠ±æœå±±,éšå±…åœ¨æ¡ƒæ—ä¹‹åçš„ç›˜ä¸æ´å†…,ç»å¸¸åœ¨è¿™é‡Œé‡‡æ¡ƒã€‚\n");
+       set("title", "ç›˜ä¸æ´ç¬¬ä¸‰ä»£å¼Ÿå­");
+       set("gender", "å¥³æ€§");
        set("age", 20);
        set("class", "yaomo");
        set("attitude", "friendly");
-       set("rank_info/respect", "Å£¾«");
+       set("rank_info/respect", "ç‰›ç²¾");
        set("per", 10);
        set("int", 30);
        set("max_kee", 2900);
@@ -53,16 +53,16 @@ void create()
        map_skill("whip", "yinsuo-jinling");
 //   set("chat_chance_combat", 50);
        set("inquiry", ([
-		"³öÉ½" : (: ask_for_leave :),
+		"å‡ºå±±" : (: ask_for_leave :),
 		"leave" : (: ask_for_leave :),
 		]) );
    set("chat_chance",5);
    set("chat_msg", ({
-        HIM"ÏãÏãÑöÌì³¤Ì¾:ÌÒ»¨¹ı´¦£¬´ç²İ²»Éú£¡\n"NOR,
+        HIM"é¦™é¦™ä»°å¤©é•¿å¹:æ¡ƒèŠ±è¿‡å¤„ï¼Œå¯¸è‰ä¸ç”Ÿï¼\n"NOR,
         }));
 
 
-create_family("ÅÌË¿¶´", 3, "µÜ×Ó");
+create_family("ç›˜ä¸æ´", 3, "å¼Ÿå­");
 setup();
 
         carry_object("/d/moon/obj/luoyi")->wear();
@@ -71,21 +71,21 @@ setup();
 
 void attempt_apprentice(object ob)
 {
-/*        if ( !((string)ob->query("gender")=="Å®ĞÔ")){
+/*        if ( !((string)ob->query("gender")=="å¥³æ€§")){
            command("shake");
-           command("say ÎÒÃÇÅÌË¿¶´Ö»ÊÕÅ®Í½£¬ÕâÎ»" +
-RANK_D->query_respect(ob) + "»¹ÊÇÁíÇë¸ß¾Í°É¡£\n");
+           command("say æˆ‘ä»¬ç›˜ä¸æ´åªæ”¶å¥³å¾’ï¼Œè¿™ä½" +
+RANK_D->query_respect(ob) + "è¿˜æ˜¯å¦è¯·é«˜å°±å§ã€‚\n");
            return;}
 		else
          {*/
 	  command("curtain");
-	  command("say ºÃ£¡" + RANK_D->query_respect(ob) + "Í¶ÈëÎÒµÄÃÅÏÂ£¬ËûÈÕ±ØÓĞËù³É£¡\n");
+	  command("say å¥½ï¼" + RANK_D->query_respect(ob) + "æŠ•å…¥æˆ‘çš„é—¨ä¸‹ï¼Œä»–æ—¥å¿…æœ‰æ‰€æˆï¼\n");
 	  command("recruit " + ob->query("id") );
           ob->set("class", "yaomo");
-if (ob->query("gender")=="Å®ĞÔ")
-		  ob->set("title", "ÅÌË¿¶´ÌÒ»¨ÕóÕÆÕóÅ®Ê¹");
-if (ob->query("gender")=="ÄĞĞÔ")
-                  ob->set("title", "ÅÌË¿¶´ÌÒ»¨ÕóÕÆÕóÊ¹");
+if (ob->query("gender")=="å¥³æ€§")
+		  ob->set("title", "ç›˜ä¸æ´æ¡ƒèŠ±é˜µæŒé˜µå¥³ä½¿");
+if (ob->query("gender")=="ç”·æ€§")
+                  ob->set("title", "ç›˜ä¸æ´æ¡ƒèŠ±é˜µæŒé˜µä½¿");
 
 //     }
 
@@ -99,20 +99,20 @@ string ask_for_leave()
 {
 	object me=this_player();
 
-	if (me->query("family/family_name") == "ÅÌË¿¶´" ) {
-		command("say Äã¼ÈÊÇÖ´ÒâÏÂÉ½£¬ÎÒÈ´ÓĞ¼¸¾ä»°Ëµ¡£");
+	if (me->query("family/family_name") == "ç›˜ä¸æ´" ) {
+		command("say ä½ æ—¢æ˜¯æ‰§æ„ä¸‹å±±ï¼Œæˆ‘å´æœ‰å‡ å¥è¯è¯´ã€‚");
 		me->set_temp("betray", "pansi");
-		return ("ÍÑÀëÊ¦ÃÅÒªĞèÒªÓĞÒ»¶¨³Í·££¬Äã¿ÉÔ¸Òâ(agree)£¿");
+		return ("è„±ç¦»å¸ˆé—¨è¦éœ€è¦æœ‰ä¸€å®šæƒ©ç½šï¼Œä½ å¯æ„¿æ„(agree)ï¼Ÿ");
 	}
 
-	return ("²»ÖªµÀ¡£\n");
+	return ("ä¸çŸ¥é“ã€‚\n");
 }
 
 int do_agree(string arg)
 {
 	if(this_player()->query_temp("betray")=="pansi") {
-		message_vision("$N´ğµÀ£ºµÜ×ÓÔ¸Òâ¡£\n\n", this_player());
-		command("say ¼ÈÊÇÄãÓëÅÌË¿¶´ÎŞÔµ£¬Äã±ãÏÂÉ½È¥°É£¡");
+		message_vision("$Nç­”é“ï¼šå¼Ÿå­æ„¿æ„ã€‚\n\n", this_player());
+		command("say æ—¢æ˜¯ä½ ä¸ç›˜ä¸æ´æ— ç¼˜ï¼Œä½ ä¾¿ä¸‹å±±å»å§ï¼");
 		this_player()->add("betray/count", 1);
 		this_player()->add("betray/pansi", 1);
 this_player()->set("combat_exp",this_player()->query("combat_exp")/5*4);
@@ -125,10 +125,10 @@ this_player()->set("daoxing",this_player()->query("daoxing")/5*4);
 		
 		this_player()->delete("family");
 		this_player()->delete("class");
-		this_player()->set("title", "ÆÕÍ¨°ÙĞÕ");
+		this_player()->set("title", "æ™®é€šç™¾å§“");
 		this_player()->set_temp("betray", 0);
 		this_player()->save();
-		command("say ½­ºş·ç²¨£¬ÉÆ¶ñÎŞĞÎ£¬ºÃ×ÔÎªÖ®¡£¡£¡£\n");
+		command("say æ±Ÿæ¹–é£æ³¢ï¼Œå–„æ¶æ— å½¢ï¼Œå¥½è‡ªä¸ºä¹‹ã€‚ã€‚ã€‚\n");
 		return 1;
 	}
 }

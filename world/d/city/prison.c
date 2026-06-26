@@ -5,11 +5,11 @@ inherit ROOM;
 
 void create()
 {
-set("short",HIR"°ÎÉàµØÓü"NOR);
+set("short",HIR"æ‹”èˆŒåœ°ç‹±"NOR);
 set("long",@LONG
-ËÄÖÜÒ»Æ¬ÆáºÚ,¶ú±ß²»Ê±ÓĞÒõ·ç¹Î¹ı.ÒşÒşÔ¼Ô¼µÄ¹íÓ°µ½´¦¶¼ÊÇ.
-µØÉÏÉ¢ÂäºÜ¶àĞÌ¾ß,Õâ¾¹È»¾ÍÊÇ´«ËµÖĞµÄ°ÎÉàµØÓü!
-Èç¹ûÄãÈÏÎªÄãµÄĞÌÆÚÂúÁË£¬¿ÉÒÔÓÃ¡°out¡±À´Àë¿ªÕâÀï¡£
+å››å‘¨ä¸€ç‰‡æ¼†é»‘,è€³è¾¹ä¸æ—¶æœ‰é˜´é£åˆ®è¿‡.éšéšçº¦çº¦çš„é¬¼å½±åˆ°å¤„éƒ½æ˜¯.
+åœ°ä¸Šæ•£è½å¾ˆå¤šåˆ‘å…·,è¿™ç«Ÿç„¶å°±æ˜¯ä¼ è¯´ä¸­çš„æ‹”èˆŒåœ°ç‹±!
+å¦‚æœä½ è®¤ä¸ºä½ çš„åˆ‘æœŸæ»¡äº†ï¼Œå¯ä»¥ç”¨â€œoutâ€æ¥ç¦»å¼€è¿™é‡Œã€‚
 
 LONG
 );
@@ -41,11 +41,11 @@ int do_out()
 object me=this_player();
 call_other("/daemon/condition/maren.c", "???");
 if(!me->query_condition("maren")) 
-      { message_vision("$NĞÌÂúÊÍ·Å£¡$N±»×ªÒÆµ½¿ÍÕ»¡£\n"NOR,me);
+      { message_vision("$Nåˆ‘æ»¡é‡Šæ”¾ï¼$Nè¢«è½¬ç§»åˆ°å®¢æ ˆã€‚\n"NOR,me);
                 me->move("/d/city/kezhan");
                       me->set("startroom","/d/city/kezhan");
                       me->save();
               }
-     else message_vision("$NÊÔÍ¼Àë¿ªÕâÀï£¬¿ÉÏ§ĞÌÆÚÃ»Âú¡£\n"NOR,me);
+     else message_vision("$Nè¯•å›¾ç¦»å¼€è¿™é‡Œï¼Œå¯æƒœåˆ‘æœŸæ²¡æ»¡ã€‚\n"NOR,me);
  return 1;
 }

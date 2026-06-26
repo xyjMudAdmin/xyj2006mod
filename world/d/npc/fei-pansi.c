@@ -8,7 +8,7 @@ void set_skills()
         object weapon;
         int j;
         j= 200+random(150);  
-        create_family("ÅÌË¿¶´", 3, "µÜ×Ó");
+        create_family("ç›˜ä¸æ´", 3, "å¼Ÿå­");
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);

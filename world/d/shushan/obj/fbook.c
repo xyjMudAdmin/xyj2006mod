@@ -1,17 +1,17 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit ITEM;
 void init();
 void create()
 {
-        set_name(HIR"Ææ¹ÖµÄÊé"NOR, ({"fbook"}));
+        set_name(HIR"å¥‡æ€ªçš„ä¹¦"NOR, ({"fbook"}));
         set_weight(10000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "±¾");
-                set("long", "Ò»±¾Ææ¹ÖµÄÊé£¬ÄãÈÌ²»×¡Ïë´ò¿ª¿´Ò»ÏÂ¡£\n");
+                set("unit", "æœ¬");
+                set("long", "ä¸€æœ¬å¥‡æ€ªçš„ä¹¦ï¼Œä½ å¿ä¸ä½æƒ³æ‰“å¼€çœ‹ä¸€ä¸‹ã€‚\n");
                 set("value", 1);
                 set("material", "paper");
         }
@@ -37,9 +37,9 @@ int do_open(string arg)
         return 0;
   ob = new("/d/shushan/npc/b_fairy");
         ob->move(environment(me));
-        message_vision(CYN"$N·­¿ªÄÇ±¾Ææ¹ÖµÄÊé£¬ºöÈ»·¢ÏÖÃæÇ°³öÏÖÁËÒ»Î»°×·¢ÀÏÈË¡£\n",me);  
-        write("°×·¢ÀÏÈËµÀ£º¡°ÊÇË­´òÈÅÎÒ¿´Êé£¿¡±\n");
-        write("°×·¢ÀÏÈËµÀ£º¡°Ô­À´ÊÇ¸öĞ¡¹í£¬ÄãÓ¦¸Ã½ĞÎÒ...ÄãÄÜ(answer)Âğ£¿¡±\n"NOR);
+        message_vision(CYN"$Nç¿»å¼€é‚£æœ¬å¥‡æ€ªçš„ä¹¦ï¼Œå¿½ç„¶å‘ç°é¢å‰å‡ºç°äº†ä¸€ä½ç™½å‘è€äººã€‚\n",me);  
+        write("ç™½å‘è€äººé“ï¼šâ€œæ˜¯è°æ‰“æ‰°æˆ‘çœ‹ä¹¦ï¼Ÿâ€\n");
+        write("ç™½å‘è€äººé“ï¼šâ€œåŸæ¥æ˜¯ä¸ªå°é¬¼ï¼Œä½ åº”è¯¥å«æˆ‘...ä½ èƒ½(answer)å—ï¼Ÿâ€\n"NOR);
         me->set_temp("shushan/open_book",1);
         destruct(this_object());
         return 1;

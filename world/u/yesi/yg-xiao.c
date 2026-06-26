@@ -25,7 +25,7 @@ void set_skills(int max_value, int level)
 	map_skill("parry", "kugu-blade");
 	map_skill("dodge", "kugu-blade");
         map_skill("blade", "kugu-blade");
-	create_family("Ïİ¿ÕÉ½ÎŞµ×¶´",2 , "µÜ×Ó");
+	create_family("é™·ç©ºå±±æ— åº•æ´",2 , "å¼Ÿå­");
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));
 	set("chat_chance_combat", 60);

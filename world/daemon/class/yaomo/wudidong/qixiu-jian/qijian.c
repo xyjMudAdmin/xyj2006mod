@@ -8,22 +8,22 @@ int perform(object me, object target)
         int extra,i,lmt;
         object weapon;
         extra = me->query_skill("qixiu-jian",1);
-        if ( extra < 80) return notify_fail("ÄãµÄ[ÆßÐÞ½£]»¹²»¹»´¿Êì£¡\n");
+        if ( extra < 80) return notify_fail("ä½ çš„[ä¸ƒä¿®å‰‘]è¿˜ä¸å¤Ÿçº¯ç†Ÿï¼\n");
         extra = me->query_skill("huntian-qigong",1);
-        if ( extra < 80) return notify_fail("ÄãµÄ[»ìÌìÆø¹¦]»¹²»¹»´¿Êì£¬ÎÞ·¨·¢»ÓÆßÐÞ½£µÄÍþÁ¦£¡\n");
+        if ( extra < 80) return notify_fail("ä½ çš„[æ··å¤©æ°”åŠŸ]è¿˜ä¸å¤Ÿçº¯ç†Ÿï¼Œæ— æ³•å‘æŒ¥ä¸ƒä¿®å‰‘çš„å¨åŠ›ï¼\n");
 //      if( me->query_temp("zxzx") ) 
-//        return notify_fail("ÄãÕýÔÚÔË¹¦,²»ÄÜ·ÖÐÄËûÓÃ£¡\n");
+//        return notify_fail("ä½ æ­£åœ¨è¿åŠŸ,ä¸èƒ½åˆ†å¿ƒä»–ç”¨ï¼\n");
         if( !target ) target = offensive_target(me);
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("£Û¶áÃüÆß½££ÝÖ»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ï¼»å¤ºå‘½ä¸ƒå‰‘ï¼½åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
-        if(me->query("family/family_name")!="ÏÝ¿ÕÉ½ÎÞµ×¶´")
-                return notify_fail("Äã²»ÄÜÓÃ±ðÅÉµÄÌØÊâ¹¥»÷\n");
+        if(me->query("family/family_name")!="é™·ç©ºå±±æ— åº•æ´ž")
+                return notify_fail("ä½ ä¸èƒ½ç”¨åˆ«æ´¾çš„ç‰¹æ®Šæ”»å‡»\n");
 
         weapon = me->query_temp("weapon");
-        msg = YEL  "$N¿ñÐÔ´ó·¢£¬ÊÖÖÐµÄ"+ weapon->name()+  "¿ñ·ç±©Óê°ãµØÏò$nÏ®À´£¡" NOR;
+        msg = YEL  "$Nç‹‚æ€§å¤§å‘ï¼Œæ‰‹ä¸­çš„"+ weapon->name()+  "ç‹‚é£Žæš´é›¨èˆ¬åœ°å‘$nè¢­æ¥ï¼" NOR;
         message_vision(msg,me,target);
         me->add_temp("apply/attack",extra/10);
         me->add_temp("apply/damage",extra/10);

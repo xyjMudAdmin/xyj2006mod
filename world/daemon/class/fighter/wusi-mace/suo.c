@@ -1,5 +1,5 @@
 //Cracked by Roath
-// suo.c Ëø×Ö¾÷
+// suo.c é”å­—è¯€
 
 #include <ansi.h>
 
@@ -20,32 +20,32 @@ int perform(object me)
         
         if (!objectp(weapon = me->query_temp("weapon"))
         || (string)weapon->query("skill_type") != "mace")
-           return notify_fail("ÄãÃ»ÓÃïµ£¬ÄÃÊ²Ã´Ëø±ğÈËµÄ±øÆ÷£¡\n");
+           return notify_fail("ä½ æ²¡ç”¨é”ï¼Œæ‹¿ä»€ä¹ˆé”åˆ«äººçš„å…µå™¨ï¼\n");
 
         if( me->query("str") < 22 )
-            return notify_fail("ÄãµÄÏÈÌìëöÁ¦åîÈõ, ²»ÄÜÊ¹ÓÃ¡¸ÍòÈĞ¹éÒ»¡¹£¡\n");
+            return notify_fail("ä½ çš„å…ˆå¤©è†‚åŠ›å­±å¼±, ä¸èƒ½ä½¿ç”¨ã€Œä¸‡åˆƒå½’ä¸€ã€ï¼\n");
             
-        if(me->query("family/family_name") != "½«¾ü¸®" )
-                return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¬Ò²ÏëÓÃ¡¸ÍòÈĞ¹éÒ»¡¹£¡\n");
+        if(me->query("family/family_name") != "å°†å†›åºœ" )
+                return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼Œä¹Ÿæƒ³ç”¨ã€Œä¸‡åˆƒå½’ä¸€ã€ï¼\n");
 
         
         if( !(me->is_fighting() ))
-            return notify_fail("¡¸ÍòÈĞ¹éÒ»¡¹Ö»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œä¸‡åˆƒå½’ä¸€ã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
         if( (int)me->query_skill("wusi-mace", 1) < 100 )
-                return notify_fail("ÄãµÄÎŞË½ïµ·¨²»¹»æµÊì£¬²»ÄÜÊ¹ÓÃ¡£\n");
+                return notify_fail("ä½ çš„æ— ç§é”æ³•ä¸å¤Ÿå¨´ç†Ÿï¼Œä¸èƒ½ä½¿ç”¨ã€‚\n");
                                 
         if( (int)me->query_skill("lengquan-force", 1) < 80 )
-                return notify_fail("ÄãµÄÀäÈªĞÄ·¨»¹²îĞ©»ğºò¡£\n");
+                return notify_fail("ä½ çš„å†·æ³‰å¿ƒæ³•è¿˜å·®äº›ç«å€™ã€‚\n");
         
         if (!objectp(weapon2 = target->query_temp("weapon")))
-            return notify_fail("¶Ô·½Ã»ÓĞÊ¹ÓÃ±øÆ÷£¬ÄãÓÃ²»ÁË¡¸ÍòÈĞ¹éÒ»¡¹¡£\n");
+            return notify_fail("å¯¹æ–¹æ²¡æœ‰ä½¿ç”¨å…µå™¨ï¼Œä½ ç”¨ä¸äº†ã€Œä¸‡åˆƒå½’ä¸€ã€ã€‚\n");
 
         if( me->query("force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬ÎŞ·¨ÔËÓÃ¡¸ÍòÈĞ¹éÒ»¡¹£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œæ— æ³•è¿ç”¨ã€Œä¸‡åˆƒå½’ä¸€ã€ï¼\n");
 
 
-        msg = HIC "$NÊÖÖĞ"+weapon->name()+""HIC"Ó­ÃæÒ»¼Ü£¬Ğ±´ÌÒ»À­£¬ºÃÒ»ÕĞ¡¸ÍòÈĞ¹éÒ»¡¹!\n$NÊÖÖĞ"+weapon->name()+""HIC"ÕıºÃËøÔÚ$nµÄ"+weapon2->name()+"ÉÏ¡£\n";
+        msg = HIC "$Næ‰‹ä¸­"+weapon->name()+""HIC"è¿é¢ä¸€æ¶ï¼Œæ–œåˆºä¸€æ‹‰ï¼Œå¥½ä¸€æ‹›ã€Œä¸‡åˆƒå½’ä¸€ã€!\n$Næ‰‹ä¸­"+weapon->name()+""HIC"æ­£å¥½é”åœ¨$nçš„"+weapon2->name()+"ä¸Šã€‚\n";
         message_vision(msg, me, target);
         
         damage = (int)me->query_skill("lengquan-force", 1);
@@ -60,10 +60,10 @@ int perform(object me)
         {
             if(userp(me))
                  me->add("force",-150);
-            msg = HIW"$n¶ÙÊ±¾õµÃÒ»¹ÉÇ¿´óµÄÁ¦Á¿´«Ïò×Ô¼ºµÄÊÖÍó£¬ÊÖÖĞ";
+            msg = HIW"$né¡¿æ—¶è§‰å¾—ä¸€è‚¡å¼ºå¤§çš„åŠ›é‡ä¼ å‘è‡ªå·±çš„æ‰‹è…•ï¼Œæ‰‹ä¸­";
             msg += weapon2->name();
-            msg += "ÍÑÊÖ·É³ö! \n"NOR;
-            msg += HIR"Í¬Ê±ÄæÑª³åÉÏĞÄÍ·£¬ÈÌ²»×¡ÍÂ³öÒ»¿ÚÏÊÑª.\n"NOR;
+            msg += "è„±æ‰‹é£å‡º! \n"NOR;
+            msg += HIR"åŒæ—¶é€†è¡€å†²ä¸Šå¿ƒå¤´ï¼Œå¿ä¸ä½åå‡ºä¸€å£é²œè¡€.\n"NOR;
             me->start_busy(random(2));
             target->receive_damage("kee", damage);
             target->start_busy( (int)me->query_skill("wusi-mace") / 20 + 1);
@@ -73,8 +73,8 @@ int perform(object me)
         {
             if(userp(me))
                  me->add("force",-50);
-            msg = RED"$n¼±ÔËÄÚÁ¦£¬½«ÊÖÖĞ" + weapon2->name()+
-"Ğ±Ğ±Ë³ÊÆÒ»ËÍÒ»´î£¬³éÁË»ØÀ´¡£\n"NOR;
+            msg = RED"$næ€¥è¿å†…åŠ›ï¼Œå°†æ‰‹ä¸­" + weapon2->name()+
+"æ–œæ–œé¡ºåŠ¿ä¸€é€ä¸€æ­ï¼ŒæŠ½äº†å›æ¥ã€‚\n"NOR;
             me->start_busy(6);
         }
         message_vision(msg, me, target);

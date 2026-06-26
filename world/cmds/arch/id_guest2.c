@@ -10,7 +10,7 @@ int main(object me, string arg)
         object ob;
 
         if( !arg ){
-                    write("Ö¸Áî¸ñÊ½£ºid_guest2 <Ä³ÈË>\n½«Î¥·´¹æÔòµÄÊ¹ÓÃÕß´òÈëÓ­¿ÍÌü¡£\n");
+                    write("æŒ‡ä»¤æ ¼å¼ï¼šid_guest2 <æŸäºº>\nå°†è¿åè§„åˆ™çš„ä½¿ç”¨è€…æ‰“å…¥è¿å®¢å…ã€‚\n");
                             return 1;
                 }
 
@@ -19,18 +19,18 @@ int main(object me, string arg)
                         ob = find_player(arg);
                         if(!ob) ob = find_living(arg);
                         if(!ob) ob = LOGIN_D->find_body(arg);
-                        if(!ob || !me->visible(ob)) return notify_fail("Ã»ÓĞÕâ¸öÈË¡£\n");
+                        if(!ob || !me->visible(ob)) return notify_fail("æ²¡æœ‰è¿™ä¸ªäººã€‚\n");
                         if(ob->query("punished")!=0) {
               log_file("PUNISH_PLAYER", sprintf("%s(%s) free %s from punish on %s.\n", 
                 me->name(1), geteuid(me), arg, ctime(time()) ) );
-                tell_object(me,HIW+ob->name()+""HIR"±»ÄãÊÍ·ÅÁË"NOR"\n");
+                tell_object(me,HIW+ob->name()+""HIR"è¢«ä½ é‡Šæ”¾äº†"NOR"\n");
               ob->delete("punished");
               ob->move("/d/city/kezhan");
                      return 1;
                    ob->set("startroom","/d/city/kezhan");
                                 ob->save();
                                }
-                write("Õâ¸öÊ¹ÓÃÕßÃ»ÓĞ±»´òÈëÓ­¿ÍÌü£¡\n");
+                write("è¿™ä¸ªä½¿ç”¨è€…æ²¡æœ‰è¢«æ‰“å…¥è¿å®¢å…ï¼\n");
                 return 1;
             }
 
@@ -40,15 +40,15 @@ int main(object me, string arg)
         
         if(!ob) ob = LOGIN_D->find_body(arg);
 
-        if(!ob || !me->visible(ob)) return notify_fail("Ã»ÓĞÕâ¸öÈË¡£\n");
+        if(!ob || !me->visible(ob)) return notify_fail("æ²¡æœ‰è¿™ä¸ªäººã€‚\n");
 
         if( wizhood(me) != "(wizard)"
         &&      wiz_level(me) <= wiz_level(ob) )
-                return notify_fail("ÄãÃ»ÓĞ³Í·£" + ob->name() + "µÄÈ¨Àû¡£\n");
+                return notify_fail("ä½ æ²¡æœ‰æƒ©ç½š" + ob->name() + "çš„æƒåˆ©ã€‚\n");
 
-        if( me==ob ) return notify_fail("³Í·£ÆÚÂúÇëÓÃid_guest2 -d <ID> ½â³ı³Í·£¡£\n");
+        if( me==ob ) return notify_fail("æƒ©ç½šæœŸæ»¡è¯·ç”¨id_guest2 -d <ID> è§£é™¤æƒ©ç½šã€‚\n");
                      
-                tell_object(me,HIW+ob->name()+""HIR"±»Äã´òÈëÁËÓ­¿ÍÌü£¡"NOR"\n");
+                tell_object(me,HIW+ob->name()+""HIR"è¢«ä½ æ‰“å…¥äº†è¿å®¢å…ï¼"NOR"\n");
                 ob->set("punished",1);
                  ob->move("/d/wiz/guest");
                 if( userp(ob) ) log_file("PUNISH_PLAYER",
@@ -59,12 +59,12 @@ int main(object me, string arg)
 int help()
 {
         write(@TEXT
-Ö¸Áî¸ñÊ½£ºid_guest2 <Ä³ÈË>
+æŒ‡ä»¤æ ¼å¼ï¼šid_guest2 <æŸäºº>
 
-½«Î¥·´¹æÔòµÄÊ¹ÓÃÕß´òÈëÓ­¿ÍÌü£¬id_guest2 -d <Ä³ÈË>ÔòÈ¡Ïû³Í·£¡£
+å°†è¿åè§„åˆ™çš„ä½¿ç”¨è€…æ‰“å…¥è¿å®¢å…ï¼Œid_guest2 -d <æŸäºº>åˆ™å–æ¶ˆæƒ©ç½šã€‚
 TEXT
         );
         return 1;
 }
 
-//±¾ÎÄ¼şid_guest1 µÄĞø¼¯ ±¾ÎÄ¼şid_guest2 hoho
+//æœ¬æ–‡ä»¶id_guest1 çš„ç»­é›† æœ¬æ–‡ä»¶id_guest2 hoho

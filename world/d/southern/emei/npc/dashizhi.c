@@ -5,12 +5,12 @@ inherit F_MASTER;
 #include <ansi.h>
 void create()
 {
-  set_name("ÈçÀ´·ğ×æ", ({"rulai fo", "rulai", "fo"}));
-  set("long", "´ó´È´ó±¯ÁéÉ½À×Òô¹ÅÉ²·ğ×æ¶àÍÓ°¢Ù¤ÍÓÈçÀ´·ğÒ¯¡£\n");
-//ÈË²¢³ÆÎ÷·½ÈıÉñ¡£
+  set_name("å¦‚æ¥ä½›ç¥–", ({"rulai fo", "rulai", "fo"}));
+  set("long", "å¤§æ…ˆå¤§æ‚²çµå±±é›·éŸ³å¤åˆ¹ä½›ç¥–å¤šé™€é˜¿ä¼½é™€å¦‚æ¥ä½›çˆ·ã€‚\n");
+//äººå¹¶ç§°è¥¿æ–¹ä¸‰ç¥ã€‚
 //LONG);
-set("title", "·ğ×æ¶àÍÓ°¢Ù¤ÍÓ");
-  set("gender", "ÄĞĞÔ");
+set("title", "ä½›ç¥–å¤šé™€é˜¿ä¼½é™€");
+  set("gender", "ç”·æ€§");
   set("age", 400);
   set("str", 40);
   set("per", 40);
@@ -52,7 +52,7 @@ set("title", "·ğ×æ¶àÍÓ°¢Ù¤ÍÓ");
         set("combat_exp", 20000000);
 	set("daoxing", 10000000);
 
-        create_family("ÄÏº£ÆÕÍÓÉ½", 1, "·ğ×æ");
+        create_family("å—æµ·æ™®é™€å±±", 1, "ä½›ç¥–");
   setup();
 
         carry_object("/d/nanhai/obj/nine-ring")->wield();
@@ -61,7 +61,7 @@ set("title", "·ğ×æ¶àÍÓ°¢Ù¤ÍÓ");
 
 int accept_fight(object me)
 {
-  command("say Ê©Ö÷ÍæĞ¦ÁË\n");
+  command("say æ–½ä¸»ç©ç¬‘äº†\n");
 return 0;
 }
 
@@ -69,31 +69,31 @@ int attempt_apprentice(object ob)
 {
 	string myname=RANK_D->query_respect(ob);
             if (!((string)ob->query("bonze/class") =="bonze" )) {
-		command("say ÎÒ·ğÃÅÉñÍ¨¹ã´ó£¬" + RANK_D->query_respect(ob) + "Óû³ÉÕı¹û£¬ÏÈÈëÎÒÃÅ¡£\n");
+		command("say æˆ‘ä½›é—¨ç¥é€šå¹¿å¤§ï¼Œ" + RANK_D->query_respect(ob) + "æ¬²æˆæ­£æœï¼Œå…ˆå…¥æˆ‘é—¨ã€‚\n");
 return 0;
 }
 if (((int)ob->query_skill("buddhism", 1) < 100 )) {
-      command("say Ê©Ö÷¶Ô·ğ·¨µÄÑĞ¾¿»¹²»¹»¾«Éî£¡");
+      command("say æ–½ä¸»å¯¹ä½›æ³•çš„ç ”ç©¶è¿˜ä¸å¤Ÿç²¾æ·±ï¼");
 return 0;
 }
 if (ob->query("obstacle/number") < 26) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Äã»¹ÊÇÏÈ³öÈ¥´³µ´Ò»·¬°É£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "ä½ è¿˜æ˜¯å…ˆå‡ºå»é—¯è¡ä¸€ç•ªå§ï¼\n");
         command("sigh");
         return 0;
         }
 	command("pat " + ob->query("id") );
-	command("say ºÃ£¡Õâ²ÅÊÇÎÒ·ğÃÅµÄºÃµÜ×Ó¡£Ö»Òª¶à¼ÓÅ¬Á¦£¬¶¨¿ÉÔç³ÉÕı¹û¡£\n");
+	command("say å¥½ï¼è¿™æ‰æ˜¯æˆ‘ä½›é—¨çš„å¥½å¼Ÿå­ã€‚åªè¦å¤šåŠ åŠªåŠ›ï¼Œå®šå¯æ—©æˆæ­£æœã€‚\n");
 	command("recruit " + ob->query("id") );
-ob->set("title", HIY"´È¹âÆÕ¶É·ğ×æ"NOR);
+ob->set("title", HIY"æ…ˆå…‰æ™®æ¸¡ä½›ç¥–"NOR);
         return 0; 
 }
 
 void die()
 {
         if( environment() ) {
-        message("sound", "\n\nÈçÀ´·ğ×æÒ¡Í·Ì¾µÀ£ºÔ©Äõ£¡ÕæÊÇÔ©Äõ£¡n\n", environment());
+        message("sound", "\n\nå¦‚æ¥ä½›ç¥–æ‘‡å¤´å¹é“ï¼šå†¤å­½ï¼çœŸæ˜¯å†¤å­½ï¼n\n", environment());
         command("sigh");
-        message("sound", "\nÈçÀ´·ğ×æ¼İÏéÔÆ£¬µÇ²ÊÎí£¬¾¶ÍùÎ÷·½È¥ÁË¡£¡£¡£\n\n", environment());
+        message("sound", "\nå¦‚æ¥ä½›ç¥–é©¾ç¥¥äº‘ï¼Œç™»å½©é›¾ï¼Œå¾„å¾€è¥¿æ–¹å»äº†ã€‚ã€‚ã€‚\n\n", environment());
 }
 
 	destruct(this_object());

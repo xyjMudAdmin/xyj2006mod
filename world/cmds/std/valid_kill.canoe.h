@@ -7,11 +7,11 @@ int valid_kill(object killer, object victim, int no_list)
      if(userp(victim) && userp(killer)) {
          if ((int)killer->query_condition("no_pk_time")>480) 
             return notify_fail(
-               "Äã×î½üÉ±ÈËÌ«¶à£¬´ËÊ±ºöÈ»¾õµÃ×ïÄõÉîÖØ£¬ÏÂ²»È¥ÊÖ¡£\n");
+               "ä½ æœ€è¿‘æ€äººå¤ªå¤šï¼Œæ­¤æ—¶å¿½ç„¶è§‰å¾—ç½ªå­½æ·±é‡ï¼Œä¸‹ä¸å»æ‰‹ã€‚\n");
 
           if (killer->query("age") < 16) 
             return notify_fail(
-               "Äã×Ô¼º¹¦·ò»¹Ã»Á·ºÃ£¬¾ÍÏëÒªÉ±ÈË£¿\n");
+               "ä½ è‡ªå·±åŠŸå¤«è¿˜æ²¡ç»ƒå¥½ï¼Œå°±æƒ³è¦æ€äººï¼Ÿ\n");
      
 /*       
          if(!no_list) 
@@ -19,20 +19,20 @@ int valid_kill(object killer, object victim, int no_list)
              */
    };
     if(victim->query("combat_exp")<50000 && userp(victim))
-       return notify_fail("ÎªÁËÊÀ½ç¸üÃÀºÃ£¬·Å¹ıĞÂÊÖ°É!\n");
+       return notify_fail("ä¸ºäº†ä¸–ç•Œæ›´ç¾å¥½ï¼Œæ”¾è¿‡æ–°æ‰‹å§!\n");
         
      if(killer->query("combat_exp")<50000 && userp(victim))
-                return notify_fail("×Ô¼º¹¦·òÃ»Á·ºÃ£¬ÕâÖÖÊÂ»¹ÊÇÉÙÏë£¡\n");
+                return notify_fail("è‡ªå·±åŠŸå¤«æ²¡ç»ƒå¥½ï¼Œè¿™ç§äº‹è¿˜æ˜¯å°‘æƒ³ï¼\n");
   
      if(killer->query("daoxing")<10000 && userp(victim))
-                return notify_fail("×Ô¼º¹¦·òÃ»Á·ºÃ£¬ÕâÖÖÊÂ»¹ÊÇÉÙÏë£¡\n");
+                return notify_fail("è‡ªå·±åŠŸå¤«æ²¡ç»ƒå¥½ï¼Œè¿™ç§äº‹è¿˜æ˜¯å°‘æƒ³ï¼\n");
    
 // by canoe for pk
  if(userp(victim)&&killer->query("PKS")>killer->query("MKS")/1000)
-              return notify_fail("×Ô¼º¹¦·òÃ»Á·ºÃ£¬ÕâÖÖÊÂ»¹ÊÇÉÙÏë£¡\n");
+              return notify_fail("è‡ªå·±åŠŸå¤«æ²¡ç»ƒå¥½ï¼Œè¿™ç§äº‹è¿˜æ˜¯å°‘æƒ³ï¼\n");
   if(userp(victim)&&killer->query_condition("no_pk_time"))
-              return notify_fail("×Ô¼º¹¦·òÃ»Á·ºÃ£¬ÕâÖÖÊÂ»¹ÊÇÉÙÏë£¡\n");
-// end ,·ÀÖ¹¶ñÒâpk
+              return notify_fail("è‡ªå·±åŠŸå¤«æ²¡ç»ƒå¥½ï¼Œè¿™ç§äº‹è¿˜æ˜¯å°‘æƒ³ï¼\n");
+// end ,é˜²æ­¢æ¶æ„pk
            
      return 1;
 }

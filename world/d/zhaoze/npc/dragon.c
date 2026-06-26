@@ -5,13 +5,13 @@ int big_blowing();
 
 void create()
 {
-        set_name("ÁÒ»ğÄõÁú", ({ "dragon lord", "dragon" }) );
-        set("race", "Ò°ÊŞ");
-        set("gender", "ĞÛĞÔ");
+        set_name("çƒˆç«å­½é¾™", ({ "dragon lord", "dragon" }) );
+        set("race", "é‡å…½");
+        set("gender", "é›„æ€§");
         set("age", 200);
         set("long", 
-"ÕâÊÇÒ»ÌõÈ«Éí³àºì£¬ÎüÌìµØÖ®¼äµÄ»ğÆø¶ø³¤´óµÄÄõÁú£¡
-ËüÈ«ÉíÉ¢·¢×Å³àºìÉ«µÄ»ğÑæ\n");
+"è¿™æ˜¯ä¸€æ¡å…¨èº«èµ¤çº¢ï¼Œå¸å¤©åœ°ä¹‹é—´çš„ç«æ°”è€Œé•¿å¤§çš„å­½é¾™ï¼
+å®ƒå…¨èº«æ•£å‘ç€èµ¤çº¢è‰²çš„ç«ç„°\n");
         
         set("str", 48);
         set("cor", 52);
@@ -23,7 +23,7 @@ void create()
         set("mana",2000);
         set("max_sen", 6000);
         set("attitude", "aggressive");
-        set("limbs", ({ "Í·²¿", "ÉíÌå", "Î²°Í" }) );
+        set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å°¾å·´" }) );
         set("verbs", ({ "bite", "claw" }) );
         set("chat_chance_combat", random(80));
         set("chat_msg_combat", ({
@@ -45,7 +45,7 @@ void create()
 int big_blowing()
 {
 remove_call_out("hurting");
-message_vision( HIR "\n\n$N´ÓºÚË®ÀïÉîÉîµØÎüÈëÒ»¿Ú»ğÆø£¬È«Éí×ªÎªÏÊºìµÄ»ğÉ«£¬Õû¸öÁú¸¹ÕÍ´óÁË¼¸±¶£¡£¡\n\n" NOR,
+message_vision( HIR "\n\n$Nä»é»‘æ°´é‡Œæ·±æ·±åœ°å¸å…¥ä¸€å£ç«æ°”ï¼Œå…¨èº«è½¬ä¸ºé²œçº¢çš„ç«è‰²ï¼Œæ•´ä¸ªé¾™è…¹èƒ€å¤§äº†å‡ å€ï¼ï¼\n\n" NOR,
 this_object());
 call_out("hurting",random(10)+2);
 
@@ -58,7 +58,7 @@ int hurting()
         int i;
         int dam;
         object *inv;
-        message_vision( HIR "\n\n$NÍÂ³öÒ»¹É³ã¿É·Ù½ğµÄ»ğÑæ£®£®Õû¸öÌìµØËÆºõ¶¼±»È¼ÉÕ×Å£¡£¡£¡\n\n",this_object());
+        message_vision( HIR "\n\n$Nåå‡ºä¸€è‚¡ç‚½å¯ç„šé‡‘çš„ç«ç„°ï¼ï¼æ•´ä¸ªå¤©åœ°ä¼¼ä¹éƒ½è¢«ç‡ƒçƒ§ç€ï¼ï¼ï¼\n\n",this_object());
         inv = all_inventory(environment(this_object()));
         for(i=sizeof(inv)-1; i>=0; i--)
         if( living(inv[i]))
@@ -85,8 +85,8 @@ void die()
                 if (inv[i]->query("id")=="huozhu" || inv[i]->query("id")=="huo lingzhu") 
                 { 
                    inv[i]->move(me);
-                   message_vision("$NÍÂ³öÒ»¿Å»ğºìµÄÖé×Óµ½$nµÄ»³Àï¡£\n",this_object(),me);
-                   message("channel:rumor",RED+"¡¾Ò¥ÑÔ¡¿Ä³ÈË£º"+me->query("name")+"ÄÃµ½»ğÁéÖéÁË£¡\n"+NOR,users());
+                   message_vision("$Nåå‡ºä¸€é¢—ç«çº¢çš„ç å­åˆ°$nçš„æ€€é‡Œã€‚\n",this_object(),me);
+                   message("channel:rumor",RED+"ã€è°£è¨€ã€‘æŸäººï¼š"+me->query("name")+"æ‹¿åˆ°ç«çµç äº†ï¼\n"+NOR,users());
                 }
             }
         }

@@ -11,7 +11,7 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
 
-        set("title",HIG"霹雳三打"NOR);
+        set("title",HIG"闇归洺涓夋墦"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -34,7 +34,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "dao");
         me->map_skill("dodge", "jindouyun");
         me->map_skill("unarmed", "puti-zhi");
-        create_family("方寸山三星洞", 3, "弟子");
+        create_family("鏂瑰灞变笁鏄熸礊", 3, "寮熷瓙");
         set("chat_chance_combat", 60);
         set("chat_msg_combat", ({
 //        (: perform_action,"stick", "pili" :),

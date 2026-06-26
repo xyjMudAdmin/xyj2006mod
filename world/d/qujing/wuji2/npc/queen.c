@@ -4,10 +4,10 @@ int give_jing();
 
 void create()
 {
-  set_name("Íõºó", ({"wang hou", "hou", "queen"}));
-  set ("long", "ÎÚ¼¦¹úµÄÍõºó£¬ÖÕÈÕ³îÃ¼¿àÁ³£¬ĞÄË¼ÖØÖØ¡£\n");
-  set("title", "ÎÚ¼¦¹ú");
-  set("gender", "Å®ĞÔ");
+  set_name("ç‹å", ({"wang hou", "hou", "queen"}));
+  set ("long", "ä¹Œé¸¡å›½çš„ç‹åï¼Œç»ˆæ—¥æ„çœ‰è‹¦è„¸ï¼Œå¿ƒæ€é‡é‡ã€‚\n");
+  set("title", "ä¹Œé¸¡å›½");
+  set("gender", "å¥³æ€§");
   set("age", 40);
   set("combat_exp", 100000);
   set_skill("blade", 20);
@@ -21,12 +21,12 @@ void create()
   set("force", 100);
   set("force_factor", 4);
 
-  set("inquiry", ([ "wang": "×òÒ¹ÆĞÈøÍĞÃÎ,ÕâÒ»ÒûÒ»×Ä,Òò¹û±¨Ó¦",
-                    "¹úÍõ": "×òÒ¹ÆĞÈøÍĞÃÎ,ÕâÒ»ÒûÒ»×Ä,Òò¹û±¨Ó¦",
-                    "king": "×òÒ¹ÆĞÈøÍĞÃÎ,ÕâÒ»ÒûÒ»×Ä,Òò¹û±¨Ó¦",
-                    "ÆĞÈø": "ÎÒÏòÆĞÈøÇóµÃÊ¥Ë®Ò»Æ¿,¿É¾È±İÏÂ",
-                    "pusa": "ÎÒÏòÆĞÈøÇóµÃÊ¥Ë®Ò»Æ¿,¿É¾È±İÏÂ",
-                    "Ê¥Ë®": (: give_jing :),
+  set("inquiry", ([ "wang": "æ˜¨å¤œè©è¨æ‰˜æ¢¦,è¿™ä¸€é¥®ä¸€å•„,å› æœæŠ¥åº”",
+                    "å›½ç‹": "æ˜¨å¤œè©è¨æ‰˜æ¢¦,è¿™ä¸€é¥®ä¸€å•„,å› æœæŠ¥åº”",
+                    "king": "æ˜¨å¤œè©è¨æ‰˜æ¢¦,è¿™ä¸€é¥®ä¸€å•„,å› æœæŠ¥åº”",
+                    "è©è¨": "æˆ‘å‘è©è¨æ±‚å¾—åœ£æ°´ä¸€ç“¶,å¯æ•‘é™›ä¸‹",
+                    "pusa": "æˆ‘å‘è©è¨æ±‚å¾—åœ£æ°´ä¸€ç“¶,å¯æ•‘é™›ä¸‹",
+                    "åœ£æ°´": (: give_jing :),
                     "shengshui": (: give_jing :),
                  ]) );
 
@@ -43,18 +43,18 @@ int give_jing()
 
   if (who->query("obstacle/qujing")!="ren")
     {
-    message_vision("ÎÒÕâÊ¥Ë®Ö»¸øÈ¡¾­ÈË,¿ÖÅÂ....\n",me);
+    message_vision("æˆ‘è¿™åœ£æ°´åªç»™å–ç»äºº,ææ€•....\n",me);
     return 1; 
     }
  
   if (who->query("obstacle/wuji")=="done"|| me->query("have_gived")==1)
     {
-    message_vision("$NÒÉ»óµÃËµµÀ:ÎÒËÆºõ¸ø¹ıÄãÁË°É?\n",me);
+    message_vision("$Nç–‘æƒ‘å¾—è¯´é“:æˆ‘ä¼¼ä¹ç»™è¿‡ä½ äº†å§?\n",me);
     return 1;
     }
 
   ob = new ("d/qujing/wuji2/obj/jing");
-  message_vision ("\n$N¶Ô$nËµµÀ£º¡°¶÷ÈË£¬»¹ÇëÔçÈÕ¾ÈµÃ±İÏÂ¹éÀ´£¡\n",me,who);    message_vision ("\nËµ×Å$NÈ¡³öÒ»Ï»×Ó£¬ÄÃ³öÒ»Ğ¡Æ¿À´¡£\n",me,who);  
+  message_vision ("\n$Nå¯¹$nè¯´é“ï¼šâ€œæ©äººï¼Œè¿˜è¯·æ—©æ—¥æ•‘å¾—é™›ä¸‹å½’æ¥ï¼\n",me,who);    message_vision ("\nè¯´ç€$Nå–å‡ºä¸€åŒ£å­ï¼Œæ‹¿å‡ºä¸€å°ç“¶æ¥ã€‚\n",me,who);  
   ob->move(me);
   me->command_function("give "+who->query("id")+" jing");
   me->set("have_gived",1);

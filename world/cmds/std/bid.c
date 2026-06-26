@@ -14,18 +14,18 @@ int main(object me, string arg)
 
 	seteuid( geteuid(me) );
 
-	if( me->is_busy() ) return notify_fail("ÄãÏÖÔÚÃ»ÓĞ¿Õ£¡\n");
+	if( me->is_busy() ) return notify_fail("ä½ ç°åœ¨æ²¡æœ‰ç©ºï¼\n");
 	if( !arg )
-		return notify_fail("Ö¸Áî¸ñÊ½£ºbid <ÊıÁ¿>\n");
+		return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šbid <æ•°é‡>\n");
 
 	if( sscanf(arg, "-i %s", arg) ) invisibility_buyer = 1;
 
 	if( !arg )
-		return notify_fail("Ö¸Áî¸ñÊ½£ºbid <ÊıÁ¿>\n");
+		return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šbid <æ•°é‡>\n");
 
 	sscanf(arg,"%d for %d",argg,number);
 
-//ÅÄÂôÊ¦·ÅÖÃµÄÂ·¾¶
+//æ‹å–å¸ˆæ”¾ç½®çš„è·¯å¾„
 	if( !(room=find_object(MARKETPLACE)) )
 		room= clone_object(MARKETPLACE);
 	
@@ -33,17 +33,17 @@ int main(object me, string arg)
 	{
 		obj=new(SELLOR);
 		obj->move(MARKETPLACE);
-		return notify_fail("ÅÄÂôÊ¦ÏÖÔÚ¸ÕÀ´£¬µ«Ã»ÓĞÔÚÅÄÂô¡£\n");
+		return notify_fail("æ‹å–å¸ˆç°åœ¨åˆšæ¥ï¼Œä½†æ²¡æœ‰åœ¨æ‹å–ã€‚\n");
 	}
 
 	else
 	{
 		if( !(obj->query("on_paimai")) ) 
-			return notify_fail("ÏÖÔÚÃ»ÓĞÔÚÅÄÂô¡£\n");
+			return notify_fail("ç°åœ¨æ²¡æœ‰åœ¨æ‹å–ã€‚\n");
 	}
 
 	if( me->query_condition("auction_forbindden") )
-		return notify_fail("ÄãÄ¿Ç°»¹²»ÄÜ²ÎÓëÅÄÂô»î¶¯¡£\n");
+		return notify_fail("ä½ ç›®å‰è¿˜ä¸èƒ½å‚ä¸æ‹å–æ´»åŠ¨ã€‚\n");
 	if( invisibility_buyer)
 		me->set_temp("invisibility_buyer",1);
 	else
@@ -53,24 +53,24 @@ int main(object me, string arg)
 		number = obj->query("number");
 
 	if(number>obj->query("number"))
-		return notify_fail("Ä¿Ç°»¹Ã»ÓĞ¿ªÊ¼Õâ¼şÎïÆ·ÅÄÂô¡£\n");
+		return notify_fail("ç›®å‰è¿˜æ²¡æœ‰å¼€å§‹è¿™ä»¶ç‰©å“æ‹å–ã€‚\n");
 //    if(obj->query("ipaimai/"+sprintf("%d",number))=="paimai shi")
 	if(number<obj->query("number"))
-	   return notify_fail("ÕâÑù¶«Î÷µÄÅÄÂôÒÑ¾­½áÊøÁË¡£\n");
+	   return notify_fail("è¿™æ ·ä¸œè¥¿çš„æ‹å–å·²ç»ç»“æŸäº†ã€‚\n");
 	
 	value = obj->query("vpaimai/"+sprintf("%d",number));
 
 	if( argg <= value*21/20 )
 	{
-		tell_object(me,"Äã³ö¼ÛÌ«µÍ¡£\n");
-		return notify_fail("ÏÖÔÚÊÇ"+chinese_number(value)+"Á½Òø×Ó£¡\n");
+		tell_object(me,"ä½ å‡ºä»·å¤ªä½ã€‚\n");
+		return notify_fail("ç°åœ¨æ˜¯"+chinese_number(value)+"ä¸¤é“¶å­ï¼\n");
 	}
     if(argg < 0 || argg > 1000000)
-		return notify_fail("Äã³öµÄ¼Û¸ñÊÇ·Ç·¨µÄ¡£\n");
+		return notify_fail("ä½ å‡ºçš„ä»·æ ¼æ˜¯éæ³•çš„ã€‚\n");
 	if( argg*105 > me->query("balance") )
-		return notify_fail("ÄãÃ»ÓĞÕâÃ´¶àµÄ´æ¿î£¡\n");
+		return notify_fail("ä½ æ²¡æœ‰è¿™ä¹ˆå¤šçš„å­˜æ¬¾ï¼\n");
 	obj->report_paimai(me,argg,number);
-	tell_object(me,"Äã³ö¼Û"+chinese_number(argg)+"Á½Òø×Ó£¡\n");
+	tell_object(me,"ä½ å‡ºä»·"+chinese_number(argg)+"ä¸¤é“¶å­ï¼\n");
 
 	me->start_busy(2);
 
@@ -81,9 +81,9 @@ int main(object me, string arg)
 int help(object me)
 {
    write( @HELP
-Ö¸Áî¸ñÊ½: bid <ÊıÁ¿> 
+æŒ‡ä»¤æ ¼å¼: bid <æ•°é‡> 
 
-ÕâÒ»Ö¸ÁîÈÃÄã¿ÉÒÔ²ÎÓëÍ¶±ê£¬µ¥Î»Îª Á½Òø×Ó¡£
+è¿™ä¸€æŒ‡ä»¤è®©ä½ å¯ä»¥å‚ä¸æŠ•æ ‡ï¼Œå•ä½ä¸º ä¸¤é“¶å­ã€‚
 HELP
    );
    return 1;

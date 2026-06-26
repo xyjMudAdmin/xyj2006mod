@@ -9,30 +9,30 @@ int cast(object me, object target)
         object soldier;
 
         if( !me->is_fighting() )
-                return notify_fail("Ö»ÓÐÕ½¶·ÖÐ²ÅÄÜ»¯ÈýÇå¡£\n");
-//        if(me->query("family/family_name")!="Îå×¯¹Û")
-//                return notify_fail("Äã²»»áÒ»Æø»¯ÈýÇå£¡\n");
+                return notify_fail("åªæœ‰æˆ˜æ–—ä¸­æ‰èƒ½åŒ–ä¸‰æ¸…ã€‚\n");
+//        if(me->query("family/family_name")!="äº”åº„è§‚")
+//                return notify_fail("ä½ ä¸ä¼šä¸€æ°”åŒ–ä¸‰æ¸…ï¼\n");
                 if(me->query_skill("taiyi", 1) <80)
-                return notify_fail("ÒÔÄãÏÖÔÚÐÞÎª»¹²»ÄÜ»¯ÈýÇå¡£\n");  
+                return notify_fail("ä»¥ä½ çŽ°åœ¨ä¿®ä¸ºè¿˜ä¸èƒ½åŒ–ä¸‰æ¸…ã€‚\n");  
         invocation_time=60+(300-(int)me->query_skill("spells"));
         if(invocation_time<60) invocation_time=60;
         if((time()-me->query("last_invocation"))<invocation_time+60)
-            return notify_fail("Äã¸Õ»¯¹ýÈýÇå£¬ÐÄÁ¦²»×ã£¡\n");
+            return notify_fail("ä½ åˆšåŒ–è¿‡ä¸‰æ¸…ï¼Œå¿ƒåŠ›ä¸è¶³ï¼\n");
 //                if((int)me->query("daoxing") > 3456000) 
-//            return notify_fail("Äã»¹Ã»ÓÐÌø³öÈý½ì,ÔõÄÜ»¯ÈýÇå£¡\n");
+//            return notify_fail("ä½ è¿˜æ²¡æœ‰è·³å‡ºä¸‰å±Š,æ€Žèƒ½åŒ–ä¸‰æ¸…ï¼\n");
         if( (int)me->query("mana") < 1000 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ï¼\n");
 
         if( (int)me->query("sen") < 500 )
-                return notify_fail("ÄãµÄ¾«ÉñÎÞ·¨¼¯ÖÐ£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žæ— æ³•é›†ä¸­ï¼\n");
 
-        message_vision(HIG"$NÌø³öÈ¦×ÓÀ´£¬°Ñ·¢¹ÚÒ»ÍÆ£¬Ö»¼û¶¥ÉÏÈýµÀÆø³ö£¬»¯ÎªÈýÇå¡£\n"NOR, me);
+        message_vision(HIG"$Nè·³å‡ºåœˆå­æ¥ï¼ŒæŠŠå‘å† ä¸€æŽ¨ï¼Œåªè§é¡¶ä¸Šä¸‰é“æ°”å‡ºï¼ŒåŒ–ä¸ºä¸‰æ¸…ã€‚\n"NOR, me);
 
         me->add("mana", -900);
         me->receive_damage("sen", 400);
 
         if( random(me->query("max_mana")) < 500 ) {
-                message("vision", "µ«ÊÇÊ²Ã´Ò²Ã»ÓÐ·¢Éú¡£\n",
+                message("vision", "ä½†æ˜¯ä»€ä¹ˆä¹Ÿæ²¡æœ‰å‘ç”Ÿã€‚\n",
 environment(me));
                 return 1;
         }

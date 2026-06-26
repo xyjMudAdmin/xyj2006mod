@@ -3,19 +3,19 @@
 int main(object me, string arg)
 {
    if( !wizardp(me) )
-     return notify_fail("Ä¿Ç°Ôİ²»¿ª·ÅÍæ¼Ò xuanbu¡£\n");
-   if (!arg) return notify_fail("ÄãÏëÒªĞû²¼Ê²Ã´?\n");
-   shout( BLINK HIW"¡¾Î×Ê¦¹«¸æ¡¿£º" +NOR HIY+ arg + "\n"NOR);
-    write("ÄãĞû²¼£º" + BLINK HIW"¡¾Î×Ê¦¹«¸æ¡¿£º" +NOR HIY+ arg + "\n"NOR);
+     return notify_fail("ç›®å‰æš‚ä¸å¼€æ”¾ç©å®¶ xuanbuã€‚\n");
+   if (!arg) return notify_fail("ä½ æƒ³è¦å®£å¸ƒä»€ä¹ˆ?\n");
+   shout( BLINK HIW"ã€å·«å¸ˆå…¬å‘Šã€‘ï¼š" +NOR HIY+ arg + "\n"NOR);
+    write("ä½ å®£å¸ƒï¼š" + BLINK HIW"ã€å·«å¸ˆå…¬å‘Šã€‘ï¼š" +NOR HIY+ arg + "\n"NOR);
    return 1;
 }
 int help(object me)
 {
   write(@HELP
-Ö¸Áî¸ñÊ½ : xuanbu <Ñ¶Ï¢>
+æŒ‡ä»¤æ ¼å¼ : xuanbu <è®¯æ¯>
  
-Õâ¸öÖ¸ÁîÈÃÄã½« <Ñ¶Ï¢> ´«ËÍ³öÈ¥, ËùÓĞÕıÔÚÓÎÏ·ÖĞµÄÈË¶¼
-»áÌı¼ûÄãµÄ»°£¬ºÍshoutÎ¨Ò»²»Í¬µÄ¾ÍÊÇplayer²»ÖªµÀÄãÊÇË­¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ å°† <è®¯æ¯> ä¼ é€å‡ºå», æ‰€æœ‰æ­£åœ¨æ¸¸æˆä¸­çš„äººéƒ½
+ä¼šå¬è§ä½ çš„è¯ï¼Œå’Œshoutå”¯ä¸€ä¸åŒçš„å°±æ˜¯playerä¸çŸ¥é“ä½ æ˜¯è°ã€‚
  
 see also : tune
 HELP

@@ -6,10 +6,10 @@ inherit NPC;
 
 void create()
 {
-  set_name("¹úÍõ", ({"guo wang", "wang", "king"}));
-  set("long", "Í·´÷Ò»¶¥³åÌì¹Ú£¬ÑüÊøÒ»Ìõ±ÌÓñ´ø£¬Éí´©Ò»Áì·ÉÁúÎè·ïô÷»ÆÅÛ¡£\n");
-  set("title", "ÎÚ¼¦¹ú");
-  set("gender", "ÄĞĞÔ");
+  set_name("å›½ç‹", ({"guo wang", "wang", "king"}));
+  set("long", "å¤´æˆ´ä¸€é¡¶å†²å¤©å† ï¼Œè…°æŸä¸€æ¡ç¢§ç‰å¸¦ï¼Œèº«ç©¿ä¸€é¢†é£é¾™èˆå‡¤èµ­é»„è¢ã€‚\n");
+  set("title", "ä¹Œé¸¡å›½");
+  set("gender", "ç”·æ€§");
   set("age", 46);
   set("per", 30);
   set("attitude", "peaceful");
@@ -64,9 +64,9 @@ void autokill (object me)
   if (king2 == me)
     king2 = king1;
 
-  message_vision ("$N¶Ô$n´óºÈÒ»Éù£º¡°Ñı¹ÖÄ§Í·£¬¾¹¸ÒÆÛÊÀµÁÃû±ä×öëŞµÄÄ£Ñù£¡¡±\n",
+  message_vision ("$Nå¯¹$nå¤§å–ä¸€å£°ï¼šâ€œå¦–æ€ªé­”å¤´ï¼Œç«Ÿæ•¢æ¬ºä¸–ç›—åå˜åšæœ•çš„æ¨¡æ ·ï¼â€\n",
                   me,king2);
-  message_vision ("$NÓë$nÁ¢¿ÌËº´òÁËÆğÀ´£¡\n",me,king2);
+  message_vision ("$Nä¸$nç«‹åˆ»æ’•æ‰“äº†èµ·æ¥ï¼\n",me,king2);
   me->kill_ob(king2);
   king2->kill_ob(me);
 }
@@ -78,9 +78,9 @@ void init ()
 
 
 void to_observe(object ob)
-  {	//ÔÚÕâÀïÓĞÒ»¸öÎÊÌâ¾ÍÊÇÈç¹ûÊÇ±ğµÄÍæ¼ÒobserveÒ²ËãÍ¨¹ı,×îºÃµÄ°ì·¨ÊÇÔÚ
-        //observeÃüÁîÖĞ×öĞŞ¸Ä.ÕâÑù¾Í¿ÉÒÔÖ±½Ó½ĞÑı¹ÖÏÖ³öÔ­ĞÎÍ¬Ê±»¹¿ÉÒÔÖªµÀÄÄ¸ö
-	//Íæ¼ÒobserveµÄ
+  {	//åœ¨è¿™é‡Œæœ‰ä¸€ä¸ªé—®é¢˜å°±æ˜¯å¦‚æœæ˜¯åˆ«çš„ç©å®¶observeä¹Ÿç®—é€šè¿‡,æœ€å¥½çš„åŠæ³•æ˜¯åœ¨
+        //observeå‘½ä»¤ä¸­åšä¿®æ”¹.è¿™æ ·å°±å¯ä»¥ç›´æ¥å«å¦–æ€ªç°å‡ºåŸå½¢åŒæ—¶è¿˜å¯ä»¥çŸ¥é“å“ªä¸ª
+	//ç©å®¶observeçš„
 
   object me=this_object();
 
@@ -112,12 +112,12 @@ void die ()
   string qujingren="qujing ren";
 
   if (me->query("first_die")==0)
-   {  //µÚÒ»´ÎËÀµÄ»°,½«»á±ä³ÉºÍÈ¡¾­ÈËÒ»Ñù,ÕâÑù¾ÍĞèÒªÍæ¼Òobserve
+   {  //ç¬¬ä¸€æ¬¡æ­»çš„è¯,å°†ä¼šå˜æˆå’Œå–ç»äººä¸€æ ·,è¿™æ ·å°±éœ€è¦ç©å®¶observe
    ob=present(qujingren,where);
    if( !ob ) ob = find_living((string)qujingren);
    if( !ob ) ob = LOGIN_D->find_body(qujingren);   
  
-   if (!ob) return ; //Èç¹ûÕÒ²»µ½È¡¾­ÈË¾ÍÎŞ·¨¼ÌĞø,±¾¹ØÒ»Ö±¹ı²»ÁË.
+   if (!ob) return ; //å¦‚æœæ‰¾ä¸åˆ°å–ç»äººå°±æ— æ³•ç»§ç»­,æœ¬å…³ä¸€ç›´è¿‡ä¸äº†.
    where= environment(ob);
   
    me->move(where);
@@ -128,7 +128,7 @@ void die ()
    me->set("sen",2000);
    me->set("mana",2000);
    me->set("first_die",1);
-   me->set("no_kill",1);  	//µ±Ñı¹Ö±ä³ÉÈ¡¾­ÈË,²»ÄÜÉ±½öÄÜobserve
+   me->set("no_kill",1);  	//å½“å¦–æ€ªå˜æˆå–ç»äºº,ä¸èƒ½æ€ä»…èƒ½observe
    me->set("no_magic",1);
    remove_call_out("to_observe");
    call_out("to_observe", 1, this_player());
@@ -136,9 +136,9 @@ void die ()
    return ;
    }
 
-  message_vision ("$N·¢³öÒ»Éù³¤³¤µÄ°§Ãù£¬ÔÚ³¾ÍÁÀïÏÖÁËÇàÃ«Ê¨×ÓµÄÔ­Éí£¡\n",me);
-  message_vision ("\nÇàÃ«Ê¨×ÓµÉ×ÅÁğÁ§ÕµºìÑÛ£¬´­×Å´ÖÆø¡£\n",me);
-  me->set_name("ÇàÃ«Ê¨×Ó", ({"blue lion", "lion"}));
+  message_vision ("$Nå‘å‡ºä¸€å£°é•¿é•¿çš„å“€é¸£ï¼Œåœ¨å°˜åœŸé‡Œç°äº†é’æ¯›ç‹®å­çš„åŸèº«ï¼\n",me);
+  message_vision ("\né’æ¯›ç‹®å­çªç€ç‰ç’ƒç›çº¢çœ¼ï¼Œå–˜ç€ç²—æ°”ã€‚\n",me);
+  me->set_name("é’æ¯›ç‹®å­", ({"blue lion", "lion"}));
   me->delete("title");
   me->delete("long");
   if (longpao)
@@ -161,8 +161,8 @@ void die ()
 
 void destruct_me (object me)
 {
-  message_vision ("Ò»µÀ½ğ¹âÕÕ×¡$N£¬½«$Nà§µØÒ»ÉùÊÕÈ¥¡£\n",me);
-  message_vision ("ÌìÉÏÔ¶Ô¶´«À´ÎÄÊâÆĞÈøµÄĞ¦Éù¡£\n",me);
+  message_vision ("ä¸€é“é‡‘å…‰ç…§ä½$Nï¼Œå°†$Nå”°åœ°ä¸€å£°æ”¶å»ã€‚\n",me);
+  message_vision ("å¤©ä¸Šè¿œè¿œä¼ æ¥æ–‡æ®Šè©è¨çš„ç¬‘å£°ã€‚\n",me);
  
   destruct (me);   
 }

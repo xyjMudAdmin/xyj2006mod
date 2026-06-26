@@ -1,16 +1,16 @@
 
-//  ÑıÉñÖ®Õù  £±¡££°
+//  å¦–ç¥ä¹‹äº‰  ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.04.09
-//  /d/sky/npc/leigong.c À×¹«
+//  /d/sky/npc/leigong.c é›·å…¬
 
 inherit NPC;
 #include <ansi.h>
 
 void create()
 {
-       set_name("À×¹«", ({"lei gong", "lei", "gong"}));
-       set("long", "Ò»¸ö¶ú¶äºÜ³¤µÄ¹ÖÈË£¬ÊÖÖĞ³ÖÒ»¶ÔÌúóÀ¡£\n");
-       set("gender", "ÄĞĞÔ");
+       set_name("é›·å…¬", ({"lei gong", "lei", "gong"}));
+       set("long", "ä¸€ä¸ªè€³æœµå¾ˆé•¿çš„æ€ªäººï¼Œæ‰‹ä¸­æŒä¸€å¯¹é“ç½„ã€‚\n");
+       set("gender", "ç”·æ€§");
        set("age", 70);
        set("attitude", "friendly");
        set("per", 30);
@@ -48,11 +48,11 @@ void create()
         set("chat_chance_combat", 40);
         set("chat_msg_combat", ({
                 (: cast_spell, "thunder" :),
-                "À×¹«Å­µÀ£ºÓÖÊÇÀ´ÇÀÎÒµÄÀ×ÁéÖéµÄ¡£\n"
+                "é›·å…¬æ€’é“ï¼šåˆæ˜¯æ¥æŠ¢æˆ‘çš„é›·çµç çš„ã€‚\n"
         }) );
 
         set("inquiry", ([
-           "À×ÁéÖé" : "´ËÄËÎÒµÄ±¦±´£®",
+           "é›·çµç " : "æ­¤ä¹ƒæˆ‘çš„å®è´ï¼",
 ]) );
 
 setup();
@@ -83,10 +83,10 @@ void die()
         object zhu ;
         if ("/d/obj/baowu/leizhu"->in_mud())
         {
-            message_vision(HIM"$N´óºÈÒ»Éù£ºÎÒÈ¥Ò²¡£\n"NOR,this_object());
+            message_vision(HIM"$Nå¤§å–ä¸€å£°ï¼šæˆ‘å»ä¹Ÿã€‚\n"NOR,this_object());
          }else{
-            message_vision(HIM"Ö»¼û$N´óº°Ò»Éù£¬±¦±´Ôİ½èÄãÍæÁ½Ìì¡£\n"NOR,this_object());
-            message_vision(HIM"$N´óºÈÒ»Éù£ºÎÒÈ¥Ò²¡£\n"NOR,this_object());
+            message_vision(HIM"åªè§$Nå¤§å–Šä¸€å£°ï¼Œå®è´æš‚å€Ÿä½ ç©ä¸¤å¤©ã€‚\n"NOR,this_object());
+            message_vision(HIM"$Nå¤§å–ä¸€å£°ï¼šæˆ‘å»ä¹Ÿã€‚\n"NOR,this_object());
             zhu = new("/d/obj/baowu/leizhu");       
             zhu->move(ob);
          }

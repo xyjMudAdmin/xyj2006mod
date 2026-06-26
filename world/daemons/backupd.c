@@ -13,10 +13,10 @@ private int state;
 #define ADM_CMD_CP      "/cmds/adm/adcp"
 private int *tlist = ({ 0, 450, 459, 500 });
 private  int *hlist = ({ 45, 1, 1, 1 });
-// Í¨ÖªÒ»´Î×¼±¸µÄÊ±¼ä£ºÁè³¿4:50·Ö
-// Í¨ÖªÔÙ´Î×¼±¸µÄÊ±¼ä£ºÁè³¿4:59·Ö
-// ¿ªÊ¼½øĞĞ±¸·İµÄÊ±¼ä£ºÁè³¿5:00·Ö
-// Áè³¿ÎåµãÒÔºóµ½µÚ¶şÌìÁè³¿4:50·ÖÖ®Ç°ÊôÓÚĞİÃß×´Ì¬
+// é€šçŸ¥ä¸€æ¬¡å‡†å¤‡çš„æ—¶é—´ï¼šå‡Œæ™¨4:50åˆ†
+// é€šçŸ¥å†æ¬¡å‡†å¤‡çš„æ—¶é—´ï¼šå‡Œæ™¨4:59åˆ†
+// å¼€å§‹è¿›è¡Œå¤‡ä»½çš„æ—¶é—´ï¼šå‡Œæ™¨5:00åˆ†
+// å‡Œæ™¨äº”ç‚¹ä»¥ååˆ°ç¬¬äºŒå¤©å‡Œæ™¨4:50åˆ†ä¹‹å‰å±äºä¼‘çœ çŠ¶æ€
 
 void backup_data();
 private void change_state(int new_state);
@@ -39,9 +39,9 @@ void create()
 
         seteuid(ROOT_UID);
 
-        set("channel_id", "±¸·İ¾«Áé");
+        set("channel_id", "å¤‡ä»½ç²¾çµ");
 
-        sys_info("±¸·İÏµÍ³ÒÑ¾­Æô¶¯¡£");
+        sys_info("å¤‡ä»½ç³»ç»Ÿå·²ç»å¯åŠ¨ã€‚");
 
         state = SLEEPING;
 
@@ -171,9 +171,9 @@ private void change_state(int new_state)
 
                 {
 
-/*                        message_vision(sprintf("ÏÖÔÚÊÇ %d µã %d ·Ö£¬ÏµÍ³½«ÔÚ %d µã %d ·Ö"
+/*                        message_vision(sprintf("ç°åœ¨æ˜¯ %d ç‚¹ %d åˆ†ï¼Œç³»ç»Ÿå°†åœ¨ %d ç‚¹ %d åˆ†"
 
-                                       "×Ô¶¯±¸·İËùÓĞÍæ¼ÒµÄÊı¾İ£¬ÆÚ¼äÓÎÏ·»áÓĞÍ£ÖÍ¡£",
+                                       "è‡ªåŠ¨å¤‡ä»½æ‰€æœ‰ç©å®¶çš„æ•°æ®ï¼ŒæœŸé—´æ¸¸æˆä¼šæœ‰åœæ»ã€‚",
 
                                        lt[LT_HOUR], lt[LT_MIN],
 
@@ -183,15 +183,15 @@ private void change_state(int new_state)
 
 */
 
-        set("channel_id", "ÏµÍ³¾«Áé");
+        set("channel_id", "ç³»ç»Ÿç²¾çµ");
 
 
 
         CHANNEL_D->do_channel( this_object(), "chat",
 
-                                sprintf(HIW"ÏÖÔÚÊÇ %d µã %d ·Ö£¬ÏµÍ³½«ÔÚ %d µã %d ·Ö"
+                                sprintf(HIW"ç°åœ¨æ˜¯ %d ç‚¹ %d åˆ†ï¼Œç³»ç»Ÿå°†åœ¨ %d ç‚¹ %d åˆ†"
 
-                                       "×Ô¶¯±¸·İËùÓĞÍæ¼ÒµÄÊı¾İ£¬ÆÚ¼äÓÎÏ·»áÓĞÍ£ÖÍ¡£"NOR,
+                                       "è‡ªåŠ¨å¤‡ä»½æ‰€æœ‰ç©å®¶çš„æ•°æ®ï¼ŒæœŸé—´æ¸¸æˆä¼šæœ‰åœæ»ã€‚"NOR,
 
 
                                        lt[LT_HOUR], lt[LT_MIN],
@@ -212,9 +212,9 @@ private void change_state(int new_state)
 
 /*                
 
-                message_vision(sprintf(HIY "ÏÖÔÚÊÇ %d µã %d ·Ö£¬ÏµÍ³¿ªÊ¼"
+                message_vision(sprintf(HIY "ç°åœ¨æ˜¯ %d ç‚¹ %d åˆ†ï¼Œç³»ç»Ÿå¼€å§‹"
 
-                                       "×Ô¶¯±¸·İËùÓĞÍæ¼ÒÊı¾İ£¬ÇëÉÔºò..." NOR,
+                                       "è‡ªåŠ¨å¤‡ä»½æ‰€æœ‰ç©å®¶æ•°æ®ï¼Œè¯·ç¨å€™..." NOR,
 
                                        lt[LT_HOUR], lt[LT_MIN]));
 
@@ -224,15 +224,15 @@ private void change_state(int new_state)
 
         CHANNEL_D->do_channel( this_object(), "chat",
 
-                                sprintf(HIW "ÏÖÔÚÊÇ %d µã %d ·Ö£¬ÏµÍ³¿ªÊ¼"
+                                sprintf(HIW "ç°åœ¨æ˜¯ %d ç‚¹ %d åˆ†ï¼Œç³»ç»Ÿå¼€å§‹"
 
-                                       "×Ô¶¯±¸·İËùÓĞÍæ¼ÒÊı¾İ£¬ÇëÉÔºò..." NOR,
+                                       "è‡ªåŠ¨å¤‡ä»½æ‰€æœ‰ç©å®¶æ•°æ®ï¼Œè¯·ç¨å€™..." NOR,
 
                                        lt[LT_HOUR], lt[LT_MIN]));                backup_data();
 
 
 
-/*                message_vision(sprintf(HIC "ÏµÍ³ÒÑ¾­´¦ÀíÍê±¸·İ¹¤×÷¡£" NOR,
+/*                message_vision(sprintf(HIC "ç³»ç»Ÿå·²ç»å¤„ç†å®Œå¤‡ä»½å·¥ä½œã€‚" NOR,
 
                                        lt[LT_HOUR], lt[LT_MIN]));
 
@@ -242,7 +242,7 @@ private void change_state(int new_state)
 
         CHANNEL_D->do_channel( this_object(), "chat",
 
-                                sprintf(HIW "ÏµÍ³ÒÑ¾­´¦ÀíÍê±¸·İ¹¤×÷¡£" NOR,
+                                sprintf(HIW "ç³»ç»Ÿå·²ç»å¤„ç†å®Œå¤‡ä»½å·¥ä½œã€‚" NOR,
 
                                        lt[LT_HOUR], lt[LT_MIN]));
 
@@ -316,7 +316,7 @@ void backup_data()
 
 
 
-        sys_info(sprintf("±¸·İ¹¤×÷¿ªÊ¼¡£", bkdir));
+        sys_info(sprintf("å¤‡ä»½å·¥ä½œå¼€å§‹ã€‚", bkdir));
 
         lt = localtime(time());
 
@@ -334,7 +334,7 @@ void backup_data()
 
         {
 
-                sys_info(sprintf("±¸·İÊ§°Ü£ºÎŞ·¨É¾³ı(%s)¡£", bkdir));
+                sys_info(sprintf("å¤‡ä»½å¤±è´¥ï¼šæ— æ³•åˆ é™¤(%s)ã€‚", bkdir));
 
                 return;
 
@@ -348,7 +348,7 @@ void backup_data()
 
         if (count)
 
-                sys_info(sprintf("×Ü¹²ÓĞ%d¸öÎÄ¼ş±»±£´æµ½(%s)ÖĞ¡£", count, bkdir));
+                sys_info(sprintf("æ€»å…±æœ‰%dä¸ªæ–‡ä»¶è¢«ä¿å­˜åˆ°(%s)ä¸­ã€‚", count, bkdir));
 
 
 
@@ -392,13 +392,13 @@ void backup_data()
 
                 ADM_CMD_RM->rm_dir(BACKUP_DIR + file[i][0]);
 
-                sys_info(sprintf("±¸·İ(%s)ÒÑ¾­±»×Ô¶¯É¾³ı¡£", file[i][0]));
+                sys_info(sprintf("å¤‡ä»½(%s)å·²ç»è¢«è‡ªåŠ¨åˆ é™¤ã€‚", file[i][0]));
 
         }
 
 
 
-        sys_info(sprintf("±¸·İ¹¤×÷Íê±Ï¡£", bkdir));
+        sys_info(sprintf("å¤‡ä»½å·¥ä½œå®Œæ¯•ã€‚", bkdir));
 
 }
 

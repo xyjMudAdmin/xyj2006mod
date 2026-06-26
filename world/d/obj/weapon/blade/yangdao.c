@@ -7,18 +7,18 @@ inherit F_UNIQUE;
 
 void create()
 {
-set_name(HIG"Ñìµ¶"NOR, ({"yang dao", "yangdao",  "dao", "blade", }) );
+set_name(HIG"é¸¯åˆ€"NOR, ({"yang dao", "yangdao",  "dao", "blade", }) );
 	set_weight(1000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "±ú");
+		set("unit", "æŸ„");
 		set("value", 0);
 		set("is_monitored", 1);
 		set("no_sell", 1);
 set("replace_file", "/d/obj/weapon/blade/jindao");
 set("material", "steel");
-set("long", "ÕâÊÇÒ»±ú×ö¹¤¾«Ï¸µÄµ¥µ¶£¬ÉÏÃæĞ´×ÅÁ½¸öĞ¡×­[ÕßµĞ]¡£\n");
+set("long", "è¿™æ˜¯ä¸€æŸ„åšå·¥ç²¾ç»†çš„å•åˆ€ï¼Œä¸Šé¢å†™ç€ä¸¤ä¸ªå°ç¯†[è€…æ•Œ]ã€‚\n");
 	}
 init_blade(75);
 	setup();

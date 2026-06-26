@@ -3,20 +3,20 @@
 inherit NPC;
 
 string *prefixs = ({
-  "ºÚÁ³",
-  "ÇàÃæ",
-  "°×Ã¼",
-  "»ÆÑÀ",
-  "×ÏĞë",
-  "À¶¶ú",
+  "é»‘è„¸",
+  "é’é¢",
+  "ç™½çœ‰",
+  "é»„ç‰™",
+  "ç´«é¡»",
+  "è“è€³",
 });
 
 
 void create()
 {
-  set_name(prefixs[random(sizeof(prefixs))]+"½©Ê¬", ({"jiang shi", "shi"}));
-  set("title", "½©Ê¬");
-  set("gender", "ÄĞĞÔ");
+  set_name(prefixs[random(sizeof(prefixs))]+"åƒµå°¸", ({"jiang shi", "shi"}));
+  set("title", "åƒµå°¸");
+  set("gender", "ç”·æ€§");
   set("age", 100);
   set("attitude", "aggressive");
   set("combat_exp", 2000000);
@@ -53,7 +53,7 @@ void unconcious()
 
 void die()
 {
-  message_vision ("\n$N»ëÉíÒ»ÈíÌ±ÔÚµØÉÏ£¬É¢ÂäÔÚµØÉÏ»¯×öÒ»Ì¯»ÆË®¡£\n",
+  message_vision ("\n$Næµ‘èº«ä¸€è½¯ç˜«åœ¨åœ°ä¸Šï¼Œæ•£è½åœ¨åœ°ä¸ŠåŒ–åšä¸€æ‘Šé»„æ°´ã€‚\n",
                   this_object());
     destruct(this_object());
 }

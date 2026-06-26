@@ -1,19 +1,19 @@
 //Cracked by Roath
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("Ë÷ÃüÉş", ({"suoming sheng", "sheng"}));
+        set_name("ç´¢å‘½ç»³", ({"suoming sheng", "sheng"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Õâ¸öÉş×ÓÏòÄãÍ·ÉÏÒ»Ì×£¬Äã¿É¾Í¡£¡£¡£¡£\n");
-                set("unit", "¸ö");
-               set("owner_name","Ë÷Ãü¹í");
+                set("long", "è¿™ä¸ªç»³å­å‘ä½ å¤´ä¸Šä¸€å¥—ï¼Œä½ å¯å°±ã€‚ã€‚ã€‚ã€‚\n");
+                set("unit", "ä¸ª");
+               set("owner_name","ç´¢å‘½é¬¼");
                set("owner_id","suoming gui");
         }
 }

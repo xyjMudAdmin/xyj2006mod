@@ -16,11 +16,11 @@ private string *wiz_levels = ({
 });
 
 
-private mapping trusted_read = ([/*¿ÉÒÔ¶Á*/
+private mapping trusted_read = ([/*å¯ä»¥è¯»*/
      "/":        ({ "(arch)","(admin)","(immortal)","(apprentice)","(wizard)",}),
      "p":        ({ "(player)",}),
 ]);
-private mapping trusted_write = ([/*¿ÉÒÔĞ´*/
+private mapping trusted_write = ([/*å¯ä»¥å†™*/
       "/":            ({ "(admin)","(arch)",}),
      "cmds/std":      ({ "(arch)" }),
      "cmds/usr":      ({ "(arch)" }),
@@ -28,7 +28,7 @@ private mapping trusted_write = ([/*¿ÉÒÔĞ´*/
      "doc":           ({ "(arch)","(wizard)",}),
 ]);
 
-private mapping exclude_write = ([/*²»ÄÜĞ´*/
+private mapping exclude_write = ([/*ä¸èƒ½å†™*/
     "adm":      ({ "(wizard)","(apprentice)","(immortal)", }),
     "include":  ({ "(wizard)","(apprentice)","(immortal)", }),
     "data":     ({ "(wizard)","(apprentice)","(immortal)",}),
@@ -43,7 +43,7 @@ private mapping exclude_write = ([/*²»ÄÜĞ´*/
     "p":        ({ "(wizard)","(apprentice)","(immortal)",}),
 ]);
 
-private mapping exclude_read = ([/*²»ÄÜ¶Á*/
+private mapping exclude_read = ([/*ä¸èƒ½è¯»*/
     "adm":      ({ "(wizard)","(apprentice)","(immortal)",}),
     "data":     ({ "(wizard)","(apprentice)","(immortal)",}),
     "cmds": ({ "(wizard)","(apprentice)","(immortal)",}),

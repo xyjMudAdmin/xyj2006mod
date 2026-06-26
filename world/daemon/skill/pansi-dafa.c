@@ -7,10 +7,10 @@ int valid_enable(string usage) { return usage=="spells"; }
 int valid_learn(object me)
 {
         if( (int)me->query_skill("spells") <= (int)me->query_skill("pansi-dafa") )
-		return notify_fail("你的法术修为还不够高深，无法学习盘丝大法。\n");
+		return notify_fail("浣犵殑娉曟湳淇负杩樹笉澶熼珮娣憋紝鏃犳硶瀛︿範鐩樹笣澶ф硶銆俓n");
 //        if( (int)me->query("bellicosity") < 10 )
 
-//                return notify_fail("一点杀气都没有，怎么修炼盘丝大法。\n")
+//                return notify_fail("涓�鐐规潃姘旈兘娌℃湁锛屾�庝箞淇偧鐩樹笣澶ф硶銆俓n")
 	return 1;
 }
 

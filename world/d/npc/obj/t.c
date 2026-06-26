@@ -7,21 +7,21 @@ inherit BLADE;
 
 void create()
 {
-	set_name(HIB"Ñıµ¶"NOR, ({"yao dao", "dao","blade"}) );
+	set_name(HIB"å¦–åˆ€"NOR, ({"yao dao", "dao","blade"}) );
 	set_weight(4000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "±ú");
+		set("unit", "æŸ„");
 		set("value", 0);
               set("no_put",1);
               set("no_sell",1);
               set("no_zm",1);
 
 		set("material", "iron");
-		set("long", HIY"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÑıµ¶£\n"NOR);
-		set("wield_msg", "$N³é³öÒ»°ÑÑıÆø³åÌìµÄ$nÎÕÔÚÊÖÖĞ¡£\n");
-		set("unequip_msg", "$N½«ÊÖÖĞµÄ$n²åÈëÑü¼äµÄµ¶ÇÊ¡£\n");
+		set("long", HIY"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šå¦–åˆ€î–¢n"NOR);
+		set("wield_msg", "$NæŠ½å‡ºä¸€æŠŠå¦–æ°”å†²å¤©çš„$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+		set("unequip_msg", "$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°é—´çš„åˆ€é˜ã€‚\n");
 	}
 	init_blade(150+random(100));
 	setup();

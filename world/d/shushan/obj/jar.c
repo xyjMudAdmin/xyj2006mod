@@ -1,17 +1,17 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit ITEM;
 void init();
 void create()
 {
-        set_name(HIM"Ææ¹ÖµÄÆ¿×Ó"NOR, ({"jar"}));
+        set_name(HIM"å¥‡æ€ªçš„ç“¶å­"NOR, ({"jar"}));
         set_weight(10000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ö");
-                set("long", "Ò»¸öÆæ¹ÖµÄÊé£¬ºÃÏóÀïÃæÀ§×¡ÁËÊ²Ã´£¬Äã¿ÉÒÔÊÔÊÔ´òÆÆ(dapo)Ëü¡£\n");
+                set("unit", "ä¸ª");
+                set("long", "ä¸€ä¸ªå¥‡æ€ªçš„ä¹¦ï¼Œå¥½è±¡é‡Œé¢å›°ä½äº†ä»€ä¹ˆï¼Œä½ å¯ä»¥è¯•è¯•æ‰“ç ´(dapo)å®ƒã€‚\n");
                 set("value", 1);
                 set("material", "paper");
         }
@@ -35,9 +35,9 @@ int do_dapo(string arg)
   if (arg!="jar")   return 0;
   ob = new("/d/shushan/npc/guiwang");
         ob->move(environment(me));
-        message_vision(CYN"$N´òÆÆÆ¿×Ó£¬ºöÈ»·¢ÏÖÃæÇ°³öÏÖÁËÒ»¸öÑı¾«¡£\n",me);  
-        write("Ñı¾«µÀ£º¡°ÊÇÄã¾ÈÁËÎÒ£¬ÎÒ¾ÍÊÇ¹íÍõ£¬ÎªÁË±¨´ğÄã...¡±\n");
-        write("¹íÍõµÀ£º¡°ÎÒ...¾Í...³Ô...ÁË...Äã£¡£¡¡±\n"NOR);
+        message_vision(CYN"$Næ‰“ç ´ç“¶å­ï¼Œå¿½ç„¶å‘ç°é¢å‰å‡ºç°äº†ä¸€ä¸ªå¦–ç²¾ã€‚\n",me);  
+        write("å¦–ç²¾é“ï¼šâ€œæ˜¯ä½ æ•‘äº†æˆ‘ï¼Œæˆ‘å°±æ˜¯é¬¼ç‹ï¼Œä¸ºäº†æŠ¥ç­”ä½ ...â€\n");
+        write("é¬¼ç‹é“ï¼šâ€œæˆ‘...å°±...åƒ...äº†...ä½ ï¼ï¼â€\n"NOR);
         destruct(this_object());
         return 1;
 }

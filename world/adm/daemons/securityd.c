@@ -16,10 +16,10 @@ private string *wiz_levels = ({
 });
 
 
-private mapping trusted_read = ([/*¿ÉÒÔ¶Á*/
+private mapping trusted_read = ([/*å¯ä»¥è¯»*/
     "/":        ({ "(arch)","(admin)","(immortal)","(apprentice)","(wizard)",})
 ]);
-private mapping trusted_write = ([/*¿ÉÒÔĞ´*/
+private mapping trusted_write = ([/*å¯ä»¥å†™*/
      "/":   ({ "(admin)","(arch)"}),
      "d":   ({ "(wizard)" }),
 //     "cmds/std":    ({ "(wizard)" }),
@@ -28,7 +28,7 @@ private mapping trusted_write = ([/*¿ÉÒÔĞ´*/
      "doc":      ({ "(arch)","(wizard)",}),
 ]);
 
-private mapping exclude_write = ([/*²»ÄÜĞ´*/
+private mapping exclude_write = ([/*ä¸èƒ½å†™*/
    "adm":     ({"(arch)","(wizard)","(apprentice)","(immortal)", }),
    "include":   ({ "(arch)","(wizard)","(apprentice)","(immortal)", }),
    "data":     ({ "(wizard)","(apprentice)","(immortal)",}),
@@ -40,7 +40,7 @@ private mapping exclude_write = ([/*²»ÄÜĞ´*/
    "u":       ({"(arch)","(wizard)","(apprentice)","(immortal)",}),
 ]);
 
-private mapping exclude_read = ([/*²»ÄÜ¶Á*/
+private mapping exclude_read = ([/*ä¸èƒ½è¯»*/
     "adm":      ({  "(wizard)","(apprentice)","(immortal)",}),
     "data":     ({  "(wizard)","(apprentice)","(immortal)",}),
     "feature":  ({  "(immortal)",}),
@@ -312,8 +312,8 @@ int valid_seteuid( object ob, string uid )
    if( sscanf(file_name(ob), "/adm/%*s") ) return 1;
    if( wiz_status[uid] != "(admin)" && wiz_status[getuid(ob)] == "(admin)" )
    return 1;
-//      if ( ob->query("name")=="ĞÒ¸£µÄÇàÄñ") return 1;
-//        Õâ¸öºóÃÅÊ²Ã´Ê±ºò³öÏÖµÄ£¿hmm . by canoe 2002.03.05
+//      if ( ob->query("name")=="å¹¸ç¦çš„é’é¸Ÿ") return 1;
+//        è¿™ä¸ªåé—¨ä»€ä¹ˆæ—¶å€™å‡ºç°çš„ï¼Ÿhmm . by canoe 2002.03.05
    return 0;
 }
 

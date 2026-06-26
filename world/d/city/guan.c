@@ -1,4 +1,4 @@
-// guangong.c ¹Ø¹«
+// guangong.c å…³å…¬
 //tomcat
 #include <ansi.h>
 
@@ -9,9 +9,9 @@ string unjiebai();
 
 void create()
 {
-        set_name(HIR"¹Ø¹«"NOR, ({ "guan gong","guan" }) );
-        set("title", HIR"ÎäÊ¥ "HIG"ººÊÙÍ¤ºî" HIW"  ÈÊÒå´ºÇï"NOR);
-        set("gender", "ÄĞĞÔ" );
+        set_name(HIR"å…³å…¬"NOR, ({ "guan gong","guan" }) );
+        set("title", HIR"æ­¦åœ£ "HIG"æ±‰å¯¿äº­ä¾¯" HIW"  ä»ä¹‰æ˜¥ç§‹"NOR);
+        set("gender", "ç”·æ€§" );
         set("age", 44);
         set("str", 50);
         set("cor", 30);
@@ -19,14 +19,14 @@ void create()
         set("int", 30);
         set("per", 30);
         set("long",
-                "ÉÏÂí½ğ£¬ÏÂÂíÒø£¬²»ÄÜ¸ÄÆäÒå£¬Ç§ÀïËÍÉ©£¬¹ıÎå¹ØÕ¶Áù½«,Ê®°Ë°ãÎäÒÕÑùÑù¾«Í¨µÄ¹Ø¶şÒ¯!\n");
+                "ä¸Šé©¬é‡‘ï¼Œä¸‹é©¬é“¶ï¼Œä¸èƒ½æ”¹å…¶ä¹‰ï¼Œåƒé‡Œé€å«‚ï¼Œè¿‡äº”å…³æ–©å…­å°†,åå…«èˆ¬æ­¦è‰ºæ ·æ ·ç²¾é€šçš„å…³äºŒçˆ·!\n");
         set("max_force", 15000);
         set("force", 15000);
         set("force_factor", 120);
         set("combat_exp", 10000000);
         set("attitude", "friendly");
         set("inquiry", ([
-                "½á°İ" : "ÊÇ°¡... ÕâÀï¾Í¿ÉÒÔ½á°İ",
+                "ç»“æ‹œ" : "æ˜¯å•Š... è¿™é‡Œå°±å¯ä»¥ç»“æ‹œ",
         ]) );
         set("max_kee", 1800);
         set("max_sen", 1800);
@@ -53,7 +53,7 @@ void create()
         set_temp("apply/defense",200);
         set_skill("dodge", 200);
         set_skill("unarmed", 300);
-        create_family("åĞÒ£ÅÉ", 1, "À¶");
+        create_family("é€é¥æ´¾", 1, "è“");
         setup();
         carry_object("/d/obj/armor/jinjia")->wear();
 
@@ -77,53 +77,53 @@ int do_jiebai(string arg) {
         me = this_player();
         if( me->query("jiebai"))        
                         return notify_fail(
-                "ÄãÒÑ¾­ÓĞÉúËÀĞÖµÜÁË¡£\n");
+                "ä½ å·²ç»æœ‰ç”Ÿæ­»å…„å¼Ÿäº†ã€‚\n");
  
         if(!arg || !objectp(obj = present(arg, environment(me)))
                 )
-                return notify_fail("ÄãÏëºÍË­´éÏã½áÒå£¿\n");
+                return notify_fail("ä½ æƒ³å’Œè°æ’®é¦™ç»“ä¹‰ï¼Ÿ\n");
 
         if( obj->query("jiebai"))
                return notify_fail(
-                "ÄãµÄÅóÓÑÒÑ¾­ÓĞÉúËÀĞÖµÜÁË¡£\n");
+                "ä½ çš„æœ‹å‹å·²ç»æœ‰ç”Ÿæ­»å…„å¼Ÿäº†ã€‚\n");
                         
         if( !living(obj) )
                 return notify_fail(obj->name() + 
-                "ÒÑ¾­ÎŞ·¨ºÍÄã´éÏã½áÒåÁË¡£\n"); 
+                "å·²ç»æ— æ³•å’Œä½ æ’®é¦™ç»“ä¹‰äº†ã€‚\n"); 
 
-        if(obj==me)     return notify_fail("±ğ¿ªÍæĞ¦\n");
-        if(!userp(obj)) return notify_fail("ÄãÖ»¿ÉºÍÍæ¼Ò´éÏã½áÒå£®\n");
+        if(obj==me)     return notify_fail("åˆ«å¼€ç©ç¬‘\n");
+        if(!userp(obj)) return notify_fail("ä½ åªå¯å’Œç©å®¶æ’®é¦™ç»“ä¹‰ï¼\n");
 
 
 //          if ( (((int)me->query("age")<17)&&
-//                  ((string)me->query("gender")=="ÄĞĞÔ")) ||
+//                  ((string)me->query("gender")=="ç”·æ€§")) ||
 //               (((int)me->query("age")<16) &&
-//                 ((string)me->query("gender")=="Å®ĞÔ")) )
-//                   return notify_fail("ÄãÌ«Ğ¡À²£¬µÈ³¤´óºó¶®ÊÂÁËÔÙËµ¡£\n");  
+//                 ((string)me->query("gender")=="å¥³æ€§")) )
+//                   return notify_fail("ä½ å¤ªå°å•¦ï¼Œç­‰é•¿å¤§åæ‡‚äº‹äº†å†è¯´ã€‚\n");  
 
         if( userp(obj) && !obj->query_temp(me->query("id") + "j"))
         {
-                message_vision(MAG "\n$N´éÏã¶ÔÖø¹Ø¶şÒ¯ËµµÀ£º" 
+                message_vision(MAG "\n$Næ’®é¦™å¯¹è‘—å…³äºŒçˆ·è¯´é“ï¼š" 
                     + RANK_D->query_self(me) 
-                    + me->name() + "£¬Ô¸ÒâºÍ"
+                    + me->name() + "ï¼Œæ„¿æ„å’Œ"
                     + RANK_D->query_respect(obj) + 
-                "ÓĞ¸£Í¬Ïí£¬ÓĞÄÑÍ¬µ±£¬½áÎªÉúËÀÖ®½»£¡\n\n"NOR, me,obj);           
+                "æœ‰ç¦åŒäº«ï¼Œæœ‰éš¾åŒå½“ï¼Œç»“ä¸ºç”Ÿæ­»ä¹‹äº¤ï¼\n\n"NOR, me,obj);           
                  me->set_temp(obj->query("id") + "j",1);
-           tell_object(obj, MAG "Èç¹ûÄãÔ¸ÒâºÍ¶Ô·½½áÎªÉúËÀÖ®½»£¬ÇëÄãÒ²¶Ô" 
+           tell_object(obj, MAG "å¦‚æœä½ æ„¿æ„å’Œå¯¹æ–¹ç»“ä¸ºç”Ÿæ­»ä¹‹äº¤ï¼Œè¯·ä½ ä¹Ÿå¯¹" 
                         +me->name() + "("+(string)me->query("id")+
-                        ")"+ "ÏÂÒ»´Î jiebai Ö¸Áî¡£\n" NOR);
+                        ")"+ "ä¸‹ä¸€æ¬¡ jiebai æŒ‡ä»¤ã€‚\n" NOR);
                 write(MAG  
-                        "ÄãÏò¶Ô·½ò¥Ê×Ê¾Òâ...\n" NOR);
+                        "ä½ å‘å¯¹æ–¹é¢”é¦–ç¤ºæ„...\n" NOR);
                 return 1;
         }
         
         me->set("jiebai",obj->query("id"));
         obj->set("jiebai",me->query("id"));
         
-        message_vision(MAG " $N ºÍ $n £¬²»Ô¸Í¬ÄêÍ¬ÔÂÍ¬ÈÕÉú£¬µ«ÇóÍ¬ÄêÍ¬ÔÂÍ¬ÈÕËÀ£¬½áÎªÉúËÀÖ®½»¡£\n" NOR,
+        message_vision(MAG " $N å’Œ $n ï¼Œä¸æ„¿åŒå¹´åŒæœˆåŒæ—¥ç”Ÿï¼Œä½†æ±‚åŒå¹´åŒæœˆåŒæ—¥æ­»ï¼Œç»“ä¸ºç”Ÿæ­»ä¹‹äº¤ã€‚\n" NOR,
         obj, me);
         CHANNEL_D->do_channel(this_object(), "chat",
-        sprintf( "%s ºÍ %s ½áÎªÉúËÀÖ®½»! \n", 
+        sprintf( "%s å’Œ %s ç»“ä¸ºç”Ÿæ­»ä¹‹äº¤! \n", 
         me->name(1), obj->name(1)));
 
 
@@ -140,34 +140,34 @@ int do_unjiebai(string arg)
              
         me = this_player();       
         if (!me->query("jiebai"))
-                return notify_fail("ÄãÃ»ÓĞ°İ°Ñ×Ó¡£\n");
+                return notify_fail("ä½ æ²¡æœ‰æ‹œæŠŠå­ã€‚\n");
         
         target = (string) me->query("jiebai");        
 
          if(!objectp(jiebai_ob = present(target, environment(me)))
                  )
-                return notify_fail("ÄãµÄÉúËÀÖ®½»ÏÖÔÚ²»ÔÚ³¡.\n");
+                return notify_fail("ä½ çš„ç”Ÿæ­»ä¹‹äº¤ç°åœ¨ä¸åœ¨åœº.\n");
 
 
         if( userp(jiebai_ob) && !jiebai_ob->query_temp(me->query("id")+"d"))
                 {
-                message_vision(MAG "\n$N¶ÔÖø$nËµµÀ£º" 
+                message_vision(MAG "\n$Nå¯¹è‘—$nè¯´é“ï¼š" 
                         + RANK_D->query_self(me) 
-                        + me->name() + "£¬ÎÒÒªÓëÄã¶ÏÅÛ¾øÒå!ÔõÃ´Ñù?\n\n"
+                        + me->name() + "ï¼Œæˆ‘è¦ä¸ä½ æ–­è¢ç»ä¹‰!æ€ä¹ˆæ ·?\n\n"
                         NOR, me, jiebai_ob);           
                  me->set_temp(jiebai_ob->query("id")+"d",1);
-           tell_object(jiebai_ob, MAG "Èç¹ûÄãÔ¸Òâ¶ÏÅÛ¾øÒå£¬ÇëÄãÒ²"
-                + "ÏÂÒ»´Î duanpao Ö¸Áî¡£\n" NOR);
+           tell_object(jiebai_ob, MAG "å¦‚æœä½ æ„¿æ„æ–­è¢ç»ä¹‰ï¼Œè¯·ä½ ä¹Ÿ"
+                + "ä¸‹ä¸€æ¬¡ duanpao æŒ‡ä»¤ã€‚\n" NOR);
                 write(MAG  
-                "ÏÖÔÚÄãÖ»ÓĞµÈ×Å" +jiebai_ob->query("name")+"Í¬ÒâÀ²...\n" NOR);
+                "ç°åœ¨ä½ åªæœ‰ç­‰ç€" +jiebai_ob->query("name")+"åŒæ„å•¦...\n" NOR);
                 return 1;
         }
 
         
-        message_vision(MAG " $N ºÍ $n ´ÓÏÖÔÚ¿ªÊ¼¶ÏÅÛ¾øÒå,»¥²»Ïà¸É!\n" NOR,
+        message_vision(MAG " $N å’Œ $n ä»ç°åœ¨å¼€å§‹æ–­è¢ç»ä¹‰,äº’ä¸ç›¸å¹²!\n" NOR,
         jiebai_ob, me);
         CHANNEL_D->do_channel(this_object(), "chat",
-        sprintf( "%s ºÍ %s ´ÓÏÖÔÚ¿ªÊ¼¶ÏÅÛ¾øÒå,»¥²»Ïà¸É!ÕâÊÀµÀ¡£¡£¡£ \n", 
+        sprintf( "%s å’Œ %s ä»ç°åœ¨å¼€å§‹æ–­è¢ç»ä¹‰,äº’ä¸ç›¸å¹²!è¿™ä¸–é“ã€‚ã€‚ã€‚ \n", 
         me->name(1), jiebai_ob->name(1)));
         me->set("jiebai",0);
         jiebai_ob->set("jiebai",0);
@@ -187,19 +187,19 @@ void attempt_apprentice(object ob)
 	ob=this_player();
   
   if (ob->query("obstacle/number") < 34) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Äã½­ºşÔÄÀúÌ«Ç³ÁË£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "ä½ æ±Ÿæ¹–é˜…å†å¤ªæµ…äº†ï¼\n");
 	command("sigh");
 	return;
 	}
  if( (int)ob->query("pending/kick_out")) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÀÏ·òÆ½Éú×îºŞ²»ÖÒ²»ÒåÖ®ÈË£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "è€å¤«å¹³ç”Ÿæœ€æ¨ä¸å¿ ä¸ä¹‰ä¹‹äººï¼\n");
 	command("heng");
 	return;
 	}
   if (ob->query("combat_exp") < 1000000)
     {
        command("sigh");
-       command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÄãÎä¹¦¸ùµ×Ì«²îÁË£¡\n");
+       command("say è¿™ä½" + RANK_D->query_respect(ob) + "ä½ æ­¦åŠŸæ ¹åº•å¤ªå·®äº†ï¼\n");
        return ;
      }
     command("haha");

@@ -6,19 +6,19 @@ inherit SWORD;
 
 void create()
 {
-        set_name(HIY"ÅÌÁúóï"NOR, ({"dragon xiao","xiao","sword"}));
+        set_name(HIY"ç›˜é¾™ç®«"NOR, ({"dragon xiao","xiao","sword"}));
    set_weight(1000);
    if (clonep())
           set_default_object(__FILE__);
    else {
-          set("unit", "¸ù");
-          set("long", "Ò»¸ù¿ÌÓĞÁúµÄµÑ×Ó£¬Ïà´«ºÜÓĞÁéÆø¡£\n");
+          set("unit", "æ ¹");
+          set("long", "ä¸€æ ¹åˆ»æœ‰é¾™çš„ç¬›å­ï¼Œç›¸ä¼ å¾ˆæœ‰çµæ°”ã€‚\n");
           set("value", 100000);
           set("no_sell", 1);
           set("no_drop", 1);
           set("material", "wood");
-          set("wield_msg", "$NÄÃÆğ$n£¬µÇÊ±ÓĞÌõÉñÁú´ÓµÑ×Ó·É³ö¡£\n");
-          set("unwield_msg", "$N½«$nÊÕÁËÆğÀ´£¬ÉñÁúÉ²ÄÇ¼äÏûÊ§ÁË¡£\n");
+          set("wield_msg", "$Næ‹¿èµ·$nï¼Œç™»æ—¶æœ‰æ¡ç¥é¾™ä»ç¬›å­é£å‡ºã€‚\n");
+          set("unwield_msg", "$Nå°†$næ”¶äº†èµ·æ¥ï¼Œç¥é¾™åˆ¹é‚£é—´æ¶ˆå¤±äº†ã€‚\n");
           set("music/type", "xiao");
    }
    init_sword(180);

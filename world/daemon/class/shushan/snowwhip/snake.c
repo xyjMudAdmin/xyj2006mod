@@ -10,24 +10,24 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("��Ҫ��˭ʩչ��һ�С����ߡ���\n");
-if(me->query("family/family_name")!="��ɽ��")
-                return notify_fail("�㲻����ɽ���ӣ�����ʹ������ܣ�\n");
+                return notify_fail("你要对谁施展这一招「灵蛇」？\n");
+if(me->query("family/family_name")!="蜀山派")
+                return notify_fail("你不是蜀山弟子，不能使用这项技能！\n");
         if(!me->is_fighting())
-                return notify_fail("�����ߡ�ֻ����ս����ʹ�ã�\n");
+                return notify_fail("「灵蛇」只能在战斗中使用！\n");
         if((int)me->query("max_force") < 500 )
-                return notify_fail("�������������\n");
+                return notify_fail("你的内力不够！\n");
           if((int)me->query("force") < 500 )
-                return notify_fail("����������㣡\n");
+                return notify_fail("你的内力不足！\n");
         if((int)me->query("sen") < 200 )
-                return notify_fail("��ľ����㣬û����ʩ���⹦��\n");
+                return notify_fail("你的精神不足，没法子施用外功！\n");
         if((int)me->query_skill("snowwhip", 1) < 100)
-                return notify_fail("��ĺ�ѩ�޷�����������ʹ����һ�л������ѣ�\n");
+                return notify_fail("你的寒雪鞭法不够熟练，使用这一招会有困难！\n");
           if(me->query_temp("no_snake"))
-                        return notify_fail("�����㺹��������ӣ��Ȼ�����ðɣ�\n");
+                        return notify_fail("看你香汗淋漓的样子，等会儿再用吧！\n");
         me->delete("env/brief_message");
         target->delete("env/brief_message");
-message_vision(HIC"\n$N���б��Һ�Ȼ̧��������֮�����$n\n"NOR,me,target);
+message_vision(HIC"\n$N手中鞭梢忽然抬起，如灵蛇之首嗫向$n\n"NOR,me,target);
 me->set_temp("SS_perform", 7);  
         COMBAT_D->do_attack(me, target, me->query_temp("weapon")); 
         me->delete_temp("SS_perform");

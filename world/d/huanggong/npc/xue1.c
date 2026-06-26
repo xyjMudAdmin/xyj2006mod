@@ -6,13 +6,13 @@ string ask_bad(object me);
 
 void create()
 {
-        set_name("Ñ¦ÈÊ¹ó", ({ "xue rengui", "xue", "rengui" }) );
-        set("gender", "ÄÐÐÔ");
+        set_name("è–›ä»è´µ", ({ "xue rengui", "xue", "rengui" }) );
+        set("gender", "ç”·æ€§");
         set("age", 35);
-        set("long","Ñ¦ÈÊ¹óÊÇ³¤°²³Ç¾ÅÃÅÌá¶½£¬¸ºÔð»Ê¹¬ÄÚÍâ°²È«¡£\n");
+        set("long","è–›ä»è´µæ˜¯é•¿å®‰åŸŽä¹é—¨æç£ï¼Œè´Ÿè´£çš‡å®«å†…å¤–å®‰å…¨ã€‚\n");
         set("combat_exp", 350000);
-        set("title", HIR"¾ÅÃÅÌá¶½"NOR);
-        set("nickname", HIY"ÓÂ¹ÚÈý¾ü"NOR);
+        set("title", HIR"ä¹é—¨æç£"NOR);
+        set("nickname", HIY"å‹‡å† ä¸‰å†›"NOR);
         set("attitude", "friendly");
         set("per", 25);
         set("str", 35);
@@ -35,7 +35,7 @@ void create()
         map_skill("dodge", "yanxing-steps");
         map_skill("unarmed", "changquan");
         set("inquiry", ([
-            "ÌÓ·¸": (: ask_bad :),
+            "é€ƒçŠ¯": (: ask_bad :),
                 ]));
         setup();
 
@@ -50,7 +50,7 @@ void init ()
 
 int accept_fight(object me)
 {
-        command("say ÎÒÎªµîÇ°½«¾ü£¬ÆñÄÜÓëÄã´åÒ°Æ¥·ò½ÏÒÕ£¡");
+        command("say æˆ‘ä¸ºæ®¿å‰å°†å†›ï¼Œå²‚èƒ½ä¸Žä½ æ‘é‡ŽåŒ¹å¤«è¾ƒè‰ºï¼");
         return 0;
 }
 
@@ -59,24 +59,24 @@ string ask_bad(object me)
 {
     me=this_player();
     if ( me->query("office_number") > 300 )
-        return ("²»¸ÒÓÐÀÍ´ó¼Ý¡£");
+        return ("ä¸æ•¢æœ‰åŠ³å¤§é©¾ã€‚");
     if(me->query("combat_exp") < 100000 )
-        return ("ÎÒÔõÃ´ÄÜ·ÅÐÄÄãÈ¥ÄØ£¿");
+        return ("æˆ‘æ€Žä¹ˆèƒ½æ”¾å¿ƒä½ åŽ»å‘¢ï¼Ÿ");
     return "/d/obj/bad"->query_yao(me);
 }
 
 int accept_object(object who, object ob)
 {
                 int i;
-      string bname = who->name()+"µÄ"+who->query("bad/name") + "µÄÍ·Â­";
+      string bname = who->name()+"çš„"+who->query("bad/name") + "çš„å¤´é¢…";
      
 write(bname+"\n",environment(who), who);
 write(ob->query("killer")+"\n",environment(who), who);
      if ( (string)ob->query("name") != bname )
-        return notify_fail("Ñ¦ÈÊ¹óÅ­µÀ£ºÄã¾¹¸ÒºýÅªÎÒ£¡\n");
+        return notify_fail("è–›ä»è´µæ€’é“ï¼šä½ ç«Ÿæ•¢ç³Šå¼„æˆ‘ï¼\n");
         
 //if (!ob->query("killer") ||ob->query("killer") != who->query("id"))
-//       return notify_fail("Ñ¦ÈÊ¹ó´óÅ­£º²»ÊÇÄãÉ±µÄÒ²¸ÒÄÃÀ´,Ð¡ÐÄÎÒ±âÄã£¡\n");
+//       return notify_fail("è–›ä»è´µå¤§æ€’ï¼šä¸æ˜¯ä½ æ€çš„ä¹Ÿæ•¢æ‹¿æ¥,å°å¿ƒæˆ‘æ‰ä½ ï¼\n");
                 i =who->query("combat_exp");
       who->add("office_number", 1);
       if (i< 1500 ) {
@@ -88,8 +88,8 @@ write(ob->query("killer")+"\n",environment(who), who);
       who->add("potential", 50 + random(100) );
       command("smile");
           command("touch " + who->query("id"));
-      tell_object(who,"Ñ¦ÈÊ¹óµãµãÍ·£º²»´í£¬Ó¦¸Ã½±Àø¡£\n");
-message("channel:chat",HIY+"¡¾´óÌÆÌì³¯¡¿Ñ¦ÈÊ¹ó(Xue rengui)£º"+who->query("name")+"É±ËÀÁË"+who->query("bad/name")+"£¬¹¦¼ÓÒ»µÈ¡£\n"+NOR,users());
+      tell_object(who,"è–›ä»è´µç‚¹ç‚¹å¤´ï¼šä¸é”™ï¼Œåº”è¯¥å¥–åŠ±ã€‚\n");
+message("channel:chat",HIY+"ã€å¤§å”å¤©æœã€‘è–›ä»è´µ(Xue rengui)ï¼š"+who->query("name")+"æ€æ­»äº†"+who->query("bad/name")+"ï¼ŒåŠŸåŠ ä¸€ç­‰ã€‚\n"+NOR,users());
       who->delete("bad");
       return 1;
 }

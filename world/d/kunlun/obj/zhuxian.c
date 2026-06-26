@@ -6,13 +6,13 @@ inherit SWORD;
 
 void create()
 {
-        set_name(HIW"ÖïÏÉ½£"NOR, ({"zhuxian sword", "sword", "jian"}));
+        set_name(HIW"è¯›ä»™å‰‘"NOR, ({"zhuxian sword", "sword", "jian"}));
         set_weight(14000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
-                set("long", "´«ËµÎªÔªÊ¼Ìì×ğ´óÆÆÖïÏÉÕóÊÇËù»ñµÄ±¦½£¡£\n");
+                set("unit", "æŠŠ");
+                set("long", "ä¼ è¯´ä¸ºå…ƒå§‹å¤©å°Šå¤§ç ´è¯›ä»™é˜µæ˜¯æ‰€è·çš„å®å‰‘ã€‚\n");
                 set("no_sell", 1);
                 set("no_drop", 1);
                 set("no_put", 1);
@@ -20,8 +20,8 @@ void create()
                 set("value", 30000);
                 set("replace_file", "/d/obj/weapon/sword/qingfeng");
                 set("material", "crimsonsteel");
-                set("wield_msg", "$N¡¸à§¡¹µØÒ»Éù³é³öÒ»°Ñ$nÎÕÔÚÊÖÖĞ¡£\n");
-                set("unequip_msg", "$N½«ÊÖÖĞµÄ$n²åÈëÑü¼äµÄ½£ÇÊ¡£\n");
+                set("wield_msg", "$Nã€Œå”°ã€åœ°ä¸€å£°æŠ½å‡ºä¸€æŠŠ$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+                set("unequip_msg", "$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°é—´çš„å‰‘é˜ã€‚\n");
         set("weapon_prop/int", 2);
 
         }
@@ -57,8 +57,8 @@ int do_wield (string arg)
   string msg;
 
 if(arg!="all"&&arg != "zhuxian jian" )
-    return notify_fail("ÄãÒª×°±¸Ê²Ã´£¿\n");
-  msg = "$NÄÃÆğÒ»°Ñ"+name+"£¬ÄãÑÛÇ°Ò»ÁÁ¡£\n"; 
+    return notify_fail("ä½ è¦è£…å¤‡ä»€ä¹ˆï¼Ÿ\n");
+  msg = "$Næ‹¿èµ·ä¸€æŠŠ"+name+"ï¼Œä½ çœ¼å‰ä¸€äº®ã€‚\n"; 
   sword->set("wield_msg",msg);
 remove_call_out("conditions");
 call_out("conditions",1,me,sword);
@@ -72,9 +72,9 @@ int do_unwield (string arg)
   string msg;
 
 if ( arg!= "all" && arg != "zhuxian jian")
-    return notify_fail("ÄãÒªĞ¶ÏÂÊ²Ã´£¿\n");
+    return notify_fail("ä½ è¦å¸ä¸‹ä»€ä¹ˆï¼Ÿ\n");
 
-  msg = "$N½«"+name+"ÊÕÁË»ØÈ¥¡­¡­\n"; 
+  msg = "$Nå°†"+name+"æ”¶äº†å›å»â€¦â€¦\n"; 
   sword->set("unwield_msg",msg);
 remove_call_out("conditions");
   return 0;
@@ -94,7 +94,7 @@ return;
         target = offensive_target(who);
   if( ! target ) return ;      
  if( ! present( target,environment(who)) ) return ;    
-        msg = HIW"ÖïÏÉ½£Í»È»ÍÑÊÖ·É³ö£¡\n"NOR;
+        msg = HIW"è¯›ä»™å‰‘çªç„¶è„±æ‰‹é£å‡ºï¼\n"NOR;
 
                 ap = 10000000;
                 dp = target->query("combat_exp");
@@ -107,17 +107,17 @@ return;
 
                         if( damage > 0 ) 
                         {
-                                msg += HIC "½á¹û$n¶ã±Ü²»¼°£¬±»³¤½£´©ĞÄ¶ø¹ı£¬ÉËÊÆÆÄÎª²ÒÖØ¡£\n" NOR;
+                                msg += HIC "ç»“æœ$nèº²é¿ä¸åŠï¼Œè¢«é•¿å‰‘ç©¿å¿ƒè€Œè¿‡ï¼Œä¼¤åŠ¿é¢‡ä¸ºæƒ¨é‡ã€‚\n" NOR;
                                 target->receive_damage("sen", damage*2);
                                 target->receive_wound("sen", damage);
                                 target->receive_damage("kee", damage*2);
                                 target->receive_wound("kee", damage);
                         } 
             else
-                msg += HIC "\nË­Öª$nÓ²½ÓÒ»½££¬ºÁ·¢ÎŞÉË¡£\n" NOR;   
+                msg += HIC "\nè°çŸ¥$nç¡¬æ¥ä¸€å‰‘ï¼Œæ¯«å‘æ— ä¼¤ã€‚\n" NOR;   
                 }
                 else
-                        msg += "µ«ÊÇ±»$n¶ã¿ªÁË¡£\n";
+                        msg += "ä½†æ˜¯è¢«$nèº²å¼€äº†ã€‚\n";
                 message_vision(msg, who, target); 
         }
 call_out("conditions",7,who,ob);
@@ -136,7 +136,7 @@ mixed hit_ob(object me, object victim, int damage_bonus)
         victim->receive_damage("sen",damage*2);
         victim->receive_damage("kee",damage*2);
         victim->start_busy(3);
-        return HIW "ÖïÏÉ½£ÉÏ°×¹âÒ»ÉÁ¡£\n" NOR;
+        return HIW "è¯›ä»™å‰‘ä¸Šç™½å…‰ä¸€é—ªã€‚\n" NOR;
         }
 }
 

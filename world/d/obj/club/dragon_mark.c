@@ -1,22 +1,22 @@
 #include <ansi.h>
 #include <armor.h>
-#define CLUB_NAME "Ìı·çÂ¥"
+#define CLUB_NAME "å¬é£æ¥¼"
 #define CLUB_ID "dragon"
 #define CLUB_CHANNEL "dragon"
 #define CLUB_MARK "dragon necklace"
 inherit NECK;
 private string *members_level = ({
-	"Â¥ÓÑ", //0
-	"Â¥ÖÚ", //1
-	"ÌÃÖ÷", //2
-	"»¤·¨", //3
-	"³¤ÀÏ", //4
-	"¸±Â¥Ö÷", //5
-	"Â¥Ö÷", //6
+	"æ¥¼å‹", //0
+	"æ¥¼ä¼—", //1
+	"å ‚ä¸»", //2
+	"æŠ¤æ³•", //3
+	"é•¿è€", //4
+	"å‰¯æ¥¼ä¸»", //5
+	"æ¥¼ä¸»", //6
 });
 void create()
 {
-	set_name(HIR"Ìı·çÌìÏÂÁî"NOR,({"dragon necklace","necklace","club_mark"}));
+	set_name(HIR"å¬é£å¤©ä¸‹ä»¤"NOR,({"dragon necklace","necklace","club_mark"}));
 	set_weight(600);
 	if( clonep() ) set_default_object(__FILE__);
 	else
@@ -26,15 +26,15 @@ void create()
 		set("no_drop",1);
 		set("no_sell",1);
 		set("no_sac",1);
-		set("unit","Ö»");
+		set("unit","åª");
 	set("long",@LONG
-Õâ¸öÌìÁúÂ¥µÄĞÅÎï£¬Äã¿ÉÒÔÓÃ(help dragon)À´²é¿´ÓĞÊ²Ã´¶´»áÖ¸Áî¡£
+è¿™ä¸ªå¤©é¾™æ¥¼çš„ä¿¡ç‰©ï¼Œä½ å¯ä»¥ç”¨(help dragon)æ¥æŸ¥çœ‹æœ‰ä»€ä¹ˆæ´ä¼šæŒ‡ä»¤ã€‚
 LONG
 );
 	}
 	set("club_id",CLUB_ID);
 	set("club",CLUB_NAME);
-	set("sub_club",({"Ìı·çÌÃ","ÌıÓêÌÃ","ÌìÁúÌÃ","»ğÁúÌÃ"}));
+	set("sub_club",({"å¬é£å ‚","å¬é›¨å ‚","å¤©é¾™å ‚","ç«é¾™å ‚"}));
 	set("club_max_level",6);
 	set("armor_prop/shield", 1);
 	setup();
@@ -55,8 +55,8 @@ void init()
  	{
  		 info = ([
 		 "level": wiz_level(this_player()),
-		 "title": "Ìı·çÂ¥ÌØ¼¶¹ËÎÊ",
-		 "info1": "ÎŞ",
+		 "title": "å¬é£æ¥¼ç‰¹çº§é¡¾é—®",
+		 "info1": "æ— ",
 		 "info2": ctime(time()),
 		 "info3": ""
 		 ]);
@@ -64,7 +64,7 @@ void init()
 	}
 	else 
 	{
- 		tell_object(this_player(),this_object()->name()+"Í»È»´ÓÄãÉíÉÏ·É³ö£¬½¥½¥ÏûÊ§ÔÚÔ¶·½¡£\n");
+ 		tell_object(this_player(),this_object()->name()+"çªç„¶ä»ä½ èº«ä¸Šé£å‡ºï¼Œæ¸æ¸æ¶ˆå¤±åœ¨è¿œæ–¹ã€‚\n");
  		this_player()->delete("club");
  		destruct(this_object());
  		return;
@@ -75,7 +75,7 @@ void init()
   case 6:
 		add_action("do_handover","handover");
   case 5:
-		add_action("no_suicide","suicide"); //·ÀÖ¹×ÔÉ±
+		add_action("no_suicide","suicide"); //é˜²æ­¢è‡ªæ€
   case 4:
 		add_action("do_givepower","givepower");
 		add_action("do_listmember","listmember");
@@ -107,27 +107,27 @@ string show_level(object user)
  int level,rank;
  mapping info;
  string str;
- if(wizardp(user)) return "¡¾ÈÙÓş»áÔ±¡¿Ìı·çÂ¥ÌØ¼¶¹ËÎÊ  ";
+ if(wizardp(user)) return "ã€è£èª‰ä¼šå‘˜ã€‘å¬é£æ¥¼ç‰¹çº§é¡¾é—®  ";
  level=user->query("combat_exp")/100000;
- if(level>100) 	str = "¡¾¿ª¹úÔªÑ«¡¿";
- else if(level<11)	str = "¡¾µÚ "+chinese_number(level)+" ¼¶¡¿";
- else if(level<21) 	str = "¡¾µÚ"+chinese_number(level)+"¼¶¡¿";
- else if(level%10==0)   str = "¡¾µÚ"+chinese_number(level)+"¼¶¡¿";
- else str = "¡¾"+chinese_number(level)+"¼¶¡¿";
+ if(level>100) 	str = "ã€å¼€å›½å…ƒå‹‹ã€‘";
+ else if(level<11)	str = "ã€ç¬¬ "+chinese_number(level)+" çº§ã€‘";
+ else if(level<21) 	str = "ã€ç¬¬"+chinese_number(level)+"çº§ã€‘";
+ else if(level%10==0)   str = "ã€ç¬¬"+chinese_number(level)+"çº§ã€‘";
+ else str = "ã€"+chinese_number(level)+"çº§ã€‘";
  info=CLUB_D->query_member_info(CLUB_ID,getuid(user));
  rank=info["level"];
  switch(rank)
  {
- 	case 6: str+="Ìı·çÂ¥--Â¥Ö÷  "; break;
- 	case 5: str+="Ìı·çÂ¥--¸±Â¥Ö÷    "; break;
- 	case 4: str+="Ìı·çÂ¥--³¤ÀÏ      "; break;
- 	case 3: str+="Ìı·çÂ¥--»¤·¨  "; break;
- 	case 2: str+=info["info1"]+"·ÖÌÃÖ÷    "; break;
+ 	case 6: str+="å¬é£æ¥¼--æ¥¼ä¸»  "; break;
+ 	case 5: str+="å¬é£æ¥¼--å‰¯æ¥¼ä¸»    "; break;
+ 	case 4: str+="å¬é£æ¥¼--é•¿è€      "; break;
+ 	case 3: str+="å¬é£æ¥¼--æŠ¤æ³•  "; break;
+ 	case 2: str+=info["info1"]+"åˆ†å ‚ä¸»    "; break;
  	default: 
- 		if(info["info1"]!="ÎŞ")
+ 		if(info["info1"]!="æ— ")
  		{
- 			str+=info["info1"]+"ÌÃÔ±      "; break;
- 		} else str+="Ìı·çÂ¥Ò»°ã»áÖÚ  ";
+ 			str+=info["info1"]+"å ‚å‘˜      "; break;
+ 		} else str+="å¬é£æ¥¼ä¸€èˆ¬ä¼šä¼—  ";
  }
  return str;
 }
@@ -150,8 +150,8 @@ int do_members(string arg)
 //	list=CLUB_D->club_members(CLUB_ID);
 //	users = filter_array( users(), "filter_members", this_object(),list );
 	users = CLUB_D->find_online_members(CLUB_ID);
-	str = "¡ò "+CLUB_NAME+": \n";
-	str += "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n";
+	str = "â— "+CLUB_NAME+": \n";
+	str += "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n";
 
 	users = sort_array(users, "sort_member", this_object());
 
@@ -168,16 +168,16 @@ int do_members(string arg)
 				users[i]->name(1),
 				users[i]->query("id"),
 			);
-			if(users[i]->query_temp("killer")) str+=HIR" [É±ÈË·¸]"NOR;
+			if(users[i]->query_temp("killer")) str+=HIR" [æ€äººçŠ¯]"NOR;
 			idle=query_idle(users[i]);
-			if(users[i]->query_temp("invis")) str+=HIB"(ÒşĞÎ)"NOR;
-			if(users[i]->query_temp("netdead")) str+=HIG"<¶ÏÏßÖĞ>"NOR;
-			if(idle>60) str +=sprintf(HIY" (·¢´ô%d·ÖÖÓ)"NOR,idle/60);
+			if(users[i]->query_temp("invis")) str+=HIB"(éšå½¢)"NOR;
+			if(users[i]->query_temp("netdead")) str+=HIG"<æ–­çº¿ä¸­>"NOR;
+			if(idle>60) str +=sprintf(HIY" (å‘å‘†%dåˆ†é’Ÿ)"NOR,idle/60);
 			str +=sprintf("\n"NOR);
 			ppl_cnt++;
 	}
-	str += "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n";
-	str = sprintf("%sÄ¿Ç°¹²ÓĞ %d Î»³ÉÔ±ÔÚÏßÉÏ.\n", str, ppl_cnt);
+	str += "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n";
+	str = sprintf("%sç›®å‰å…±æœ‰ %d ä½æˆå‘˜åœ¨çº¿ä¸Š.\n", str, ppl_cnt);
 	this_player()->start_more(str);
 	return 1;
 }
@@ -189,27 +189,27 @@ int do_include(string arg)
 	mapping me_info,ob_info;
 	me=this_player();
 	
-        if(!arg) return notify_fail("include <ÈËÃû>\n");
+        if(!arg) return notify_fail("include <äººå>\n");
         else
         {
                 ob = present(arg, environment(me));
-	        if(!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-		if(!userp(ob) || ob==me ) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if(!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+		if(!userp(ob) || ob==me ) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));
 		if(sizeof(ob_info))
 		{
-			if(me_info["level"] != 2 ) return notify_fail("Ö»ÓĞ·ÖÌÃÖ÷ÄÜ½«»áÖÚÊÕÈë·ÖÌÃ¡£\n");
-			if(!stringp(sub=me_info["info1"])) return notify_fail("Ö»ÓĞ·ÖÌÃÖ÷ÄÜ½«»áÖÚÊÕÈë·ÖÌÃ¡£\n");
-			if(ob_info["level"] != 1 || ob_info["info1"]!="ÎŞ")
-				return notify_fail("Ö»ÓĞÒ»°ã»áÖÚ¿ÉÒÔÊÕÈëÄãµÄ·ÖÌÃ¡£\n");
+			if(me_info["level"] != 2 ) return notify_fail("åªæœ‰åˆ†å ‚ä¸»èƒ½å°†ä¼šä¼—æ”¶å…¥åˆ†å ‚ã€‚\n");
+			if(!stringp(sub=me_info["info1"])) return notify_fail("åªæœ‰åˆ†å ‚ä¸»èƒ½å°†ä¼šä¼—æ”¶å…¥åˆ†å ‚ã€‚\n");
+			if(ob_info["level"] != 1 || ob_info["info1"]!="æ— ")
+				return notify_fail("åªæœ‰ä¸€èˆ¬ä¼šä¼—å¯ä»¥æ”¶å…¥ä½ çš„åˆ†å ‚ã€‚\n");
 			ob_info["info1"]=sub;
 			CLUB_D->set_member(CLUB_ID,getuid(ob),ob_info);
-		 	message_vision("$N½«$nÊÕÈë"+sub+", ²¢ÅÄÅÄ$nµÄ¼ç°òËµ: ½ñºó¾Í¿´ÄãµÄ±íÏÖÁË¡£\n",me,ob);
+		 	message_vision("$Nå°†$næ”¶å…¥"+sub+", å¹¶æ‹æ‹$nçš„è‚©è†€è¯´: ä»Šåå°±çœ‹ä½ çš„è¡¨ç°äº†ã€‚\n",me,ob);
 		 	ob->save();
 		 	return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢Ã»ÓĞ¼ÓÈë"+CLUB_NAME+"¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰åŠ å…¥"+CLUB_NAME+"ã€‚\n");
 	}
 	return 1;
 }
@@ -221,65 +221,65 @@ int do_dismiss(string arg)
 	mapping me_info,ob_info;
 	me=this_player();
 	
-        if(!arg) return notify_fail("dismiss <ÈËÃû>\n");
+        if(!arg) return notify_fail("dismiss <äººå>\n");
         else
         {
                 ob = present(arg, environment(me));
-	        if(!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-		if(!userp(ob) || ob==me ) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if(!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+		if(!userp(ob) || ob==me ) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));		
 		if(sizeof(ob_info))
 		{
-			if(!sub=me_info["info1"] || me_info["level"]!=2 ) return notify_fail("Ö»ÓĞ·ÖÌÃÖ÷ÄÜÃâ³ıÌÃÔ±Ö°Îñ\n");
-			if(ob_info["level"] != 1 ) return notify_fail("Äã²»¹»×Ê¸ñ½â³ı¶Ô·½µÄÖ°Îñ¡£\n");
-			if(ob_info["info1"] != sub) return notify_fail("¶Ô·½²¢²»ÊôÓÚÄãµÄ·ÖÌÃ¡£\n");
-			ob_info["info1"]="ÎŞ";
+			if(!sub=me_info["info1"] || me_info["level"]!=2 ) return notify_fail("åªæœ‰åˆ†å ‚ä¸»èƒ½å…é™¤å ‚å‘˜èŒåŠ¡\n");
+			if(ob_info["level"] != 1 ) return notify_fail("ä½ ä¸å¤Ÿèµ„æ ¼è§£é™¤å¯¹æ–¹çš„èŒåŠ¡ã€‚\n");
+			if(ob_info["info1"] != sub) return notify_fail("å¯¹æ–¹å¹¶ä¸å±äºä½ çš„åˆ†å ‚ã€‚\n");
+			ob_info["info1"]="æ— ";
 			CLUB_D->set_member(CLUB_ID,getuid(ob),ob_info);
-		 	message_vision("$N½â³ıÁË$nÔÚ"+sub+"µÄÖ°Îñ, Ò¡Ò¡Í·Ëµ: ÓÖÉÙÁËÒ»¸öÈË²Å...ÕæÊÇ¿ÉÏ§°¡¡£\n",me,ob);
+		 	message_vision("$Nè§£é™¤äº†$nåœ¨"+sub+"çš„èŒåŠ¡, æ‘‡æ‘‡å¤´è¯´: åˆå°‘äº†ä¸€ä¸ªäººæ‰...çœŸæ˜¯å¯æƒœå•Šã€‚\n",me,ob);
 		 	ob->save();
 		 	return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢Ã»ÓĞ¼ÓÈë"+CLUB_NAME+"¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰åŠ å…¥"+CLUB_NAME+"ã€‚\n");
 	}
 	return 1;
 }
-//ÊÕÈË
+//æ”¶äºº
 int do_jieshou(string arg)
 {
 	string *clubs;
 	object ob,mark,me;
 	mapping info;
 	me=this_player();
-        if(!arg) return notify_fail("ÄãÒªÈÃË­¼ÓÈë"+CLUB_NAME+"£¿\n");
+        if(!arg) return notify_fail("ä½ è¦è®©è°åŠ å…¥"+CLUB_NAME+"ï¼Ÿ\n");
         else
         {
                 ob = present(arg, environment(me));
-	        if (!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-	        if(!userp(ob) || ob==me ) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if (!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+	        if(!userp(ob) || ob==me ) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 		if(ob->query_temp("joinclub") != me->query("id") )
 		{
-			return notify_fail("¶Ô·½²¢Ã»ÓĞÏòÄãÉêÇëÈë¶´(joinclub).\n");
+			return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰å‘ä½ ç”³è¯·å…¥æ´(joinclub).\n");
 		}
 		clubs=CLUB_D->find_player_club(getuid(ob));
 		if(sizeof(clubs)>0)
 		{
-			if(clubs[0]==CLUB_ID) return notify_fail("¶Ô·½ÒÑ¾­ÊÇ"+CLUB_NAME+"µÄÒ»·İ×ÓÁË¡£\n");
-			else return notify_fail("¶Ô·½ÒÑ¾­¼ÓÈëÁË±ğµÄ¶´ÅÉ¡£\n");
+			if(clubs[0]==CLUB_ID) return notify_fail("å¯¹æ–¹å·²ç»æ˜¯"+CLUB_NAME+"çš„ä¸€ä»½å­äº†ã€‚\n");
+			else return notify_fail("å¯¹æ–¹å·²ç»åŠ å…¥äº†åˆ«çš„æ´æ´¾ã€‚\n");
 		}
 		 else
 		{
 		 mark=new(base_name(this_object()));
-		 if(!mark) return notify_fail("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
-   //	 if( !mark->can_move(ob) ) return notify_fail(ob->name(1)+"ÄÃ²»¶¯"+mark->query("name")+"¡£\n");
-		 message_vision("$N¸øÁË$nÒ»"+mark->query("unit")+mark->query("name")+", ²¢Â¡ÖØµÄÓ­½Ó$n³ÉÎª"+CLUB_NAME+"µÄÒ»·İ×Ó¡£\n",me,ob);
-message("system", HIR"½­ºş°ï»á£º"HIY"Ìı·çÂ¥ÓÖ¶àÁËÒ»¸ö»áÖÚ
+		 if(!mark) return notify_fail("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
+   //	 if( !mark->can_move(ob) ) return notify_fail(ob->name(1)+"æ‹¿ä¸åŠ¨"+mark->query("name")+"ã€‚\n");
+		 message_vision("$Nç»™äº†$nä¸€"+mark->query("unit")+mark->query("name")+", å¹¶éš†é‡çš„è¿æ¥$næˆä¸º"+CLUB_NAME+"çš„ä¸€ä»½å­ã€‚\n",me,ob);
+message("system", HIR"æ±Ÿæ¹–å¸®ä¼šï¼š"HIY"å¬é£æ¥¼åˆå¤šäº†ä¸€ä¸ªä¼šä¼—
 
-                                      Ìı·çÂ¥µÄ½­ºşÊÆÁ¦¼ÓÇ¿ÁË¡£\n"NOR,users()); 
+                                      å¬é£æ¥¼çš„æ±Ÿæ¹–åŠ¿åŠ›åŠ å¼ºäº†ã€‚\n"NOR,users()); 
 		 info = ([
 		 "level": 1,
-		 "title": "Ìı·çÂ¥Ò»°ã»áÖÚ",
-		 "info1": "ÎŞ",
+		 "title": "å¬é£æ¥¼ä¸€èˆ¬ä¼šä¼—",
+		 "info1": "æ— ",
 		 "info2": ctime(time()),
 		 "info3": me->name_id(1)
 		 ]);
@@ -299,12 +299,12 @@ int do_kickout(string arg)
 	mapping me_info,ob_info;
 	me=this_player();
 	
-        if(!arg) return notify_fail("ÄãÒª½«Ë­Ìß³ö"+CLUB_NAME+"£¿\n");
+        if(!arg) return notify_fail("ä½ è¦å°†è°è¸¢å‡º"+CLUB_NAME+"ï¼Ÿ\n");
         else
         {
                 ob = present(arg, environment(me));
-	        if (!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-	        if(!userp(ob) || ob==me ) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if (!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+	        if(!userp(ob) || ob==me ) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 				
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));	
@@ -312,9 +312,9 @@ int do_kickout(string arg)
 		if(sizeof(ob_info))
 		{
 			if(ob_info["level"] >= me_info["level"])
-				return notify_fail("Äã²»¹»×Ê¸ñ½«¶Ô·½Ìß³ö"+CLUB_NAME+"¡£\n");
+				return notify_fail("ä½ ä¸å¤Ÿèµ„æ ¼å°†å¯¹æ–¹è¸¢å‡º"+CLUB_NAME+"ã€‚\n");
 			if( wiz_level(ob) > wiz_level(me) && wizardp(ob))
-				return notify_fail("Äã²»¹»×Ê¸ñ½«¶Ô·½Ìß³ö"+CLUB_NAME+"¡£\n");
+				return notify_fail("ä½ ä¸å¤Ÿèµ„æ ¼å°†å¯¹æ–¹è¸¢å‡º"+CLUB_NAME+"ã€‚\n");
 			tuned_ch = ob->query("channels");
 			if( pointerp(tuned_ch) && member_array(CLUB_CHANNEL, tuned_ch)!=-1 )
 			{
@@ -324,18 +324,18 @@ int do_kickout(string arg)
 			//ob->delete("club");
 			if(!mark=present(CLUB_MARK,ob))
 			{
-				write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+				write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 			}
 			else
 			{
- 				message_vision("$NÃ»ÊÕÁË$nµÄ"+mark->query("name")+", ²¢Ç¿ÖÆ$nÍË³ö"+CLUB_NAME+"¡£\n",me,ob);
+ 				message_vision("$Næ²¡æ”¶äº†$nçš„"+mark->query("name")+", å¹¶å¼ºåˆ¶$né€€å‡º"+CLUB_NAME+"ã€‚\n",me,ob);
  				destruct(mark);
  			}
  			CLUB_D->remove_member(CLUB_ID,getuid(ob));
  			ob->save();
  			return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢Ã»ÓĞ¼ÓÈë"+CLUB_NAME+"¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰åŠ å…¥"+CLUB_NAME+"ã€‚\n");
 	}
 	return 1;
 }
@@ -347,13 +347,13 @@ int do_subleader(string arg)
 	mapping me_info,ob_info;
 	me=this_player();
 	
-        if(!arg) return notify_fail("subleader <ÈËÃû> to <·ÖÌÃÃû>\n");
+        if(!arg) return notify_fail("subleader <äººå> to <åˆ†å ‚å>\n");
         else
         {
-        	if( sscanf(arg, "%s to %s", id, sub)!=2 ) return notify_fail("subleader <ÈËÃû> to <·ÖÌÃÃû>\n");
+        	if( sscanf(arg, "%s to %s", id, sub)!=2 ) return notify_fail("subleader <äººå> to <åˆ†å ‚å>\n");
                 ob = present(id, environment(me));
-	        if(!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-		if(!userp(ob) || ob==me ) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if(!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+		if(!userp(ob) || ob==me ) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));	
@@ -361,25 +361,25 @@ int do_subleader(string arg)
 		if(sizeof(ob_info))
 		{
 			if(ob_info["level"] != 1)
-				return notify_fail("Ö»ÓĞÒ»°ã»áÖÚ¿ÉÒÔ³ÉÎª·ÖÌÃÖ÷¡£\n");
+				return notify_fail("åªæœ‰ä¸€èˆ¬ä¼šä¼—å¯ä»¥æˆä¸ºåˆ†å ‚ä¸»ã€‚\n");
 			if( (int) member_array(sub, query("sub_club"))<0 )
-				return notify_fail("Ä¿Ç°¿ÉÓÃµÄ·Ö¶ÓÎª <Ìı·çÌÃ> <ÌıÓêÌÃ> <ÌìÁúÌÃ> <»ğÁúÌÃ> \n");
+				return notify_fail("ç›®å‰å¯ç”¨çš„åˆ†é˜Ÿä¸º <å¬é£å ‚> <å¬é›¨å ‚> <å¤©é¾™å ‚> <ç«é¾™å ‚> \n");
 			ob_info["level"]=2;
 			ob_info["info1"]=sub;
 			CLUB_D->set_member(CLUB_ID,getuid(ob),ob_info);
 			if(!mark=present(CLUB_MARK,ob))
 			{
-				write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+				write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 			}
 			else
 			{
-	 			message_vision("$N½«$nÌáÉıÎª"+sub+"·ÖÌÃÖ÷, ²¢ºÍ$nÎÕÊÖÃãÀøÒ»·¬¡£\n",me,ob);
+	 			message_vision("$Nå°†$næå‡ä¸º"+sub+"åˆ†å ‚ä¸», å¹¶å’Œ$næ¡æ‰‹å‹‰åŠ±ä¸€ç•ªã€‚\n",me,ob);
 	 			mark->move(ob);
 	 		}
 	 		ob->save();
 	 		return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢Ã»ÓĞ¼ÓÈë"+CLUB_NAME+"¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰åŠ å…¥"+CLUB_NAME+"ã€‚\n");
 	}
 	return 1;
 }
@@ -391,38 +391,38 @@ int do_retire(string arg)
 	mapping me_info,ob_info;
 	me=this_player();
 	
-        if(!arg) return notify_fail("retire <ÈËÃû> \n");
+        if(!arg) return notify_fail("retire <äººå> \n");
         else
         {
                 ob = present(arg, environment(me));
-	        if(!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-		if(!userp(ob) || ob==me) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if(!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+		if(!userp(ob) || ob==me) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 		
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));
 		
 		if(sizeof(ob_info))
 		{
-			if(ob_info["level"] != 2) return notify_fail("¶ÔÏó²¢²»ÊÇ·ÖÌÃÖ÷¡£\n");
+			if(ob_info["level"] != 2) return notify_fail("å¯¹è±¡å¹¶ä¸æ˜¯åˆ†å ‚ä¸»ã€‚\n");
 			sub=ob_info["info1"];
 
 			ob_info["level"]=1;
-			ob_info["info1"]="ÎŞ";
+			ob_info["info1"]="æ— ";
 			CLUB_D->set_member(CLUB_ID,getuid(ob),ob_info);
 
 			if(!mark=present(CLUB_MARK,ob))
 			{
-				write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+				write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 			}
 			else
 			{
-	 			message_vision("$NÃâ³ıÁË$nµÄ"+sub+"·ÖÌÃÖ÷Ö°Îñ¡£\n",me,ob);
+	 			message_vision("$Nå…é™¤äº†$nçš„"+sub+"åˆ†å ‚ä¸»èŒåŠ¡ã€‚\n",me,ob);
 	 			mark->move(ob);
 	 		}
 	 		ob->save();
 	 		return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢Ã»ÓĞ¼ÓÈë"+CLUB_NAME+"¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰åŠ å…¥"+CLUB_NAME+"ã€‚\n");
 	}
 	return 1;
 }
@@ -435,87 +435,87 @@ int do_givepower(string arg)
 	mapping me_info,ob_info;
 	me=this_player();
 	
-        if(!arg) return notify_fail("givepower <ÈËÃû> to <µÈ¼¶>\n");
+        if(!arg) return notify_fail("givepower <äººå> to <ç­‰çº§>\n");
         else
         {
-        	if( sscanf(arg, "%s to %d", id, level)!=2 ) return notify_fail("givepower <ÈËÃû> to <µÈ¼¶>\n");
+        	if( sscanf(arg, "%s to %d", id, level)!=2 ) return notify_fail("givepower <äººå> to <ç­‰çº§>\n");
                 ob = present(id, environment(me));
-	        if(!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-		if(!userp(ob) || ob==me) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if(!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+		if(!userp(ob) || ob==me) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 		
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));
 		
 		if(sizeof(ob_info))
 		{
-			if(ob_info["level"] >= me_info["level"]) return notify_fail("ÄãÃ»ÓĞ×Ê¸ñ¸Ä±ä¶Ô·½µÄÖ°ÎñµÈ¼¶¡£\n");
+			if(ob_info["level"] >= me_info["level"]) return notify_fail("ä½ æ²¡æœ‰èµ„æ ¼æ”¹å˜å¯¹æ–¹çš„èŒåŠ¡ç­‰çº§ã€‚\n");
 			if( wiz_level(ob) > wiz_level(me) && wizardp(ob))
-					return notify_fail("ÄãÃ»ÓĞ×Ê¸ñ¸Ä±ä¶Ô·½µÄÖ°ÎñµÈ¼¶¡£\n");
+					return notify_fail("ä½ æ²¡æœ‰èµ„æ ¼æ”¹å˜å¯¹æ–¹çš„èŒåŠ¡ç­‰çº§ã€‚\n");
 			if(level >= me_info["level"])
-				return notify_fail("ÄãÃ»ÓĞ×Ê¸ñÌáÉı¶Ô·½µÄÖ°ÎñµÈ¼¶µ½Õâ¸öµÈ¼¶¡£\n");
+				return notify_fail("ä½ æ²¡æœ‰èµ„æ ¼æå‡å¯¹æ–¹çš„èŒåŠ¡ç­‰çº§åˆ°è¿™ä¸ªç­‰çº§ã€‚\n");
 			if(level == ob_info["level"])
-				return notify_fail("¶Ô·½ÒÑ¾­ÊÇ"+(string)members_level[level]+"ÁË¡£\n");
+				return notify_fail("å¯¹æ–¹å·²ç»æ˜¯"+(string)members_level[level]+"äº†ã€‚\n");
 			if(level > 5 || level < 1 )
-				return notify_fail("Ä¿Ç°µÈ¼¶·ÖÎª <1:»áÖÚ> <2:ÌÃÖ÷> <3:»¤·¨> <4:³¤ÀÏ> <5:¸±¶´Ö÷> <6:¶´Ö÷> \n");
+				return notify_fail("ç›®å‰ç­‰çº§åˆ†ä¸º <1:ä¼šä¼—> <2:å ‚ä¸»> <3:æŠ¤æ³•> <4:é•¿è€> <5:å‰¯æ´ä¸»> <6:æ´ä¸»> \n");
 			if( level > ob_info["level"] )
 			{
-				type="ÌáÉı";
-				res ="²¢ºÍ$nÎÕÊÖÃãÀøÒ»·¬";
+				type="æå‡";
+				res ="å¹¶å’Œ$næ¡æ‰‹å‹‰åŠ±ä¸€ç•ª";
 			}
 			else
 			{
-				type = "½µ";
-				res ="²¢ÅÄÅÄ$nµÄ¼ç°òÆÚÃã$nÄÜ½«¹¦ÕÛ×ï";
+				type = "é™";
+				res ="å¹¶æ‹æ‹$nçš„è‚©è†€æœŸå‹‰$nèƒ½å°†åŠŸæŠ˜ç½ª";
 			}
 			switch(level)
 			{
 				case 1:
 					ob_info["level"]=1;
-					ob_info["info1"]="ÎŞ";
+					ob_info["info1"]="æ— ";
 		 			ob_info["info2"]=ctime(time());
 		 			ob_info["info3"]=me->name_id(1);
 					break;
 				case 2:
-					return notify_fail("ÇëÓÃsubleaderÖ¸ÁîÀ´Ö¸¶¨Ò»¸ö·ÖÆì¡£\n");
+					return notify_fail("è¯·ç”¨subleaderæŒ‡ä»¤æ¥æŒ‡å®šä¸€ä¸ªåˆ†æ——ã€‚\n");
 					break;
 				case 3:
 					ob_info["level"]=3;
-					ob_info["info1"]="ÎŞ";
+					ob_info["info1"]="æ— ";
 		 			ob_info["info2"]=ctime(time());
 		 			ob_info["info3"]=me->name_id(1);
 					break;
 				case 4:
 					ob_info["level"]=4;
-					ob_info["info1"]="ÎŞ";
+					ob_info["info1"]="æ— ";
 		 			ob_info["info2"]=ctime(time());
 		 			ob_info["info3"]=me->name_id(1);
 					break;
 				case 5:
 					ob_info["level"]=4;
-					ob_info["info1"]="ÎŞ";
+					ob_info["info1"]="æ— ";
 		 			ob_info["info2"]=ctime(time());
 		 			ob_info["info3"]=me->name_id(1);
 					break;
 				case 6:
-					return notify_fail("ÇëÓÃhandoverÖ¸Áî×öÖ¸»ÓÈ¨ÒÆ½»¡£\n");
+					return notify_fail("è¯·ç”¨handoveræŒ‡ä»¤åšæŒ‡æŒ¥æƒç§»äº¤ã€‚\n");
 					break;
-				default: return notify_fail("²ÎÊı´íÎó¡£\n");
+				default: return notify_fail("å‚æ•°é”™è¯¯ã€‚\n");
 				
 			}
 			CLUB_D->set_member(CLUB_ID,getuid(ob),ob_info);
 			if(!mark=present(CLUB_MARK,ob))
 			{
-				write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+				write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 			}
 			else
 			{
-				message_vision("$N½«$nµÄÖ°Î»µÈ¼¶"+type+"Îª"+(string)members_level[level]+"(µÈ¼¶"+(string)level+"), "+res+"¡£\n",me,ob);
+				message_vision("$Nå°†$nçš„èŒä½ç­‰çº§"+type+"ä¸º"+(string)members_level[level]+"(ç­‰çº§"+(string)level+"), "+res+"ã€‚\n",me,ob);
 				mark->move(ob);
 			}
 			ob->save();
 			return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢Ã»ÓĞ¼ÓÈë"+CLUB_NAME+"¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰åŠ å…¥"+CLUB_NAME+"ã€‚\n");
 	}
 	return 1;
 }
@@ -525,14 +525,14 @@ int do_handover(string arg)
 	object ob,mark,me;
 	mapping me_info,ob_info;
 	me=this_player();
-        if(!arg) return notify_fail("ÄãÒª½«´óÈ¨ÒÆ½»¸øË­£¿\n");
+        if(!arg) return notify_fail("ä½ è¦å°†å¤§æƒç§»äº¤ç»™è°ï¼Ÿ\n");
         else
         {
                 ob = present(arg, environment(me));
-	        if (!ob) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
-		if(!userp(ob) || ob==me) return notify_fail("ÕâÀïÓĞÕâ¸öÈËÂğ£¿\n");
+	        if (!ob) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+		if(!userp(ob) || ob==me) return notify_fail("è¿™é‡Œæœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
 		
-		//if(CLUB_D->query_club_leader(CLUB_ID)!=getuid(me)) return notify_fail("Äã²»ÊÇÕæÕıµÄ¶´»áÁìµ¼ÈË¡£\n");
+		//if(CLUB_D->query_club_leader(CLUB_ID)!=getuid(me)) return notify_fail("ä½ ä¸æ˜¯çœŸæ­£çš„æ´ä¼šé¢†å¯¼äººã€‚\n");
 		
 		me_info=CLUB_D->query_member_info(CLUB_ID,getuid(me));
 		ob_info=CLUB_D->query_member_info(CLUB_ID,getuid(ob));
@@ -541,13 +541,13 @@ int do_handover(string arg)
 		 	CLUB_D->set_club_leader(CLUB_ID,getuid(ob));
 		 	
 		 	ob_info["level"]=6;
-		 	ob_info["info1"]="ÎŞ";
+		 	ob_info["info1"]="æ— ";
 		 	ob_info["info2"]=ctime(time());
 		 	ob_info["info3"]=me->name_id(1);
 		 	CLUB_D->set_member(CLUB_ID,getuid(ob),ob_info);
 			
 			me_info["level"]=4;
-		 	me_info["info1"]="ÎŞ";
+		 	me_info["info1"]="æ— ";
 		 	me_info["info2"]=ctime(time());
 		 	me_info["info3"]=me->name_id(1);
 			CLUB_D->set_member(CLUB_ID,getuid(me),me_info);
@@ -555,7 +555,7 @@ int do_handover(string arg)
 		 	mark=present(CLUB_MARK, me);
 		 	if(!mark)
 		 	{
-		 		write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+		 		write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 			}
 			else
 			{
@@ -564,19 +564,19 @@ int do_handover(string arg)
 			mark=present(CLUB_MARK, ob);
 		 	if(!mark)
 		 	{
-		 		write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+		 		write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 			}
 			else
 			{
 				mark->move(ob);
 			}
-			message_vision("$N½«"+CLUB_NAME+"µÄ×ÜÖ¸»ÓÈ¨ÒÆ½»¸ø$n¡£\n",me,ob);
-			message( "channel:dragon",CYN"¡¾"+CLUB_NAME+"¡¿"+me->name(1)+"("+capitalize(me->query("id"))+")½«"+CLUB_NAME+"Ö¸»ÓÈ¨ÒÆ½»¸ø"+ob->name(1)+"("+capitalize(ob->query("id"))+")¡£\n"NOR, users() );
+			message_vision("$Nå°†"+CLUB_NAME+"çš„æ€»æŒ‡æŒ¥æƒç§»äº¤ç»™$nã€‚\n",me,ob);
+			message( "channel:dragon",CYN"ã€"+CLUB_NAME+"ã€‘"+me->name(1)+"("+capitalize(me->query("id"))+")å°†"+CLUB_NAME+"æŒ‡æŒ¥æƒç§»äº¤ç»™"+ob->name(1)+"("+capitalize(ob->query("id"))+")ã€‚\n"NOR, users() );
 			ob->save();
 			me->save();
 			return 1;
 		}
-		 else return notify_fail("¶Ô·½²¢²»ÊÇ"+CLUB_NAME+"µÄÒ»·İ×Ó¡£\n");
+		 else return notify_fail("å¯¹æ–¹å¹¶ä¸æ˜¯"+CLUB_NAME+"çš„ä¸€ä»½å­ã€‚\n");
 	}
 	return 1;
 }
@@ -588,10 +588,10 @@ int do_leaveclub(string arg)
 	me=this_player();
 	
 	if(CLUB_D->query_club_leader(CLUB_ID)==getuid(me))
-		return notify_fail("Äã±ØĞëÏÈ½«´óÈ¨×ªÒÆ²ÅÄÜÀë¿ª"+CLUB_NAME+"¡£\n");
+		return notify_fail("ä½ å¿…é¡»å…ˆå°†å¤§æƒè½¬ç§»æ‰èƒ½ç¦»å¼€"+CLUB_NAME+"ã€‚\n");
 	CLUB_D->remove_member(CLUB_ID,getuid(me));
-	message_vision("$NÖ÷¶¯ÍË³öÁË"+CLUB_NAME+"¡£\n",me);
-	message( "channel:dragon",CYN"¡¾"+CLUB_NAME+"¡¿"+me->name(1)+"("+capitalize(me->query("id"))+")Ö÷¶¯ÍË³öÁË"+CLUB_NAME+"¡£\n"NOR, users() );
+	message_vision("$Nä¸»åŠ¨é€€å‡ºäº†"+CLUB_NAME+"ã€‚\n",me);
+	message( "channel:dragon",CYN"ã€"+CLUB_NAME+"ã€‘"+me->name(1)+"("+capitalize(me->query("id"))+")ä¸»åŠ¨é€€å‡ºäº†"+CLUB_NAME+"ã€‚\n"NOR, users() );
 	tuned_ch = me->query("channels");
 	if( pointerp(tuned_ch) && member_array(CLUB_CHANNEL, tuned_ch)!=-1 )
 	{
@@ -601,7 +601,7 @@ int do_leaveclub(string arg)
 	me->delete("club");
 	if(!mark=present(CLUB_MARK,me))
 	{
-		write("¶´»áĞÅÎïÈ¡µÃÊ§°Ü¡£\n");
+		write("æ´ä¼šä¿¡ç‰©å–å¾—å¤±è´¥ã€‚\n");
 	} else destruct(mark);
 	me->save();
 	return 1;
@@ -611,7 +611,7 @@ int no_suicide(string arg)
 {
 	if(CLUB_D->query_club_leader(CLUB_ID)==getuid(this_player()))
 	{
-		write("ÉíÎª"+CLUB_NAME+"¸ß¼¶³¤¹Ù, ½»³öÖ¸»ÓÈ¨Ö®Ç°²»¿ÉÇáÉú, ÒÔÃâºó¼ÌÎŞÈË¡£\n");
+		write("èº«ä¸º"+CLUB_NAME+"é«˜çº§é•¿å®˜, äº¤å‡ºæŒ‡æŒ¥æƒä¹‹å‰ä¸å¯è½»ç”Ÿ, ä»¥å…åç»§æ— äººã€‚\n");
 		return 1;
 	}
 	return 0;
@@ -625,26 +625,26 @@ int do_listmember(string arg)
 	list=CLUB_D->club_members(CLUB_ID);
 	club=CLUB_D->query_club_record(CLUB_ID);
 	members=keys(club);
-	output="\nÄ¿Ç°"+CLUB_NAME+"µÇ¼ÇÓĞ°¸µÄ³ÉÔ±ÓĞ:\n";
+	output="\nç›®å‰"+CLUB_NAME+"ç™»è®°æœ‰æ¡ˆçš„æˆå‘˜æœ‰:\n";
 	if(arg=="long")
 	{
 		for(i=this_object()->query("club_max_level");i>0;i--)
 		{
 			for(j=0;j<sizeof(members);j++)
 			{
-				if(club[members[j]]["level"]==i) output=sprintf("%s %12s ¶´»áµÈ¼¶: %d\n",output,members[j],i);
+				if(club[members[j]]["level"]==i) output=sprintf("%s %12s æ´ä¼šç­‰çº§: %d\n",output,members[j],i);
 			}
 		}
-		output=sprintf("%s \nÄ¿Ç°%s¹²¼ÆÓĞ: %d Ãû³ÉÔ±¡£\n",output,CLUB_NAME,sizeof(members));
+		output=sprintf("%s \nç›®å‰%så…±è®¡æœ‰: %d åæˆå‘˜ã€‚\n",output,CLUB_NAME,sizeof(members));
 		write(output);
 		return 1;
 	}
 	temp=CLUB_D->query_club_leader(CLUB_ID);
-	output=sprintf("%s Áìµ¼ÈË: %12s\n",output,temp);
+	output=sprintf("%s é¢†å¯¼äºº: %12s\n",output,temp);
 	list-=({temp});
-	output=sprintf("%s ÆäËû:\n",output,temp);
+	output=sprintf("%s å…¶ä»–:\n",output,temp);
 	output+=CLUB_D->show_club_members(CLUB_ID);
-	output=sprintf("%sÄ¿Ç°%s¹²¼ÆÓĞ: %d Ãû³ÉÔ±¡£\n",output,CLUB_NAME,sizeof(members));
+	output=sprintf("%sç›®å‰%så…±è®¡æœ‰: %d åæˆå‘˜ã€‚\n",output,CLUB_NAME,sizeof(members));
 	write(output);
 	return 1;
 }
@@ -656,26 +656,26 @@ int do_help(string arg)
  {
   write(@HELP
 
-       ¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡
-       ©¦                      ¶´»áĞÅÎïµÄ¸¨ÖúËµÃ÷                        ©¦
-       ©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©Ğ©¤©¤©¤©¤©¤©¤©¤©¤©¤©Ğ©¤©¤©¤©¤©¤©¤©È
-       ©¦  Ö¸Áî¸ñÊ½                    ©¦ËµÃ÷              ©¦È¨ÏŞ        ©¦
-       ©À©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©¤©¤©¤©à©¤©¤©¤©¤©¤©¤©È
-       ©¦  members                     ©¦ÁĞ³öÏßÉÏ¶´»á³ÉÔ±  ©¦»áÖÚ        ©¦
-       ©¦  leaveclub                   ©¦Ö÷¶¯ÍË³ö¶´»á      ©¦»áÖÚ        ©¦
-       ©¦  include <ÈËÃû>              ©¦½«Ä³ÈËÊÕÈë·ÖÌÃ    ©¦ÌÃÖ÷×¨ÓÃ    ©¦
-       ©¦  dismiss <ÈËÃû>              ©¦È¡ÏûÄ³ÈË·ÖÌÃÖ°Îñ  ©¦ÌÃÖ÷×¨ÓÃ    ©¦
-       ©¦  jieshou <ÈËÃû>              ©¦ÈÃÄ³ÈË¼ÓÈë¶´»á    ©¦»¤·¨ÒÔÉÏ    ©¦
-       ©¦  kickout <ÈËÃû>              ©¦½«Ä³ÈËÖğ³ö¶´»á    ©¦»¤·¨ÒÔÉÏ    ©¦
-       ©¦  subleader <ÈËÃû> to <·ÖÌÃÃû>©¦Éı¼¶Ä³ÈËÎª·ÖÌÃÖ÷  ©¦»¤·¨ÒÔÉÏ    ©¦
-       ©¦  retire <ÈËÃû>               ©¦³·³ıÄ³ÈË·ÖÌÃÖ÷Ö°Î»©¦»¤·¨ÒÔÉÏ    ©¦
-       ©¦  givepower <ÈËÃû> to <µÈ¼¶>  ©¦¸Ä±äÄ³ÈËµÄÖ°Î»    ©¦³¤ÀÏÒÔÉÏ    ©¦
-       ©¦  handover <ÈËÃû>             ©¦ÕÆÃÅÖ°Îñ½»½Ó      ©¦¶´Ö÷        ©¦
-       ©¦  listmember                  ©¦¶´»áÃû²á          ©¦³¤ÀÏÒÔÉÏ    ©¦
-       ©¸©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©Ø©¤©¤©¤©¤©¤©¤©¤©¤©¤©Ø©¤©¤©¤©¤©¤©¤©¼
-	 ¡ò Ê¹ÓÃ jieshou Ö¸Áî±ØĞë¶Ô·½ÏÈÓÃ joinclub Ö¸ÁîÉêÇë²ÅÄÜÉúĞ§¡£
-         ¡ò Ìı·çÂ¥Ä¿Ç°ÓĞËÄ¸ö·ÖÌÃ: ¡¾Ìı·çÌÃ¡¿¡¢¡¾ÌıÓêÌÃ¡¿¡¢¡¾ÌìÁúÌÃ¡¿¡¢¡¾»ğÁúÌÃ¡¿¡£
-         ¡ò µÈ¼¶·ÖÎª: <1:»áÖÚ> <2:ÌÃÖ÷> <3:»¤·¨> <4:³¤ÀÏ> <5:¸±Â¥Ö÷> <6:Â¥Ö÷>¡£
+       ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€
+       â”‚                      æ´ä¼šä¿¡ç‰©çš„è¾…åŠ©è¯´æ˜                        â”‚
+       â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”¤
+       â”‚  æŒ‡ä»¤æ ¼å¼                    â”‚è¯´æ˜              â”‚æƒé™        â”‚
+       â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”¤
+       â”‚  members                     â”‚åˆ—å‡ºçº¿ä¸Šæ´ä¼šæˆå‘˜  â”‚ä¼šä¼—        â”‚
+       â”‚  leaveclub                   â”‚ä¸»åŠ¨é€€å‡ºæ´ä¼š      â”‚ä¼šä¼—        â”‚
+       â”‚  include <äººå>              â”‚å°†æŸäººæ”¶å…¥åˆ†å ‚    â”‚å ‚ä¸»ä¸“ç”¨    â”‚
+       â”‚  dismiss <äººå>              â”‚å–æ¶ˆæŸäººåˆ†å ‚èŒåŠ¡  â”‚å ‚ä¸»ä¸“ç”¨    â”‚
+       â”‚  jieshou <äººå>              â”‚è®©æŸäººåŠ å…¥æ´ä¼š    â”‚æŠ¤æ³•ä»¥ä¸Š    â”‚
+       â”‚  kickout <äººå>              â”‚å°†æŸäººé€å‡ºæ´ä¼š    â”‚æŠ¤æ³•ä»¥ä¸Š    â”‚
+       â”‚  subleader <äººå> to <åˆ†å ‚å>â”‚å‡çº§æŸäººä¸ºåˆ†å ‚ä¸»  â”‚æŠ¤æ³•ä»¥ä¸Š    â”‚
+       â”‚  retire <äººå>               â”‚æ’¤é™¤æŸäººåˆ†å ‚ä¸»èŒä½â”‚æŠ¤æ³•ä»¥ä¸Š    â”‚
+       â”‚  givepower <äººå> to <ç­‰çº§>  â”‚æ”¹å˜æŸäººçš„èŒä½    â”‚é•¿è€ä»¥ä¸Š    â”‚
+       â”‚  handover <äººå>             â”‚æŒé—¨èŒåŠ¡äº¤æ¥      â”‚æ´ä¸»        â”‚
+       â”‚  listmember                  â”‚æ´ä¼šåå†Œ          â”‚é•¿è€ä»¥ä¸Š    â”‚
+       â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”˜
+	 â— ä½¿ç”¨ jieshou æŒ‡ä»¤å¿…é¡»å¯¹æ–¹å…ˆç”¨ joinclub æŒ‡ä»¤ç”³è¯·æ‰èƒ½ç”Ÿæ•ˆã€‚
+         â— å¬é£æ¥¼ç›®å‰æœ‰å››ä¸ªåˆ†å ‚: ã€å¬é£å ‚ã€‘ã€ã€å¬é›¨å ‚ã€‘ã€ã€å¤©é¾™å ‚ã€‘ã€ã€ç«é¾™å ‚ã€‘ã€‚
+         â— ç­‰çº§åˆ†ä¸º: <1:ä¼šä¼—> <2:å ‚ä¸»> <3:æŠ¤æ³•> <4:é•¿è€> <5:å‰¯æ¥¼ä¸»> <6:æ¥¼ä¸»>ã€‚
 
 HELP
   );
@@ -688,20 +688,20 @@ int do_about(string arg)
  if(arg=="dragon")
  {
   write(@ABOUT
-¡ñÌı·çÂ¥ĞÅÎï£­¿ñÁúÁî
+â—å¬é£æ¥¼ä¿¡ç‰©ï¼ç‹‚é¾™ä»¤
 
-    »°ËµÉñ»°Ê±´ú£¬¾ÅÌìÖ®ÍâÓĞÒ»ÔÂÖ®Ê¯×¹ÈëÁË·²¼ä£¬µ¼ÖÂµ±Ê±ÔÚ·²
-  ¼ä·Ç³£ĞËÊ¢µÄÁú×åÔâµ½»ÙÃğ¡£
+    è¯è¯´ç¥è¯æ—¶ä»£ï¼Œä¹å¤©ä¹‹å¤–æœ‰ä¸€æœˆä¹‹çŸ³å å…¥äº†å‡¡é—´ï¼Œå¯¼è‡´å½“æ—¶åœ¨å‡¡
+  é—´éå¸¸å…´ç››çš„é¾™æ—é­åˆ°æ¯ç­ã€‚
 
-    ¹âÒõËÆ¼ı£¬ÈÕÔÂÈçÊè....
+    å…‰é˜´ä¼¼ç®­ï¼Œæ—¥æœˆå¦‚ç–....
 
-    ¶øÔÚ´ËÔÖÄÑÖ®ºó£¬¾­¹ıÊ±¼äµÄÄ¥Á·....ÈËÀàÆ¾ÖøÌì¸³µÄ±¾ÄÜÂıÂı
-  µØ³É³¤¡¡¶øÉñ»°Ê±´úµÄ¹ÊÊÂ£¬»¹¼ä½ÓÁ÷´«ÔÚÕâ¸öÊÀ½ç¡¡
+    è€Œåœ¨æ­¤ç¾éš¾ä¹‹åï¼Œç»è¿‡æ—¶é—´çš„ç£¨ç»ƒ....äººç±»å‡­è‘—å¤©èµ‹çš„æœ¬èƒ½æ…¢æ…¢
+  åœ°æˆé•¿ã€€è€Œç¥è¯æ—¶ä»£çš„æ•…äº‹ï¼Œè¿˜é—´æ¥æµä¼ åœ¨è¿™ä¸ªä¸–ç•Œã€€
 
-    ÆäÖĞÒ»¸ö×îÁî½­¹ÊÈËÊ¿ÎÅÖ®ĞÄ¶¯µÄ£¬¾ÍÊÇÉñ»°Ê±´úÔøĞËÊ¢Ò»Ê±£¬
-  Áú×å×åÈËµÄ¡¶ÁúÑÀ¡·¶øÕâ±¦ÎïÏà´«²»ÊÇÆÕÍ¨Áú×å×åÈËÖ®ÑÀ£¬¶øÊÇËû
-  ÃÇ»ÊÕßÖ®ÑÀ¡¡´«ÎÅËµ£¬ÁúµÄÑÀ¾ßÓĞºÜ´óµÄÁéÆø£¬¶ø×îÄÚ²¿µÄÑÀ¸ü²Ø
-  ÓĞÌ«¹ÅÖ®Á¦£¬ÄÜÁîÈË¹¦Á¦´óÔöµ«ÓÃ·¨¾Í²»µÃ¶øÖªÁË...
+    å…¶ä¸­ä¸€ä¸ªæœ€ä»¤æ±Ÿæ•…äººå£«é—»ä¹‹å¿ƒåŠ¨çš„ï¼Œå°±æ˜¯ç¥è¯æ—¶ä»£æ›¾å…´ç››ä¸€æ—¶ï¼Œ
+  é¾™æ—æ—äººçš„ã€Šé¾™ç‰™ã€‹è€Œè¿™å®ç‰©ç›¸ä¼ ä¸æ˜¯æ™®é€šé¾™æ—æ—äººä¹‹ç‰™ï¼Œè€Œæ˜¯ä»–
+  ä»¬çš‡è€…ä¹‹ç‰™ã€€ä¼ é—»è¯´ï¼Œé¾™çš„ç‰™å…·æœ‰å¾ˆå¤§çš„çµæ°”ï¼Œè€Œæœ€å†…éƒ¨çš„ç‰™æ›´è—
+  æœ‰å¤ªå¤ä¹‹åŠ›ï¼Œèƒ½ä»¤äººåŠŸåŠ›å¤§å¢ä½†ç”¨æ³•å°±ä¸å¾—è€ŒçŸ¥äº†...
 
 
 ABOUT

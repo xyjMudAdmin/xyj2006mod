@@ -6,11 +6,11 @@ inherit F_MASTER;
 
 void create()
 {
-        set_name("ÕÔÁé¶ù", ({ "zhao linger", "linger"}));
+        set_name("èµµçµå„¿", ({ "zhao linger", "linger"}));
         set("title","");
         set("long", 
-"ÕÔÁé¶ùÊÇÅ®ÎĞÖ®ºó£¬µ±È»ÊÇ°ëÈËÉß¡£\n");
-        set("gender", "Å®ĞÔ");
+"èµµçµå„¿æ˜¯å¥³æ¶¡ä¹‹åï¼Œå½“ç„¶æ˜¯åŠäººè›‡ã€‚\n");
+        set("gender", "å¥³æ€§");
         set("age", 15);
         set("attitude", "peaceful");
         set("str", 30);
@@ -38,7 +38,7 @@ void create()
         set_skill("parry", 100);
         set_skill("spells",150);
         set("inquiry", ([
-                "ÀîåĞÒ£" : "ÄãÄÜ´øÎÒÈ¥ÕÒåĞÒ£¸ç¸çÂğ£¿£¡\n",
+                "æé€é¥" : "ä½ èƒ½å¸¦æˆ‘å»æ‰¾é€é¥å“¥å“¥å—ï¼Ÿï¼\n",
         ]));
         setup();
 
@@ -56,12 +56,12 @@ int do_daying(string arg)
         object who = this_player();
         object me = this_object();
         if(me->query_temp("help_offer") != 0)
-                return notify_fail("Áé¶ùµÀ£º¡°"+who->query("name")+"ÒÑ¾­´ğÓ¦ÎÒÁË£¡\n¡±");
-        message_vision("$N´ğÓ¦ÕÔÁé¶ù£¡\n", this_player());
+                return notify_fail("çµå„¿é“ï¼šâ€œ"+who->query("name")+"å·²ç»ç­”åº”æˆ‘äº†ï¼\nâ€");
+        message_vision("$Nç­”åº”èµµçµå„¿ï¼\n", this_player());
         command("jump "+who->query("id"));
         command("kiss "+who->query("id"));
         command("follow "+who->query("id"));
-        command("say "+"ÄÇ¾Í°İÍĞÄãÀ²£¡\n");
+        command("say "+"é‚£å°±æ‹œæ‰˜ä½ å•¦ï¼\n");
         me->set_temp("help_offer",who->query("name"));
         who->set_temp("shushan/linger_daying",1);
 

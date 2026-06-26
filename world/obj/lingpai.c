@@ -6,14 +6,14 @@ void create(string banghui)
 {
 	if( banghui)	set("banghui",banghui);
 	if(! restore())	{
-		set_name("ÎŞĞ§ÁîÅÆ",({"lingpai"}));
+		set_name("æ— æ•ˆä»¤ç‰Œ",({"lingpai"}));
 		set("no_use",1);
 	}
 	else	{
-		set_name(banghui+"ÁîÅÆ",({"lingpai"}));
+		set_name(banghui+"ä»¤ç‰Œ",({"lingpai"}));
 		set("no_use",0);
 	}
-	set("unit","¿é");
+	set("unit","å—");
         seteuid(getuid());
 }
 

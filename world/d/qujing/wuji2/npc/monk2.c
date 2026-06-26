@@ -4,8 +4,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÊØËÂÉ®", ({"shousi seng", "seng"}));
-  set("gender", "ÄĞĞÔ");
+  set_name("å®ˆå¯ºåƒ§", ({"shousi seng", "seng"}));
+  set("gender", "ç”·æ€§");
   set("combat_exp", 1000+random(50000));
   set("age", 40+random(20));
   set("per", 14+random(20));

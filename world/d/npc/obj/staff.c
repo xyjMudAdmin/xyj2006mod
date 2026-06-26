@@ -7,17 +7,17 @@ inherit STAFF;
 
 void create()
 {
-	set_name(CYN"Æß±¦ìøÕÈ"NOR, ({ "fo zhang","staff","zhang" }) );
+	set_name(CYN"ä¸ƒå®ç¦…æ–"NOR, ({ "fo zhang","staff","zhang" }) );
 	set_weight(6000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "¸ù");
+		set("unit", "æ ¹");
                 set("no_put",1);
                 set("no_zm",1);
 //                set("no_give",1);
 
-		set("long",CYN"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÆß±¦ìøÕÈ£\n"NOR);
+		set("long",CYN"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šä¸ƒå®ç¦…æ–î–¢n"NOR);
 		set("value", 0);
 		set("material", "steel");
 	}

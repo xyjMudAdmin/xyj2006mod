@@ -5,12 +5,12 @@
 inherit ITEM;
 void create()
 {
-        set_name("Óã¸Í", ({"yu gan"}));
+        set_name("é±¼ç«¿", ({"yu gan"}));
         set_weight(1000);
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("value", 50);
                 set("material", "wood");
-                set("wield_msg", "$N°Ñ$nÎÕÔÚÊÖÖÐ£®\n");
+                set("wield_msg", "$NæŠŠ$næ¡åœ¨æ‰‹ä¸­ï¼Ž\n");
 
         setup();
 }
@@ -23,20 +23,20 @@ int do_fish()
    object me=this_player();
      string env;
     if( me->query("fish") )
-        return notify_fail("ÄãÏÖÔÚ²»ÕýÔÚµöÂð£¿\n");
+        return notify_fail("ä½ çŽ°åœ¨ä¸æ­£åœ¨é’“å—ï¼Ÿ\n");
     if( interactive(me) &&me->query("combat_exp") > 1000000 )
-        return notify_fail("Äã»¹ÊÇÈ¥ÕÒµãÆäËüÊÂÇé¸É°É£¬µöÓãÂï£¬¾ÍÈÃ¸øÐ¡±²¸É°É¡£\n");
+        return notify_fail("ä½ è¿˜æ˜¯åŽ»æ‰¾ç‚¹å…¶å®ƒäº‹æƒ…å¹²å§ï¼Œé’“é±¼å˜›ï¼Œå°±è®©ç»™å°è¾ˆå¹²å§ã€‚\n");
     if ( time() - me->query("last_fish") < 60 )
-        return notify_fail("ÎÒ¿´Äã»¹ÊÇ¹ý»áÔÙÀ´µö°É¡£\n");
+        return notify_fail("æˆ‘çœ‹ä½ è¿˜æ˜¯è¿‡ä¼šå†æ¥é’“å§ã€‚\n");
     if(me->is_busy())
-        return notify_fail("ÄãÕýÃ¦×ÅÄØ£¡\n");
+        return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼\n");
     env=environment(me)->query("short");
-    if(env!="[1;33mµöÓãÌ¨[m")
-        return notify_fail("ÕâÎ»¿Í¹ÙÊÇ²»ÊÇÍ·ÄÔ·¢ÈÈ£¿\n");
+    if(env!="[1;33mé’“é±¼å°[m")
+        return notify_fail("è¿™ä½å®¢å®˜æ˜¯ä¸æ˜¯å¤´è„‘å‘çƒ­ï¼Ÿ\n");
     if((int)me->query("kee") <80)
-        return notify_fail("ÄãÏÖÔÚ¾«Éñ×´¿ö²»ºÃ£¬ÊÇµö²»ÉÏÀ´ÓãµÄ£¡\n");
+        return notify_fail("ä½ çŽ°åœ¨ç²¾ç¥žçŠ¶å†µä¸å¥½ï¼Œæ˜¯é’“ä¸ä¸Šæ¥é±¼çš„ï¼\n");
     me->set("fish");
-    message_vision( CYN "$N´©ºÃÓã¶ü£¬ÓÃÁ¦Ò»Ë¦£¬°Ñ¹³×ÓË¦µ½ÁËºÓÖÐ¼ä¡£\n" NOR, me);
+    message_vision( CYN "$Nç©¿å¥½é±¼é¥µï¼Œç”¨åŠ›ä¸€ç”©ï¼ŒæŠŠé’©å­ç”©åˆ°äº†æ²³ä¸­é—´ã€‚\n" NOR, me);
     me->start_busy(5);
     call_out("zhai1",1,me);
     call_out("zhai2",3+random(2),me);
@@ -45,18 +45,18 @@ int do_fish()
 }
 void zhai1(object me)
 {
-   message_vision( GRN "$N¶¢×ÅÓã¸¡£¬µ«ÊÇËüºÃÏó¸ù±¾¾ÍÃ»ÓÐ¶¯¹ý¡£\n"NOR, me);
+   message_vision( GRN "$Nç›¯ç€é±¼æµ®ï¼Œä½†æ˜¯å®ƒå¥½è±¡æ ¹æœ¬å°±æ²¡æœ‰åŠ¨è¿‡ã€‚\n"NOR, me);
 }
 void zhai2(object me)
 {
-   message_vision( YEL "$N¿´µ½Óã¸¡ºÃÏó¶¯ÁËÒ»ÏÂ£¬×ÐÏ¸¿´£¡ÓÐÓãÉÏ¹³ÁË£¡\n", 
+   message_vision( YEL "$Nçœ‹åˆ°é±¼æµ®å¥½è±¡åŠ¨äº†ä¸€ä¸‹ï¼Œä»”ç»†çœ‹ï¼æœ‰é±¼ä¸Šé’©äº†ï¼\n", 
 me); 
 }
 void finish_zhai(object me)
 {
    object ob;    
    if ( random(3) == 1) {
-   tell_object(me,"Õæµ¹Ã¹£¬ÄãÊ²Ã´Ò²Ã»ÓÐµöÉÏÀ´¡£\n");
+   tell_object(me,"çœŸå€’éœ‰ï¼Œä½ ä»€ä¹ˆä¹Ÿæ²¡æœ‰é’“ä¸Šæ¥ã€‚\n");
    return 0;  }
    if ( me->query("combat_exp") < 1000000 ) {
    if ( me->query("combat_exp") < 10000 )
@@ -67,7 +67,7 @@ void finish_zhai(object me)
    ob = new("/d/jz/obj/fish3");
         }   
    ob->move(environment(me));      
-   tell_object(me,"ÄãµöÉÏÁËÒ»Ìõ" + ob->query("name") +"¡£\n");
+   tell_object(me,"ä½ é’“ä¸Šäº†ä¸€æ¡" + ob->query("name") +"ã€‚\n");
    me->add("combat_exp",20+random(5));
    me->add("potential",2);
    me->delete("fish");

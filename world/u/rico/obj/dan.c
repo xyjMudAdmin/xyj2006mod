@@ -8,24 +8,24 @@ void init();
 void init()
 {
   if (!wizardp(this_player())) {
-    set("no_give","ÕâÃ´Õä¹óµÄÒ©£¬ÄÄÄÜËæ±ã¸øÈË£¿\n");
-    set("no_drop","ÕâÃ´±¦¹óµÄµ¤Ò©£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
-    set("no_sell","·²ÈËÄÄÀïÖªµÀ"+this_object()->query("name")+"µÄ¼ÛÖµ£¿»¹ÊÇ×Ô¼ºÁô×Å°É¡£\n");
+    set("no_give","è¿™ä¹ˆçè´µçš„è¯ï¼Œå“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
+    set("no_drop","è¿™ä¹ˆå®è´µçš„ä¸¹è¯ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
+    set("no_sell","å‡¡äººå“ªé‡ŒçŸ¥é“"+this_object()->query("name")+"çš„ä»·å€¼ï¼Ÿè¿˜æ˜¯è‡ªå·±ç•™ç€å§ã€‚\n");
   }                                    
     add_action("do_eat", "eat");
 }
 
 void create()
 {
-  set_name(HIW "ÎŞÃûµ¤" NOR, ({"wuming dan","dan"}));
+  set_name(HIW "æ— åä¸¹" NOR, ({"wuming dan","dan"}));
   set_weight(200);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "Ã¶");
-    set("long", "Ò»Ã¶²»ÖªµÀÓĞÊ²Ã´ÓÃµÄµ¤¡£\n");
+    set("unit", "æš");
+    set("long", "ä¸€æšä¸çŸ¥é“æœ‰ä»€ä¹ˆç”¨çš„ä¸¹ã€‚\n");
     set("value", 5000);
-        set("drug_type", "²¹Æ·");
+        set("drug_type", "è¡¥å“");
   }
 
   set("is_monitored",0);
@@ -39,7 +39,7 @@ int do_eat(string arg)
 
    me->add_maximum_force(500);
    me->add_maximum_mana(500);
-  message_vision("$N³ÔÏÂÒ»¿Åµ¤Ò©,²»¹ıÃ»ÓĞÊ²Ã´·´Ó¦.\n");
+  message_vision("$Nåƒä¸‹ä¸€é¢—ä¸¹è¯,ä¸è¿‡æ²¡æœ‰ä»€ä¹ˆååº”.\n");
   destruct(this_object());
   return 1;
 }

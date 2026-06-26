@@ -4,20 +4,20 @@ inherit SWORD;
 inherit F_UNIQUE;
 void create()
 {
-        set_name( HIC "Â¾ÏÉ½£" NOR, ({ "luxian jian", "jian", "sword" }) );
+        set_name( HIC "æˆ®ä»™å‰‘" NOR, ({ "luxian jian", "jian", "sword" }) );
         set_weight(7000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("long",
                         
-"Â¾ÏÉ½£\n"
+"æˆ®ä»™å‰‘\n"
 );
                 set("value", 0);
                 set("material", "steel");
-                set("wield_msg", "$N¡¸à§¡¹µØÒ»Éù³é³öÒ»°Ñ$nÎÕÔÚÊÖÖĞ¡£\n");
-                set("unequip_msg", "$N½«ÊÖÖĞµÄ$n²åÈëÑü¼äµÄ½£ÇÊ¡£\n");
+                set("wield_msg", "$Nã€Œå”°ã€åœ°ä¸€å£°æŠ½å‡ºä¸€æŠŠ$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+                set("unequip_msg", "$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°é—´çš„å‰‘é˜ã€‚\n");
         }
 
    set("no_sell", 1);
@@ -41,7 +41,7 @@ mixed hit_ob(object me, object victim, int damage_bonus)
         if(dam > pro)
         {
 //victim->start_busy(1);
-        return HIY "Â¾ÏÉ½£ºöÈ»·¢³öÒ«ÑÛµÄ¹âÃ¢£¬$nÑÛ¾¦¶¼Õö²»¿ªÁË¡£\n" NOR;
+        return HIY "æˆ®ä»™å‰‘å¿½ç„¶å‘å‡ºè€€çœ¼çš„å…‰èŠ’ï¼Œ$nçœ¼ç›éƒ½çä¸å¼€äº†ã€‚\n" NOR;
         }
 }
  

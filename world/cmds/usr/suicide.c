@@ -8,38 +8,38 @@ int main(object me, string arg)
 {
 	object ob;
 	if( me->is_busy() )
-		return notify_fail("ÄãÉÏÒ»¸ö¶¯×÷»¹Ã»Íê³É¡£\n");
+		return notify_fail("ä½ ä¸Šä¸€ä¸ªåŠ¨ä½œè¿˜æ²¡å®Œæˆã€‚\n");
 
 	if( !arg ) {
-		write("ÄãÖØĞÂÍ¶Ì¥¡£\n");
+		write("ä½ é‡æ–°æŠ•èƒã€‚\n");
 		return 1;
 	}
 
 	if( arg!="-f" ) 
-		return notify_fail("×ÔÉ±ÓĞÁ½ÖÖ£¬ÄúÊÇÒªÓÀÔ¶ËÀµô»¹ÊÇÖØĞÂÍ¶Ì¥£¿\n");
+		return notify_fail("è‡ªæ€æœ‰ä¸¤ç§ï¼Œæ‚¨æ˜¯è¦æ°¸è¿œæ­»æ‰è¿˜æ˜¯é‡æ–°æŠ•èƒï¼Ÿ\n");
 
 	if(wizardp(me))
-	    return notify_fail("Çë²»Òª×ÔÉ±µôÎ×Ê¦ÕÊºÅ£¬Ğ»Ğ»£¡\n");
+	    return notify_fail("è¯·ä¸è¦è‡ªæ€æ‰å·«å¸ˆå¸å·ï¼Œè°¢è°¢ï¼\n");
 
 	ob = me->query_temp("link_ob");
    	if( !ob ) 
-   	    return notify_fail("Äã²»ÊÇÕı³£Í¾¾¶½øÀ´µÄ,²»ÄÜ×ÔÉ±£¡\n");;
+   	    return notify_fail("ä½ ä¸æ˜¯æ­£å¸¸é€”å¾„è¿›æ¥çš„,ä¸èƒ½è‡ªæ€ï¼\n");;
         while( ob && ob->is_character() ) ob = ob->query_temp("link_ob");
       if(!me->query_temp("suicide")||time()-(int)me->query_temp("suicide")>30)
-        CHANNEL_D->do_channel(this_object(),"rumor",me->name()+"ËÆºõÊÊÓ¦²»ÁËÎ÷ÓÎ¼Ç2006µÄ¶à²ÊÉú»î£¬Ïë´òÍËÌÃ¹Ä¡£");
+        CHANNEL_D->do_channel(this_object(),"rumor",me->name()+"ä¼¼ä¹é€‚åº”ä¸äº†è¥¿æ¸¸è®°2006çš„å¤šå½©ç”Ÿæ´»ï¼Œæƒ³æ‰“é€€å ‚é¼“ã€‚");
 	me->set_temp("suicide",time());
        
         if(ob->query("super_password"))
       {
-        write("Èç¹ûÄúÑ¡ÔñÓÀÔ¶ËÀµôµÄ×ÔÉ±·½Ê½£¬Õâ¸öÈËÎïµÄ×ÊÁÏ¾ÍÓÀÔ¶É¾³ıÁË£¬ÇëÎñ±Ø\n"
-                "¿¼ÂÇÇå³ş£¬È·¶¨µÄ»°ÇëÊäÈëÄúµÄ¹ÜÀíÃÜÂë£º");
+        write("å¦‚æœæ‚¨é€‰æ‹©æ°¸è¿œæ­»æ‰çš„è‡ªæ€æ–¹å¼ï¼Œè¿™ä¸ªäººç‰©çš„èµ„æ–™å°±æ°¸è¿œåˆ é™¤äº†ï¼Œè¯·åŠ¡å¿…\n"
+                "è€ƒè™‘æ¸…æ¥šï¼Œç¡®å®šçš„è¯è¯·è¾“å…¥æ‚¨çš„ç®¡ç†å¯†ç ï¼š");
         input_to("check_super_password",1,me,1);
         return 1;
       }   
       else 
       {
-      	 write("Èç¹ûÄúÑ¡ÔñÓÀÔ¶ËÀµôµÄ×ÔÉ±·½Ê½£¬Õâ¸öÈËÎïµÄ×ÊÁÏ¾ÍÓÀÔ¶É¾³ıÁË£¬ÇëÎñ±Ø\n"
-                "¿¼ÂÇÇå³ş£¬ÒòÎªÄãÃ»ÓĞÉè¶¨¹ÜÀíÃÜÂë£¬ËùÒÔÇëÊäÈëÄúµÄµÇÂ½ÃÜÂë£º");
+      	 write("å¦‚æœæ‚¨é€‰æ‹©æ°¸è¿œæ­»æ‰çš„è‡ªæ€æ–¹å¼ï¼Œè¿™ä¸ªäººç‰©çš„èµ„æ–™å°±æ°¸è¿œåˆ é™¤äº†ï¼Œè¯·åŠ¡å¿…\n"
+                "è€ƒè™‘æ¸…æ¥šï¼Œå› ä¸ºä½ æ²¡æœ‰è®¾å®šç®¡ç†å¯†ç ï¼Œæ‰€ä»¥è¯·è¾“å…¥æ‚¨çš„ç™»é™†å¯†ç ï¼š");
          input_to("check_password", 1, me, 1);
 	return 1;
 	}
@@ -53,13 +53,13 @@ private void check_super_password(string passwd, object me, int forever)
 	link_ob = me->query_temp("link_ob");
 	old_pass = link_ob->query("super_password");
 	if( crypt(passwd, old_pass)!=old_pass ) {
-		write("¹ÜÀíÃÜÂë´íÎó£¡\n");
+		write("ç®¡ç†å¯†ç é”™è¯¯ï¼\n");
 		return;
 	}
 
 	if (forever) {
 		tell_object( me,
-			HIR "\n\nÄã¾ö¶¨Òª×ÔÉ±ÁË£¬Èç¹ûÈıÊ®ÃëÖÓÄÚ²»ºó»Ú£¬¾ÍÕæ\nµÄÓÀ±ğÁË£¬Äã»¹ÓĞºÜ¶àÊÂÇéÃ»×öÍê°É£¿\n\n\n" NOR);
+			HIR "\n\nä½ å†³å®šè¦è‡ªæ€äº†ï¼Œå¦‚æœä¸‰åç§’é’Ÿå†…ä¸åæ‚”ï¼Œå°±çœŸ\nçš„æ°¸åˆ«äº†ï¼Œä½ è¿˜æœ‰å¾ˆå¤šäº‹æƒ…æ²¡åšå®Œå§ï¼Ÿ\n\n\n" NOR);
 		me->set_temp("suicide_countdown", 30);
 		me->start_busy( (: call_other, this_object(), "slow_suicide" :) );
 	}
@@ -73,13 +73,13 @@ private void check_password(string passwd, object me, int forever)
 	link_ob = me->query_temp("link_ob");
 	old_pass = link_ob->query("password");
 	if( crypt(passwd, old_pass)!=old_pass ) {
-		write("µÇÂ½ÃÜÂë´íÎó£¡\n");
+		write("ç™»é™†å¯†ç é”™è¯¯ï¼\n");
 		return;
 	}
 
 	if (forever) {
 		tell_object( me,
-			HIR "\n\nÄã¾ö¶¨Òª×ÔÉ±ÁË£¬Èç¹ûÈıÊ®ÃëÖÓÄÚ²»ºó»Ú£¨quit£©£¬¾ÍÕæµÄÓÀ±ğÁË¡£\n\n\n" NOR);
+			HIR "\n\nä½ å†³å®šè¦è‡ªæ€äº†ï¼Œå¦‚æœä¸‰åç§’é’Ÿå†…ä¸åæ‚”ï¼ˆquitï¼‰ï¼Œå°±çœŸçš„æ°¸åˆ«äº†ã€‚\n\n\n" NOR);
 		me->set_temp("suicide_countdown", 30);
 		me->start_busy( (: call_other, this_object(), "slow_suicide" :) );
 	}
@@ -96,8 +96,8 @@ private int slow_suicide(object me)
 	if( stage > 1 ) {
 		if( stage%5 == 0 )
 		  tell_object(me, 
-			HIR "Äã»¹ÓĞ " + stage + " ÃëµÄÊ±¼ä¿ÉÒÔºó»Ú¡£"+
-			"(ÓÃquitÃüÁîÀ´ºó»Ú)\n" NOR);
+			HIR "ä½ è¿˜æœ‰ " + stage + " ç§’çš„æ—¶é—´å¯ä»¥åæ‚”ã€‚"+
+			"(ç”¨quitå‘½ä»¤æ¥åæ‚”)\n" NOR);
 		return 1;
 	}
 
@@ -127,10 +127,10 @@ private int slow_suicide(object me)
 	  rm("/data/mail/"+couple[0..0]+"/"+couple+__SAVE_EXTENSION__);
 
 
-	write("ºÃ°É£¬ÓÀ±ğÁË:(\n");
+	write("å¥½å§ï¼Œæ°¸åˆ«äº†:(\n");
 	tell_room(environment(me), me->name() +
-		"×ÔÉ±ÁË£¬ÒÔºóÄãÔÙÒ²¿´²»µ½Õâ¸öÈËÁË¡£\n", ({me}));
-	CHANNEL_D->do_channel(this_object(),"rumor",me->name()+"Ã»ÓĞ»îÏÂÈ¥µÄÓÂÆø£¬¹ıÔçµØ×ÔÎÒ»ÙÃğÁË¡£");
+		"è‡ªæ€äº†ï¼Œä»¥åä½ å†ä¹Ÿçœ‹ä¸åˆ°è¿™ä¸ªäººäº†ã€‚\n", ({me}));
+	CHANNEL_D->do_channel(this_object(),"rumor",me->name()+"æ²¡æœ‰æ´»ä¸‹å»çš„å‹‡æ°”ï¼Œè¿‡æ—©åœ°è‡ªæˆ‘æ¯ç­äº†ã€‚");
 	destruct(me);
 	return 0;
 }
@@ -138,16 +138,16 @@ private int slow_suicide(object me)
 int help (object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½: suicide [-f]
+æŒ‡ä»¤æ ¼å¼: suicide [-f]
  
-Èç¹ûÒòÎªÄ³ÖÖÔ­ÒòÄã²»Ïë»îÁË, Äã¿ÉÒÔÑ¡Ôñ×ÔÉ±.
-×ÔÉ±·ÖÁ½ÖÖ:
+å¦‚æœå› ä¸ºæŸç§åŸå› ä½ ä¸æƒ³æ´»äº†, ä½ å¯ä»¥é€‰æ‹©è‡ªæ€.
+è‡ªæ€åˆ†ä¸¤ç§:
  
-suicide    : ÖØĞÂÍ¶Ì¥
-suicide -f : ÓÀÔ¶µÄ³ıÈ¥Íæ¼Ò×ÊÁÏ, ÏµÍ³»áÒªÇóÄã
-             ÊäÈëÃÜÂëÒÔÈ·ÈÏÉí·İ.
+suicide    : é‡æ–°æŠ•èƒ
+suicide -f : æ°¸è¿œçš„é™¤å»ç©å®¶èµ„æ–™, ç³»ç»Ÿä¼šè¦æ±‚ä½ 
+             è¾“å…¥å¯†ç ä»¥ç¡®è®¤èº«ä»½.
  
-ÇëÉ÷ÖØÑ¡Ôñ :)
+è¯·æ…é‡é€‰æ‹© :)
  
 HELP
 );

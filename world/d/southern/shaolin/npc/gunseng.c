@@ -6,11 +6,11 @@ inherit NPC;
 void create()
 {
 
-	set_name("¹÷É®", ({"gun seng", "seng"}));
-	set("gender", "ÄĞĞÔ" );
-	set("title", "ÉÙÁÖËÂ" );
+	set_name("æ£åƒ§", ({"gun seng", "seng"}));
+	set("gender", "ç”·æ€§" );
+	set("title", "å°‘æ—å¯º" );
 	set("age", 28);
-	set("long", "ÉÙÁÖËÂÊØËÂ¹÷É®¡£\n");
+	set("long", "å°‘æ—å¯ºå®ˆå¯ºæ£åƒ§ã€‚\n");
 	set("class", "bonze");
 	set("attitude", "heroism");
 

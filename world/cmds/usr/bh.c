@@ -1,5 +1,5 @@
 // by gslxz@mhsj 1/7/2001
-// bh.c °ï»áÆµµÀ
+// bh.c å¸®ä¼šé¢‘é“
 #include <ansi.h>
 
 inherit F_CLEAN_UP;
@@ -10,9 +10,9 @@ int main(object me, string arg)
 	string bh;
 	int i;
 
-	if( !arg)	return notify_fail("ÄãÒªËµÊ²Ã´£¿\n");
+	if( !arg)	return notify_fail("ä½ è¦è¯´ä»€ä¹ˆï¼Ÿ\n");
 	bh=(string)me->query("banghui");
-	if( !bh)	return notify_fail("ÄãÃ»ÓĞÈë°ï»á£¬ÎŞ·¨Ê¹ÓÃ°ï»áÆµµÀ¡£\n");
+	if( !bh)	return notify_fail("ä½ æ²¡æœ‰å…¥å¸®ä¼šï¼Œæ— æ³•ä½¿ç”¨å¸®ä¼šé¢‘é“ã€‚\n");
 	member=users();
 	for(i=0;i<sizeof(member);i++)	{
 		if( !objectp(member[i]))	member[i]=0;
@@ -21,16 +21,16 @@ int main(object me, string arg)
 	}
 	member-=({ 0 });
 // by gslxz@mhsj 1/7/2001
-	message("banghui",HIG"¡¾"+bh+"¡¿"+me->query("name")+"("+me->query("id")+")£º"+arg+"\n"NOR,
+	message("banghui",HIG"ã€"+bh+"ã€‘"+me->query("name")+"("+me->query("id")+")ï¼š"+arg+"\n"NOR,
 		member);
 	return 1;
 }
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : bh <ÄÚÈİ>
+æŒ‡ä»¤æ ¼å¼ : bh <å†…å®¹>
 
-±¾Ö¸ÁîÓÃÓÚ°ï»á³ÉÔ±µÄÄÚ²¿½»Á÷¡£
+æœ¬æŒ‡ä»¤ç”¨äºå¸®ä¼šæˆå‘˜çš„å†…éƒ¨äº¤æµã€‚
 
 HELP
         );

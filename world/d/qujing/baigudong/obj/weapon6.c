@@ -4,9 +4,9 @@ inherit RAKE;
 
 void create()
 {
-  set_name("Çå¹Ç°Ò", ({ "zhushan pa", "pa", "rake" }) );
+  set_name("æ¸…éª¨è€™", ({ "zhushan pa", "pa", "rake" }) );
   init_rake(35);
-  set("unit", "¸ù");
+  set("unit", "æ ¹");
   set_weight(1000);
   if( clonep() )
      set_default_object(__FILE__);

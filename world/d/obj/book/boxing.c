@@ -1,17 +1,17 @@
 
-//È­»÷Êõ
+//æ‹³å‡»æœ¯
 inherit ITEM;
 void create()
 {
-        set_name("¡¼È­»÷ÈëÃÅ¡½", ({"quan ji", "book"}));
+        set_name("ã€–æ‹³å‡»å…¥é—¨ã€—", ({"quan ji", "book"}));
         set_weight(1000);
         if( clonep() )
         set_default_object(__FILE__);
         else {
-        set("unit", "±¾");
+        set("unit", "æœ¬");
         set("value", 100);
   set("long",
-"Ò»±¾±¡±¡µÄĞ¡²á×Ó£®\n´«Ëµ´ÓÎ÷Ñó½ø¹±¶øÀ´£®\n£®£®£®£®\n");
+"ä¸€æœ¬è–„è–„çš„å°å†Œå­ï¼\nä¼ è¯´ä»è¥¿æ´‹è¿›è´¡è€Œæ¥ï¼\nï¼ï¼ï¼ï¼\n");
         set("material", "paper");
         set("skill", ([
                         "name": "boxing",

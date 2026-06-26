@@ -4,17 +4,17 @@
 inherit ARMOR;
 
 string *prefixs = ({
-  "ÈË",
-  "»¢",
-  "Ê¨",
-   "±ª",
-   "ÐÜ",
-   "ÀÇ",
+  "äºº",
+  "è™Ž",
+  "ç‹®",
+   "è±¹",
+   "ç†Š",
+   "ç‹¼",
 });
 
 string *names = ({
-  "¹Ç¼×",
-  "Æ¤¼×",
+  "éª¨ç”²",
+  "çš®ç”²",
 });
 
 void create()
@@ -25,7 +25,7 @@ void create()
   if ( clonep() )
      set_default_object(__FILE__);
   else {
-   set("unit", "¼þ");
+   set("unit", "ä»¶");
    set("value", 500);
    set("material", "shell");
    set("armor_prop/armor", 20+random(20));

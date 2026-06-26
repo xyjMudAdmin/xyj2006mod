@@ -5,7 +5,7 @@ void create()
 {
 	int i;
 
-        set_name("ÔÂ±ıºĞ", ({ "cookie box","box" }) );
+        set_name("æœˆé¥¼ç›’", ({ "cookie box","box" }) );
         set_weight(500);
         set_max_encumbrance(8000);
         if( clonep() )
@@ -15,8 +15,8 @@ void create()
           }
         else 
           {
-          set("unit", "¸ö");
-          set("long", "Ò»ºĞÓÉÎ÷ÓÎ¼Ç2006Î÷°²Õ¾Î×Ê¦×éÖÆ×÷µÄÔÂ±ı£¬×£ÄúÖĞÇï¿ìÀÖ£¡\n");
+          set("unit", "ä¸ª");
+          set("long", "ä¸€ç›’ç”±è¥¿æ¸¸è®°2006è¥¿å®‰ç«™å·«å¸ˆç»„åˆ¶ä½œçš„æœˆé¥¼ï¼Œç¥æ‚¨ä¸­ç§‹å¿«ä¹ï¼\n");
           set("no_give", 1);
           }
 }

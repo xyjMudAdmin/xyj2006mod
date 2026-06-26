@@ -4,9 +4,9 @@
 inherit NPC;
 void create()
 {
-       set_name("´äÀ¼", ({"cui lan","lan","cui"}));
-       set("long","ÕâÊÇ¸ßÔ±ÍâµÄÈıÅ®¶ù£¬³¤µÄ»¨ÈİÔÂÃ²£®\n");
-       set("gender", "Å®ĞÔ");
+       set_name("ç¿ å…°", ({"cui lan","lan","cui"}));
+       set("long","è¿™æ˜¯é«˜å‘˜å¤–çš„ä¸‰å¥³å„¿ï¼Œé•¿çš„èŠ±å®¹æœˆè²Œï¼\n");
+       set("gender", "å¥³æ€§");
        set("per",39);
        set("age", 18);
        set("attitude", "friendly");
@@ -14,7 +14,7 @@ void create()
        set("combat_exp", 500);
        set("daoxing", 500);
        set("chat_msg",({
-        "´äÀ¼Ì¾Ï¢µÀ£ºÊ²Ã´Ê±ºò²Å¿ÉÒÔ»Ø¼Ò°¡¡£"}));
+        "ç¿ å…°å¹æ¯é“ï¼šä»€ä¹ˆæ—¶å€™æ‰å¯ä»¥å›å®¶å•Šã€‚"}));
        setup();
        carry_object("/d/gao/obj/pink_cloth")->wear();
 }
@@ -28,12 +28,12 @@ int accept_object(object who,object ob)
              {
              command("ah");
              command("sigh");
-             command("say ÄÇÖí¹ÖÊÖ¶Î¸ßÇ¿£¬²»ÖªÎÒ»¹ÄÜ²»ÄÜÔÙ¼ûÎÒÎÒµùÂè¡£");
+             command("say é‚£çŒªæ€ªæ‰‹æ®µé«˜å¼ºï¼Œä¸çŸ¥æˆ‘è¿˜èƒ½ä¸èƒ½å†è§æˆ‘æˆ‘çˆ¹å¦ˆã€‚");
              return 0;
              }
               else
                 {
-                command("say ¶àĞ»"+who->query("name")+"¾ÈÃüÖ®¶÷¡£");
+                command("say å¤šè°¢"+who->query("name")+"æ•‘å‘½ä¹‹æ©ã€‚");
                 command("follow "+who->query("id"));
                 return 1;
                 }

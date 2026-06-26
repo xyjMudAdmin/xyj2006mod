@@ -4,17 +4,17 @@ inherit NPC;
 #include <ansi.h>
 void create()
 {
-	set_name("¹ÛÒôÆÐÈø", ({ "guanyin pusa", "guanyin", "pusa" }));
-	set("title", "¾È¿à¾ÈÄÑ´ó´È´ó±¯");
+	set_name("è§‚éŸ³è©è¨", ({ "guanyin pusa", "guanyin", "pusa" }));
+	set("title", "æ•‘è‹¦æ•‘éš¾å¤§æ…ˆå¤§æ‚²");
 	set("long", @LONG
-ÀíÔ²ËÄµÂ£¬ÖÇÂú½ðÉí¡£Ã¼ÈçÐ¡ÔÂ£¬ÑÛËÆË«ÐÇ¡£À¼ÐÄÐÀ×ÏÖñ£¬
-Þ¥ÐÔ°®µÃÌÙ¡£Ëý¾ÍÊÇÂäÙ¤É½ÉÏ´È±¯Ö÷£¬³±Òô¶´Àï»î¹ÛÒô¡£
+ç†åœ†å››å¾·ï¼Œæ™ºæ»¡é‡‘èº«ã€‚çœ‰å¦‚å°æœˆï¼Œçœ¼ä¼¼åŒæ˜Ÿã€‚å…°å¿ƒæ¬£ç´«ç«¹ï¼Œ
+è•™æ€§çˆ±å¾—è—¤ã€‚å¥¹å°±æ˜¯è½ä¼½å±±ä¸Šæ…ˆæ‚²ä¸»ï¼Œæ½®éŸ³æ´žé‡Œæ´»è§‚éŸ³ã€‚
 LONG);
-	set("gender", "Å®ÐÔ");
+	set("gender", "å¥³æ€§");
 	set("age", 35);
 	set("attitude", "peaceful");
-	set("rank_info/self", "Æ¶É®");
-	set("rank_info/respect", "ÆÐÈøÄïÄï");
+	set("rank_info/self", "è´«åƒ§");
+	set("rank_info/respect", "è©è¨å¨˜å¨˜");
 	set("class", "bonze");
         	set("str",24);
 	set("per",100);//means no rong-mao description.
@@ -78,10 +78,10 @@ void announce_success (object who)
   who->add("obstacle/number",1);
   who->set("obstacle/huoyun","done");
   who->add("daoxing",i+3000);
-  command("chat "+who->query("name")+"¿ÝËÉ½§»ðÔÆ¶´.ÊÕ·þºìº¢¶ù");
-  message("channel:chat",HIY"¡¾¹ý¹ØÕ¶½«¡¿¹ÛÒôÆÐÈø(guanyin pusa)£º"+who->query("name")+"´³¹ýÎ÷ÐÐÈ¡¾­[1;37mµÚÊ®ËÄ¹Ø£¡\n"NOR,users());
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(3)+"Äê"+
-              chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+  command("chat "+who->query("name")+"æž¯æ¾æ¶§ç«äº‘æ´ž.æ”¶æœçº¢å­©å„¿");
+  message("channel:chat",HIY"ã€è¿‡å…³æ–©å°†ã€‘è§‚éŸ³è©è¨(guanyin pusa)ï¼š"+who->query("name")+"é—¯è¿‡è¥¿è¡Œå–ç»[1;37mç¬¬åå››å…³ï¼\n"NOR,users());
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(3)+"å¹´"+
+              chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   who->save();
 }

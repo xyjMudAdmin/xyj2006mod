@@ -1,14 +1,14 @@
-// ÌÒ»¨¸ó ´ºÈıÊ®ÄïÎÔÊÒ
+// æ¡ƒèŠ±é˜ æ˜¥ä¸‰åå¨˜å§å®¤
 // by lestat
 #include <ansi.h>
 inherit ROOM;
 
 void create()
 {
-        set("short", HIM"ÌÒ»¨¸ó"NOR);
+        set("short", HIM"æ¡ƒèŠ±é˜"NOR);
         set("long", 
-"ÕâÊÇÌÒ»¨Äï×ÓµÄÎÔ·¿£¬ÎİÄÚ¹ÒÂú"+HIM"Ö©ÖëÍø"NOR+"£¬ÖëÍøÉÏÕ³×Å²»ÉÙ"+HIM"ÌÒ»¨"NOR+"£¬Õû¸ö·¿¼ä·Ò
-·¼ÆË±Ç£¬Å¼¶ûÓĞÒ»Á½Æ¬"+HIM"ÌÒ»¨"NOR+"´ÓÖëÍøÉÏÆ®Âä£¬É·ÊÇºÃ¿´¡£\n"
+"è¿™æ˜¯æ¡ƒèŠ±å¨˜å­çš„å§æˆ¿ï¼Œå±‹å†…æŒ‚æ»¡"+HIM"èœ˜è››ç½‘"NOR+"ï¼Œè››ç½‘ä¸Šç²˜ç€ä¸å°‘"+HIM"æ¡ƒèŠ±"NOR+"ï¼Œæ•´ä¸ªæˆ¿é—´èŠ¬
+èŠ³æ‰‘é¼»ï¼Œå¶å°”æœ‰ä¸€ä¸¤ç‰‡"+HIM"æ¡ƒèŠ±"NOR+"ä»è››ç½‘ä¸Šé£˜è½ï¼Œç…æ˜¯å¥½çœ‹ã€‚\n"
              );
        set("exits", ([
                "south" : __DIR__"shiji2",
@@ -34,10 +34,10 @@ int do_han(string arg)
 
 	if( !arg || arg=="" ) return 0;
 
-	if( arg=="Ö¥Âé¿ªÃÅ") 
+	if( arg=="èŠéº»å¼€é—¨") 
 	{
-		tell_object(me,"Äã¶Ô×ÅÇ½±Ú´óºÈÒ»Éù£º¡°Ö¥Âé¿ªÃÅ£¡¡±\n");
-		message("vision", "¹ıÁËÒ»»á¶ù£¬ÄãÖ»Ìıµ½Ò»ÕóºäÂ¡Â¡µÄÏìÉù£¬³öÏÖÁËÒ»µÀ°µÃÅ¡£\n", me);
+		tell_object(me,"ä½ å¯¹ç€å¢™å£å¤§å–ä¸€å£°ï¼šâ€œèŠéº»å¼€é—¨ï¼â€\n");
+		message("vision", "è¿‡äº†ä¸€ä¼šå„¿ï¼Œä½ åªå¬åˆ°ä¸€é˜µè½°éš†éš†çš„å“å£°ï¼Œå‡ºç°äº†ä¸€é“æš—é—¨ã€‚\n", me);
 		set("exits/down", __DIR__"shishi4");
 		remove_call_out("close");
 		call_out("close", 5, this_object());
@@ -47,12 +47,12 @@ int do_han(string arg)
 
 void close(object room)
 {
-	message("vision","Ò»ÕóºäÂ¡Â¡µÄÏìÉù¹ıºó£¬Ê¯ÃÅÓÖ»º»ºµØ¹ØÉÏÁË¡£\n", room);
+	message("vision","ä¸€é˜µè½°éš†éš†çš„å“å£°è¿‡åï¼ŒçŸ³é—¨åˆç¼“ç¼“åœ°å…³ä¸Šäº†ã€‚\n", room);
 	room->delete("exits/down");
 }
 int valid_leave(object me,string dir)
 {
-        if(dir=="down" && (!me->query("family") || (me->query("family/family_name")!="ÅÌË¿¶´")) && present("niang",environment(me))) 
-             return notify_fail("´ºÈıÊ®ÄïÒ»¸öÉÁÉí£¬µ²×¡ÁËÄãµÄÈ¥Â·£¡\n");
+        if(dir=="down" && (!me->query("family") || (me->query("family/family_name")!="ç›˜ä¸æ´")) && present("niang",environment(me))) 
+             return notify_fail("æ˜¥ä¸‰åå¨˜ä¸€ä¸ªé—ªèº«ï¼ŒæŒ¡ä½äº†ä½ çš„å»è·¯ï¼\n");
         return ::valid_leave(me,dir);
 }

@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 #include <armor.h>
@@ -8,13 +8,13 @@ inherit CLOTH;
 
 void create()
 {
-        set_name( "Æ¤ÒÂ", ({ "pi yi", "cloth" }) );
+        set_name( "çš®è¡£", ({ "pi yi", "cloth" }) );
         set_weight(2000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-     set("long", "Ò»¼şÓÃÊŞÆ¤ÖÆ³ÉµÄÒÂ·ş¡£\n");
-                set("unit", "¼ş");
+     set("long", "ä¸€ä»¶ç”¨å…½çš®åˆ¶æˆçš„è¡£æœã€‚\n");
+                set("unit", "ä»¶");
                 set("value", 400);
                 set("material", "leather");
                 set("armor_prop/armor", 6);

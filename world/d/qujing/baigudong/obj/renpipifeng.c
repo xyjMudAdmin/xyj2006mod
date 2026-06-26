@@ -6,15 +6,15 @@ inherit SURCOAT;
 
 void create()
 {
-  set_name(HIY "ÈËÆ¤Åû·ç" NOR, ({"baigu pifeng", "pifeng"}));
+  set_name(HIY "äººçš®æŠ«é£" NOR, ({"baigu pifeng", "pifeng"}));
   set_weight(4000);
   if( clonep() )
     set_default_object(__FILE__);
   else
   {
-    set("long", "Ò»¼şÑªÁÜÁÜµÄÈËÆ¤Åû·ç,ÒşÒşµÄÉ¢·¢³öÒ»¹ÉÑªĞÈÎ¶¡£\n");
+    set("long", "ä¸€ä»¶è¡€æ·‹æ·‹çš„äººçš®æŠ«é£,éšéšçš„æ•£å‘å‡ºä¸€è‚¡è¡€è…¥å‘³ã€‚\n");
     set("material", "leather");
-    set("unit", "¼ş");
+    set("unit", "ä»¶");
     set("value", 2000);
     set("armor_prop/armor", 50);
     set("armor_prop/courage",8);

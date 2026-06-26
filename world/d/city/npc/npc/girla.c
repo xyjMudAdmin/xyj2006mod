@@ -4,12 +4,12 @@ inherit NPC;
 
 void create()
 {
-        set_name("»¨îä", ({ "ban niang","niang", "girl"}) );
-        set("gender", "Å®ĞÔ");
+        set_name("èŠ±é’¿", ({ "ban niang","niang", "girl"}) );
+        set("gender", "å¥³æ€§");
         set("age", 18);
 	set("per", 20+random(5));
-	set("title", "Ğ¡°éÄï");
-        set("long","Ò»¸öÆ¯ÁÁµÄĞ¡°éÄï¡£\n");
+	set("title", "å°ä¼´å¨˜");
+        set("long","ä¸€ä¸ªæ¼‚äº®çš„å°ä¼´å¨˜ã€‚\n");
         set("combat_exp", 500);
         set("attitude", "friendly");
         setup();
@@ -23,9 +23,9 @@ void init()
         ::init();
         set("chat_chance", 10);
         set("chat_msg", ({
-            "»¨îäÄÃÆğÓñµÑ£¬ÇáÉù´µ³ö¼¸Òô¡£\n",
-	    "»¨îä¶ÔÄãÎ¢Î¢Ò»Ğ¦¡£\n",
-	    "»¨îäËæÀÖÇá¸èÂıÎèÆğÀ´¡£\n",
+            "èŠ±é’¿æ‹¿èµ·ç‰ç¬›ï¼Œè½»å£°å¹å‡ºå‡ éŸ³ã€‚\n",
+	    "èŠ±é’¿å¯¹ä½ å¾®å¾®ä¸€ç¬‘ã€‚\n",
+	    "èŠ±é’¿éšä¹è½»æ­Œæ…¢èˆèµ·æ¥ã€‚\n",
 
         }) );
 }

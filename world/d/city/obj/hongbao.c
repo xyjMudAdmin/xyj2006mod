@@ -5,13 +5,13 @@ inherit ITEM;
 int do_eat(string);
 void create()
 {
-set_name(HIR "´óºì°ü" NOR, ({"hong bao", "hongbao"}));
+set_name(HIR "å¤§çº¢åŒ…" NOR, ({"hong bao", "hongbao"}));
   set_weight(50);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "¿Å");
-set("long", "¹ýÄêÁË£¬´ó¼ÒµÄÒ»µãÐÄÒâ¡£\n");
+    set("unit", "é¢—");
+set("long", "è¿‡å¹´äº†ï¼Œå¤§å®¶çš„ä¸€ç‚¹å¿ƒæ„ã€‚\n");
     set("value", 5000);
     set("no_sell", 1);
   }
@@ -29,9 +29,9 @@ int do_eat(string arg)
   object me = this_player();
     
   if (!id(arg))
-    return notify_fail("ÄãÒª³ÔÊ²Ã´£¿\n");
+    return notify_fail("ä½ è¦åƒä»€ä¹ˆï¼Ÿ\n");
 
-message_vision(HIY"$N´ò¿ªºì°ü£¬ÄÃ³öÀñÎï£¬Ò»ÏÂÈûµ½¶Ç×ÓÀï¡£\n"NOR, me);  
+message_vision(HIY"$Næ‰“å¼€çº¢åŒ…ï¼Œæ‹¿å‡ºç¤¼ç‰©ï¼Œä¸€ä¸‹å¡žåˆ°è‚šå­é‡Œã€‚\n"NOR, me);  
   
 	me->add("bellicosity", -random( (int)me->query_kar() * 10));
 	if ((int)me->query("bellicosity") < 0 ) me->set("bellicosity", 0);

@@ -16,43 +16,43 @@ int cast(object me, object target)
    ||   !target->is_character()
    ||   target->is_corpse()
    ||   target==me)
-     return notify_fail("ÄãÒª¶ÔË­Ê©¡¸°®Éñ¡¹£¿\n");
+     return notify_fail("ä½ è¦å¯¹è°æ–½ã€Œçˆ±ç¥žã€ï¼Ÿ\n");
 
    if((int)me->query_skill("pansi-dafa", 1) < 100 )
-     return notify_fail("ÄãµÄÅÌË¿´ó·¨»ðºò²»¹»£¬ÄÄ¿ÉÄÜºô»½³ö¡¸°®Éñ¡¹£¡\n");
+     return notify_fail("ä½ çš„ç›˜ä¸å¤§æ³•ç«å€™ä¸å¤Ÿï¼Œå“ªå¯èƒ½å‘¼å”¤å‡ºã€Œçˆ±ç¥žã€ï¼\n");
    if(!me->query("pansi/love_master"))
-     return notify_fail("Äã»¹²»»á¡¸°®Éñ¡¹ÕâÖÖ·¨Êõ£¡\n");
+     return notify_fail("ä½ è¿˜ä¸ä¼šã€Œçˆ±ç¥žã€è¿™ç§æ³•æœ¯ï¼\n");
 
  if((int)me->query("mana") < (int)me->query("max_mana") )
-return notify_fail("ÄãµÄ·¨Á¦²»¹»£¬ºô»½³ö¡¸°®Éñ¡¹¿ÖÅÂÒ²Ã»ÓÐÊ²Ã´ÓÃ£¡\n");
+return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼Œå‘¼å”¤å‡ºã€Œçˆ±ç¥žã€ææ€•ä¹Ÿæ²¡æœ‰ä»€ä¹ˆç”¨ï¼\n");
 
 if((int)me->query("force") < (int)me->query("max_force") )
-    return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬ºô»½³ö¡¸°®Éñ¡¹¿ÖÅÂÒ²Ã»ÓÐÊ²Ã´ÓÃ£¡\n");
+    return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œå‘¼å”¤å‡ºã€Œçˆ±ç¥žã€ææ€•ä¹Ÿæ²¡æœ‰ä»€ä¹ˆç”¨ï¼\n");
 
  if((int)me->query("sen") < 10 )
-     return notify_fail("ÄãÏÖÔÚÉñÖÇ²»Çå£¡\n");
+     return notify_fail("ä½ çŽ°åœ¨ç¥žæ™ºä¸æ¸…ï¼\n");
 
 me->set("mana", 0);
 me->set("force", 0);
 
-   msg = HIR "$N¿ÚÖÐÄîÁË¼¸¾äÖäÎÄ£¬Ëæ×ÅÒ»Éù¡°Çð±ÈÌØÔÚ´Ë£¡°ë¿ÕÖÐÏÖ³öÒ»Î»Ð¡ÌìÊ¹£¡\nÖ»¼ûËûÕÅ¹­´î¼ý£¬¡°à²¡±µÄÒ»Éù£¬Ò»Ö»ÌÒÉ«Ð¡¼ýÏò$n¼¤Éä¶øÏÂ£¡\n" NOR;
+   msg = HIR "$Nå£ä¸­å¿µäº†å‡ å¥å’’æ–‡ï¼Œéšç€ä¸€å£°â€œä¸˜æ¯”ç‰¹åœ¨æ­¤ï¼åŠç©ºä¸­çŽ°å‡ºä¸€ä½å°å¤©ä½¿ï¼\nåªè§ä»–å¼ å¼“æ­ç®­ï¼Œâ€œå—–â€çš„ä¸€å£°ï¼Œä¸€åªæ¡ƒè‰²å°ç®­å‘$næ¿€å°„è€Œä¸‹ï¼\n" NOR;
    message_vision(msg,me,target);
    msg = HIM "\n
 	         ,@@@@@@,
-¡¡¡¡¡¡¡¡    ¡¡ ,@@@@@""@@, ( ¡¡   _  _
-¡¡¡¡¡¡  ¡¡¡¡,¡¡@@@@@ 6.6)@ [)¡¡ ( @@ )
-¡¡¡¡¡¡  ¡¡ {{^L@@@C¡¡_-_)@ [ )¡¡ (¡¡)
-¡¡  ¡¡¡¡¡¡ {{!L(@@@) (@@'¡¡[¡¡)   ()
-¡¡¡¡¡¡  ¡¡ {{!!K) /¡¡ )---.[.__) ¡¡¡¡¡¡ 
-¡¡¡¡¡¡  ¡¡¡¡`!!K( ,¡¡ )---[---._)
-¡¡¡¡¡¡  ¡¡¡¡ `~`~, L¡¡)|_.->>>==I======> ¡¡\n"NOR;
+ã€€ã€€ã€€ã€€    ã€€ ,@@@@@""@@, ( ã€€   _  _
+ã€€ã€€ã€€  ã€€ã€€,ã€€@@@@@ 6.6)@ [)ã€€ ( @@ )
+ã€€ã€€ã€€  ã€€ {{^L@@@Cã€€_-_)@ [ )ã€€ (ã€€)
+ã€€  ã€€ã€€ã€€ {{!L(@@@) (@@'ã€€[ã€€)   ()
+ã€€ã€€ã€€  ã€€ {{!!K) /ã€€ )---.[.__) ã€€ã€€ã€€ 
+ã€€ã€€ã€€  ã€€ã€€`!!K( ,ã€€ )---[---._)
+ã€€ã€€ã€€  ã€€ã€€ `~`~, Lã€€)|_.->>>==I======> ã€€\n"NOR;
 
    ap = me->query_skill("spells") ;
    damage = (me->query("force")+ me->query("mana")) / 20;
    damage += (int)me->query("sen")/5 + ap + (int)me->query("mana_factor") - random((int)target->query("mana_factor"));
         damage = damage + random(damage);
         if (damage > 1200) damage = 1150+ random(75);
-        msg += HIC "½á¹û$n±»¡¸°®Éñ¡¹Ò»¼ýÉäÖÐ£¡ÉíÖÐÇé¶¾£¡\n" NOR;		
+        msg += HIC "ç»“æžœ$nè¢«ã€Œçˆ±ç¥žã€ä¸€ç®­å°„ä¸­ï¼èº«ä¸­æƒ…æ¯’ï¼\n" NOR;		
         target->apply_condition("xiangsi",20);
         target->receive_wound("kee", damage, me);
    message_vision(msg, me, target);

@@ -6,12 +6,12 @@ inherit F_VENDOR_SALE;
 void create()
 {
         reload("huangfeng_wangshan_huangfeng");
-         set_name("Íõ°²", ({"wang an", "wang","lao ban"}));
-        set("title", "µêÀÏ°å");
-        set("gender", "ÄĞĞÔ");
+         set_name("ç‹å®‰", ({"wang an", "wang","lao ban"}));
+        set("title", "åº—è€æ¿");
+        set("gender", "ç”·æ€§");
         set("age", 25);
-        set("long", "Ò»Ìõ¾«×³µÄºº×Ó£¬½£Ã¼ĞÇÄ¿
-µ±ËûÄ¿¹âÉäµ½ÄãµÄÁ³ÉÏ£¬Äã·¢ÏÖËûÑÛÖĞ¾¹¾«¹âÉÁ¶¯£¬²»¿ÉÖ±ÊÓ£¡\n");
+        set("long", "ä¸€æ¡ç²¾å£®çš„æ±‰å­ï¼Œå‰‘çœ‰æ˜Ÿç›®
+å½“ä»–ç›®å…‰å°„åˆ°ä½ çš„è„¸ä¸Šï¼Œä½ å‘ç°ä»–çœ¼ä¸­ç«Ÿç²¾å…‰é—ªåŠ¨ï¼Œä¸å¯ç›´è§†ï¼\n");
 
         set("combat_exp", 70000);
 	set_skill("kaishan-chui", 30);
@@ -56,7 +56,7 @@ void init()
 
 int accept_fight(object me)
 {
-        command("say ºÃ°É£¬¾Í±È»®Á½ÏÂ×Ó£¬µ«²»ÄÜ¶àµ¢£¬»¹ÓĞºÃ¶à»îÃ»¸ÉÄØ£¡\n");
+        command("say å¥½å§ï¼Œå°±æ¯”åˆ’ä¸¤ä¸‹å­ï¼Œä½†ä¸èƒ½å¤šè€½ï¼Œè¿˜æœ‰å¥½å¤šæ´»æ²¡å¹²å‘¢ï¼\n");
         return 1;
 }
 

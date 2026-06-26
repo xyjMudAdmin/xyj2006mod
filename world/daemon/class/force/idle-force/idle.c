@@ -8,10 +8,10 @@ int exert(object me, object target)
         int i, skill,howlong, damage, force,time;
                mapping action; 
         if (me->query_skill("idle-force",1)<80)
-         return notify_fail("ÄãµÄ·¢´ô´ó·¨»¹²»¹»¡£\n");
-        message_vision(HIC "\n$NÊ¹³ö·¢´ô´ó·¨,³Õ³ÕµÄ³¯$nÍûÈ¥¡£\n"NOR,me);
-        message_vision(HIC "\n$nÒ»ÏÂ¾ª´ôÁË£¬µ±³¡»èÃÔ.\n"NOR,me);
-        command("rumor "+"ÌıËµ$n±»$NÓÃ·¢´ô´ó·¨Ï®»÷³É¹¦£¡");
+         return notify_fail("ä½ çš„å‘å‘†å¤§æ³•è¿˜ä¸å¤Ÿã€‚\n");
+        message_vision(HIC "\n$Nä½¿å‡ºå‘å‘†å¤§æ³•,ç—´ç—´çš„æœ$næœ›å»ã€‚\n"NOR,me);
+        message_vision(HIC "\n$nä¸€ä¸‹æƒŠå‘†äº†ï¼Œå½“åœºæ˜è¿·.\n"NOR,me);
+        command("rumor "+"å¬è¯´$nè¢«$Nç”¨å‘å‘†å¤§æ³•è¢­å‡»æˆåŠŸï¼");
         howlong=1000-me->query_skill("idle-skill")*2;
         me->set_temp("pfm_idle",1);
         me->set("actions",action);
@@ -23,7 +23,7 @@ int exert(object me, object target)
 int remove_ansi(object me,int strength)
 {       
         me->delete_temp("pfm_idle");
-message_vision(HIW"$NÓÖ¿ÉÒÔÊ©Õ¹·¢´ô´ó·¨ÁË£¡\n"NOR,me);  return 1;       
+message_vision(HIW"$Nåˆå¯ä»¥æ–½å±•å‘å‘†å¤§æ³•äº†ï¼\n"NOR,me);  return 1;       
 
 }
 

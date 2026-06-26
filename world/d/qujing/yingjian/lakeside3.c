@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.3
 //  /d/qujing/yingjian/lakeside1.c
 
@@ -8,12 +8,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Ó¥³î¶¸½§");
+  set ("short", "é¹°æ„é™¡æ¶§");
   set ("long", @LONG
 
-ÄãÒ»ÑÛÏò½§ÏÂÍûÈ¥£¬Ö»¼û½§ÄÚÉî¶¸¿íÀ«£¬Èçµ¶Ï÷Ò»°ã£¬Ë®ÃæÇå³¹
-³ÎÇå£¬¾­³£ÓĞĞ©ÄñÈµ¾­¹ı´Ë½§Ê±£¬¿´¼ûË®ÇåÖĞ×Ô¼ºµÄĞÎÓ°£¬ÎóÒÔ
-ÎªÊÇ×Ô¼ºµÄÍ¬°é£¬¶øÖÀÓÚË®ÖĞ£¬¹ÊÃûÓ¥³î¶¸½§¡£
+ä½ ä¸€çœ¼å‘æ¶§ä¸‹æœ›å»ï¼Œåªè§æ¶§å†…æ·±é™¡å®½é˜”ï¼Œå¦‚åˆ€å‰Šä¸€èˆ¬ï¼Œæ°´é¢æ¸…å½»
+æ¾„æ¸…ï¼Œç»å¸¸æœ‰äº›é¸Ÿé¹Šç»è¿‡æ­¤æ¶§æ—¶ï¼Œçœ‹è§æ°´æ¸…ä¸­è‡ªå·±çš„å½¢å½±ï¼Œè¯¯ä»¥
+ä¸ºæ˜¯è‡ªå·±çš„åŒä¼´ï¼Œè€Œæ·äºæ°´ä¸­ï¼Œæ•…åé¹°æ„é™¡æ¶§ã€‚
 LONG);
 
   set("exits", ([
@@ -48,9 +48,9 @@ int dragon_appear(object me)
 {
         object dragon = new(__DIR__"npc/long");
         dragon->move(environment(me));
-        tell_room(environment(me),HIW"ºöÈ»¿ñ·ç´ó×÷£¬Ò»Ìõ°×Áú×Ô½§µ×³å³ö¡£\n"NOR);
+        tell_room(environment(me),HIW"å¿½ç„¶ç‹‚é£å¤§ä½œï¼Œä¸€æ¡ç™½é¾™è‡ªæ¶§åº•å†²å‡ºã€‚\n"NOR);
         me->set_temp("see_dragon",1);
-        message_vision(HIR"ºöÈ»°×ÁúÎ²°ÍÏò$N¿ñ¾í¶øÈ¥¡£\n"NOR,me);
+        message_vision(HIR"å¿½ç„¶ç™½é¾™å°¾å·´å‘$Nç‹‚å·è€Œå»ã€‚\n"NOR,me);
         me->unconcious();
         destruct(dragon);        
         return 1;
@@ -61,13 +61,13 @@ int do_dive()
         object me = this_player();
         object zhou; 
        if(( !(zhou=present("bishui zhou", me))
-       ||(string)zhou->query("unit")!="ÕÅ" ) )
-       return notify_fail("ÄãÒ»¸öÃÍ×ÓÔúµ½Ë®Àï£®£®£®\n"+
-       "\nµ«Ã»¶à»á¶ù¾Í±»±ïµÃ°ëËÀ£¬Ö»ºÃ¸Ï½ôÅÀÉÏ°¶À´¡£\n");
+       ||(string)zhou->query("unit")!="å¼ " ) )
+       return notify_fail("ä½ ä¸€ä¸ªçŒ›å­æ‰åˆ°æ°´é‡Œï¼ï¼ï¼\n"+
+       "\nä½†æ²¡å¤šä¼šå„¿å°±è¢«æ†‹å¾—åŠæ­»ï¼Œåªå¥½èµ¶ç´§çˆ¬ä¸Šå²¸æ¥ã€‚\n");
 
-        message_vision(HIY "$N×İÉíÒ»Ô¾£¬Ìø½øÁËÉî½§¡£\n" NOR, me);
+        message_vision(HIY "$Nçºµèº«ä¸€è·ƒï¼Œè·³è¿›äº†æ·±æ¶§ã€‚\n" NOR, me);
         me->move(__DIR__"jiandi1");
-        message_vision(HIY "$N´Ó½§ÉÏÌøÁËÏÂÀ´¡£\n"NOR,me);
+        message_vision(HIY "$Nä»æ¶§ä¸Šè·³äº†ä¸‹æ¥ã€‚\n"NOR,me);
         return 1;
 }
 

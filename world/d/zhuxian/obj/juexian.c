@@ -4,20 +4,20 @@ inherit SWORD;
 inherit F_UNIQUE;
 void create()
 {
-        set_name( HIW "¾øÏÉ½£" NOR, ({ "juexian jian", "jian", "sword" }) );
+        set_name( HIW "ç»ä»™å‰‘" NOR, ({ "juexian jian", "jian", "sword" }) );
         set_weight(7000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("long",
                         
-"¾øÏÉ½£\n"
+"ç»ä»™å‰‘\n"
 );
                 set("value", 0);
                 set("material", "steel");
-                set("wield_msg", "$N¡¸à§¡¹µØÒ»Éù³é³öÒ»°Ñ$nÎÕÔÚÊÖÖĞ¡£\n");
-                set("unequip_msg", "$N½«ÊÖÖĞµÄ$n²åÈëÑü¼äµÄ½£ÇÊ¡£\n");
+                set("wield_msg", "$Nã€Œå”°ã€åœ°ä¸€å£°æŠ½å‡ºä¸€æŠŠ$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+                set("unequip_msg", "$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°é—´çš„å‰‘é˜ã€‚\n");
         }
         set("no_sell", 1);
          set("no_drop", 1);
@@ -41,7 +41,7 @@ mixed hit_ob(object me, object victim, int damage_bonus)
         {
         victim->receive_damage("sen",damage/2);
         victim->receive_damage("kee",damage/2);
-        return HIW "¾øÏÉ½£ºöÈ»·¢³öÒ»ÕóĞ¥Éù¡£\n" NOR;
+        return HIW "ç»ä»™å‰‘å¿½ç„¶å‘å‡ºä¸€é˜µå•¸å£°ã€‚\n" NOR;
         }
 }
  

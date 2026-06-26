@@ -2,11 +2,11 @@
 // Created by kittt@DJX2000
 // Last Modified by kittt@DJX 6/2/2000
 //
-// XKX ÖĞÍæ¼ÒÁË½â¸üĞÂÏûÏ¢Ò»°ãÊÇÓÃ Help Whatsnew
-// Òò´ËÎ×Ê¦ÔÚ¸üĞÂºóĞèÒª±àĞ´/doc/help/ÎÄ¼ş£¬ºÜ²»·½±ã¡£
-// ²ÉÓÃÁËÕâ¸öĞÂÎÅÏµÍ³£¬·¢²¼¸üĞÂÏûÏ¢Ö»ĞèÏñPOSTÒ»Ñù¼òµ¥
-// Ò²¸üÓĞÌõÀí¡£Íæ¼ÒÔÄ¶ÁÆğÀ´Ò²±È½Ï·½±ã¡£
-//By waiwai@mszj 2000/11/13 ÓÅ»¯
+// XKX ä¸­ç©å®¶äº†è§£æ›´æ–°æ¶ˆæ¯ä¸€èˆ¬æ˜¯ç”¨ Help Whatsnew
+// å› æ­¤å·«å¸ˆåœ¨æ›´æ–°åéœ€è¦ç¼–å†™/doc/help/æ–‡ä»¶ï¼Œå¾ˆä¸æ–¹ä¾¿ã€‚
+// é‡‡ç”¨äº†è¿™ä¸ªæ–°é—»ç³»ç»Ÿï¼Œå‘å¸ƒæ›´æ–°æ¶ˆæ¯åªéœ€åƒPOSTä¸€æ ·ç®€å•
+// ä¹Ÿæ›´æœ‰æ¡ç†ã€‚ç©å®¶é˜…è¯»èµ·æ¥ä¹Ÿæ¯”è¾ƒæ–¹ä¾¿ã€‚
+//By waiwai@mszj 2000/11/13 ä¼˜åŒ–
 
 #include <ansi.h>;
 inherit BULLETIN_BOARD;
@@ -35,15 +35,15 @@ string chinese_time(int type,string get_time)
                          chinese_number(year[2]-48),
                          chinese_number(year[3]-48));
 
-        c_year = c_year + "Äê";
-        c_month  = c_month + "ÔÂ";
-        c_week = " ĞÇÆÚ"+c_week;
+        c_year = c_year + "å¹´";
+        c_month  = c_month + "æœˆ";
+        c_week = " æ˜ŸæœŸ"+c_week;
 
-        c_time = chinese_number(day) + "ÈÕ";
-        c_time += chinese_number(hour) + "µã";
-        c_time += chinese_number(minute) + "·Ö";
+        c_time = chinese_number(day) + "æ—¥";
+        c_time += chinese_number(hour) + "ç‚¹";
+        c_time += chinese_number(minute) + "åˆ†";
         // maybe not need srcond to show
-        c_time += chinese_number(second) + "Ãë";
+        c_time += chinese_number(second) + "ç§’";
 
         if (type) {
                 switch( type ) {
@@ -51,10 +51,10 @@ string chinese_time(int type,string get_time)
                         case 2: return c_year+c_month+c_time;
                         case 3: return c_month+c_time+c_week;
                         case 4: return c_month+c_time;
-                        case 1: return year+"Äê"+(member_array(month, month_name) + 1)+
-				"ÔÂ"+day+"ÈÕ"+hour+"µã"+minute+"·Ö"+second+"Ãë";
+                        case 1: return year+"å¹´"+(member_array(month, month_name) + 1)+
+				"æœˆ"+day+"æ—¥"+hour+"ç‚¹"+minute+"åˆ†"+second+"ç§’";
                         case 6: return (member_array(month, month_name) + 1)+
-				"ÔÂ"+day+"ÈÕ"+hour+"µã"+minute+"·Ö";
+				"æœˆ"+day+"æ—¥"+hour+"ç‚¹"+minute+"åˆ†";
                         case 7: return year+"/"+(member_array(month, month_name) + 1)+
 				"/"+day+"";
                         default: return c_year+c_month+c_time+c_week;
@@ -63,17 +63,17 @@ string chinese_time(int type,string get_time)
         return c_year+c_month+c_time+c_week;
 }
 
-// create partºÍÆÕÍ¨µÄBOARD²î²»¶à
+// create partå’Œæ™®é€šçš„BOARDå·®ä¸å¤š
 void create()
 {
-          set_name(HIG"XLQY³£µÂÕ¾ĞÂÎÅ°æ"NOR, ({ "news"}) );
-	set("location", "/d/wiz/newsroom"); // ÕâÀïÓÃÁËÒ»¸öROOMÀ´·ÅÖÃBOARD£¬¼òµ¥£¬Äã×ö 
-	set("board_id", "news_b");              // ³ÉÒ»¸öÖ¸ÁîÀ´ÊäÈëĞÂÎÅÒ²¿ÉÒÔ¡£
+          set_name(HIG"XLQYå¸¸å¾·ç«™æ–°é—»ç‰ˆ"NOR, ({ "news"}) );
+	set("location", "/d/wiz/newsroom"); // è¿™é‡Œç”¨äº†ä¸€ä¸ªROOMæ¥æ”¾ç½®BOARDï¼Œç®€å•ï¼Œä½ åš 
+	set("board_id", "news_b");              // æˆä¸€ä¸ªæŒ‡ä»¤æ¥è¾“å…¥æ–°é—»ä¹Ÿå¯ä»¥ã€‚
 	setup();
 	set("capacity", 1000);
 }
 
-// Õâ¸ö²¿·İÊÇÓÃÀ´ÔÚloginÊ±µ÷ÓÃµÄ¡£
+// è¿™ä¸ªéƒ¨ä»½æ˜¯ç”¨æ¥åœ¨loginæ—¶è°ƒç”¨çš„ã€‚
 int check_news(object me)
 {
 	int num,i,last_time_read;
@@ -90,9 +90,9 @@ int check_news(object me)
 	{
 		i=sizeof(notes)-me->query("LastReadNews");
 		
-		if(i < 6 && i > 0) // Ğ¡ÓÚ6ÌõĞÂÎÅ²ÅÏÔÊ¾±êÌâ£¬²»È»»áFLOOD
+		if(i < 6 && i > 0) // å°äº6æ¡æ–°é—»æ‰æ˜¾ç¤ºæ ‡é¢˜ï¼Œä¸ç„¶ä¼šFLOOD
 		{
-			msg = HIY"\n\n ©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥ "HIR"XLQY³£µÂÕ¾×îĞÂÏûÏ¢"HIY" ©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥    \n\n"NOR;
+			msg = HIY"\n\n â”â”â”â”â”â”â”â”â”â”â”â”â”â”â” "HIR"XLQYå¸¸å¾·ç«™æœ€æ–°æ¶ˆæ¯"HIY" â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”    \n\n"NOR;
 			
 			if( !mapp(last_read_time) || undefinedp(last_read_time[myid]) )
 				num = 1;
@@ -112,15 +112,15 @@ int check_news(object me)
                           //By waiwai@mszj 2000/11/13 
 			}
 			
-			msg += HIY"    ©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥    \n\n"NOR;
+			msg += HIY"    â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”    \n\n"NOR;
 			
 			me->start_more(msg);
 		}
 		
 		i=sizeof(notes)-me->query("LastReadNews");
 		
-		write("\n´ÓÄúÉÏ´ÎÔÄ¶Áµ½ÏÖÔÚ"+((i==0)? "Ã»ÓĞÈÎºÎ":"¹²ÓĞ"+HIY+chinese_number(i)+NOR"Ìõ")+"ĞÂÎÅ¡£\n\n");
-		if(i>10) write("Äã¿ÉÒÔ Help news À´²é¿´XLQY³£µÂÕ¾ĞÂÎÅÏµÍ³µÄÊ¹ÓÃ·½·¨¡£\n"); //i>10 ÌáĞÑ²»ÖªµÀÓĞNEWSÏµÍ³µÄÍæ¼ÒÊ¹ÓÃnews
+		write("\nä»æ‚¨ä¸Šæ¬¡é˜…è¯»åˆ°ç°åœ¨"+((i==0)? "æ²¡æœ‰ä»»ä½•":"å…±æœ‰"+HIY+chinese_number(i)+NOR"æ¡")+"æ–°é—»ã€‚\n\n");
+		if(i>10) write("ä½ å¯ä»¥ Help news æ¥æŸ¥çœ‹XLQYå¸¸å¾·ç«™æ–°é—»ç³»ç»Ÿçš„ä½¿ç”¨æ–¹æ³•ã€‚\n"); //i>10 æé†’ä¸çŸ¥é“æœ‰NEWSç³»ç»Ÿçš„ç©å®¶ä½¿ç”¨news
 	}
 }
 
@@ -135,17 +135,17 @@ int main(object me, string arg)
 	notes = query("notes");
 	i=sizeof(notes)-me->query("LastReadNews");
 	if( !pointerp(notes) || !sizeof(notes) )
-		return notify_fail(HIC"¡¸XLQY³£µÂÕ¾¡¹Ä¿Ç°Ã»ÓĞÈÎºÎĞÂÎÅ·¢²¼¡£\n"NOR);
+		return notify_fail(HIC"ã€ŒXLQYå¸¸å¾·ç«™ã€ç›®å‰æ²¡æœ‰ä»»ä½•æ–°é—»å‘å¸ƒã€‚\n"NOR);
 		
 	if( !arg ) 
 	{
-		if(i>10) write(HIC"Äã¿ÉÒÔ"HIR" Help news "HIC"À´²é¿´XLQY³£µÂÕ¾ĞÂÎÅÏµÍ³µÄÊ¹ÓÃ·½·¨¡£\n"NOR); //10
+		if(i>10) write(HIC"ä½ å¯ä»¥"HIR" Help news "HIC"æ¥æŸ¥çœ‹XLQYå¸¸å¾·ç«™æ–°é—»ç³»ç»Ÿçš„ä½¿ç”¨æ–¹æ³•ã€‚\n"NOR); //10
 			return notify_fail(
-"¡¸XLQY³£µÂÕ¾¡¹Ä¿Ç°¹²ÓĞ"+HIW+chinese_number(sizeof(notes))+NOR"ÌõĞÂÎÅ"+((i==0)? "¡£":"£¬ÄúÓĞ"+HIY+chinese_number(i)+NOR"ÌõĞÂÎÅÉĞÎ´ÔÄ¶Á¡£")+"\n"); }
+"ã€ŒXLQYå¸¸å¾·ç«™ã€ç›®å‰å…±æœ‰"+HIW+chinese_number(sizeof(notes))+NOR"æ¡æ–°é—»"+((i==0)? "ã€‚":"ï¼Œæ‚¨æœ‰"+HIY+chinese_number(i)+NOR"æ¡æ–°é—»å°šæœªé˜…è¯»ã€‚")+"\n"); }
 				
-		if( arg=="all") // ÏÔÊ¾ËùÓĞĞÂÎÅ
+		if( arg=="all") // æ˜¾ç¤ºæ‰€æœ‰æ–°é—»
 		{
-			msg = "\n\n ©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥ "HIW"XLQY³£µÂÕ¾ĞÂÎÅÒ»ÀÀ"NOR" ©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥   \n\n";
+			msg = "\n\n â”â”â”â”â”â”â”â”â”â”â”â”â”â”â” "HIW"XLQYå¸¸å¾·ç«™æ–°é—»ä¸€è§ˆ"NOR" â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”   \n\n";
 			notes = query("notes");
 			
 			if (mapp(last_read_time)) last_time_read = last_read_time[myid];
@@ -166,7 +166,7 @@ int main(object me, string arg)
 			
 		}
 		else
-		if ( arg=="new" )  // ÏÔÊ¾×îĞÂĞÂÎÅ
+		if ( arg=="new" )  // æ˜¾ç¤ºæœ€æ–°æ–°é—»
 		{
 			if( !mapp(last_read_time) || undefinedp(last_read_time[myid]) )
 				num = 1;
@@ -176,17 +176,17 @@ int main(object me, string arg)
 					
 		} else if( !sscanf(arg, "%d", num) )
 		
-	return notify_fail("Äãµ½µ×Òª¿´µÚ¼¸ÌõĞÂÎÅÑ½£¿\n");
+	return notify_fail("ä½ åˆ°åº•è¦çœ‹ç¬¬å‡ æ¡æ–°é—»å‘€ï¼Ÿ\n");
 	
 	if( num < 1 || num > sizeof(notes) )
-		return notify_fail(HIC"¿´Çå³şµã£¬ºÃÏñÃ»ÓĞÕâÌõĞÂÎÅÒ®¡£\n"NOR);
+		return notify_fail(HIC"çœ‹æ¸…æ¥šç‚¹ï¼Œå¥½åƒæ²¡æœ‰è¿™æ¡æ–°é—»è€¶ã€‚\n"NOR);
 		
 	num--;
-//	me->start_more( sprintf("\n\n%s\n"HIR"ĞÂÎÅÖ÷Ìâ£º"HIY"%s\n"HIW"ĞÂÎÅÎ×Ê¦£º"NOR"%s\n"HIG"ĞÂÎÅÊ±¼ä£º%s\n"NOR
-	me->start_more( sprintf("\n\n%s\n"HIR"ĞÂÎÅÖ÷Ìâ£º"HIY"%s\n"HIW"ĞÂÎÅ·¢²¼£º%s\n"HIG"ĞÂÎÅÊ±¼ä£º%s\n"NOR
+//	me->start_more( sprintf("\n\n%s\n"HIR"æ–°é—»ä¸»é¢˜ï¼š"HIY"%s\n"HIW"æ–°é—»å·«å¸ˆï¼š"NOR"%s\n"HIG"æ–°é—»æ—¶é—´ï¼š%s\n"NOR
+	me->start_more( sprintf("\n\n%s\n"HIR"æ–°é—»ä¸»é¢˜ï¼š"HIY"%s\n"HIW"æ–°é—»å‘å¸ƒï¼š%s\n"HIG"æ–°é—»æ—¶é—´ï¼š%s\n"NOR
 
 	CYN"-------------------------------------------------------------------------------\n"NOR,
-		BBLU HIG"¡¸"HIR"XLQY³£µÂÕ¾"HIG"¡¹µÚ"+chinese_number(num + 1)+"ÌõĞÂÎÅ "NOR, 
+		BBLU HIG"ã€Œ"HIR"XLQYå¸¸å¾·ç«™"HIG"ã€ç¬¬"+chinese_number(num + 1)+"æ¡æ–°é—» "NOR, 
 		notes[num]["title"], notes[num]["author"],
 //		CHINESE_D->chinese_time(5, ctime(notes[num]["time"])))
 		chinese_time(7,(string)localtime(time())) )
@@ -217,13 +217,13 @@ void init()
       }	
 }
 
-/* Õâ¸ö²¿·İ¿ÉÄÜ´ó²¿·İµÄMUD¶¼²»ĞèÒª
-   ÕâÀïÓĞÊÇÒòÎªÖ»ÊÇÎÒĞŞ¸ÄÁËDJXµÄbboardÓĞÒ»Ğ©µØ·½±äÁË¡£   
+/* è¿™ä¸ªéƒ¨ä»½å¯èƒ½å¤§éƒ¨ä»½çš„MUDéƒ½ä¸éœ€è¦
+   è¿™é‡Œæœ‰æ˜¯å› ä¸ºåªæ˜¯æˆ‘ä¿®æ”¹äº†DJXçš„bboardæœ‰ä¸€äº›åœ°æ–¹å˜äº†ã€‚   
 int do_post(string arg)
 {
 	mapping note;
 
-	if(!arg) return notify_fail("ĞÂÎÅÒª¸ö¼ÓÌâÄ¿¡£\n");
+	if(!arg) return notify_fail("æ–°é—»è¦ä¸ªåŠ é¢˜ç›®ã€‚\n");
 
 	note = allocate_mapping(4);
 	note["title"] = arg;
@@ -252,11 +252,11 @@ void done_post(object me, mapping note, string text)
 	set("notes", notes);
 	save();
 	restore();
-// Ê¹ÓÃchannelÏÔÊ¾ÌáÊ¾ÓĞÁË×îĞÂĞÂÎÅ
-message("channel:rumor", HIR"¡¾ĞÂÎÅ·¢²¼¡¿£º"HIG"¡¸XLQY³£µÂÕ¾¡¹"HIY"ÓĞÁË×îĞÂ¸üĞÂĞÂÎÅ£¬ÇëÓÃ "HIR"news"NOR HIY" ²é¿´£¡£¡£¡ \n"NOR, users());
+// ä½¿ç”¨channelæ˜¾ç¤ºæç¤ºæœ‰äº†æœ€æ–°æ–°é—»
+message("channel:rumor", HIR"ã€æ–°é—»å‘å¸ƒã€‘ï¼š"HIG"ã€ŒXLQYå¸¸å¾·ç«™ã€"HIY"æœ‰äº†æœ€æ–°æ›´æ–°æ–°é—»ï¼Œè¯·ç”¨ "HIR"news"NOR HIY" æŸ¥çœ‹ï¼ï¼ï¼ \n"NOR, users());
                           //By waiwai@mszj 2000/11/13 
 
-	tell_object(me, HIY"ĞÂÎÅ·¢±íÍê±Ï¡£\n"NOR);
+	tell_object(me, HIY"æ–°é—»å‘è¡¨å®Œæ¯•ã€‚\n"NOR);
 
 	return;
 }
@@ -264,13 +264,13 @@ message("channel:rumor", HIR"¡¾ĞÂÎÅ·¢²¼¡¿£º"HIG"¡¸XLQY³£µÂÕ¾¡¹"HIY"ÓĞÁË×îĞÂ¸üĞÂĞ
 int help(object me)
 {
     write(@HELP
-¡¸XLQY³£µÂÕ¾¡¹ĞÂÎÅÏµÍ³Ö¸Áî 
+ã€ŒXLQYå¸¸å¾·ç«™ã€æ–°é—»ç³»ç»ŸæŒ‡ä»¤ 
 
-Ö¸Áî¸ñÊ½ :
-news                    ²é¿´¹²ÓĞµÄºÍ×îĞÂ·¢²¼µÄĞÂÎÅ¡£
-news all                XLQY³£µÂÕ¾ĞÂÎÅÒ»ÀÀ¡£ 
-news new                ÔÄ¶Á×îĞÂµÄĞÂÎÅ¡£ 
-news <ĞÂÎÅ±àºÅ>         ²é¿´´Ë±àºÅĞÂÎÅµÄÏêÏ¸ÄÚÈİ¡£ 
+æŒ‡ä»¤æ ¼å¼ :
+news                    æŸ¥çœ‹å…±æœ‰çš„å’Œæœ€æ–°å‘å¸ƒçš„æ–°é—»ã€‚
+news all                XLQYå¸¸å¾·ç«™æ–°é—»ä¸€è§ˆã€‚ 
+news new                é˜…è¯»æœ€æ–°çš„æ–°é—»ã€‚ 
+news <æ–°é—»ç¼–å·>         æŸ¥çœ‹æ­¤ç¼–å·æ–°é—»çš„è¯¦ç»†å†…å®¹ã€‚ 
 HELP
     );
     return 1;

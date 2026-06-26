@@ -159,7 +159,7 @@ mapping *query_connections()
 
 void create()
 {
-	set("channel_id", "µµ°¸´«Êä¾«Áé");
+	set("channel_id", "æ¡£æ¡ˆä¼ è¾“ç²¾çµ");
 	if ( !socket_info ) {
 		socket_info = ([  ]);
 		temp_map = ([ ]);

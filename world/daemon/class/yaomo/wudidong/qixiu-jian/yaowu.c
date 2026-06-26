@@ -1,5 +1,5 @@
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 #include <ansi.h>
@@ -16,28 +16,28 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕĞ¡¸ÑıÎí³åÌì¡¹?\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›ã€Œå¦–é›¾å†²å¤©ã€?\n");
         weapon = me->query_temp("weapon");
         if(!me->is_fighting(target))
-                return notify_fail("¡¸ÑıÎí³åÌì¡¹Ö»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ!\n");
-		if(me->query("family/family_name")!="Ïİ¿ÕÉ½ÎŞµ×¶´")
- return notify_fail("¡°ÑıÎí³åÌì¡±Ö»ÓĞÎŞµ×¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+                return notify_fail("ã€Œå¦–é›¾å†²å¤©ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨!\n");
+		if(me->query("family/family_name")!="é™·ç©ºå±±æ— åº•æ´")
+ return notify_fail("â€œå¦–é›¾å†²å¤©â€åªæœ‰æ— åº•æ´é—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
 
         if((int)me->query("max_force") < 1500)
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
    if((int)me->query("force") < 500 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
 if (!weapon || weapon->query("skill_type") != "sword"  )
-    return notify_fail("Äã±ØĞëÔÚÊ¹ÓÃ±øÆ÷Ê±²ÅÄÜÊ¹ÓÃ£¡\n");
+    return notify_fail("ä½ å¿…é¡»åœ¨ä½¿ç”¨å…µå™¨æ—¶æ‰èƒ½ä½¿ç”¨ï¼\n");
 
         if((int)me->query_skill("qixiu-jian", 1) < 120)
-        return notify_fail("ÄãµÄÆßĞŞ½£µÈ¼¶»¹²»¹»!!\n");
+        return notify_fail("ä½ çš„ä¸ƒä¿®å‰‘ç­‰çº§è¿˜ä¸å¤Ÿ!!\n");
 
 
     msg = MAG
-"\n$NÒõÒõÒ»Ğ¦,ÊÖÖĞµÄ"+weapon->name()+""+MAG"ÇáÇáÒ»»Ó,µÇÊ±·ÉÉ³×ßÊ¯,ÑıÎíÖ±³åÌì¼Ê!!\n"NOR;
+"\n$Né˜´é˜´ä¸€ç¬‘,æ‰‹ä¸­çš„"+weapon->name()+""+MAG"è½»è½»ä¸€æŒ¥,ç™»æ—¶é£æ²™èµ°çŸ³,å¦–é›¾ç›´å†²å¤©é™…!!\n"NOR;
 message_vision(msg, me, target);
    me->delete("env/brief_message");
    target->delete("env/brief_message");

@@ -1,21 +1,21 @@
 //Cracked by Roath
-// �����硤���μǡ��汾��������
+// 神话世界·西游记·版本４．５０
 /* <SecCrypt CPL V3R05> */
  
 inherit NPC;
 
 void create()
 {
-          set_name("������", ({"lingxu zi", "zi"}));
-          set("gender", "����");
+          set_name("凌虚子", ({"lingxu zi", "zi"}));
+          set("gender", "男性");
           set("age", 30);
-        set("long", "һ�����߱۳��ĵ�ʿ����ò�����Ĺ�ȥ��
-����ϸһ�ƣ����о�������������ĳ�ë��\n");
+        set("long", "一个身高臂长的道士，容貌还看的过去。
+可仔细一瞧，颈中竟长着密密麻麻的长毛。\n");
           set("attitude", "heroism");
    set("class", "yaomo");
    set("bellicosity", 800);
           set("per", 18);
-   set("looking", "��ò�׶��������⡣");
+   set("looking", "相貌凶恶，满脸横肉。");
    set("str", 25);
           set("combat_exp", 120000);
           set("daoxing",100000);
@@ -66,10 +66,10 @@ void move_to_cave (object me)
   object where = environment(me);
   object room = load_object("/d/qujing/heifeng/cave");
   if (! where ||
-    where->query("short") == "����")
+    where->query("short") == "洞内")
     return;
 
-  message_vision ("\n$N���ƶ�·���ӣ�\n",me);
+  message_vision ("\n$N驾云夺路而逃！\n",me);
   me->move(room);
 }
 

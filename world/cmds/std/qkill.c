@@ -1,6 +1,6 @@
 // qkill.c
 // tomcat
-// ²éÑ¯µ±Ç°µÄÃğÑıÈÎÎñ
+// æŸ¥è¯¢å½“å‰çš„ç­å¦–ä»»åŠ¡
 
 #include <ansi.h>
 inherit F_CLEAN_UP;
@@ -11,22 +11,22 @@ int main(object me, string arg)
 	int yaos_num,t ;
 	
         if (!me->query_temp("mieyao/ob")){
-            write("\nÄãÄ¿Ç°Ã»ÓĞÃğÑıÈÎÎñ\n");
+            write("\nä½ ç›®å‰æ²¡æœ‰ç­å¦–ä»»åŠ¡\n");
             return 1;
            }  
 	yaos = me->query("mieyao/name");
 	yaos_num = me->query_temp("mieyao/level"); 
-	yaos_status = "ÒÑ¾­Íê³É";
+	yaos_status = "å·²ç»å®Œæˆ";
 
          if( (t=(int)me->query("mieyao/time_start")) &&
 		!me->query("mieyao/done")) {
 	    if(t<=time() &&
 		    time()<t+1800) {
-		yaos_status="Ã»ÓĞÍê³É"; }}
+		yaos_status="æ²¡æœ‰å®Œæˆ"; }}
 
 	
-	write("\nÄãµ±Ç°µÄÃğÑıÈÎÎñÊÇ:"+yaos);
-	write("\nµÚ¸ö"+yaos_num+"Ñı "+ yaos_status+"\n");
+	write("\nä½ å½“å‰çš„ç­å¦–ä»»åŠ¡æ˜¯:"+yaos);
+	write("\nç¬¬ä¸ª"+yaos_num+"å¦– "+ yaos_status+"\n");
 	return 1;
 }
 

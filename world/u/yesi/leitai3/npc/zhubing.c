@@ -2,9 +2,9 @@ inherit NPC;
 
 void create()
 {
-  set_name("Öí±ø", ({ "zhu bing", "zhu", "bing" }));
+  set_name("çŒªå…µ", ({ "zhu bing", "zhu", "bing" }));
   set("age", 28);
-  set("gender", "ÄÐÐÔ");
+  set("gender", "ç”·æ€§");
   set("attitude", "peaceful");
   set("str", 40);
   set("combat_exp", 50000);
@@ -44,4 +44,3 @@ void looking (object who)
   command ("look "+who->query("id"));
 }
 
-ÿ

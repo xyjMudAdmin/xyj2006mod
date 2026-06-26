@@ -4,9 +4,9 @@ inherit NPC;
 void create()
 {
 	object ob1, ob2;
-string *order = ({"³¤", "¶Ì", "½ð", "¾í"});
-	set_name((order[random(4)]) + "Ã«Ê­", ({ "niushi"}) );
-	set("long", "Ã»¼û¹ýÊ­×ÓÂð£¿È¥Å£ºÍºï×ÓÉíÉÏ×ÐÏ¸ÕÒÕÒ¡£\n");
+string *order = ({"é•¿", "çŸ­", "é‡‘", "å·"});
+	set_name((order[random(4)]) + "æ¯›è™±", ({ "niushi"}) );
+	set("long", "æ²¡è§è¿‡è™±å­å—ï¼ŸåŽ»ç‰›å’ŒçŒ´å­èº«ä¸Šä»”ç»†æ‰¾æ‰¾ã€‚\n");
 	set("attitude", "friendly");
 	set("max_gin", 400);
 	set("max_kee", 400);
@@ -23,10 +23,10 @@ set("max_sen", 400);
 	setup();
 	ob1=carry_object("/d/obj/armor/shoupi");
 	ob1->wear();
-	ob1->set("no_sell", "ÕÆ¹ñµÄî©ÁËÒ»ÑÛµÀ£ºÕâ¶«Î÷Ò»¿´¾ÍÊÇÁÓµÈÆ·£¬²»Òª£¡²»Òª£¡\n");
+	ob1->set("no_sell", "æŽŒæŸœçš„çžŸäº†ä¸€çœ¼é“ï¼šè¿™ä¸œè¥¿ä¸€çœ‹å°±æ˜¯åŠ£ç­‰å“ï¼Œä¸è¦ï¼ä¸è¦ï¼\n");
 	ob2=carry_object("/d/obj/weapon/stick/xiangmo");
 	ob2->wield();
-	ob2->set("no_sell", "ÕÆ¹ñµÄî©ÁËÒ»ÑÛµÀ£ºÕâ¶«Î÷Ò»¿´¾ÍÊÇÁÓµÈÆ·£¬²»Òª£¡²»Òª£¡\n");
+	ob2->set("no_sell", "æŽŒæŸœçš„çžŸäº†ä¸€çœ¼é“ï¼šè¿™ä¸œè¥¿ä¸€çœ‹å°±æ˜¯åŠ£ç­‰å“ï¼Œä¸è¦ï¼ä¸è¦ï¼\n");
 }
 int heal_up()
 {
@@ -39,8 +39,8 @@ int heal_up()
 void leave()
 {
 	message("vision",
-		RED + name() + "ËµµÀ£º¸ã¶¨£¬»á¼ÒÎüÑªÈ¥¿©£¡\n\n"
-+ name() + "²äµÄÌø»ØÁËÀÏ´óµÄÉíÉÏ¡£\n" NOR, environment(),
+		RED + name() + "è¯´é“ï¼šæžå®šï¼Œä¼šå®¶å¸è¡€åŽ»å’¯ï¼\n\n"
++ name() + "è¹­çš„è·³å›žäº†è€å¤§çš„èº«ä¸Šã€‚\n" NOR, environment(),
 		this_object() );
 	destruct(this_object());
 }
@@ -49,8 +49,8 @@ void invocation(object who)
 	int i;
 	object *enemy;
 	message("vision",
-		RED "Ö»ÌýÅ¾£¡µÄÒ»Éù£¬Ò»ÍÅºì¹â±¬¿ª£¬Ò»¸öÃæÄ¿ÕøÄüµÄÅ£Ê­µôµ½ÁËµØÉÏ¡£\n\n"
-+ name() + "ËµµÀ£ºÎÒÃÇÊÇº¦³æ£¬ÎÒÃÇÊÇº¦³æ£¡\n" NOR,
+		RED "åªå¬å•ªï¼çš„ä¸€å£°ï¼Œä¸€å›¢çº¢å…‰çˆ†å¼€ï¼Œä¸€ä¸ªé¢ç›®ç‹°ç‹žçš„ç‰›è™±æŽ‰åˆ°äº†åœ°ä¸Šã€‚\n\n"
++ name() + "è¯´é“ï¼šæˆ‘ä»¬æ˜¯å®³è™«ï¼Œæˆ‘ä»¬æ˜¯å®³è™«ï¼\n" NOR,
 		environment(), this_object() );
 	enemy = who->query_enemy();
 	i = sizeof(enemy);

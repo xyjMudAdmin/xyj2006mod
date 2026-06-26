@@ -1,4 +1,4 @@
-// ningxie-force.c  ¡¾±ù¹ÈÄıÑª¹¦¡¿
+// ningxie-force.c  ã€å†°è°·å‡è¡€åŠŸã€‘
 
 #include <ansi.h>
 
@@ -8,7 +8,7 @@ int valid_learn(object me) { return 1; }
 
 int practice_skill(object me)
 {
-        return notify_fail("Æ½ĞÄÊõÖ»ÄÜÏòÊ¦¸¸Ñ§¡£\n");
+        return notify_fail("å¹³å¿ƒæœ¯åªèƒ½å‘å¸ˆçˆ¶å­¦ã€‚\n");
 }
 
 int stage(int level)
@@ -27,15 +27,15 @@ int stage(int level)
 string level_description(int level)
 {
 	if ( stage(level) < 3 )
-		return BLU "µÚ"+chinese_number( stage(level) )+"ÖØ¡¡" NOR;
+		return BLU "ç¬¬"+chinese_number( stage(level) )+"é‡ã€€" NOR;
 	else if ( stage(level) < 5 )
-		return HIB "µÚ"+chinese_number( stage(level) )+"ÖØ¡¡" NOR;
+		return HIB "ç¬¬"+chinese_number( stage(level) )+"é‡ã€€" NOR;
 	else if ( stage(level) < 7 )
-		return YEL "µÚ"+chinese_number( stage(level) )+"ÖØ¡¡" NOR;
+		return YEL "ç¬¬"+chinese_number( stage(level) )+"é‡ã€€" NOR;
 	else if ( stage(level) < 9 )
-		return CYN "µÚ"+chinese_number( stage(level) )+"ÖØ¡¡" NOR;
+		return CYN "ç¬¬"+chinese_number( stage(level) )+"é‡ã€€" NOR;
 	else 
-		return HIW "µÚ"+chinese_number( stage(level) )+"ÖØ¡¡" NOR;
+		return HIW "ç¬¬"+chinese_number( stage(level) )+"é‡ã€€" NOR;
 }
 
 void skill_improved(object me)
@@ -55,7 +55,7 @@ void skill_improved(object me)
 			log_file("pingxin-bonus", ctime( time() )+": "
 				+me->query("name")+"("+me->query("id")+")"
 				+" got max_kee "+(stage(level)*50)+".\n");
-			message_vision(HIW "$NÄ¬Ä¬µÄÑĞÏ°ÁËÑ§¹ıµÄÆ½ĞÄÊõ,Í»È»¸Ğ¾õÉíÇáÌå½¡,Ô¾Ô¾Óû·É£¡\n" NOR, me);
+			message_vision(HIW "$Né»˜é»˜çš„ç ”ä¹ äº†å­¦è¿‡çš„å¹³å¿ƒæœ¯,çªç„¶æ„Ÿè§‰èº«è½»ä½“å¥,è·ƒè·ƒæ¬²é£ï¼\n" NOR, me);
 
 		}
 	}

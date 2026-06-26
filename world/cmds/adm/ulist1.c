@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 // user list
 // by canoe 2001.08.24
@@ -20,19 +20,19 @@ int main(object me,string arg)
         	{
         	if (str==file_name(ob[i]))
         		{
-        		write(sprintf("ÓÃ»§ÎÄ¼şÃûÎª[1;33m%s[mµÄÍæ¼ÒÊÇ[1;33m%s [m¡£ \n",
+        		write(sprintf("ç”¨æˆ·æ–‡ä»¶åä¸º[1;33m%s[mçš„ç©å®¶æ˜¯[1;33m%s [mã€‚ \n",
         		file_name(ob[i]),ob[i]->query("id")));
         		flag=0;
         		}
         	}
-       if(flag) return notify_fail("¶Ô²»Æğ£¬²éÎŞ´ËÈË¡£\n");
+       if(flag) return notify_fail("å¯¹ä¸èµ·ï¼ŒæŸ¥æ— æ­¤äººã€‚\n");
        return 1; 
 	}
 	else if(arg && sscanf(arg,"id %s",str)==1)
        {
      	if(!find_player(str))
-       		return notify_fail("¶Ô²»Æğ£¬²éÎŞ´ËÈË¡£\n");
-      	write(sprintf("Íæ¼Ò[1;33m%s[mµÄÓÃ»§ÎÄ¼şÃûÊÇ[1;33m%s[m¡£\n",str,file_name(find_player(str))));
+       		return notify_fail("å¯¹ä¸èµ·ï¼ŒæŸ¥æ— æ­¤äººã€‚\n");
+      	write(sprintf("ç©å®¶[1;33m%s[mçš„ç”¨æˆ·æ–‡ä»¶åæ˜¯[1;33m%s[mã€‚\n",str,file_name(find_player(str))));
         return 1; 
 	}
 	else return help(me); 
@@ -42,20 +42,20 @@ int help(object me)
 {
 write(@HELP
 [1;37m  
-×÷    ÓÃ£ºÁĞ³öÍæ¼ÒµÄuser number¡£
+ä½œ    ç”¨ï¼šåˆ—å‡ºç©å®¶çš„user numberã€‚
 [1;33m 
-Ö¸Áî¸ñÊ½£ºulist1 number <Íæ¼ÒÎÄ¼şÃû>
-         ulist1 id     <Íæ¼Òid>
+æŒ‡ä»¤æ ¼å¼ï¼šulist1 number <ç©å®¶æ–‡ä»¶å>
+         ulist1 id     <ç©å®¶id>
 [1;37m        
-ÀıÈç£ºÍæ¼Òcanoe µÄuser number Îª/obj/user#1
+ä¾‹å¦‚ï¼šç©å®¶canoe çš„user number ä¸º/obj/user#1
 [1;33m 
- 1¡¢  ÓÃulist1 number /obj/user#1 ,ÔòÏÔÊ¾ 
-      ÓÃ»§ÎÄ¼şÃûÎª/obj/user#1µÄÍæ¼ÒÊÇcanoe¡£
+ 1ã€  ç”¨ulist1 number /obj/user#1 ,åˆ™æ˜¾ç¤º 
+      ç”¨æˆ·æ–‡ä»¶åä¸º/obj/user#1çš„ç©å®¶æ˜¯canoeã€‚
       
- 2¡¢  ÓÃulist1 id canoe ,ÔòÏÔÊ¾ 
-      Íæ¼ÒcanoeÓÃ»§ÎÄ¼şÃûÎª/obj/user#1¡£    
+ 2ã€  ç”¨ulist1 id canoe ,åˆ™æ˜¾ç¤º 
+      ç©å®¶canoeç”¨æˆ·æ–‡ä»¶åä¸º/obj/user#1ã€‚    
 [0;1;37;34m       
-¶Ô¸¶³ö´íĞÅÏ¢±È½ÏÓĞÓÃ¡£
+å¯¹ä»˜å‡ºé”™ä¿¡æ¯æ¯”è¾ƒæœ‰ç”¨ã€‚
 [m
 HELP
     );

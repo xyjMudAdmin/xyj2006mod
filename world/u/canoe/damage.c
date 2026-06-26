@@ -27,7 +27,7 @@ int self_purge()
  	ghost =1;
  	me->move("/d/death/block.c");
  	CHANNEL_D->do_channel(me, "rumor", me->query("name")
- 		+ "ÒòÎªÄê¼ÍÌ«´ó£¬ĞÄÁ¦½»´á£¬²»ĞÒÓëÊÀ³¤´Ç£¬ÓÀÔ¶Àë¿ªÁËÎÒÃÇ£¡"); 
+ 		+ "å› ä¸ºå¹´çºªå¤ªå¤§ï¼Œå¿ƒåŠ›äº¤ç˜ï¼Œä¸å¹¸ä¸ä¸–é•¿è¾ï¼Œæ°¸è¿œç¦»å¼€äº†æˆ‘ä»¬ï¼"); 
         return 1;
 }
 
@@ -44,7 +44,7 @@ void gameover()
     {
 	me->set("life/death_announced", 1);
         CHANNEL_D->do_channel(load_object(COMBAT_D), "rumor", me->query("name")
-            + "ÊÙÖÕÕıÇŞ£¬ÓÀÔ¶µØÀë¿ªÁËÎÒÃÇ¡£");
+            + "å¯¿ç»ˆæ­£å¯ï¼Œæ°¸è¿œåœ°ç¦»å¼€äº†æˆ‘ä»¬ã€‚");
     }		    
 }
 
@@ -78,10 +78,10 @@ void announce_live_forever(string reason)
     dadi = new("/d/wiz/npc/dadi.c");
     dadi->move(environment(me));
 
-    message_vision(HIY"Ö»ÌıÒ»ÕóÏÉÀÖçÎç¿£¬Ò»¼İÎå²ÊÔÆ³µ´ÓÌì»º»º¶ø½µ¡£\n"NOR, dadi);
-    message_vision(HIY"$N´Ó³µÉÏÁ¢ÆğÉíÀ´¶Ô$nÒ»¹°ÊÖ£º¹§Ï²£¡¹§Ï²£¡\n"NOR, dadi, me);
+    message_vision(HIY"åªå¬ä¸€é˜µä»™ä¹ç¼¥ç¼ˆï¼Œä¸€é©¾äº”å½©äº‘è½¦ä»å¤©ç¼“ç¼“è€Œé™ã€‚\n"NOR, dadi);
+    message_vision(HIY"$Nä»è½¦ä¸Šç«‹èµ·èº«æ¥å¯¹$nä¸€æ‹±æ‰‹ï¼šæ­å–œï¼æ­å–œï¼\n"NOR, dadi, me);
     dadi->command_function("chat "+reason);
-    message_vision(HIY"$NÒ»»ÓÊÖ£¬ÔÆ³µ½¥½¥µ­È¥...\n"NOR, dadi);
+    message_vision(HIY"$Nä¸€æŒ¥æ‰‹ï¼Œäº‘è½¦æ¸æ¸æ·¡å»...\n"NOR, dadi);
     destruct(dadi);
 
     return;
@@ -91,9 +91,9 @@ varargs int receive_damage(string type, int damage, object who)
 {
 	int val;
 
-	if( damage < 0 ) error("F_DAMAGE: ÉËº¦ÖµÎª¸ºÖµ¡£\n");
+	if( damage < 0 ) error("F_DAMAGE: ä¼¤å®³å€¼ä¸ºè´Ÿå€¼ã€‚\n");
 	if( type!="gin" && type!="kee" && type!="sen" )
-		error("F_DAMAGE: ÉËº¦ÖÖÀà´íÎó( Ö»ÄÜÊÇ gin, kee, sen ÆäÖĞÖ®Ò» )¡£\n");
+		error("F_DAMAGE: ä¼¤å®³ç§ç±»é”™è¯¯( åªèƒ½æ˜¯ gin, kee, sen å…¶ä¸­ä¹‹ä¸€ )ã€‚\n");
 
 	if( objectp(who) ) {
 	    if(objectp(who->query_temp("invoker")))
@@ -137,9 +137,9 @@ varargs int receive_wound(string type, int damage, object who)
 {
 	int val;
 
-	if( damage < 0 ) error("F_DAMAGE: ÉËº¦ÖµÎª¸ºÖµ¡£\n");
+	if( damage < 0 ) error("F_DAMAGE: ä¼¤å®³å€¼ä¸ºè´Ÿå€¼ã€‚\n");
 	if( type!="gin" && type!="kee" && type!="sen" )
-		error("F_DAMAGE: ÉËº¦ÖÖÀà´íÎó( Ö»ÄÜÊÇ gin, kee, sen ÆäÖĞÖ®Ò» )¡£\n");
+		error("F_DAMAGE: ä¼¤å®³ç§ç±»é”™è¯¯( åªèƒ½æ˜¯ gin, kee, sen å…¶ä¸­ä¹‹ä¸€ )ã€‚\n");
 
 	if( objectp(who) ) {
 	    if(objectp(who->query_temp("invoker")))
@@ -183,9 +183,9 @@ int receive_heal(string type, int heal)
 {
 	int val;
 
-	if( heal < 0 ) error("F_DAMAGE: »Ö¸´ÖµÎª¸ºÖµ¡£\n");
+	if( heal < 0 ) error("F_DAMAGE: æ¢å¤å€¼ä¸ºè´Ÿå€¼ã€‚\n");
 	if( type!="gin" && type!="kee" && type!="sen" )
-		error("F_DAMAGE: »Ö¸´ÖÖÀà´íÎó( Ö»ÄÜÊÇ gin, kee, sen ÆäÖĞÖ®Ò» )¡£\n");
+		error("F_DAMAGE: æ¢å¤ç§ç±»é”™è¯¯( åªèƒ½æ˜¯ gin, kee, sen å…¶ä¸­ä¹‹ä¸€ )ã€‚\n");
 
 	val = (int)query(type) + heal;
 
@@ -199,9 +199,9 @@ int receive_curing(string type, int heal)
 {
 	int max, val;
 
-	if( heal < 0 ) error("F_DAMAGE: »Ö¸´ÖµÎª¸ºÖµ¡£\n");
+	if( heal < 0 ) error("F_DAMAGE: æ¢å¤å€¼ä¸ºè´Ÿå€¼ã€‚\n");
 	if( type!="gin" && type!="kee" && type!="sen" )
-		error("F_DAMAGE: »Ö¸´ÖÖÀà´íÎó( Ö»ÄÜÊÇ gin, kee, sen ÆäÖĞÖ®Ò» )¡£\n");
+		error("F_DAMAGE: æ¢å¤ç§ç±»é”™è¯¯( åªèƒ½æ˜¯ gin, kee, sen å…¶ä¸­ä¹‹ä¸€ )ã€‚\n");
 
 	val = (int)query("eff_" + type);
 	max = (int)query("max_" + type);
@@ -248,9 +248,9 @@ void unconcious()
 	this_object()->remove_all_enemy();
 	remove_ride();
 
- 	message("system", HIR "\nÄãµÄÑÛÇ°Ò»ºÚ£¬½Ó×ÅÊ²Ã´Ò²²»ÖªµÀÁË£®£®£®\n\n" NOR,
+ 	message("system", HIR "\nä½ çš„çœ¼å‰ä¸€é»‘ï¼Œæ¥ç€ä»€ä¹ˆä¹Ÿä¸çŸ¥é“äº†ï¼ï¼ï¼\n\n" NOR,
 		this_object());
-	this_object()->disable_player(" <»èÃÔ²»ĞÑ>");
+	this_object()->disable_player(" <æ˜è¿·ä¸é†’>");
 	set("gin", 0);
 	set("kee", 0);
 	set("sen", 0);
@@ -279,7 +279,7 @@ varargs void revive(int quiet)
 	if( !quiet ) {
 		COMBAT_D->announce(this_object(), "revive");
 		set_temp("block_msg/all", 0);
-		message("system", HIY "\nÂıÂıµØÄãÖÕÓÚÓÖÓĞÁËÖª¾õ£®£®£®\n\n" NOR,
+		message("system", HIY "\næ…¢æ…¢åœ°ä½ ç»ˆäºåˆæœ‰äº†çŸ¥è§‰ï¼ï¼ï¼\n\n" NOR,
 			this_object());
 	} else
 		set_temp("block_msg/all", 0);
@@ -315,8 +315,8 @@ void die()
 	inv = all_inventory(this_object());
 	for(i=0; i<sizeof(inv); i++)   {
 		if( inv[i]->query("owner_id") == getuid(this_object()) )   {
-			tell_object(this_object(), HIB+"Äã¿´µ½" + inv[i]->query("name") +
-			HIB + "ÆÆ¿Õ¶øÈ¥£¬ÂıÂıÏûÊ§ÔÚÌì¼Ê£®£®£®\n"+NOR);
+			tell_object(this_object(), HIB+"ä½ çœ‹åˆ°" + inv[i]->query("name") +
+			HIB + "ç ´ç©ºè€Œå»ï¼Œæ…¢æ…¢æ¶ˆå¤±åœ¨å¤©é™…ï¼ï¼ï¼\n"+NOR);
 			destruct( inv[i] );
 		}
 	}
@@ -337,14 +337,14 @@ void die()
                                 me->add("rulaitask_log/die",1);
                                 me->delete("rulaitask/get");
                                 me->set("rulaitask/fail",1);
-                                str = me->name()+"±»"+guai->name()+"É±ËÀÁË£¬ĞÒºÃÈçÀ´·ğ¼°Ê±³öÊÖÏà¾È£¬²Å¼ñ»ØÒ»Ãü¡£";
-                                message("channel:rumor",HIM"¡¾³¤°²Ò¹»°¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+                                str = me->name()+"è¢«"+guai->name()+"æ€æ­»äº†ï¼Œå¹¸å¥½å¦‚æ¥ä½›åŠæ—¶å‡ºæ‰‹ç›¸æ•‘ï¼Œæ‰æ¡å›ä¸€å‘½ã€‚";
+                                message("channel:rumor",HIM"ã€é•¿å®‰å¤œè¯ã€‘æŸäººï¼š"+str+"\n"NOR,users());
                                 log_file("taskdeath",sprintf("[%s] %s is task killed by %s.\n",
 		                           ctime(time()),this_object()->query("id"),guai->name()));
                                 remove_ride();
                                 me->move("/d/qujing/lingshan/daxiong");
-                                message_vision(HIY"ÈçÀ´·ğÒ»Éì×óÊÖ°Ñ$NµÄ»êÆÇ´ÓµØ¸®ÀïÀ­ÁË»ØÀ´£¬ÔÙÒ»ÉìÓÒÊÖ²»ÖªµÀ´Ó
-ÄÄÀï°Ñ$NµÄÊ¬Ìå×¥ÁË»ØÀ´£¬½Ó×ÅÁ½ÊÖÒ»ºÏ£¬Ó²ÉúÉúµØ°Ñ$N»êÆÇ±Æ»ØÉíÌå¡£\n"NOR,me);
+                                message_vision(HIY"å¦‚æ¥ä½›ä¸€ä¼¸å·¦æ‰‹æŠŠ$Nçš„é­‚é­„ä»åœ°åºœé‡Œæ‹‰äº†å›æ¥ï¼Œå†ä¸€ä¼¸å³æ‰‹ä¸çŸ¥é“ä»
+å“ªé‡ŒæŠŠ$Nçš„å°¸ä½“æŠ“äº†å›æ¥ï¼Œæ¥ç€ä¸¤æ‰‹ä¸€åˆï¼Œç¡¬ç”Ÿç”Ÿåœ°æŠŠ$Né­‚é­„é€¼å›èº«ä½“ã€‚\n"NOR,me);
 		                me->unconcious();
 		                return;
 		              }
@@ -374,7 +374,7 @@ void die()
 	    if(str=this_object()->query_temp("death_msg"))  
 	         //can set customized death message to death_msg.
 	      str=this_object()->name(1)+str;
-	    else  str=this_object()->name(1)+"ÄªÃûÆäÃîµØËÀÁË¡£\n";
+	    else  str=this_object()->name(1)+"è«åå…¶å¦™åœ°æ­»äº†ã€‚\n";
             COMBAT_D->announce(this_object(), "death_rumor", str);
 	    log_file("death",sprintf("[%s] %s is killed: %s.\n",
 		  ctime(time()),this_object()->query("id"),
@@ -468,17 +468,17 @@ if (environment())
 
 //	if( my["water"] > 0 ) { my["water"] -= 1; update_flag++; }
 //	if( my["food"] > 0 ) { my["food"] -= 1; update_flag++; }
-/////////Ôö¼Ó
+/////////å¢åŠ 
 	if( userp(ob) )
 	{
 		if(my["water"] > 0)
 		{
 			my["water"] -= 1;
 			if (my["water"] == ob->max_water_capacity()*0.3)
-				tell_object(ob,HIY "\nÄãÌòÁËÌò¸ÉÁÑµÄ×ì´½£¬¿´Ñù×ÓÊÇ¿ÊÁË¡£\n"NOR);
+				tell_object(ob,HIY "\nä½ èˆ”äº†èˆ”å¹²è£‚çš„å˜´å”‡ï¼Œçœ‹æ ·å­æ˜¯æ¸´äº†ã€‚\n"NOR);
 			if (my["water"] == ob->max_water_capacity()*0.1)
 			{
-					tell_object(ob,HIY "\nË®£¬Ë®£¬Äã³¶×Å¿ìÃ°»ğµÄÉ¤×Ó¸Éº¿×Å¡£\n"NOR);
+					tell_object(ob,HIY "\næ°´ï¼Œæ°´ï¼Œä½ æ‰¯ç€å¿«å†’ç«çš„å—“å­å¹²åšç€ã€‚\n"NOR);
 					ob->delete_temp("waters");
 			}
 			update_flag++;
@@ -487,7 +487,7 @@ if (environment())
 		{
 			if(!ob->query_temp("waters"))
 			{
-				tell_object(ob,HIR "\nË®£¬Ë®£¬Äã³¶×Å¿ìÃ°»ğµÄÉ¤×Ó¸Éº¿×Å¡£\n"NOR);
+				tell_object(ob,HIR "\næ°´ï¼Œæ°´ï¼Œä½ æ‰¯ç€å¿«å†’ç«çš„å—“å­å¹²åšç€ã€‚\n"NOR);
 				ob->set_temp("waters",10);
 			}
 
@@ -495,16 +495,16 @@ if (environment())
 				ob->add_temp("waters",-1);
 			else
 			{
-				tell_object(ob,HIR "\nÄã¿ÊµÃ¿ìÒªËÀÁË¡£¡£¡£¡£\n"NOR);
+				tell_object(ob,HIR "\nä½ æ¸´å¾—å¿«è¦æ­»äº†ã€‚ã€‚ã€‚ã€‚\n"NOR);
 				if(wizardp(ob))
 				{
-					tell_object(ob,HIW "»¹ºÃÄãÊÇÂÌÒ°ÏÉ×ÙµÄÎ×Ê¦£¬Ö»¼ûÄãÉìÊÖÒ»»Ó£¬±ä³öÁËÒ»´óÆ¿Å©·òÉ½Èª\n"+
-						"ÆÈ²»¼°´ıµÃÒ»ÑöÍ·Á¬×ÅÆ¿¸øÕû¸öµØÍÌÁËÏÂÈ¥£¿£¡°¥£¬¿ÉÁ¯µÄº¢×Ó£¬¿´À´ÕæµÃ¿Ê»µÁË£¡\n"NOR);
+					tell_object(ob,HIW "è¿˜å¥½ä½ æ˜¯ç»¿é‡ä»™è¸ªçš„å·«å¸ˆï¼Œåªè§ä½ ä¼¸æ‰‹ä¸€æŒ¥ï¼Œå˜å‡ºäº†ä¸€å¤§ç“¶å†œå¤«å±±æ³‰\n"+
+						"è¿«ä¸åŠå¾…å¾—ä¸€ä»°å¤´è¿ç€ç“¶ç»™æ•´ä¸ªåœ°åäº†ä¸‹å»ï¼Ÿï¼å“ï¼Œå¯æ€œçš„å­©å­ï¼Œçœ‹æ¥çœŸå¾—æ¸´åäº†ï¼\n"NOR);
 					ob->set("water",ob->max_water_capacity());
 				}
 				else if((int)ob->query("age")<15)
 				{
-					tell_object(ob,HIY "»¹ºÃÄãÃ»¹ı¶ÏÄÌÆÚ...ÄãÌÍ³öÒ»¸öÄÌÆ¿ºİºİµÄÎüÁËÁ½¿Ú£¬¾õµÃºÃ¶àÁË£¡\n"NOR);
+					tell_object(ob,HIY "è¿˜å¥½ä½ æ²¡è¿‡æ–­å¥¶æœŸ...ä½ æå‡ºä¸€ä¸ªå¥¶ç“¶ç‹ ç‹ çš„å¸äº†ä¸¤å£ï¼Œè§‰å¾—å¥½å¤šäº†ï¼\n"NOR);
 					ob->set("water",ob->max_water_capacity());
 				}
 				else if(ob->query("nowf", 1) < 5)
@@ -515,7 +515,7 @@ if (environment())
 				}
 				else
 				{
-					ob->set_temp("diemsg", "ÊÇ¸ø»î»î¿ÊËÀµÄ");
+					ob->set_temp("diemsg", "æ˜¯ç»™æ´»æ´»æ¸´æ­»çš„");
 					ob->set("nowf", 0);
 					ob->set("water",ob->max_water_capacity());
 					ob->set("food",ob->max_food_capacity());
@@ -528,10 +528,10 @@ if (environment())
 		{
 			my["food"] -= 1;
 			if(my["food"] == ob->max_food_capacity()*0.3)
-				tell_object(ob,HIY "\nÄã¶Ç×Ó¹¾¹¾Ö±½Ğ£¬¿´À´µÃ³Ôµã¶«Î÷ÁË¡£\n"NOR);
+				tell_object(ob,HIY "\nä½ è‚šå­å’•å’•ç›´å«ï¼Œçœ‹æ¥å¾—åƒç‚¹ä¸œè¥¿äº†ã€‚\n"NOR);
 			if(my["food"] == ob->max_food_capacity()*0.1)
 			{
-					tell_object(ob,HIY "\nÄã¶öµÃÖ±·¢»Å£¬¸Ï¿ì³Ôµã¶«Î÷°É¡£\n"NOR);
+					tell_object(ob,HIY "\nä½ é¥¿å¾—ç›´å‘æ…Œï¼Œèµ¶å¿«åƒç‚¹ä¸œè¥¿å§ã€‚\n"NOR);
 					ob->delete_temp("foods");
 			}
 			update_flag++;
@@ -540,7 +540,7 @@ if (environment())
 		{
 			if(!ob->query_temp("foods"))
 			{
-				tell_object(ob,HIR "\nÄã¶öµÃÖ±Ã°½ğĞÇ£¬ÊµÔÚÊÇ¶¥²»×¡ÁË¡£\n"NOR);
+				tell_object(ob,HIR "\nä½ é¥¿å¾—ç›´å†’é‡‘æ˜Ÿï¼Œå®åœ¨æ˜¯é¡¶ä¸ä½äº†ã€‚\n"NOR);
 				ob->set_temp("foods",10);
 			}
 
@@ -548,16 +548,16 @@ if (environment())
 				ob->add_temp("foods",-1);
 			else
 			{
-				tell_object(ob,HIR "\nÄã¶öµÃ¿ìÒªËÀÁË¡£¡£¡£¡£\n"NOR);
+				tell_object(ob,HIR "\nä½ é¥¿å¾—å¿«è¦æ­»äº†ã€‚ã€‚ã€‚ã€‚\n"NOR);
 				if(wizardp(ob))
 				{
-					tell_object(ob,HIY "»¹ºÃÄãÊÇÂÌÒ°ÏÉ×ÙµÄÎ×Ê¦£¬Ö»¼ûÄãÉìÊÖÒ»»Ó£¬±ä³öÁËÒ»´ó¶ÑºÃ³ÔµÄ\n"+
-						"ÍÛ£¬»¹ÓĞ¿¾ÈéÖíÒ®£¡£¬Äã»©À²Á½ÏÂ¾Í³Ô¹âÁË£¬¿´À´ÄãÕæÊÇ¶ö»µÁË£¡\n"NOR);
+					tell_object(ob,HIY "è¿˜å¥½ä½ æ˜¯ç»¿é‡ä»™è¸ªçš„å·«å¸ˆï¼Œåªè§ä½ ä¼¸æ‰‹ä¸€æŒ¥ï¼Œå˜å‡ºäº†ä¸€å¤§å †å¥½åƒçš„\n"+
+						"å“‡ï¼Œè¿˜æœ‰çƒ¤ä¹³çŒªè€¶ï¼ï¼Œä½ å“—å•¦ä¸¤ä¸‹å°±åƒå…‰äº†ï¼Œçœ‹æ¥ä½ çœŸæ˜¯é¥¿åäº†ï¼\n"NOR);
 					ob->set("food",ob->max_food_capacity());
 				}
 				else if((int)ob->query("age")<15)
 				{
-					tell_object(ob,HIY "»¹ºÃÄãÃ»¹ı¶ÏÄÌÆÚ...ÄãÌÍ³öÒ»¸öÄÌÆ¿ºİºİµÄÎüÁËÁ½¿Ú£¬¾õµÃºÃ¶àÁË£¡\n"NOR);
+					tell_object(ob,HIY "è¿˜å¥½ä½ æ²¡è¿‡æ–­å¥¶æœŸ...ä½ æå‡ºä¸€ä¸ªå¥¶ç“¶ç‹ ç‹ çš„å¸äº†ä¸¤å£ï¼Œè§‰å¾—å¥½å¤šäº†ï¼\n"NOR);
 					ob->set("food",ob->max_food_capacity());
 				}
 				else if(ob->query("nowf", 1) < 5)
@@ -568,7 +568,7 @@ if (environment())
 				}
 				else
 				{
-					ob->set_temp("diemsg", "ÊÇ¸ø»î»î¶öËÀµÄ");
+					ob->set_temp("diemsg", "æ˜¯ç»™æ´»æ´»é¥¿æ­»çš„");
 					ob->set("nowf", 0);
 					ob->set("water",ob->max_water_capacity());
 					ob->set("food",ob->max_food_capacity());
@@ -578,7 +578,7 @@ if (environment())
 			update_flag++;
 		}
 	}
-///////Ôö¼Ó½áÊø
+///////å¢åŠ ç»“æŸ
 
 	if( my["water"] < 1 && userp(this_object()) ) return update_flag;
 	

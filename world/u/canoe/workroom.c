@@ -5,7 +5,7 @@ inherit ROOM;
 void create()
         {
 
-set("short", HIW"Ïþ"HIR"·ç"HIM"²Ð"HIG"ÔÂ"HIC"µÄ"HIY"ÎÑ-"HIB"-ÀíÏë"HIG"ÌìÌÃ"NOR);
+set("short", HIW"æ™“"HIR"é£Ž"HIM"æ®‹"HIG"æœˆ"HIC"çš„"HIY"çª-"HIB"-ç†æƒ³"HIG"å¤©å ‚"NOR);
   set ("long", "
     "HIR".      "BLINK+HIY"*            "NOR+HIR". "CYN" .      "BLINK+HIW"  * "NOR+HIB"*   "YEL"      .   
 "HIB"*           "HIY"*  "HIR" .   "RED"   ."HIG".*      "HIB" * "HIY"*    "MAG" .     "RED" * "MAG"*    "HIM".    "BLINK+HIB"."NOR+HIG"*         "HIY"* 
@@ -51,7 +51,7 @@ int do_tiaoshi(string arg)
         object me;
         me = this_player();
         me->set_skill("buddhism",200);
- write("Ïþ·ç²ÐÔÂ¶ÔÄãà«à«µØÄîÁË¼¸¾äÖäÓï,¹þ¹þ£¬ÄãÌìÏÂÎÞµÐÁË!\n");
+ write("æ™“é£Žæ®‹æœˆå¯¹ä½ å–ƒå–ƒåœ°å¿µäº†å‡ å¥å’’è¯­,å“ˆå“ˆï¼Œä½ å¤©ä¸‹æ— æ•Œäº†!\n");
         me->set_skill("dodge",200);
         me->set_skill("force",200);
         me->set_skill("hammer",200);

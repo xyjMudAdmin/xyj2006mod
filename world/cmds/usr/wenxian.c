@@ -11,19 +11,19 @@ int list(object me, int y)
 	string str;
 	int i, j;
 
-	tell_object(me, y+" Äê"); 
+	tell_object(me, y+" å¹´"); 
 	note = get_dir("/data/wenxuan/"+y+"/");
 	i = sizeof(note);
 	if (!i){
-		write("»¹Ã»ÓĞÈÎºÎÎÄÑ¡¡£\n");
+		write("è¿˜æ²¡æœ‰ä»»ä½•æ–‡é€‰ã€‚\n");
 		return 0;
 		}
 
-	write("¹²ÓĞ"+chinese_number(i)+"ÕÅÎÄÑ¡¡£\n");
-	str = "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n";
+	write("å…±æœ‰"+chinese_number(i)+"å¼ æ–‡é€‰ã€‚\n");
+	str = "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n";
 	for(j=0;j<i;j++)
 		str += " ["HIW+(j+1)+NOR"] "+read_file("/data/wenxuan/"+y+"/"+(j+1)+".w", 1, 1);
-		me->start_more(str+"©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n");
+		me->start_more(str+"â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n");
 	return 1;           
 }
 
@@ -32,21 +32,21 @@ int read_note(object me, int number,int y)
 	string *note;
 	int i;
     
-	tell_object(me, y+" Äê"); 
+	tell_object(me, y+" å¹´"); 
 	note = get_dir("/data/wenxuan/"+y+"/");
 	i = sizeof(note);
 	if (!i)
 	{
-		write("»¹Ã»ÓĞÈÎºÎÎÄÑ¡¡£\n");
+		write("è¿˜æ²¡æœ‰ä»»ä½•æ–‡é€‰ã€‚\n");
 		return 0;
 	}
 	if( number < 1 || number > i )
 	{
-		write("Ä¿Ç°»¹Ã»ÓĞÄãËùÒª¶ÁµÄÕâÆªÎÄÑ¡¡£\n");
+		write("ç›®å‰è¿˜æ²¡æœ‰ä½ æ‰€è¦è¯»çš„è¿™ç¯‡æ–‡é€‰ã€‚\n");
 		return 0;
 	}
 
-	write("µÄµÚ"+chinese_number(number)+"ÕÅÎÄÑ¡¡£\n\n");
+	write("çš„ç¬¬"+chinese_number(number)+"å¼ æ–‡é€‰ã€‚\n\n");
 	me->start_more( "["HIW+number+NOR"] "+read_file("/data/wenxuan/"+y+"/"+number+".w"));
 	return 1;
         
@@ -57,11 +57,11 @@ int main(object me, string arg)
 	string *file, str;
 	int i, j, number,y;
 
-	tell_object(me,"¡¶"HIW+MUD_NAME+NOR"ÎÄÑ¡´óÈ«¡·£¬");
+	tell_object(me,"ã€Š"HIW+MUD_NAME+NOR"æ–‡é€‰å¤§å…¨ã€‹ï¼Œ");
         
 	file = get_dir("/data/wenxuan/");
 	i = sizeof(file);
-	if (!i) return notify_fail("ÏÖÔÚÔİÊ±»¹Ã»ÓĞÎÄÑ¡¡£\n");
+	if (!i) return notify_fail("ç°åœ¨æš‚æ—¶è¿˜æ²¡æœ‰æ–‡é€‰ã€‚\n");
 
 	y = localtime(time())[LT_YEAR];
         
@@ -69,7 +69,7 @@ int main(object me, string arg)
                 
 	else if(sscanf(arg, "%d %d", number,j)==2){
 		if(j < 1970 || j > y ) 
-			return notify_fail("»¹Ã»ÓĞ ["+j+"] ÕâÄêµÄÎÄÑ¡ÄØ¡£\n");
+			return notify_fail("è¿˜æ²¡æœ‰ ["+j+"] è¿™å¹´çš„æ–‡é€‰å‘¢ã€‚\n");
 		if(number == 0)
 			list(me, j);
 		else read_note(me, number, j);
@@ -80,9 +80,9 @@ int main(object me, string arg)
 		else read_note(me, number, y);
 	}
 	else if(arg == "all"){
-		str = "Ä¿Ç°ÓĞ ";
-		while(i--) str += "["+file[i]+"Äê] ";
-		tell_object(me, str+"µÄÎÄÑ¡¡£\n");
+		str = "ç›®å‰æœ‰ ";
+		while(i--) str += "["+file[i]+"å¹´] ";
+		tell_object(me, str+"çš„æ–‡é€‰ã€‚\n");
 	}
 	else if(sscanf(arg, "%d", number)==1)
 	read_note(me, number, y);
@@ -94,13 +94,13 @@ int main(object me, string arg)
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½£º
+æŒ‡ä»¤æ ¼å¼ï¼š
 
-wenxuan all                  : ÁĞ³öÓĞÎÄÑ¡µÄÄê·İ¡£
-wenxuan                      : ÁĞ³ö±¾ÄêÎÄÑ¡¡£
-wenxuan <±àºÅ>               : ÔÄ¶Á±¾Äê´Ë±àºÅµÄÎÄÕÂ¡£
-wenxuan 0 <Äê·İ>             : ÁĞ³ö±¾ÄêÎÄÑ¡¡£
-wenxuan <±àºÅ> <Äê·İ>        : ÔÄ¶Á´ËÄê·İ´Ë±àºÅµÄÎÄÕÂ¡£
+wenxuan all                  : åˆ—å‡ºæœ‰æ–‡é€‰çš„å¹´ä»½ã€‚
+wenxuan                      : åˆ—å‡ºæœ¬å¹´æ–‡é€‰ã€‚
+wenxuan <ç¼–å·>               : é˜…è¯»æœ¬å¹´æ­¤ç¼–å·çš„æ–‡ç« ã€‚
+wenxuan 0 <å¹´ä»½>             : åˆ—å‡ºæœ¬å¹´æ–‡é€‰ã€‚
+wenxuan <ç¼–å·> <å¹´ä»½>        : é˜…è¯»æ­¤å¹´ä»½æ­¤ç¼–å·çš„æ–‡ç« ã€‚
 
 HELP
     );

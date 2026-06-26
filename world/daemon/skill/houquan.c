@@ -1,57 +1,57 @@
 //Cracked by Roath
-// houquan.c ºïÈ­
+// houquan.c çŒ´æ‹³
 
 inherit SKILL;
 
 mapping *action = ({
-([  "action" : "\n$Nµ¥ÍÈÎ¢Çú£¬ºöµÄÏòÇ°ÆË³ö£¬Ò»Ê½¡¸ÏÉºïÕªÌÒ¡¹£¬¶þ×¦Ö±³ö£¬×¥Ïò$nµÄ
-ÄÔ´ü£¡\n",
+([  "action" : "\n$Nå•è…¿å¾®æ›²ï¼Œå¿½çš„å‘å‰æ‰‘å‡ºï¼Œä¸€å¼ã€Œä»™çŒ´æ‘˜æ¡ƒã€ï¼ŒäºŒçˆªç›´å‡ºï¼ŒæŠ“å‘$nçš„
+è„‘è¢‹ï¼\n",
         "force" : 100,
         "dodge" : 5,
         "damage": 10,
-        "damage_type" : "×¥ÉË",
+        "damage_type" : "æŠ“ä¼¤",
         "lvl" : 0,
-        "skill_name" : "ºá¿Õ³öÊÀ"
+        "skill_name" : "æ¨ªç©ºå‡ºä¸–"
 ]),
-([      "action" : "$N×óÊÖÐé»Î£¬Ò»Ê½¡¸ÁéºïÅÊÖ¦¡¹£¬ÓÒÊÖÖ±»÷£¬·´¿Û$nµÄ¼ç¾®´óÑ¨",
+([      "action" : "$Nå·¦æ‰‹è™šæ™ƒï¼Œä¸€å¼ã€ŒçµçŒ´æ”€æžã€ï¼Œå³æ‰‹ç›´å‡»ï¼Œåæ‰£$nçš„è‚©äº•å¤§ç©´",
         "force" : 100,
         "dodge" : 10,
         "damage": 20,
         "lvl" : 8,
-        "skill_name" : "ÁéºïÅÊÖ¦",
-        "damage_type" : "ðöÉË"
+        "skill_name" : "çµçŒ´æ”€æž",
+        "damage_type" : "ç˜€ä¼¤"
 ]),
-([      "action" : "$NÒ»±ÛÇ°Éì£¬Ò»±ÛºóÖ¸£¬Ò»Ê½¡¸Ô³±ÛÇáÊæ¡¹£¬¹¥Ïò$nµÄÁ½Àß",
+([      "action" : "$Nä¸€è‡‚å‰ä¼¸ï¼Œä¸€è‡‚åŽæŒ‡ï¼Œä¸€å¼ã€ŒçŒ¿è‡‚è½»èˆ’ã€ï¼Œæ”»å‘$nçš„ä¸¤è‚‹",
         "force" : 230,
         "dodge" : 10,
         "damage": 25,
         "lvl" : 15,
-        "skill_name" : "Ô³±ÛÇáÊæ",
-        "damage_type" : "ðöÉË"
+        "skill_name" : "çŒ¿è‡‚è½»èˆ’",
+        "damage_type" : "ç˜€ä¼¤"
 ]),
-([      "action" : "\n$NºöÈ»Ëõ³ÉÒ»ÍÅ£¬Ê¹Ò»Ê½¡¸°Ë·½»ÃÓ°¡¹£¬Ë«ÕÆÎÞÐÎÎÞ¶¨£¬Ò»×¦×¥Ïò$nµÄÐØ¿Ú",
+([      "action" : "\n$Nå¿½ç„¶ç¼©æˆä¸€å›¢ï¼Œä½¿ä¸€å¼ã€Œå…«æ–¹å¹»å½±ã€ï¼ŒåŒæŽŒæ— å½¢æ— å®šï¼Œä¸€çˆªæŠ“å‘$nçš„èƒ¸å£",
         "force" : 130,
         "dodge" : 25,
         "damage": 20,
         "lvl" : 15,
-        "skill_name" : "°Ë·½»ÃÓ°",
-        "damage_type" : "ÄÚÉË"
+        "skill_name" : "å…«æ–¹å¹»å½±",
+        "damage_type" : "å†…ä¼¤"
 ]),
-([      "action" : "$NÃÍÎüÒ»¿ÚÆø£¬Ò»ÍäÑü£¬Ê¹Ò»Ê½¡¸Ë®ÖÐÀ¿ÔÂ¡¹£¬Ë«×¦¼²¿ÛÏò$nµÄÐ¡¸¹",
+([      "action" : "$NçŒ›å¸ä¸€å£æ°”ï¼Œä¸€å¼¯è…°ï¼Œä½¿ä¸€å¼ã€Œæ°´ä¸­æ½æœˆã€ï¼ŒåŒçˆªç–¾æ‰£å‘$nçš„å°è…¹",
         "force" : 120,
         "dodge" : 15,
         "damage": 10,
-        "damage_type" : "ðöÉË",
+        "damage_type" : "ç˜€ä¼¤",
         "lvl" : 20,
-        "skill_name" : "Ë®ÖÐÀ¿ÔÂ"
+        "skill_name" : "æ°´ä¸­æ½æœˆ"
 ]),
-([      "action" : "$NÃÍµÄÏòÉÏ¸ß¸ßÔ¾Æð£¬Ò»Ê½¡¸ÂäµØÕªÐÇ¡¹£¬¾Ó¸ßÁÙÏÂ£¬Ò»×¦ÕÖÏò$nµÄÍ·¹Ç",
+([      "action" : "$NçŒ›çš„å‘ä¸Šé«˜é«˜è·ƒèµ·ï¼Œä¸€å¼ã€Œè½åœ°æ‘˜æ˜Ÿã€ï¼Œå±…é«˜ä¸´ä¸‹ï¼Œä¸€çˆªç½©å‘$nçš„å¤´éª¨",
         "force" : 120,
         "dodge" : 20,
         "damage": 20,
-        "damage_type" : "×¥ÉË",
+        "damage_type" : "æŠ“ä¼¤",
         "lvl" : 30,
-        "skill_name" : "ÂäµØÕªÐÇ"
+        "skill_name" : "è½åœ°æ‘˜æ˜Ÿ"
 ]),
 });
 
@@ -60,7 +60,7 @@ int valid_enable(string usage) { return usage=="unarmed" ||  usage=="parry"|| us
 int valid_learn(object me)
 {
         if (me->query_temp("weapon") || me->query_temp("secondary_weapon"))
-                return notify_fail("Á·ºïÈ­±ØÐë¿ÕÊÖ¡£\n");
+                return notify_fail("ç»ƒçŒ´æ‹³å¿…é¡»ç©ºæ‰‹ã€‚\n");
         return 1;
 }
 
@@ -84,9 +84,9 @@ mapping query_action(object me, object weapon)
 int practice_skill(object me)
 {
         if ((int)me->query("kee") < 30)
-                return notify_fail("ÄãµÄÌåÁ¦Ì«µÍÁË¡£\n");
+                return notify_fail("ä½ çš„ä½“åŠ›å¤ªä½Žäº†ã€‚\n");
         if ((int)me->query("force") < 10)
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»Á·ºïÈ­¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿç»ƒçŒ´æ‹³ã€‚\n");
         me->receive_damage("kee", 15);
         me->add("force", -5);
         return 1;

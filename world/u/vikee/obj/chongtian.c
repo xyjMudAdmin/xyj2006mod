@@ -7,21 +7,21 @@ inherit SWORD;
 
 void create()
 {
-        set_name(HIM "³åÌìÒ»½£" NOR, ({"chongtian sword", "sword"}));
+        set_name(HIM "å†²å¤©ä¸€å‰‘" NOR, ({"chongtian sword", "sword"}));
         set_weight(14000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
-                set("long", "Ò»°Ñ×ÏÉ«µÄ½££¬ÉÏÃæµÄÍ¼°¸ºÃÏóºÜÄÑ¶®£®\n");
+                set("unit", "æŠŠ");
+                set("long", "ä¸€æŠŠç´«è‰²çš„å‰‘ï¼Œä¸Šé¢çš„å›¾æ¡ˆå¥½è±¡å¾ˆéš¾æ‡‚ï¼\n");
 		set("no_sell", 1);
 		set("no_drop", 1);
 		set("no_put", 1);
                 set("value", 30000);
 		set("replace_file", "/d/obj/weapon/sword/qingfeng");
                 set("material", "crimsonsteel");
-                set("wield_msg", "$N½£Ã¼Ò»Ìô£¬$nÎÈÎÈµÄÂäÔÚÊÖÖĞ£®\n");
-                set("unwield_msg", "$NÉñ¶¨ÆøÏĞ£¬½«$n»º»º²åÈëÑü¼ä£®\n");
+                set("wield_msg", "$Nå‰‘çœ‰ä¸€æŒ‘ï¼Œ$nç¨³ç¨³çš„è½åœ¨æ‰‹ä¸­ï¼\n");
+                set("unwield_msg", "$Nç¥å®šæ°”é—²ï¼Œå°†$nç¼“ç¼“æ’å…¥è…°é—´ï¼\n");
         set("weapon_prop/int", 2);
 
         }

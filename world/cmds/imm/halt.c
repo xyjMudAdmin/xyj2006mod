@@ -6,9 +6,9 @@ inherit F_CLEAN_UP;
 int main(object me, string arg)
 {
 	if( !me->is_fighting() )
-		return notify_fail("ÄãÏÖÔÚ²¢Ã»ÓĞÔÚÕ½¶·¡£\n");
+		return notify_fail("ä½ ç°åœ¨å¹¶æ²¡æœ‰åœ¨æˆ˜æ–—ã€‚\n");
 	me->remove_all_killer();
-	message_vision("$NÓÃÎ×Ê¦µÄÉñÁ¦Í£Ö¹ÁËÕâ³¡´ò¶·¡£\n", me);
+	message_vision("$Nç”¨å·«å¸ˆçš„ç¥åŠ›åœæ­¢äº†è¿™åœºæ‰“æ–—ã€‚\n", me);
 	write("Ok.\n");
 	return 1;
 }
@@ -16,9 +16,9 @@ int main(object me, string arg)
 int help(object me)
 {
    write(@HELP
-Ö¸Áî¸ñÊ½: halt
+æŒ‡ä»¤æ ¼å¼: halt
 
-¿ÉÒÔÍ£Ö¹ËùÓĞÓëÄãÓĞ¹ØµÄÕ½¶·¡£
+å¯ä»¥åœæ­¢æ‰€æœ‰ä¸ä½ æœ‰å…³çš„æˆ˜æ–—ã€‚
 HELP
    );
    return 1;

@@ -13,7 +13,7 @@ void autosave(int i)
         if (!user[j] || !environment(user[j])) continue;
     user[j]->save();
 
-  tell_object(user[j], ""+WHT+"【档案储存完毕】\n"NOR);
+  tell_object(user[j], ""+WHT+"銆愭。妗堝偍瀛樺畬姣曘�慭n"NOR);
 
 
 
@@ -25,14 +25,14 @@ void auto_save();
 void create()
 {
         seteuid(ROOT_UID);
-        CHANNEL_D->do_channel( this_object(), "sys", "自动存盘系统已经启动。\n\n");
+        CHANNEL_D->do_channel( this_object(), "sys", "鑷姩瀛樼洏绯荤粺宸茬粡鍚姩銆俓n\n");
         remove_call_out("auto_save");
         call_out("auto_save", 40);
 }
 
 mixed query(string arg)
 {
-    if (arg=="channel_id") return "存盘精灵(AutoSave)";
+    if (arg=="channel_id") return "瀛樼洏绮剧伒(AutoSave)";
     return 0;
 }
 

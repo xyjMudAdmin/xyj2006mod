@@ -1,18 +1,18 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-       set_name("ÎÚ¼¦¹ú×åÆ×",({"zu pu"}));
+       set_name("ä¹Œé¸¡å›½æ—è°±",({"zu pu"}));
         set_weight(20);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-            set("long","ÕâÊÇÎÚ¼¦¹ú»Ê¼ÒµÄ×åÆ×¡£\n");
-                set("unit", "±¾");
-          set("owner_name", "Ì«×Ó");
+            set("long","è¿™æ˜¯ä¹Œé¸¡å›½çš‡å®¶çš„æ—è°±ã€‚\n");
+                set("unit", "æœ¬");
+          set("owner_name", "å¤ªå­");
           set("owner_id", "tai zi");
         }
 }

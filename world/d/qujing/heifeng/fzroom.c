@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑýÉñÖ®Õù £±¡££°
+//  å¦–ç¥žä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/shandao.c
 
@@ -8,12 +8,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "·½ÕÉÊÒ");
+  set ("short", "æ–¹ä¸ˆå®¤");
   set ("long", @LONG
 
-ÕâÀïÊÇ·½ÕÉÐÞÐÐµÄµØ·½£¬Õâ¸öËÂÔºµÄ·½ÕÉ¾ÍÊÇ½ð³ØºÍÉÐ£¬ÎÝÖÐµÄ×À×Ó
-ÉÏ·Å×ÅÑòÖ¬ÓñµÄÅÌ×Ó£¬»¹ÓÐÒ»°Ñ°×½ðºø¶ù£¬Èý¸ö·¨À¶Ïâ½ðµÄ²èÖÑ£¬¿´
-ÆðÀ´ºÜ²»ÏóÒ»¸ö³ö¼ÒÈËµÄÐÞÐÐµÄµØ·½¡£
+è¿™é‡Œæ˜¯æ–¹ä¸ˆä¿®è¡Œçš„åœ°æ–¹ï¼Œè¿™ä¸ªå¯ºé™¢çš„æ–¹ä¸ˆå°±æ˜¯é‡‘æ± å’Œå°šï¼Œå±‹ä¸­çš„æ¡Œå­
+ä¸Šæ”¾ç€ç¾Šè„‚çŽ‰çš„ç›˜å­ï¼Œè¿˜æœ‰ä¸€æŠŠç™½é‡‘å£¶å„¿ï¼Œä¸‰ä¸ªæ³•è“é•¶é‡‘çš„èŒ¶ç›…ï¼Œçœ‹
+èµ·æ¥å¾ˆä¸è±¡ä¸€ä¸ªå‡ºå®¶äººçš„ä¿®è¡Œçš„åœ°æ–¹ã€‚
 LONG);
 
   set("exits", ([
@@ -35,13 +35,13 @@ int do_push(string arg)
         object me = this_player();
 
         if( !arg || arg != "wall" )
-                return notify_fail("ÄãÒªÇÃÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æ•²ä»€ä¹ˆï¼Ÿ\n");
 
         if( me->query("obstacle/hf") == "done" )
-                return notify_fail("ÄãÇÃÁË°ëÌìµÄÇ½£¬Ò²Ã»ÓÐ·¢ÏÖÊ²Ã´¡£\n");
+                return notify_fail("ä½ æ•²äº†åŠå¤©çš„å¢™ï¼Œä¹Ÿæ²¡æœ‰å‘çŽ°ä»€ä¹ˆã€‚\n");
 
         set("exits/south", __DIR__"backroom");
-        message_vision(HIC"$NÇáÇáÍùÇ½ÉÏÒ»ÇÃ£¬ºöÈ»Ç½ÏòÒ»²àÒÆ¶¯£¬ÕâÀï¾¹È»»¹ÓÐÒ»¸ö·¿¼ä¡£\n"NOR,me);
+        message_vision(HIC"$Nè½»è½»å¾€å¢™ä¸Šä¸€æ•²ï¼Œå¿½ç„¶å¢™å‘ä¸€ä¾§ç§»åŠ¨ï¼Œè¿™é‡Œç«Ÿç„¶è¿˜æœ‰ä¸€ä¸ªæˆ¿é—´ã€‚\n"NOR,me);
         remove_call_out("close");
         call_out("close", 3, me);
         return 1;
@@ -49,7 +49,7 @@ int do_push(string arg)
 void close()
 {
         object room = load_object("/d/qujing/heifeng/fzroom");
-        message("vision","ºöÈ»Ç½×Ô¶¯µÄºÏÂ£ÁË¡£\n", room);
+        message("vision","å¿½ç„¶å¢™è‡ªåŠ¨çš„åˆæ‹¢äº†ã€‚\n", room);
         room->delete("exits/south");
 }
 

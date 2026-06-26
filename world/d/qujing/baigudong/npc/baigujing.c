@@ -5,13 +5,13 @@ inherit NPC;
 
 void create()
 {
-  set_name("°×¹Ç¾«", ({"baigu jing", "jing"}));
-  set("title", "°×¹Ç·òÈË");
+  set_name("ç™½éª¨ç²¾", ({"baigu jing", "jing"}));
+  set("title", "ç™½éª¨å¤«äºº");
   set("long",@LONG
-    °×¹Ç·òÈËÄËÊÇÇ§Äê°×¹Ç¾«ÐÞÁ¶³ÉÐÎ£¬Ç°ÊÀÊÇÔ¹ËÀ¹í»ê²»
-µÃ³¬Éú£¬ÐÞÁ¶³ÉÐÎºó£¬Ô¹ºÞÈËÀà£¬ÓÚÊÇ·¢ÊÄÒª³Ô¾¡ÌìÏÂÈË¡£
+    ç™½éª¨å¤«äººä¹ƒæ˜¯åƒå¹´ç™½éª¨ç²¾ä¿®ç‚¼æˆå½¢ï¼Œå‰ä¸–æ˜¯æ€¨æ­»é¬¼é­‚ä¸
+å¾—è¶…ç”Ÿï¼Œä¿®ç‚¼æˆå½¢åŽï¼Œæ€¨æ¨äººç±»ï¼ŒäºŽæ˜¯å‘èª“è¦åƒå°½å¤©ä¸‹äººã€‚
 LONG);
- set("gender", "Å®ÐÔ");
+ set("gender", "å¥³æ€§");
   set("age", 40);
   set("attitude", "friendly");
   set("combat_exp", 1000000);
@@ -75,7 +75,7 @@ void greeting(object ob)
     if(bool_var==1)
      {
       command("consider "+ob->query("id"));
-      message_vision ("$N´óÅ­µÀ£ºÓÖÊÇÄã¸ö"+RANK_D->query_rude(ob)+"£¡\n",this_object());
+      message_vision ("$Nå¤§æ€’é“ï¼šåˆæ˜¯ä½ ä¸ª"+RANK_D->query_rude(ob)+"ï¼\n",this_object());
       this_object()->kill_ob(ob);
      }
   }
@@ -107,10 +107,10 @@ void unconcious()
     ob->set_temp("obstacle/baigudong_baigujing_killed",1);
     call_out ("shanshen_appearing",1,ob);
   }
-  message_vision ("\n$N²Ò½ÐÒ»Éù£¬»¯³ÉÒ»¶Ñ÷¼÷Ã£¬É¢ÂäÔÚµØÉÏ¡£\n",me);
+  message_vision ("\n$Næƒ¨å«ä¸€å£°ï¼ŒåŒ–æˆä¸€å †éª·é«…ï¼Œæ•£è½åœ¨åœ°ä¸Šã€‚\n",me);
   gutou->move(where);
     command("drop pifeng");
-  message_vision (HIY "ºÚÃæÉ½Éñ¹þ¹þ´óÐ¦¼¸Éù£¬³öÏÖÔÚÉ½±ÚÖÐ£¡\n\n" NOR,me);
+  message_vision (HIY "é»‘é¢å±±ç¥žå“ˆå“ˆå¤§ç¬‘å‡ å£°ï¼Œå‡ºçŽ°åœ¨å±±å£ä¸­ï¼\n\n" NOR,me);
   load_object("/obj/empty");
   me->move("/obj/empty");
   call_out ("destruct_me",3,me);

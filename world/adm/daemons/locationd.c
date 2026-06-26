@@ -61,7 +61,7 @@ string replace_long(string long)
         {
                 if(blank_flag<-random(2)-2)
                 {
-                        target+="¡ö";
+                        target+="â– ";
                         length++;
                         if(random(2) || length>2)
                         {

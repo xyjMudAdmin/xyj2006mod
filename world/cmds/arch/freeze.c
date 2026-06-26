@@ -1,11 +1,11 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // /cmds/usr/freeze.c
 // FoF 00-5-29
-// ¶³½áÕÊºÅ 
+// å†»ç»“å¸å· 
 // last motified by ammy@yszz  12/06/2000
-// ¼ÓÈëÎ×Ê¦¶ÔÔÚÏß¼°ÀëÏßÍæ¼ÒµÄ²Ù×÷
+// åŠ å…¥å·«å¸ˆå¯¹åœ¨çº¿åŠç¦»çº¿ç©å®¶çš„æ“ä½œ
 
 #include <ansi.h>
 
@@ -22,16 +22,16 @@ int main(object me, string arg)
     string id,wiz_status;
     int day, hour, freeze_time;
     if(!arg || sscanf(arg,"%s %d day %d hour",id,day,hour) !=3 )       
-        return notify_fail("Ö¸Áî¸ñÊ½£ºfreeze <id> <n> day <n> hour\n");
+        return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šfreeze <id> <n> day <n> hour\n");
     arg=lower_case(arg);
     if (!me->id(id)) {
           wiz_status = SECURITY_D->get_status(me);
           if( wiz_status != "(admin)" && wiz_status != "(arch)" && wiz_status != "(wizard)")
-	        return notify_fail("Ö»ÓĞ (wizard) ÒÔÉÏµÄÎ×Ê¦²ÅÄÜ¶³½á»ò½â¶³ÆäËûÍæ¼Ò£¡\n");
+	        return notify_fail("åªæœ‰ (wizard) ä»¥ä¸Šçš„å·«å¸ˆæ‰èƒ½å†»ç»“æˆ–è§£å†»å…¶ä»–ç©å®¶ï¼\n");
      }
-    if( day < 0 || hour < 0 ) return notify_fail("Ê±¼ä²»ÄÜÊÇ¸ºÊı£¡\n");
+    if( day < 0 || hour < 0 ) return notify_fail("æ—¶é—´ä¸èƒ½æ˜¯è´Ÿæ•°ï¼\n");
     freeze_time =day*24*60*60 + hour*60*60;
-    if(freeze_time > 36*24*60*60 ) return notify_fail("¶³½áµÄÊ±¼äÌ«³¤ÁË£¡\n");
+    if(freeze_time > 36*24*60*60 ) return notify_fail("å†»ç»“çš„æ—¶é—´å¤ªé•¿äº†ï¼\n");
     freeze_time +=time();
     ob=find_player(id);
     if(!ob)
@@ -39,13 +39,13 @@ int main(object me, string arg)
         ob = new(LOGIN_OB);
         ob->set("id",id);
         if( !ob->restore() )
-                return notify_fail("Ã»ÓĞÕâ¸öÍæ¼Ò¡£\n");
+                return notify_fail("æ²¡æœ‰è¿™ä¸ªç©å®¶ã€‚\n");
         else
         {
           ob->set("freeze_time",freeze_time);
           tell_object(me,ob->query("id") + "("+ob->query("name")
-                + ")µÄÕËºÅÒÑ¾­¶³½á¡£×Ô¶¯½â¶³½«ÔÚ"+day+"Ìì"+hour+"Ğ¡Ê±ºó! \n");
-          log_file( "freeze_account.log", sprintf("%s %s(%s)¶³½á%s(%s)µÄÕËºÅ!  \n ¶³½áÊ±¼äÎª%dÌì%dĞ¡Ê±. \n",
+                + ")çš„è´¦å·å·²ç»å†»ç»“ã€‚è‡ªåŠ¨è§£å†»å°†åœ¨"+day+"å¤©"+hour+"å°æ—¶å! \n");
+          log_file( "freeze_account.log", sprintf("%s %s(%s)å†»ç»“%s(%s)çš„è´¦å·!  \n å†»ç»“æ—¶é—´ä¸º%då¤©%då°æ—¶. \n",
                 ctime(time()), me->query("name"), me->query("id"),
                 ob->query("name"), ob->query("id"),day,hour));
           ob->save();
@@ -56,35 +56,35 @@ int main(object me, string arg)
     if (!wizardp (me)){    
       if( ob->query("last_freeze_account") )
         if( time() - ob->query("last_freeze_account") < 60 )
-            return notify_fail("ÕÊºÅ¶³½áÊ§°Ü£¡Äã¸Õ¸Õ²Å¶³½á¹ıÕÊºÅ¡£\n");
+            return notify_fail("å¸å·å†»ç»“å¤±è´¥ï¼ä½ åˆšåˆšæ‰å†»ç»“è¿‡å¸å·ã€‚\n");
      }
-    // LOGIN_OB Òª×öÏàÓ¦µÄ¸Ä¶¯£¬·ñÔòset("freeze_time", freeze_time)Ê§°Ü
+    // LOGIN_OB è¦åšç›¸åº”çš„æ”¹åŠ¨ï¼Œå¦åˆ™set("freeze_time", freeze_time)å¤±è´¥
     link_ob = ob->query_temp("link_ob");
     if( link_ob->set("freeze_time", freeze_time) && link_ob->save() ) {
           tell_object(me,ob->query("id") + "("+ob->query("name")
-                + ")µÄÕËºÅÒÑ¾­¶³½á¡£×Ô¶¯½â¶³½«ÔÚ"+day+"Ìì"+hour+"Ğ¡Ê±ºó! \n");
-          log_file( "freeze_account.log", sprintf("%s %s(%s)¶³½á%s(%s)µÄÕËºÅ!  \n ¶³½áÊ±¼äÎª%dÌì%dĞ¡Ê±. \n",
+                + ")çš„è´¦å·å·²ç»å†»ç»“ã€‚è‡ªåŠ¨è§£å†»å°†åœ¨"+day+"å¤©"+hour+"å°æ—¶å! \n");
+          log_file( "freeze_account.log", sprintf("%s %s(%s)å†»ç»“%s(%s)çš„è´¦å·!  \n å†»ç»“æ—¶é—´ä¸º%då¤©%då°æ—¶. \n",
                 ctime(time()), me->query("name"), me->query("id"),
                 ob->query("name"), ob->query("id"),day,hour));
           ob->set("last_freeze_account", time());
           ob->save();
     } else
-        write("ÕÊºÅ¶³½áÊ§°Ü£¡\n");
+        write("å¸å·å†»ç»“å¤±è´¥ï¼\n");
     return 1;
 }
 
 int help(object me)
 {
     write("
-"HIY"Ö¸Áî¸ñÊ½:"NOR" "HIM"freeze "HIR"<"HIW""BLINK"id"NOR""HIR"> <"HIW""BLINK"n"NOR""HIR">"HIW" day "HIR"<"HIW""BLINK"n"NOR""HIR"> "HIW"hour"NOR"
+"HIY"æŒ‡ä»¤æ ¼å¼:"NOR" "HIM"freeze "HIR"<"HIW""BLINK"id"NOR""HIR"> <"HIW""BLINK"n"NOR""HIR">"HIW" day "HIR"<"HIW""BLINK"n"NOR""HIR"> "HIW"hour"NOR"
 
-Õâ¸öÖ¸Áî¿ÉÒÔÈÃÄãÔÚÒ»¶¨Ê±¼äÄÚ¶³½á×Ô¼ºµÄÕÊºÅ£¬ÔÚÕÊºÅ¶³½áÆÚ¼ä
-ÈÎºÎÈË¶¼ÎŞ·¨Ê¹ÓÃÕâ¸öÕÊºÅµÇÂ¼£¬Èç¹ûÄã²»Ï£ÍûÔÚ×Ô¼ºÀëÏßÆÚ¼ä±»
-±ğÈËµÁÓÃÕÊºÅ£¬»òÕßÒòÎªÄ³Ğ©Ô­Òò£¨ÀıÈçÑ§Ï°¹¤×÷½ôÕÅµÈ£©ÔÚÒ»¶¨
-Ê±¼äÄÚ²»ÏëµÇÂ¼£¬×îºÃ°Ñ×Ô¼ºµÄÕÊºÅ¶³½áÆğÀ´¡£
-×¢Òâ£º¶³½áµÄÊ±¼ä¾ÍÊÇÏÖÊµÖĞµÄÊ±¼ä£¬²»ÄÜÊÇ¸ºÊı£¬Ò²²»ÒªÌ«³¤¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥è®©ä½ åœ¨ä¸€å®šæ—¶é—´å†…å†»ç»“è‡ªå·±çš„å¸å·ï¼Œåœ¨å¸å·å†»ç»“æœŸé—´
+ä»»ä½•äººéƒ½æ— æ³•ä½¿ç”¨è¿™ä¸ªå¸å·ç™»å½•ï¼Œå¦‚æœä½ ä¸å¸Œæœ›åœ¨è‡ªå·±ç¦»çº¿æœŸé—´è¢«
+åˆ«äººç›—ç”¨å¸å·ï¼Œæˆ–è€…å› ä¸ºæŸäº›åŸå› ï¼ˆä¾‹å¦‚å­¦ä¹ å·¥ä½œç´§å¼ ç­‰ï¼‰åœ¨ä¸€å®š
+æ—¶é—´å†…ä¸æƒ³ç™»å½•ï¼Œæœ€å¥½æŠŠè‡ªå·±çš„å¸å·å†»ç»“èµ·æ¥ã€‚
+æ³¨æ„ï¼šå†»ç»“çš„æ—¶é—´å°±æ˜¯ç°å®ä¸­çš„æ—¶é—´ï¼Œä¸èƒ½æ˜¯è´Ÿæ•°ï¼Œä¹Ÿä¸è¦å¤ªé•¿ã€‚
 
-"HIY"ÀıÈç£º"HIW"freeze ammy 0 day 5 hour"NOR" \n 
+"HIY"ä¾‹å¦‚ï¼š"HIW"freeze ammy 0 day 5 hour"NOR" \n 
 ");
     return 1;
 }

@@ -1,5 +1,5 @@
-// ÇåĞÄÆÕÉÆÖä
-// ×¨½âÇé¶¾£¬ÕâÃ´ºÃ£¬Ê²Ã´Ê±ºò°ïÎÒÒ²½â½â£¬ºÇºÇ
+// æ¸…å¿ƒæ™®å–„å’’
+// ä¸“è§£æƒ…æ¯’ï¼Œè¿™ä¹ˆå¥½ï¼Œä»€ä¹ˆæ—¶å€™å¸®æˆ‘ä¹Ÿè§£è§£ï¼Œå‘µå‘µ
 // xintai 2/3/2001
 
 #include <ansi.h>
@@ -11,19 +11,19 @@ int cast(object me, object target)
           || !userp(target)
           || target->is_corpse()
           || target==me)
-                return notify_fail("ÄãÏëÌæË­½â³ıÇé¶¾£¿\n");
+                return notify_fail("ä½ æƒ³æ›¿è°è§£é™¤æƒ…æ¯’ï¼Ÿ\n");
         if (!target->query_condition("xiangsi"))
-        return notify_fail("ÄÇ¸öÈË¸ù±¾Ã»ÖĞÇé¶¾£¬¿ªÊ²Ã´ÍæĞ¦£¿£¡\n");
+        return notify_fail("é‚£ä¸ªäººæ ¹æœ¬æ²¡ä¸­æƒ…æ¯’ï¼Œå¼€ä»€ä¹ˆç©ç¬‘ï¼Ÿï¼\n");
         if( me->is_fighting() || target->is_fighting())
-        return notify_fail("Õ½¶·ÖĞÎŞ·¨½â¶¾£¡\n");
+        return notify_fail("æˆ˜æ–—ä¸­æ— æ³•è§£æ¯’ï¼\n");
 
         if( (int)me->query("faith")  <  500 )
-                return notify_fail("Äã»¹Ã»ÓĞÑ§»áÇåĞÄÆÕÉÆÖä¡£\n");
+                return notify_fail("ä½ è¿˜æ²¡æœ‰å­¦ä¼šæ¸…å¿ƒæ™®å–„å’’ã€‚\n");
         if( (int)me->query("mana")  <  1200 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿã€‚\n");
 
         if ( (int)me->query_skill("pansi-dafa") < 120)
-                return notify_fail("ÄãµÄÅÌË¿´ó·¨µÈ¼¶²»¹»£¬²»ÒªÃãÇ¿À²£¡\n");
+                return notify_fail("ä½ çš„ç›˜ä¸å¤§æ³•ç­‰çº§ä¸å¤Ÿï¼Œä¸è¦å‹‰å¼ºå•¦ï¼\n");
         
         message_vision(
                  );

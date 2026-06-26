@@ -2,9 +2,9 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "�յ�");   
+  set ("short", "空地");   
   set ("long", @LONG   
-�������ʮ��������ǰһ������Ȼ��һ��յأ�����վ�������ˡ�
+总算出了十绝阵，你眼前一亮，居然有一块空地，上面站着三个人。
 LONG);
 
     set("exits", ([ 

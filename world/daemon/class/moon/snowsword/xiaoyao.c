@@ -8,21 +8,21 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕÐ¡¸åÐÒ£Ò»Ð¦¡¹£¿\n");
+return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›ã€Œé€é¥ä¸€ç¬‘ã€ï¼Ÿ\n");
         if(!me->is_fighting())
-      return notify_fail("¡¸åÐÒ£Ò»Ð¦¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+      return notify_fail("ã€Œé€é¥ä¸€ç¬‘ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
         if((int)me->query("max_force") < 800)
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 if((int)me->query("force") < 500 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 if((int)me->query("sen") < 200)
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
            if((int)me->query_skill("snowsword", 1) < 100)
-return notify_fail("ÄãµÄsnowsword¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ !\n");
+return notify_fail("ä½ çš„snowswordçº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ !\n");
         me->delete("env/brief_message");
    target->delete("env/brief_message");
-message_vision(HIW"\n"+HIY"$NÇáÌ¾µÀ£º"+HIW"³¯ÎÅµÀ£¬Ï¦ËÀ¿ÉÒà£¬¾ÆÒ²ÀÖåÐ "+HIY"Í»È»¹îÃÁµÄÒ»Ð¦\n"+
-NOR"\n"+HIY"                    ¶Ô×Å$nÒ»Á¬·¢³öÈýµÀÉ±ÊÖ£¡\n"NOR,me,target);
+message_vision(HIW"\n"+HIY"$Nè½»å¹é“ï¼š"+HIW"æœé—»é“ï¼Œå¤•æ­»å¯äº¦ï¼Œé…’ä¹Ÿä¹é€ "+HIY"çªç„¶è¯¡æ˜§çš„ä¸€ç¬‘\n"+
+NOR"\n"+HIY"                    å¯¹ç€$nä¸€è¿žå‘å‡ºä¸‰é“æ€æ‰‹ï¼\n"NOR,me,target);
         me->set_temp("XY_perform", 2);
         COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
         me->set_temp("XY_perform", 5);

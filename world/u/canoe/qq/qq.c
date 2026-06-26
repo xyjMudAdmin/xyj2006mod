@@ -10,12 +10,12 @@ int main(object me,string arg)
         mapping friends;
 
         if(me->query("chblk_on"))
-                return notify_fail("ÄãµÄÆµµÀ±»¹ØÁË£¡\n");
+                return notify_fail("ä½ çš„é¢‘é“è¢«å…³äº†ï¼\n");
         friends = me->query("qq");
         if(!friends
         || !mapp(friends)
         || (sizeof(friends) == 0))
-                return notify_fail("ÄãÃ»ÓĞÈÎºÎµÄÅóÓÑ£¡\n");
+                return notify_fail("ä½ æ²¡æœ‰ä»»ä½•çš„æœ‹å‹ï¼\n");
         ob=users();
         i = sizeof(ob);
         while (i--) {
@@ -29,14 +29,14 @@ int main(object me,string arg)
                                 target+=({ob[i]});
                 }
         }
-        if(!target) return notify_fail("ÄãµÄºÃÓÑ¶¼Ã»ÓĞÊÕÌıQQÆµµÀ¡£\n");
+        if(!target) return notify_fail("ä½ çš„å¥½å‹éƒ½æ²¡æœ‰æ”¶å¬QQé¢‘é“ã€‚\n");
         if(!stringp(outarg = arg))
-                outarg = "£®£®£®£®£®";  
-        message("vision", HBMAG "¡¾ÄàÌ¶QQ¡¿" + 
+                outarg = "ï¼ï¼ï¼ï¼ï¼";  
+        message("vision", HBMAG "ã€æ³¥æ½­QQã€‘" + 
         me->query("name") + "(" + capitalize(me->query("id")) + ")" + 
-        "£º" + outarg + "\n" NOR, target);      
-       tell_object(me,HBMAG "¡¾ÄàÌ¶QQ¡¿" +me->query("name") + "(" + capitalize(me->query("id")) + ")" +
-"£º" + outarg + "\n" NOR);
+        "ï¼š" + outarg + "\n" NOR, target);      
+       tell_object(me,HBMAG "ã€æ³¥æ½­QQã€‘" +me->query("name") + "(" + capitalize(me->query("id")) + ")" +
+"ï¼š" + outarg + "\n" NOR);
         return 1;
 }
 
@@ -59,8 +59,8 @@ int is_friend(object me, string id)
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : qq ÄÚÈİ
-Óë×Ô¼ºµÄÅóÓÑÍ¨¹ı¡¾ÄàÌ¶QQ¡¿½²»°¡£
+æŒ‡ä»¤æ ¼å¼ : qq å†…å®¹
+ä¸è‡ªå·±çš„æœ‹å‹é€šè¿‡ã€æ³¥æ½­QQã€‘è®²è¯ã€‚
 
 HELP
     );

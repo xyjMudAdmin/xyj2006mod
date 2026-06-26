@@ -11,17 +11,17 @@ int cast(object me)
 
 
 	if( (int)me->query_skill("buddhism", 1) < 50 )
-		return notify_fail("ÄãµÄ´ó³Ë·ğ·¨µÈ¼¶²»¹»¡£\n");
-	if(me->query("family/family_name")!="ÄÏº£ÆÕÍÓÉ½")
-                return notify_fail("²»ÊÇ·ğÃÅµÜ×Ó²»ÄÜÓÃ¡¸Á«»¨»¤Ìå¡¹£¡\n");
+		return notify_fail("ä½ çš„å¤§ä¹˜ä½›æ³•ç­‰çº§ä¸å¤Ÿã€‚\n");
+	if(me->query("family/family_name")!="å—æµ·æ™®é™€å±±")
+                return notify_fail("ä¸æ˜¯ä½›é—¨å¼Ÿå­ä¸èƒ½ç”¨ã€Œè²èŠ±æŠ¤ä½“ã€ï¼\n");
         if( (int)me->query("mana") < 300 )     
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿã€‚\n");
 	if( (int)me->query("kee") < 300 )
-		return notify_fail("ÄãµÄÆøÑª²»×ã¡£\n");
+		return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ã€‚\n");
 	if( (int)me->query("sen") < 300 )
-		return notify_fail("ÄãµÄ¾«Éñ²»×ã¡£\n");
+		return notify_fail("ä½ çš„ç²¾ç¥ä¸è¶³ã€‚\n");
         if( (int)me->query_temp("anti_magic") ) 
-                return notify_fail("ÄãÒÑ¾­ÔÚÔË¹¦ÖĞÁË¡£\n");
+                return notify_fail("ä½ å·²ç»åœ¨è¿åŠŸä¸­äº†ã€‚\n");
 
         skill = me->query_skill("spells");
 
@@ -30,7 +30,7 @@ int cast(object me)
 	me->receive_damage("sen", 30);
 
         message_vision(
-                HIC"$NÎ¢Ò»ÄıÉñ£¬±³ºó»Ã³öÒ»¶ä°×Á«£¬ÎåÉ«ºÁ¹âÉÁÏÖ¡£\n" NOR, me);
+                HIC"$Nå¾®ä¸€å‡ç¥ï¼ŒèƒŒåå¹»å‡ºä¸€æœµç™½è²ï¼Œäº”è‰²æ¯«å…‰é—ªç°ã€‚\n" NOR, me);
 
         me->set_temp("anti_magic", skill);
 
@@ -44,7 +44,7 @@ int cast(object me)
 void remove_effect(object me, int amount)
 {
         me->delete_temp("anti_magic");
-        tell_object(me, "ÄãÉíºóµÄ°×Á«½¥½¥ÒşÈ¥ÁË¡£\n");
+        tell_object(me, "ä½ èº«åçš„ç™½è²æ¸æ¸éšå»äº†ã€‚\n");
 	return;
 }
 

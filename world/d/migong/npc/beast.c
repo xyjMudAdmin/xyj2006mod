@@ -23,7 +23,7 @@ void check_id()
         int i,diff;
         string owner_id = query("owner");
         
-// Ã»Ñµ
+// æ²¡è®­
         if(!rider_obj)
         {
            remove_call_out("check_id");
@@ -37,7 +37,7 @@ void check_id()
                 call_out("check_id",10);
         	return ; 
         	} ;
-//ÈË²»ÔÚ
+//äººä¸åœ¨
         who = present(owner_id, environment(me));
         if(!objectp(who)||!living(who))
         {
@@ -45,7 +45,7 @@ void check_id()
                 call_out("check_id",4);
         	return ; 
         	} ;
-// Ã»Æï        
+// æ²¡éª‘        
         	
        if(rider_obj->query("name")!=(string)who->query("name"))
        {
@@ -73,7 +73,7 @@ void check_id()
        diff=50-who->query_kar();
        
        if(random(diff*diff) < 20 ) {
-        message_vision(HIW "Í»È»$N"+HIW"ÉíÉÏ·Å³öÒ«ÑÛµÄ¾ÅÉ«ºÁ¹â,$n¾ª´ôÁË¾¹È»ÍüÁË×Ô¼º»¹ÔÚÕ½¶·ÖĞ\n" NOR, me, enemy[i]); 
+        message_vision(HIW "çªç„¶$N"+HIW"èº«ä¸Šæ”¾å‡ºè€€çœ¼çš„ä¹è‰²æ¯«å…‰,$næƒŠå‘†äº†ç«Ÿç„¶å¿˜äº†è‡ªå·±è¿˜åœ¨æˆ˜æ–—ä¸­\n" NOR, me, enemy[i]); 
                    enemy[i]->start_busy(random(5));
                }}
         } 
@@ -90,27 +90,27 @@ int do_train(string arg)
 	where=environment(me);
 /*
 	if( where->query("no_fight") )
-		return notify_fail("°²È«ÇøÄÚ²»ÄÜÑµÊŞ£¡\n");
+		return notify_fail("å®‰å…¨åŒºå†…ä¸èƒ½è®­å…½ï¼\n");
 */
 	if( !arg )
-		return notify_fail("ÄãÒªÑ±·şÊ²Ã´£¿\n");
+		return notify_fail("ä½ è¦é©¯æœä»€ä¹ˆï¼Ÿ\n");
 	if( arg != (string)this_object()->query("id") )
-		return notify_fail("ÄãÒªÑ±·şÊ²Ã´£¿\n");
+		return notify_fail("ä½ è¦é©¯æœä»€ä¹ˆï¼Ÿ\n");
 	if( this_object()->query_temp("rider") )
-		return notify_fail("ÕâÆ¥×øÆïÉÏÒÑ¾­ÓĞÈËÁË¡£\n");
+		return notify_fail("è¿™åŒ¹åéª‘ä¸Šå·²ç»æœ‰äººäº†ã€‚\n");
 	if( (string)this_object()->query("owner")==(string)me->query("id") )
-		return notify_fail("ÕâÆ¥×øÆïÒÑ¾­ÊÇÄãµÄÁË¡£\n");
+		return notify_fail("è¿™åŒ¹åéª‘å·²ç»æ˜¯ä½ çš„äº†ã€‚\n");
 	if( this_object()->is_fighting() )
-		return notify_fail("ÕâÆ¥×øÆïÒÑ¾­·ÖÉí²»Ï¾ÁË¡£\n");
+		return notify_fail("è¿™åŒ¹åéª‘å·²ç»åˆ†èº«ä¸æš‡äº†ã€‚\n");
 	if( !living(this_object()) )
-		return notify_fail("ÏÖÔÚË£Ê²Ã´Íş·ç£¿\n");
+		return notify_fail("ç°åœ¨è€ä»€ä¹ˆå¨é£ï¼Ÿ\n");
 	if( where->query("no_fight") ) {
 		random_move();
 		return 1;
 	}
 
 
-	message_vision(HIM"$N³åÉÏÇ°È¥ºÍ$nÅ¤´ò³ÉÒ»ÍÅ¡£\n"NOR, me, this_object());
+	message_vision(HIM"$Nå†²ä¸Šå‰å»å’Œ$næ‰­æ‰“æˆä¸€å›¢ã€‚\n"NOR, me, this_object());
 
        	this_object()->set_temp("owner",me->query("id"));
 	reset_status();
@@ -137,7 +137,7 @@ void unconcious()
 			reset_status();
 			this_object()->remove_all_killer();
 			this_object()->set("attitude", "heroism");
-			message_vision(HIY"\n$NµÍÍ·ËõÎ²£¬ÒÔÊ¾½µ·ş¡£\n"NOR, this_object());
+			message_vision(HIY"\n$Nä½å¤´ç¼©å°¾ï¼Œä»¥ç¤ºé™æœã€‚\n"NOR, this_object());
 			return;
         	}
 	}

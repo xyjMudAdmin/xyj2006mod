@@ -17,7 +17,7 @@ inherit F_DBASE;
 
 void create() {
     seteuid(ROOT_UID);
-    set("channel_id", "ÍøÂ·ÆµµÀ¾«Áé(remote_a)");
+    set("channel_id", "ç½‘è·¯é¢‘é“ç²¾çµ(remote_a)");
 }
 
 void incoming_request(mapping info)

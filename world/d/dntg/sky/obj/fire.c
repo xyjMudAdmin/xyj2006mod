@@ -5,11 +5,11 @@ inherit ITEM;
 
 void create()
 {
-	set_name(HIC"Îå"+HIG"É«"+HIY"Ñý"+HIR"»ð"NOR, ({"ling huo","huo","fire"}));
-	set("unit", "ÍÅ" );
+	set_name(HIC"äº”"+HIG"è‰²"+HIY"å¦–"+HIR"ç«"NOR, ({"ling huo","huo","fire"}));
+	set("unit", "å›¢" );
 	set_weight(1000000000);
         set("long",@long
-ÕâÊÇ»ðÁé·û±»Ð°¶ñµÄÖäÓï´ß¶¯Éú³ÉµÄÎåÉ«»ðÑæ£¬ÒªÏëÆËÃð(pu fire)ËüÖ»ÅÂÒª»¨µãÊ±¼ä¡£Èç¹ûÏëÖÐ¶Ï¿ÉÓÃ(halt) ¡£
+è¿™æ˜¯ç«çµç¬¦è¢«é‚ªæ¶çš„å’’è¯­å‚¬åŠ¨ç”Ÿæˆçš„äº”è‰²ç«ç„°ï¼Œè¦æƒ³æ‰‘ç­(pu fire)å®ƒåªæ€•è¦èŠ±ç‚¹æ—¶é—´ã€‚å¦‚æžœæƒ³ä¸­æ–­å¯ç”¨(halt) ã€‚
 long );
 	set("no_clean_up", 1);
 	set("no_get",1);
@@ -32,14 +32,14 @@ int do_pu()
 	me = this_player();
 	ob = this_object();
 	if (me->is_busy())
-	return notify_fail("Äã»¹ÊÇÏÈ¾È¾È×Ô¼º°É¡£\n");
+	return notify_fail("ä½ è¿˜æ˜¯å…ˆæ•‘æ•‘è‡ªå·±å§ã€‚\n");
 	if (me->query_temp("pkgame") != "ct")
-	return notify_fail("ÕâÀïÌ«Î£ÏÕ£¬Äã»¹ÊÇ²»Òª¶à¹ÜÏÐÊÂÁË¡£\n");
+	return notify_fail("è¿™é‡Œå¤ªå±é™©ï¼Œä½ è¿˜æ˜¯ä¸è¦å¤šç®¡é—²äº‹äº†ã€‚\n");
 	if (me->query("env/invisibility"))
-	return notify_fail("Äî¶¯ÖäÓïµÄÊ±ºò²»ÄÜÒþÉí¡£\n");
+	return notify_fail("å¿µåŠ¨å’’è¯­çš„æ—¶å€™ä¸èƒ½éšèº«ã€‚\n");
 	me->set_temp("waitwin",1);
 	me->start_busy(9);
-	message_vision (HIC"\n$NÃæ¶Ô×Å³äÂúÑýÆøµÄ»ðÑæÂýÂý±ÕÉÏÑÛ¾¦£¬Ä¬ÄîÖäÓï¡£¡£¡£¡£¡£¡£\n"NOR, me );
+	message_vision (HIC"\n$Né¢å¯¹ç€å……æ»¡å¦–æ°”çš„ç«ç„°æ…¢æ…¢é—­ä¸Šçœ¼ç›ï¼Œé»˜å¿µå’’è¯­ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n"NOR, me );
 	call_out("wait_CtWin",10,me,ob);
 	return 1;
 }
@@ -52,7 +52,7 @@ int do_halt()
 	remove_call_out("wait_CtWin");
 	me->start_busy(1);
 	me->delete_temp("waitwin");
-    	message_vision (HIC"\n$N»ú¾¯µØÕö¿ªÁËË«ÑÛ£¬»Ö¸´ÁËÕ½¶·×´Ì¬¡£\n"NOR, me );
+    	message_vision (HIC"\n$Næœºè­¦åœ°çå¼€äº†åŒçœ¼ï¼Œæ¢å¤äº†æˆ˜æ–—çŠ¶æ€ã€‚\n"NOR, me );
     	return 1;
 }
 
@@ -61,11 +61,11 @@ void wait_CtWin(object me,object ob)
    	if (!me || !ob || !me->query_temp("waitwin")) return;
    	remove_call_out("wait_CtWin");
 	remove_call_out("wait_TWin");
-     	message_vision (HIC"\nÎåÉ«Ñý»ð±»$N·¨Á¦Ñ¹ÖÆ£¬½¥½¥Ê§È¥ÁéÆøÎÞÉùÎÞÏ¢µØÏ¨ÃðÁË£¡\n"NOR, me );
-   	message( "rumor", HIM"\n\n¡¾³¤°²Ò¹»°¡¿Ä³ÈË£ºÎåÉ«Ñý»ð¾¹È»±»"HIW+me->query("family/family_name")+HIY""+me->query("name")+HIM"Ê©·¨ÆËÃðÁË¡£\n\n"NOR, users() );
+     	message_vision (HIC"\näº”è‰²å¦–ç«è¢«$Næ³•åŠ›åŽ‹åˆ¶ï¼Œæ¸æ¸å¤±åŽ»çµæ°”æ— å£°æ— æ¯åœ°ç†„ç­äº†ï¼\n"NOR, me );
+   	message( "rumor", HIM"\n\nã€é•¿å®‰å¤œè¯ã€‘æŸäººï¼šäº”è‰²å¦–ç«ç«Ÿç„¶è¢«"HIW+me->query("family/family_name")+HIY""+me->query("name")+HIM"æ–½æ³•æ‰‘ç­äº†ã€‚\n\n"NOR, users() );
      	me->delete_temp("waitwin");
      	me->add_temp("pgwin",2);
-	message( "system", BLINK HIR"\n¡¾ CS ´óÈü¡¿£º ±¾¾Ö½áÊø£¬´Ë¾Ö±ÈÈü"+HIY"´óÏÀ"+BLINK HIR"×é»ñÊ¤,Çë¸÷Î»×¼±¸5ÃëÖÓºó¿ªÊ¼ÏÂÒ»¾Ö±ÈÈü¡£¡£¡£¡£¡£¡£\n" NOR, users() );
+	message( "system", BLINK HIR"\nã€ CS å¤§èµ›ã€‘ï¼š æœ¬å±€ç»“æŸï¼Œæ­¤å±€æ¯”èµ›"+HIY"å¤§ä¾ "+BLINK HIR"ç»„èŽ·èƒœ,è¯·å„ä½å‡†å¤‡5ç§’é’ŸåŽå¼€å§‹ä¸‹ä¸€å±€æ¯”èµ›ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n" NOR, users() );
        	"/cmds/usr/pkgame"->over();
      	"/cmds/usr/pkgame"->query_Win("ct");
         destruct (ob);
@@ -78,8 +78,8 @@ void wait_TWin()
 	if ( !ob ) return;
 	remove_call_out("wait_CtWin");
 	remove_call_out("wait_TWin");
-  message( "chat", HIY"\n\n¡¾Ì«Æ½Ê¢ÊÀ¡¿Ç§ÀïÑÛ(Qianli yan)£ºÎåÉ«Ñý»ðÖØÏÖÈË¼ä£¬ÏÂ½çÒ»Æ¬»ðº££¬ÉúÁéÍ¿Ì¿¡£¡£¡£¡£¡£¡£\n\n"NOR, users() );
-	message( "system", BLINK HIR"\n¡¾ CS ´óÈü¡¿£º ±¾¾Ö½áÊø£¬´Ë¾Ö±ÈÈü"+HIY"×Ý»ð·¸"+BLINK HIR"×é»ñÊ¤,Çë¸÷Î»×¼±¸5ÃëÖÓºó¿ªÊ¼ÏÂÒ»¾Ö±ÈÈü¡£¡£¡£¡£¡£¡£\n" NOR, users() );
+  message( "chat", HIY"\n\nã€å¤ªå¹³ç››ä¸–ã€‘åƒé‡Œçœ¼(Qianli yan)ï¼šäº”è‰²å¦–ç«é‡çŽ°äººé—´ï¼Œä¸‹ç•Œä¸€ç‰‡ç«æµ·ï¼Œç”Ÿçµæ¶‚ç‚­ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n\n"NOR, users() );
+	message( "system", BLINK HIR"\nã€ CS å¤§èµ›ã€‘ï¼š æœ¬å±€ç»“æŸï¼Œæ­¤å±€æ¯”èµ›"+HIY"çºµç«çŠ¯"+BLINK HIR"ç»„èŽ·èƒœ,è¯·å„ä½å‡†å¤‡5ç§’é’ŸåŽå¼€å§‹ä¸‹ä¸€å±€æ¯”èµ›ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n" NOR, users() );
  	if ( ob->query_temp("fire_id") )
  	{
  		who = ob->query_temp("fire_id");

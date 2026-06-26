@@ -3,14 +3,14 @@ inherit ITEM;
 
 void create()
 {
-    set_name(HIY"ÃÜĞÅ"NOR,({"xiuluo mixin","mixin"}));
+    set_name(HIY"å¯†ä¿¡"NOR,({"xiuluo mixin","mixin"}));
     set_weight(100);
     if( clonep() )
          set_default_object(__FILE__);
     else
      {
-         set("unit", "·â");
-         set("long", "ÕâÊÇÒ»·â»ÆÉ«·âÃæµÄĞÅ¼ş¡£\n");
+         set("unit", "å°");
+         set("long", "è¿™æ˜¯ä¸€å°é»„è‰²å°é¢çš„ä¿¡ä»¶ã€‚\n");
          set("value", 0);
      }
 }

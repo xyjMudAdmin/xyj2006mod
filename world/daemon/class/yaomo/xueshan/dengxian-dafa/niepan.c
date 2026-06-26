@@ -1,5 +1,5 @@
-// ·ï»ËÄùÅÍ
-//lestat for Ñ©É½
+// å‡¤å‡°æ¶…ç£
+//lestat for é›ªå±±
 
 #include <ansi.h>
 
@@ -10,16 +10,16 @@ int cast(object me, object target)
 	string msg;
 
 	if(me->is_busy())
-		return notify_fail("ÄãÕıÃ¦×ÅÄØ£¬¹ı»á¶ùÔÙÄîÖä°É£¡\n");
+		return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œè¿‡ä¼šå„¿å†å¿µå’’å§ï¼\n");
         if( time()-(int)me->query_temp("xiao_end") < 10 )
-          return notify_fail("Äã¸ÕÔ¡»ğÖØÉúÁË£¡\n");
-      if(me->query("family/family_name") != "´óÑ©É½"
+          return notify_fail("ä½ åˆšæµ´ç«é‡ç”Ÿäº†ï¼\n");
+      if(me->query("family/family_name") != "å¤§é›ªå±±"
       || me->query_skill("dengxian-dafa", 1) < 100)
-              return notify_fail("Äã²»ÊÇ·ÉÇİ£¬ÎŞ·¨Ô¡»ğÖØÉú¡£\n");
+              return notify_fail("ä½ ä¸æ˜¯é£ç¦½ï¼Œæ— æ³•æµ´ç«é‡ç”Ÿã€‚\n");
       if(!me->is_fighting())
-          return notify_fail("·ï»ËÄùÅÍÖ»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ£¡\n");
+          return notify_fail("å‡¤å‡°æ¶…ç£åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
         if( mymana < cost*2 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿã€‚\n");
 
 //        if (cost<mymana/2) cost=mymana/2-1;
         if (cost<mymana/10) cost=mymana/10-1;
@@ -27,10 +27,10 @@ int cast(object me, object target)
         if( (int)me->query("eff_kee") < (int)me->query("max_kee") / 2 )
 
 		cost=cost/2;
-		message_vision(BLU"\n$NÉñÉ«²Òµ­£¬ÉìÊÖ´ò¿ª·¢÷Ù£¬³¤·¢ÏÂ´¹£¬¸²ÔÚÁ³ÉÏ£¬¸ú×ÅµãÈ¼ºìÁ×·Û£¬Ò§ÆÆÉà¼â£¬Ò»¿Ú"RED"ÏÊÑª"BLU"Åç³ö¡£àÍàÍÁ½ÉùÇáÏì£¬±¬³ö¼¸¶ä»ğ»¨£¬"HIR"»ğ»¨"BLU"ºöµØÒ»°µ£¬Ëæ¼´´óÎªÃ÷ÁÁ¡£\n"NOR,me,target);
-		message_vision(HIW"\n´ËÊ±$NÁ³ÉÏÒÑÎŞ°ëµãÑªÉ«£¬Ò»¿Ú¿ÚÏÊÑª²»×¡Ïò"RED"»ğÑæ"WHT"ÖĞÍÂÈ¥ £¬»ğÊÆÔ½À´Ô½ÃÍ!!\n"NOR,me,target);
-		message_vision(HIR"\nËæ¼´£¬$NÄîÁË¼¸¾äÖä¡£ÃÍµØÉí×Ó¼±Ğı£¬ÈçÍÓÂİ°ãÁ¬×ªÁËÊ®¶à¸öÈ¦×Ó£¬½Ó×Å´óĞä·÷¶¯£¬Õû¸ö»ğÑæ¶Ñ¶¸µØ²¦Æğ£¬Áè¿ÕÈ¼ÉÕ£¬±ãÈçÒ»×ù"RED"»ğÇ½"HIR"°ã£¬¼Ğ×ÅÅÅÉ½µ¹º£Ö®ÊÆ½«$NÍÌÃ»£¡\n"NOR,me,target);
-		message_vision(HIR"\nµ«ÌıÒ»Éù·ïÃù£¬Ò»Ö»"HIY"²Ê·ï"HIR"´Ó»ğÑæÖĞ³åÌì¶øÆğ£¬Ò»Æ¬Æ¬ÓğÃ«´Ó¿ÕÖĞÑ©»¨°ãÆ®Âä£¬$N»º»ºÂäÏÂ£¬È«ÉíÉÏÏÂ»ÀÈ»Ò»ĞÂ£¡\n"NOR,me,target);
+		message_vision(BLU"\n$Nç¥è‰²æƒ¨æ·¡ï¼Œä¼¸æ‰‹æ‰“å¼€å‘é«»ï¼Œé•¿å‘ä¸‹å‚ï¼Œè¦†åœ¨è„¸ä¸Šï¼Œè·Ÿç€ç‚¹ç‡ƒçº¢ç£·ç²‰ï¼Œå’¬ç ´èˆŒå°–ï¼Œä¸€å£"RED"é²œè¡€"BLU"å–·å‡ºã€‚å—¤å—¤ä¸¤å£°è½»å“ï¼Œçˆ†å‡ºå‡ æœµç«èŠ±ï¼Œ"HIR"ç«èŠ±"BLU"å¿½åœ°ä¸€æš—ï¼Œéšå³å¤§ä¸ºæ˜äº®ã€‚\n"NOR,me,target);
+		message_vision(HIW"\næ­¤æ—¶$Nè„¸ä¸Šå·²æ— åŠç‚¹è¡€è‰²ï¼Œä¸€å£å£é²œè¡€ä¸ä½å‘"RED"ç«ç„°"WHT"ä¸­åå» ï¼Œç«åŠ¿è¶Šæ¥è¶ŠçŒ›!!\n"NOR,me,target);
+		message_vision(HIR"\néšå³ï¼Œ$Nå¿µäº†å‡ å¥å’’ã€‚çŒ›åœ°èº«å­æ€¥æ—‹ï¼Œå¦‚é™€èºèˆ¬è¿è½¬äº†åå¤šä¸ªåœˆå­ï¼Œæ¥ç€å¤§è¢–æ‹‚åŠ¨ï¼Œæ•´ä¸ªç«ç„°å †é™¡åœ°æ‹¨èµ·ï¼Œå‡Œç©ºç‡ƒçƒ§ï¼Œä¾¿å¦‚ä¸€åº§"RED"ç«å¢™"HIR"èˆ¬ï¼Œå¤¹ç€æ’å±±å€’æµ·ä¹‹åŠ¿å°†$Nåæ²¡ï¼\n"NOR,me,target);
+		message_vision(HIR"\nä½†å¬ä¸€å£°å‡¤é¸£ï¼Œä¸€åª"HIY"å½©å‡¤"HIR"ä»ç«ç„°ä¸­å†²å¤©è€Œèµ·ï¼Œä¸€ç‰‡ç‰‡ç¾½æ¯›ä»ç©ºä¸­é›ªèŠ±èˆ¬é£˜è½ï¼Œ$Nç¼“ç¼“è½ä¸‹ï¼Œå…¨èº«ä¸Šä¸‹ç„•ç„¶ä¸€æ–°ï¼\n"NOR,me,target);
 		me->start_busy(random(8-me->query_kar()/5));
 
         me->add("mana", -cost);

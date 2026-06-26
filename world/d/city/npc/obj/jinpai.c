@@ -6,16 +6,16 @@ inherit RANK_D;
 
 void create()
 {
-  set_name("ÌôÕ½½ðÅÆ", ({ "jin pai", "pai" }) );
+  set_name("æŒ‘æˆ˜é‡‘ç‰Œ", ({ "jin pai", "pai" }) );
   set_weight(250);
   if( clonep() )
     set_default_object(__FILE__);
   else {
     set("long", @LONG
-Ò»Ãæ½ðÅÆ£¬ÉÏÃæ¿Ì×Å¡°ÓÑÒêµÚÒ»£¬±ÈÎäµÚ¶þ¡±°Ë¸ö×Ö¡£
-Äã¿ÉÒÔÆ¾ÕâÃæ½ðÅÆÏòÆäËûÍæ¼ÒÌôÕ½(challenge)£¡
+ä¸€é¢é‡‘ç‰Œï¼Œä¸Šé¢åˆ»ç€â€œå‹è°Šç¬¬ä¸€ï¼Œæ¯”æ­¦ç¬¬äºŒâ€å…«ä¸ªå­—ã€‚
+ä½ å¯ä»¥å‡­è¿™é¢é‡‘ç‰Œå‘å…¶ä»–çŽ©å®¶æŒ‘æˆ˜(challenge)ï¼
 LONG);
-    set("unit", "¿é");
+    set("unit", "å—");
       set("value",1000);
   }
   setup();
@@ -32,27 +32,27 @@ int do_defend(string arg)
   object me,ob,other;
   int j;
   me=this_player();
-  if (!arg) return notify_fail("ÄãÒªÏòË­ÌôÕ½?\n");	
+  if (!arg) return notify_fail("ä½ è¦å‘è°æŒ‘æˆ˜?\n");	
   ob=LOGIN_D->find_body(arg);
-  if (!ob || !me->visible(ob)) return notify_fail("ÕâÀïÃ»ÓÐÕâ¸öÈË¡£\n");
-  if (ob==me) return notify_fail("ÌôÕ½×ÔÎÒ£¬ÓÐÖ¾Æø£¡\n");
+  if (!ob || !me->visible(ob)) return notify_fail("è¿™é‡Œæ²¡æœ‰è¿™ä¸ªäººã€‚\n");
+  if (ob==me) return notify_fail("æŒ‘æˆ˜è‡ªæˆ‘ï¼Œæœ‰å¿—æ°”ï¼\n");
   if (me->query_temp("objectob"))
   {
     if (me->query_temp("objectob")==ob->query("id"))
-      return notify_fail ("ÄãÒÑ¾­ÏòËûÌôÕ½ÁË!\n");
+      return notify_fail ("ä½ å·²ç»å‘ä»–æŒ‘æˆ˜äº†!\n");
     else 
      {
       other=LOGIN_D->find_body(me->query_temp("objectob"));
       if (other) 
         {
-         tell_object(me,"Äã¹À¼Æ´ò²»¹ý"+other->query("name")+"£¬¾ö¶¨²»ºÍËû´òÁË¡£\n");
-         tell_object(other,me->query("name")+"µÈÄã²»µ½£¬ÒÔÎªÄã²»¸ÒÈ¥£¬¾ö¶¨²»ºÍÄã´òÁË¡£\n");
+         tell_object(me,"ä½ ä¼°è®¡æ‰“ä¸è¿‡"+other->query("name")+"ï¼Œå†³å®šä¸å’Œä»–æ‰“äº†ã€‚\n");
+         tell_object(other,me->query("name")+"ç­‰ä½ ä¸åˆ°ï¼Œä»¥ä¸ºä½ ä¸æ•¢åŽ»ï¼Œå†³å®šä¸å’Œä½ æ‰“äº†ã€‚\n");
         }
      }
    } 
-  message_vision("$NÏë¸ú$nÌÖ½ÌÇÐ´èÎä¹¦·¨Êõ¡£\n",me,ob);
-  tell_object(ob,me->query("name")+"¸æËßÄã£º"+RANK_D->query_rude(ob)
-     +"£¬ÓÐÃ»ÓÐµ¨×ÓºÍÎÒ´òÉÏÒ»¼Ü(defend)£¿£¡ÎÒÔÚÀÞÌ¨µÈÄã£¡\n");
+  message_vision("$Næƒ³è·Ÿ$nè®¨æ•™åˆ‡ç£‹æ­¦åŠŸæ³•æœ¯ã€‚\n",me,ob);
+  tell_object(ob,me->query("name")+"å‘Šè¯‰ä½ ï¼š"+RANK_D->query_rude(ob)
+     +"ï¼Œæœ‰æ²¡æœ‰èƒ†å­å’Œæˆ‘æ‰“ä¸Šä¸€æž¶(defend)ï¼Ÿï¼æˆ‘åœ¨æ“‚å°ç­‰ä½ ï¼\n");
      
   me->set_temp("objectob",ob->query("id"));
 

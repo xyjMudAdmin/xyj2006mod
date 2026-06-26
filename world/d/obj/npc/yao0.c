@@ -1,5 +1,5 @@
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit NPC;
 
@@ -9,9 +9,9 @@ int my_randommove();
 
 void create()
 {
-   set_name("Ò°Öí¹Ö", ({"yezhu guai"}) );
-   if(random(2)) set("gender", "ÄĞĞÔ" );
-   else set("gender","Å®ĞÔ" );
+   set_name("é‡çŒªæ€ª", ({"yezhu guai"}) );
+   if(random(2)) set("gender", "ç”·æ€§" );
+   else set("gender","å¥³æ€§" );
    
    set("age", 30);
    set("long", "\n");
@@ -292,8 +292,8 @@ void die()
    mapping skill_status;
    string* sname;
 
-   command("say ÔÛÃÇ×ß×ÅÇÆ¡£");
-   tell_room(environment(),"ËµÍê£¬"+query("name")+"ÍùµØÏÂÒ»×ê£¬ÏûÊ§ÁË¡£\n");
+   command("say å’±ä»¬èµ°ç€ç§ã€‚");
+   tell_room(environment(),"è¯´å®Œï¼Œ"+query("name")+"å¾€åœ°ä¸‹ä¸€é’»ï¼Œæ¶ˆå¤±äº†ã€‚\n");
 
    if( objectp(killer = query_temp("last_damage_from")) ) {
       if(killer==query("pre_killer")){
@@ -313,7 +313,7 @@ void die()
                     killer->set("secmieyao_killedtime",killer->query("mud_age"));
             killer->add("combat_exp",1000);
              killer->add("potential",300);
-             tell_object(killer,"¹§Ï²ÄãµÃµ½ÁË¶îÍâµÄ½±ÉÍ¡£\n");                 
+             tell_object(killer,"æ­å–œä½ å¾—åˆ°äº†é¢å¤–çš„å¥–èµã€‚\n");                 
                 }else killer->set_temp("secmieyao_killed",index);
              }
           }
@@ -321,7 +321,7 @@ void die()
           if(reward>1100)reward=1000+random(100);
           killer->add("daoxing",reward);
            killer->add("potential",reward*2/5);
-          tell_object(killer,"¹§Ï²ÄãµÃµ½ÁË½±ÉÍ£¬ÄãµÄµÀĞĞºÍÇ±ÄÜÌá¸ßÁË¡£\n");
+          tell_object(killer,"æ­å–œä½ å¾—åˆ°äº†å¥–èµï¼Œä½ çš„é“è¡Œå’Œæ½œèƒ½æé«˜äº†ã€‚\n");
       }
    }
   destruct(this_object());
@@ -340,7 +340,7 @@ int heal_up()
 void leave()
 {
     object me=query("pre_killer");
-    tell_room(environment(),query("name")+"ÈçÍ¬Ò»Õó·ç°ãÏûÊ§ÁË£¡\n");
+    tell_room(environment(),query("name")+"å¦‚åŒä¸€é˜µé£èˆ¬æ¶ˆå¤±äº†ï¼\n");
     destruct(this_object());
 }
 

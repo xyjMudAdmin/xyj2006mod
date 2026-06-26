@@ -10,7 +10,7 @@ void create()
     if( clonep() )
         set_default_object(__FILE__);
     else {
-        set("unit", "Ì×");
+        set("unit", "å¥—");
         set("value",0);
         set("material", "cloth");
         set("armor_prop/armor", 50);

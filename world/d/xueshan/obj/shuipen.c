@@ -4,20 +4,20 @@ inherit F_LIQUID;
 
 void create()
 {
-	set_name("Ë®Åè", ({"shui pen", "pen"}));
+	set_name("æ°´ç›†", ({"shui pen", "pen"}));
 	set_weight(700);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("long", "Ò»¸ö¿ÉÒÔÓÃÀ´×°Ë®µÄĞ¡Åè¡£\n");
-		set("unit", "¸ö");
+		set("long", "ä¸€ä¸ªå¯ä»¥ç”¨æ¥è£…æ°´çš„å°ç›†ã€‚\n");
+		set("unit", "ä¸ª");
 		set("value", 100);
 		set("max_liquid", 30);
 	}
 
 	set("liquid", ([
 		"type": "water",
-		"name": "Ñ©Ë®",
+		"name": "é›ªæ°´",
 		"remaining": 20,
 	]));
 }

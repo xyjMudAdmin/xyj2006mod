@@ -1,5 +1,5 @@
 
-// À¥ÂØÑı¹Ö
+// æ˜†ä»‘å¦–æ€ª
 //lestat 2001
 
 inherit __DIR__"yaoguai.c";
@@ -12,9 +12,9 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
 
-	set("title",HIW"ÌìÍâ·ÉÏÉ"NOR);
-	set("gender", "ÄĞĞÔ");
-//	set("gender","´ÆĞÔ");
+	set("title",HIW"å¤©å¤–é£ä»™"NOR);
+	set("gender", "ç”·æ€§");
+//	set("gender","é›Œæ€§");
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -37,7 +37,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "yuxu-spells");
         me->map_skill("dodge", "lingyunbu");
         me->map_skill("unarmed", "kaitian-zhang");
-        create_family("À¥ÂØÉ½ÓñĞé¶´",3 , "µÜ×Ó");
+        create_family("æ˜†ä»‘å±±ç‰è™šæ´",3 , "å¼Ÿå­");
         set("chat_chance_combat", 60);
         set("chat_msg_combat", ({
         (: cast_spell, "light" :),

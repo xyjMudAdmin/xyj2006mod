@@ -4,11 +4,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ÔºÄÚ");
+  set ("short", "é™¢å†…");
   set ("long", @LONG
         
-     ÄÇÇåÁ¹ËÂÔÚÇåÁ¹É½Ö®áÛ£¬ºÍÑØÍ¾Ëù¼ûËÂÃíÏà±È£¬Ò²²»
-¼ûµÃÈçºÎºêÎ°£¬É½ÃÅÆÆ¾É£¬ÏÔÒÑÄê¾ÃÊ§ĞŞ¡£
+     é‚£æ¸…å‡‰å¯ºåœ¨æ¸…å‡‰å±±ä¹‹å·…ï¼Œå’Œæ²¿é€”æ‰€è§å¯ºåº™ç›¸æ¯”ï¼Œä¹Ÿä¸
+è§å¾—å¦‚ä½•å®ä¼Ÿï¼Œå±±é—¨ç ´æ—§ï¼Œæ˜¾å·²å¹´ä¹…å¤±ä¿®ã€‚
 LONG);
 
   set("outdoors", "/u/dragon/kfadd/door");
@@ -17,6 +17,6 @@ LONG);
   "out" : __DIR__"door",
   ]));
 
-create_door("out", "Ê¯ÃÅ", "enter", DOOR_CLOSED);
+create_door("out", "çŸ³é—¨", "enter", DOOR_CLOSED);
   setup();
 }

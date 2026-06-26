@@ -12,8 +12,8 @@ object target() {return query("target");}
 
 void create()
 {
-	set_name("Áù¶úºï", ({"liuer hou", "liuer", "hou"}));
-	set("gender", "ÄĞĞÔ" );
+	set_name("å…­è€³çŒ´", ({"liuer hou", "liuer", "hou"}));
+	set("gender", "ç”·æ€§" );
 	set("age", 35);
 	set("per", 14);
 	set("str", 30);
@@ -45,16 +45,16 @@ void die()
   object me = this_object();
   object ob = query_temp("last_damage_from");
   object last =query_temp("last_killed_by");
-  message_vision("$N²Ò½ĞÒ»ÉùÏÖÁËÔ­ĞÎ,Ô­À´ÊÇÖ»Áù¶úºï¡£\n\n",me);
-  message_vision(RED "Áù¶úºï×¥¶úÄÓÈùµØ¶Ô$n¼âÉùËµµÀ£ºÄãĞ¡×ÓµÈ×Å,ÎÒ»¹»áÀ´ÕÒÄãµÄ¡£ËµÍêÒ»ÁïÑÌÅÜÁË¡£\n" NOR,me,target);
+  message_vision("$Næƒ¨å«ä¸€å£°ç°äº†åŸå½¢,åŸæ¥æ˜¯åªå…­è€³çŒ´ã€‚\n\n",me);
+  message_vision(RED "å…­è€³çŒ´æŠ“è€³æŒ è…®åœ°å¯¹$nå°–å£°è¯´é“ï¼šä½ å°å­ç­‰ç€,æˆ‘è¿˜ä¼šæ¥æ‰¾ä½ çš„ã€‚è¯´å®Œä¸€æºœçƒŸè·‘äº†ã€‚\n" NOR,me,target);
   
   if(ob&&last)
   {
   if(target->query("id")==ob->query("id"))
   {
-  // ×Ô¼ºÉ±µÄÓĞ½±Àø	 
+  // è‡ªå·±æ€çš„æœ‰å¥–åŠ±	 
      target->add("daoxing",3000);
-     tell_object (target,"ÄãÓ®µÃÁË"+chinese_number(3)+"ÄêµÄµÀĞĞ£¡\n");
+     tell_object (target,"ä½ èµ¢å¾—äº†"+chinese_number(3)+"å¹´çš„é“è¡Œï¼\n");
                 target->save();
   }
   }	
@@ -71,16 +71,16 @@ void heart_beat() {
    
    
    if (target && target->is_ghost()) {
-      message_vision(HIY"$N¹ş¹ş´óĞ¦£º¡°¾ÍÕâÃ´µã±¾ÊÂ£¬Ò²¸ÒÃ°³äÒ¯Ò¯ÎÒ£¿¡±\n"NOR,this_object());
+      message_vision(HIY"$Nå“ˆå“ˆå¤§ç¬‘ï¼šâ€œå°±è¿™ä¹ˆç‚¹æœ¬äº‹ï¼Œä¹Ÿæ•¢å†’å……çˆ·çˆ·æˆ‘ï¼Ÿâ€\n"NOR,this_object());
       command("kick corpse");
-      message_vision(HIY"$N»¯×öÒ»µÀ¿ñ·ç²»¼ûÁË¡£¡±\n"NOR,this_object());
+      message_vision(HIY"$NåŒ–åšä¸€é“ç‹‚é£ä¸è§äº†ã€‚â€\n"NOR,this_object());
       destruct(me);
       return;
    }
 
 //    if (!target || environment(this_object())!=environment(target)) {
-//       message_vision(HIY"$N¹ş¹ş´óĞ¦£º¡°¼ÙµÄ¼ÙµÄ£¬ÅÜÁËÅÜÁË¡£¡±\n"NOR,this_object());
-//       message_vision(HIY"$N»¯×öÒ»µÀ¿ñ·ç²»¼ûÁË¡£¡±\n"NOR,this_object());
+//       message_vision(HIY"$Nå“ˆå“ˆå¤§ç¬‘ï¼šâ€œå‡çš„å‡çš„ï¼Œè·‘äº†è·‘äº†ã€‚â€\n"NOR,this_object());
+//       message_vision(HIY"$NåŒ–åšä¸€é“ç‹‚é£ä¸è§äº†ã€‚â€\n"NOR,this_object());
 //       destruct(me);
 //       return;
 //   }
@@ -98,7 +98,7 @@ void heart_beat() {
   	if (!present(target,environment(me)))
 	 {
 	   me->move(environment(target));
-	   message_vision("$N×ßÁË¹ıÀ´¡£\n",me);
+	   message_vision("$Nèµ°äº†è¿‡æ¥ã€‚\n",me);
 	 }
   
           bian_target();
@@ -246,8 +246,8 @@ void copy_skills()
 void end_target()
 {
       object me = this_object(); 
-       message_vision(HIY"$N¹ş¹ş´óĞ¦£º¡°¼ÙµÄ¼ÙµÄ£¬ÅÜÁËÅÜÁË¡£¡±\n"NOR,this_object());
-       message_vision(HIY"$N»¯×öÒ»µÀ¿ñ·ç²»¼ûÁË¡£¡±\n"NOR,this_object());
+       message_vision(HIY"$Nå“ˆå“ˆå¤§ç¬‘ï¼šâ€œå‡çš„å‡çš„ï¼Œè·‘äº†è·‘äº†ã€‚â€\n"NOR,this_object());
+       message_vision(HIY"$NåŒ–åšä¸€é“ç‹‚é£ä¸è§äº†ã€‚â€\n"NOR,this_object());
        remove_call_out("end_target");
        destruct(me);
        return;

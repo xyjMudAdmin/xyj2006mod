@@ -1,17 +1,17 @@
 // spell_d.c.
 // mon 12/6/98
 // xintai 1/29/2001
-// ´ó¼Ò¶¼¾õµÃcastÏµÍ³µ½¸ß¼¶½×¶ÎÌ«À÷º¦£¬ÓĞ±ØÒªÏ÷Èõ:)
+// å¤§å®¶éƒ½è§‰å¾—castç³»ç»Ÿåˆ°é«˜çº§é˜¶æ®µå¤ªå‰å®³ï¼Œæœ‰å¿…è¦å‰Šå¼±:)
 //lestat 5/5/2001
-// ĞŞ¸Ä½á¹û,ÃüÖĞÂÊÖ±½ÓÓëµÀĞĞ¹Ò¹³,ÉËº¦È¡¾öÓÚË«·½·¨Á¦ĞŞÎª
-// ÃüÖĞÂÊµÃµ½Ìá¸ß,ÉËº¦µÃµ½¼õĞ¡
+// ä¿®æ”¹ç»“æœ,å‘½ä¸­ç‡ç›´æ¥ä¸é“è¡ŒæŒ‚é’©,ä¼¤å®³å–å†³äºåŒæ–¹æ³•åŠ›ä¿®ä¸º
+// å‘½ä¸­ç‡å¾—åˆ°æé«˜,ä¼¤å®³å¾—åˆ°å‡å°
 
 #include <ansi.h>
 
-/* table for ·¨ÊõÏà¿Ë 
+/* table for æ³•æœ¯ç›¸å…‹ 
    for example,
 	"dao": ({"yaofa","dengxian-dafa"}),
-   means, dao can ¿ËÖÆ yaofa and dengxian-dafa.
+   means, dao can å…‹åˆ¶ yaofa and dengxian-dafa.
    */
 mapping table=([
 	// xian
@@ -31,9 +31,9 @@ mapping table=([
 	"seashentong": ({"taiyi","taoism"}),
 	]);
 
-/* determine whether two ·¨Êõ are Ïà¿ËÖÆ
-   if spell1 ¿ËÖÆ spell2, then return = 1.
-   if spell2 ¿ËÖÆ spell1, then return = -1.
+/* determine whether two æ³•æœ¯ are ç›¸å…‹åˆ¶
+   if spell1 å…‹åˆ¶ spell2, then return = 1.
+   if spell2 å…‹åˆ¶ spell1, then return = -1.
    otherwise, return 0.
    */
 int skill_xiangke(string spell1, string spell2)
@@ -45,10 +45,10 @@ int skill_xiangke(string spell1, string spell2)
 	    undefinedp(table[spell2])) return neutral;
 
     if(member_array(spell1, table[spell2])>-1) {
-	// spell2 can ¿ËÖÆ spell1.
+	// spell2 can å…‹åˆ¶ spell1.
 	result=-1;
     } else if(member_array(spell2, table[spell1])>-1) {
-	// spell1 can ¿ËÖÆ spell2.
+	// spell1 can å…‹åˆ¶ spell2.
 	result=1;
     } else {
 	result=neutral;
@@ -57,12 +57,12 @@ int skill_xiangke(string spell1, string spell2)
     return result;
 }
 
-/* determine whether two players' ·¨Êõ are Ïà¿ËÖÆ
+/* determine whether two players' æ³•æœ¯ are ç›¸å…‹åˆ¶
    only effective between two players,
    or a NPC against a player,
    can't a player take advantage of a npc.
-   if obj1 ¿ËÖÆ obj2, then return = 1.
-   if obj2 ¿ËÖÆ obj1, then return = -1.
+   if obj1 å…‹åˆ¶ obj2, then return = 1.
+   if obj2 å…‹åˆ¶ obj1, then return = -1.
    otherwise, return 0.
    */
 int check_xiangke(object obj1, object obj2)
@@ -100,10 +100,10 @@ int attacking_cast_success(object attacker, object target, int success_adj)
 	ap = ( ap * ap * ap / 10 ); //this is from skill.
 	//at high daoxing, the skill level can not follow, so need adjustment here.
 //	ap = ap*(1+attacker->query("daoxing")/500000);
-	ap = ap/500000*(1+attacker->query("daoxing"));//xintai 12/21/2001 ÎÒµÄ¹ÛµãÊÇ×îºÃ°ÑÕâĞĞÈ¥µô¡£
+	ap = ap/500000*(1+attacker->query("daoxing"));//xintai 12/21/2001 æˆ‘çš„è§‚ç‚¹æ˜¯æœ€å¥½æŠŠè¿™è¡Œå»æ‰ã€‚
 	ap = ap+attacker->query("daoxing");
 //	dp = target->query("daoxing") + target->query("combat_exp")/3;
-    dp = target->query("daoxing");//È¥µôÎäÑ§Ó°Ïì,lestst,2001
+    dp = target->query("daoxing");//å»æ‰æ­¦å­¦å½±å“,lestst,2001
 	//note here, combat_exp is also useful in avoiding been casted.
 
 	success = 0;
@@ -117,14 +117,14 @@ int attacking_cast_success(object attacker, object target, int success_adj)
 	// mon 01/22/99
 	xk=check_xiangke(attacker, target);
 	if(xk==1) {
-	    dp=dp/2;//dp=dp/5Ïà¿Ë¹ıÓÚÑÏÀ÷
+	    dp=dp/2;//dp=dp/5ç›¸å…‹è¿‡äºä¸¥å‰
 	} else if(xk==-1) {
-	    ap=ap/2;//ap=ap/5Ïà¿Ë¹ıÓÚÑÏÀ÷
+	    ap=ap/2;//ap=ap/5ç›¸å…‹è¿‡äºä¸¥å‰
 	}
 
 //	if( random(100)>dp*100/(ap+dp) ) success = 1;
 	if( random(100)>dp/(ap+dp)*100 ) success = 1;//xintai 12/21/2001
-	//ĞŞ¸ÄºóÃüÖĞÂÊ²»ÔÙÓëwx¹Ò¹³,ÃüÖĞÂÊÓëµÀĞĞÏà¹Ø
+	//ä¿®æ”¹åå‘½ä¸­ç‡ä¸å†ä¸wxæŒ‚é’©,å‘½ä¸­ç‡ä¸é“è¡Œç›¸å…³
 
 	return success;	
 }
@@ -149,7 +149,7 @@ int attacking_cast_damage(object attacker, object target, int damage_adj)
 //	d_fali=d_fali/20+random(target->query("eff_sen") / 20);
 	a_fali=a_fali/40+random(attacker->query("eff_sen") / 20);
 	d_fali=d_fali/40+random(target->query("eff_sen") / 20);
-	//faliºÍÉñ±È½Ï£¬ÎÒ¾õµÃÊÇÉñÕ¼¸üÖ÷ÒªµÄµØÎ»£¬±Ï¾¹×î´ó·¨Á¦¼Ó100µã£¬Éñ²Å³¤ÁË40µã¡£xintai //xintai 12/21/2001
+	//faliå’Œç¥æ¯”è¾ƒï¼Œæˆ‘è§‰å¾—æ˜¯ç¥å æ›´ä¸»è¦çš„åœ°ä½ï¼Œæ¯•ç«Ÿæœ€å¤§æ³•åŠ›åŠ 100ç‚¹ï¼Œç¥æ‰é•¿äº†40ç‚¹ã€‚xintai //xintai 12/21/2001
 
 	//mana_factor, here the attacker has some advantage.
 	//the damage_adj higher, the better for attacker.
@@ -157,12 +157,12 @@ int attacking_cast_damage(object attacker, object target, int damage_adj)
 //	d_fali+=(2*damage_adj/100)*random(target->query("mana_factor"));
         a_fali+=(damage_adj/100)*(attacker->query("mana_factor"));
 //        d_fali+=random(target->query("mana_factor"));        
-//	±»¹¥»÷µÄÒ»·½ÎªÊ²Ã´Òª³Ëdamage_adj? xintai 12/21/2001
+//	è¢«æ”»å‡»çš„ä¸€æ–¹ä¸ºä»€ä¹ˆè¦ä¹˜damage_adj? xintai 12/21/2001
         d_fali+=(damage_adj/100)*random(target->query("mana_factor"));
-//  ±»¹¥»÷·½³Ëdamage_adj¿ÉÒÔ¼õÇá·¨ÊõÉËº¦ lestat 5/5/2001
+//  è¢«æ”»å‡»æ–¹ä¹˜damage_adjå¯ä»¥å‡è½»æ³•æœ¯ä¼¤å®³ lestat 5/5/2001
 
-        //Ã»ÓĞ±ØÒª¼ÓÉÏÏÂÃæµÄÒ»¶Î´úÂë¡£xintai 12/21/2001
-        //¾ÍËµÒÔÈá¿Ë¸Õ£¬Ò²Òª¿´Ë«·½µÄĞŞÎª£¬ÏÂÃæµÄ´úÂëÍêÈ«ÎŞÊÓfightË«·½·¨Á¦µÄ¸ßµÍ£¬ÏÔÈ»²»ºÏÀí¡£
+        //æ²¡æœ‰å¿…è¦åŠ ä¸Šä¸‹é¢çš„ä¸€æ®µä»£ç ã€‚xintai 12/21/2001
+        //å°±è¯´ä»¥æŸ”å…‹åˆšï¼Œä¹Ÿè¦çœ‹åŒæ–¹çš„ä¿®ä¸ºï¼Œä¸‹é¢çš„ä»£ç å®Œå…¨æ— è§†fightåŒæ–¹æ³•åŠ›çš„é«˜ä½ï¼Œæ˜¾ç„¶ä¸åˆç†ã€‚
 /*	xk=check_xiangke(attacker, target);
 	if(xk==1) {
 	    d_fali/=5;
@@ -172,14 +172,14 @@ int attacking_cast_damage(object attacker, object target, int damage_adj)
 */
 //      damage=(a_fali-d_fali)/2;
 	damage=a_fali-d_fali;// xintai 1/24/2001
-//d_faliÌ«Ğ¡,ÕâÀïÓÖÃ»ÓĞ/2,µ¼ÖÂxlqy·¨ÊõÉËº¦¹ı´ó lestat 5/5/2001
+//d_faliå¤ªå°,è¿™é‡Œåˆæ²¡æœ‰/2,å¯¼è‡´xlqyæ³•æœ¯ä¼¤å®³è¿‡å¤§ lestat 5/5/2001
 	//for backfire, we need let it be serious...
 	if( damage < 0 ) damage = damage - target->query("mana_factor"); 
 	//here increase the damage, since previously it's included in random()
 
 //	damage = damage*damage_adj/100; //last damage scaled again.
     damage = damage*damage_adj/100;
-	//·¨ÊõÉËº¦¹ı¸ß,ÔÚ²»ĞŞ¸Ädamage_adjÇé¿öÏÂ,½µµÍdamage
+	//æ³•æœ¯ä¼¤å®³è¿‡é«˜,åœ¨ä¸ä¿®æ”¹damage_adjæƒ…å†µä¸‹,é™ä½damage
 
 	//finally, we need let the spell level useful...
 	//the setting is, at enabled level 200, the damage will double.
@@ -187,10 +187,10 @@ int attacking_cast_damage(object attacker, object target, int damage_adj)
 	{   
 //          damage += (damage*(int)attacker->query_skill("spells"))/300;
 //            damage_bonus = (int)attacker->query_skill("spells")/200;
-		//300-200µÄ±ä»¯ÔÙ´Îµ¼ÖÂÉËº¦¹ı¸ß,½¨Òé¼ÓÉÏÏŞ¿ÉÈ¡,¸ÄÎª200²»¿ÉÈ¡ lestat 5/5/2001
+		//300-200çš„å˜åŒ–å†æ¬¡å¯¼è‡´ä¼¤å®³è¿‡é«˜,å»ºè®®åŠ ä¸Šé™å¯å–,æ”¹ä¸º200ä¸å¯å– lestat 5/5/2001
 		damage_bonus = (int)attacker->query_skill("spells")/200;
             if(damage_bonus > 3) damage_bonus = 3;
-            damage += damage*damage_bonus;//¶ÔÉÏÏŞ¼ÓÒÔÏŞÖÆÒ²ĞíÊÇ¸ö¿ÉĞĞµÄ·½·¨¡£xintai 1.29.2001
+            damage += damage*damage_bonus;//å¯¹ä¸Šé™åŠ ä»¥é™åˆ¶ä¹Ÿè®¸æ˜¯ä¸ªå¯è¡Œçš„æ–¹æ³•ã€‚xintai 1.29.2001
 
 	}
 	else if ( damage < 0 )
@@ -214,10 +214,10 @@ void apply_damage(object winner, object victim,
 	object *inv;
 	int def_count = 0;
 	string *msg_fabao = ({
-		"Ö»¼û$NµÄ$nÏ¼¹âÒ»ÉÁ£¡\n",
-		"Ö»¼û$NµÄ$nÏ¼¹âÔÙÉÁ£¡\n",
-		"Ö»¼û$NµÄ$nÏ¼¹âÓÖÒ»ÉÁ£¡\n",
-		"Ö»¼û$NµÄ$nÏ¼¹âÔÙÒ»ÉÁ£¡\n"
+		"åªè§$Nçš„$néœå…‰ä¸€é—ªï¼\n",
+		"åªè§$Nçš„$néœå…‰å†é—ªï¼\n",
+		"åªè§$Nçš„$néœå…‰åˆä¸€é—ªï¼\n",
+		"åªè§$Nçš„$néœå…‰å†ä¸€é—ªï¼\n"
 	});
 
 	if( victim->query_temp("anti_magic") )
@@ -235,9 +235,9 @@ void apply_damage(object winner, object victim,
 			damage_qi=damage_qi - adjust/2;
 			damage_shen=damage_shen - adjust/2;
 			if ( damage_qi > 0 || damage_shen > 0 )
-				message_vision("\nÖ»¼û$NÉíºó»Ã³öÇ§¶ä°×Á«£¬µ²×¡ÁË$nµÄ¹¥ÊÆ¡£\n", victim, winner);
+				message_vision("\nåªè§$Nèº«åå¹»å‡ºåƒæœµç™½è²ï¼ŒæŒ¡ä½äº†$nçš„æ”»åŠ¿ã€‚\n", victim, winner);
 			else
-				message_vision("\nÖ»¼û$NÉíºó»Ã³öÇ§¶ä°×Á«£¬½«$nµÄ¹¥ÊÆ¾¡Êı»¯½â¡£\n", victim, winner);
+				message_vision("\nåªè§$Nèº«åå¹»å‡ºåƒæœµç™½è²ï¼Œå°†$nçš„æ”»åŠ¿å°½æ•°åŒ–è§£ã€‚\n", victim, winner);
 		}
 	}
 
@@ -303,7 +303,7 @@ void apply_damage(object winner, object victim,
 		message_vision(msg_hit, winner, victim);
 	else
 		//the fabao saved the target...
-		message_vision("½á¹û$NµÄ¹¥»÷ÍêÈ«±»$nµÄ·¨±¦µ²×¡£¡
+		message_vision("ç»“æœ$Nçš„æ”»å‡»å®Œå…¨è¢«$nçš„æ³•å®æŒ¡ä½ï¼
 \n", winner, victim);
 
 	if( damage_qi > 0 )
@@ -338,15 +338,15 @@ a typical call would be:
 			//damage adjustment
 		"both", 		
 			//damage type: could be "qi"/"kee", "shen"/"sen", ...default "both"
-		HIC "$N¼¸¸öÖ¸Í·Ñ¸ËÙÄí¶¯£¬Í»È»ÕÅ×ìÒ»Åç£¡ºì³È»ÆÈıµÀ»ğÑæºô£¡µØÒ»ÉùÏò$n¾íÈ¥£¡\n" NOR,
+		HIC "$Nå‡ ä¸ªæŒ‡å¤´è¿…é€Ÿæ»åŠ¨ï¼Œçªç„¶å¼ å˜´ä¸€å–·ï¼çº¢æ©™é»„ä¸‰é“ç«ç„°å‘¼ï¼åœ°ä¸€å£°å‘$nå·å»ï¼\n" NOR,
 			//initial message
-		HIC "½á¹û$n±»ÉÕµÃ½¹Í·ÀÃ¶î£¡\n" NOR, 
+		HIC "ç»“æœ$nè¢«çƒ§å¾—ç„¦å¤´çƒ‚é¢ï¼\n" NOR, 
 			//success message
-		HIC "µ«ÊÇ$nÇáÇáÒ»Ìø¾Í¶ãÁË¿ªÀ´¡£\n" NOR, 
+		HIC "ä½†æ˜¯$nè½»è½»ä¸€è·³å°±èº²äº†å¼€æ¥ã€‚\n" NOR, 
 			//fail message
-		HIC "µ«ÊÇ»ğÑæ±»$nÒÔ·¨Á¦Ò»±Æ£¬·´Ïò$N»Ø¾í¶øÈ¥£¡\n" NOR, 
+		HIC "ä½†æ˜¯ç«ç„°è¢«$nä»¥æ³•åŠ›ä¸€é€¼ï¼Œåå‘$Nå›å·è€Œå»ï¼\n" NOR, 
 			//backfire initial message
-		HIC "½á¹ûÌ«ÒÒÕæ»ğ·´ÊÉ£¬$n±»ÉÕµÃ½¹Í·ÀÃ¶î£¡\n" NOR
+		HIC "ç»“æœå¤ªä¹™çœŸç«åå™¬ï¼Œ$nè¢«çƒ§å¾—ç„¦å¤´çƒ‚é¢ï¼\n" NOR
 			//backfire hit message. note here $N and $n!!!
 	);
 */
@@ -388,7 +388,7 @@ void attacking_cast(
 	}
 
 	else //damge=0
-		message_vision(HIB "½á¹ûÕıºÃ±»$NÒÔ·¨Á¦±Æ×¡£¬Ë­Ò²Ã»ÓĞ³Ô¿÷¡£\n" NOR, target);
+		message_vision(HIB "ç»“æœæ­£å¥½è¢«$Nä»¥æ³•åŠ›é€¼ä½ï¼Œè°ä¹Ÿæ²¡æœ‰åƒäºã€‚\n" NOR, target);
 
 	//let the target kill attacker.
 	target->kill_ob(attacker);

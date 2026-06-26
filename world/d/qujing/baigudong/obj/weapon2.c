@@ -4,9 +4,9 @@ inherit SWORD;
 
 void create()
 {
-  set_name("ÎÞÍ·½£", ({ "huazhu jian", "jian", "sword" }) );
+  set_name("æ— å¤´å‰‘", ({ "huazhu jian", "jian", "sword" }) );
   init_sword(35);
-  set("unit", "°Ñ");
+  set("unit", "æŠŠ");
   set_weight(800);
   if( clonep() )
      set_default_object(__FILE__);

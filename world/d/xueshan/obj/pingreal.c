@@ -9,23 +9,23 @@ void remove_npc(object victim);
  
 void create()
 {
-      set_name("ÒõÑô¶şÆøÆ¿",({"yinyang erqi ping", "ping", "fabao"}));
+      set_name("é˜´é˜³äºŒæ°”ç“¶",({"yinyang erqi ping", "ping", "fabao"}));
   set_weight(5000);
   set_max_encumbrance(100000000000);
   if(clonep())
     set_default_object(__FILE__);
   else {
-    set("unit","Ö»");
+    set("unit","åª");
     set("value", 100000);
     set("material","cloth");
-      set("long","´óÅôÃ÷ÍõËæÉí·¨±¦£¬¼ÙÈô°ÑÈË×°ÔÚÆ¿ÖĞ£¬Ò»Ê±Èı¿Ì»¯Îª½¬Ë®¡£\n");
+      set("long","å¤§é¹æ˜ç‹éšèº«æ³•å®ï¼Œå‡è‹¥æŠŠäººè£…åœ¨ç“¶ä¸­ï¼Œä¸€æ—¶ä¸‰åˆ»åŒ–ä¸ºæµ†æ°´ã€‚\n");
   }
   set("no_fight", 1);
   set("no_magic", 1);
   set("unique", 1);
-    set("no_sell", "ÒõÑô¶şÆøÆ¿ÄË·¨±¦Ã»ÈË¸ÒÂòÒ²¡£\n");
+    set("no_sell", "é˜´é˜³äºŒæ°”ç“¶ä¹ƒæ³•å®æ²¡äººæ•¢ä¹°ä¹Ÿã€‚\n");
 set("no_put",1);
-    set("no_give", "ÒõÑô¶şÆøÆ¿ÄË·¨±¦²»¿ÉÔùÈËÒ²¡£\n");
+    set("no_give", "é˜´é˜³äºŒæ°”ç“¶ä¹ƒæ³•å®ä¸å¯èµ äººä¹Ÿã€‚\n");
     set("replace_file", "/d/xueshan/obj/pingfake.c");
   set("is_monitored",1);
   setup();
@@ -50,14 +50,14 @@ int do_out ()
   if (who->query_temp("no_move") ||
       who->is_busy())
   {
-    tell_object (who, "Äã½ßÁ¦ÕõÔú×ÅÏëÅÀ³öÈ¥£¬È´Å²¶¯²»ÁËÉí×Ó¡£\n");
+    tell_object (who, "ä½ ç«­åŠ›æŒ£æ‰ç€æƒ³çˆ¬å‡ºå»ï¼Œå´æŒªåŠ¨ä¸äº†èº«å­ã€‚\n");
     return 1;
   }
-    tell_object (who, "ÄãÌùÔÚ¹â»¬µÄÆ¿±ÚÉÏ£¬Ò»µãµãÏòÍâÅÀÈ¥¡£\n");
+    tell_object (who, "ä½ è´´åœ¨å…‰æ»‘çš„ç“¶å£ä¸Šï¼Œä¸€ç‚¹ç‚¹å‘å¤–çˆ¬å»ã€‚\n");
   if (room->is_character())
     room = environment (room);
   who->move(room);
-    message_vision ("$N´ÓÒõÑô¶şÆøÆ¿ÀïÉì³öÍ·£¬»è»è³Á³ÁµØÅÀÁË³öÀ´¡£\n",who);
+    message_vision ("$Nä»é˜´é˜³äºŒæ°”ç“¶é‡Œä¼¸å‡ºå¤´ï¼Œæ˜æ˜æ²‰æ²‰åœ°çˆ¬äº†å‡ºæ¥ã€‚\n",who);
   return 1;
 }
 
@@ -71,52 +71,52 @@ int ji_ob (object victim)
 
   if (me->is_busy())
   {
-    tell_object (me, "ÄãÎŞ·¨Ã¦ÖĞÍµÏĞ¼À"+pingname+"¡£\n");
-    return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+    tell_object (me, "ä½ æ— æ³•å¿™ä¸­å·é—²ç¥­"+pingname+"ã€‚\n");
+    return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
   }
 
   if (sizeof(all_inventory(ping))>0)
   {
-    tell_object (me, pingname+"ÀïÓĞÔÓÎï£¬ÄãÎŞ·¨ÔÙ¼À"+pingname+"¡£\n");
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    tell_object (me, pingname+"é‡Œæœ‰æ‚ç‰©ï¼Œä½ æ— æ³•å†ç¥­"+pingname+"ã€‚\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
 
   if (!victim)
   {
-    tell_object (me, "ÄãÏë¼ÀµÄÈË²»ÔÚÕâÀï¡£\n");
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    tell_object (me, "ä½ æƒ³ç¥­çš„äººä¸åœ¨è¿™é‡Œã€‚\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
 
   if (!living(victim))
   {
-    tell_object (me, victim->query("name")+"ÒÑ¾­ºÁÎŞµÖ¿¹ÄÜÁ¦£¬²»±Ø¼ÀÁË¡£\n");
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    tell_object (me, victim->query("name")+"å·²ç»æ¯«æ— æŠµæŠ—èƒ½åŠ›ï¼Œä¸å¿…ç¥­äº†ã€‚\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
 
   if (!me->is_fighting())
   {
-    tell_object (me, "Ö»ÓĞÕ½¶·ÖĞ²ÅÄÜ¼À"+pingname+"¡£\n");
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    tell_object (me, "åªæœ‰æˆ˜æ–—ä¸­æ‰èƒ½ç¥­"+pingname+"ã€‚\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
 
   if ((int)me->query("mana") < 500)
   {
-    tell_object (me, "ÄãµÄ·¨Á¦²»×ã£¬¼À²»ÁË"+pingname+"¡£\n");
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    tell_object (me, "ä½ çš„æ³•åŠ›ä¸è¶³ï¼Œç¥­ä¸äº†"+pingname+"ã€‚\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
 
   if( (int)me->query("sen") < 500)
   {
-    tell_object (me, "ÄãÎŞ·¨¼¯ÖĞ¾«ÉñÄîÖäÓï¡£\n");
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    tell_object (me, "ä½ æ— æ³•é›†ä¸­ç²¾ç¥å¿µå’’è¯­ã€‚\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
 
-message_vision ("\n$N¿ÚÖĞÄî×ÅÖäÓï£¬ÌÍ³ö"+pingname+"³¯"+victim->query("name")+"Ò»Ö¸..\n",me,victim);
+message_vision ("\n$Nå£ä¸­å¿µç€å’’è¯­ï¼Œæå‡º"+pingname+"æœ"+victim->query("name")+"ä¸€æŒ‡..\n",me,victim);
   if (ping->query("interactive_usage") > (me->query("kar")/2))
   {
-    message_vision ("Ö»Ìı¡°Åé¡±µØÒ»Éù£¬"+pingname+"Í»È»±¬ÁË¸ö·ÛËé¡£\n",me);
+    message_vision ("åªå¬â€œç °â€åœ°ä¸€å£°ï¼Œ"+pingname+"çªç„¶çˆ†äº†ä¸ªç²‰ç¢ã€‚\n",me);
     destruct (ping);
-    return notify_fail("Äã¼À"+pingname+"Ê§°Ü¡£\n");
+    return notify_fail("ä½ ç¥­"+pingname+"å¤±è´¥ã€‚\n");
   }
   me->start_busy(60/mykar);
   victimkar=victim->query("kar");
@@ -129,14 +129,14 @@ message_vision ("\n$N¿ÚÖĞÄî×ÅÖäÓï£¬ÌÍ³ö"+pingname+"³¯"+victim->query("name")+"Ò»
   dp=(victimexp+victimspells*victimspells*victimspells/3)*victim->query("sen")/victim->query("max_sen");
   dp=dp*victimkar/1000;
   if (wizardp(me) && me->query("env/combat")=="verbose")
-    tell_object(me, GRN "½ø¹¥£º"+ap+"£¬·ÀÊØ£º"+dp+"¡£\n" NOR);
+    tell_object(me, GRN "è¿›æ”»ï¼š"+ap+"ï¼Œé˜²å®ˆï¼š"+dp+"ã€‚\n" NOR);
 
   if(random(ap+dp)>dp)
   {
      int ratio;
 
-     message_vision ("$n¶Ù¸ĞÍ·ÖØ½ÅÇá£¬Éí²»ÓÉ¼ºµØÆ®ÁËÆğÀ´£¡\n",me,victim);
-     message_vision ("Çã¿ÌÖ®¼ä$n±»"+pingname+"°ÈµØÒ»Éù»î»îÎüÁË½øÈ¥£¡\n",me,victim);
+     message_vision ("$né¡¿æ„Ÿå¤´é‡è„šè½»ï¼Œèº«ä¸ç”±å·±åœ°é£˜äº†èµ·æ¥ï¼\n",me,victim);
+     message_vision ("å€¾åˆ»ä¹‹é—´$nè¢«"+pingname+"å­åœ°ä¸€å£°æ´»æ´»å¸äº†è¿›å»ï¼\n",me,victim);
      victim->move(ping);
      duration = (50-victim->query("kar"))*10;
      if (duration < 60)
@@ -151,7 +151,7 @@ message_vision ("\n$N¿ÚÖĞÄî×ÅÖäÓï£¬ÌÍ³ö"+pingname+"³¯"+victim->query("name")+"Ò»
      victim->set_temp("fabao/eff_sen",victim->query("eff_sen"));
      if (!userp(victim)) 
 {
-//message_vision ("ÄãÇáÇáÒ¡¶¯±¦Æ¿£¬"+victim->query("name")+"Á¢Ê±»¯Îª½¬Ë®ÏûÊ§ÎŞÓ°£¡\n",me,victim);
+//message_vision ("ä½ è½»è½»æ‘‡åŠ¨å®ç“¶ï¼Œ"+victim->query("name")+"ç«‹æ—¶åŒ–ä¸ºæµ†æ°´æ¶ˆå¤±æ— å½±ï¼\n",me,victim);
 // destruct(victim);
 //victim->unconcious();
   call_out("remove_npc",random(10)+4,victim);
@@ -170,7 +170,7 @@ else
   }
   else
   {
-      message_vision ("$nÒ»×ªÉí±Ü¿ªÁË"+pingname+"µÄÖÂÃüÒ»ÕĞ£¡\n",me,victim);
+      message_vision ("$nä¸€è½¬èº«é¿å¼€äº†"+pingname+"çš„è‡´å‘½ä¸€æ‹›ï¼\n",me,victim);
     me->add("mana", -200);
   }
   if (victim)
@@ -216,7 +216,7 @@ void releasing (object who)
   if (environment(who) != me)
     return;
   who->move(room);
-    message_vision ("$N´ÓÒõÑô¶şÆøÆ¿ÀïÉì³öÍ·£¬»è»è³Á³ÁµØÅÀÁË³öÀ´¡£\n",who);
+    message_vision ("$Nä»é˜´é˜³äºŒæ°”ç“¶é‡Œä¼¸å‡ºå¤´ï¼Œæ˜æ˜æ²‰æ²‰åœ°çˆ¬äº†å‡ºæ¥ã€‚\n",who);
 }
 
 int ji (string target)
@@ -227,7 +227,7 @@ int ji (string target)
   object victim;
 
   if (!target)
-    return notify_fail("ÄãÏë¶ÔË­¼À"+pingname+"£¿\n");
+    return notify_fail("ä½ æƒ³å¯¹è°ç¥­"+pingname+"ï¼Ÿ\n");
 
   victim=present(target,environment(me));
   ping->ji_ob(victim);
@@ -238,7 +238,7 @@ int ji (string target)
 {
 object me = this_player();
 //  victim = this_object();
-message_vision ("ÄãÇáÇáÒ¡¶¯±¦Æ¿£¬"+victim->query("name")+"ÒÑÈ»»¯Îª½¬Ë®ÏûÊ§ÎŞÓ°ÁË£¡\n",me);
+message_vision ("ä½ è½»è½»æ‘‡åŠ¨å®ç“¶ï¼Œ"+victim->query("name")+"å·²ç„¶åŒ–ä¸ºæµ†æ°´æ¶ˆå¤±æ— å½±äº†ï¼\n",me);
 destruct(victim);
 return;
 }

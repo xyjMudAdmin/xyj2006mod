@@ -5,9 +5,9 @@ string expell_me(object me);
 
 void create()
 {
-  set_name("ÇØ¸»", ({"qin fu", "qin", "fu", "master"}));
-  set("title", "½«¾ü¸®¹Ü¼Ò");
-  set("gender", "ÄĞĞÔ");
+  set_name("ç§¦å¯Œ", ({"qin fu", "qin", "fu", "master"}));
+  set("title", "å°†å†›åºœç®¡å®¶");
+  set("gender", "ç”·æ€§");
   set("age", 38);
   set("str", 30);
   set("int", 25);
@@ -32,11 +32,11 @@ void create()
   set("force_factor", 30);
   set("combat_exp", 75000);
                set("inquiry", ([
-                "ÏÂÉ½": (: expell_me :),
+                "ä¸‹å±±": (: expell_me :),
                 "leave": (: expell_me :),
 ]) );
 
-  create_family("½«¾ü¸®", 3, "À¶");
+  create_family("å°†å†›åºœ", 3, "è“");
 
   setup();
 
@@ -49,15 +49,15 @@ void create()
 void attempt_apprentice(object ob)
 {       ob=this_player();
 
-        if( (string)ob->query("family/family_name") == "½«¾ü¸®") {
-                command("say ´ó¼ÒÍ¬ÃÅÖĞÈË£¬²»¸Òµ±£¬²»¸Òµ±£¡\n");
+        if( (string)ob->query("family/family_name") == "å°†å†›åºœ") {
+                command("say å¤§å®¶åŒé—¨ä¸­äººï¼Œä¸æ•¢å½“ï¼Œä¸æ•¢å½“ï¼\n");
                 return;
         }
              command("haha");
              command("recruit " + ob->query("id"));       
-             message("system", HIR"ÇØÆ½£º"HIY"´óÌÆ½«¾ü¸®ÓÖ¶àÁËÒ»¸öµÜ×Ó  "+this_player()->name()+HIW"
+             message("system", HIR"ç§¦å¹³ï¼š"HIY"å¤§å”å°†å†›åºœåˆå¤šäº†ä¸€ä¸ªå¼Ÿå­  "+this_player()->name()+HIW"
 
-                            ´óÌÆ½«¾ü¸®µÄÊÆÁ¦¼ÓÇ¿ÁË¡£\n"NOR,users());       
+                            å¤§å”å°†å†›åºœçš„åŠ¿åŠ›åŠ å¼ºäº†ã€‚\n"NOR,users());       
                        return ;
 }
 
@@ -65,17 +65,17 @@ int recruit_apprentice(object ob)
 {
         if( ::recruit_apprentice(ob) ) {
                 ob->set("class", "fighter");
-                ob->set("title", "½«¾ü¸®µÚËÄ´úµÜ×Ó");
+                ob->set("title", "å°†å†›åºœç¬¬å››ä»£å¼Ÿå­");
         }
 }
 
 string expell_me(object me)
 {       me=this_player();
-        if((string)me->query("family/family_name")=="½«¾ü¸®") {
+        if((string)me->query("family/family_name")=="å°†å†›åºœ") {
                 me->set_temp("betray_jjf", 1);
-                return ("°´ÎÒ´óÌÆÂÉ·¨£¬È´ĞëÊÜ·££¬Äã¿ÉÔ¸Òâ(agree)?");
+                return ("æŒ‰æˆ‘å¤§å”å¾‹æ³•ï¼Œå´é¡»å—ç½šï¼Œä½ å¯æ„¿æ„(agree)?");
         }
-        return ("È¥ÎÊÎÊÔ¬ÏÈÉú°É£¬»òĞíËûÖªµÀ¡£");
+        return ("å»é—®é—®è¢å…ˆç”Ÿå§ï¼Œæˆ–è®¸ä»–çŸ¥é“ã€‚");
 }
 void init()
 {
@@ -86,7 +86,7 @@ void init()
 int do_agree(string arg)
 {
         if(this_player()->query_temp("betray_jjf")) {
-                message_vision("$N´ğµÀ£ºµÜ×ÓÔ¸Òâ¡£\n\n", this_player());
+                message_vision("$Nç­”é“ï¼šå¼Ÿå­æ„¿æ„ã€‚\n\n", this_player());
                 this_player()->add("betray/count", 1);
                 this_player()->add("betray/fighter", 1);
                     this_player()->set("combat_exp", this_player()->query("combat_exp")*95/100);
@@ -96,9 +96,9 @@ int do_agree(string arg)
                   this_player()->delete_skill("baguazhou");
                 this_player()->delete("family");
                 this_player()->delete("class");
-                this_player()->set("title", "ÆÕÍ¨°ÙĞÕ");
+                this_player()->set("title", "æ™®é€šç™¾å§“");
                 this_player()->save();
-                command("say ÄÇÄãÈ¥°É£¡\n");
+                command("say é‚£ä½ å»å§ï¼\n");
                 return 1;
                 }
         return 0;

@@ -17,21 +17,21 @@ int cast(object me, object target)
 	||      !target->is_character()
 	||      target->is_corpse()
 	||      target==me)
-		return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹Ä§ÊÞÍÌÌì£¿\n");
-        if(me->query("family/family_name")!="´óÑ©É½")
-          return notify_fail("[Ä§ÊÞÍÌÌì]Ö»ÓÐÑ©É½µÜ×Ó²Å¿ÉÒÔÓÃ£¡\n");
+		return notify_fail("ä½ è¦å¯¹è°æ–½å±•é­”å…½åžå¤©ï¼Ÿ\n");
+        if(me->query("family/family_name")!="å¤§é›ªå±±")
+          return notify_fail("[é­”å…½åžå¤©]åªæœ‰é›ªå±±å¼Ÿå­æ‰å¯ä»¥ç”¨ï¼\n");
 
 	if((int)me->query("mana") < 100+2*(int)me->query("mana_factor") )
-		return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 
 	if((int)me->query("sen") < 100 )
-		return notify_fail("ÄãÎÞ·¨¼¯ÖÐ¾«Á¦£¡\n");
+		return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
 
 	me->add("mana", -25-2*(int)me->query("mana_factor"));
 	me->receive_damage("sen", 50);
 
 	if( random(me->query("max_mana")) < 50 ) {
-		write("»µÁË£¬ÇàÃæÊ¨×Ó²»ÖªÅÜÄÄÈ¥ÁË£¡\n");
+		write("åäº†ï¼Œé’é¢ç‹®å­ä¸çŸ¥è·‘å“ªåŽ»äº†ï¼\n");
 		return 1;
 	}
 
@@ -46,15 +46,15 @@ int cast(object me, object target)
 			//damage adjustment
 		"qi", 		
 			//damage type: could be "qi"/"kee", "shen"/"sen", ...default "both"
-		HIC "\n$N¿ÚÖÐÄîÁË¾äÖäÎÄ£¬°ë¿ÕÉÁ³öÒ»Ö»ÇàÃæâ²ÑÀµÄÊ¨×Ó£¬ÕÅ¿ªÑªÅè´ó¿ÚÏò$nÒ§È¥£¡\n" NOR,
+		HIC "\n$Nå£ä¸­å¿µäº†å¥å’’æ–‡ï¼ŒåŠç©ºé—ªå‡ºä¸€åªé’é¢ç ç‰™çš„ç‹®å­ï¼Œå¼ å¼€è¡€ç›†å¤§å£å‘$nå’¬åŽ»ï¼\n" NOR,
 			//initial message
-		HIR "\n½á¹û$n±»Ò§ÁË¸öÕý×Å£¡\n" NOR, 
+		HIR "\nç»“æžœ$nè¢«å’¬äº†ä¸ªæ­£ç€ï¼\n" NOR, 
 			//success message
-		HIC "\n$nÁ¬Ã¦Ò»²àÉíÉÁÔÚÒ»ÅÔ¡£\n" NOR, 
+		HIC "\n$nè¿žå¿™ä¸€ä¾§èº«é—ªåœ¨ä¸€æ—ã€‚\n" NOR, 
 			//fail message
-		HIC "Ö»¼û$nÒ»ÉùÅ­ºð£¬ÇàÃæÊ¨×ÓÏÅµÃ±æ²»Çà·½Ïò£¬·´¶øÒ§ÖÐÁË$N£¡\n" NOR, 
+		HIC "åªè§$nä¸€å£°æ€’å¼ï¼Œé’é¢ç‹®å­å“å¾—è¾¨ä¸é’æ–¹å‘ï¼Œåè€Œå’¬ä¸­äº†$Nï¼\n" NOR, 
 			//backfire initial message
-		HIC "½á¹û$n±»Ò§ÁË¸öÕý×Å£¡\n" NOR
+		HIC "ç»“æžœ$nè¢«å’¬äº†ä¸ªæ­£ç€ï¼\n" NOR
 			//backfire hit message. note here $N and $n!!!
 	);
 

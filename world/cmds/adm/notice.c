@@ -11,11 +11,11 @@ int main(object me, string msg)
         string arg,file="/log/notice";
         if( !msg || msg=="" ){
         if (file_size(file)<0) {
-        	write("ÏÖÔÚÃ»ÓĞÉè¶¨ÈÎºÎÁ¬ÏßÍ¨Öª\n");
+        	write("ç°åœ¨æ²¡æœ‰è®¾å®šä»»ä½•è¿çº¿é€šçŸ¥\n");
         	write("--------------------------------------------\n\n");
         	return help(me);}
         arg=read_file(file);
-        write("ÄãÏÖÔÚËùÉè¶¨µÄÁ¬ÏßÍ¨ÖªÊÇ£º\n");
+        write("ä½ ç°åœ¨æ‰€è®¾å®šçš„è¿çº¿é€šçŸ¥æ˜¯ï¼š\n");
         write("--------------------------------------------\n\n");
         if (strlen(arg)>8190)
            me->start_more(arg);
@@ -26,7 +26,7 @@ int main(object me, string msg)
       if(msg=="-rm")
       {
           rm("/log/login/notice");
-          write("Í¨ÖªÒÑ±»Çå³ı!\n");
+          write("é€šçŸ¥å·²è¢«æ¸…é™¤!\n");
           return 1;
        }
         lines = explode(msg, "\n");
@@ -64,18 +64,18 @@ int main(object me, string msg)
         msg = replace_string(msg, "$HBCYN$", HBCYN);
         msg = replace_string(msg, "$HBWHT$", HBWHT);
         write_file(file, msg,1);
-        write("Á¬ÏßÍ¨Öª¼ÓÈëÍê±Ï¡£\n");
+        write("è¿çº¿é€šçŸ¥åŠ å…¥å®Œæ¯•ã€‚\n");
         return 1;
 }
 
 int help(object me)
 {
         write(@Help
-Ö¸Áî¸ñÊ½: notice <Í¨ÖªÄÚÈİ>
+æŒ‡ä»¤æ ¼å¼: notice <é€šçŸ¥å†…å®¹>
 
-¸ÄÖ¸ÁîÓÃÀ´Ìí¼ÓÍæ¼ÒÁ¬ÏßºóµÄÍ¨ÖªĞÅÏ¢£¬ÈçÎŞ±ØÒª¾¡Á¿ÉÙÓÃ
-notice -rm ÓÃÀ´Çå³ıĞÅÏ¢,ÑÕÉ«¿ØÖÆ·û$HIR$ $HIC$...¿ÉÒÔ
-ÓÃÀ´ĞŞ¸ÄÑÕÉ«¡£
+æ”¹æŒ‡ä»¤ç”¨æ¥æ·»åŠ ç©å®¶è¿çº¿åçš„é€šçŸ¥ä¿¡æ¯ï¼Œå¦‚æ— å¿…è¦å°½é‡å°‘ç”¨
+notice -rm ç”¨æ¥æ¸…é™¤ä¿¡æ¯,é¢œè‰²æ§åˆ¶ç¬¦$HIR$ $HIC$...å¯ä»¥
+ç”¨æ¥ä¿®æ”¹é¢œè‰²ã€‚
 Help
         );
         return 1;

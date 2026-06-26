@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑýÉñÖ®Õù £±¡££°
+//  å¦–ç¥žä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.3
 //  /d/qujing/yingjian/xiaolu1.c
 
@@ -7,11 +7,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "²Ý´Ô");
+  set ("short", "è‰ä¸›");
   set ("long", @LONG
 
-ÕâÀïµ½´¦¶¼ÊÇ²Ý£¬ÓÐµÄ²Ý(grass)±ÈÈË»¹Òª¸ß£¬ÈËÔÚÆä¼ä¸ù±¾
-¿´²»µ½ÍâÃæ¡£ÌýËµÕâÐ©²Ý´ÓÀïÃæ¾­³£»á³öÏÖÒ»Ð©Ò°ÊÞÊ²Ã´µÄ¡£
+è¿™é‡Œåˆ°å¤„éƒ½æ˜¯è‰ï¼Œæœ‰çš„è‰(grass)æ¯”äººè¿˜è¦é«˜ï¼Œäººåœ¨å…¶é—´æ ¹æœ¬
+çœ‹ä¸åˆ°å¤–é¢ã€‚å¬è¯´è¿™äº›è‰ä»Žé‡Œé¢ç»å¸¸ä¼šå‡ºçŽ°ä¸€äº›é‡Žå…½ä»€ä¹ˆçš„ã€‚
 LONG);
 
   set("exits", ([
@@ -29,17 +29,17 @@ int do_push(string arg)
 {
         object me=this_player();
         if( ! arg || arg !="grass" )
-                return notify_fail("ÄãÒªÍÆ¿ªÊ²Ã´?\n");
+                return notify_fail("ä½ è¦æŽ¨å¼€ä»€ä¹ˆ?\n");
         
         set("exits/down",__DIR__"cave");
         remove_call_out("close");
         call_out("close", 5, me);
-        tell_object(me,"ÄãÍÆ¿ªÒ»´ÔÔÓ²Ý£¬ÒâÍâ·¢ÏÖÁËÒ»¸öµØ·½¡£\n");
+        tell_object(me,"ä½ æŽ¨å¼€ä¸€ä¸›æ‚è‰ï¼Œæ„å¤–å‘çŽ°äº†ä¸€ä¸ªåœ°æ–¹ã€‚\n");
         return 1;
 }
 void close(object room)
 {
-        message("vision","·çÒ»´µ£¬ÓÖ°Ñ³ö¿Ú¶ÂÉÏÁË¡£\n", room);
+        message("vision","é£Žä¸€å¹ï¼ŒåˆæŠŠå‡ºå£å µä¸Šäº†ã€‚\n", room);
         room->delete("exits/down");
 }
 

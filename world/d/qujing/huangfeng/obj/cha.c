@@ -7,16 +7,16 @@ inherit FORK;
 
 void create()
 {
-  set_name("Èı¹É¸Ö²æ", ({ "sangu gangcha", "gangcha", "cha","fork" }) );
+  set_name("ä¸‰è‚¡é’¢å‰", ({ "sangu gangcha", "gangcha", "cha","fork" }) );
   set_weight(8000);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "±ú");
+    set("unit", "æŸ„");
     set("value", 1000);
     set("material", "steal");
-    set("long", "Ò»±ú·æÀûï­ÁÁµÄÈı¹É¸Ö²æ¡£\n");
-    set("wield_msg", "$NÉí×ÓÒ»¶¶£¬·ÉÊÖ³­ÆğÒ»±ú$n¡£\n");
+    set("long", "ä¸€æŸ„é”‹åˆ©é”ƒäº®çš„ä¸‰è‚¡é’¢å‰ã€‚\n");
+    set("wield_msg", "$Nèº«å­ä¸€æŠ–ï¼Œé£æ‰‹æŠ„èµ·ä¸€æŸ„$nã€‚\n");
   }
   init_fork(65);
   setup();

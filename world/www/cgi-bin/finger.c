@@ -25,10 +25,10 @@ string gateway(string arg)
         online = 0;
 
         if( sscanf(arg,"id=%s",arg) == 0)
-                return "²ÎÊı´íÎó£¬ÇëÖØĞÂÊäÈë£¡";
+                return "å‚æ•°é”™è¯¯ï¼Œè¯·é‡æ–°è¾“å…¥ï¼";
 
         if (arg=="ammy")
-                return str+="<div align=center><font color=red>Ã»ÓĞÕâ¸öÍæ¼Ò</font>&nbsp;&nbsp;["
+                return str+="<div align=center><font color=red>æ²¡æœ‰è¿™ä¸ªç©å®¶</font>&nbsp;&nbsp;["
                         +arg+"]<br><br><br>"+str_f;
 
         ob = new(LOGIN_OB);
@@ -37,7 +37,7 @@ string gateway(string arg)
         if( !ob->restore() ) 
         {
                 destruct(ob); 
-                return str+="<div align=center><font color=red>Ã»ÓĞÕâ¸öÍæ¼Ò</font>&nbsp;&nbsp;["
+                return str+="<div align=center><font color=red>æ²¡æœ‰è¿™ä¸ªç©å®¶</font>&nbsp;&nbsp;["
                         +arg+"]<br><br><br>"+str_f;
         }
         
@@ -50,14 +50,14 @@ string gateway(string arg)
                 body = LOGIN_D->make_body(ob);
                 if( !body->restore() ) {
                 destruct(body);
-                return str+="<div align=center><font color=red>Ã»ÓĞÕâ¸öÍæ¼Ò</font>&nbsp;&nbsp;["
+                return str+="<div align=center><font color=red>æ²¡æœ‰è¿™ä¸ªç©å®¶</font>&nbsp;&nbsp;["
                         +arg+"]<br><br><br>"+str_f;
                         }
                 public_flag = body->query("env/public")?1:0;
                 destruct(body);
         }     
                 
-        str +="<div align=center><br>¡ù&nbsp;"+MUD_NAME+"¡ùÍæ¼Ò²éÑ¯</div>";
+        str +="<div align=center><br>â€»&nbsp;"+MUD_NAME+"â€»ç©å®¶æŸ¥è¯¢</div>";
         str += "<table border=0 width='400' cellspacing=0 cellpadding=0 align=center>";
         str += "<tr><td bgcolor='black'> ";
         str +="<table border=0 width='100%' cellspacing=1 cellpadding=4>";        
@@ -68,11 +68,11 @@ string gateway(string arg)
                     && !body->query("env/invisibility") ) 
                     {
                     int idle=query_idle(body);
-                    msg = sprintf("%sÄ¿Ç°ÕıÔÚÁ¬Ïß",body->name(1));
+                    msg = sprintf("%sç›®å‰æ­£åœ¨è¿çº¿",body->name(1));
                     if(idle>59) 
-                        msg+=sprintf("£¬ÒÑ·¢´ô %d ÃëÖÓ", idle);
+                        msg+=sprintf("ï¼Œå·²å‘å‘† %d ç§’é’Ÿ", idle);
                     else 
-                        msg+="ÖĞ";
+                        msg+="ä¸­";
                     }   
         }    
         
@@ -86,24 +86,24 @@ string gateway(string arg)
         }
         
         str += sprintf(
-        "<tr bgcolor=whitesmoke><td>Ó¢ÎÄ´úºÅ£º</td><td>%s</td></tr>"
-        "<tr bgcolor=whitesmoke><td>ĞÕ¡¡¡¡Ãû£º</td><td>%s</td></tr>"
-        "<tr bgcolor=whitesmoke><td>È¨ÏŞµÈ¼¶£º</td><td>%s</td></tr>"
-        "<tr bgcolor=whitesmoke><td>µç×ÓĞÅÏä£º</td><td>%s</td></tr>"
-        "<tr bgcolor=whitesmoke><td>ÉÏ´ÎÁ¬Ïß£º</td><td>%s</td></tr>"
-        "<tr bgcolor=whitesmoke><td>×´¡¡¡¡Ì¬£º</td><td>%s</td></tr>"
-        "<tr bgcolor=whitesmoke><td>Á¬ÏßÇé¿ö£º</td><td>%s</td></tr>"    
-        "<tr bgcolor=whitesmoke><td colspan=2>¸öÈËËµÃ÷µµ£º<br>"
+        "<tr bgcolor=whitesmoke><td>è‹±æ–‡ä»£å·ï¼š</td><td>%s</td></tr>"
+        "<tr bgcolor=whitesmoke><td>å§“ã€€ã€€åï¼š</td><td>%s</td></tr>"
+        "<tr bgcolor=whitesmoke><td>æƒé™ç­‰çº§ï¼š</td><td>%s</td></tr>"
+        "<tr bgcolor=whitesmoke><td>ç”µå­ä¿¡ç®±ï¼š</td><td>%s</td></tr>"
+        "<tr bgcolor=whitesmoke><td>ä¸Šæ¬¡è¿çº¿ï¼š</td><td>%s</td></tr>"
+        "<tr bgcolor=whitesmoke><td>çŠ¶ã€€ã€€æ€ï¼š</td><td>%s</td></tr>"
+        "<tr bgcolor=whitesmoke><td>è¿çº¿æƒ…å†µï¼š</td><td>%s</td></tr>"    
+        "<tr bgcolor=whitesmoke><td colspan=2>ä¸ªäººè¯´æ˜æ¡£ï¼š<br>"
         "<div align=right><table border=0 width=350><tr><td nowrap>%s</td></tr></table></div></tr>"
         ,
         ob->query("id"),
         ob->query("name"),
         SECURITY_D->get_status(arg),
-        public_flag?"<a href='mailto:"+ob->query("email")+"'>"+ob->query("email")+"</a>":"²»¸æËßÄã",
+        public_flag?"<a href='mailto:"+ob->query("email")+"'>"+ob->query("email")+"</a>":"ä¸å‘Šè¯‰ä½ ",
         ctime(ob->query("last_on")),
-        (time() > ob->query("freeze_time"))?"Õı³£":"ĞİÃßÖĞ,ËÕĞÑ½«ÔÚ"+(ob->query("freeze_time")+3600-time())/3600+"Ğ¡Ê±ºó",
-        online?  msg : "·ñ",
-        (!ob->query("plan"))?"¡´ÔİÊ±Ã»ÓĞ>":plan
+        (time() > ob->query("freeze_time"))?"æ­£å¸¸":"ä¼‘çœ ä¸­,è‹é†’å°†åœ¨"+(ob->query("freeze_time")+3600-time())/3600+"å°æ—¶å",
+        online?  msg : "å¦",
+        (!ob->query("plan"))?"ã€ˆæš‚æ—¶æ²¡æœ‰>":plan
         );
 
     destruct(ob);

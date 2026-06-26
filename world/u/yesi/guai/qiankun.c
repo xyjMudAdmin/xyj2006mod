@@ -3,9 +3,9 @@ inherit NPC;
 
 void create()
 {
-       set_name("»¨±ª¹Ö", ({"yao guai","guaiwu"}));
-       set("long", "Ò»Ö»×÷¶ñ¶à¶ËµÄÑı¹Ö¡£\n");
-       set("gender", "ÄĞĞÔ");
+       set_name("èŠ±è±¹æ€ª", ({"yao guai","guaiwu"}));
+       set("long", "ä¸€åªä½œæ¶å¤šç«¯çš„å¦–æ€ªã€‚\n");
+       set("gender", "ç”·æ€§");
        set("age", 100);
        set("attitude", "friendly");
        set("per", 40);

@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-    set_name("Ñ¹Ëêºì°ü", ({ "hongbao" }) );
+    set_name("å‹å²çº¢åŒ…", ({ "hongbao" }) );
     set_weight(1);
     if( clonep() )
             set_default_object(__FILE__);
     else {
-            set("unit", "¸ö");
+            set("unit", "ä¸ª");
             set("material", "cloth");
-            set("long", "Ò»¸öĞ¡Ğ¡µÄºì°ü£¬¸øĞ¡º¢×öÑ¹ËêÇ®µÄ\n");
-            set("owner_name", "ÀÏº¦³æ");
+            set("long", "ä¸€ä¸ªå°å°çš„çº¢åŒ…ï¼Œç»™å°å­©åšå‹å²é’±çš„\n");
+            set("owner_name", "è€å®³è™«");
           set("owner_id", "xifuhui boss");
           }
     setup();

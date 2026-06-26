@@ -1,4 +1,4 @@
-//dunnonameÃû¿ÉÃû ·Ç³£Ãû 
+//dunnonameåå¯å éžå¸¸å 
 //created by mind 2001/2
 // /daemon/class/sanxian/spysword/dunnoname.c
 
@@ -16,32 +16,32 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸Ãû¿ÉÃû ·Ç³£Ãû¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œåå¯å éžå¸¸åã€ï¼Ÿ\n");
 
         if(!me->is_fighting())
-                return notify_fail("¡¸Ãû¿ÉÃû ·Ç³£Ãû¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œåå¯å éžå¸¸åã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
         
-        if(me->query("family/family_name")!="Èý½çÉ¢ÏÉ")
-                return notify_fail("Äã´ÓÄÄÀïÍµÀ´µÄ¾øÕÐ¡¸Ãû¿ÉÃû ·Ç³£Ãû¡¹£¿\n");
+        if(me->query("family/family_name")!="ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ ä»Žå“ªé‡Œå·æ¥çš„ç»æ‹›ã€Œåå¯å éžå¸¸åã€ï¼Ÿ\n");
         
         if( (int)me->query("bellicosity") > 300 )
-        return notify_fail("ÄãµÄÉ±ÆøÌ«ÖØ£¬²»·ûºÏ´Ì¿Í½£·¨ÒªÒå¡£\n");      
+        return notify_fail("ä½ çš„æ€æ°”å¤ªé‡ï¼Œä¸ç¬¦åˆåˆºå®¢å‰‘æ³•è¦ä¹‰ã€‚\n");      
                 
         if((int)me->query("max_force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 300 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
         if((int)me->query("sen") < 300 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
         if((int)me->query_skill("binfen-steps", 1) < 100)
-                return notify_fail("ÄãµÄçÍ·×²½·¨ÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„ç¼¤çº·æ­¥æ³•ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
         if((int)me->query_skill("spysword", 1) < 100)
-                return notify_fail("ÄãµÄ´Ì¿Í½£·¨ÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„åˆºå®¢å‰‘æ³•ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
         if (me->query("betrayer") || me->query("betray/count"))
-           return notify_fail("ÈýÐÄ¶þÒâÕßºÜÄÑÁìÎòÉ¢ÏÉµÄ¾«ËèËùÔÚ¡£\n");
+           return notify_fail("ä¸‰å¿ƒäºŒæ„è€…å¾ˆéš¾é¢†æ‚Ÿæ•£ä»™çš„ç²¾é«“æ‰€åœ¨ã€‚\n");
         
-        message_vision(HIC"$NÃîÎò´Ì¿Í½£·¨µÄÒªÖ¼¡¸Ãû¿ÉÃû ·Ç³£Ãû¡¹£¬Á¬Ðø¼¸½££¬»ëÎÞÕÐÊ½ºÛ¼£¿ÉÑ­Ïò$n´ÌÈ¥£¡\n"NOR,me,target);
+        message_vision(HIC"$Nå¦™æ‚Ÿåˆºå®¢å‰‘æ³•çš„è¦æ—¨ã€Œåå¯å éžå¸¸åã€ï¼Œè¿žç»­å‡ å‰‘ï¼Œæµ‘æ— æ‹›å¼ç—•è¿¹å¯å¾ªå‘$nåˆºåŽ»ï¼\n"NOR,me,target);
         me->set("dunnoname", 8);
         COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
         
@@ -62,11 +62,11 @@ int perform(object me, object target)
         
         me->delete("dunnoname");
         me->start_busy(1+random(2));
-        message_vision(HIC"$Nº¨³©ÁÜÀìµØÊ¹ÁËÕâÕÐ£¬½£ÒâÊæÕ¹.\n"NOR,me,target);
+        message_vision(HIC"$Né…£ç•…æ·‹æ¼“åœ°ä½¿äº†è¿™æ‹›ï¼Œå‰‘æ„èˆ’å±•.\n"NOR,me,target);
         if (target->query("eff_kee")<0 || !living(target))  
         {
-str=target->name()+"±»"+me->name()+"ÓÃ´Ì¿Í½£·¨µÄ¾øÕÐ"+NOR+HIC"¡¸Ãû¿ÉÃû ·Ç³£Ãû¡¹"+NOR+HIM"É±ËÀÁË¡£ÌýËµ"+target->name()+HIM"µ½ËÀ¶¼²»ÖªµÀËÀÔÚÊ²Ã´ÕÐÊ½Ö®ÏÂ£¡";
-        message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+str=target->name()+"è¢«"+me->name()+"ç”¨åˆºå®¢å‰‘æ³•çš„ç»æ‹›"+NOR+HIC"ã€Œåå¯å éžå¸¸åã€"+NOR+HIM"æ€æ­»äº†ã€‚å¬è¯´"+target->name()+HIM"åˆ°æ­»éƒ½ä¸çŸ¥é“æ­»åœ¨ä»€ä¹ˆæ‹›å¼ä¹‹ä¸‹ï¼";
+        message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
         }
         
         me->add("kee", -100);

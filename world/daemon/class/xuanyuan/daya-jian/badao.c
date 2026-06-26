@@ -1,9 +1,9 @@
-//�ε���
+//拔刀术
 //lestat for daya-jian
-//ȡ���ձ�����ά���ڼ䴫˵�е�ɱ������彣�ĵľ�ѧ
-//��彣�ĵĽ������ڷ���������,ά���ڼ�ųưε���
-//�����佣������,���аε�������,Ҳ�ǴºŰε��������
-//����Ϊ�ձ�������һ����
+//取自日本明治维新期间传说中的杀人者雨村剑心的绝学
+//雨村剑心的剑法属于飞天御剑流,维新期间号称拔刀齐
+//由于其剑法神速,另有拔刀术著称,也是绰号拔刀齐的由来
+//被誉为日本剑术的一个神话
 
 #include <ansi.h>
 
@@ -17,16 +17,16 @@ int perform(object me, object target)
 	if( !target
 	||	!target->is_character()
 	||	!me->is_fighting(target) )
-		return notify_fail("�ε���ֻ�ܶ�ս���еĶ���ʹ�á�\n");
+		return notify_fail("拔刀术只能对战斗中的对手使用。\n");
 	if(!weapon->query("badao"))
-            return notify_fail("û�����е���ô�ðε���? \n");
+            return notify_fail("没有逆刃刀怎么用拔刀术? \n");
         if((int) me->query_skill("daya-jian",1) <= 299)
-		return notify_fail("�㻹����ε�����\n");
+		return notify_fail("你还不会拔刀术。\n");
         if( (int)me->query("combat_exp") < (int)target->query("combat_exp")/2  )
-                return notify_fail("�Է�����ǿ̫���ˣ����Ǳ������ɣ�\n");
+                return notify_fail("对方比你强太多了，还是别送死吧！\n");
         if(me->query_temp("start_qijian")) 
-                return notify_fail("���Ѿ�����������ָ�����ν����ˣ�\n");
-	message_vision(RED"$N�ս�����Ŀ��ת���ض���$n��׼����������һ����\n"NOR,me,target);
+                return notify_fail("你已经在运用气剑指的无形剑气了！\n");
+	message_vision(RED"$N收剑入鞘目不转睛地盯着$n，准备发出致命一击。\n"NOR,me,target);
         me->start_call_out( (: call_other, __FILE__, "kill_him", me, target :), random(5)+5);
 	me->start_busy(5);
 //        target->start_busy(7);
@@ -47,16 +47,16 @@ void kill_him(object me, object target)
 	if(me->is_fighting() && target->is_fighting() &&
 	environment(me) == environment(target))
 	{
-//msg = HIB "$N�ν����ʣ�һ������"NOR+HIC"����"NOR+HIB"������$n"NOR+HIB"ֻ��������һ�����ѱ�����������ն������" ;
-msg = HIB "$N�ν����ʣ�һ������"NOR+HIC"����"NOR+HIB"������$n"NOR+HIB"ֻ��������һ��������" ;
-msg +=  "\nһ��Ѫ����ӿ��������$N��ָ���������վ�ţ�һ�ε���Ѫ���������е��ϵ��£���\n" NOR;
+//msg = HIB "$N拔剑出鞘，一道弧形"NOR+HIC"剑光"NOR+HIB"划过，$n"NOR+HIB"只觉得腰部一凉，已被剑光齐腰而斩！！！" ;
+msg = HIB "$N拔剑出鞘，一道弧形"NOR+HIC"剑光"NOR+HIB"划过，$n"NOR+HIB"只觉得腰部一凉！！！" ;
+msg +=  "\n一股血箭喷涌而出．．$N剑指向天冷冷的站着，一滴滴鲜血从手中逆刃刀上滴下．．\n" NOR;
 
 	message_vision(msg, me, target);
 if (!userp(target))
-      str=target->query("name")+"��"+me->query("name")+"�ô�˵�е�ɱ�˽���:"HIC"�ε���"NOR+HIM"ն�ˣ�ʬ���������ϣ�";
+      str=target->query("name")+"被"+me->query("name")+"用传说中的杀人剑法:"HIC"拔刀术"NOR+HIM"斩了，尸体齐腰而断！";
 if (userp(target))
-         str=target->query("name")+"��"+me->query("name")+"�ô�˵�е�ɱ�˽���:"HIC"�ε���"NOR+HIM"���ˣ�";
-	message("channel:rumor",HIM"����Ѩ���硿ĳ�ˣ�"+str+"\n"NOR,users());
+         str=target->query("name")+"被"+me->query("name")+"用传说中的杀人剑法:"HIC"拔刀术"NOR+HIM"击伤！";
+	message("channel:rumor",HIM"【空穴来风】某人："+str+"\n"NOR,users());
 //        target->die();
 if (userp(target))
 {

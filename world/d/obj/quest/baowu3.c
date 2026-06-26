@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("»ğÁúïÚ", ({"huolong biao"}));
+        set_name("ç«é¾™é•–", ({"huolong biao"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ö»¼û³¤ÓĞÆß´çÎå·Ö£¬·Å³ö»ª¹â£¬»ğÑæ¶áÄ¿£¬ÃûÔ»£º¡°ĞÄ¶¤¡£¡±\n");
-                set("unit", "¼ş");
+                set("long", "åªè§é•¿æœ‰ä¸ƒå¯¸äº”åˆ†ï¼Œæ”¾å‡ºåå…‰ï¼Œç«ç„°å¤ºç›®ï¼Œåæ›°ï¼šâ€œå¿ƒé’‰ã€‚â€\n");
+                set("unit", "ä»¶");
                 set("lingtaibao","fake");
-               set("owner_name","ÔÆÑôÕæÈË");
+               set("owner_name","äº‘é˜³çœŸäºº");
                      set("owner_id","master yunyang");
         }
 }

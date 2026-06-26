@@ -3,12 +3,12 @@
 inherit ROOM;
 void create()
 {
-set("short",HIR"°şÆ¤µØÓü"NOR);
+set("short",HIR"å‰¥çš®åœ°ç‹±"NOR);
 set("long",@LONG
-ËÄÖÜÒ»Æ¬ÆáºÚ,¶ú±ß²»Ê±ÓĞÒõ·ç¹Î¹ı.ÒşÒşÔ¼Ô¼µÄ¹íÓ°µ½´¦¶¼ÊÇ.
-µØÉÏÉ¢ÂäºÜ¶àĞÌ¾ß,Õâ¾¹È»¾ÍÊÇ´«ËµÖĞµÄ°şÆ¤µØÓü!
-Èç¹ûÄãÈÏÎª¶Ç×Ó¶öÁË£¬¿ÉÒÔÓÃ¡°jinshi¡±ÈÃÓü×ä¸øÄãÊ³Îï¡£
-Èç¹ûÄãÈÏÎªÄãµÄĞÌÆÚÂúÁË£¬¿ÉÒÔÓÃ¡°out¡±À´Àë¿ªÕâÀï¡£
+å››å‘¨ä¸€ç‰‡æ¼†é»‘,è€³è¾¹ä¸æ—¶æœ‰é˜´é£åˆ®è¿‡.éšéšçº¦çº¦çš„é¬¼å½±åˆ°å¤„éƒ½æ˜¯.
+åœ°ä¸Šæ•£è½å¾ˆå¤šåˆ‘å…·,è¿™ç«Ÿç„¶å°±æ˜¯ä¼ è¯´ä¸­çš„å‰¥çš®åœ°ç‹±!
+å¦‚æœä½ è®¤ä¸ºè‚šå­é¥¿äº†ï¼Œå¯ä»¥ç”¨â€œjinshiâ€è®©ç‹±å’ç»™ä½ é£Ÿç‰©ã€‚
+å¦‚æœä½ è®¤ä¸ºä½ çš„åˆ‘æœŸæ»¡äº†ï¼Œå¯ä»¥ç”¨â€œoutâ€æ¥ç¦»å¼€è¿™é‡Œã€‚
 
 LONG
 );
@@ -43,15 +43,15 @@ int do_out()
 object me=this_player();
 //call_other("/daemon/condition/maren.c", "???");
 if(me->query("mud_age")-me->query("tongji/mudage")>3600) 
-      { message_vision("$NĞÌÂúÊÍ·Å£¡$N±»×ªÒÆµ½¿ÍÕ»¡£\n"NOR,me);
+      { message_vision("$Nåˆ‘æ»¡é‡Šæ”¾ï¼$Nè¢«è½¬ç§»åˆ°å®¢æ ˆã€‚\n"NOR,me);
                 me->move("/d/city/kezhan");
                 me->delete("tongji/pktime");
 if(me->query("combat_exp")>50000) me->add("combat_exp",-50000);
                 me->set("startroom","/d/city/kezhan");
-  tell_object(me,"×÷ÎªPKµÄ³Í·££¬Äã±»·£µô50000ÎäÑ§¡£\n");
+  tell_object(me,"ä½œä¸ºPKçš„æƒ©ç½šï¼Œä½ è¢«ç½šæ‰50000æ­¦å­¦ã€‚\n");
                 me->save();
               }
-     else message_vision("$NÊÔÍ¼Àë¿ªÕâÀï£¬¿ÉÏ§ĞÌÆÚÃ»Âú¡£\n"NOR,me);
+     else message_vision("$Nè¯•å›¾ç¦»å¼€è¿™é‡Œï¼Œå¯æƒœåˆ‘æœŸæ²¡æ»¡ã€‚\n"NOR,me);
  return 1;
 }
 int do_jinshi()
@@ -59,13 +59,13 @@ int do_jinshi()
 object me=this_player();
   if((int)me->query("food")<100||(int)me->query("water")<100) 
       { 
-      message_vision("Óü×ä¿´×Å$N¼¢³¦ê¤ê¤µÄÑù×Ó£¬ÍµÍµÈû¸ø$NÒ»¸ö°ü×ÓºÍÒ»Æ¿Ë®¡£\n"NOR,me);
-message_vision("$N¸Ğ¼¤µØËÍ¸øÓü×äÒ»Ç§ÎäÑ§×÷Îª±¨³ê¡£\n"NOR,me);
+      message_vision("ç‹±å’çœ‹ç€$Né¥¥è‚ è¾˜è¾˜çš„æ ·å­ï¼Œå·å·å¡ç»™$Nä¸€ä¸ªåŒ…å­å’Œä¸€ç“¶æ°´ã€‚\n"NOR,me);
+message_vision("$Næ„Ÿæ¿€åœ°é€ç»™ç‹±å’ä¸€åƒæ­¦å­¦ä½œä¸ºæŠ¥é…¬ã€‚\n"NOR,me);
        me->set("food",1000);
        me->set("water",1000);
 if(me->query("combat_exp")>1000) me->add("combat_exp",-1000);
       me->save();
       }
-     else message_vision("$NÏòÓü×äÒª¶«Î÷³Ô£¬¿ÉÏ§Óü×ä²»¸ø¡£\n"NOR,me);
+     else message_vision("$Nå‘ç‹±å’è¦ä¸œè¥¿åƒï¼Œå¯æƒœç‹±å’ä¸ç»™ã€‚\n"NOR,me);
  return 1;
 }

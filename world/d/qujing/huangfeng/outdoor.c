@@ -4,12 +4,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "×¯ÔºÃÅÇ°");
+  set ("short", "åº„é™¢é—¨å‰");
   set ("long", @LONG
 
-×ÏÖ¦ôèôè£¬°×Ê¯²Ô²Ô¡£×ÏÖ¦ôèôè¶àÇà²Ý£¬°×Ê¯²Ô²Ô°ëÂÌÌ¨¡£ÊýµãÐ¡
-Ó«¹â×Æ×Æ£¬Ò»ÁÖÒ°Ê÷Ã×ÅÅÅÅ¡£ÏãÀ¼ð¥Óô£¬ÄÛÖñÐÂÔÔ¡£ÇåÈªÁ÷Çú½§£¬
-¹Å°ØÒÀÉîÑÂ¡£µØÆ§¸üÎÞÓÎ¿Íµ½£¬ÃÅÇ°Î¨ÓÐÒ°»¨¿ª¡£
+ç´«æžç¿³ç¿³ï¼Œç™½çŸ³è‹è‹ã€‚ç´«æžç¿³ç¿³å¤šé’è‰ï¼Œç™½çŸ³è‹è‹åŠç»¿å°ã€‚æ•°ç‚¹å°
+è§å…‰ç¼ç¼ï¼Œä¸€æž—é‡Žæ ‘ç±³æŽ’æŽ’ã€‚é¦™å…°é¦¥éƒï¼Œå«©ç«¹æ–°æ ½ã€‚æ¸…æ³‰æµæ›²æ¶§ï¼Œ
+å¤æŸä¾æ·±å´–ã€‚åœ°åƒ»æ›´æ— æ¸¸å®¢åˆ°ï¼Œé—¨å‰å”¯æœ‰é‡ŽèŠ±å¼€ã€‚
 
 LONG);
 
@@ -31,8 +31,8 @@ int do_knock(string arg)
 
         me=this_player();
 
-        if( !arg || (arg != "men" && arg != "door" && arg != "ÃÅ" ) )
-                return notify_fail("ÄãÒªÇÃÊ²Ã´£¿\n");       
+        if( !arg || (arg != "men" && arg != "door" && arg != "é—¨" ) )
+                return notify_fail("ä½ è¦æ•²ä»€ä¹ˆï¼Ÿ\n");       
         call_out("open_up", 1);
         return 1; 
 }
@@ -46,8 +46,8 @@ void open_up()
 
                 set("exits/enter", __DIR__"indoor");
 		room->set("exits/out", __DIR__"outdoor");
-		message("vision", "×¯ÔºµÄÃÅ±»ÈË´ò¿ªÁË¡£\n", room);
-		message("vision", "×¯ÔºµÄÃÅ±»ÈË´ò¿ªÁË¡£\n", this_object());
+		message("vision", "åº„é™¢çš„é—¨è¢«äººæ‰“å¼€äº†ã€‚\n", room);
+		message("vision", "åº„é™¢çš„é—¨è¢«äººæ‰“å¼€äº†ã€‚\n", this_object());
 
         call_out("close_up", 100);
 }
@@ -57,12 +57,12 @@ void close_up()
         object room;
 
         if( !query("exits/enter") ) return;
-	message("vision", "×¯ÔºµÄÃÅ×Ô¼º¹ØÉÏÁË¡£\n", this_object());
+	message("vision", "åº„é™¢çš„é—¨è‡ªå·±å…³ä¸Šäº†ã€‚\n", this_object());
 
 
         if( room = find_object(__DIR__"indoor") ) 
         {
-		message("vision", "×¯ÔºµÄÃÅ×Ô¼º¹ØÉÏÁË¡£\n", room);
+		message("vision", "åº„é™¢çš„é—¨è‡ªå·±å…³ä¸Šäº†ã€‚\n", room);
                 room->delete("exits/out");
         }
 

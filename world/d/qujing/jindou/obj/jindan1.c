@@ -8,19 +8,19 @@ void self_dest()
 {
     object env=environment(this_object());
     if(env)
-        tell_object(env, name()+"ÂıÂıµÄÁÑ¿ª£¬Ëæ·ç»¯È¥ÁË¡£\n");
+        tell_object(env, name()+"æ…¢æ…¢çš„è£‚å¼€ï¼Œéšé£åŒ–å»äº†ã€‚\n");
     destruct(this_object());
 }
 
 void create()
 {
-  set_name("¡ñ½ğµ¤É°¡ñ", ({"jindan sha", "sha"}));
+  set_name("â—é‡‘ä¸¹ç ‚â—", ({"jindan sha", "sha"}));
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»Ğ©ÉÁÉÁ·¢¹âµÄ½ğµ¤É°¡£\n");
-    set("unit", "Ğ©");
-    set("base_unit", "¿Å");
+    set("long", "ä¸€äº›é—ªé—ªå‘å…‰çš„é‡‘ä¸¹ç ‚ã€‚\n");
+    set("unit", "äº›");
+    set("base_unit", "é¢—");
     set("base_weight", 40);
     set("base_value", 1);
   }

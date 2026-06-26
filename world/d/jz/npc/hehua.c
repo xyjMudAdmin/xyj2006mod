@@ -4,11 +4,11 @@ inherit F_VENDOR_SALE;
 void create()
 {
         reload("hehua");
-        set_name("ºÉ»¨", ({"he hua", "hua"}));
-        set("title", "Âô»¨µÄ");
-        set("gender", "Å®ĞÔ");
+        set_name("è·èŠ±", ({"he hua", "hua"}));
+        set("title", "å–èŠ±çš„");
+        set("gender", "å¥³æ€§");
         set("age", 19);
-        set("long", "Ò»¸öºÜÆ¯ÁÁµÄĞ¡¹ÃÄï£¬ÕæºÍËıµÄÃû×ÖÏàÅä¡£\n");
+        set("long", "ä¸€ä¸ªå¾ˆæ¼‚äº®çš„å°å§‘å¨˜ï¼ŒçœŸå’Œå¥¹çš„åå­—ç›¸é…ã€‚\n");
         set("per",30);
         set("combat_exp", 20000);
 	set("daoxing",20000);		
@@ -38,7 +38,7 @@ void greeting(object ob)
     if( !ob || !visible(ob) || environment(ob) != environment() ) return;
         switch( random(1) ) {
                 case 0:
-                      say( name()+"Ğ¦µÀ£ºÂò¶ä»¨¸øÄãµÄÇéÈË°É£¡\n");
+                      say( name()+"ç¬‘é“ï¼šä¹°æœµèŠ±ç»™ä½ çš„æƒ…äººå§ï¼\n");
                         break;
         }
 }

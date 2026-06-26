@@ -1,22 +1,22 @@
 
-//ÄæÈĞµ¶
-//lestat for °Îµ¶Êõ
+//é€†åˆƒåˆ€
+//lestat for æ‹”åˆ€æœ¯
 #include <weapon.h>
 inherit SWORD;
 void create()
 {
-        set_name("ÄæÈĞµ¶", ({"niren dao", "sword", "dao",
+        set_name("é€†åˆƒåˆ€", ({"niren dao", "sword", "dao",
 "nirendao"}));
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long","Õâ¿´ÉÏÈ¥ÏñÊÇÒ»°Ñµ¶£¬Ææ¹ÖµÄÊÇµ¶ÈĞ¾¹È»ÊÇ·´µÄ¡£\n");
-                set("unit", "°Ñ");
+                set("long","è¿™çœ‹ä¸Šå»åƒæ˜¯ä¸€æŠŠåˆ€ï¼Œå¥‡æ€ªçš„æ˜¯åˆ€åˆƒç«Ÿç„¶æ˜¯åçš„ã€‚\n");
+                set("unit", "æŠŠ");
 		set("wield_msg",
-"$n¡¸à§¡¹µØ´Ó½£ÇÊÖĞµ¯³ö£¬ÂäÈë$NµÄÊÖÖĞ¡£\n");
+"$nã€Œå”°ã€åœ°ä»å‰‘é˜ä¸­å¼¹å‡ºï¼Œè½å…¥$Nçš„æ‰‹ä¸­ã€‚\n");
 		set("unwield_msg",
-"$N½«ÊÖÖĞµÄ$n²åÈëÑü¼ä£¬Á³É«¸ü¼ÓÒõ³ÁÁË£¡\n");
+"$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°é—´ï¼Œè„¸è‰²æ›´åŠ é˜´æ²‰äº†ï¼\n");
                 set("value", 0);
            set("badao", 1);
 		set("weapon_prop/courage", 10);

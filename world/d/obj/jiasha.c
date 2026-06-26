@@ -8,12 +8,12 @@ inherit CLOTH;
 void create()
 {
     seteuid(0);
-    set_name(HIY"·ð·¨ôÂôÄ" NOR,({"jia sha", "jiasha"}));
+    set_name(HIY"ä½›æ³•è¢ˆè£Ÿ" NOR,({"jia sha", "jiasha"}));
     set_weight(10000);
     if(clonep())
         set_default_object(__FILE__);
     else {
-        set("unit","¼þ");
+        set("unit","ä»¶");
         set("value", 1);
         set("no_get", 1);
         set("no_give", 1);
@@ -22,7 +22,7 @@ void create()
         set("no_put", 1);
         set("material","cloth");
 set("armor_prop/armor", 10);
-        set("long","Ò»¼þÈçÀ´Ç×´ÍµÄôÂôÄ¡£\n");
+        set("long","ä¸€ä»¶å¦‚æ¥äº²èµçš„è¢ˆè£Ÿã€‚\n");
         }
         setup();
 }
@@ -66,7 +66,7 @@ string ob_hit_msg(object me, object victim,int damage_bonus)
     string msg;
     int succ=random(3);
     if( succ ) {
-    msg=fabao->name()+NOR+WHT+"·¢³öÍòµÀ·ð¹â»¤×¡$nÈ«Éí...\n"NOR;
+    msg=fabao->name()+NOR+WHT+"å‘å‡ºä¸‡é“ä½›å…‰æŠ¤ä½$nå…¨èº«...\n"NOR;
     me->set_temp("jiasha_baohu",1);
  return COLOR_D->random_jjww()+msg;
         }

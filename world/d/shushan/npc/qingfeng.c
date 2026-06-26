@@ -1,13 +1,13 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit NPC;
 
 void create()
 {
-        set_name("Çå·ç", ({ "qing feng", "feng" }));
+        set_name("æ¸…é£Ž", ({ "qing feng", "feng" }));
         set("long", 
-"Çå·çÊÇÊñÉ½ÅÉÄêÇáÒ»´úµÄ´óµÜ×Ó¡£\n");
-        set("gender", "ÄÐÐÔ");
+"æ¸…é£Žæ˜¯èœ€å±±æ´¾å¹´è½»ä¸€ä»£çš„å¤§å¼Ÿå­ã€‚\n");
+        set("gender", "ç”·æ€§");
         set("age", 29);
         set("attitude", "peaceful");
         set("str", 23);
@@ -46,7 +46,7 @@ void create()
         map_skill("unarmed", "hunyuan-zhang");
         map_skill("spells", "taoism");
 
-        create_family("ÊñÉ½ÅÉ", 6, "µÜ×Ó");
+        create_family("èœ€å±±æ´¾", 6, "å¼Ÿå­");
         set("chat_chance_combat", 50);
         set("chat_msg_combat", ({
                 (: cast_spell, "jianshen" :),
@@ -62,19 +62,19 @@ void create()
 
 void attempt_apprentice(object ob)
 {
-        if (ob->query("family/family_name") == "ÊñÉ½ÅÉ" && ob->query("family/generation") < 7){
-                command("say " + RANK_D->query_respect(ob) + "²»Òª¿ªÍæÐ¦¡£");
+        if (ob->query("family/family_name") == "èœ€å±±æ´¾" && ob->query("family/generation") < 7){
+                command("say " + RANK_D->query_respect(ob) + "ä¸è¦å¼€çŽ©ç¬‘ã€‚");
                 return; 
         }
         if ((int)ob->query_cor() < 20) {
-                command("say ×ö½£¿ÍÐèÒªÏàµ±µÄµ¨Á¿£¬ÒÀÎÒ¿´" + RANK_D->query_respect(ob) + "µÄ×ÊÖÊËÆºõ²»ºÏ£¿");
+                command("say åšå‰‘å®¢éœ€è¦ç›¸å½“çš„èƒ†é‡ï¼Œä¾æˆ‘çœ‹" + RANK_D->query_respect(ob) + "çš„èµ„è´¨ä¼¼ä¹Žä¸åˆï¼Ÿ");
                 return;
         }
-        if ((string)ob->query("race") == "ÒìÐÍ" || (string)ob->query("race") == "Ñý¾«") {
-                command("say ¸óÏÂ¿ªÊ²Ã´ÍæÐ¦£¡ÎÒÔõÃ´ÄÜ¹»ÊÕÑýÄ§Ö®Í½ÎªÍ½ÄØ£¿");
+        if ((string)ob->query("race") == "å¼‚åž‹" || (string)ob->query("race") == "å¦–ç²¾") {
+                command("say é˜ä¸‹å¼€ä»€ä¹ˆçŽ©ç¬‘ï¼æˆ‘æ€Žä¹ˆèƒ½å¤Ÿæ”¶å¦–é­”ä¹‹å¾’ä¸ºå¾’å‘¢ï¼Ÿ");
                 return;
         }
-        command("say ºÃ°É£¬ÎÒ¾ÍÊÕÏÂÄãÁË¡£");
+        command("say å¥½å§ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚");
         command("recruit " + ob->query("id"));
         if((string)ob->query("class") != "swordsman")
                 ob->set("class", "swordsman");

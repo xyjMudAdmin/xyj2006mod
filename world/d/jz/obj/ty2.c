@@ -4,13 +4,13 @@ inherit F_FOOD;
 #include <ansi.h>
 void create()
 {
-  set_name(HIG"ÂÌ²èÌÀÔ²"NOR, ({"ty", "tangyuan"}));
+  set_name(HIG"ç»¿èŒ¶æ±¤åœ†"NOR, ({"ty", "tangyuan"}));
   set_weight(100);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»·İÊ®·ÖÓÕÈËµÄÌÀÔ²,Äã²»½û¿ÚË®Á÷ÁËºÃ³¤.\n");
-    set("unit", "Íë");
+    set("long", "ä¸€ä»½ååˆ†è¯±äººçš„æ±¤åœ†,ä½ ä¸ç¦å£æ°´æµäº†å¥½é•¿.\n");
+    set("unit", "ç¢—");
     set("value", 250);
     set("food_remaining", 5);
     set("food_supply", 35);

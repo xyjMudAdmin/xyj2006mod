@@ -12,29 +12,29 @@ object copy_yao(object ob);
 
 void create()
 {
-	set_name("Ë³·ç¶ú", ({"shunfeng er", "er", "longear",
+	set_name("é¡ºé£è€³", ({"shunfeng er", "er", "longear",
 "youchai","chai" }) );
-	set("title", "ÓÊ²î");
-	set("gender", "ÄĞĞÔ" );
+	set("title", "é‚®å·®");
+	set("gender", "ç”·æ€§" );
 	set("age", 30);
 	set("long",
-		"Ç°Óñ»Ê´óµÛÇ×ĞÅ¡£ÒòÎªÍµÌıÓñ»Ê´óµÛ¸úæÏ¶ğµ÷Çé¶ø±»·£ÎªÓÊ²î¡£\n");
+		"å‰ç‰çš‡å¤§å¸äº²ä¿¡ã€‚å› ä¸ºå·å¬ç‰çš‡å¤§å¸è·Ÿå«¦å¨¥è°ƒæƒ…è€Œè¢«ç½šä¸ºé‚®å·®ã€‚\n");
 	set("combat_exp", 8000);
   set("daoxing", 100000);
 
 	set("attitude", "friendly");
 	set("inquiry", ([
-                        "name":"Á¬ÎÒÄã¶¼²»ÈÏÊ¶£¿´óÃû¶¦¶¦µÄË³·ç¶ú¾ÍÊÇÎÒ¡£", 
-		"here" : "¹íÖªµÀÕâÊÇÊ²Ã´µØ·½£¡ÎÒÖ»¸ºÔğÊÕĞÅ·¢ĞÅ¡£",
-                        "æÏ¶ğ" : "°¦...¿ÉÏ§Ö»ÎÅÆäÉùÎ´¼ûÆäÈË¡£",
-                        "Óñ»Ê´óµÛ" : "Äã±ğÌáËû£¡Ò»ÌáÎÒ¾ÍÓĞÆø...Ö»ĞíÖİ¹Ù·Å»ğ£¬²»Ğí°ÙĞÕµãµÆ¡£",
-		"ÎäÑ§Êé¼®"    : (: begin_go :),
+                        "name":"è¿æˆ‘ä½ éƒ½ä¸è®¤è¯†ï¼Ÿå¤§åé¼é¼çš„é¡ºé£è€³å°±æ˜¯æˆ‘ã€‚", 
+		"here" : "é¬¼çŸ¥é“è¿™æ˜¯ä»€ä¹ˆåœ°æ–¹ï¼æˆ‘åªè´Ÿè´£æ”¶ä¿¡å‘ä¿¡ã€‚",
+                        "å«¦å¨¥" : "å”‰...å¯æƒœåªé—»å…¶å£°æœªè§å…¶äººã€‚",
+                        "ç‰çš‡å¤§å¸" : "ä½ åˆ«æä»–ï¼ä¸€ææˆ‘å°±æœ‰æ°”...åªè®¸å·å®˜æ”¾ç«ï¼Œä¸è®¸ç™¾å§“ç‚¹ç¯ã€‚",
+		"æ­¦å­¦ä¹¦ç±"    : (: begin_go :),
 	    "book"   : (: begin_go :),
-	    "·¢ĞÅ" : (: send_mail :),
-		"ÊÕĞÅ" : (: receive_mail :),
-		"ĞÅ¼ş" : (: receive_mail :),
-		"ĞÅ" : (: receive_mail :),
-		"mail" : "Äú½²µÄÊÇÍâ¹ú»°°É£¿ÎÒÌı²»¶®Ò®~~~~~~~~",
+	    "å‘ä¿¡" : (: send_mail :),
+		"æ”¶ä¿¡" : (: receive_mail :),
+		"ä¿¡ä»¶" : (: receive_mail :),
+		"ä¿¡" : (: receive_mail :),
+		"mail" : "æ‚¨è®²çš„æ˜¯å¤–å›½è¯å§ï¼Ÿæˆ‘å¬ä¸æ‡‚è€¶~~~~~~~~",
 	]) );
 	set_skill("literate", 70);
 	set_skill("dodge", 50);
@@ -56,14 +56,14 @@ string send_mail()
 	object mbox;
 
 	if( this_player()->query_temp("mbox_ob") )
-		return "ÄãµÄĞÅÏä»¹ÔÚ°É£¿ÓÃĞÅÏä¾Í¿ÉÒÔ¼ÄĞÅÁË¡£\n";
+		return "ä½ çš„ä¿¡ç®±è¿˜åœ¨å§ï¼Ÿç”¨ä¿¡ç®±å°±å¯ä»¥å¯„ä¿¡äº†ã€‚\n";
 	if( !environment()
 	||	base_name(environment()) != query("startroom") )
-		return "µÈÒ»ÏÂµ½´óÊ¯Í·À´ÕÒÎÒ°É¡£\n";
+		return "ç­‰ä¸€ä¸‹åˆ°å¤§çŸ³å¤´æ¥æ‰¾æˆ‘å§ã€‚\n";
 	seteuid(getuid());
 	mbox = new(MAILBOX_OB);
 	mbox->move(this_player());
-	return "Å¶... Òª¼ÄĞÅÊÇÂğ£¿ÕâÊÇÄãµÄĞÅÏä£¬¼ÄĞÅµÄ·½·¨ĞÅÏäÉÏÓĞËµÃ÷¡£\n";
+	return "å“¦... è¦å¯„ä¿¡æ˜¯å—ï¼Ÿè¿™æ˜¯ä½ çš„ä¿¡ç®±ï¼Œå¯„ä¿¡çš„æ–¹æ³•ä¿¡ç®±ä¸Šæœ‰è¯´æ˜ã€‚\n";
 }
 
 string receive_mail()
@@ -71,14 +71,14 @@ string receive_mail()
 	object mbox;
 
 	if( this_player()->query_temp("mbox_ob") )
-		return "ÄãµÄĞÅÏä»¹ÔÚ°É£¿ÄãËùÓĞµÄĞÅ¶¼ÔÚÀïÃæ¡£\n";
+		return "ä½ çš„ä¿¡ç®±è¿˜åœ¨å§ï¼Ÿä½ æ‰€æœ‰çš„ä¿¡éƒ½åœ¨é‡Œé¢ã€‚\n";
 	if( !environment()
 	||	base_name(environment()) != query("startroom") )
-		return "µÈÒ»ÏÂµ½´óÊ¯Í·À´ÕÒÎÒ°É¡£\n";
+		return "ç­‰ä¸€ä¸‹åˆ°å¤§çŸ³å¤´æ¥æ‰¾æˆ‘å§ã€‚\n";
 	seteuid(getuid());
 	mbox = new(MAILBOX_OB);
 	mbox->move(this_player());
-	return "ºÃ£¬´ıÎÒÕÒÕÒ....ÓĞÁË£¬ÄãµÄĞÅÏäÔÚÕâ£¬ÂıÂı¿´°É£¬²»´ò½ÁÄãÁË¡£\n";
+	return "å¥½ï¼Œå¾…æˆ‘æ‰¾æ‰¾....æœ‰äº†ï¼Œä½ çš„ä¿¡ç®±åœ¨è¿™ï¼Œæ…¢æ…¢çœ‹å§ï¼Œä¸æ‰“æ…ä½ äº†ã€‚\n";
 }
 
 int begin_go()
@@ -87,9 +87,9 @@ int begin_go()
     me=this_player();
 	ob=this_object();
     
-		if (random(2)==1) choose="×ó";
+		if (random(2)==1) choose="å·¦";
 		  else
-	    choose="ÓÒ";		
+	    choose="å³";		
 		if (me->query("fangcun/panlong_putuo")!="begin")
 	       return 0;
        if (me->query_temp("longear_cured"))
@@ -99,12 +99,12 @@ int begin_go()
 		 }
       if (me->query_temp("putuo/longear"))
 	     {
-		  message_vision ("\nË³·ç¶úà«à«µÀ£ºÌÛ,ÌÛËÀÎÒÁË£¡\n",me);
+		  message_vision ("\né¡ºé£è€³å–ƒå–ƒé“ï¼šç–¼,ç–¼æ­»æˆ‘äº†ï¼\n",me);
 		  return 1;
 		 }
 	  
 	   me->set_temp("putuo/longear",choose);
-     command("say ×ß¿ª×ß¿ª,Õâ¼¸ÌìÎÒ"+choose+"¶ú¶äÓÖ·¸ÀÏÃ«²¡ÁË,ÌÛµÃÀ÷º¦,Ë­¶¼±ğÀ´·³ÎÒ£¡\n");
+     command("say èµ°å¼€èµ°å¼€,è¿™å‡ å¤©æˆ‘"+choose+"è€³æœµåˆçŠ¯è€æ¯›ç—…äº†,ç–¼å¾—å‰å®³,è°éƒ½åˆ«æ¥çƒ¦æˆ‘ï¼\n");
      return 1;
 
 }
@@ -113,10 +113,10 @@ void answer_book()
 {
 	object me;
     me=this_player();
-    message_vision ("Ë³·ç¶ú¡®Å¶¡¯µÄÒ»ÉùµÀ£ºÔ­À´"+RANK_D->query_respect(me)+"Òª´òÌıÕâ¸ö£¬ºÙºÙ£¬ÕÒÎÒÀÏË³¾Í¶ÔÀ²£¡\n\n",me);
-    command("say "+RANK_D->query_respect(me)+"¿ÉÒª¿´×ĞÏ¸ÁË£¡\n");
-    message_vision (HIW"Ë³·ç¶ú³¯Ìì´óºÈÒ»Éù£ºÀ´£¡\n\n",me);
-    message_vision ("Ö»¼ûÌì¿ÕÖĞ»º»ºÆ®ÏÂÀ´Ò»±¾Ãû²á£®\n"NOR,me);
+    message_vision ("é¡ºé£è€³â€˜å“¦â€™çš„ä¸€å£°é“ï¼šåŸæ¥"+RANK_D->query_respect(me)+"è¦æ‰“å¬è¿™ä¸ªï¼Œå˜¿å˜¿ï¼Œæ‰¾æˆ‘è€é¡ºå°±å¯¹å•¦ï¼\n\n",me);
+    command("say "+RANK_D->query_respect(me)+"å¯è¦çœ‹ä»”ç»†äº†ï¼\n");
+    message_vision (HIW"é¡ºé£è€³æœå¤©å¤§å–ä¸€å£°ï¼šæ¥ï¼\n\n",me);
+    message_vision ("åªè§å¤©ç©ºä¸­ç¼“ç¼“é£˜ä¸‹æ¥ä¸€æœ¬åå†Œï¼\n"NOR,me);
 
 	call_out("answer_book1",2);
 }
@@ -126,8 +126,8 @@ void answer_book1()
 	object me,ob,wuxuebook;
     me=this_player();
     ob=this_object();
-	message_vision ("ÄÇÃû²á¾¹È»Æ®µ½ÁË$NµÄ»³Àï£®\n\n",me);
-    command("say "+RANK_D->query_respect(me)+"´ËÃû²áÄËÎÒ»¨ÁË¶àÄêÊ±¼ä²éµ½¹ØÓÚÎäÑ§Êé¼®ÏÂÂäµÄ¼ÍÂ¼£¬Õâ¾ÍËÍÓÚÄãÁË£¡\n");
+	message_vision ("é‚£åå†Œç«Ÿç„¶é£˜åˆ°äº†$Nçš„æ€€é‡Œï¼\n\n",me);
+    command("say "+RANK_D->query_respect(me)+"æ­¤åå†Œä¹ƒæˆ‘èŠ±äº†å¤šå¹´æ—¶é—´æŸ¥åˆ°å…³äºæ­¦å­¦ä¹¦ç±ä¸‹è½çš„çºªå½•ï¼Œè¿™å°±é€äºä½ äº†ï¼\n");
     wuxuebook=new("/d/nanhai/obj/wuxuebook");
 	wuxuebook->move(me);
 	ob->delete_temp("cured");
@@ -139,8 +139,8 @@ int accept_object (object who, object ob)
 {
   object me = this_object();
   object ob2;
-  string msg = "$NËµµÀ£ºÕâÎ»"+RANK_D->query_respect(who);
-  string msg1 = "$NËµµÀ£ºÄãÕâ"+RANK_D->query_rude(who);
+  string msg = "$Nè¯´é“ï¼šè¿™ä½"+RANK_D->query_respect(who);
+  string msg1 = "$Nè¯´é“ï¼šä½ è¿™"+RANK_D->query_rude(who);
 
   if (!who->query_temp("putuo/longear"))
 	  return 0;
@@ -149,25 +149,25 @@ int accept_object (object who, object ob)
   {
     if (ob->query("id") != "yao")
 	  {
-      	message_vision (msg+"ÕâÊÇºÎÒâ£¿\n",me);
+      	message_vision (msg+"è¿™æ˜¯ä½•æ„ï¼Ÿ\n",me);
 		return 1;
 	  }
 
-	message_vision (msg+"Ì«¿ÍÆøÁË£¬ÎÒ¶ú²¡ÒÑ¾­ºÃÁË,²»ÓÃÔÙÂé·³ÁË£¡\n",me);
+	message_vision (msg+"å¤ªå®¢æ°”äº†ï¼Œæˆ‘è€³ç—…å·²ç»å¥½äº†,ä¸ç”¨å†éº»çƒ¦äº†ï¼\n",me);
     call_out("destroy_object",1,ob);
     return 1;
   }  
   
   if (ob->query("id") != "yao")
   {
-    message_vision (msg1+"£¬´óÏÉÎÒÕıÌÛµÄÀ÷º¦,»¹¸øÎÒÕâĞ©ÂÒÆß°ËÔãµÄ¶«Î÷£¡\n",me);
+    message_vision (msg1+"ï¼Œå¤§ä»™æˆ‘æ­£ç–¼çš„å‰å®³,è¿˜ç»™æˆ‘è¿™äº›ä¹±ä¸ƒå…«ç³Ÿçš„ä¸œè¥¿ï¼\n",me);
     return 1;
   }
 
     
-  message_vision ("Ë³·ç¶ú½ÓÏÂÒ©£¬°ëĞÅ°ëÒÉµÄ¿´ÁË¿´¡£\n",me);
+  message_vision ("é¡ºé£è€³æ¥ä¸‹è¯ï¼ŒåŠä¿¡åŠç–‘çš„çœ‹äº†çœ‹ã€‚\n",me);
   call_out("delayed_vision",1,
-           "È»ºóÒ»¿ÚÍÌÁËÏÂÈ¥¡£\n",me); 
+           "ç„¶åä¸€å£åäº†ä¸‹å»ã€‚\n",me); 
   ob2 = copy_yao(ob);
   call_out("eat_drug",3,me,ob2,who);
   return 1;
@@ -188,15 +188,15 @@ void eat_drug (object me, object ob, object who)
 {
       if (! ob->query_temp("is_longear"))
   {
-    message_vision ("$NÍ»È»Ò»Õó×Ó¶úÃù£¬²»½ûÌÛµÄ´óÉùÉëÒ÷ÆğÀ´¡£\n",me,who);
-    message_vision ("$N´óº°µÀ£º¼ÙÒ©£¬¼ÙÒ©,"+RANK_D->query_rude(me)+"Ïëº¦ËÀÎÒ£¡\n",me,who);
+    message_vision ("$Nçªç„¶ä¸€é˜µå­è€³é¸£ï¼Œä¸ç¦ç–¼çš„å¤§å£°å‘»åŸèµ·æ¥ã€‚\n",me,who);
+    message_vision ("$Nå¤§å–Šé“ï¼šå‡è¯ï¼Œå‡è¯,"+RANK_D->query_rude(me)+"æƒ³å®³æ­»æˆ‘ï¼\n",me,who);
     who->set("fangcun/panlong_nowayputuo",1);
 	destruct (ob);
     return;
   }
 
-	message_vision ("$N½¥½¥µÄÁ³É«ºÃ×ªÁË¹ıÀ´,¾«ÉñÒ²ÒÑÂıÂı»Ö¸´ÁË¡£\n",me);
-    message_vision ("\n$N¶Ô$nËµµÀ£º¶àĞ»ÕâÎ»"+RANK_D->query_respect(who)+"ÖÎºÃÁËÎÒµÄÀÏÃ«²¡,ÈçÓĞÊ²Ã´ÒªÔÚÏÂ°ïÃ¦µÄÒ»¶¨¾¡Á¦.\n",me,who);
+	message_vision ("$Næ¸æ¸çš„è„¸è‰²å¥½è½¬äº†è¿‡æ¥,ç²¾ç¥ä¹Ÿå·²æ…¢æ…¢æ¢å¤äº†ã€‚\n",me);
+    message_vision ("\n$Nå¯¹$nè¯´é“ï¼šå¤šè°¢è¿™ä½"+RANK_D->query_respect(who)+"æ²»å¥½äº†æˆ‘çš„è€æ¯›ç—…,å¦‚æœ‰ä»€ä¹ˆè¦åœ¨ä¸‹å¸®å¿™çš„ä¸€å®šå°½åŠ›.\n",me,who);
     who->delete("fangcun/panlong_nowayputuo");
 	who->set_temp("longear_cured",1);
     me->set_temp("cured",1);

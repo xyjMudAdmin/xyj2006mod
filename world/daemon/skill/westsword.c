@@ -1,5 +1,5 @@
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥žè¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼Žï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 
 inherit SKILL;
@@ -7,39 +7,39 @@ inherit SKILL;
 
 mapping *action = ({
    ([   "action":
-"$NÊÖÖÐ$wÏò$nµÄ$lÖ±Åü¹ýÀ´¡£",
+"$Næ‰‹ä¸­$wå‘$nçš„$lç›´åŠˆè¿‡æ¥ã€‚",
      "dodge":     -5,
                 "parry":                -10,
      "damage":     50,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
    ([   "action":
-"$NÊÖÖÐ$wÏò$nµÄ$lÐ±Åü¹ýÀ´¡£",
+"$Næ‰‹ä¸­$wå‘$nçš„$læ–œåŠˆè¿‡æ¥ã€‚",
      "dodge":     -35,
                 "parry":                -5,
      "damage":     50,
-     "damage_type":   "¸îÉË"
+     "damage_type":   "å‰²ä¼¤"
    ]),
    ([   "action":
-"$NÊÖÖÐµÄ$w»®ÁËÒ»¸öÈý½Ç£¬Ïò$nµÄ$l´ÌÁË¹ýÈ¥¡£",
+"$Næ‰‹ä¸­çš„$wåˆ’äº†ä¸€ä¸ªä¸‰è§’ï¼Œå‘$nçš„$låˆºäº†è¿‡åŽ»ã€‚",
      "dodge":     -10,
                 "parry":                -15,
      "damage":     65,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
    ([   "action":
-"$NÊÖÖÐµÄ$w»®ÁË¸ö´óÔ²£¬Ïò$nµÄ$l´ÌÁË¹ýÈ¥¡£",
+"$Næ‰‹ä¸­çš„$wåˆ’äº†ä¸ªå¤§åœ†ï¼Œå‘$nçš„$låˆºäº†è¿‡åŽ»ã€‚",
      "dodge":     -30,
                 "parry":                -5,
      "damage":     70,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
    ([   "action":
-"$NÊÖÖÐµÄ$w¶Ô×Å$nµÄ$lÐýÁË¹ýÈ¥¡£",
+"$Næ‰‹ä¸­çš„$wå¯¹ç€$nçš„$læ—‹äº†è¿‡åŽ»ã€‚",
      "dodge":     -20,
                 "parry":                -20,
      "damage":     120,
-     "damage_type":   "´ÌÉË"
+     "damage_type":   "åˆºä¼¤"
    ]),
 });
 
@@ -50,7 +50,7 @@ int valid_learn(object me)
 
    if( !(ob = me->query_temp("weapon"))
    ||   (string)ob->query("skill_type") != "sword" )
-     return notify_fail("Äã±ØÐëÏÈÕÒÒ»°Ñ½£²ÅÄÜÁ·½£·¨¡£\n");
+     return notify_fail("ä½ å¿…é¡»å…ˆæ‰¾ä¸€æŠŠå‰‘æ‰èƒ½ç»ƒå‰‘æ³•ã€‚\n");
 
    return 1;
 }
@@ -78,10 +78,10 @@ int practice_skill(object me)
         {
    if( (int)me->query("kee") < 30
    ||   (int)me->query("force") < 3 )
-     return notify_fail("ÄãµÄÄÚÁ¦»òÆø²»¹»£¬Ã»ÓÐ°ì·¨Á·Ï°Î÷Ñó½£·¨¡£\n");
+     return notify_fail("ä½ çš„å†…åŠ›æˆ–æ°”ä¸å¤Ÿï¼Œæ²¡æœ‰åŠžæ³•ç»ƒä¹ è¥¿æ´‹å‰‘æ³•ã€‚\n");
    me->receive_damage("kee", 30);
    me->add("force", -3);
-   write("Äã°´ÖøËùÑ§Á·ÁËÒ»±éÎ÷Ñó½£·¨¡£\n");
+   write("ä½ æŒ‰è‘—æ‰€å­¦ç»ƒäº†ä¸€éè¥¿æ´‹å‰‘æ³•ã€‚\n");
    return 1;
 }
 

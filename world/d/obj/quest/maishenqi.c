@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-    set_name("ÂôÉíÆõ", ({ "maishen qi" }) );
+    set_name("å–èº«å¥‘", ({ "maishen qi" }) );
     set_weight(1);
     if( clonep() )
             set_default_object(__FILE__);
     else {
-            set("unit", "ÕÅ");
+            set("unit", "å¼ ");
             set("material", "cloth");
-            set("long", "Ò»ÕÅÆÆ¾ÉµÄÂôÉíÆõ\n");
-            set("owner_name", "½ğîÎÅ®");
+            set("long", "ä¸€å¼ ç ´æ—§çš„å–èº«å¥‘\n");
+            set("owner_name", "é‡‘é’—å¥³");
           set("owner_id", "jinchai nu");
           }
 

@@ -8,13 +8,13 @@ int ask_done();
 
 void create()
 {
-        set_name("Ñ¦ÈÊ¹ó", ({ "xue rengui", "xue", "rengui" }) );
-        set("gender", "ÄÐÐÔ");
+        set_name("è–›ä»è´µ", ({ "xue rengui", "xue", "rengui" }) );
+        set("gender", "ç”·æ€§");
         set("age", 35);
-        set("long","Ñ¦ÈÊ¹óÊÇ³¤°²³Ç¾ÅÃÅÌá¶½£¬¸ºÔð»Ê¹¬ÄÚÍâ°²È«¡£\n");
+        set("long","è–›ä»è´µæ˜¯é•¿å®‰åŸŽä¹é—¨æç£ï¼Œè´Ÿè´£çš‡å®«å†…å¤–å®‰å…¨ã€‚\n");
          set("combat_exp", 85000000);
-        set("title", HIR"¾ÅÃÅÌá¶½"NOR);
-        set("nickname", HIY"ÓÂ¹ÚÈý¾ü"NOR);
+        set("title", HIR"ä¹é—¨æç£"NOR);
+        set("nickname", HIY"å‹‡å† ä¸‰å†›"NOR);
         set("attitude", "friendly");
         set("per", 25);
         set("str", 35);
@@ -38,10 +38,10 @@ set("mana_factor", 1000);
         map_skill("dodge", "yanxing-steps");
         map_skill("unarmed", "changquan");
         set("inquiry", ([
-            "ÌÓ·¸": (: ask_bad :),
-                //"ÊØ³Ç" : (: do_job :),
+            "é€ƒçŠ¯": (: ask_bad :),
+                //"å®ˆåŸŽ" : (: do_job :),
                // "job"  : (: do_job :),
-                //"Íê³É" : (: ask_done    :),
+                //"å®Œæˆ" : (: ask_done    :),
                // "done" : (: ask_done    :),
                 ]));
 set("chat_chance_combat", 90);
@@ -61,7 +61,7 @@ void init ()
 
 int accept_fight(object me)
 {
-        command("say ÎÒÎªµîÇ°½«¾ü£¬ÆñÄÜÓëÄã´åÒ°Æ¥·ò½ÏÒÕ£¡");
+        command("say æˆ‘ä¸ºæ®¿å‰å°†å†›ï¼Œå²‚èƒ½ä¸Žä½ æ‘é‡ŽåŒ¹å¤«è¾ƒè‰ºï¼");
         return 0;
 }
 
@@ -70,22 +70,22 @@ string ask_bad(object me)
 {
     me=this_player();
     if ( me->query("office_number") > 300 )
-        return ("²»¸ÒÓÐÀÍ´ó¼Ý¡£");
+        return ("ä¸æ•¢æœ‰åŠ³å¤§é©¾ã€‚");
     if(me->query("combat_exp") < 100000 )
-        return ("ÎÒÔõÃ´ÄÜ·ÅÐÄÄãÈ¥ÄØ£¿");
+        return ("æˆ‘æ€Žä¹ˆèƒ½æ”¾å¿ƒä½ åŽ»å‘¢ï¼Ÿ");
     return "/d/obj/bad"->query_yao(me);
 }
 
 int accept_object(object who, object ob)
 {
                 int i;
-      string bname = who->name()+"µÄ"+who->query("bad/name") + "µÄÍ·Â­";
+      string bname = who->name()+"çš„"+who->query("bad/name") + "çš„å¤´é¢…";
      
      if ( (string)ob->query("name") != bname )
-        return notify_fail("Ñ¦ÈÊ¹óÅ­µÀ£ºÄã¾¹¸ÒºýÅªÎÒ£¡\n");
+        return notify_fail("è–›ä»è´µæ€’é“ï¼šä½ ç«Ÿæ•¢ç³Šå¼„æˆ‘ï¼\n");
         
 if (!ob->query("killer") ||ob->query("killer") != who->query("id"))
-       return notify_fail("Ñ¦ÈÊ¹ó´óÅ­£º²»ÊÇÄãÉ±µÄÒ²¸ÒÄÃÀ´,Ð¡ÐÄÎÒ±âÄã£¡\n");
+       return notify_fail("è–›ä»è´µå¤§æ€’ï¼šä¸æ˜¯ä½ æ€çš„ä¹Ÿæ•¢æ‹¿æ¥,å°å¿ƒæˆ‘æ‰ä½ ï¼\n");
                 i =who->query("combat_exp");
       who->add("office_number", 1);
       if (i< 1500 ) {
@@ -97,8 +97,8 @@ if (!ob->query("killer") ||ob->query("killer") != who->query("id"))
       who->add("potential", 50 + random(100) );
       command("smile");
            command("touch " + who->query("id"));
-      tell_object(who,"Ñ¦ÈÊ¹óµãµãÍ·£º²»´í£¬Ó¦¸Ã½±Àø¡£\n");
-//message("channel:chat",HIY+"¡¾´óÌÆÌì³¯¡¿Ñ¦ÈÊ¹ó(Xue rengui)£º"+who->query("name")+"É±ËÀÁË"+who->query("bad/name")+"£¬¹¦¼ÓÒ»µÈ¡£\n"+NOR,users());
+      tell_object(who,"è–›ä»è´µç‚¹ç‚¹å¤´ï¼šä¸é”™ï¼Œåº”è¯¥å¥–åŠ±ã€‚\n");
+//message("channel:chat",HIY+"ã€å¤§å”å¤©æœã€‘è–›ä»è´µ(Xue rengui)ï¼š"+who->query("name")+"æ€æ­»äº†"+who->query("bad/name")+"ï¼ŒåŠŸåŠ ä¸€ç­‰ã€‚\n"+NOR,users());
       who->delete("bad");
       return 1;
 }
@@ -111,23 +111,23 @@ int do_job()
         
     if( me->query("job/sxy-done")>0)
     {
-                tell_object(me,"Äã±ØÐëÏÈ°ÑÉÏ´ÎµÄÈÎÎñ±¨¸æÁËÒÔºó²ÅÄÜÔÙÒªÈÎÎñ¡£\n");
+                tell_object(me,"ä½ å¿…é¡»å…ˆæŠŠä¸Šæ¬¡çš„ä»»åŠ¡æŠ¥å‘Šäº†ä»¥åŽæ‰èƒ½å†è¦ä»»åŠ¡ã€‚\n");
                 return 1;
     } 
     else 
     if( me->queryi("job/sxy")>0)
     {
-                tell_object(me,"ÄãÒÑÔÚÕâ¶ùÒª¹ýÈÎÎñÁË£¬¿ìÈ¥ÊØ³Ç¡£\n");
+                tell_object(me,"ä½ å·²åœ¨è¿™å„¿è¦è¿‡ä»»åŠ¡äº†ï¼Œå¿«åŽ»å®ˆåŸŽã€‚\n");
                 return 1;
     } 
     else 
     if( me->query("combat_exp")<60000)
     {
-                tell_object(me,"ÄãÎª³¯Í¢Ð§Á¦Ö®ÐÄ¿É±í£¬¿ÉÊÇÊØ³Ç²»ÊÇ¶ùÏ·£¬²»Òª¶ªÁËÐÔÃü¡£\n");
+                tell_object(me,"ä½ ä¸ºæœå»·æ•ˆåŠ›ä¹‹å¿ƒå¯è¡¨ï¼Œå¯æ˜¯å®ˆåŸŽä¸æ˜¯å„¿æˆï¼Œä¸è¦ä¸¢äº†æ€§å‘½ã€‚\n");
                 return 1;
     }
 
-    message_vision(CYN"Ñ¦ÈÊ¹ó¶Ô$NËµµÀ£ºÄãÕâ¾ÍÈ¥°É£¬Îª³¯Í¢Ð§Á¦£¬²ÅÊÇÉý¹Ù½Ý¾¶Õß¡£\n"NOR,me); 
+    message_vision(CYN"è–›ä»è´µå¯¹$Nè¯´é“ï¼šä½ è¿™å°±åŽ»å§ï¼Œä¸ºæœå»·æ•ˆåŠ›ï¼Œæ‰æ˜¯å‡å®˜æ·å¾„è€…ã€‚\n"NOR,me); 
         me->set("job/sxy", 1);
         me->apply_condition("sxy-job", 8);
         return 1;   
@@ -146,13 +146,13 @@ int ask_done()
         
     if( me->query("job/sxy-done")< 1)
     {
-                tell_object(me,"ÄãµÄÈÎÎñ»¹Ã»Íê³ÉÄØ¡£\n");
+                tell_object(me,"ä½ çš„ä»»åŠ¡è¿˜æ²¡å®Œæˆå‘¢ã€‚\n");
                 return 1;
     }
 
-    message_vision(CYN"Ñ¦ÈË¹ó¶Ô$NËµµÀ£º×öµÃ²»´í£¡Îª¹ú³öÁ¦¾ÍÓ¦Èç´Ë¡£\n"NOR,me);
-    message_vision(CYN"Ñ¦ÈÊ¹ó¶Ô$NËµµÀ£ºÄã×Ü¹²Á¢ÁË" + gong + "¼þ¹¦¡£\n"NOR,me);     
-    message_vision(CYN"Ñ¦ÈÊ¹ó¶Ô$NËµµÀ£º¸Ã½±ÀøÄã" + exp + "µã¾­Ñé£¬" + pot + "µãÇ±ÄÜ£¬" + money + "Á½Òø×Ó£¬"+gong + "µã¹ÙÖµ¡£\n"NOR,me);        
+    message_vision(CYN"è–›äººè´µå¯¹$Nè¯´é“ï¼šåšå¾—ä¸é”™ï¼ä¸ºå›½å‡ºåŠ›å°±åº”å¦‚æ­¤ã€‚\n"NOR,me);
+    message_vision(CYN"è–›ä»è´µå¯¹$Nè¯´é“ï¼šä½ æ€»å…±ç«‹äº†" + gong + "ä»¶åŠŸã€‚\n"NOR,me);     
+    message_vision(CYN"è–›ä»è´µå¯¹$Nè¯´é“ï¼šè¯¥å¥–åŠ±ä½ " + exp + "ç‚¹ç»éªŒï¼Œ" + pot + "ç‚¹æ½œèƒ½ï¼Œ" + money + "ä¸¤é“¶å­ï¼Œ"+gong + "ç‚¹å®˜å€¼ã€‚\n"NOR,me);        
     me->add("combat_exp",exp);
     me->add("potential",pot);
     me->add("office_number",gong);

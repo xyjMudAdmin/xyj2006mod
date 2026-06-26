@@ -15,14 +15,14 @@ int greeting(object me)
    object *list, ob;
    int i;
    if( !me || environment(me) != this_object() ) return 1;
-   tell_room(this_object(), HIR"ºöÈ»Ò»µÀ¼±Á÷¾íÀ´ÄãÔÙÒ²Á¢²»×¡½Å£¬Ë²¼ä£¬Äã±»¼±Á÷¾íÏòÁËÎŞµ×ÉîÔ¨¡£ÄãËæ×ÅĞıÎĞ²»¶ÏÏÂ³Á\n"NOR);
+   tell_room(this_object(), HIR"å¿½ç„¶ä¸€é“æ€¥æµå·æ¥ä½ å†ä¹Ÿç«‹ä¸ä½è„šï¼Œç¬é—´ï¼Œä½ è¢«æ€¥æµå·å‘äº†æ— åº•æ·±æ¸Šã€‚ä½ éšç€æ—‹æ¶¡ä¸æ–­ä¸‹æ²‰\n"NOR);
    list=all_inventory(this_object());
    i=sizeof(list);
    while (i--)
    {
      ob=list[i];
      ob->move(__DIR__"dong");
-     message_vision("Ö»¼û$N±»Ò»¹É¾Ş´óµÄË®Á÷¾íÁË½øÀ´¡£\n", ob);
+     message_vision("åªè§$Nè¢«ä¸€è‚¡å·¨å¤§çš„æ°´æµå·äº†è¿›æ¥ã€‚\n", ob);
      ob->add("sen",-50);
    }
    return 1;

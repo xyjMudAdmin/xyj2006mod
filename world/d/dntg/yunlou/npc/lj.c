@@ -16,11 +16,11 @@ int delete_ask(object me);
 void create()
 {
  
-	set_name("Àî¾¸", ({ "li jing", "jing", "li" }) );
-	set("gender", "ÄĞĞÔ" );
-	set("long", "ÍĞËşÀîÌìÍõÄËÊÇÌì½çÔªË§£¬÷âÏÂÊ®ÍòÌì±øÌì½«£¬·¨Á¦ÎŞ±ß¡£\n");
+	set_name("æé–", ({ "li jing", "jing", "li" }) );
+	set("gender", "ç”·æ€§" );
+	set("long", "æ‰˜å¡”æå¤©ç‹ä¹ƒæ˜¯å¤©ç•Œå…ƒå¸…ï¼Œéº¾ä¸‹åä¸‡å¤©å…µå¤©å°†ï¼Œæ³•åŠ›æ— è¾¹ã€‚\n");
 	set("age",40);
-	set("title", "ÍĞËşÌìÍõ");
+	set("title", "æ‰˜å¡”å¤©ç‹");
 	set("str", 40);
 	set("int", 30);
 	set("con", 30);
@@ -61,10 +61,10 @@ void create()
         map_skill("dodge", "lingfu-steps");
         map_skill("force", "huntian-qigong");
 	
-        create_family("Ïİ¿ÕÉ½ÎŞµ×¶´", 1, "µÜ×Ó");
+        create_family("é™·ç©ºå±±æ— åº•æ´", 1, "å¼Ÿå­");
 	set("chat_chance",1);
 	set("chat_msg", ({
-		    name()+"ËµµÀ£ºÄÄÎ»´óÏÉ¿ÉÔ¸È¥ÏÂ½çÃğÑı£¿\n",
+		    name()+"è¯´é“ï¼šå“ªä½å¤§ä»™å¯æ„¿å»ä¸‹ç•Œç­å¦–ï¼Ÿ\n",
 		    }));
 
         seteuid(getuid());
@@ -72,8 +72,8 @@ void create()
 	set("inquiry", ([
 	"mieyao": (: work_me :),
 	"kill": (: work_me :),
-	"ÃğÑı": (: work_me :),
-	"·ÅÆú": (: cancel_me :),
+	"ç­å¦–": (: work_me :),
+	"æ”¾å¼ƒ": (: cancel_me :),
 	"fangqi": (: cancel_me :),
 	"cancel": (: cancel_me :),
 	]));
@@ -95,24 +95,24 @@ int cancel_me()
 	   
 	{
 	   command("bite");
-	   command("say ÄãÃ»ÓĞÔÚÉ±Ñı£¬À´´ÕÊ²Ã´ÈÈÄÖ£¡\n");
+	   command("say ä½ æ²¡æœ‰åœ¨æ€å¦–ï¼Œæ¥å‡‘ä»€ä¹ˆçƒ­é—¹ï¼\n");
            me->delete("meiyao");
 	   return 1;
        }
 	ghost=me->query_temp("mieyao/ob");
 	if (!living(ghost))
 	{
-	   command("say "+ghost->query("name")+"Õâ¸öĞóÉúÒÑ¾­ÅÜÁË!\n");
+	   command("say "+ghost->query("name")+"è¿™ä¸ªç•œç”Ÿå·²ç»è·‘äº†!\n");
 	   return 1;
         }
 	me->delete_temp("mieyao/ob");
-// É¾³ıÃğÑı×ÊÁÏ
+// åˆ é™¤ç­å¦–èµ„æ–™
 	me->delete_temp("mieyao/name");
 	me->delete_temp("mieyao/time_start");
-	//Èç¹û·ÅÆúÕâ¸ö¹ÖÎï,µ±Ç°µÄlevel´ÓµÚÒ»¸ö¿ªÊ¼.
+	//å¦‚æœæ”¾å¼ƒè¿™ä¸ªæ€ªç‰©,å½“å‰çš„levelä»ç¬¬ä¸€ä¸ªå¼€å§‹.
 	me->set_temp("mieyao/level",1);
 	command("shrug");
-	command("say Äã¼ÈÈ»ÎŞÁ¦ÊÕ·ş"+ghost->query("name")+", Ö»ºÃÈÎËüÈ¥ÁË¡£\n");
+	command("say ä½ æ—¢ç„¶æ— åŠ›æ”¶æœ"+ghost->query("name")+", åªå¥½ä»»å®ƒå»äº†ã€‚\n");
 	me->set("mieyao/done",1);
 
 	destruct(ghost);
@@ -136,8 +136,8 @@ int work_me()
 		    time()<t+1800) {
 		command("heng");
 		command(
- 		  "say ÀÏ·ò²»ÊÇÅÉÄãÈ¥½µ·ş"+me->query("mieyao/name")
-		  +"Âğ£¿\n");
+ 		  "say è€å¤«ä¸æ˜¯æ´¾ä½ å»é™æœ"+me->query("mieyao/name")
+		  +"å—ï¼Ÿ\n");
 		return 1;
 	    }
 	    // here is modified by vikee for the #9 ask li about kill 's bug
@@ -154,9 +154,9 @@ int work_me()
 	} else { // job done
 	    if(t<=time() &&
 		    time()<t+90) {
-		message_vision("$N¶ÔÊÖÖĞÕÕÑı¾µÒ»¿´£¬Ëµ"+
-			"£ºÕâÎ»"+RANK_D->query_respect(me)
-			+",ÑıÄ§ÒÑ³ı¾¡,²»·ÁÏÈÈ¥ĞªÏ¢¡£\n",
+		message_vision("$Nå¯¹æ‰‹ä¸­ç…§å¦–é•œä¸€çœ‹ï¼Œè¯´"+
+			"ï¼šè¿™ä½"+RANK_D->query_respect(me)
+			+",å¦–é­”å·²é™¤å°½,ä¸å¦¨å…ˆå»æ­‡æ¯ã€‚\n",
 			this_object(), me);
 		return 1;
 	    }
@@ -192,9 +192,9 @@ int start_job(object me)
         ghost = new(__DIR__+list[random(sizeof(list))]);
         where=ghost->invocation(me, lvl);
         g_title=ghost->query("title")+" ";
-	message_vision("$N½«ÊÖÖĞÕÕÑı¾µ³¯ÏÂ½çÒ»»Î£¡\n",this_object());
-	message_vision("$N¶Ô$nËµµÀ£º½üÓĞ"+g_title+where+"Îª·Ç×÷´õ£¬"
-		+"ÇëËÙÈ¥½µ·ş£¡\n"
+	message_vision("$Nå°†æ‰‹ä¸­ç…§å¦–é•œæœä¸‹ç•Œä¸€æ™ƒï¼\n",this_object());
+	message_vision("$Nå¯¹$nè¯´é“ï¼šè¿‘æœ‰"+g_title+where+"ä¸ºéä½œæ­¹ï¼Œ"
+		+"è¯·é€Ÿå»é™æœï¼\n"
 		,this_object(),me);
 	me->set("mieyao/time_start", time());
 	me->set("mieyao/name",ghost->query("name"));
@@ -213,20 +213,20 @@ void attempt_apprentice(object ob)
 {
 
 if (ob->query("obstacle/number") < 34) {
- command("say ÕâÎ»" + RANK_D->query_respect(ob) + "°İÎÒÎªÊ¦£¬ÒªÏÈÏÈÀú¾¡È¡
-¾­½ÙÄÑ£¡\n");
+ command("say è¿™ä½" + RANK_D->query_respect(ob) + "æ‹œæˆ‘ä¸ºå¸ˆï¼Œè¦å…ˆå…ˆå†å°½å–
+ç»åŠ«éš¾ï¼\n");
  command("sigh");
  return;
 }
 
-  if ((string)ob->query("family/family_name")=="Ïİ¿ÕÉ½ÎŞµ×¶´") {
+  if ((string)ob->query("family/family_name")=="é™·ç©ºå±±æ— åº•æ´") {
        if(ob->query("combat_exp") > 1000000 && ob->query("daoxing") > 1000000) {
 	   command("ok");
-	   command("say "+RANK_D->query_respect(ob)+"ºÃ°É,¿´ÔÚÎÒÎÒ¶ù×ÓµÄ·İÉÏ,ÎÒ¾ÍÊÕÏÂÄãÁË¡£");
+	   command("say "+RANK_D->query_respect(ob)+"å¥½å§,çœ‹åœ¨æˆ‘æˆ‘å„¿å­çš„ä»½ä¸Š,æˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚");
            command("recruit "+ob->query("id"));
   	  }
   } else {
-  	command("say ÎÒ²»ÈÏÊ¶Äã¡£");
+  	command("say æˆ‘ä¸è®¤è¯†ä½ ã€‚");
 	command("sorry");
   }	
  }
@@ -244,7 +244,7 @@ int prevent_learn(object me, string skill)
   if (skill == "dao") {
 	if(myyaofa!=0) {
 		command("sigh");
-		command("say "+RANK_D->query_respect(me)+"ÑıÆøÌ«ÖØ£¬²»ÄÜÑ§µÀ¼ÒÏÉ·¨¡£");
+		command("say "+RANK_D->query_respect(me)+"å¦–æ°”å¤ªé‡ï¼Œä¸èƒ½å­¦é“å®¶ä»™æ³•ã€‚");
 		return 1;
 	}
   }

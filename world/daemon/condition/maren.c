@@ -2,10 +2,10 @@
 inherit F_CLEAN_UP;
 
 string *msgs = ({
-  "ÄãÑÛÂ¶²ÑÉ«£¬²»ºÃÒâË¼µØËµ£º¡°ÆäÊµÎÒ²»¸ÃÂîÈËµÄ£¡¡±",
-  "ÄãÍ»È»¾õµÃ»ëÉí·¢¶¶£ºÔõÃ´ÕâÀïÕâÃ´¶à¹í£¿£¡",
-  "ÄãÏëÆğ×Ô¼ºµÄÂîÈËÑÔĞĞ£¬²»ÓÉ²ÑÀ¢µÃº¹Á÷ä¤±³¡£",
-  "Ìì¿ÕÖĞÒ»¸öÉùÒôËµµÀ£º¡°Õâ¾ÍÊÇÂîÈËµÄÏÂ³¡!¡±",
+  "ä½ çœ¼éœ²æƒ­è‰²ï¼Œä¸å¥½æ„æ€åœ°è¯´ï¼šâ€œå…¶å®æˆ‘ä¸è¯¥éª‚äººçš„ï¼â€",
+  "ä½ çªç„¶è§‰å¾—æµ‘èº«å‘æŠ–ï¼šæ€ä¹ˆè¿™é‡Œè¿™ä¹ˆå¤šé¬¼ï¼Ÿï¼",
+  "ä½ æƒ³èµ·è‡ªå·±çš„éª‚äººè¨€è¡Œï¼Œä¸ç”±æƒ­æ„§å¾—æ±—æµæµƒèƒŒã€‚",
+  "å¤©ç©ºä¸­ä¸€ä¸ªå£°éŸ³è¯´é“ï¼šâ€œè¿™å°±æ˜¯éª‚äººçš„ä¸‹åœº!â€",
 });
 
 int update_condition(object me, int duration)
@@ -13,10 +13,10 @@ int update_condition(object me, int duration)
 if(duration>1) 
 {
 me->apply_condition("maren", duration-1);  
-   if(environment(me)->query("short")!=HIR"°ÎÉàµØÓü"NOR)
+   if(environment(me)->query("short")!=HIR"æ‹”èˆŒåœ°ç‹±"NOR)
          {
-                message_vision(HIR"Í»È»£¬µØÏÂÃ°³öĞ©Ğ¡¹í°Ñ$NÍÅÍÅÎ§×¡£¡\n"NOR,me);
-                message_vision(HIW"$N±»Ğ¡¹íµ¹ÍÏ×ÅÀ­»Ø°ÎÉàµØÓüÁË£¡\n"NOR,me);
+                message_vision(HIR"çªç„¶ï¼Œåœ°ä¸‹å†’å‡ºäº›å°é¬¼æŠŠ$Nå›¢å›¢å›´ä½ï¼\n"NOR,me);
+                message_vision(HIW"$Nè¢«å°é¬¼å€’æ‹–ç€æ‹‰å›æ‹”èˆŒåœ°ç‹±äº†ï¼\n"NOR,me);
                 me->move("/d/city/prison");
          }
         else 
@@ -27,7 +27,7 @@ me->apply_condition("maren", duration-1);
 else    {
               me->move("/d/city/kezhan");
 	      me->save();
-             message_vision(HIW"$NĞÌÂúÊÍ·Å£¡$N»ÒÁïÁïµØ´Ó°ÎÉàµØÓüÅÀÁË³öÀ´¡£\n"NOR,me);
+             message_vision(HIW"$Nåˆ‘æ»¡é‡Šæ”¾ï¼$Nç°æºœæºœåœ°ä»æ‹”èˆŒåœ°ç‹±çˆ¬äº†å‡ºæ¥ã€‚\n"NOR,me);
              return 0;
         }
     return 1;

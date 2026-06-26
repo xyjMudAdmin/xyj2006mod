@@ -94,8 +94,8 @@ int do_jiaru(object me,object target)
 	if(me->query_temp("money"))	me->delete_temp("money");
 	if(me->query_temp("stuffname")) me->delete_temp("stuffname");
 	if(me->query_temp("stuffid"))   me->delete_temp("stuffid");
-	message_vision(HIY"$Nº”»Î$nµƒ∞Ôª·°∏"+target->query("banghui")
-	+"°π°£\n"NOR,me,target);
+	message_vision(HIY"$NÂä†ÂÖ•$nÁöÑÂ∏Æ‰ºö„Äå"+target->query("banghui")
+	+"„Äç„ÄÇ\n"NOR,me,target);
         return 1;
 }
 

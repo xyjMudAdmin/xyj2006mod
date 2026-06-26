@@ -3,8 +3,8 @@
 inherit BOOTS;
 
 string *names = ({
-  "��ͷѥ",
-  "ͭͷѥ",
+  "铁头靴",
+  "铜头靴",
 });
 
 string *ids = ({
@@ -20,7 +20,7 @@ void create()
   if ( clonep() )
      set_default_object(__FILE__);
   else {
-   set("unit", "˫");
+   set("unit", "双");
    set("value", 200);
    set("material", "metal");
 //   set("armor_prop/armor", 10);

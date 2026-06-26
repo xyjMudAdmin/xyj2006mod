@@ -1,25 +1,25 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
-// guanyin.c ¹ÛÒôÆĞÈø
+// guanyin.c è§‚éŸ³è©è¨
 // By Dream Dec. 19, 1996
 #include <ansi.h>
 inherit NPC;
 
 void create()
 {
-   set_name("¹ÛÒôÆĞÈø", ({ "guanyin pusa", "guanyin", "pusa" }));
-   set("title", "¾È¿à¾ÈÄÑ´ó´È´ó±¯");
+   set_name("è§‚éŸ³è©è¨", ({ "guanyin pusa", "guanyin", "pusa" }));
+   set("title", "æ•‘è‹¦æ•‘éš¾å¤§æ…ˆå¤§æ‚²");
    set("long", @LONG
-ÀíÔ²ËÄµÂ£¬ÖÇÂú½ğÉí¡£Ã¼ÈçĞ¡ÔÂ£¬ÑÛËÆË«ĞÇ¡£À¼ĞÄĞÀ×ÏÖñ£¬
-Ş¥ĞÔ°®µÃÌÙ¡£Ëı¾ÍÊÇÂäÙ¤É½ÉÏ´È±¯Ö÷£¬³±Òô¶´Àï»î¹ÛÒô¡£
+ç†åœ†å››å¾·ï¼Œæ™ºæ»¡é‡‘èº«ã€‚çœ‰å¦‚å°æœˆï¼Œçœ¼ä¼¼åŒæ˜Ÿã€‚å…°å¿ƒæ¬£ç´«ç«¹ï¼Œ
+è•™æ€§çˆ±å¾—è—¤ã€‚å¥¹å°±æ˜¯è½ä¼½å±±ä¸Šæ…ˆæ‚²ä¸»ï¼Œæ½®éŸ³æ´é‡Œæ´»è§‚éŸ³ã€‚
 LONG);
-   set("gender", "Å®ĞÔ");
+   set("gender", "å¥³æ€§");
    set("age", 35);
    set("attitude", "peaceful");
-   set("rank_info/self", "Æ¶É®");
-   set("rank_info/respect", "ÆĞÈøÄïÄï");
+   set("rank_info/self", "è´«åƒ§");
+   set("rank_info/respect", "è©è¨å¨˜å¨˜");
    set("class", "bonze");
            set("str",24);
    set("per",100);//means no rong-mao description.
@@ -60,7 +60,7 @@ LONG);
 
    //hehe, since guanyin was killed several times
    //let's use cast bighammer to protect her...weiqi:)
-   create_family("ÄÏº£ÆÕÍÓÉ½", 1, "ÆĞÈø");
+   create_family("å—æµ·æ™®é™€å±±", 1, "è©è¨");
 
    setup();
    carry_object("/d/nanhai/obj/jiasha")->wear();
@@ -87,11 +87,11 @@ void announce_success (object who)
   who->add("obstacle/number",1);
   who->set("obstacle/hf","done");
   who->add("combat_exp",i+8000);
-  command("chat "+who->query("name")+"ºÚ·çÉ½ÊÕ½µºÚĞÜ¹Ö£¡");
-  command("chat "+who->query("name")+"Ë³Àû´³¹ıÎ÷ĞĞ[1;37mµÚËÄ¹Ø[m£¡");
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-                   chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀĞĞ£¡\n");
+  command("chat "+who->query("name")+"é»‘é£å±±æ”¶é™é»‘ç†Šæ€ªï¼");
+  command("chat "+who->query("name")+"é¡ºåˆ©é—¯è¿‡è¥¿è¡Œ[1;37mç¬¬å››å…³[mï¼");
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+                   chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
 	  command("wave");
 	  who->save();
 }

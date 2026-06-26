@@ -13,8 +13,8 @@ void set_skills()
        
         int j;
         j= 200+random(150);  
-	create_family("ÔÂ¹¬", 3, "µÜ×Ó");
-        set("gender", "Å®ĞÔ");
+	create_family("æœˆå®«", 3, "å¼Ÿå­");
+        set("gender", "å¥³æ€§");
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);

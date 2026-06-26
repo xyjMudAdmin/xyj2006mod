@@ -1,6 +1,6 @@
 //Cracked by Roath
 
-//  ÑýÉñÖ®Õù £±¡££°
+//  å¦–ç¥žä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.6
 //  /d/qujing/yunzhan/xiaolu1.c
 
@@ -9,11 +9,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "¾¡Í·");
+  set ("short", "å°½å¤´");
   set ("long", @LONG
 
-ÕâÀïÊÇ¶´µÄ¾¡Í·ÁË£¬¿ÉÒÔ¿´µ½Õâ¸öµØ·½¾­³£ÓÐÈËÀ´Íù£¬ÓÐÒ»
-¿éÊ¯Í·(stone)ÌØ±ð¹â»¬£¬Äã²»½ûÏëÈ¥ÃþÃþ¡£
+è¿™é‡Œæ˜¯æ´žçš„å°½å¤´äº†ï¼Œå¯ä»¥çœ‹åˆ°è¿™ä¸ªåœ°æ–¹ç»å¸¸æœ‰äººæ¥å¾€ï¼Œæœ‰ä¸€
+å—çŸ³å¤´(stone)ç‰¹åˆ«å…‰æ»‘ï¼Œä½ ä¸ç¦æƒ³åŽ»æ‘¸æ‘¸ã€‚
 LONG);
 
   set("exits", ([
@@ -36,13 +36,13 @@ int do_push(string arg)
         object ob = this_player();
       
         if ( ! arg || arg != "stone" )
-                return notify_fail("ÄãÒªÍÆÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æŽ¨ä»€ä¹ˆï¼Ÿ\n");
 
         if( ob->query("max_force") < 500
           &&ob->query("force") < 700 )
-                return notify_fail("ÄãÍÆÁË°ëÌì£¬µ«ÊÇÊ²Ã´Ò²Ã»ÓÐ·¢ÏÖ¡£\n");
+                return notify_fail("ä½ æŽ¨äº†åŠå¤©ï¼Œä½†æ˜¯ä»€ä¹ˆä¹Ÿæ²¡æœ‰å‘çŽ°ã€‚\n");
 
-        message_vision(HIR"$N·¢Á¦ÓÚÕÆÉÏ£¬´óºÈÒ»Éù£º¿ª£¬¾Í¼ûÊ¯Í·ÂýÂýµÄÒÆ¶¯¿ª£¬Äã¿´µ½Ò»Êø¹âÏßÕÕÁË½øÀ´¡£\n"NOR,ob);
+        message_vision(HIR"$Nå‘åŠ›äºŽæŽŒä¸Šï¼Œå¤§å–ä¸€å£°ï¼šå¼€ï¼Œå°±è§çŸ³å¤´æ…¢æ…¢çš„ç§»åŠ¨å¼€ï¼Œä½ çœ‹åˆ°ä¸€æŸå…‰çº¿ç…§äº†è¿›æ¥ã€‚\n"NOR,ob);
                 set("exits/out", __DIR__"shulin1");
                 ob->set("force",0);
                 remove_call_out("close");
@@ -51,7 +51,7 @@ int do_push(string arg)
 }
 void close(object room)
 {
-        message("vision","Ö»Ìý¿©Ö¨Ò»Éù£¬Ê¯Í·ÓÖÒÆÁË»ØÀ´¡£\n", room);
+        message("vision","åªå¬å’¯å±ä¸€å£°ï¼ŒçŸ³å¤´åˆç§»äº†å›žæ¥ã€‚\n", room);
         room->delete("exits/out");
 }       
                 
@@ -63,8 +63,8 @@ void pig_appear(object ob)
 
       if( objectp(present("zhu guai") ) ) return ;
       if( query_temp("done") ) return ;
-        message_vision(HIC"ºöÈ»Ò»ÕóÒõ·ç´µÀ´£¬Ò»¸öÍ·´óÖíÏò$N³åÀ´¡£\n",ob);
-        message_vision("ËÆºõÖí»¹Ïò$NºÇºÇµÃÐ¦×Å¡£\n"NOR,ob);
+        message_vision(HIC"å¿½ç„¶ä¸€é˜µé˜´é£Žå¹æ¥ï¼Œä¸€ä¸ªå¤´å¤§çŒªå‘$Nå†²æ¥ã€‚\n",ob);
+        message_vision("ä¼¼ä¹ŽçŒªè¿˜å‘$Nå‘µå‘µå¾—ç¬‘ç€ã€‚\n"NOR,ob);
         pig->move(where);
         ob->set_temp("see_pig",1);
        where->set_temp("done",1);

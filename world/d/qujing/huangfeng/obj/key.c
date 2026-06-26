@@ -7,13 +7,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name(HIY "½ğÔ¿³×" NOR, ({ "jin yaoshi","key","golden key","yaoshi" }));
+  set_name(HIY "é‡‘é’¥åŒ™" NOR, ({ "jin yaoshi","key","golden key","yaoshi" }));
   set_weight(500);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»°Ñ´¿½ğ´òÖÆ¶ø³ÉµÄÔ¿³×. \n");
-    set("unit", "°Ñ");
+    set("long", "ä¸€æŠŠçº¯é‡‘æ‰“åˆ¶è€Œæˆçš„é’¥åŒ™. \n");
+    set("unit", "æŠŠ");
     set("material", "gold");
     set("no_give", 1);
 //    set("name_recognized", "golden key");
@@ -28,7 +28,7 @@ void init ()
 
 void destruct_me (object me)
 {
-  message_vision(HIY "Ö»¼ûÒ»µÀ½ğ¹âÉÁ¹ı£¬½ğÔ¿³×Í»È»²»¼ûÁË!\n" NOR,me);
+  message_vision(HIY "åªè§ä¸€é“é‡‘å…‰é—ªè¿‡ï¼Œé‡‘é’¥åŒ™çªç„¶ä¸è§äº†!\n" NOR,me);
   destruct (me);
 }
 

@@ -1,4 +1,4 @@
-//ÕâÖÖ¸ú»·¾³ÓĞ¹ØµÄ¶«Î÷,busyÔ½¶à,bugÔ½ÉÙ
+//è¿™ç§è·Ÿç¯å¢ƒæœ‰å…³çš„ä¸œè¥¿,busyè¶Šå¤š,bugè¶Šå°‘
 inherit ROOM;
 #include <room.h>
 #include <ansi.h>
@@ -7,11 +7,11 @@ void create ()
 {
   int north=(POS/10+4)%5*10+POS%10,south=(POS/10+1)%5*10+POS%10,
       east=POS/10*10+(POS%10+1)%5,west=POS/10*10+(POS%10+4)%5;
-  set ("short", "ÉñÅ©Ò©ÆÔ");
+  set ("short", "ç¥å†œè¯åœƒ");
   set ("long", @LONG
 
-ÂÒ»¨½¥ÓûÃÔÈËÑÛ,Ç±²İ²ÅÄÜÃ»ÂíÌã.ÕâÀïÍò»¨ÏÊåû,²İÒ©
-Æ·ÖÖºÜ¶à,Ëµ²»¶¨¾Í²ØÁËÊ²Ã´ÆæÕäÒì²İ.
+ä¹±èŠ±æ¸æ¬²è¿·äººçœ¼,æ½œè‰æ‰èƒ½æ²¡é©¬è¹„.è¿™é‡Œä¸‡èŠ±é²œå¦,è‰è¯
+å“ç§å¾ˆå¤š,è¯´ä¸å®šå°±è—äº†ä»€ä¹ˆå¥‡çå¼‚è‰.
 
 LONG);
 
@@ -30,7 +30,7 @@ void init() {
   if (present("baicao shen",this_object())) return;
   if (!present("yao chu",me)) return;
    me->start_busy(random(2)+1);
-  tell_object(me,GRN"ËÄÖÜ²İÄ¾´ÔÉú,Äã¾Ù²½Î¬¼è¡£\n"NOR);
+  tell_object(me,GRN"å››å‘¨è‰æœ¨ä¸›ç”Ÿ,ä½ ä¸¾æ­¥ç»´è‰°ã€‚\n"NOR);
  
 add_action("do_cast", "cast");
   if (random(10)) return;
@@ -43,7 +43,7 @@ add_action("do_cast", "cast");
 void greeting(object me,object env) {
   if (!me || environment(me)!=env) return;
    me->start_busy(2);
-  tell_object(me,MAG"Äã¿´µ½²İ´ÔÖĞËÆºõÓĞĞ©ÒìÑù£¬²»ÓÉÍ£×¡½Å²½£¬Ïë¿´¸ö×ĞÏ¸¡£\n"NOR);
+  tell_object(me,MAG"ä½ çœ‹åˆ°è‰ä¸›ä¸­ä¼¼ä¹æœ‰äº›å¼‚æ ·ï¼Œä¸ç”±åœä½è„šæ­¥ï¼Œæƒ³çœ‹ä¸ªä»”ç»†ã€‚\n"NOR);
   call_out("greeting1",2,me,env);
 }
 
@@ -54,18 +54,18 @@ void greeting1(object me,object env) {
      {
       environment(me)->set_temp("wayao1",1);
       environment(me)->delete_temp("wayao2");
-      tell_object(me,MAG"ÄãµÄÑÛÇ°Ò»ÁÁ£¬¿´µ½Ò»¿Å"HIY"ÆÕÍ¨Ò©²Ä"NOR MAG"²ØÔÚ²İ´ÔÖĞ¡£\n\n"NOR);
+      tell_object(me,MAG"ä½ çš„çœ¼å‰ä¸€äº®ï¼Œçœ‹åˆ°ä¸€é¢—"HIY"æ™®é€šè¯æ"NOR MAG"è—åœ¨è‰ä¸›ä¸­ã€‚\n\n"NOR);
      }
   else {
       environment(me)->set_temp("wayao2",1);
       environment(me)->delete_temp("wayao1");
-      tell_object(me,MAG"ÄãµÄÑÛÇ°Ò»ÁÁ£¬¿´µ½Ò»¿Å"HIR"Õä¹óÒ©²Ä"NOR MAG"²ØÔÚ²İ´ÔÖĞ¡£\n\n"NOR);
+      tell_object(me,MAG"ä½ çš„çœ¼å‰ä¸€äº®ï¼Œçœ‹åˆ°ä¸€é¢—"HIR"çè´µè¯æ"NOR MAG"è—åœ¨è‰ä¸›ä¸­ã€‚\n\n"NOR);
      }      
 }
 int do_cast(string arg)
 {
 object me=this_player();
 if ( arg !="qiankun on baicao xian"||arg!="qiankun") return 0;
-     else {write("ÓÃÇ¬À¤¶Ô¸¶°Ù²İÏÉ£¿²»ºÃ°É£¿\n"); return 1;}
+     else {write("ç”¨ä¹¾å¤å¯¹ä»˜ç™¾è‰ä»™ï¼Ÿä¸å¥½å§ï¼Ÿ\n"); return 1;}
 }
 

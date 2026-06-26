@@ -11,18 +11,18 @@ void announce(object who)
     if(!this_object()) return;
     if(!who) return;
     CHANNEL_D->do_channel(this_object(), "rumor", 
-            who->query("name")+"µÃµ½ÁË"+name()+"£¡\n");
+            who->query("name")+"å¾—åˆ°äº†"+name()+"ï¼\n");
 }
 
 void create()
 {
-        set_name("¼ŞÒÂ", ({"jia yi", "jiayi"}));
+        set_name("å«è¡£", ({"jia yi", "jiayi"}));
         set_weight(40);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Å®º¢×Ó×öÃÎ¶¼ÏëµÃµ½µÄ¼ŞÒÂ¡£ÆÕÍ¨ÀèÃñÓÖÔõÂòµÃÆğ£¿£¡\n");
-                set("unit", "Ì×");
+                set("long", "å¥³å­©å­åšæ¢¦éƒ½æƒ³å¾—åˆ°çš„å«è¡£ã€‚æ™®é€šé»æ°‘åˆæ€ä¹°å¾—èµ·ï¼Ÿï¼\n");
+                set("unit", "å¥—");
                 set("value", 50000);
                     
         }

@@ -1,5 +1,5 @@
 // write by canoe
-// ²éÑ¯ÀëÏßplayer×´Ì¬
+// æŸ¥è¯¢ç¦»çº¿playerçŠ¶æ€
 #include <ansi.h>
 int help(object me);
 int main(object me, string name)
@@ -15,19 +15,19 @@ int main(object me, string name)
         	flag=1;
         	ob = new(USER_OB);
         	ob->set("id", name);
-        	if (!ob->restore()) return notify_fail("Ã»ÓĞÕâ¸öÍæ¼Ò¡£\n");
+        	if (!ob->restore()) return notify_fail("æ²¡æœ‰è¿™ä¸ªç©å®¶ã€‚\n");
         	}
-        write("\n"+HIY+ob->name(1)+NOR+"×´Ì¬ÈçÏÂ£ºÃÅÅÉ£º"+HIY);
-        write(ob->query("family/family_name")?ob->query("family/family_name"):"ÆÕÍ¨°ÙĞÕ");
-        write(NOR+"ÎäÑ§£º"+HIY+ob->query("combat_exp")+NOR+"\tµÀĞĞ£º"+HIY+COMBAT_D->chinese_daoxing(ob->query("daoxing"))+NOR+"\n");
-        write("ÄÚÁ¦£º"+HIY+ob->query("max_force")+NOR+"\t·¨Á¦£º"+HIY+ob->query("max_mana")+NOR+"\tÎ÷ÓÎÀú³Ì£º"+HIY+FINGER_D->age_string((int)ob->query("mud_age"))+NOR+"\n");
+        write("\n"+HIY+ob->name(1)+NOR+"çŠ¶æ€å¦‚ä¸‹ï¼šé—¨æ´¾ï¼š"+HIY);
+        write(ob->query("family/family_name")?ob->query("family/family_name"):"æ™®é€šç™¾å§“");
+        write(NOR+"æ­¦å­¦ï¼š"+HIY+ob->query("combat_exp")+NOR+"\té“è¡Œï¼š"+HIY+COMBAT_D->chinese_daoxing(ob->query("daoxing"))+NOR+"\n");
+        write("å†…åŠ›ï¼š"+HIY+ob->query("max_force")+NOR+"\tæ³•åŠ›ï¼š"+HIY+ob->query("max_mana")+NOR+"\tè¥¿æ¸¸å†ç¨‹ï¼š"+HIY+FINGER_D->age_string((int)ob->query("mud_age"))+NOR+"\n");
         skl = ob->query_skills();
         if(!sizeof(skl))
                 {
-		write(ob->name(1)+ "Ä¿Ç°²¢Ã»ÓĞÑ§»áÈÎºÎ¼¼ÄÜ¡£\n");
+		write(ob->name(1)+ "ç›®å‰å¹¶æ²¡æœ‰å­¦ä¼šä»»ä½•æŠ€èƒ½ã€‚\n");
 		return 1;
 	        }
-        write( "Ä¿Ç°ËùÕÆÎÕµÄ¼¼ÄÜÈçÏÂ£º\n");
+        write( "ç›®å‰æ‰€æŒæ¡çš„æŠ€èƒ½å¦‚ä¸‹ï¼š\n");
         sname  = sort_array( keys(skl), (: strcmp :) );
 	map = ob->query_skill_map();
 	if( mapp(map) ) mapped = values(map);
@@ -38,7 +38,7 @@ int main(object me, string name)
 		 {
 		printf("%s%s%-40s" NOR " - %-10s %4d/%5d\n", 
 		(lrn[sname[i]] >= (skl[sname[i]]+1) * (skl[sname[i]]+1)) ? HIM : "",
-		(member_array(sname[i], mapped)==-1? "  ": HIR"¡ï"NOR),
+		(member_array(sname[i], mapped)==-1? "  ": HIR"â˜…"NOR),
 		to_chinese(sname[i]) + " (" + sname[i] + ")",
 		SKILL_D(sname[i])->level_description(skl[sname[i]]),
 		skl[sname[i]], (int)lrn[sname[i]],);
@@ -51,8 +51,8 @@ int main(object me, string name)
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½£ºadcheck <id>
-²ì¿´Ä³¸öÍæ¼Ò×´Ì¬£¬°üÀ¨²»ÔÚÏßµÄ¡£
+æŒ‡ä»¤æ ¼å¼ï¼šadcheck <id>
+å¯Ÿçœ‹æŸä¸ªç©å®¶çŠ¶æ€ï¼ŒåŒ…æ‹¬ä¸åœ¨çº¿çš„ã€‚
 HELP
 	);
     return 1;

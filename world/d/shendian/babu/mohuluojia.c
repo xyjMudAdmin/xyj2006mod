@@ -5,11 +5,11 @@ string ask_tianshen();
 
 void create()
 {
-       set_name(HIR"Ä¦ºôÂŞåÈ"NOR, ({"mohu luojia"}));
-        set("long","Ò»¸ö´óòşÉñ£¬ÈËÉí¶øÉßÍ·¡£\n");
-       set("gender", "ÄĞĞÔ");
+       set_name(HIR"æ‘©å‘¼ç½—è¿¦"NOR, ({"mohu luojia"}));
+        set("long","ä¸€ä¸ªå¤§èŸ’ç¥ï¼Œäººèº«è€Œè›‡å¤´ã€‚\n");
+       set("gender", "ç”·æ€§");
        set("age", 20);
-        set("title", HIB"°Ë²¿ÌìÁú"NOR);
+        set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
         set("int", 25);
        set("attitude", "heroism");
         set("combat_exp", 1200000);
@@ -44,9 +44,9 @@ void create()
         map_skill("dodge", "moshenbu");
         map_skill("parry", "yueya-chan");
         map_skill("fork", "yueya-chan");
-        create_family("»ğÔÆ¶´", 2, "À¶");
+        create_family("ç«äº‘æ´", 2, "è“");
         set("inquiry", ([
-                "ÖÚÉñµî" : (: ask_tianshen :),
+                "ä¼—ç¥æ®¿" : (: ask_tianshen :),
                 "shendian" : (: ask_tianshen :),
                 "done" : (: ask_done :),
                 ]) );
@@ -59,18 +59,18 @@ string ask_tianshen()
         object me = this_player();
     object mixin;
    if ( (string)me->query_temp("babu/mohuluojia") == "begin")
-              return "¶«Î÷ËÍµ½ÁËÂğ£¿\n";
+              return "ä¸œè¥¿é€åˆ°äº†å—ï¼Ÿ\n";
         if ( (string)me->query_temp("babu/mohuluojia") == "done")
-         return "ÎÒ²»ÊÇÒÑ¾­¸æËßÄãÁËÂğ£¿\n";
+         return "æˆ‘ä¸æ˜¯å·²ç»å‘Šè¯‰ä½ äº†å—ï¼Ÿ\n";
         if ( (string)me->query_temp("mohuluojia/mixin") == "done")
-      return "ĞÅÒÑ¾­¸øÄãÁËÅ¶£¡\n";
-  command("say ÄãÏëÖªµÀÖÚÉñÖ®µîÔÚÄÄÀï°¡£¿\n");
+      return "ä¿¡å·²ç»ç»™ä½ äº†å“¦ï¼\n";
+  command("say ä½ æƒ³çŸ¥é“ä¼—ç¥ä¹‹æ®¿åœ¨å“ªé‡Œå•Šï¼Ÿ\n");
   command("hmm ");
-  command("say ¸æËßÄãÒ²¿ÉÒÔ£¬ÄãÏÈ°ïÎÒ°ÑÕâ¸ö¶«Î÷ËÍ¸ø°¢ĞŞÂŞ¡£\n");
+  command("say å‘Šè¯‰ä½ ä¹Ÿå¯ä»¥ï¼Œä½ å…ˆå¸®æˆ‘æŠŠè¿™ä¸ªä¸œè¥¿é€ç»™é˜¿ä¿®ç½—ã€‚\n");
  me->set_temp("babu/mohuluojia","begin");
   mixin = new("/d/shendian/babu/obj/mixin");
   mixin->move(me);
- return "ËÍÍê»ØÀ´¿ÉÒª¸æËßÎÒÍê³ÉÁËÅ¶£¡\n";
+ return "é€å®Œå›æ¥å¯è¦å‘Šè¯‰æˆ‘å®Œæˆäº†å“¦ï¼\n";
 }
 string ask_done()
 {
@@ -78,15 +78,15 @@ string ask_done()
      if(me->query_temp("babu/mohuluojia") == "begin")
     {
     if(me->query_temp("mohuluojia/mixin") == "begin")
-            return "¶«Î÷ËÍµ½ÁËÂğ£¿\n";
-  command("say ¶÷£¬¸ÉµÄ²»´í£¡\n");
-  command("say ÄãÈ¥ÕÒÌìÉñµÛÊÍ°É£¡\n");
+            return "ä¸œè¥¿é€åˆ°äº†å—ï¼Ÿ\n";
+  command("say æ©ï¼Œå¹²çš„ä¸é”™ï¼\n");
+  command("say ä½ å»æ‰¾å¤©ç¥å¸é‡Šå§ï¼\n");
     me->set_temp("babu/mohuluojia","done");
     me->delete_temp("mohuluojia/mixin");
-    return "È¥°É! \n";
+    return "å»å§! \n";
     }
     else
     {
-    return "Íê³ÉÊ²Ã´ÁË£¿\n";
+    return "å®Œæˆä»€ä¹ˆäº†ï¼Ÿ\n";
     }
 }

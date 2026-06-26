@@ -1,17 +1,17 @@
 //Cracked by Roath
 // /d/jz/in.c
-// ÑıÉñÖ®Õù 1.0
+// å¦–ç¥ä¹‹äº‰ 1.0
 // by happ@YSZZ 200.04.02
 
 inherit ROOM;
 void create()
 {
-  set ("short", "ÄÚÊÒ");
+  set ("short", "å†…å®¤");
   set ("long", @LONG
 
-ÕâÊÇÒ»¸ö²¼ÖÃµÄºÜµÃÌåµÄ·¿¼ä£¬Åè¾°£¬ÆÁ·ç£¬ÑùÑù¶¼ÈÃÈË¾õµÃ°Ú
-µÄºÜºÏÊÊ¡£Ò»×ß½øÀ´£¬Äã¾ÍÎÅµ½Ò»ÖÖÇàÏã£¬µ±È»Ò²Ö»ÓĞ¹Ù»ÂÈË¼Ò
-²Å»áÓĞÈç´ËµÄ°ÚÉè¡£
+è¿™æ˜¯ä¸€ä¸ªå¸ƒç½®çš„å¾ˆå¾—ä½“çš„æˆ¿é—´ï¼Œç›†æ™¯ï¼Œå±é£ï¼Œæ ·æ ·éƒ½è®©äººè§‰å¾—æ‘†
+çš„å¾ˆåˆé€‚ã€‚ä¸€èµ°è¿›æ¥ï¼Œä½ å°±é—»åˆ°ä¸€ç§é’é¦™ï¼Œå½“ç„¶ä¹Ÿåªæœ‰å®˜å®¦äººå®¶
+æ‰ä¼šæœ‰å¦‚æ­¤çš„æ‘†è®¾ã€‚
 LONG);
 
   set("exits", ([ /* sizeof() == 1 */
@@ -27,6 +27,6 @@ int valid_leave(object me, string dir)
 
         if (objectp(present("liu hong", environment(me)))
          || objectp(present("li biao", environment(me))) )
-        return notify_fail("ÄãÏÖÔÚ²»ÄÜÀëÈ¥£¡\n");
+        return notify_fail("ä½ ç°åœ¨ä¸èƒ½ç¦»å»ï¼\n");
         return ::valid_leave(me, dir);
 }

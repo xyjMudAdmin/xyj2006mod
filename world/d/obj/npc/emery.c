@@ -1,4 +1,4 @@
-/* ÑıÉñÖ®Õù 2.0 */
+/* å¦–ç¥ä¹‹äº‰ 2.0 */
 // by happ 2000.9.14
 
 
@@ -7,8 +7,8 @@ inherit NPC;
 int random_go(object me, string* dirs,int i);
 mapping maps;
 
-string *first_name = ({ "ËÄÑÛ","ÈíÌå","±äÉ«","Èı½Å","¾ŞÍ·","³¤ÑÀ" });
-string *last_name  = ({ "ÉúÎï","ÒìĞÎ","ÅÀĞĞÎï","¹ÖÎï","¹ÖÊŞ" });
+string *first_name = ({ "å››çœ¼","è½¯ä½“","å˜è‰²","ä¸‰è„š","å·¨å¤´","é•¿ç‰™" });
+string *last_name  = ({ "ç”Ÿç‰©","å¼‚å½¢","çˆ¬è¡Œç‰©","æ€ªç‰©","æ€ªå…½" });
 
 void create()
 {
@@ -55,7 +55,7 @@ void init()
 void greeting()
 {
         object me=this_object();
-        tell_room(environment(me),"Ö»¼û¹ÖÊŞË²¼ä³åÉÏÁË¾ÅÌì£¬ÏûÊÅÔÚÔÆÖĞ£¡\n");
+        tell_room(environment(me),"åªè§æ€ªå…½ç¬é—´å†²ä¸Šäº†ä¹å¤©ï¼Œæ¶ˆé€åœ¨äº‘ä¸­ï¼\n");
 
         destruct(me);
 }

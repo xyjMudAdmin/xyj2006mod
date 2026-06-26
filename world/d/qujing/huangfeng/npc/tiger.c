@@ -5,16 +5,16 @@ inherit NPC;
 
 void create()
 {
-   set_name("斑斓猛虎", ({ "lao hu","tiger" }) );
-   set("race", "野兽");
+   set_name("鏂戞枔鐚涜檸", ({ "lao hu","tiger" }) );
+   set("race", "閲庡吔");
    set("age", 3);
-   set("long", "他是黄风怪的前路先锋。\n");
+   set("long", "浠栨槸榛勯鎬殑鍓嶈矾鍏堥攱銆俓n");
    set("str", 32);
    set("max_kee",400);
    set("kee",400);
    set("dex", 36);
 
-   set("limbs", ({ "头部", "身体", "前脚", "后脚", "尾巴" }) );
+   set("limbs", ({ "澶撮儴", "韬綋", "鍓嶈剼", "鍚庤剼", "灏惧反" }) );
    set("verbs", ({ "bite", "claw" }) );
    set_skill("unarmed",50);
    set_skill("parry",50);
@@ -29,7 +29,7 @@ void create()
 void die()
 {
         object ob = this_object();
-        message_vision(HIC"只见$N卧倒在地，居然显了人形。\n"NOR,ob);
-        ob->set_name("前路先锋",({"xian feng","tiger"}));
+        message_vision(HIC"鍙$N鍗у�掑湪鍦帮紝灞呯劧鏄句簡浜哄舰銆俓n"NOR,ob);
+        ob->set_name("鍓嶈矾鍏堥攱",({"xian feng","tiger"}));
         ::die();
 }

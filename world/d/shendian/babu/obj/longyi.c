@@ -7,13 +7,13 @@ inherit ARMOR;
 
 void create()
 {
-   set_name(HIY"ÁúÉñ"+HIB"Ö®Òí"NOR, ({HIR"long yi"NOR,"yi"}));
+   set_name(HIY"é¾™ç¥"+HIB"ä¹‹ç¿¼"NOR, ({HIR"long yi"NOR,"yi"}));
   set_weight(100);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¶ÔÁúÉñÉíÉÏµÄÒí¡£\n");
-    set("unit", "¶Ô");
+    set("long", "ä¸€å¯¹é¾™ç¥èº«ä¸Šçš„ç¿¼ã€‚\n");
+    set("unit", "å¯¹");
  set("no_sell", 1);
  set("no_drop", 1);
  set("no_put",1);

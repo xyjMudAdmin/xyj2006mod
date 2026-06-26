@@ -30,7 +30,7 @@ string seek_ip_address(string ip)
         else ip_config="/adm/etc/163ip5";
 
         str = read_file(ip_config);
-        if (!str) return "ÎÄ¼şÎª¿Õ¡£";
+        if (!str) return "æ–‡ä»¶ä¸ºç©ºã€‚";
         ip_address = explode(str, "\n");
         for (i = 0; i < sizeof(ip_address); i++) {
                 if (atoi(ip_address[i][0..2])==atoi(user_ip[0])) {
@@ -45,11 +45,11 @@ string seek_ip_address(string ip)
                                         k++;
                         }
                         if ( k == 3 ) {
-                                return ip_address[i][32..]+"¡£";
+                                return ip_address[i][32..]+"ã€‚";
                         }
                         k=0;
                 }
         }
-        return "ÊÇ¸öÎ´ÖªµÄIPËùÊôµØÖ·¡£";
+        return "æ˜¯ä¸ªæœªçŸ¥çš„IPæ‰€å±åœ°å€ã€‚";
 
 }

@@ -6,12 +6,12 @@ inherit F_MASTER;
 
 void create()
 {
-        set_name("Âè×æ", ({"ma zu","mazu","haishen","niangniang"}));
+        set_name("å¦ˆç¥–", ({"ma zu","mazu","haishen","niangniang"}));
 
-	set("long","´«ËµÖÐÊØ»¤º£½çµÄÅ®Éñ£¬±£ÓÓº£Ãñ³öº£Æ½°²£®\n");
-    set("gender", "Å®ÐÔ");
+	set("long","ä¼ è¯´ä¸­å®ˆæŠ¤æµ·ç•Œçš„å¥³ç¥žï¼Œä¿ä½‘æµ·æ°‘å‡ºæµ·å¹³å®‰ï¼Ž\n");
+    set("gender", "å¥³æ€§");
        set("age", 30);
-       set("title", HIB"º£ÉñÄïÄï"NOR);
+       set("title", HIB"æµ·ç¥žå¨˜å¨˜"NOR);
        set("class","dragon");
        set("attitude", "peaceful");
        set("shen_type", 1);
@@ -58,7 +58,7 @@ void create()
                 (: perform_action, "unarmed", "sheshen" :),
                 (: perform_action, "fork", "fengbo" :),
                 }) );
-        create_family("¶«º£Áú¹¬", 1, "Ë®×å");
+        create_family("ä¸œæµ·é¾™å®«", 1, "æ°´æ—");
 	set_temp("apply/armor",250);
 	set_temp("apply/damage",250);
 	setup();
@@ -72,20 +72,20 @@ void attempt_apprentice(object ob)
        
        
        if (ob->query("obstacle/number") < 26) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Äã»¹ÊÇÏÈ³öÈ¥´³µ´Ò»·¬°É£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "ä½ è¿˜æ˜¯å…ˆå‡ºåŽ»é—¯è¡ä¸€ç•ªå§ï¼\n");
         command("sigh");
         return;
         }
 
       if (((int)ob->query("daoxing") < 1000000 )) {
-         command("say " + RANK_D->query_rude(ob) + "ÕâµãÈý½ÅÃ¨µÄ°ÑÊ½ÔõÃ´ÄÜ°ÝÎÒÎªÊ¦£¿»ØÈ¥Á·Á·°Ñ!");
+         command("say " + RANK_D->query_rude(ob) + "è¿™ç‚¹ä¸‰è„šçŒ«çš„æŠŠå¼æ€Žä¹ˆèƒ½æ‹œæˆ‘ä¸ºå¸ˆï¼Ÿå›žåŽ»ç»ƒç»ƒæŠŠ!");
          return;
        }
        
        
        command("smile");
-        command("say ÄÑµÃ" + RANK_D->query_respect(ob) +
-		"ÓÐ´ËÐÄÖ¾£¬»¹ÍûÈÕºó¶à¼ÓÅ¬Á¦£¬ÎªÎÒË®×åÕù¹â¡£\n");
+        command("say éš¾å¾—" + RANK_D->query_respect(ob) +
+		"æœ‰æ­¤å¿ƒå¿—ï¼Œè¿˜æœ›æ—¥åŽå¤šåŠ åŠªåŠ›ï¼Œä¸ºæˆ‘æ°´æ—äº‰å…‰ã€‚\n");
         command("recruit " + ob->query("id") );
 	return;
 }
@@ -94,6 +94,6 @@ int recruit_apprentice(object ob)
 {
         if( ::recruit_apprentice(ob) )
               ob->set("class", "dragon");
-        ob->set("title", HIB"Âè×æÄïÄï´«ÈË"NOR);
+        ob->set("title", HIB"å¦ˆç¥–å¨˜å¨˜ä¼ äºº"NOR);
 }
 

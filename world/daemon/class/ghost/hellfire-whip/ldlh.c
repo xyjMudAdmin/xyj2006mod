@@ -19,42 +19,42 @@ int perform(object me, object target)
         ||      target->is_corpse()
         ||      target==me)
                 {if(me->query_temp("ldlh")) {remove_effect(me);return 1;}
-                  else	return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸ÁùµÀÂÖ»Ø¡¹£¿\n");}
+                  else	return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œå…­é“è½®å›žã€ï¼Ÿ\n");}
         
-        if(time()-(int)me->query_temp("ldlh_end") < 10) return notify_fail("²»ÄÜÆµ·±³öÈë¡¸ÁùµÀÂÖ»Ø¡¹£¡\n");
+        if(time()-(int)me->query_temp("ldlh_end") < 10) return notify_fail("ä¸èƒ½é¢‘ç¹å‡ºå…¥ã€Œå…­é“è½®å›žã€ï¼\n");
 
         
         if(me->query_temp("ldlh")) {remove_effect(me);return 1;}
         
             
         if(!me->is_fighting())
-                return notify_fail("¡¸ÁùµÀÂÖ»Ø¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œå…­é“è½®å›žã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
 
-        if(me->query("family/family_name") != "ÑÖÂÞµØ¸®")
-                return notify_fail("[ÁùµÀÂÖ»Ø]ÊÇÑÖÂÞµØ¸®²»´«Ö®ÃÜ£¡\n");
+        if(me->query("family/family_name") != "é˜Žç½—åœ°åºœ")
+                return notify_fail("[å…­é“è½®å›ž]æ˜¯é˜Žç½—åœ°åºœä¸ä¼ ä¹‹å¯†ï¼\n");
         
         if((int)me->query("force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("kee") < 300 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
         
         if (me->query_skill_mapped("force")!="tonsillit")
-            return notify_fail("¡¸ÁùµÀÂÖ»Ø¡¹±ØÐëÅäºÏÉãÆø¾÷²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œå…­é“è½®å›žã€å¿…é¡»é…åˆæ‘„æ°”è¯€æ‰èƒ½ä½¿ç”¨ã€‚\n");
               
         if (me->query_skill_mapped("spells")!="gouhunshu")
-            return notify_fail("¡¸ÁùµÀÂÖ»Ø¡¹±ØÐëÅäºÏ¹´»êÊõ²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œå…­é“è½®å›žã€å¿…é¡»é…åˆå‹¾é­‚æœ¯æ‰èƒ½ä½¿ç”¨ã€‚\n");
         
         if((int)me->query_skill("hellfire-whip", 1) < 150)
-                return notify_fail("ÄãµÄÁÒ»ð±Þ¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„çƒˆç«éž­çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
         
         if((int)me->query_skill("gouhunshu", 1) < 100)
-                return notify_fail("ÄãµÄ¹´»êÊõ¼¶±ð»¹²»¹»£¬²¼²»ÁË¡¸ÁùµÀÂÖ»Ø¡¹ÃÔÕó£¡\n");
+                return notify_fail("ä½ çš„å‹¾é­‚æœ¯çº§åˆ«è¿˜ä¸å¤Ÿï¼Œå¸ƒä¸äº†ã€Œå…­é“è½®å›žã€è¿·é˜µï¼\n");
         
         weapon=me->query_temp("weapon");
         
        
-        message_vision(HIW"\n$N¿ÚÖÐÄîÄîÓÐ´Ê£º°ãÈô²¨ÂÞÃÜ£¬°ãÈô²¨ÂÞÃÜ£¬¿àÄÑÖÚÉúÓëÎÒ¹²¶éÁùµÀ£¬ÔÙ¶ÉÂÖ»Ø¡£\n"NOR,me);
+        message_vision(HIW"\n$Nå£ä¸­å¿µå¿µæœ‰è¯ï¼šèˆ¬è‹¥æ³¢ç½—å¯†ï¼Œèˆ¬è‹¥æ³¢ç½—å¯†ï¼Œè‹¦éš¾ä¼—ç”Ÿä¸Žæˆ‘å…±å •å…­é“ï¼Œå†æ¸¡è½®å›žã€‚\n"NOR,me);
         me->set_temp("lunhui",0);
         me->set_temp("ldlh",1);
         me->set_temp("ldlh_time",60+random((me->query_skill("force")+me->query_skill("whip"))/6));
@@ -89,7 +89,7 @@ void remove_effect(object me)
 	remove_call_out("check_fight");
 	me->delete_temp("ldlh");
 	me->delete_temp("lunhui");
-	message_vision(HIW"$N´Ó¡¸ÁùµÀÂÖ»Ø¡¹×ßÁË³öÀ´¡£\n"NOR, me);
+	message_vision(HIW"$Nä»Žã€Œå…­é“è½®å›žã€èµ°äº†å‡ºæ¥ã€‚\n"NOR, me);
 	me->set_temp("ldlh_end", time() );
 }
 

@@ -7,10 +7,10 @@ inherit ITEM;
 
 void create()
 {
-  set_name(HIM "±ä"+ HIR "É«" + HIC "Áú"NOR, ({ "bianse long","long"})); 
+  set_name(HIM "å˜"+ HIR "è‰²" + HIC "é¾™"NOR, ({ "bianse long","long"})); 
   set_weight(100);
-  set("long","Ò»Ö»¿É°®ÁæÀşµÄòáòæ£¬Ò²½Ğ±äÉ«Áú¡£ÕâÃ´¹ÔÇÉµÄĞ¡¶¯Îï£¬¶¼Ï²»¶¿´¿´µÄ(kan).\n");
-  set("unit", "Ö»");
+  set("long","ä¸€åªå¯çˆ±ä¼¶ä¿çš„èœ¥èœ´ï¼Œä¹Ÿå«å˜è‰²é¾™ã€‚è¿™ä¹ˆä¹–å·§çš„å°åŠ¨ç‰©ï¼Œéƒ½å–œæ¬¢çœ‹çœ‹çš„(kan).\n");
+  set("unit", "åª");
   set("value",100);
   setup();
 }
@@ -32,7 +32,7 @@ int do_get (string arg)
   if (arg != "bianse long" && arg != "long" && arg != "all")
     return 0;
 
-  message_vision("$NÉì³öÊÖÈ¥×½$n£¬$nÒ»°ÚÎ²°Í´Ó$NÊÖÖĞÓÎ×ßÁË¡£\n",who,bslong);
+  message_vision("$Nä¼¸å‡ºæ‰‹å»æ‰$nï¼Œ$nä¸€æ‘†å°¾å·´ä»$Næ‰‹ä¸­æ¸¸èµ°äº†ã€‚\n",who,bslong);
   return 1;
 }
 
@@ -40,7 +40,7 @@ int do_get (string arg)
 int start_jump ()
 {
   object bslong = this_object();
-  string str = bslong->query("name")+"ÅÀÁËÅÀ£¬ËÄÖ»Ğ¡×¦×ÓÌØ±ğ¿É°®¡£\n";
+  string str = bslong->query("name")+"çˆ¬äº†çˆ¬ï¼Œå››åªå°çˆªå­ç‰¹åˆ«å¯çˆ±ã€‚\n";
   tell_room (environment(bslong),str);
   call_out("do_jump",5+random(5));
   return 1;
@@ -50,12 +50,12 @@ int do_jump ()
 {
   object bslong = this_object();
   string *msgs = ({
-    "à²µØÒ»Éù£¬$NÑ¸ËÙ´ÜÁË¼¸²½¡£\n",
-    "$NÅ¤ÁËÅ¤Î²°Í¡£\n",
-    "$NÇ±·ü²»¶¯¡£\n",
-    "$NµÄÍ·ÍùËÄÖÜÕÅÍû¡£\n",
-    "$NÇáÇáÒ»Ô¾£¬Ò§×¡ÁËÒ»Ö»ÎÃ×Ó¡£\n",
-    "$N¶¯ÁË¶¯¡£\n",
+    "å—–åœ°ä¸€å£°ï¼Œ$Nè¿…é€Ÿçªœäº†å‡ æ­¥ã€‚\n",
+    "$Næ‰­äº†æ‰­å°¾å·´ã€‚\n",
+    "$Næ½œä¼ä¸åŠ¨ã€‚\n",
+    "$Nçš„å¤´å¾€å››å‘¨å¼ æœ›ã€‚\n",
+    "$Nè½»è½»ä¸€è·ƒï¼Œå’¬ä½äº†ä¸€åªèšŠå­ã€‚\n",
+    "$NåŠ¨äº†åŠ¨ã€‚\n",
   });
   string str;
 
@@ -75,7 +75,7 @@ int do_jump ()
 int jump_back ()
 {
   object bslong = this_object();
-  string str = bslong->query("name")+"¾ÓÈ»Æ¾¿ÕÏûÊ§ÁË¡£\n";
+  string str = bslong->query("name")+"å±…ç„¶å‡­ç©ºæ¶ˆå¤±äº†ã€‚\n";
   tell_room (environment(bslong),str);
   destruct (bslong);
   return 1;
@@ -87,10 +87,10 @@ int do_look (string arg)
   object bslong = this_object();
 
   if (arg != "bianse long" && arg != "long" && arg != "all")
-    return notify_fail("ÄãÒª¿´Ê²Ã´£¿\n");
-        if(!who->query("m_success/±äÉ«Áú")){
-  message_vision("$N×ĞÏ¸µØ¿´×Å$n£¬ĞÄÀïÒ»ÉÁÁé¹â£¬ºÃÏóÎò³öÁËÊ²Ã´¡£\n",who,bslong);
-  who->set("m_success/±äÉ«Áú",1);
+    return notify_fail("ä½ è¦çœ‹ä»€ä¹ˆï¼Ÿ\n");
+        if(!who->query("m_success/å˜è‰²é¾™")){
+  message_vision("$Nä»”ç»†åœ°çœ‹ç€$nï¼Œå¿ƒé‡Œä¸€é—ªçµå…‰ï¼Œå¥½è±¡æ‚Ÿå‡ºäº†ä»€ä¹ˆã€‚\n",who,bslong);
+  who->set("m_success/å˜è‰²é¾™",1);
                 return 1;
                 }
   return 1;

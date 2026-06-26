@@ -15,31 +15,31 @@ int cast(object me, object target)
 
 	if( !target ) target = offensive_target(me);
 	if (!weapon = me->query_temp("weapon"))
-		return notify_fail("ÄãÃ»ÄÃ±Þ×Ó£¬ÄÃÊ²Ã´Ö¯Íø°¡£¿\n");
+		return notify_fail("ä½ æ²¡æ‹¿éž­å­ï¼Œæ‹¿ä»€ä¹ˆç»‡ç½‘å•Šï¼Ÿ\n");
 	 
       req=(int)me->query_skill("whip", 1)+(int)me->query_skill("juqingbian", 1)+(int)me->query_skill("moonforce", 1); 
 	if((int)me->query_skill("spells") < 100 || (int)me->query_skill("jueqingbian",1) < 100)
-		return notify_fail("ÄãµÄ¹¦·òµÈ¼¶»¹²»¹»£¬Ê¹²»³öÇéÍø£¡\n");
+		return notify_fail("ä½ çš„åŠŸå¤«ç­‰çº§è¿˜ä¸å¤Ÿï¼Œä½¿ä¸å‡ºæƒ…ç½‘ï¼\n");
 
 	if( !target
 	||      !target->is_character()
 	||      target->is_corpse()
 	||      target==me)
-		return notify_fail("ÄãÏë¶ÔË­Ê¹ÇéÍø£¿\n");  
+		return notify_fail("ä½ æƒ³å¯¹è°ä½¿æƒ…ç½‘ï¼Ÿ\n");  
 
 	if(target->query_temp("in_qingwang"))
-	return notify_fail(target->query("name")+"ÒÑ¾­±»ÄãµÄÇéÍøËùÀ§ÁË£¡\n");  
+	return notify_fail(target->query("name")+"å·²ç»è¢«ä½ çš„æƒ…ç½‘æ‰€å›°äº†ï¼\n");  
 
 	if((int)me->query("mana") < 200 )
-		return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 
 	if((int)me->query("sen") < 10 )
-		return notify_fail("ÄãÎÞ·¨¼¯ÖÐ¾«Á¦£¡\n");
+		return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
 
 	me->add("mana", -200);
 	me->receive_damage("sen", 10);
 
-	msg = HIB"$N´ß¶¯·¨Á¦£¬½«ÊÖÖÐ"+weapon->query("name")+HIB"Îè³ÉÒ»ÍÅ£¬»¯×öÒ»ÕÅ´óÍø£¬Ïò$nµ±Í·ÕÖÀ´¡£\n" 
+	msg = HIB"$Nå‚¬åŠ¨æ³•åŠ›ï¼Œå°†æ‰‹ä¸­"+weapon->query("name")+HIB"èˆžæˆä¸€å›¢ï¼ŒåŒ–åšä¸€å¼ å¤§ç½‘ï¼Œå‘$nå½“å¤´ç½©æ¥ã€‚\n" 
 NOR;
 
 	success = 1;
@@ -51,14 +51,14 @@ NOR;
 	dp += (int)target->query("daoxing");
 	if( ap < dp ) success = 0;
 		if(success == 1 ){
-		msg +=  HIB "$nÄÔ×ÓÀïÒ»Æ¬»ìÂÒ£¬¹íÊ¹Éñ²î°ãÍ»È»·¢´ô£¬ÉõÖÁÍü¼ÇÁË¶ãÉÁ£¬±»ÇéÍøµ±Í·ÕÖ×¡¡£\n" NOR;
+		msg +=  HIB "$nè„‘å­é‡Œä¸€ç‰‡æ··ä¹±ï¼Œé¬¼ä½¿ç¥žå·®èˆ¬çªç„¶å‘å‘†ï¼Œç”šè‡³å¿˜è®°äº†èº²é—ªï¼Œè¢«æƒ…ç½‘å½“å¤´ç½©ä½ã€‚\n" NOR;
 		target->set_temp("in_qingwang", 1);
         howlong = random((me->query_skill("spells") -100))+1;
 		if(howlong>60) howlong=60;
 		call_out("free", howlong, target);
 	}	    
 	else {
-		msg +=  HIG "$nÉñÖÇÇåÐÑ£¬²»ÎªÇéËùÀ§£¬ÇáÇáÏòÅÔÒ»Ô¾£¬¶ã¹ýÁËÇéÍøµÄÏ®»÷¡£\n" NOR;	
+		msg +=  HIG "$nç¥žæ™ºæ¸…é†’ï¼Œä¸ä¸ºæƒ…æ‰€å›°ï¼Œè½»è½»å‘æ—ä¸€è·ƒï¼Œèº²è¿‡äº†æƒ…ç½‘çš„è¢­å‡»ã€‚\n" NOR;	
 		
         	if( living(target) ) target->kill_ob(me);
 			me->start_busy(2);

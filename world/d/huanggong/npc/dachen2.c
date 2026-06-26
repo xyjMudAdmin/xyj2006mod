@@ -3,101 +3,101 @@
 inherit NPC;
 #include <reporting.h>
 string * degree_desc = ({
-       GRN "´Ó¾ÅÆ·ÏÂ ¹éµÂÖ´êª³¤ÉÏ" NOR,
-       YEL "´Ó¾ÅÆ·ÏÂ ½«ÊËÀÉ" NOR,
-       RED "´Ó¾ÅÆ·ÏÂ ÅãÈÖ¸±Î¾" NOR,
-       GRN "´Ó¾ÅÆ·ÉÏ ÎÄÁÖÀÉ" NOR,
-       CYN "´Ó¾ÅÆ·ÉÏ ÅãÈÖÐ£Î¾" NOR,
-       CYN "Õý¾ÅÆ·ÏÂ µÇÊËÀÉ" NOR,
-       GRN "Õý¾ÅÆ·ÏÂ »³»¯Ö´êª³¤ÉÏ" NOR,
-       CYN "Õý¾ÅÆ·ÉÏ ÈÊÓÂ¸±Î¾" NOR,
-       RED "Õý¾ÅÆ·ÉÏ ÈÊÓÂÐ£Î¾" NOR,
-       GRN "Õý¾ÅÆ·ÉÏ ÈåÁÖÀÉ" NOR,
-       YEL "´Ó°ËÆ·ÏÂ ³ÐÎñÀÉ" NOR,
-       MAG "´Ó°ËÆ·ÏÂ ¹éµÂË¾¸ê" NOR,
-       CYN "´Ó°ËÆ·ÏÂ ÓùÎê¸±Î¾" NOR,
-       RED "´Ó°ËÆ·ÉÏ ³Ð·îÀÉ" NOR,
-       GRN "´Ó°ËÆ·ÉÏ ÓùÎêÐ£Î¾" NOR,
-       YEL "Õý°ËÆ·ÏÂ Õ÷ÊÂÀÉ" NOR,
-       MAG "Õý°ËÆ·ÏÂ »³»¯Ë¾¸ê" NOR,
-       CYN "Õý°ËÆ·ÏÂ Ðû½Ú¸±Î¾" NOR,
-       RED "Õý°ËÆ·ÉÏ ¸øÊÂÀÉ" NOR,
-       GRN "Õý°ËÆ·ÉÏ Ðû½ÚÐ£Î¾" NOR,
-       YEL "´ÓÆßÆ·ÏÂ ÐûÒéÀÉ" NOR,
-       MAG "´ÓÆßÆ·ÏÂ ¹éµÂÖÐºî" NOR,
-       CYN "´ÓÆßÆ·ÏÂ ñ´÷â¸±Î¾" NOR,
-       RED "´ÓÆßÆ·ÉÏ ³¯É¢ÀÉ" NOR,
-       GRN "´ÓÆßÆ·ÉÏ ñ´÷âÐ£Î¾" NOR,
-       RED "´ÓÆßÆ· ÎäÆïÎ¾" NOR,
-       YEL "ÕýÆßÆ·ÏÂ ÐûµÂÀÉ" NOR,
-       MAG "ÕýÆßÆ·ÏÂ »³»¯ÖÐºî" NOR,
-       CYN "ÕýÆßÆ·ÏÂ ÖÂ¹û¸±Î¾" NOR,
-       RED "ÕýÆßÆ·ÉÏ ³¯ÇëÀÉ" NOR,
-       GRN "ÕýÆßÆ·ÉÏ ÖÂ¹ûÐ£Î¾" NOR,
-       GRN "ÕýÆßÆ· ÔÆÆïÎ¾" NOR,
-       YEL "´ÓÁùÆ·ÏÂ Í¨Ö±ÀÉ" NOR,
-       MAG "´ÓÁùÆ·ÏÂ ¹éµÂË¾½×" NOR,
-       CYN "´ÓÁùÆ·ÏÂ ÕñÍþ¸±Î¾" NOR,
-       RED "´ÓÁùÆ·ÉÏ ·îÒéÀÉ" NOR,
-       GRN "´ÓÁùÆ·ÉÏ ÕñÍþÐ£Î¾" NOR,
-       YEL "´ÓÁùÆ· ·ÉÆïÎ¾" NOR,
-       YEL "ÕýÁùÆ·ÏÂ ³ÐÒéÀÉ" NOR,
-       MAG "ÕýÁùÆ·ÏÂ »³»¯Ë¾½×" NOR,
-       CYN "ÕýÁùÆ·ÏÂ ÕÑÎä¸±Î¾" NOR,
-       RED "ÕýÁùÆ·ÉÏ ³¯ÒéÀÉ" NOR,
-       GRN "ÕýÁùÆ·ÉÏ ÕÑÎäÐ£Î¾" NOR,
-       MAG "ÕýÁùÆ· æçÆïÎ¾" NOR,
-       YEL "´ÓÎåÆ·ÏÂ ³¯É¢´ó·ò" NOR,
-       MAG "´ÓÎåÆ·ÏÂ ¹éµÂÀÉ½«" NOR,
-       CYN "´ÓÎåÆ·ÏÂ ÓÎ»÷½«¾ü" NOR,
-       RED "´ÓÎåÆ·ÉÏ ³¯Çë´ó·ò" NOR,
-       GRN "´ÓÎåÆ·ÉÏ ÓÎÆï½«¾ü" NOR,
-       CYN "´ÓÎåÆ·  Æï¶¼Î¾" NOR,
-       YEL "ÕýÎåÆ·ÏÂ ³¯Òé´ó·ò" NOR,
-       MAG "ÕýÎåÆ·ÏÂ »³»¯ÀÉ½«" NOR,
-       CYN "ÕýÎåÆ·ÏÂ ÄþÔ¶½«¾ü" NOR,
-       RED "ÕýÎåÆ·ÉÏ ÖÐÉ¢´ó·ò" NOR,
-       GRN "ÕýÎåÆ·ÉÏ ¶¨Ô¶½«¾ü" NOR,
-       RED "ÕýÎåÆ· ÉÏÆï¶¼Î¾" NOR,
-       YEL "´ÓËÄÆ·ÏÂ ÖÐ´ó·ò" NOR,
-       MAG "´ÓËÄÆ·ÏÂ ¹éµÂÖÐÀÉ½«" NOR,
-       CYN "´ÓËÄÆ·ÏÂ Ã÷Íþ½«¾ü" NOR,
-       RED "´ÓËÄÆ·ÉÏ Ì«ÖÐ´ó·ò" NOR,
-       GRN "´ÓËÄÆ·ÉÏ ÐûÍþ½«¾ü" NOR,
-       MAG "´ÓËÄÆ· Çá³µ¶¼Î¾" NOR,
-       YEL "ÕýËÄÆ·ÏÂ Í¨Òé´ó·ò" NOR,
-       MAG "ÕýËÄÆ·ÏÂ »³»¯ÖÐÀÉ½«" NOR,
-       CYN "ÕýËÄÆ·ÏÂ ×³Îä½«¾ü" NOR,
-       RED "ÕýËÄÆ·ÉÏ ÕýÒé´ó·ò" NOR,
-       GRN "ÕýËÄÆ·ÉÏ ÖÒÎä½«¾ü" NOR,
-       CYN "ÕýËÄÆ·  ÉÏÇá³µ¶¼Î¾" NOR,
-       YEL "´ÓÈýÆ· ÒøÇà¹âÂ»´ó·ò" NOR,
-       MAG "´ÓÈýÆ·ÉÏ ¹éµÂ´ó½«¾ü" NOR,
-       CYN "´ÓÈýÆ·ÉÏ ÔÆ÷â½«¾ü" NOR,
-       MAG "´ÓÈýÆ·  »¤  ¾ü" NOR,
-       GRN "ÕýÈýÆ·ÏÂ ¹éµÂ½«¾ü" NOR,
-       RED "ÕýÈýÆ·ÏÂ »³»¯½«¾ü" NOR,
-       MAG "ÕýÈýÆ·  ÉÏ»¤¾ü" NOR,
-       YEL "ÕýÈýÆ· ½ð×Ï¹âÂ»´ó·ò" NOR,
-       MAG "ÕýÈýÆ·ÉÏ »³»¯´ó½«¾ü" NOR,
-       CYN "ÕýÈýÆ·ÉÏ ¹Ú¾ü´ó½«¾ü" NOR,
-       MAG "´Ó¶þÆ·  Öù  ¹ú" NOR,
-       RED "´Ó¶þÆ· ¹âÂ»´ó·ò" NOR,
-       GRN "´Ó¶þÆ· Õò¾ü´ó½«¾ü" NOR,
-       YEL "Õý¶þÆ· ÌØ  ½ø" NOR,
-       MAG "Õý¶þÆ· ÉÏÖù¹ú" NOR,
-       MAG "Õý¶þÆ· ¸¨¹ú´ó½«¾ü" NOR,
-       CYN "´ÓÒ»Æ· ¿ª¸®ÒÇÍ¬ÈýË¾" NOR,
-       RED "´ÓÒ»Æ· ±ìÆï´ó½«¾ü" NOR,
-       HIR "¿ª¹úÏØÄÐ" NOR,
-       HIG "¿ª¹úÏØ×Ó" NOR,
-       HIY "¿ª¹úÏØ²®" NOR,
-       HIB "¿ª¹úÏØºî" NOR,
-       HIC "¿ª¹úÏØ¹«" NOR,
-       HIR "¿ª¹ú¿¤¹«" NOR,
-       HIG "¹ú    ¹«" NOR,
-       HIY "¿¤    Íõ" NOR,
-       HIW "¸¨×ôÍõ" NOR,
+       GRN "ä»Žä¹å“ä¸‹ å½’å¾·æ‰§æˆŸé•¿ä¸Š" NOR,
+       YEL "ä»Žä¹å“ä¸‹ å°†ä»•éƒŽ" NOR,
+       RED "ä»Žä¹å“ä¸‹ é™ªæˆŽå‰¯å°‰" NOR,
+       GRN "ä»Žä¹å“ä¸Š æ–‡æž—éƒŽ" NOR,
+       CYN "ä»Žä¹å“ä¸Š é™ªæˆŽæ ¡å°‰" NOR,
+       CYN "æ­£ä¹å“ä¸‹ ç™»ä»•éƒŽ" NOR,
+       GRN "æ­£ä¹å“ä¸‹ æ€€åŒ–æ‰§æˆŸé•¿ä¸Š" NOR,
+       CYN "æ­£ä¹å“ä¸Š ä»å‹‡å‰¯å°‰" NOR,
+       RED "æ­£ä¹å“ä¸Š ä»å‹‡æ ¡å°‰" NOR,
+       GRN "æ­£ä¹å“ä¸Š å„’æž—éƒŽ" NOR,
+       YEL "ä»Žå…«å“ä¸‹ æ‰¿åŠ¡éƒŽ" NOR,
+       MAG "ä»Žå…«å“ä¸‹ å½’å¾·å¸æˆˆ" NOR,
+       CYN "ä»Žå…«å“ä¸‹ å¾¡ä¾®å‰¯å°‰" NOR,
+       RED "ä»Žå…«å“ä¸Š æ‰¿å¥‰éƒŽ" NOR,
+       GRN "ä»Žå…«å“ä¸Š å¾¡ä¾®æ ¡å°‰" NOR,
+       YEL "æ­£å…«å“ä¸‹ å¾äº‹éƒŽ" NOR,
+       MAG "æ­£å…«å“ä¸‹ æ€€åŒ–å¸æˆˆ" NOR,
+       CYN "æ­£å…«å“ä¸‹ å®£èŠ‚å‰¯å°‰" NOR,
+       RED "æ­£å…«å“ä¸Š ç»™äº‹éƒŽ" NOR,
+       GRN "æ­£å…«å“ä¸Š å®£èŠ‚æ ¡å°‰" NOR,
+       YEL "ä»Žä¸ƒå“ä¸‹ å®£è®®éƒŽ" NOR,
+       MAG "ä»Žä¸ƒå“ä¸‹ å½’å¾·ä¸­ä¾¯" NOR,
+       CYN "ä»Žä¸ƒå“ä¸‹ ç¿Šéº¾å‰¯å°‰" NOR,
+       RED "ä»Žä¸ƒå“ä¸Š æœæ•£éƒŽ" NOR,
+       GRN "ä»Žä¸ƒå“ä¸Š ç¿Šéº¾æ ¡å°‰" NOR,
+       RED "ä»Žä¸ƒå“ æ­¦éª‘å°‰" NOR,
+       YEL "æ­£ä¸ƒå“ä¸‹ å®£å¾·éƒŽ" NOR,
+       MAG "æ­£ä¸ƒå“ä¸‹ æ€€åŒ–ä¸­ä¾¯" NOR,
+       CYN "æ­£ä¸ƒå“ä¸‹ è‡´æžœå‰¯å°‰" NOR,
+       RED "æ­£ä¸ƒå“ä¸Š æœè¯·éƒŽ" NOR,
+       GRN "æ­£ä¸ƒå“ä¸Š è‡´æžœæ ¡å°‰" NOR,
+       GRN "æ­£ä¸ƒå“ äº‘éª‘å°‰" NOR,
+       YEL "ä»Žå…­å“ä¸‹ é€šç›´éƒŽ" NOR,
+       MAG "ä»Žå…­å“ä¸‹ å½’å¾·å¸é˜¶" NOR,
+       CYN "ä»Žå…­å“ä¸‹ æŒ¯å¨å‰¯å°‰" NOR,
+       RED "ä»Žå…­å“ä¸Š å¥‰è®®éƒŽ" NOR,
+       GRN "ä»Žå…­å“ä¸Š æŒ¯å¨æ ¡å°‰" NOR,
+       YEL "ä»Žå…­å“ é£žéª‘å°‰" NOR,
+       YEL "æ­£å…­å“ä¸‹ æ‰¿è®®éƒŽ" NOR,
+       MAG "æ­£å…­å“ä¸‹ æ€€åŒ–å¸é˜¶" NOR,
+       CYN "æ­£å…­å“ä¸‹ æ˜­æ­¦å‰¯å°‰" NOR,
+       RED "æ­£å…­å“ä¸Š æœè®®éƒŽ" NOR,
+       GRN "æ­£å…­å“ä¸Š æ˜­æ­¦æ ¡å°‰" NOR,
+       MAG "æ­£å…­å“ éªéª‘å°‰" NOR,
+       YEL "ä»Žäº”å“ä¸‹ æœæ•£å¤§å¤«" NOR,
+       MAG "ä»Žäº”å“ä¸‹ å½’å¾·éƒŽå°†" NOR,
+       CYN "ä»Žäº”å“ä¸‹ æ¸¸å‡»å°†å†›" NOR,
+       RED "ä»Žäº”å“ä¸Š æœè¯·å¤§å¤«" NOR,
+       GRN "ä»Žäº”å“ä¸Š æ¸¸éª‘å°†å†›" NOR,
+       CYN "ä»Žäº”å“  éª‘éƒ½å°‰" NOR,
+       YEL "æ­£äº”å“ä¸‹ æœè®®å¤§å¤«" NOR,
+       MAG "æ­£äº”å“ä¸‹ æ€€åŒ–éƒŽå°†" NOR,
+       CYN "æ­£äº”å“ä¸‹ å®è¿œå°†å†›" NOR,
+       RED "æ­£äº”å“ä¸Š ä¸­æ•£å¤§å¤«" NOR,
+       GRN "æ­£äº”å“ä¸Š å®šè¿œå°†å†›" NOR,
+       RED "æ­£äº”å“ ä¸Šéª‘éƒ½å°‰" NOR,
+       YEL "ä»Žå››å“ä¸‹ ä¸­å¤§å¤«" NOR,
+       MAG "ä»Žå››å“ä¸‹ å½’å¾·ä¸­éƒŽå°†" NOR,
+       CYN "ä»Žå››å“ä¸‹ æ˜Žå¨å°†å†›" NOR,
+       RED "ä»Žå››å“ä¸Š å¤ªä¸­å¤§å¤«" NOR,
+       GRN "ä»Žå››å“ä¸Š å®£å¨å°†å†›" NOR,
+       MAG "ä»Žå››å“ è½»è½¦éƒ½å°‰" NOR,
+       YEL "æ­£å››å“ä¸‹ é€šè®®å¤§å¤«" NOR,
+       MAG "æ­£å››å“ä¸‹ æ€€åŒ–ä¸­éƒŽå°†" NOR,
+       CYN "æ­£å››å“ä¸‹ å£®æ­¦å°†å†›" NOR,
+       RED "æ­£å››å“ä¸Š æ­£è®®å¤§å¤«" NOR,
+       GRN "æ­£å››å“ä¸Š å¿ æ­¦å°†å†›" NOR,
+       CYN "æ­£å››å“  ä¸Šè½»è½¦éƒ½å°‰" NOR,
+       YEL "ä»Žä¸‰å“ é“¶é’å…‰ç¦„å¤§å¤«" NOR,
+       MAG "ä»Žä¸‰å“ä¸Š å½’å¾·å¤§å°†å†›" NOR,
+       CYN "ä»Žä¸‰å“ä¸Š äº‘éº¾å°†å†›" NOR,
+       MAG "ä»Žä¸‰å“  æŠ¤  å†›" NOR,
+       GRN "æ­£ä¸‰å“ä¸‹ å½’å¾·å°†å†›" NOR,
+       RED "æ­£ä¸‰å“ä¸‹ æ€€åŒ–å°†å†›" NOR,
+       MAG "æ­£ä¸‰å“  ä¸ŠæŠ¤å†›" NOR,
+       YEL "æ­£ä¸‰å“ é‡‘ç´«å…‰ç¦„å¤§å¤«" NOR,
+       MAG "æ­£ä¸‰å“ä¸Š æ€€åŒ–å¤§å°†å†›" NOR,
+       CYN "æ­£ä¸‰å“ä¸Š å† å†›å¤§å°†å†›" NOR,
+       MAG "ä»ŽäºŒå“  æŸ±  å›½" NOR,
+       RED "ä»ŽäºŒå“ å…‰ç¦„å¤§å¤«" NOR,
+       GRN "ä»ŽäºŒå“ é•‡å†›å¤§å°†å†›" NOR,
+       YEL "æ­£äºŒå“ ç‰¹  è¿›" NOR,
+       MAG "æ­£äºŒå“ ä¸ŠæŸ±å›½" NOR,
+       MAG "æ­£äºŒå“ è¾…å›½å¤§å°†å†›" NOR,
+       CYN "ä»Žä¸€å“ å¼€åºœä»ªåŒä¸‰å¸" NOR,
+       RED "ä»Žä¸€å“ è†˜éª‘å¤§å°†å†›" NOR,
+       HIR "å¼€å›½åŽ¿ç”·" NOR,
+       HIG "å¼€å›½åŽ¿å­" NOR,
+       HIY "å¼€å›½åŽ¿ä¼¯" NOR,
+       HIB "å¼€å›½åŽ¿ä¾¯" NOR,
+       HIC "å¼€å›½åŽ¿å…¬" NOR,
+       HIR "å¼€å›½éƒ¡å…¬" NOR,
+       HIG "å›½    å…¬" NOR,
+       HIY "éƒ¡    çŽ‹" NOR,
+       HIW "è¾…ä½çŽ‹" NOR,
 });
 
 #include <obstacle.h>
@@ -108,9 +108,9 @@ string try_me();
 
 void create()
 {
-  set_name("ÐìÃ¯¹¦", ({ "xu maogong", "xu", "maogong", "da chen" }));
-  set("title", "´ó³¼");
-  set("gender", "ÄÐÐÔ");
+  set_name("å¾èŒ‚åŠŸ", ({ "xu maogong", "xu", "maogong", "da chen" }));
+  set("title", "å¤§è‡£");
+  set("gender", "ç”·æ€§");
   set("age", 60);
   set("per", 30);
   set("combat_exp", 300000);
@@ -131,16 +131,16 @@ void create()
   set("max_mana", 1000);
   set("force_factor", 80);
   set("inquiry", ([
-                "×ö¹Ù"     : (: ask_for_officer :),
-                "µ±¹Ù"     : (: ask_for_officer :),
-                "Éý¹Ù"     : (: ask_for_officer :),
-                "¹ÙÎ»"     : (: ask_for_officer :),
-//                "ÙºÂ»"     : (: try_me :),
+                "åšå®˜"     : (: ask_for_officer :),
+                "å½“å®˜"     : (: ask_for_officer :),
+                "å‡å®˜"     : (: ask_for_officer :),
+                "å®˜ä½"     : (: ask_for_officer :),
+//                "ä¿¸ç¦„"     : (: try_me :),
 
 /*
-                "´ÇÖ°"     : (: ask_for_leave :),
-                "¸æÀÏ»¹Ïç" : (: ask_for_leave :),
-                "ÍËÐÝ"     : (: ask_for_leave :),
+                "è¾žèŒ"     : (: ask_for_leave :),
+                "å‘Šè€è¿˜ä¹¡" : (: ask_for_leave :),
+                "é€€ä¼‘"     : (: ask_for_leave :),
 */
         ]) );
   setup();
@@ -160,18 +160,18 @@ int ask_for_officer()
 
 /*         if ( ob->query("office_number") == 0 )
         {
-         command("say "+ob->query("name")+"Äã»¹ÊÇÏÈÈ¥µã¸öÃ®°É¡£\n");
+         command("say "+ob->query("name")+"ä½ è¿˜æ˜¯å…ˆåŽ»ç‚¹ä¸ªå¯å§ã€‚\n");
         return 1;
         }
 */
         if ( time() - ob->query_temp("last_time/officer") < 120 )
 	{
-        command("say "+ob->query("name")+"£¬Äã·³²»·³°¡¡£\n");
+        command("say "+ob->query("name")+"ï¼Œä½ çƒ¦ä¸çƒ¦å•Šã€‚\n");
         return 1;
         }
 /*      if ( ob->query("obstacle/number") < size1)
     	{
-        command("say "+ob->query("name")+"£¬Äã»¹ÊÇÏÈÈ¥È¡Íê¾­ÔÙÀ´µ±¹ÙÒ²²»³Ù°¡¡£\n");
+        command("say "+ob->query("name")+"ï¼Œä½ è¿˜æ˜¯å…ˆåŽ»å–å®Œç»å†æ¥å½“å®˜ä¹Ÿä¸è¿Ÿå•Šã€‚\n");
         return 1;
         }
 */
@@ -180,7 +180,7 @@ int ask_for_officer()
         ob->set("degree", degree_desc[lv]);
         command("nod");
         command("smile");
-message("channel:chat",HIY+"¡¾Ê¥Ö¼¡¿ÐìÃ¯¹¦(xu maogong)£º½ñ·î»ÊµÛÓñÖ¼£¬¼Ó·â"+ob->query("name")+"Îª"+degree_desc[lv]+HIY"£¬ÇÕ´Ë£¡\n"+NOR,users());
+message("channel:chat",HIY+"ã€åœ£æ—¨ã€‘å¾èŒ‚åŠŸ(xu maogong)ï¼šä»Šå¥‰çš‡å¸çŽ‰æ—¨ï¼ŒåŠ å°"+ob->query("name")+"ä¸º"+degree_desc[lv]+HIY"ï¼Œé’¦æ­¤ï¼\n"+NOR,users());
         return 1;
 }
 
@@ -190,20 +190,20 @@ int ask_for_leave()
 
         if( !ob->query("office_number") )
         {
-        command("say ´óµ¨µóÃñ£¬¾ÓÈ»ÏëÏ·Åª±¾´ó³¼£¡£¡");
+        command("say å¤§èƒ†åˆæ°‘ï¼Œå±…ç„¶æƒ³æˆå¼„æœ¬å¤§è‡£ï¼ï¼");
         return 1;
         }
 
         if( ob->query("office_number") < 400 )
         {
         command("? "+ob->query("id"));
-        command("say ÏÖÔÚÕýÊÇÊËÍ¾µÃÒâÖ®Ê±£¬ÎªºÎÒª´Ç¹ÙÄØ£¿");
-        command("say ¸ø¸öÀíÓÉÏÈ£¡");
+        command("say çŽ°åœ¨æ­£æ˜¯ä»•é€”å¾—æ„ä¹‹æ—¶ï¼Œä¸ºä½•è¦è¾žå®˜å‘¢ï¼Ÿ");
+        command("say ç»™ä¸ªç†ç”±å…ˆï¼");
         return 1;
         }
-        command("say "+ob->name()+"ÊÇÎÒ´óÌÆ²»¿É¶àµÃµÄÈË²Ä°¡£¡");
-         command("say ÄãÕæµÄÒª×ßÂð£¿");
-        write("(yes/no)£º");
+        command("say "+ob->name()+"æ˜¯æˆ‘å¤§å”ä¸å¯å¤šå¾—çš„äººæå•Šï¼");
+         command("say ä½ çœŸçš„è¦èµ°å—ï¼Ÿ");
+        write("(yes/no)ï¼š");
         input_to("check",ob);
         return 1;
 }
@@ -213,21 +213,21 @@ void check(string arg, object ob)
         if( arg=="yes" )
         {
                command("sigh");
-                command("say ¼ÈÈ»ÄãÒª×ß£¬ÎÒÒ²¾Í²»Ç¿ÁôÁË£¡");
-                command("chat "+ob->name()+"¾ö¶¨ÍË³ö¹Ù³¡£¬È¥Òþ¾ÓÁË£¡");
-                command("say ÎÒÔÚÏà¼ÇÇ®×¯¸øÄã´æÁËµã½ð×Ó£¬¿ÉÒÔÑøÀÏÓÃÁË¡£");
+                command("say æ—¢ç„¶ä½ è¦èµ°ï¼Œæˆ‘ä¹Ÿå°±ä¸å¼ºç•™äº†ï¼");
+                command("chat "+ob->name()+"å†³å®šé€€å‡ºå®˜åœºï¼ŒåŽ»éšå±…äº†ï¼");
+                command("say æˆ‘åœ¨ç›¸è®°é’±åº„ç»™ä½ å­˜äº†ç‚¹é‡‘å­ï¼Œå¯ä»¥å…»è€ç”¨äº†ã€‚");
                 ob->add("balance",i*10000);
-                ob->set("degree","ÒþÊ¿");
+                ob->set("degree","éšå£«");
 //                ob->delete("office_number");
-//                ob->set("title","ÒþÊ¿");
+//                ob->set("title","éšå£«");
                 return ;
         }
 
         else
         {
                 command("angry");
-                command("say ±ðÄÃÎÒ¿ªÐÄºÃ²»ºÃ£¿£¿£¿");
-                command("say Ã«²¡£¡");
+                command("say åˆ«æ‹¿æˆ‘å¼€å¿ƒå¥½ä¸å¥½ï¼Ÿï¼Ÿï¼Ÿ");
+                command("say æ¯›ç—…ï¼");
                 return ;
          }
 
@@ -250,14 +250,14 @@ void reward (object who)
 
   points=40+points*4;
 
-  message_vision ("$N¶Ô$nÒ»°Ý£ºÆÐÈøÍÐ±ÝÏÂ´«·¨Ö¼£¬´Í"+RANK_D->query_respect(who)+
-                  COMBAT_D->chinese_daoxing(points)+"µÀÐÐ£¡\n",me,who);
+  message_vision ("$Nå¯¹$nä¸€æ‹œï¼šè©è¨æ‰˜é™›ä¸‹ä¼ æ³•æ—¨ï¼Œèµ"+RANK_D->query_respect(who)+
+                  COMBAT_D->chinese_daoxing(points)+"é“è¡Œï¼\n",me,who);
 /*
-  command (channel+" "+who->query("name")+who->query("quest/reason")+"±ÝÏÂÓÐÖ¼£¬´Í"+
-           COMBAT_D->chinese_daoxing(points)+"µÀÐÐ£¡");
+  command (channel+" "+who->query("name")+who->query("quest/reason")+"é™›ä¸‹æœ‰æ—¨ï¼Œèµ"+
+           COMBAT_D->chinese_daoxing(points)+"é“è¡Œï¼");
 */                  
   who->add("quest/gain/daoxing",points);
-  reporting (who, who->query("quest/reason"), points, "µãµÀÐÐ");
+  reporting (who, who->query("quest/reason"), points, "ç‚¹é“è¡Œ");
   who->add("daoxing",points);
 }
 
@@ -265,17 +265,17 @@ string try_me()
 {       object me;
 	me = this_player();
 	if ((int)me->query("combat_exp")<100000)
-		return ("¹ú¼Ò¶°Áº¿´ÖØÎäÑ§,Äã»¹ÊÇ¶àÔÚ´Ë·½Ãæ¶àÏÂ¿à¹¦°¡!\n");
+		return ("å›½å®¶æ ‹æ¢çœ‹é‡æ­¦å­¦,ä½ è¿˜æ˜¯å¤šåœ¨æ­¤æ–¹é¢å¤šä¸‹è‹¦åŠŸå•Š!\n");
         if(me->query("age")<16)
-                return ("Äê¼¶Ì«Ð¡£¬±ð¹âÏë×ÅÒø×Ó¡££¡\n");
+                return ("å¹´çº§å¤ªå°ï¼Œåˆ«å…‰æƒ³ç€é“¶å­ã€‚ï¼\n");
         if((int)me->query("office_number")< 100){
-        	return ("¹ÙÎ»Ì«Ð¡£¬ºÎÀ´ÙºÂ»£¡£¡£¡\n");
+        	return ("å®˜ä½å¤ªå°ï¼Œä½•æ¥ä¿¸ç¦„ï¼ï¼ï¼\n");
         }
         else
         if(!(int)me->query("officeage")){
                 me->set("officeage",1);
 		me->add("balance", 2000000);
-		 return ("ÕâÊÇµÚÒ»´ÎÙºÂ»¶à¶àÅ¬Á¦Å¶£®\n");
+		 return ("è¿™æ˜¯ç¬¬ä¸€æ¬¡ä¿¸ç¦„å¤šå¤šåŠªåŠ›å“¦ï¼Ž\n");
         }
         if((int)me->query("age") < (int)me->query("officeage")+16)
 	{
@@ -284,12 +284,12 @@ string try_me()
 		else 
                         me->add("balance",(int)me->query("office_number")*10000);
          me ->add("officeage",1);
-         return ("ÊÇÊ±ºòÁË£¬ÕâÊÇÄãµÄÙºÒø£®\n");
+         return ("æ˜¯æ—¶å€™äº†ï¼Œè¿™æ˜¯ä½ çš„ä¿¸é“¶ï¼Ž\n");
    	}
         else
                 me->add("money_get", 100);
                 me->save();
-                return ("ÙºÂ»¸ÕËÍ¹ý£¬ÔõÃ´ÓÖÀ´ÒªÁË£¿\n");
+                return ("ä¿¸ç¦„åˆšé€è¿‡ï¼Œæ€Žä¹ˆåˆæ¥è¦äº†ï¼Ÿ\n");
 }
 
 

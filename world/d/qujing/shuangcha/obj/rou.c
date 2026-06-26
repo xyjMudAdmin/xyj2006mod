@@ -3,12 +3,12 @@ inherit ITEM;
 inherit F_FOOD;
 
 string *names = ({
-  "[33mÀÏ»¢Èâ[m",
-  "[31mÏãâ¯Èâ[m",
-  "[32mòşÉßÈâ[m",
-  "[33mºüÀêÈâ[m",
-  "[34mÍÃÈâ[m",
-  "[35mÂ¹Èâ[m",
+  "[33mè€è™è‚‰[m",
+  "[31mé¦™çè‚‰[m",
+  "[32mèŸ’è›‡è‚‰[m",
+  "[33mç‹ç‹¸è‚‰[m",
+  "[34må…”è‚‰[m",
+  "[35mé¹¿è‚‰[m",
 });
 
 string *ids = ({
@@ -28,8 +28,8 @@ void create()
       if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»¿ìÏãÅçÅçµÄÑ¬Èâ¡£\n");
-                set("unit", "¿é");
+                set("long", "ä¸€å¿«é¦™å–·å–·çš„ç†è‚‰ã€‚\n");
+                set("unit", "å—");
                 set("value", 100);
                 set("food_remaining", 3);
                 set("food_supply", 30);

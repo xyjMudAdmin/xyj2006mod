@@ -4,10 +4,10 @@ inherit NPC;
 
 void create()
 {
-  set_name("Ì«×Ó", ({"tai zi", "zi", "prince"}));
-  set ("long", "ÎÚ¼¦¹úµÄÍõÌ«×Ó£¬³ÉÈËÖ®ºó²»ÔÙ³£½ø¹¬£¬³£ÒÔá÷ÁÔÎªÀÖ¡£\n");
-  set("title", "ÎÚ¼¦¹ú");
-  set("gender", "ÄĞĞÔ");
+  set_name("å¤ªå­", ({"tai zi", "zi", "prince"}));
+  set ("long", "ä¹Œé¸¡å›½çš„ç‹å¤ªå­ï¼Œæˆäººä¹‹åä¸å†å¸¸è¿›å®«ï¼Œå¸¸ä»¥ç‹©çŒä¸ºä¹ã€‚\n");
+  set("title", "ä¹Œé¸¡å›½");
+  set("gender", "ç”·æ€§");
   set("age", 20);
   set("combat_exp", 300000);
   set_skill("blade", 90);
@@ -28,7 +28,7 @@ void create()
   set("max_force", 800);
   set("force", 1000);
   set("force_factor", 45);
-  set("idle",1);		//Æ½³£¶¼ÊÇ·¢´ô×´Ì¬
+  set("idle",1);		//å¹³å¸¸éƒ½æ˜¯å‘å‘†çŠ¶æ€
   setup();
  
   carry_object("/d/obj/weapon/blade/jindao")->wield();
@@ -55,8 +55,8 @@ int accept_object (object who, object ob)
 
   if (ob->query("id") != "yu gui")
     return 0;
-  message_vision ("Ö»¿´¼û$NÁ³É«Ò»±ä£¬¸ßÉù½ĞµÀ£º"+
-                  "¡°ÔôÈË£¡Îá¼ÒÕä¹ú±¦ºÎÊ±ÂäÈëÄãÊÖÖĞ£¡¡±\n",me);
+  message_vision ("åªçœ‹è§$Nè„¸è‰²ä¸€å˜ï¼Œé«˜å£°å«é“ï¼š"+
+                  "â€œè´¼äººï¼å¾å®¶çå›½å®ä½•æ—¶è½å…¥ä½ æ‰‹ä¸­ï¼â€\n",me);
 
   return 1;
 }
@@ -64,9 +64,9 @@ int accept_object (object who, object ob)
 /*
 void refuse_it (object me, object who, object ob)
 {
-  message_vision ("$N¿´¼û$nÁ³É«Ò»±ä£¬¸ßÉù½ĞµÀ£º"+
-                  "¡°ÔôÈË£¡Îá¼ÒÕä¹ú±¦ºÎÊ±ÂäÈëÄãÊÖÖĞ£¡¡±\n",me,ob);
-  message_vision ("$NÅ­·¢³å¹Ú£¬´óºÈÒ»ÉùÒªÉ±ËÀ$n£¡\n",me,who);
+  message_vision ("$Nçœ‹è§$nè„¸è‰²ä¸€å˜ï¼Œé«˜å£°å«é“ï¼š"+
+                  "â€œè´¼äººï¼å¾å®¶çå›½å®ä½•æ—¶è½å…¥ä½ æ‰‹ä¸­ï¼â€\n",me,ob);
+  message_vision ("$Næ€’å‘å†²å† ï¼Œå¤§å–ä¸€å£°è¦æ€æ­»$nï¼\n",me,who);
   me->kill_ob(who);
   who->kill_ob(me);
   destruct (ob);
@@ -74,9 +74,9 @@ void refuse_it (object me, object who, object ob)
 
 void accept_it (object me, object who, object ob)
 {
-  message_vision ("$N¿´¼û$nÁ³É«Ò»±ä£¬½û²»×¡½ĞµÀ£º"+
-                  "¡°¶÷ÈË£¡´ËÄËÎá¼ÒÕä¹ú±¦Ò²£¡¡±\n",me,ob);  
-  message_vision ("$NÌéÀá½ÔÏÂ¡£\n",me);
+  message_vision ("$Nçœ‹è§$nè„¸è‰²ä¸€å˜ï¼Œç¦ä¸ä½å«é“ï¼š"+
+                  "â€œæ©äººï¼æ­¤ä¹ƒå¾å®¶çå›½å®ä¹Ÿï¼â€\n",me,ob);  
+  message_vision ("$Næ¶•æ³ªçš†ä¸‹ã€‚\n",me);
   call_out ("give_jing",2,me,who);
   destruct (ob);
 }
@@ -84,7 +84,7 @@ void accept_it (object me, object who, object ob)
 void give_jing (object me, object who)
 {
   object ob = new ("/d/qujing/wuji/obj/jing");
-  message_vision ("\n$N¶Ô$nËµµÀ£º¡°¶÷ÈË£¬ÎÒÉí±ßÒàÓĞÒ»±¦£¬ÇëĞ¦ÄÉ£¡¡±\n",me,who);   message_vision ("\nËµ×Å$NÈ¡³öÒ»Ï»×Ó£¬ÄÃ³öÒ»Ğ¡Æ¿À´¡£\n",me,who);  
+  message_vision ("\n$Nå¯¹$nè¯´é“ï¼šâ€œæ©äººï¼Œæˆ‘èº«è¾¹äº¦æœ‰ä¸€å®ï¼Œè¯·ç¬‘çº³ï¼â€\n",me,who);   message_vision ("\nè¯´ç€$Nå–å‡ºä¸€åŒ£å­ï¼Œæ‹¿å‡ºä¸€å°ç“¶æ¥ã€‚\n",me,who);  
   ob->move(me);
   me->command_function("give "+who->query("id")+" jing");
 }
@@ -99,29 +99,29 @@ void greeting(object ob)
    if( ob->query("obstacle/qujing")!="ren")return ;
    if( me->query("idle")==2)
      {
-     command_function("say Ê¦¸µËµµÄ¼«ÊÇ,¿ÒÇë¾È¾ÈÎÒ¸¸Íõ°É,"
-		+"ÎÒÒÑ¾­ÓëÄÇ¿´ÊØºó»¨Ô°µÄ¹¬Å®Ëµ¹ıÁË\n"); 
+     command_function("say å¸ˆå‚…è¯´çš„ææ˜¯,æ³è¯·æ•‘æ•‘æˆ‘çˆ¶ç‹å§,"
+		+"æˆ‘å·²ç»ä¸é‚£çœ‹å®ˆåèŠ±å›­çš„å®«å¥³è¯´è¿‡äº†\n"); 
      ob->set_temp("obstacle/have_saied",1);     
      set("idle",0);
      return ;
      }       
 
    if( ob->query_temp("obstacle/have_gui")!=1)return ;
-	//±ØĞë°ÑÓñ¹ç¸øÈ¡¾­ÈË²Å¿ÉÒÔ¼ûÌ«×Ó	
+	//å¿…é¡»æŠŠç‰åœ­ç»™å–ç»äººæ‰å¯ä»¥è§å¤ªå­	
    name=ob->query_temp("apply/name");
    if (sizeof(name)==0)return ;
-   if( name[0]!="É½¼¦")return ;
+   if( name[0]!="å±±é¸¡")return ;
    
    switch( random(3) ) 
      {  
      case 0:
-       message_vision(RED "$NºöÈ»°Î¼ıÅ­Éä,Ò»Ö»¼ıÖ±Ïò$n·ÉÁË¹ıÀ´\n" NOR,me,ob);
+       message_vision(RED "$Nå¿½ç„¶æ‹”ç®­æ€’å°„,ä¸€åªç®­ç›´å‘$né£äº†è¿‡æ¥\n" NOR,me,ob);
        if (ob->query_skill("dodge")<20)
          {
 	 if (random(20)>ob->query_skill("dodge"))
            {
-           message_vision("Ö»ÅÂ$NÊÇÉÁ²»¹ıÈ¥ÁË\n",ob);
-           ob->die();		//ÕâÑùËÀÊÇ²»ÊÇÌ«²Ğ¿áÁËĞ©
+           message_vision("åªæ€•$Næ˜¯é—ªä¸è¿‡å»äº†\n",ob);
+           ob->die();		//è¿™æ ·æ­»æ˜¯ä¸æ˜¯å¤ªæ®‹é…·äº†äº›
 	   return ; 
            }
          }

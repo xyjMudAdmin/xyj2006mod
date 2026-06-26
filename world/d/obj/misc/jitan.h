@@ -40,7 +40,7 @@ void invite_one(object me,string pos);
 	    string faname=SHILI_D->query_family(pos);
 	    string mname=SHILI_D->query_master(faname);
 	    
-	    this_object()->set("short",mname+"¼ÀÌ¨");
+	    this_object()->set("short",mname+"ç¥­å°");
 	    add_action("do_tiaozhan","tiaozhan");
 	    add_action("do_list","listshili");
 	    add_action("do_quit",banned_action);
@@ -50,18 +50,18 @@ void invite_one(object me,string pos);
 	}
 	// new
 	int do_quit(string arg) {
-	  write("Äã²»ÄÜÔÚÕâÀïÓÃÕâÌõÃüÁî¡£\n");
-	  if (wizardp(this_player())) write("Î×Ê¦Çë²ÎÔÄÍ¬Ò»Â·¾¶ÄÚµÄbanned.hÎÄµµ¡£\n");
+	  write("ä½ ä¸èƒ½åœ¨è¿™é‡Œç”¨è¿™æ¡å‘½ä»¤ã€‚\n");
+	  if (wizardp(this_player())) write("å·«å¸ˆè¯·å‚é˜…åŒä¸€è·¯å¾„å†…çš„banned.hæ–‡æ¡£ã€‚\n");
 	  return 1;
 	}
 
 	int do_cast(string arg) {
-	    write("ÌôÕ½ÖĞÇëÎğÊ¹ÓÃ·¨Êõ,¶àĞ»ºÏ×÷¡£\n");
+	    write("æŒ‘æˆ˜ä¸­è¯·å‹¿ä½¿ç”¨æ³•æœ¯,å¤šè°¢åˆä½œã€‚\n");
 	    return 1;
 	}
 
 	int do_ji(string arg) {
-	    write("ÌôÕ½ÖĞÇëÎğÊ¹ÓÃ·¨±¦,¶àĞ»ºÏ×÷¡£\n");
+	    write("æŒ‘æˆ˜ä¸­è¯·å‹¿ä½¿ç”¨æ³•å®,å¤šè°¢åˆä½œã€‚\n");
 	    return 1;
 	}
 
@@ -76,9 +76,9 @@ void invite_one(object me,string pos);
 		int shili=SHILI_D->query_shili(pos,faname);
 		
 		if( ! faname )
-		return notify_fail("Äã»¹ÊÇ¸Ï¿ìÕÒ¸öÈËÕÖ×ÅÄã°É£¡\n");
+		return notify_fail("ä½ è¿˜æ˜¯èµ¶å¿«æ‰¾ä¸ªäººç½©ç€ä½ å§ï¼\n");
 		
-		write(faname+"ÔÚ±¾µØÇøµÄÊÆÁ¦Îª£º"+shili+"\n");
+		write(faname+"åœ¨æœ¬åœ°åŒºçš„åŠ¿åŠ›ä¸ºï¼š"+shili+"\n");
 		return 1;
 	}
 
@@ -92,26 +92,26 @@ void invite_one(object me,string pos);
 		int i;
 		
 		if(me->is_busy())
-		    return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");       
+		    return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");       
 	    
 		if(exp<100000)
-		    return notify_fail("Äã»îµÃ²»ÄÍ·³ÁË£¬ÕâÒ²¸ÒÀ´ÕÒÂé·³£¡\n");
+		    return notify_fail("ä½ æ´»å¾—ä¸è€çƒ¦äº†ï¼Œè¿™ä¹Ÿæ•¢æ¥æ‰¾éº»çƒ¦ï¼\n");
 	    
 		if(me->query("family/family_name")==faname)
-		    return notify_fail("Äãµ½±¾ÃÅµÄµØÍ·ÉÏµ·Ê²Ã´ÂÒ£¿\n");
+		    return notify_fail("ä½ åˆ°æœ¬é—¨çš„åœ°å¤´ä¸Šæ£ä»€ä¹ˆä¹±ï¼Ÿ\n");
 	    
 		if(!me->query("family/family_name"))
-		     return notify_fail("ÄãÓÖÔÚÎªË­ĞÁ¿àÎªË­Ã¦ÄØ?\n");
+		     return notify_fail("ä½ åˆåœ¨ä¸ºè°è¾›è‹¦ä¸ºè°å¿™å‘¢?\n");
 
 		if(me->query_temp("in_tiaozhan"))
-		    return notify_fail("ÄãÒÑ¾­ÔÚÌôÕ½ÖĞ£¡\n");
+		    return notify_fail("ä½ å·²ç»åœ¨æŒ‘æˆ˜ä¸­ï¼\n");
 		inv=all_inventory();
 		for(i=0;i<sizeof(inv);i++)
 		   if(inv[i]->query_temp("in_tiaozhan"))
-			return notify_fail("ÒÑÓĞÈËÔÚÕâÀïÌôÕ½ÁË£¬Äã»¹ÊÇµÈµÈ°É¡£\n");
+			return notify_fail("å·²æœ‰äººåœ¨è¿™é‡ŒæŒ‘æˆ˜äº†ï¼Œä½ è¿˜æ˜¯ç­‰ç­‰å§ã€‚\n");
 			
 		me->set_temp("in_tiaozhan",1);
-		write(GRN+SHILI_D->query_master(faname)+"µÄÉñÏñÍ»È»¿ª¿ÚËµµÀ£º"+RANK_D->query_rude(me)+"ÄãµÈ×Å£¬ÎÒÈ¥ÕÒÒ»¸öÈËºÍÄã±ÈÊÔ±ÈÊÔ£¡\n"+NOR);
+		write(GRN+SHILI_D->query_master(faname)+"çš„ç¥åƒçªç„¶å¼€å£è¯´é“ï¼š"+RANK_D->query_rude(me)+"ä½ ç­‰ç€ï¼Œæˆ‘å»æ‰¾ä¸€ä¸ªäººå’Œä½ æ¯”è¯•æ¯”è¯•ï¼\n"+NOR);
 		invite_one(me,pos);        
 		return 1;           
 	}
@@ -154,12 +154,12 @@ void invite_one(object me,string pos);
 		  canusers[i]->set_temp("yingzhan_place",file_name(this_object()));
 		  canusers[i]->set_temp("yingzhan_man",me);
 		  canusers[i]->set_temp("no_move",1);
-		  tell_object(canusers[i],"Äã¶ú±ß´«À´"+SHILI_D->query_master(faname)+"µÄÉùÒô£º
-	ÓĞÈËÔÚ"+SHILI_D->query_chinese(pos)+"ÌôÕ½±¾ÃÅµÄÊÆÁ¦£¬ÏŞÄãÔÚ30ÃëÄÚÂíÉÏÈ¥Ó¦Õ½(yingzhan)£¡\n");
+		  tell_object(canusers[i],"ä½ è€³è¾¹ä¼ æ¥"+SHILI_D->query_master(faname)+"çš„å£°éŸ³ï¼š
+	æœ‰äººåœ¨"+SHILI_D->query_chinese(pos)+"æŒ‘æˆ˜æœ¬é—¨çš„åŠ¿åŠ›ï¼Œé™ä½ åœ¨30ç§’å†…é©¬ä¸Šå»åº”æˆ˜(yingzhan)ï¼\n");
 		   call_out("check_yingzhan",30,me,canusers[i],faname);
 		    return;
 		}
-		write(GRN+SHILI_D->query_master(faname)+"µÄÉñÏñËµµÀ£º±¾ÃÅÏÖÔÚÃ»ÓĞºÏÊÊµÄÈËÑ¡£¬"+RANK_D->query_rude(me)+"£¬±ãÒËÄãÁË¡£\n"NOR);
+		write(GRN+SHILI_D->query_master(faname)+"çš„ç¥åƒè¯´é“ï¼šæœ¬é—¨ç°åœ¨æ²¡æœ‰åˆé€‚çš„äººé€‰ï¼Œ"+RANK_D->query_rude(me)+"ï¼Œä¾¿å®œä½ äº†ã€‚\n"NOR);
 		me->delete_temp("in_tiaozhan");
 		me->delete_temp("no_move");
 		return;
@@ -169,8 +169,8 @@ void invite_one(object me,string pos);
 	{
 		if(environment(target)!=this_object()
 		    &&target->query_temp("ask_yingzhan")){
-		       tell_object(target,GRN"Äã¶ú±ß´«À´"+SHILI_D->query_master(faname)+"µÄÉùÒô£º"+RANK_D->query_rude(target)+"£¬¾ÓÈ»¶Ô±¾ÕÆÃÅ²»Àí²»²Ç£¡\n"NOR);
-		       write(GRN+SHILI_D->query_master(faname)+"µÄÉñÏñ³ÁË¼Ò»»á£º±¾ÃÅÏÖÔÚÃ»ÓĞºÏÊÊµÄÈËÑ¡£¬"+RANK_D->query_rude(me)+"£¬ÄãÏÈ»ØÈ¥°É¡£\n"NOR);
+		       tell_object(target,GRN"ä½ è€³è¾¹ä¼ æ¥"+SHILI_D->query_master(faname)+"çš„å£°éŸ³ï¼š"+RANK_D->query_rude(target)+"ï¼Œå±…ç„¶å¯¹æœ¬æŒé—¨ä¸ç†ä¸ç¬ï¼\n"NOR);
+		       write(GRN+SHILI_D->query_master(faname)+"çš„ç¥åƒæ²‰æ€ä¸€ä¼šï¼šæœ¬é—¨ç°åœ¨æ²¡æœ‰åˆé€‚çš„äººé€‰ï¼Œ"+RANK_D->query_rude(me)+"ï¼Œä½ å…ˆå›å»å§ã€‚\n"NOR);
 		       me->delete_temp("in_tiaozhan");
 		       target->delete_temp("ask_yingzhan");
 		       target->delete_temp("no_move");
@@ -214,9 +214,9 @@ void invite_one(object me,string pos);
 	  
 	  if(!me->query_temp("in_tiaozhan")||!ob->query_temp("in_tiaozhan"))
 	       return;
-	  message_vision ("\n$NÖØÖØµØË¤µ¹ÔÚµØ¡£\n",me);
-	  message_vision ("µØÏÂ´«À´´ŞÅĞ¹ÙµÄÉùÒô£ºÃÅÅÉÖ®Õù£¬²»ÉËÑôÊÙ£¡\n",me);
-	  message_vision ("\n$NÂıÂı´ÓµØÉÏÅÀ½«ÆğÀ´¡£\n",me);
+	  message_vision ("\n$Né‡é‡åœ°æ‘”å€’åœ¨åœ°ã€‚\n",me);
+	  message_vision ("åœ°ä¸‹ä¼ æ¥å´”åˆ¤å®˜çš„å£°éŸ³ï¼šé—¨æ´¾ä¹‹äº‰ï¼Œä¸ä¼¤é˜³å¯¿ï¼\n",me);
+	  message_vision ("\n$Næ…¢æ…¢ä»åœ°ä¸Šçˆ¬å°†èµ·æ¥ã€‚\n",me);
 	  
 	  ofaname=ob->query("family/family_name");
 	  mfaname=me->query("family/family_name");
@@ -230,12 +230,12 @@ void invite_one(object me,string pos);
 	  SHILI_D->increase_shili(pos,ofaname,i);
 	  SHILI_D->decrease_shili(pos,mfaname,i);
 
-	  tell_object(ob,GRN+"Äã¶ú±ß´«À´"+omname+"µÄÉùÒô£º¹ûÈ»ÊÇºÃÑùµÄ£¡\n"NOR);
-	  tell_object(me,GRN+"Äã¶ú±ß´«À´"+mmname+"µÄÉùÒô£ºÆñÓĞ´ËÀí£¬¾ÓÈ»ÊäÁË£¡\n"NOR);
+	  tell_object(ob,GRN+"ä½ è€³è¾¹ä¼ æ¥"+omname+"çš„å£°éŸ³ï¼šæœç„¶æ˜¯å¥½æ ·çš„ï¼\n"NOR);
+	  tell_object(me,GRN+"ä½ è€³è¾¹ä¼ æ¥"+mmname+"çš„å£°éŸ³ï¼šå²‚æœ‰æ­¤ç†ï¼Œå±…ç„¶è¾“äº†ï¼\n"NOR);
 
 	  if(SHILI_D->query_family(pos)==ofaname){
-		str=ofaname+"½Ó¹ÜÁË¶Ô"+SHILI_D->query_chinese(pos)+"µÄ¿ØÖÆÈ¨£¡";
-		this_object()->set("short",omname+"¼ÀÌ¨");
+		str=ofaname+"æ¥ç®¡äº†å¯¹"+SHILI_D->query_chinese(pos)+"çš„æ§åˆ¶æƒï¼";
+		this_object()->set("short",omname+"ç¥­å°");
 		CHANNEL_D->do_channel(ob,"chat",str);
 	  }     
 	  me->delete_temp("in_tiaozhan");
@@ -246,7 +246,7 @@ void invite_one(object me,string pos);
 	int valid_leave(object me, string dir)
 	{
 	    if(me->query_temp("in_tiaozhan"))
-		return notify_fail("Äã»¹ÔÚÌôÕ½ÖĞ£¬ÔõÃ´ÄÜÀë¿ªÄØ£¿\n");
+		return notify_fail("ä½ è¿˜åœ¨æŒ‘æˆ˜ä¸­ï¼Œæ€ä¹ˆèƒ½ç¦»å¼€å‘¢ï¼Ÿ\n");
 	    return ::valid_leave(me, dir);      
 	}    
 
@@ -260,6 +260,6 @@ void invite_one(object me,string pos);
             return  1;
        
          if (who->query_temp("in_tiaozhan")&&ob->query_temp("in_tiaozhan")) return 0;
-     tell_object(me,"ÄãÃ»ÓĞÔÚÌôÕ½ÖĞ£¬²»ÄÜÔÚ¼ÀÌ¨É±ÈË£¡\n"NOR);
+     tell_object(me,"ä½ æ²¡æœ‰åœ¨æŒ‘æˆ˜ä¸­ï¼Œä¸èƒ½åœ¨ç¥­å°æ€äººï¼\n"NOR);
      return 1;
 }

@@ -1,17 +1,17 @@
 //Cracked by Roath
-// shizhe.c ¾»Æ¿Ê¹Õßº
+// shizhe.c å‡€ç“¶ä½¿è€…ï¿½
 // By Dream Dec. 20, 1996
 
 inherit NPC;
 
 void create()
 {
-	set_name("¾»Æ¿Ê¹Õß", ({ "shizhe" }));
-	set("title", "ÄÏº£¹ÛÒôÊÌ´Ó");   
+	set_name("å‡€ç“¶ä½¿è€…", ({ "shizhe" }));
+	set("title", "å—æµ·è§‚éŸ³ä¾ä»Ž");   
 	set("long", @LONG
-ÄÏº£¹ÛÒô×ùÇ°¾»Æ¿Ê¹Õß¡£
+å—æµ·è§‚éŸ³åº§å‰å‡€ç“¶ä½¿è€…ã€‚
 LONG);
-	set("gender", "ÄÐÐÔ");
+	set("gender", "ç”·æ€§");
 	set("age", 20);
 	set("attitude", "friendly");
 	set("max_kee", 300);
@@ -56,4 +56,4 @@ LONG);
 	carry_object("/obj/cloth")->wear();
 }
 
-ÿ
+ï¿½

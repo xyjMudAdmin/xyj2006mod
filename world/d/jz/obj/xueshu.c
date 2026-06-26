@@ -6,9 +6,9 @@
 inherit ITEM;
 void create()
 {
-        set_name(HIR"ÑªÊé"NOR, ({"xue shu"}));
+        set_name(HIR"è¡€ä¹¦"NOR, ({"xue shu"}));
         set_weight(50);
-                set("unit", "ÕÅ");
-                set("long","µ±³õÒóÎÂ½¿²ØÔÚĞşŞÊÉíÉÏÖ®Îï.\n");
+                set("unit", "å¼ ");
+                set("long","å½“åˆæ®·æ¸©å¨‡è—åœ¨ç„å¥˜èº«ä¸Šä¹‹ç‰©.\n");
         setup();
 }

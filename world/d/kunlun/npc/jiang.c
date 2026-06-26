@@ -3,16 +3,16 @@ inherit F_MASTER;
 #include <ansi.h>
 void create()
 {
-        set_name("½ª×ÓÑÀ", ({ "jiang ziya", "jiang", "ziya" }));
-        set("title", "ÖÜ³¯¿ª¹úÔ×Ïà");   
+        set_name("å§œå­ç‰™", ({ "jiang ziya", "jiang", "ziya" }));
+        set("title", "å‘¨æœå¼€å›½å®°ç›¸");   
         set("long", @LONG
-    ±¾Ãû½ªÉÐ£¬ÔÚÔªÊ¼Ìì×ðÃÅÏÂÐÞÐÐ¶àÄê£¬ÔÚÖúÖÜ³¯¶áµÃÌìÏÂºó·µ»ØÀ¥
-ÂØ¡£
+    æœ¬åå§œå°šï¼Œåœ¨å…ƒå§‹å¤©å°Šé—¨ä¸‹ä¿®è¡Œå¤šå¹´ï¼Œåœ¨åŠ©å‘¨æœå¤ºå¾—å¤©ä¸‹åŽè¿”å›žæ˜†
+ä»‘ã€‚
 LONG);
-        set("gender", "ÄÐÐÔ");
+        set("gender", "ç”·æ€§");
         set("age", 55);
         set("attitude", "peaceful");
-        set("rank_info/self", "±¾ÏÉ");
+        set("rank_info/self", "æœ¬ä»™");
         set("class", "shen");
     
     set("max_kee", 1000);
@@ -49,7 +49,7 @@ set_skill("mace", 180);
        map_skill("dodge", "lingyunbu");
 
 
-        create_family("À¥ÂØÉ½ÓñÐé¶´", 2, "µÜ×Ó");
+        create_family("æ˜†ä»‘å±±çŽ‰è™šæ´ž", 2, "å¼Ÿå­");
 
         setup();
         carry_object("/obj/money/gold");
@@ -59,13 +59,13 @@ set_skill("mace", 180);
 void attempt_apprentice(object ob)
 {
         if ((int)ob->query("daoxing") < 150000 ) {
-        command("say µÀÐÖµÄµÀÐÐ²îÁËÐ©£¬ÓÖÔõÃ´ÄÜÑ§ÎÒµÄ±Þ·¨ÄØ£¿£¬" + RANK_D->query_respect(ob) + "»¹Ðè¶à¼ÓÅ¬Á¦²ÅÄÜÑ§µ½Õæ¹¦·ò¡£\n");
+        command("say é“å…„çš„é“è¡Œå·®äº†äº›ï¼Œåˆæ€Žä¹ˆèƒ½å­¦æˆ‘çš„éž­æ³•å‘¢ï¼Ÿï¼Œ" + RANK_D->query_respect(ob) + "è¿˜éœ€å¤šåŠ åŠªåŠ›æ‰èƒ½å­¦åˆ°çœŸåŠŸå¤«ã€‚\n");
                 return;
         }
         command("nod");
-        command("say ÕâÎ»ÏÉÐÖÓÐ¿ÉÔìÖ®²Å£¬ÎÒ¾ÍÊÕÁËÄã°É¡£\n");
-message("system", HIY"À¥ÂØÉ½ÓñÐé¶´ÓÖ¶àÁËÒ»¸öµÜ×Ó  "+this_player()->name()+HIW"
-                     À¥ÂØÉ½ÓñÐé¶´µÄÊÆÁ¦¼ÓÇ¿ÁË¡£\n"NOR,users());
+        command("say è¿™ä½ä»™å…„æœ‰å¯é€ ä¹‹æ‰ï¼Œæˆ‘å°±æ”¶äº†ä½ å§ã€‚\n");
+message("system", HIY"æ˜†ä»‘å±±çŽ‰è™šæ´žåˆå¤šäº†ä¸€ä¸ªå¼Ÿå­  "+this_player()->name()+HIW"
+                     æ˜†ä»‘å±±çŽ‰è™šæ´žçš„åŠ¿åŠ›åŠ å¼ºäº†ã€‚\n"NOR,users());
         command("recruit " + ob->query("id") );
         return; 
 }

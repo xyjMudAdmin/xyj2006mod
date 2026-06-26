@@ -5,31 +5,31 @@ inherit ITEM;
 
 void create()
 {
-  set_name(RED"ïÎ¿ÕºìÄ¾°ËÏÉ×À"NOR, ({"baxian zhuo", "zhuo", "table"}));
+  set_name(RED"é•‚ç©ºçº¢æœ¨å…«ä»™æ¡Œ"NOR, ({"baxian zhuo", "zhuo", "table"}));
   set_weight(9000);
   if( clonep() )
     set_default_object(__FILE__);
   else
   {
-    set("long", "Ò»ÕÅïÎ¿ÕºìÄ¾°ËÏÉ×À£¬Èç¹ûÄãÕÒµ½ÏÂÃæ£±£µÑù¶«Î÷£º
-    1¡¢¹ğ»¨Ñ©Á«¸ş
-    2¡¢¹¬±£¼¦¶¡
-    3¡¢ÂéÀ±¶ÇË¿
-    4¡¢ÄÛÙàÖí¸Î
-    5¡¢÷êÏã¶¬Ëñ
-    6¡¢Ê±ÏÊÊß²Ë
-    7¡¢²İİ®
-    8¡¢×íÄàÂİ
-    9¡¢Õôó¦Ğ·
-    10¡¢ÇíÑş¶¹¸¯
-    11¡¢Ò°Ä¢¹½
-    12¡¢Òø¾Æºø
-    13¡¢´É¾ÆÖÑ
-    14¡¢ÏãÓÍâÉâÉ
-    15¡¢ºìÉÕÜòÜßÖí
-È»ºó¾Í¿ÉÒÔÕûÖÃ(zhengzhi)³öÒ»×ÀÍÅÔ²ÑçÏ¯¡£\n");
+    set("long", "ä¸€å¼ é•‚ç©ºçº¢æœ¨å…«ä»™æ¡Œï¼Œå¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼‘ï¼•æ ·ä¸œè¥¿ï¼š
+    1ã€æ¡‚èŠ±é›ªè²ç¾¹
+    2ã€å®«ä¿é¸¡ä¸
+    3ã€éº»è¾£è‚šä¸
+    4ã€å«©æ±†çŒªè‚
+    5ã€éºé¦™å†¬ç¬‹
+    6ã€æ—¶é²œè”¬èœ
+    7ã€è‰è“
+    8ã€é†‰æ³¥èº
+    9ã€è’¸èƒèŸ¹
+    10ã€ç¼ç‘¶è±†è…
+    11ã€é‡è˜‘è‡
+    12ã€é“¶é…’å£¶
+    13ã€ç“·é…’ç›…
+    14ã€é¦™æ²¹é¦é¦
+    15ã€çº¢çƒ§èŒ¯è‹“çŒª
+ç„¶åå°±å¯ä»¥æ•´ç½®(zhengzhi)å‡ºä¸€æ¡Œå›¢åœ†å®´å¸­ã€‚\n");
     set("material", "wood");
-    set("unit", "ÕÅ");
+    set("unit", "å¼ ");
     set("value", 1200);
   }
   setup();
@@ -51,22 +51,22 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == "¹ğ»¨Ñ©Á«¸ş") {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == "¹¬±£¼¦¶¡") {jiding = 1; jiding1 = inv[i];}
-                        if(inv[i]->query("name") == "ÂéÀ±¶ÇË¿") {dusi = 1; dusi1 = inv[i];}
-                        if(inv[i]->query("name") == "ÄÛÙàÖí¸Î") {zhugan = 1;  zhugan1 = inv[i];}
-                        if(inv[i]->query("name") == "÷êÏã¶¬Ëñ") {dongsun = 1; dongsun1 = inv[i];}
-                        if(inv[i]->query("name") == "Ê±ÏÊÊß²Ë") {shucai = 1; shucai1 = inv[i];}
-                        if(inv[i]->query("name") == "²İİ®") {caomei = 1; caomei1 = inv[i];}
+                        if(inv[i]->query("name") == "æ¡‚èŠ±é›ªè²ç¾¹") {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == "å®«ä¿é¸¡ä¸") {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "éº»è¾£è‚šä¸") {dusi = 1; dusi1 = inv[i];}
+                        if(inv[i]->query("name") == "å«©æ±†çŒªè‚") {zhugan = 1;  zhugan1 = inv[i];}
+                        if(inv[i]->query("name") == "éºé¦™å†¬ç¬‹") {dongsun = 1; dongsun1 = inv[i];}
+                        if(inv[i]->query("name") == "æ—¶é²œè”¬èœ") {shucai = 1; shucai1 = inv[i];}
+                        if(inv[i]->query("name") == "è‰è“") {caomei = 1; caomei1 = inv[i];}
                         
-                        if(inv[i]->query("name") == "×íÄàÂİ") {niluo = 1; niluo1 = inv[i];}
-                        if(inv[i]->query("name") == "ÇíÑş¶¹¸¯") {doufu = 1; doufu1 = inv[i];}
-                        if(inv[i]->query("name") == "Õôó¦Ğ·") {pangxie = 1; pangxie1 = inv[i];}
-                        if(inv[i]->query("name") == "Ò°Ä¢¹½") {mogu = 1;  mogu1 = inv[i];}
-                        if(inv[i]->query("name") == "Òø¾Æºø") {jiuhu = 1; jiuhu1 = inv[i];}
-                        if(inv[i]->query("name") == "´É¾ÆÖÑ") {jiuzhong = 1; jiuzhong1 = inv[i];}
-                        if(inv[i]->query("name") == "ÏãÓÍâÉâÉ") {fan = 1; fan1 = inv[i];}
-                        if(inv[i]->query("name") == "ºìÉÕÜòÜßÖí") {zhu = 1; zhu1 = inv[i];}
+                        if(inv[i]->query("name") == "é†‰æ³¥èº") {niluo = 1; niluo1 = inv[i];}
+                        if(inv[i]->query("name") == "ç¼ç‘¶è±†è…") {doufu = 1; doufu1 = inv[i];}
+                        if(inv[i]->query("name") == "è’¸èƒèŸ¹") {pangxie = 1; pangxie1 = inv[i];}
+                        if(inv[i]->query("name") == "é‡è˜‘è‡") {mogu = 1;  mogu1 = inv[i];}
+                        if(inv[i]->query("name") == "é“¶é…’å£¶") {jiuhu = 1; jiuhu1 = inv[i];}
+                        if(inv[i]->query("name") == "ç“·é…’ç›…") {jiuzhong = 1; jiuzhong1 = inv[i];}
+                        if(inv[i]->query("name") == "é¦™æ²¹é¦é¦") {fan = 1; fan1 = inv[i];}
+                        if(inv[i]->query("name") == "çº¢çƒ§èŒ¯è‹“çŒª") {zhu = 1; zhu1 = inv[i];}
 
                 }
 if( geng && jiding && dusi && zhugan && dongsun && shucai && caomei && niluo && pangxie && doufu && mogu && jiuhu && jiuzhong && fan && zhu )
@@ -88,14 +88,14 @@ if( geng && jiding && dusi && zhugan && dongsun && shucai && caomei && niluo && 
         destruct(zhu1);
         tuanyuanyanxi = new("/d/city/obj/tuanyuanyanxi");
         tuanyuanyanxi->move(me);
-message_vision("$N°ÑÊÖÀïµÄ¼¸Ñù²ËÔÚ°ËÏÉ×ÀÉÏ¾«ĞÄ°Ú·ÅÁËÒ»ÏÂ£®ÓÖ·ÅÉÏ¼¸Ë«
-¿ê×ÓºÍĞ©ÊÖ½í£¬Ò»×ÀÍÅÔ²ÑçÏ¯ÅªºÃÁË£¡\n",this_player());
+message_vision("$NæŠŠæ‰‹é‡Œçš„å‡ æ ·èœåœ¨å…«ä»™æ¡Œä¸Šç²¾å¿ƒæ‘†æ”¾äº†ä¸€ä¸‹ï¼åˆæ”¾ä¸Šå‡ åŒ
+ç­·å­å’Œäº›æ‰‹å·¾ï¼Œä¸€æ¡Œå›¢åœ†å®´å¸­å¼„å¥½äº†ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$N°ÑÊÖÀïµÄ¼¸Ñù²Ë°Ú·ÅÁË¼¸ÏÂ£®\n",this_player());
+message_vision("$NæŠŠæ‰‹é‡Œçš„å‡ æ ·èœæ‘†æ”¾äº†å‡ ä¸‹ï¼\n",this_player());
 
 return 1;
 }

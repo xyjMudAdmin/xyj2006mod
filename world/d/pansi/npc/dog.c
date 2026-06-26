@@ -6,14 +6,14 @@ int handle_kill(object me);
  
 void create()
 {
-        set_name("ÏøÌìÈ®", ({ "xiaotian quan","quan","dog" }) );
+        set_name("å“®å¤©çŠ¬", ({ "xiaotian quan","quan","dog" }) );
         set("long", 
-                "Ñîê¯µÄÏøÌìÈ®¡£\n"
+                "æ¨æˆ¬çš„å“®å¤©çŠ¬ã€‚\n"
         );
-        set("race", "Ò°ÊŞ");
-        set("title","Ğ×Éñ¶ñÉ·");
-        set("rank_info/respect", "¿É°®µÄĞ¡¹·¹·");
-        set("rank_info/rude", "ĞóÉú");
+        set("race", "é‡å…½");
+        set("title","å‡¶ç¥æ¶ç…");
+        set("rank_info/respect", "å¯çˆ±çš„å°ç‹—ç‹—");
+        set("rank_info/rude", "ç•œç”Ÿ");
 		set("age", 400);
         set("str", 25);
         set("int", 20);
@@ -36,7 +36,7 @@ void create()
    map_skill("unarmed","dragonfight");
    map_skill("parry","dragonfight");
    map_skill("dodge","dragonstep");
-   set("limbs", ({ "Í·²¿", "ÉíÌå", "ÍÈ", "Î²°Í",}) );
+   set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "è…¿", "å°¾å·´",}) );
    set("verbs", ({ "bite", "claw" }) );
       setup();
  }
@@ -61,8 +61,8 @@ void die()
 {
    object ob,who;
    ob=this_object();
- message("sound", "\n\nĞ¥ÌìÈ®ÊÜÁËÖØÉË£¬°§½Ğ¼¸Éù¼Ğ×ÅÎ²°ÍÍùÃ·É½ÌÓÈ¥£®\n\n", environment());
-//  message_vision(HIY"\n\nĞ¥ÌìÈ®ÊÜÁËÖØÉË£¬°§½Ğ¼¸Éù¼Ğ×ÅÎ²°ÍÍùÃ·É½ÌÓÈ¥£®\n\n"NOR,who);
+ message("sound", "\n\nå•¸å¤©çŠ¬å—äº†é‡ä¼¤ï¼Œå“€å«å‡ å£°å¤¹ç€å°¾å·´å¾€æ¢…å±±é€ƒå»ï¼\n\n", environment());
+//  message_vision(HIY"\n\nå•¸å¤©çŠ¬å—äº†é‡ä¼¤ï¼Œå“€å«å‡ å£°å¤¹ç€å°¾å·´å¾€æ¢…å±±é€ƒå»ï¼\n\n"NOR,who);
 
    destruct(ob);
    return;

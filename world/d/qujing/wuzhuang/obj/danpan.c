@@ -4,12 +4,12 @@ inherit ITEM;
 
 void create()
 {
-        set_name("µ¤ÅÌ", ({"dan pan"}));
+        set_name("ä¸¹ç›˜", ({"dan pan"}));
         set_weight(1000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("value", 5);
                 set("no_get",1);
                 set("material", "wood");
@@ -25,12 +25,12 @@ int do_prepare(string arg)
 {
         object ob = this_player();
         if( ! arg || arg != "dan pan" )
-                return notify_fail("ÄãÒªÎÕ×ÅÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æ¡ç€ä»€ä¹ˆï¼Ÿ\n");
 
         if( ob->query_temp("prepared") )
-                return notify_fail("Äã²»ÊÇÒÑ¾­×¼±¸ºÃÁËÂğ£¿\n");
+                return notify_fail("ä½ ä¸æ˜¯å·²ç»å‡†å¤‡å¥½äº†å—ï¼Ÿ\n");
 
-        message_vision(HIC"Ö»¼û$N°Ñµ¤ÅÌÎÔÔÚÊÖÖĞ£¬×öºÃ½ÓÈË²Î¹ûµÄ×ËÊÆ¡£\n"NOR,ob);
+        message_vision(HIC"åªè§$NæŠŠä¸¹ç›˜å§åœ¨æ‰‹ä¸­ï¼Œåšå¥½æ¥äººå‚æœçš„å§¿åŠ¿ã€‚\n"NOR,ob);
         ob->set_temp("prepared",1);
         return 1;
 }

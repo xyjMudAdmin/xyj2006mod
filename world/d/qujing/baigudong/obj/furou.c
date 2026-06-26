@@ -5,13 +5,13 @@ inherit F_FOOD;
 
 void create()
 {
-  set_name("¸¯Èâ", ({"fu rou", "rou"}));
+  set_name("è…è‚‰", ({"fu rou", "rou"}));
   set_weight(100);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¿é¸¯³ôµÄÈâ¡£\n");
-    set("unit", "¿é");
+    set("long", "ä¸€å—è…è‡­çš„è‚‰ã€‚\n");
+    set("unit", "å—");
     set("value", 100);
     set("food_remaining", 5);
     set("food_supply", 40);

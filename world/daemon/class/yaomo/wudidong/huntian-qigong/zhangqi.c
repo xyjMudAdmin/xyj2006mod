@@ -10,16 +10,16 @@ int exert(object me, object target, int amount)
         object *ob;
         int i, skill, damage;
       if ( (string)me->query("class") != "yaomo")
-          return notify_fail("Äã²»ÊÇÑıÄ§Ö®Éí,ÎŞ·¨Ê¹ÓÃÕÎÆø!!\n");
+          return notify_fail("ä½ ä¸æ˜¯å¦–é­”ä¹‹èº«,æ— æ³•ä½¿ç”¨ç˜´æ°”!!\n");
 
 //      if(!me->is_fighting())
-  //        return notify_fail("¡¸ÌÒ»¨ÕÎ¡¹Ö»ÄÜÔÚÕ½¶·ÖĞ²ÅÄÜÊ¹ÓÃ!\n");
+  //        return notify_fail("ã€Œæ¡ƒèŠ±ç˜´ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­æ‰èƒ½ä½¿ç”¨!\n");
 
 
     if( (int)me->query("max_force") < 1200)
-    return notify_fail("ÄãµÄÄÚÁ¦Ì«Èõ,²»×ãÒÔÅç³ö¡¸ÌÒ»¨ÕÎ¡¹.\n");
+    return notify_fail("ä½ çš„å†…åŠ›å¤ªå¼±,ä¸è¶³ä»¥å–·å‡ºã€Œæ¡ƒèŠ±ç˜´ã€.\n");
     if( (int)me->query("force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 
         skill = me->query_skill("force");
 
@@ -28,7 +28,7 @@ int exert(object me, object target, int amount)
 
     me->start_busy(2+random(2));
         message_vision(
-  HIR "$NÉîÉîµØÎüÁËÒ»¿ÚÆø,Í»È»ÍÂ³öÒ»ÍÅÎå²Ê°ßìµµÄÌÒ»¨ÕÎ!!\n" NOR, me);
+  HIR "$Næ·±æ·±åœ°å¸äº†ä¸€å£æ°”,çªç„¶åå‡ºä¸€å›¢äº”å½©æ–‘æ–“çš„æ¡ƒèŠ±ç˜´!!\n" NOR, me);
 
         ob = all_inventory(environment(me));
         for(i=0; i<sizeof(ob); i++) {
@@ -39,7 +39,7 @@ int exert(object me, object target, int amount)
         damage = skill*2 - ((int)ob[i]->query("max_force") / 10);
                 if( damage > 0 ) {
                         ob[i]->receive_damage("sen", damage);
- tell_object(ob[i], HIR"ÄãÖ»¾õÒ»ÕóÌìĞıµØ×ª,²îµãÃ»ÔÎÁË¹ıÈ¥.\n"NOR);
+ tell_object(ob[i], HIR"ä½ åªè§‰ä¸€é˜µå¤©æ—‹åœ°è½¬,å·®ç‚¹æ²¡æ™•äº†è¿‡å».\n"NOR);
                 ob[i]->set_temp("last_damage_from",me);
                 }
                 

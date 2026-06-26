@@ -2,8 +2,8 @@
 inherit NPC;
 void create()
 {
-  set_name("Ë®Éñ", ({"shui shen", "shuishen", "shen"}));
-  set("gender", "ÄÐÐÔ");
+  set_name("æ°´ç¥ž", ({"shui shen", "shuishen", "shen"}));
+  set("gender", "ç”·æ€§");
   set("attitude", "friendly");
   set("combat_exp", 3000000);
   set("daoxing", 3000000);
@@ -53,9 +53,9 @@ void die()
 
 	rope = new(rp);
     if( environment() ) {
-    message("vision", "Ë®ÉñÄîÁË¾äÖäÓï£¬½èË®¶ÝÅÜÁË£¬»ÅÃ¦ÖÐµôÏÂÒ»¼þ¶«Î÷¡£\n", environment());
+    message("vision", "æ°´ç¥žå¿µäº†å¥å’’è¯­ï¼Œå€Ÿæ°´éè·‘äº†ï¼Œæ…Œå¿™ä¸­æŽ‰ä¸‹ä¸€ä»¶ä¸œè¥¿ã€‚\n", environment());
     }
     rope->move(environment(this_object()));
     destruct(this_object());
 }
-ÿ
+ï¿½

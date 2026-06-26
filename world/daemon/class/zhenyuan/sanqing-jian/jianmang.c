@@ -24,29 +24,29 @@ int perform(object me, object target)
         if( me->query_temp("jianmang") )  {remove_effect(me); return 1;}
         
         if( time()-(int)me->query_temp("jianmang_end") < 10 )
-                   return notify_fail("ÄãÏÖÔÚÕæÆø²»´¿¡£\n");
+                   return notify_fail("ä½ çŽ°åœ¨çœŸæ°”ä¸çº¯ã€‚\n");
                    
-        if (skill_force < 100) return notify_fail("ÄãµÄÕòÔªÉñ¹¦ÐÞÎª²»¹»£¬²úÉú²»ÁË½£Ã¢¡£\n");
+        if (skill_force < 100) return notify_fail("ä½ çš„é•‡å…ƒç¥žåŠŸä¿®ä¸ºä¸å¤Ÿï¼Œäº§ç”Ÿä¸äº†å‰‘èŠ’ã€‚\n");
 
-        if (skill_spells < 100) return notify_fail("ÄãµÄÌ«ÒÒÏÉ·¨ÐÞÎª²»¹»£¬²úÉú²»ÁË½£Ã¢¡£\n");
+        if (skill_spells < 100) return notify_fail("ä½ çš„å¤ªä¹™ä»™æ³•ä¿®ä¸ºä¸å¤Ÿï¼Œäº§ç”Ÿä¸äº†å‰‘èŠ’ã€‚\n");
         
         if (me->query_skill_mapped("force")!="zhenyuan-force")
-            return notify_fail("¡¸½£Ã¢¡¹±ØÐëÅäºÏÕòÔªÉñ¹¦²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œå‰‘èŠ’ã€å¿…é¡»é…åˆé•‡å…ƒç¥žåŠŸæ‰èƒ½ä½¿ç”¨ã€‚\n");
               
         if (me->query_skill_mapped("spells")!="taiyi")
-            return notify_fail("¡¸½£Ã¢¡¹±ØÐëÅäºÏÌ«ÒÒÏÉ·¨²ÅÄÜÊ¹ÓÃ¡£\n");
+            return notify_fail("ã€Œå‰‘èŠ’ã€å¿…é¡»é…åˆå¤ªä¹™ä»™æ³•æ‰èƒ½ä½¿ç”¨ã€‚\n");
         
         if((int)me->query_skill("sanqing-jian", 1) < 160)
-                return notify_fail("ÄãµÄÈýÇå½£·¨¼¶±ð»¹²»¹»£¬ÔõÄÜÉú³É½£Ã¢£¡\n");
+                return notify_fail("ä½ çš„ä¸‰æ¸…å‰‘æ³•çº§åˆ«è¿˜ä¸å¤Ÿï¼Œæ€Žèƒ½ç”Ÿæˆå‰‘èŠ’ï¼\n");
 
                       
             if( (int)me->query("force") < 150 )      
-            return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+            return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
         
 		        
         me->add("force", -skill_force);
        
-        message_vision(HIY"$N´ß¶¯ÕæÆø£¬Í¬Ê±Äî¶¯ÕæÑÔ£¬½«ÕòÔªÉñ¹¦ºÍÌ«ÒÒ·¨Á¦»º»º×¢Èë"+weapon->name()+HIY"£¬½¥½¥³¤³öÎå´ç½£Ã¢£¬Ë¸Ë¸Éú»Ô¡£\n" NOR, me);
+        message_vision(HIY"$Nå‚¬åŠ¨çœŸæ°”ï¼ŒåŒæ—¶å¿µåŠ¨çœŸè¨€ï¼Œå°†é•‡å…ƒç¥žåŠŸå’Œå¤ªä¹™æ³•åŠ›ç¼“ç¼“æ³¨å…¥"+weapon->name()+HIY"ï¼Œæ¸æ¸é•¿å‡ºäº”å¯¸å‰‘èŠ’ï¼Œçƒçƒç”Ÿè¾‰ã€‚\n" NOR, me);
         me->add_temp("apply/damage",attack_amount);  
         me->set_temp("jianmang_damage",attack_amount);
 	me->set_temp("jianmang", 1);
@@ -86,7 +86,7 @@ void remove_effect(object me)
         me->add_temp("apply/damage", -me->query_temp("jianmang_damage"));
         remove_call_out("check");
         me->delete_temp("jianmang");
-        message_vision(HIB"$NµÄ½£Ã¢½¥½¥ÍÊÈ¥¡£\n" NOR, me);
+        message_vision(HIB"$Nçš„å‰‘èŠ’æ¸æ¸è¤ªåŽ»ã€‚\n" NOR, me);
         me->set_temp("jianmang_end",time());
 }
 

@@ -1,14 +1,14 @@
-//Â®É½ÉıÁú°Ô
+//åºå±±å‡é¾™éœ¸
 //lestat for dtxy 2001
-//³àÁú
+//èµ¤é¾™
  
 #include <ansi.h>
 inherit NPC;
 void create()
 {
-   set_name(RED"³ÈÁú"NOR, ({"cheng long", "cheng", "long"}));
+   set_name(RED"æ©™é¾™"NOR, ({"cheng long", "cheng", "long"}));
    set("age", 300);
-   set("long", "Ò»Ö»Ä£Ñù¸ß´ó£¬¼«ÓĞÆøÊÆµÄÁú¡£\n");
+   set("long", "ä¸€åªæ¨¡æ ·é«˜å¤§ï¼Œææœ‰æ°”åŠ¿çš„é¾™ã€‚\n");
    set("str", 100);
    set("cor", 40);
    set("con", 40);

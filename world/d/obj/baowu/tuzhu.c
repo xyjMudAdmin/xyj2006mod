@@ -12,19 +12,19 @@ object offensive_target(object me);
 
 void create()
 {
-        set_name(HIY "ÍÁÁéÖé" NOR, ({"tu lingzhu", "tuzhu"}) );
+        set_name(HIY "åœŸçµç " NOR, ({"tu lingzhu", "tuzhu"}) );
         set_weight(200);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¿Å");
+                set("unit", "é¢—");
                 set("material", "crystal");
 set("no_steal",1);
                 set("value",10000);
-                set("no_drop", "Èç´Ë±¦¹óµÄ±¦ÎïÔÙÊÀÄÑÇó°¡¡£\n");
-                set("no_give", "ÕâÖÖÏ¡ÊÀÖ®±¦ÔõÃ´ÄÜÇáÒ×ËÍÈËÄØ?\n");
-                set("no_sell", "Âô?ÕâÖÖÏ¡ÊÀÖ®±¦Ë­ÂòµÃÆð°¡!\n");
-                set("long","´«ËµÖÐµÄÎåÐÐ±¦ÖéÖ®Ò»£¬ÅåÖ®¿É±ÜÊ¯ÔÒ£¬²¢¿É·¢³öÍÁÏµ·¨Êõ¡£\nÎªÆíÓêËù±ØÐèÖ®Îï¡£");
+                set("no_drop", "å¦‚æ­¤å®è´µçš„å®ç‰©å†ä¸–éš¾æ±‚å•Šã€‚\n");
+                set("no_give", "è¿™ç§ç¨€ä¸–ä¹‹å®æ€Žä¹ˆèƒ½è½»æ˜“é€äººå‘¢?\n");
+                set("no_sell", "å–?è¿™ç§ç¨€ä¸–ä¹‹å®è°ä¹°å¾—èµ·å•Š!\n");
+                set("long","ä¼ è¯´ä¸­çš„äº”è¡Œå®ç ä¹‹ä¸€ï¼Œä½©ä¹‹å¯é¿çŸ³ç ¸ï¼Œå¹¶å¯å‘å‡ºåœŸç³»æ³•æœ¯ã€‚\nä¸ºç¥ˆé›¨æ‰€å¿…éœ€ä¹‹ç‰©ã€‚");
                 set("replace_file", "/d/obj/flower/rose");
                 set("bb",1);
                 set("armor_prop/armor", 1);
@@ -64,8 +64,8 @@ int do_wear (string arg)
   string msg;
 
 if(arg!="all" && arg != "tuzhu" &&  arg != "tu lingzhu" )
-    return notify_fail("ÄãÒªÅå´øÊ²Ã´£¿\n");
-  msg = "$N´÷ÉÏÒ»¿Å"+name+"£¬»ÆÉ«µÄ±¦ÖéÔÚÐØÇ°Ò»²üÒ»²üµÄ¡£\n"; 
+    return notify_fail("ä½ è¦ä½©å¸¦ä»€ä¹ˆï¼Ÿ\n");
+  msg = "$Næˆ´ä¸Šä¸€é¢—"+name+"ï¼Œé»„è‰²çš„å®ç åœ¨èƒ¸å‰ä¸€é¢¤ä¸€é¢¤çš„ã€‚\n"; 
   zhu->set("wear_msg",msg);
 remove_call_out("tuzhuconditions");
 call_out("tuzhuconditions",1,me,zhu);
@@ -80,9 +80,9 @@ int do_remove (string arg)
   string msg;
 
 if (arg != "all" && arg != "tuzhu" && arg != "tu lingzhu")
-    return notify_fail("ÄãÒªÕªµôÊ²Ã´£¿\n");
+    return notify_fail("ä½ è¦æ‘˜æŽ‰ä»€ä¹ˆï¼Ÿ\n");
 
-  msg = "$N½«"+name+"ÇáÇáµØÕªÏÂÀ´¡­¡­\n"; 
+  msg = "$Nå°†"+name+"è½»è½»åœ°æ‘˜ä¸‹æ¥â€¦â€¦\n"; 
   zhu->set("unequip_msg",msg);
   remove_call_out("tuzhuconditions");
   return 0;
@@ -102,8 +102,8 @@ return;
         target = offensive_target(who);
         if( ! target ) return ;
  if( ! present( target,environment(who)) ) return ;    
-        msg = HIY"ÍÁÁéÖéÈ½È½ÉýÆð£¬$nµÄÍ·ÉÏ³öÏÖÒ»×ù¾Þ´óµÄÊ¯É½£¬Ö»¼ûÍÁÁéÖéÒ»³Á£¬\n
-Ê¯É½¼±ËÙÏÂÂä£¡\n"NOR;
+        msg = HIY"åœŸçµç å†‰å†‰å‡èµ·ï¼Œ$nçš„å¤´ä¸Šå‡ºçŽ°ä¸€åº§å·¨å¤§çš„çŸ³å±±ï¼Œåªè§åœŸçµç ä¸€æ²‰ï¼Œ\n
+çŸ³å±±æ€¥é€Ÿä¸‹è½ï¼\n"NOR;
 //divid by 10;
 
                 ap = 2000000;
@@ -118,7 +118,7 @@ return;
 
                         if( damage > 0 ) 
                         {
-                                msg += HIC "½á¹û$n¶ã±Ü²»¼°£¬±»Ê¯É½ÔÒ¸öÕý×Å£¡Í·ÆÆÑªÁ÷¡£\n" NOR;
+                                msg += HIC "ç»“æžœ$nèº²é¿ä¸åŠï¼Œè¢«çŸ³å±±ç ¸ä¸ªæ­£ç€ï¼å¤´ç ´è¡€æµã€‚\n" NOR;
 
                                 target->receive_damage("sen", damage*4/5);
                                 target->receive_wound("sen", damage/3);
@@ -128,10 +128,10 @@ return;
             else
 //here, cast failed and the target's mana_factor will be added to the previous
 //damage to hurt yourself:(...note damage<0.
-                msg += HIC "\nË­Öª$nºÁÎÞ·´Ó¦¡£\n" NOR;   
+                msg += HIC "\nè°çŸ¥$næ¯«æ— ååº”ã€‚\n" NOR;   
                 }
                 else
-                        msg += "µ«ÊÇ±»$n¶ã¿ªÁË¡£\n";
+                        msg += "ä½†æ˜¯è¢«$nèº²å¼€äº†ã€‚\n";
 
                 message_vision(msg, who, target); 
         }

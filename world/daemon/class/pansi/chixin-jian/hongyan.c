@@ -1,5 +1,5 @@
 // jie 2001-2-3
-// chixin-jian ºìÑÕ°×·¢
+// chixin-jian çº¢é¢œç™½å‘
 
 #include <ansi.h>
 #include <combat.h>
@@ -15,31 +15,31 @@ int perform(object me, object target)
 	if( !target
 	||	!target->is_character()
 	||	!me->is_fighting(target) )
-		return notify_fail("ºìÑÕ°×·¢Ö»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+		return notify_fail("çº¢é¢œç™½å‘åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 	weapon = me->query_temp("weapon");
-	if (!weapon) return notify_fail("ºìÑÕ°×·¢Ö»ÄÜºÍ³ÕĞÄÇé³¤½£·¨ÅäºÍ£¡\n");
-	if(me->query("family/family_name")!="ÅÌË¿¶´")
-return notify_fail("¡°ºìÑÕ°×·¢¡±Ö»ÓĞÅÌË¿¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+	if (!weapon) return notify_fail("çº¢é¢œç™½å‘åªèƒ½å’Œç—´å¿ƒæƒ…é•¿å‰‘æ³•é…å’Œï¼\n");
+	if(me->query("family/family_name")!="ç›˜ä¸æ´")
+return notify_fail("â€œçº¢é¢œç™½å‘â€åªæœ‰ç›˜ä¸æ´é—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
 	if( (string)weapon->query("skill_type") != "sword" )
-	return notify_fail("ºìÑÕ°×·¢Ö»ÄÜºÍ³ÕĞÄÇé³¤½£·¨ÅäºÍ£¡\n");
+	return notify_fail("çº¢é¢œç™½å‘åªèƒ½å’Œç—´å¿ƒæƒ…é•¿å‰‘æ³•é…å’Œï¼\n");
 	if ( (string) me->query_skill_mapped("sword") != "chixin-jian")
-	return notify_fail("ºìÑÕ°×·¢Ö»ÄÜºÍ³ÕĞÄÇé³¤½£·¨ÅäºÍ£¡\n");
+	return notify_fail("çº¢é¢œç™½å‘åªèƒ½å’Œç—´å¿ƒæƒ…é•¿å‰‘æ³•é…å’Œï¼\n");
 	if (me->query_skill_mapped("force")!="jiuyin-xinjing")
-                return notify_fail("Ö»ÓĞÓÃ¾ÅÒõĞÄ¾­²ÅÄÜÔËÓÃºìÑÕ°×·¢¡£\n");
+                return notify_fail("åªæœ‰ç”¨ä¹é˜´å¿ƒç»æ‰èƒ½è¿ç”¨çº¢é¢œç™½å‘ã€‚\n");
         if((int)me->query("force") < 100 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
         if((int)me->query("kee") < 100 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 	extra = me->query_skill("chixin-jian",1) / 15;
 	extra += me->query_skill("yueying-wubu",1) / 15;
 	me->add_temp("apply/attack", extra);	
 	me->add_temp("apply/damage", extra);
 	me->receive_damage("kee", 100);
-	msg = HIM  "$N½ÅÌ¤£ÛÔÂÓ°Îè²½£İ£¬Âü¸èÇáÎè£¬Ê¹³ö£Û³ÕĞÄÇé³¤½£·¨£İµÄ¾«Ëè£­£­
-	\n"HIR"             ¡ººìÑÕ"HIW"°×·¢¡»
-	\n"MAG"£­£­Ö»¼û$N³¤·¢Æ®Æ®£¬È¹ñÕñÇñÇ£¬ÇåÀö°§Ô¹²»¿É·½Îï£¡\n\nÊ¹µ½¶¯Çé¾¡Òâ´¦£¬Ë÷ĞÔÅ×ÁËÊÖÖĞµÄ"+ weapon->name() +MAG"£¬Ë«Ö¸ÂÖµ¯£¬ÎŞ±ßÆøÔÏë³ëµ°ã¾íÏò$n£¡\n\n" NOR;
+	msg = HIM  "$Nè„šè¸ï¼»æœˆå½±èˆæ­¥ï¼½ï¼Œæ›¼æ­Œè½»èˆï¼Œä½¿å‡ºï¼»ç—´å¿ƒæƒ…é•¿å‰‘æ³•ï¼½çš„ç²¾é«“ï¼ï¼
+	\n"HIR"             ã€çº¢é¢œ"HIW"ç™½å‘ã€
+	\n"MAG"ï¼ï¼åªè§$Né•¿å‘é£˜é£˜ï¼Œè£™è£¾è¢‚è¢‚ï¼Œæ¸…ä¸½å“€æ€¨ä¸å¯æ–¹ç‰©ï¼\n\nä½¿åˆ°åŠ¨æƒ…å°½æ„å¤„ï¼Œç´¢æ€§æŠ›äº†æ‰‹ä¸­çš„"+ weapon->name() +MAG"ï¼ŒåŒæŒ‡è½®å¼¹ï¼Œæ— è¾¹æ°”éŸµæ°¤æ°²èˆ¬å·å‘$nï¼\n\n" NOR;
 	message_vision(msg, me, target);
-	msg =  HIW ""+ weapon->name() +HIW"ÓÌÈç³¤ºç½ş¿Õ£¬·Â·ğÏûÊ§£®£®£®£®\n\n" NOR;
+	msg =  HIW ""+ weapon->name() +HIW"çŠ¹å¦‚é•¿è™¹æµ¸ç©ºï¼Œä»¿ä½›æ¶ˆå¤±ï¼ï¼ï¼ï¼\n\n" NOR;
         message_vision(msg, me, target);
         me->clean_up_enemy();
         ob = me->select_opponent();
@@ -47,8 +47,8 @@ return notify_fail("¡°ºìÑÕ°×·¢¡±Ö»ÓĞÅÌË¿¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
     if(lvl>5) lvl =5;
 	for(i=0;i<lvl;i++)
 	{
-	msg = HIY "$NÒ÷Å¶³¤Ğ¥¡°ÎÊÊÀ¼ä£­£­£­£­
-				      ÇéÎªºÎÎï£¿¡±£¬ÆµË¼ÒÅºŞÅç±¡¶ø·¢£¡\n" NOR;
+	msg = HIY "$NåŸå“¦é•¿å•¸â€œé—®ä¸–é—´ï¼ï¼ï¼ï¼
+				      æƒ…ä¸ºä½•ç‰©ï¼Ÿâ€ï¼Œé¢‘æ€é—æ¨å–·è–„è€Œå‘ï¼\n" NOR;
 	message_vision(msg, me, target);
 	COMBAT_D->do_attack(me, ob, me->query_temp("weapon"), 2);
 	}

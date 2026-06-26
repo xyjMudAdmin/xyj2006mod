@@ -5,8 +5,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("ºÚÃæÉ½Éñ", ({"heimian shanshen", "shanshen"}));
-  set("gender", "ÄÐÐÔ");
+  set_name("é»‘é¢å±±ç¥ž", ({"heimian shanshen", "shanshen"}));
+  set("gender", "ç”·æ€§");
   set("age", 70);
   set("attitude", "friendly");
   set("combat_exp", 730000);
@@ -44,12 +44,12 @@ void announce_success (object who)
 
   if (who->query("combat_exp") < 100000)
      {
-        message_vision("ºÚÃæÉ½Éñ¶ÔÄãÒ»¹°ÊÖ£¬µÀÐÐ²»¹»Ç¿ÇóÒàÍ÷È»£¡\n",who);
+        message_vision("é»‘é¢å±±ç¥žå¯¹ä½ ä¸€æ‹±æ‰‹ï¼Œé“è¡Œä¸å¤Ÿå¼ºæ±‚äº¦æž‰ç„¶ï¼\n",who);
     return;
      }
   if (who->query("obstacle/baigudong") == "done")
      {
-       message_vision(HIY"ºÚÃæÉ½Éñ¶Ô$NÒ»¹°ÊÖ£¬ÓÖÂýÂýÏûÊ§ÓÚÉ½±ÚÖÐ£¡\n" NOR,who);
+       message_vision(HIY"é»‘é¢å±±ç¥žå¯¹$Nä¸€æ‹±æ‰‹ï¼Œåˆæ…¢æ…¢æ¶ˆå¤±äºŽå±±å£ä¸­ï¼\n" NOR,who);
     return;
      }
   if (! who->query_temp("obstacle/baigudong_nuzi_killed"))
@@ -65,11 +65,11 @@ void announce_success (object who)
      who->add("obstacle/potential",1);
   who->set("obstacle/baigudong","done");
   who->add("combat_exp",i+4000);
-  command("chat "+who->query("name")+"°×¹Ç¶´ÖïÃð°×¹Ç¾«£¬ÎªËÄ·½°ÙÐÕÔì¸££¡");
-  command("chat "+who->query("name")+"Ë³Àû´³¹ýÎ÷ÐÐÓÖÒ»¹Ø£¡");
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+  command("chat "+who->query("name")+"ç™½éª¨æ´žè¯›ç­ç™½éª¨ç²¾ï¼Œä¸ºå››æ–¹ç™¾å§“é€ ç¦ï¼");
+  command("chat "+who->query("name")+"é¡ºåˆ©é—¯è¿‡è¥¿è¡Œåˆä¸€å…³ï¼");
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   who->save();
 }
 

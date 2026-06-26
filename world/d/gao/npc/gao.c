@@ -5,12 +5,12 @@ int zhuyao();
 
 void create()
 {
-       set_name("¸ßÔ±Íâ", ({"gao yuanwai", "gao"}));
+       set_name("é«˜å‘˜å¤–", ({"gao yuanwai", "gao"}));
 
-set("long","¸ß¼Ò×¯µÄÖ÷ÈË£¬³ÔµÄÅÖºõºõµÄ£®\n°´Ëµ´ó²ÆÖ÷Ó¦¸ÃÀÖºÇºÇµØ£¬ËûÈ´³îÃ¼¿àÁ³£¬ÏóÊÇÓöµ½ÁËÊ²Ã´ÄÑÊÂ£®\n");
-       set("gender", "ÄĞĞÔ");
+set("long","é«˜å®¶åº„çš„ä¸»äººï¼Œåƒçš„èƒ–ä¹ä¹çš„ï¼\næŒ‰è¯´å¤§è´¢ä¸»åº”è¯¥ä¹å‘µå‘µåœ°ï¼Œä»–å´æ„çœ‰è‹¦è„¸ï¼Œè±¡æ˜¯é‡åˆ°äº†ä»€ä¹ˆéš¾äº‹ï¼\n");
+       set("gender", "ç”·æ€§");
        set("age", 46);
-       set("title", "×¯Ö÷");
+       set("title", "åº„ä¸»");
        set("attitude", "peaceful");
        set("shen_type", 1);
 	set("combat_exp", 5000);
@@ -18,9 +18,9 @@ set("long","¸ß¼Ò×¯µÄÖ÷ÈË£¬³ÔµÄÅÖºõºõµÄ£®\n°´Ëµ´ó²ÆÖ÷Ó¦¸ÃÀÖºÇºÇµØ£¬ËûÈ´³îÃ¼¿àÁ³£¬
 	set_skill("dodge", 30);
 	set_skill("parry", 15);
 set("inquiry", ([
-"name": "ÀÏ·òĞÕ¸ß£¬ÄËÊÇ¼ÒÖĞµÄÖ÷ÈË£®\n",
-"here": "¸ßÀÏ×¯ÊÇÒ²£®\n",
-"Ñı¹Ö": (: zhuyao :),
+"name": "è€å¤«å§“é«˜ï¼Œä¹ƒæ˜¯å®¶ä¸­çš„ä¸»äººï¼\n",
+"here": "é«˜è€åº„æ˜¯ä¹Ÿï¼\n",
+"å¦–æ€ª": (: zhuyao :),
 ]) );
 
 	setup();
@@ -31,8 +31,8 @@ int accept_object(object who,object ob)
 {
         object m;
         if (ob->query("id")=="mmmmmm") {
-                say("¸ß×¯Ö÷Ğ¦µÀ£º¶àĞ»"  + RANK_D->query_respect(who) +
-"£¬ÀÏ·òÕâÏáÓĞÀñÁË£®\n¸ß×¯Ö÷ËµµÀ£ºÕâÊÇÒÔÇ°Ò»Ãû¸ßÊ¿ÁôÏÂµÄ£¬Ò²Ğí¶ÔÄúÓĞÓÃ£®\n");
+                say("é«˜åº„ä¸»ç¬‘é“ï¼šå¤šè°¢"  + RANK_D->query_respect(who) +
+"ï¼Œè€å¤«è¿™å¢æœ‰ç¤¼äº†ï¼\né«˜åº„ä¸»è¯´é“ï¼šè¿™æ˜¯ä»¥å‰ä¸€åé«˜å£«ç•™ä¸‹çš„ï¼Œä¹Ÿè®¸å¯¹æ‚¨æœ‰ç”¨ï¼\n");
 	m=new("/d/gao/obj/pa_book");
         m->move(who);
 	call_out("destroy", 1, ob);
@@ -52,7 +52,7 @@ int zhuyao()
  object obp;
  if (me->query("obstacle/gao")=="done")
  {
- 	message_vision("Ğ¦µÀ£º¶àĞ»ÕâÎª´óÏÉÎªÎÒ¶ù³ıÑı¡£\n¸ß×¯Ö÷ËµµÀ£ºÕâÊÇÒÔÇ°Ò»Ãû¸ßÊ¿ÁôÏÂµÄ£¬Ò²Ğí¶ÔÄúÓĞÓÃ£®\n",me);
+ 	message_vision("ç¬‘é“ï¼šå¤šè°¢è¿™ä¸ºå¤§ä»™ä¸ºæˆ‘å„¿é™¤å¦–ã€‚\né«˜åº„ä¸»è¯´é“ï¼šè¿™æ˜¯ä»¥å‰ä¸€åé«˜å£«ç•™ä¸‹çš„ï¼Œä¹Ÿè®¸å¯¹æ‚¨æœ‰ç”¨ï¼\n",me);
  	obp=new("/d/gao/obj/pa_book");
  	obp->move(me);
  	obp=new("/d/gao/obj/pa");
@@ -60,10 +60,10 @@ int zhuyao()
  }
  else
  {
- 	say("¸ß×¯Ö÷Ò»Á³³îÈİ£¬Ëµµ½£ºÇ°¼¸ÌìÀ´ÁË¸öÖíÑı£¬Ó²ÒªÇÀÎÒÅ®¶ùÎªÆŞ¡£\n");
- 	say("¿ÒÇó´óÏÉÕÌÒåÏàÖú£¬ÎÒÅ®¶ù¾Í±»ËøÔÚºóÔºÎ÷Ãæ¸óÂ¥Àï£¡\n");
+ 	say("é«˜åº„ä¸»ä¸€è„¸æ„å®¹ï¼Œè¯´åˆ°ï¼šå‰å‡ å¤©æ¥äº†ä¸ªçŒªå¦–ï¼Œç¡¬è¦æŠ¢æˆ‘å¥³å„¿ä¸ºå¦»ã€‚\n");
+ 	say("æ³æ±‚å¤§ä»™ä»—ä¹‰ç›¸åŠ©ï¼Œæˆ‘å¥³å„¿å°±è¢«é”åœ¨åé™¢è¥¿é¢é˜æ¥¼é‡Œï¼\n");
  	me->set_temp("obstacle/yuanwai",1);
- 	message_vision("$NËµÍêÓĞ¿ŞÁËÆğÀ´¡£\n",this_object());
+ 	message_vision("$Nè¯´å®Œæœ‰å“­äº†èµ·æ¥ã€‚\n",this_object());
  }
  return 1;
 }
@@ -85,10 +85,10 @@ void announce_success (object who)
 //  ob->move(who);
 //  who->add("combat_exp",i+4000);
   who->add("daoxing",i+4000);
-  command("chat "+who->query("name")+"¸ßÀÏ×¯½µ·üÖí°Ë½ä");
-  command("chat "+who->query("name")+"Ë³Àû´³¹ıÎ÷ĞĞÓÖÒ»¹Ø£¡");
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀĞĞ£¡\n");
+  command("chat "+who->query("name")+"é«˜è€åº„é™ä¼çŒªå…«æˆ’");
+  command("chat "+who->query("name")+"é¡ºåˆ©é—¯è¿‡è¥¿è¡Œåˆä¸€å…³ï¼");
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   who->save();
 }

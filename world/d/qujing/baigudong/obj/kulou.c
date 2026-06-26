@@ -4,13 +4,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name("÷¼÷Ã", ({"kulou"}));
+  set_name("éª·é«…", ({"kulou"}));
   set_weight(1000);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¶Ñ÷¼÷Ã¡£\n");
-    set("unit", "¶Ñ");
+    set("long", "ä¸€å †éª·é«…ã€‚\n");
+    set("unit", "å †");
     set("material", "bone");
   }
   setup();

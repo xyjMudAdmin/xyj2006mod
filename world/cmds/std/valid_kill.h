@@ -6,24 +6,24 @@ int valid_kill(object killer, object victim, int no_list)
     if(userp(victim)&&userp(killer)&&!wizardp(killer)&&(!killer->query_temp("pkgame"))&&(!victim->query_temp("pkgame")))
     {
      if(victim->query("combat_exp")<100000)
-       		return notify_fail("ÎªÁËÊÀ½ç¸üÃÀºÃ£¬·Å¹ýÐÂÊÖ°É!\n");
+       		return notify_fail("ä¸ºäº†ä¸–ç•Œæ›´ç¾Žå¥½ï¼Œæ”¾è¿‡æ–°æ‰‹å§!\n");
         
      if(killer->query("combat_exp")<100000||killer->query("daoxing")<100000)
-                return notify_fail("×Ô¼º¹¦·òÃ»Á·ºÃ£¬ÕâÖÖÊÂ»¹ÊÇÉÙÏë£¡\n");
+                return notify_fail("è‡ªå·±åŠŸå¤«æ²¡ç»ƒå¥½ï¼Œè¿™ç§äº‹è¿˜æ˜¯å°‘æƒ³ï¼\n");
      if(killer->query("PKS")>killer->query("MKS")/1000)
-               return notify_fail("Äã×î½üÉ±ÈËÌ«¶à£¬´ËÊ±ºöÈ»¾õµÃ×ïÄõÉîÖØ£¬ÏÂ²»È¥ÊÖ¡£\n");
+               return notify_fail("ä½ æœ€è¿‘æ€äººå¤ªå¤šï¼Œæ­¤æ—¶å¿½ç„¶è§‰å¾—ç½ªå­½æ·±é‡ï¼Œä¸‹ä¸åŽ»æ‰‹ã€‚\n");
      if(killer->query_condition("no_pk_time"))
-              return notify_fail("Äã×î½üÉ±ÈËÌ«¶à£¬´ËÊ±ºöÈ»¾õµÃ×ïÄõÉîÖØ£¬ÏÂ²»È¥ÊÖ¡£\n");
+              return notify_fail("ä½ æœ€è¿‘æ€äººå¤ªå¤šï¼Œæ­¤æ—¶å¿½ç„¶è§‰å¾—ç½ªå­½æ·±é‡ï¼Œä¸‹ä¸åŽ»æ‰‹ã€‚\n");
      if(!killer->query("env/PK"))
-                return notify_fail("ÄãÒÑ¾­Éè¶¨ÁË²»¶ÔPlayerÏÂkillÃüÁî,\nÈç¹ûÈ·ÊµÓÐÉî³ð´óºÞ,ÇëÓÃunset PK½â³ý!\n");
+                return notify_fail("ä½ å·²ç»è®¾å®šäº†ä¸å¯¹Playerä¸‹killå‘½ä»¤,\nå¦‚æžœç¡®å®žæœ‰æ·±ä»‡å¤§æ¨,è¯·ç”¨unset PKè§£é™¤!\n");
       if(((int)killer->query("tongji/pktime")>2||killer->query("mud_age")-killer->query("tongji/mudage")<30000)&&!wizardp(killer))
-   		return notify_fail("Äã½üÀ´É±ÈËÌ«¶àÁË¡£\n");
+   		return notify_fail("ä½ è¿‘æ¥æ€äººå¤ªå¤šäº†ã€‚\n");
    
     }
     if (victim->query("taskguai"))
     {
     	if( victim->query("owner") && killer != victim->query("owner") )
-               	return notify_fail(victim->query("name")+"µÉÁËÄãÒ»ÑÛ£¬ÄãÁ¬Ã¦ÉÁÒ»±ßÈ¥ÁË¡£\n");
+               	return notify_fail(victim->query("name")+"çžªäº†ä½ ä¸€çœ¼ï¼Œä½ è¿žå¿™é—ªä¸€è¾¹åŽ»äº†ã€‚\n");
     }
            
      return 1;

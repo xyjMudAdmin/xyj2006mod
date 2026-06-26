@@ -17,8 +17,8 @@ int main(object me, string arg)
 int help(object me)
 {
 write(@HELP
-指令格式 : topten <类型> <玩家ID>
-	类型:rich|per1|per2|spells|pker|age|exp|daoxing|force|kill...
+鎸囦护鏍煎紡 : topten <绫诲瀷> <鐜╁ID>
+	绫诲瀷:rich|per1|per2|spells|pker|age|exp|daoxing|force|kill...
 HELP
     );
     return 1;

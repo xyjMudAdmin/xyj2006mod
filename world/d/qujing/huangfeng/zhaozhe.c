@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.7
 //  /d/qujing/huangfeng/road1.c
 
@@ -8,11 +8,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ÕÓÔóµØ");
+  set ("short", "æ²¼æ³½åœ°");
   set ("long", @LONG
 
-Õâ¸öµØ·½³ôÆøÑ¬Ìì£¬Ê±³£ÓĞĞ©ÎÃ×Ó£¬³ô³æÊ²Ã´µÄÀ´¹â¹ËÕâÀï£¬
-µØÉÏÒ»Ì²ÀÃÄàÒÑ¾­±ä³ÉÁËºìÉ«¡£
+è¿™ä¸ªåœ°æ–¹è‡­æ°”ç†å¤©ï¼Œæ—¶å¸¸æœ‰äº›èšŠå­ï¼Œè‡­è™«ä»€ä¹ˆçš„æ¥å…‰é¡¾è¿™é‡Œï¼Œ
+åœ°ä¸Šä¸€æ»©çƒ‚æ³¥å·²ç»å˜æˆäº†çº¢è‰²ã€‚
 LONG);
 
   set("exits", ([
@@ -38,17 +38,17 @@ void appear(object ob)
         object where=this_object();
         if( present("wen zi") )
         return;   
-        message_vision(HIC"²»Öª´ÓÊ²Ã´µØ·½·ÉÀ´Ò»Ö»ÎÃ×Ó¡£\n"NOR,ob);
+        message_vision(HIC"ä¸çŸ¥ä»ä»€ä¹ˆåœ°æ–¹é£æ¥ä¸€åªèšŠå­ã€‚\n"NOR,ob);
         wenzi->move(where);
 }
 void bite(object ob)
 {
-        message_vision(HIC"ºöÈ»ÎÃ×ÓÔÚ$NµÄÁ³ÉÏÃÍ¶£ÁËÒ»¿Ú¡£\n"NOR,ob);
+        message_vision(HIC"å¿½ç„¶èšŠå­åœ¨$Nçš„è„¸ä¸ŠçŒ›å®äº†ä¸€å£ã€‚\n"NOR,ob);
         ob->add("kee",-50);
 }
 void fly(object ob)
 {
         object wenzi=present("wen zi");
-        message_vision(HIC"ÎÃ×ÓÎËÎËµÄ·É×ßÁË¡£\n"NOR,ob);
+        message_vision(HIC"èšŠå­å—¡å—¡çš„é£èµ°äº†ã€‚\n"NOR,ob);
         destruct(wenzi);
 }

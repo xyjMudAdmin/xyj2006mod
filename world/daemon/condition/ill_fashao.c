@@ -9,11 +9,11 @@ int update_condition(object me, int duration)
 {
    if( duration < 1 ) return 0;
    if( !living(me) ) {
-      message("vision", me->name() + "的脸蛋烧得通红，看来是发高烧了。\n", environment(me), me);
+      message("vision", me->name() + "鐨勮劯铔嬬儳寰楅�氱孩锛岀湅鏉ユ槸鍙戦珮鐑т簡銆俓n", environment(me), me);
    }
    else {
-      tell_object(me, HIB "你的脸蛋烧得通红，看来是发高烧了。\n" NOR );
-      message("vision", me->name() + "的脸蛋烧得通红，看来是发高烧了。\n",
+      tell_object(me, HIB "浣犵殑鑴歌泲鐑у緱閫氱孩锛岀湅鏉ユ槸鍙戦珮鐑т簡銆俓n" NOR );
+      message("vision", me->name() + "鐨勮劯铔嬬儳寰楅�氱孩锛岀湅鏉ユ槸鍙戦珮鐑т簡銆俓n",
             environment(me), me);
    }
    me->receive_wound("kee", 1);

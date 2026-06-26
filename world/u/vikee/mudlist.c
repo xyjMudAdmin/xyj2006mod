@@ -19,7 +19,7 @@ int main(object me, string arg)
         int loop, size, total,count=0;
 
         if( !find_object(DNS_MASTER) )
-                return notify_fail("ÍøÂ·¾«Áé²¢Ã»ÓĞ±»ÔØÈë¡£\n");
+                return notify_fail("ç½‘è·¯ç²¾çµå¹¶æ²¡æœ‰è¢«è½½å…¥ã€‚\n");
 
         //      Obtain mapping containing mud data
         mud_list = (mapping)DNS_MASTER->query_muds();
@@ -28,7 +28,7 @@ int main(object me, string arg)
         mud_svc = DNS_MASTER->query_svc() + ([ Mud_name() : 0 ]);
 
         if(!mud_list)
-                return notify_fail( MUD_NAME + "Ä¿Ç°²¢Ã»ÓĞ¸úÍøÂ·ÉÏÆäËû Mud È¡µÃÁªÏµ¡£\n");
+                return notify_fail( MUD_NAME + "ç›®å‰å¹¶æ²¡æœ‰è·Ÿç½‘è·¯ä¸Šå…¶ä»– Mud å–å¾—è”ç³»ã€‚\n");
 
         //      Get list of all mud names within name server
         muds = keys( mud_list ) - ({ "DEFAULT" });
@@ -42,49 +42,49 @@ int main(object me, string arg)
         if(arg && arg != "" && arg != "ALL" && arg != "ES" ) {
                 arg = htonn(arg);
                 if(!mapp( mud_list[arg] )) {
-                        write(MUD_NAME + "²¢Ã»ÓĞºÍÕâ¸ö Mud È¡µÃÁªÏµ¡£\n");
+                        write(MUD_NAME + "å¹¶æ²¡æœ‰å’Œè¿™ä¸ª Mud å–å¾—è”ç³»ã€‚\n");
                         return 1;
                 }
                 if( wizardp(me) && !me->query("env/debug") )
-                        printf("ÓĞ¹Ø %s µÄ×ÊÑ¶£º\n%O\n", arg, mud_list[arg]);
+                        printf("æœ‰å…³ %s çš„èµ„è®¯ï¼š\n%O\n", arg, mud_list[arg]);
                 else
-                        printf("\nÓĞ¹Ø %s µÄ×ÊÑ¶£º\n"
-                                "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n"
-                                "ÖĞÎÄÃû³Æ£º  %s\n"
-                                "ÓïÑÔ£º      %s\n"
-                                "°æ±¾£º      %s\n"
-                                "MudOS£º     %s\n"
-                                "Mudlib£º    %s\n"
-                                "Ö÷»ú£º      %s\n"
-                                "¶Ë¿Ú£º      %s\n"
-                                "×´Ì¬£º      %s\n"
-                                "ÔÚÏßÍæ¼Ò£º  %s\n"
-                                "µ±µØÊ±¼ä£º  %s\n"
-                                "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n\n",
+                        printf("\næœ‰å…³ %s çš„èµ„è®¯ï¼š\n"
+                                "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n"
+                                "ä¸­æ–‡åç§°ï¼š  %s\n"
+                                "è¯­è¨€ï¼š      %s\n"
+                                "ç‰ˆæœ¬ï¼š      %s\n"
+                                "MudOSï¼š     %s\n"
+                                "Mudlibï¼š    %s\n"
+                                "ä¸»æœºï¼š      %s\n"
+                                "ç«¯å£ï¼š      %s\n"
+                                "çŠ¶æ€ï¼š      %s\n"
+                                "åœ¨çº¿ç©å®¶ï¼š  %s\n"
+                                "å½“åœ°æ—¶é—´ï¼š  %s\n"
+                                "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n\n",
                                 mud_list[arg]["NAME"],
                                 undefinedp(mud_list[arg]["MUDNAME"])?
-                                "²»Ïê":mud_list[arg]["MUDNAME"],
+                                "ä¸è¯¦":mud_list[arg]["MUDNAME"],
                                 undefinedp(mud_list[arg]["ENCODING"])?
-                                "²»Ïê":(mud_list[arg]["ENCODING"]=="GB"?"¼òÌåºº×Ö":"·±Ìåºº×Ö"),
+                                "ä¸è¯¦":(mud_list[arg]["ENCODING"]=="GB"?"ç®€ä½“æ±‰å­—":"ç¹ä½“æ±‰å­—"),
                                 undefinedp(mud_list[arg]["VERSION"])?
-                                "²»Ïê":mud_list[arg]["VERSION"],
+                                "ä¸è¯¦":mud_list[arg]["VERSION"],
                                 undefinedp(mud_list[arg]["DRIVER"])?
-                                "²»Ïê":mud_list[arg]["DRIVER"],
+                                "ä¸è¯¦":mud_list[arg]["DRIVER"],
                                 undefinedp(mud_list[arg]["MUDLIB"])?
-                                "²»Ïê":mud_list[arg]["MUDLIB"],
+                                "ä¸è¯¦":mud_list[arg]["MUDLIB"],
                                 mud_list[arg]["HOSTADDRESS"],
                                 mud_list[arg]["PORT"],
                                 mud_list[arg]["_dns_no_contact"]<1?
-                                "Á¬Ïß":"¶Ï¿ª",
+                                "è¿çº¿":"æ–­å¼€",
                                 undefinedp(mud_list[arg]["USERS"])?
-                                "²»Ïê":mud_list[arg]["USERS"],
+                                "ä¸è¯¦":mud_list[arg]["USERS"],
                                 undefinedp(mud_list[arg]["TIME"])?
-                                "²»Ïê":mud_list[arg]["TIME"],
+                                "ä¸è¯¦":mud_list[arg]["TIME"],
                                 );
                 return 1;
         }
 
-        output = "Mud                  ÖĞÎÄÃû³Æ                ¹ú¼ÊÍøÂ·Î»Ö·     ¶Ë¿Ú  ÈËÊı\n"+"©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n";
+        output = "Mud                  ä¸­æ–‡åç§°                å›½é™…ç½‘è·¯ä½å€     ç«¯å£  äººæ•°\n"+"â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n";
         
         for(loop = 0, size = sizeof(muds); loop<size; loop++) {
                 /*if( !arg && mud_list[muds[loop]]["VERSION"] != MUDLIB_VERSION )
@@ -127,8 +127,8 @@ int main(object me, string arg)
                 total ++;
         }
         //      Display dumped mudlist output through user's more pager
-        output+="©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n";
-        output += sprintf("¹²ÓĞ %d ¸öÖĞÎÄ Mud ÓëÎ÷ÓÎ¼Ç2006Á¬Ïß¡£\n" NOR,total==0?0:total-1);
+        output+="â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n";
+        output += sprintf("å…±æœ‰ %d ä¸ªä¸­æ–‡ Mud ä¸è¥¿æ¸¸è®°2006è¿çº¿ã€‚\n" NOR,total==0?0:total-1);
         this_player()->start_more( output );
 
         return 1;
@@ -136,9 +136,9 @@ int main(object me, string arg)
 
 int help()
 {
-        write("\nÖ¸Áî¸ñÊ½£ºmudlist            ÁĞ³öÁ¬ÏßÖĞµÄ"MUD_NAME"Õ¾µã¡£\n"
-                "          mudlist <MudName>  ÁĞ³öÖ¸¶¨ Mud µÄĞÅÏ¢¡£\n"
-                "          mudlist all        ÁĞ³öÄ¿Ç°ËùÓĞÁ¬ÏßÖĞµÄ Mud¡£\n\n"
+        write("\næŒ‡ä»¤æ ¼å¼ï¼šmudlist            åˆ—å‡ºè¿çº¿ä¸­çš„"MUD_NAME"ç«™ç‚¹ã€‚\n"
+                "          mudlist <MudName>  åˆ—å‡ºæŒ‡å®š Mud çš„ä¿¡æ¯ã€‚\n"
+                "          mudlist all        åˆ—å‡ºç›®å‰æ‰€æœ‰è¿çº¿ä¸­çš„ Mudã€‚\n\n"
         );
         return 1;
 }

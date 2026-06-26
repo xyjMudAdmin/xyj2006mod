@@ -1,5 +1,5 @@
-//¡¾Èı½çÉ¢ÏÉ¡¿mind 2001/2
-// ÖĞÉ½·ò×Ó
+//ã€ä¸‰ç•Œæ•£ä»™ã€‘mind 2001/2
+// ä¸­å±±å¤«å­
 
 #include <ansi.h>
 inherit NPC;
@@ -8,12 +8,12 @@ string expell_me(object me);
 
 void create()
 {
-       set_name("ÖĞÉ½·ò×Ó", ({ "zhongshan fuzi", "fuzi", "zhongshan" }));
+       set_name("ä¸­å±±å¤«å­", ({ "zhongshan fuzi", "fuzi", "zhongshan" }));
 //        set("title","");
         set("long", 
-"Õ½¹úÊ±´ú½£¼ÒÒ»ÃÅµÄ×æÊ¦£¬ÂúÍ·°×·¢µÄÀÏÈË£¬Á½ÑÛ¾¼¾¼ÓĞÉñ¡£\n");
+"æˆ˜å›½æ—¶ä»£å‰‘å®¶ä¸€é—¨çš„ç¥–å¸ˆï¼Œæ»¡å¤´ç™½å‘çš„è€äººï¼Œä¸¤çœ¼ç‚¯ç‚¯æœ‰ç¥ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("age", 365);
         set("attitude", "peaceful");
         set("str", 30);
@@ -54,7 +54,7 @@ set_skill("unarmed", 100);
         
 
 
-        create_family("Èı½çÉ¢ÏÉ", 2, "Ê¦¸µ");
+        create_family("ä¸‰ç•Œæ•£ä»™", 2, "å¸ˆå‚…");
 
         set("chat_chance_combat", 50);
         set("chat_msg_combat", ({
@@ -79,10 +79,10 @@ int is_ghost() { return 1; }
 
 void attempt_apprentice(object ob)
 {
-if((string)ob->query("family/family_name")=="Èı½çÉ¢ÏÉ")
+if((string)ob->query("family/family_name")=="ä¸‰ç•Œæ•£ä»™")
   {command("recruit " + ob->query("id"));
    ob->set("class", "sanxian");
-   ob->set("title","Èı½çÉ¢ÏÉ ÏàÊ¿");
+   ob->set("title","ä¸‰ç•Œæ•£ä»™ ç›¸å£«");
   }
 else
 
@@ -92,24 +92,24 @@ else
 
         if(ob->query("daoxing") > 100000 || ob->query("combat_exp") > 100000)
         {
-        command("say ÄãÈëÊÀÌ«Éî,²»ÒËÑ§ÎÒ½£¼Ò¹¤·ò£®£®£®\n");
+        command("say ä½ å…¥ä¸–å¤ªæ·±,ä¸å®œå­¦æˆ‘å‰‘å®¶å·¥å¤«ï¼ï¼ï¼\n");
         return;
         }
-        command("say ºÃ°É£¬ÎÒ¾ÍÊÕÏÂÄãÁË¡£");
+        command("say å¥½å§ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚");
         command("recruit " + ob->query("id"));
         ob->set("class", "sanxian");
-        ob->set("title","½£¼Ò´«ÈË");
+        ob->set("title","å‰‘å®¶ä¼ äºº");
 }
 string expell_me(object me)
 {
   me=this_player();
-  if((string)me->query("family/family_name")=="Èı½çÉ¢ÏÉ")
+  if((string)me->query("family/family_name")=="ä¸‰ç•Œæ•£ä»™")
     {
       me->set_temp("betray", 1);
       command("sigh");
-      return ("°´ÎÒ½£¼ÒÃÅ¹æ£¬È´ĞëÊÜ·££¬Äã¿ÉÔ¸Òâ(agree)£¿");
+      return ("æŒ‰æˆ‘å‰‘å®¶é—¨è§„ï¼Œå´é¡»å—ç½šï¼Œä½ å¯æ„¿æ„(agree)ï¼Ÿ");
     }
-  return ("ÎÒ²»ÖªµÀ£¡");
+  return ("æˆ‘ä¸çŸ¥é“ï¼");
 }
 void init()
 {
@@ -119,17 +119,17 @@ int do_agree(string arg)
 {
   if(this_player()->query_temp("betray"))
     {
-      message_vision("$N´ğµÀ£ºµÜ×ÓÔ¸Òâ¡£\n\n", this_player());
-      command("say ÄÇÄã±ãÈ¥°É¡£¡£¡£»òÕßÕâÊÇÌìÒâ£¡");
+      message_vision("$Nç­”é“ï¼šå¼Ÿå­æ„¿æ„ã€‚\n\n", this_player());
+      command("say é‚£ä½ ä¾¿å»å§ã€‚ã€‚ã€‚æˆ–è€…è¿™æ˜¯å¤©æ„ï¼");
       this_player()->add("betray/count", 1);
       this_player()->add("betray/sanxian", 1);
       this_player()->delete_skill("mysticism");
       this_player()->delete_skill("spysword");
 this_player()->set("combat_exp",this_player()->query("combat_exp")/5*4);
 this_player()->set("daoxing",this_player()->query("daoxing")/5*4);
-      message_vision("ÖĞÉ½·ò×ÓÔÚ$NµÄÍ·ÉÏÅÂÁËÒ»ÏÂ£¬$N¶ÙÊ±¾õµÃÈôÓĞËùÊ§¡£\n\n", this_player());
+      message_vision("ä¸­å±±å¤«å­åœ¨$Nçš„å¤´ä¸Šæ€•äº†ä¸€ä¸‹ï¼Œ$Né¡¿æ—¶è§‰å¾—è‹¥æœ‰æ‰€å¤±ã€‚\n\n", this_player());
       this_player()->delete("family");
-      this_player()->set("title", "ÆÕÍ¨°ÙĞÕ");
+      this_player()->set("title", "æ™®é€šç™¾å§“");
       this_player()->save();
       return 1;
     }

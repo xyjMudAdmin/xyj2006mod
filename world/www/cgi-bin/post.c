@@ -2,7 +2,7 @@
    www/cgi-bin/post.c 
    Created by Ammy@YSZZ
    2001/04/12
-   ÎÄÕÂ·¢±í³ÌĞò½çÃæ
+   æ–‡ç« å‘è¡¨ç¨‹åºç•Œé¢
  */
 
 inherit F_CLEAN_UP;
@@ -21,10 +21,10 @@ string gateway(string arg) {
 	str=str_h;
 	
 	str+="<table border='0' width='95%'><tr>";
-	str+="<td width='33%' align='left' nowrap><font face='ËÎÌå' style='font-size:9pt'>";
+	str+="<td width='33%' align='left' nowrap><font face='å®‹ä½“' style='font-size:9pt'>";
 	str+="<a href='board_list.c'>";
 	str+="<img src='http://202.119.144.5/~mudadm/mudweb/icon_folder_open.gif' alt='All Forums' height=15 width=15 border='0'>";
-	str+="&nbsp;ÁôÑÔ°åÖ÷ÌâÒ³Ãæ</a><br>";
+	str+="&nbsp;ç•™è¨€æ¿ä¸»é¢˜é¡µé¢</a><br>";
         str+="<img src='http://202.119.144.5/~mudadm/mudweb/icon_bar.gif' height=15 width=15 border='0'>";
         str+="<img src='http://202.119.144.5/~mudadm/mudweb/icon_folder_open_topic.gif' height=15 width=15 border='0'>";
 	str+=sprintf(
@@ -34,10 +34,10 @@ string gateway(string arg) {
 	 );
 	str+="</font></td></tr></table>";
 	
-	str +="<p align=center><font face='ËÎÌå' style='font-size:9pt'>";
-	str +="<b>¾¯¸æ£º</b> Äú±ØĞëÔÚÔÚÎ÷ÓÎ¼Ç2006×¢²á²ÅÄÜ»Ø¸´/Ìí¼ÓÌû×Ó¡£ <br>";
-	str +="ĞèÒª×¢²áµÄÇë<a href='telnet://202.119.144.5:8000'>µãÕâÀï</a>¡£";
-	str +="»¶Ó­ÄúÀ´µ½Î÷ÓÎ¼Ç2006ÊÀ½ç£¡<br>";
+	str +="<p align=center><font face='å®‹ä½“' style='font-size:9pt'>";
+	str +="<b>è­¦å‘Šï¼š</b> æ‚¨å¿…é¡»åœ¨åœ¨è¥¿æ¸¸è®°2006æ³¨å†Œæ‰èƒ½å›å¤/æ·»åŠ å¸–å­ã€‚ <br>";
+	str +="éœ€è¦æ³¨å†Œçš„è¯·<a href='telnet://202.119.144.5:8000'>ç‚¹è¿™é‡Œ</a>ã€‚";
+	str +="æ¬¢è¿æ‚¨æ¥åˆ°è¥¿æ¸¸è®°2006ä¸–ç•Œï¼<br>";
 	str +="</font></p>";
 
 	str+= sprintf(
@@ -47,26 +47,26 @@ string gateway(string arg) {
 "    <td bgcolor='black'>"
 "    <table border='0' cellspacing='1' cellpadding='1'>"
 "      <tr>"
-"       <td bgColor='#f6f6f6' noWrap align='right'><font face='ËÎÌå' style='font-size:9pt'><b>ÓÃ»§Ãû£º</b></font></td>"
+"       <td bgColor='#f6f6f6' noWrap align='right'><font face='å®‹ä½“' style='font-size:9pt'><b>ç”¨æˆ·åï¼š</b></font></td>"
 "       <td bgColor='#f6f6f6'>"
 "<input name='id' maxLength='25' size='25' type='text' value='yourid at mud'"
 "class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'></td>"
 "      </tr>"
 "      <tr>"
-"       <td bgColor='#f6f6f6' noWrap align='right'><font face='ËÎÌå' style='font-size:9pt'><b>ÃÜÂë£º</b></font></td>"
+"       <td bgColor='#f6f6f6' noWrap align='right'><font face='å®‹ä½“' style='font-size:9pt'><b>å¯†ç ï¼š</b></font></td>"
 "       <td bgColor='#f6f6f6' valign='top'>"
 "<input name='pass' maxLength='25' size='25' type='password' value='password'"
 "class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'></td>"
 "     </tr>"
 "     <tr>"
-"       <td bgColor='#f6f6f6' noWrap align='right'><font face='ËÎÌå' style='font-size:9pt'><b>±êÌâ£º</b></font></td>"
+"       <td bgColor='#f6f6f6' noWrap align='right'><font face='å®‹ä½“' style='font-size:9pt'><b>æ ‡é¢˜ï¼š</b></font></td>"
 "       <td bgColor='#f6f6f6'>"
 "<input maxLength='20' name='title' value='%s' size='40'"
 "class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'>"
-"²»¿É³¬¹ı20¸ö×Ö·û£¨ºº×ÖÎª10¸ö£©</td>"
+"ä¸å¯è¶…è¿‡20ä¸ªå­—ç¬¦ï¼ˆæ±‰å­—ä¸º10ä¸ªï¼‰</td>"
 "     </tr>"
 "     <tr>"
-"       <td bgColor='#f6f6f6' noWrap vAlign='top' align='right'><font face='ËÎÌå' style='font-size:9pt'><b>ÄÚÈİ£º</b><br>"
+"       <td bgColor='#f6f6f6' noWrap vAlign='top' align='right'><font face='å®‹ä½“' style='font-size:9pt'><b>å†…å®¹ï¼š</b><br>"
 "       <br>"
 "       </font></td>"
 "       <td bgColor='#f6f6f6'><textarea cols='72' name='text' rows='15' wrap='VIRTUAL'"
@@ -75,9 +75,9 @@ string gateway(string arg) {
 "     <tr>"
 "        <td bgColor='#f6f6f6'>&nbsp;</td>"
 "        <td bgColor='#f6f6f6' align='center'>"
-"<input name='submit' type='submit' value='·¢±í'"
+"<input name='submit' type='submit' value='å‘è¡¨'"
 "class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'>"
-"&nbsp;<input name='reset' type='reset' value='ÖØĞ´'"
+"&nbsp;<input name='reset' type='reset' value='é‡å†™'"
 "class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'></td>"
 "     </tr>"
 "   </table>"

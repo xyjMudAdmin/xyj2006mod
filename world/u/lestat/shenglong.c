@@ -16,26 +16,26 @@ int perform(object me, object target)
    ||   !target->is_character()
    ||   target->is_corpse()
    ||   target==me)
-     return notify_fail("Äã¶ÔË­Ê©Õ¹Â®É½ÉıÁú°Ô£¿\n");
+     return notify_fail("ä½ å¯¹è°æ–½å±•åºå±±å‡é¾™éœ¸ï¼Ÿ\n");
 
-   if(!wizardp(me)&&(string)me->query("family/family_name") != "¶«º£Áú¹¬" )
-     return notify_fail("ÄãÓÖ²»ÊÇ¶«º£µÜ×Ó£¬²»»áÂ®É½ÉıÁú°Ô¡£\n");
+   if(!wizardp(me)&&(string)me->query("family/family_name") != "ä¸œæµ·é¾™å®«" )
+     return notify_fail("ä½ åˆä¸æ˜¯ä¸œæµ·å¼Ÿå­ï¼Œä¸ä¼šåºå±±å‡é¾™éœ¸ã€‚\n");
 
    if((int)me->query_skill("dragonfight", 1) < 100)
-         return notify_fail("ÄãµÄÁúĞÎ²«»÷ĞŞÎª²»Éî£¬Ê©Õ¹²»³öÂ®É½ÉıÁú°Ô¡£\n");
+         return notify_fail("ä½ çš„é¾™å½¢æå‡»ä¿®ä¸ºä¸æ·±ï¼Œæ–½å±•ä¸å‡ºåºå±±å‡é¾™éœ¸ã€‚\n");
    
    if((int)me->query("force") < 1000 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 
    if((int)me->query("sen") < 100 )
-     return notify_fail("ÄãÏÖÔÚÉñÖÇ²»Çå£¡\n");
+     return notify_fail("ä½ ç°åœ¨ç¥æ™ºä¸æ¸…ï¼\n");
 
    me->add("force", -200);
    me->receive_damage("sen", 100);
    i=(int)me->query_skill("dragonfight", 1)-100; 
    i/=50;
    if (i>9) i=9;
-   msg = HIC "$N´óº°Ò»Éù¡ºÂ®É½ÉıÁú°Ô¡»£¬"+chinese_number(i)+"ÌõÉñÁú×Ô¾ÅÌì¶øÆğ£¬Ö±·É$n£¡\n\n" NOR;  
+   msg = HIC "$Nå¤§å–Šä¸€å£°ã€åºå±±å‡é¾™éœ¸ã€ï¼Œ"+chinese_number(i)+"æ¡ç¥é¾™è‡ªä¹å¤©è€Œèµ·ï¼Œç›´é£$nï¼\n\n" NOR;  
 COMBAT_D->do_attack(me, target, weapon);
 COMBAT_D->do_attack(me, target, weapon);
 COMBAT_D->do_attack(me, target, weapon);
@@ -72,7 +72,7 @@ void check(object me,object target,string tname)
  string msg;
 if (!target||target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
                        {
-                       msg=HIM+tname+HIM+"±»"+me->name()+"ÓÃ¶«º£ÃØ´«"NOR+HIC"¡¸Â®É½ÉıÁú°Ô¡¹"+HIM"´òËÀÁË£¡Ê¬ÌåÉÏÁúÓ°×İºá¡£";
-                       message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+msg+"\n"NOR,users());
+                       msg=HIM+tname+HIM+"è¢«"+me->name()+"ç”¨ä¸œæµ·ç§˜ä¼ "NOR+HIC"ã€Œåºå±±å‡é¾™éœ¸ã€"+HIM"æ‰“æ­»äº†ï¼å°¸ä½“ä¸Šé¾™å½±çºµæ¨ªã€‚";
+                       message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£ã€‘æŸäººï¼š"+msg+"\n"NOR,users());
                        }
 }

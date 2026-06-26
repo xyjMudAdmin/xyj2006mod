@@ -5,9 +5,9 @@ inherit NPC;
 
 void create()
 {
-          set_name("Ñý¹Ö", ({"yao guai","yao","guai"}));
-          set("long","Ëû±¾ÊÇ¾íÁ±´ó½«£¬Òòó´ÌÒ»áÊ§ÊÖ´òÆÆ²£Á§Õµ£¬±»±áµ½ÏÂ½ç¡£\n");
-          set("gender", "ÄÐÐÔ");
+          set_name("å¦–æ€ª", ({"yao guai","yao","guai"}));
+          set("long","ä»–æœ¬æ˜¯å·å¸˜å¤§å°†ï¼Œå› èŸ æ¡ƒä¼šå¤±æ‰‹æ‰“ç ´çŽ»ç’ƒç›ï¼Œè¢«è´¬åˆ°ä¸‹ç•Œã€‚\n");
+          set("gender", "ç”·æ€§");
           set("age", 23);
           set("per",30);        
           set("combat_exp", 1500000);
@@ -70,8 +70,8 @@ void checking(object me)
   object room = load_object("/d/qujing/liusha/riverside");
   if( present(ob,where) )
   {
-  message_vision (HIY"\nÄãºöÈ»¸Ð¾õµ½Ò»ÕóÐØÃÆ£¬¼±³éÉíÏòÍâ×ß£¡\n",me);
-  message_vision ("ÄãºÍ$NÍ¬Ê±´ÓË®ÃæÉÏÌøÁË³öÀ´£¡\n"NOR,me);
+  message_vision (HIY"\nä½ å¿½ç„¶æ„Ÿè§‰åˆ°ä¸€é˜µèƒ¸é—·ï¼Œæ€¥æŠ½èº«å‘å¤–èµ°ï¼\n",me);
+  message_vision ("ä½ å’Œ$NåŒæ—¶ä»Žæ°´é¢ä¸Šè·³äº†å‡ºæ¥ï¼\n"NOR,me);
   me->move(room);
   ob->move(room);
   }
@@ -85,10 +85,10 @@ void back(object me)
         object room = load_object("/d/qujing/liusha/cave");
         if( me->is_fighting() )
         call_out("back",1,me);
-        if( ! where || where->query("short") != "¶´ÄÚ" )
+        if( ! where || where->query("short") != "æ´žå†…" )
                 {
-        message_vision(HIR"$N´óºÈÒ»Éù£ºÓÐ±¾ÊÂ£¬ÔÛÃÇË®µ×ÏÂ¼û¡£\n",me);
-        message_vision("Ö»¼û$NÐé»ÎÒ»ÕÐ£¬ÌøÈëË®ÖÐ¡£\n"NOR,me);
+        message_vision(HIR"$Nå¤§å–ä¸€å£°ï¼šæœ‰æœ¬äº‹ï¼Œå’±ä»¬æ°´åº•ä¸‹è§ã€‚\n",me);
+        message_vision("åªè§$Nè™šæ™ƒä¸€æ‹›ï¼Œè·³å…¥æ°´ä¸­ã€‚\n"NOR,me);
         me->move(room);
         call_out("checking",2,me);
                 }
@@ -109,8 +109,8 @@ void die()
 	if (ob)
   	{
 	ob->set_temp("sha_killed","yes");  
-	message_vision ("\nºöÈ»ÌìÉÏ´«À´ÓñµÛµÄÉùÒô¡£\n",me);
-  	message_vision ("\nÄã·¢ÏÖ$NÔçÒÑÏûÊ§µÄÎÞÓ°ÎÞ×Ù£®\n",me);
+	message_vision ("\nå¿½ç„¶å¤©ä¸Šä¼ æ¥çŽ‰å¸çš„å£°éŸ³ã€‚\n",me);
+  	message_vision ("\nä½ å‘çŽ°$Næ—©å·²æ¶ˆå¤±çš„æ— å½±æ— è¸ªï¼Ž\n",me);
 	here=environment(ob);
 	yudi->move(here);
   	}

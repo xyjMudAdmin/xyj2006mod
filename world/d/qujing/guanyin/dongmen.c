@@ -2,11 +2,11 @@ inherit ROOM;
 #include <room.h>
 void create ()
 {
-  set ("short", "¶´ÃÅ");
+  set ("short", "æ´é—¨");
   set ("long", @LONG
 
-ĞüÑÂÏÂÓĞÒ»¸ö¶´ÃÅ£¬¶´ÃÅÉÏÓĞÒ»ºáÊ¯°å£¬ÉÏÃæĞ´×Å¡°ºÚ·çÉ½
-ºÚ·ç¶´¡±Áù¸ö´ó×Ö¡£ÃÅÇ°»¨ÏãËÄÉ¢¡£Á½ÉÈ½ô±ÕµÄÊ¯ÃÅ¡£
+æ‚¬å´–ä¸‹æœ‰ä¸€ä¸ªæ´é—¨ï¼Œæ´é—¨ä¸Šæœ‰ä¸€æ¨ªçŸ³æ¿ï¼Œä¸Šé¢å†™ç€â€œé»‘é£å±±
+é»‘é£æ´â€å…­ä¸ªå¤§å­—ã€‚é—¨å‰èŠ±é¦™å››æ•£ã€‚ä¸¤æ‰‡ç´§é—­çš„çŸ³é—¨ã€‚
 LONG);
   set("outdoors", __DIR__);
  
@@ -19,7 +19,7 @@ LONG);
        "south" : __DIR__"tianjing",
         "north"  : __DIR__"lingdao5",
       ]));
-create_door("south", "Ê¯ÃÅ", "north", DOOR_CLOSED);
+create_door("south", "çŸ³é—¨", "north", DOOR_CLOSED);
   setup();
   "obj/board/shibei_b"->foo();
 }
@@ -27,10 +27,10 @@ create_door("south", "Ê¯ÃÅ", "north", DOOR_CLOSED);
 int valid_leave(object me, string dir)
 {       
    if (! me->query_temp("apply/name") ||
-   me->query_temp("apply/name")[0] != "ÁèĞé×Ó")
+   me->query_temp("apply/name")[0] != "å‡Œè™šå­")
    {
    if (dir == "south") 
-   return notify_fail("Ğ¡ÑıÌ½³öÍ·ºÈµÀ£ºÎÒ¿´ÄãÊÇ»îÄåÁË£¡\n");
+   return notify_fail("å°å¦–æ¢å‡ºå¤´å–é“ï¼šæˆ‘çœ‹ä½ æ˜¯æ´»è…»äº†ï¼\n");
    return ::valid_leave(me, dir);
       }
   return 1;

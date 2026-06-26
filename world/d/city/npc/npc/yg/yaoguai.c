@@ -24,7 +24,7 @@ void leave()
       if(this_object()) { 
         if(environment())
           message("vision",HIB + name() + 
-                  "´ÜÁË¼¸´Ü¾Í²»¼ûÁË¡£\n" NOR,environment());
+                  "çªœäº†å‡ çªœå°±ä¸è§äº†ã€‚\n" NOR,environment());
         destruct(this_object());
       }
       return;
@@ -63,7 +63,7 @@ string invocation(object who, int level)
         guainame=me->query("name")+"("+me->query("id")+")";
         where=guainame;
         if(env)
-          where+="ÔÚ"+MISC_D->find_place(env);
+          where+="åœ¨"+MISC_D->find_place(env);
 
         if(query("daoxing")>10000 ||
                 query("combat_exp")>10000)
@@ -95,8 +95,8 @@ int do_block(string arg)
 
     t=who->query_temp("mieyao/allow_to_leave");
     if(t==0 || random(3)>0) {
-        tell_object(who,"ÄãÕıÒªÀë¿ª£¬ºöÈ»¿´¼ûÊ²Ã´¶«Î÷ÔÚÑÛÇ°Ò»»Î£¬"+
-                "²»ÓÉµÃÍ£ÁËÏÂÀ´¡£\n");
+        tell_object(who,"ä½ æ­£è¦ç¦»å¼€ï¼Œå¿½ç„¶çœ‹è§ä»€ä¹ˆä¸œè¥¿åœ¨çœ¼å‰ä¸€æ™ƒï¼Œ"+
+                "ä¸ç”±å¾—åœäº†ä¸‹æ¥ã€‚\n");
         who->set_temp("mieyao/allow_to_leave",1);
         return 1;
     } 
@@ -116,7 +116,7 @@ void die()
         owner = query("owner");
 
         if( stringp(owner) && objectp(owner_ob = find_player(owner)) ) {
-                    message_vision("$N²Ò½ĞÒ»Éù£¬ËÀÁË¡£\n",this_object());
+                    message_vision("$Næƒ¨å«ä¸€å£°ï¼Œæ­»äº†ã€‚\n",this_object());
                     owner_ob->set("mieyao/done1",1);
                     
                     max_kee=query("max_kee");
@@ -138,16 +138,16 @@ void die()
 
                     MONITOR_D->report_system_object_msg(owner_ob, str);
 
-                    tell_object(owner_ob, "ÄãµÃµ½ÁË"+chinese_number(exp_r)
-                            +"µãÎäÑ§¾­ÑéºÍ"+chinese_number(pot_r)+
-                            "µãÇ±ÄÜ£¡\n");
+                    tell_object(owner_ob, "ä½ å¾—åˆ°äº†"+chinese_number(exp_r)
+                            +"ç‚¹æ­¦å­¦ç»éªŒå’Œ"+chinese_number(pot_r)+
+                            "ç‚¹æ½œèƒ½ï¼\n");
 /*
-      tell_object(owner_ob, "ÄãµÃµ½ÁË"+COMBAT_D->chinese_daoxing(exp_r)
-        +"µÀĞĞºÍ"+chinese_number(pot_r)+ "µãÇ±ÄÜ£¡\n");
+      tell_object(owner_ob, "ä½ å¾—åˆ°äº†"+COMBAT_D->chinese_daoxing(exp_r)
+        +"é“è¡Œå’Œ"+chinese_number(pot_r)+ "ç‚¹æ½œèƒ½ï¼\n");
 */
 
         } else {
-            message_vision("$NËÀÁË¡£\n",this_object());
+            message_vision("$Næ­»äº†ã€‚\n",this_object());
         }
 
         destruct(this_object());

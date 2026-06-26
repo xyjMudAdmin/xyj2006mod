@@ -1,5 +1,5 @@
 int main(object me, string arg)
 {
-	write("这个指令暂时关闭了。\n");
+	write("杩欎釜鎸囦护鏆傛椂鍏抽棴浜嗐�俓n");
 	return 1;
 }

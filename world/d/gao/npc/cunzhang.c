@@ -4,10 +4,10 @@ inherit NPC;
 
 void create()
 {
-       set_name("ÎâÎÄ", ({"wu wen", "wen", "wu"}));
-       set("long","Ò»¸ö¿´ÆðÀ´ÆÄÓÐ·ç¶ÈµÄÖÐÄêÈË£¬±³×ÅÊÖÏÐ¹ä£®\n");
-       set("gender", "ÄÐÐÔ");
-	set("title", "´å³¤");
+       set_name("å´æ–‡", ({"wu wen", "wen", "wu"}));
+       set("long","ä¸€ä¸ªçœ‹èµ·æ¥é¢‡æœ‰é£Žåº¦çš„ä¸­å¹´äººï¼ŒèƒŒç€æ‰‹é—²é€›ï¼Ž\n");
+       set("gender", "ç”·æ€§");
+	set("title", "æ‘é•¿");
        set("age", 46);
 	set("combat_exp", 8000);
 	set_skill("unarmed", 15);
@@ -18,12 +18,12 @@ void create()
        set("chat_chance", 10);
 set("inquiry", ([
 
-"name"  : "ÀÏ·òÐÕÎâ£¬µ¥ÃûÒ»¸öÎÄ×Ö£®",
-"here"  : "Õâ¶ùÄÄÄú»¹²»Çå³þÂð£¿ºÙºÙ£®£®£®",
+"name"  : "è€å¤«å§“å´ï¼Œå•åä¸€ä¸ªæ–‡å­—ï¼Ž",
+"here"  : "è¿™å„¿å“ªæ‚¨è¿˜ä¸æ¸…æ¥šå—ï¼Ÿå˜¿å˜¿ï¼Žï¼Žï¼Ž",
 
 ]));
         set("chat_msg", ({
-            "´å³¤ÉÏÉÏÏÂÏÂ´òÁ¿ÁËÄã¼¸ÑÛ¡£\n",
+            "æ‘é•¿ä¸Šä¸Šä¸‹ä¸‹æ‰“é‡äº†ä½ å‡ çœ¼ã€‚\n",
             (: random_move :)
         }) );
 
@@ -39,10 +39,10 @@ int accept_object(object me, object ob)
         object lw;
         lw=new("/u/mind/lwbook.c");
         
- if((string)ob->query("name")=="ÖñÖÆÎïÊ²"&&!userp(ob))
+ if((string)ob->query("name")=="ç«¹åˆ¶ç‰©ä»€"&&!userp(ob))
         {
          command("smile");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓÐÐÄÈË£¬ÎÒ¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œæˆ‘å°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
         lw->move(me);
         

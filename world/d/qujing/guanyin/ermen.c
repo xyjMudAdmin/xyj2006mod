@@ -2,18 +2,18 @@ inherit ROOM;
 #include <room.h>
 void create ()
 {
-  set ("short", "¶þÃÅ");
+  set ("short", "äºŒé—¨");
   set ("long", @LONG
 
-¶´ÃÅÉÏÐ´×ÅÒ»Áª¶Ô×Ó£º¡°¾²ÒþÉîÉ½ÎÞË×ÂÇ£¬ÓÄ¾ÓÏÉ¶´
-ÀÖÌìÕæ¡±¡£
+æ´žé—¨ä¸Šå†™ç€ä¸€è”å¯¹å­ï¼šâ€œé™éšæ·±å±±æ— ä¿—è™‘ï¼Œå¹½å±…ä»™æ´ž
+ä¹å¤©çœŸâ€ã€‚
 LONG);
  
   set("exits", ([
         "north"  : __DIR__"tianjing",
         "south"  : __DIR__"sanmen",
       ]));
-  create_door("south", "Ê¯ÃÅ", "north", DOOR_CLOSED);
+  create_door("south", "çŸ³é—¨", "north", DOOR_CLOSED);
   setup();
   "obj/board/shibei_b"->foo();
 }

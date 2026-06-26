@@ -2,7 +2,7 @@
         www/cgi-bin/wizlist.c
         Created by Ammy@YSZZ
         2001/04/13
-        Î×Ê¦ÁĞ±í£¬¿ÉÒÔÏÔÊ¾Á¬ÏßÇé¿öÒÔ¼°±¸×¢µÈ£¨Áô´ıÀ©³ä£©
+        å·«å¸ˆåˆ—è¡¨ï¼Œå¯ä»¥æ˜¾ç¤ºè¿çº¿æƒ…å†µä»¥åŠå¤‡æ³¨ç­‰ï¼ˆç•™å¾…æ‰©å……ï¼‰
 */      
 
 #include <mudlib.h>
@@ -11,12 +11,12 @@
 inherit F_CLEAN_UP;
 
 mapping levels=([
-        "(admin)"       :       "Ìì    Éñ",
-        "(arch)"        :       "´ó Î× Ê¦",
-        "(wizard)"      :       "Î×    Ê¦",
-        "(apprentice)"  :       "¿Í×ùÎ×Ê¦",
-        "(immortal)"    :       "Ğ¡ Î× Ê¦",
-        "(elder)"       :       "¼ÍÂÉ×Ü¹Ü",
+        "(admin)"       :       "å¤©    ç¥",
+        "(arch)"        :       "å¤§ å·« å¸ˆ",
+        "(wizard)"      :       "å·«    å¸ˆ",
+        "(apprentice)"  :       "å®¢åº§å·«å¸ˆ",
+        "(immortal)"    :       "å° å·« å¸ˆ",
+        "(elder)"       :       "çºªå¾‹æ€»ç®¡",
 ]);
  
 int level(mixed, mixed);    
@@ -36,23 +36,23 @@ string gateway(object me, string arg)
         str_f="/www/cgi-bin/inc_footer.c"->gateway();
         str =str_h;
 
-        str+="<br><div align=center>¡ù&nbsp;"+MUD_NAME+"¡ù Î×Ê¦ÁĞ±í<br>";
+        str+="<br><div align=center>â€»&nbsp;"+MUD_NAME+"â€» å·«å¸ˆåˆ—è¡¨<br>";
         str += "<table border=0 width='95%' cellspacing=0 cellpadding=0 align=center>";
         str += "<tr><td bgcolor='black'> ";
         str +="<table border=0 width='100%' cellspacing=1 cellpadding=4>";
 
         str +=sprintf("
         <tr>
-          <td align=center bgcolor='#fafafa' nowrap><b>ÖĞÎÄÃû</b></td>
+          <td align=center bgcolor='#fafafa' nowrap><b>ä¸­æ–‡å</b></td>
           <td align=center bgcolor='#fafafa' nowrap><font 
-          color='#339900'>Ó¢ÎÄÃû</font></td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> µÈ¼¶
+          color='#339900'>è‹±æ–‡å</font></td>
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ç­‰çº§
             </font> </td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ×´Ì¬
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> çŠ¶æ€
             </font></td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ÀëÏßÊ±¼ä 
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ç¦»çº¿æ—¶é—´ 
             </font></td>
-          //<td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ±¸×¢ </font></td>
+          //<td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> å¤‡æ³¨ </font></td>
         </tr>"
         );        
 
@@ -68,13 +68,13 @@ string gateway(object me, string arg)
           if(objectp(body=find_player(list[i])) && !body->query("env/invisibility"))
           {
            time_str=sprintf(
-           "<td width=40 align=center><font color=orange>Á¬Ïß</font></td><td width=180>%s</td>"
+           "<td width=40 align=center><font color=orange>è¿çº¿</font></td><td width=180>%s</td>"
            , query_time(body->query_temp("temp_time")));
            inv=1;
           } 
           else 
           time_str=sprintf(
-          "<td width=40 align=center><font color=black>ÀëÏß</font></td><td width=180>%s</td>"
+          "<td width=40 align=center><font color=black>ç¦»çº¿</font></td><td width=180>%s</td>"
           , query_time(ob->query("last_on")));
           
           str+=sprintf(
@@ -91,7 +91,7 @@ string gateway(object me, string arg)
                          time_str,"<br>"); 
           destruct(ob);
         }
-        str+=sprintf("</table></td></tr></table><div align=right>%sÏÖÔÚ¹²ÓĞ%sÃûÎ×Ê¦&nbsp;&nbsp;&nbsp;&nbsp;</div>", MUD_NAME, chinese_number(sizeof(list)-1));
+        str+=sprintf("</table></td></tr></table><div align=right>%sç°åœ¨å…±æœ‰%såå·«å¸ˆ&nbsp;&nbsp;&nbsp;&nbsp;</div>", MUD_NAME, chinese_number(sizeof(list)-1));
         str+=str_f;
         return str;
 }
@@ -110,11 +110,11 @@ string query_time(int time)
         if(min<1)
                 min=1;
         if(day)
-                str+=sprintf("%sÌì", chinese_number(day));
+                str+=sprintf("%så¤©", chinese_number(day));
         if(day<10 && hour)
-                str+=sprintf("%sĞ¡Ê±", chinese_number(hour));
+                str+=sprintf("%så°æ—¶", chinese_number(hour));
         if(!day && hour<20 && min)
-                str+=sprintf("%s·ÖÖÓ", chinese_number(min));
+                str+=sprintf("%såˆ†é’Ÿ", chinese_number(min));
         return str;
 }
 

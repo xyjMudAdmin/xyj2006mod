@@ -9,13 +9,13 @@ inherit SPEAR;
 
 void create()
 {
-  set_name("·ÛÉ«ºÁÃ«", ({ "pink hair", "pinkhair", "hair" }) );
+  set_name("ç²‰è‰²æ¯«æ¯›", ({ "pink hair", "pinkhair", "hair" }) );
   set_weight(100);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»°Ñ·ÛºìÉ«µÄºÁÃ«£¬¿ÉÒÔÓÃÀ´±ä³ÉÇ¹ÀàÎäÆ÷£¨transform£©¡£\n");
-    set("unit", "Ö§");
+    set("long", "ä¸€æŠŠç²‰çº¢è‰²çš„æ¯«æ¯›ï¼Œå¯ä»¥ç”¨æ¥å˜æˆæªç±»æ­¦å™¨ï¼ˆtransformï¼‰ã€‚\n");
+    set("unit", "æ”¯");
     set("value", 10000);
   }
   set("no_drop",1);
@@ -27,12 +27,12 @@ void create()
 
 string name_suffix()
 {
-  return "Ç¹";
+  return "æª";
 }
 
 string new_unit()
 {
-  return "Ö¦";
+  return "æ";
 }
 
 int init ()  
@@ -50,7 +50,7 @@ int do_wield (string arg)
   if (!arg || present (arg,environment(ob))!=ob)
     return 0; // to invoke standard function
   if (!ob->query("has_transformed")) {
-    tell_object (me,"ÇëÏÈ½«Ëü±ä³ÉÄãËùĞèÒªµÄÎäÆ÷¡£\n");
+    tell_object (me,"è¯·å…ˆå°†å®ƒå˜æˆä½ æ‰€éœ€è¦çš„æ­¦å™¨ã€‚\n");
     return 1;
   }
   return 0; // to invoke standard function

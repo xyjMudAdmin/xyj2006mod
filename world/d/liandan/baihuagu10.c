@@ -4,11 +4,11 @@ inherit ROOM;
 #include <ansi.h>
 void create ()
 {
- set ("short", "��ũҩ��");
+ set ("short", "神农药圃");
   set ("long", @LONG
 
-�һ�����������,Ǳ�ݲ���û����.����������,��ҩ
-Ʒ�ֺܶ�,˵�����Ͳ���ʲô�������.
+乱花渐欲迷人眼,潜草才能没马蹄.这里万花鲜妍,草药
+品种很多,说不定就藏了什么奇珍异草.
 
 LONG);
 
@@ -27,7 +27,7 @@ void init() {
   if (present("baicao shen",this_object())) return;
   if (!present("yao chu",me)) return;
    me->start_busy(random(2)+1);
-  tell_object(me,GRN"���ܲ�ľ����,��ٲ�ά�衣\n"NOR);
+  tell_object(me,GRN"四周草木丛生,你举步维艰。\n"NOR);
  
   if (random(10)) return;
   else {
@@ -39,7 +39,7 @@ void init() {
 void greeting(object me,object env) {
   if (!me || environment(me)!=env) return;
    me->start_busy(2);
-  tell_object(me,MAG"�㿴���ݴ����ƺ���Щ����������ͣס�Ų����뿴����ϸ��\n"NOR);
+  tell_object(me,MAG"你看到草丛中似乎有些异样，不由停住脚步，想看个仔细。\n"NOR);
   call_out("greeting1",2,me,env);
 }
 
@@ -51,12 +51,12 @@ void greeting1(object me,object env) {
      {
       environment(me)->set_temp("wayao1",1);
       environment(me)->delete_temp("wayao2");
-      tell_object(me,MAG"�����ǰһ��������һ��"HIY"��ͨҩ��"NOR MAG"���ڲݴ��С�\n\n"NOR);
+      tell_object(me,MAG"你的眼前一亮，看到一颗"HIY"普通药材"NOR MAG"藏在草丛中。\n\n"NOR);
      }
   else {
       environment(me)->set_temp("wayao2",1);
       environment(me)->delete_temp("wayao1");
-      tell_object(me,MAG"�����ǰһ��������һ��"HIR"���ҩ��"NOR MAG"���ڲݴ��С�\n\n"NOR);
+      tell_object(me,MAG"你的眼前一亮，看到一颗"HIR"珍贵药材"NOR MAG"藏在草丛中。\n\n"NOR);
      }      
 }
 

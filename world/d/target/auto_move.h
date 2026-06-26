@@ -24,11 +24,11 @@ void auto_move()
 		place=room["file"];
 	}while(sscanf(place, "[%s]%s", desc, place)!=2);
 	if(!query("move_msg/out"))
-		message_vision("$NÍùÍâÀë¿ª¡£\n", me);
+		message_vision("$Nå¾€å¤–ç¦»å¼€ã€‚\n", me);
 	else message_vision(query("move_msg/out"), me);
 	me->move(place);
 	if(!query("move_msg/in"))
-		message_vision("$N×ßÁË¹ýÀ´¡£\n", me);
+		message_vision("$Nèµ°äº†è¿‡æ¥ã€‚\n", me);
 	else message_vision(query("move_msg/in"), me);
 	call_out("auto_move", AUTO_MOVE_TIME);
 	return;
@@ -40,7 +40,7 @@ void auto_disapper()
 	
 	me=this_object();
 	if(!query("move_msg/dis"))
-		message_vision("$NÍùÍâÀë¿ª¡£\n", me);
+		message_vision("$Nå¾€å¤–ç¦»å¼€ã€‚\n", me);
 	else message_vision(query("move_msg/dis"), me);
 	destruct(me);
 	return;
@@ -77,9 +77,9 @@ int accept_object(object who, object ob)
 		who->add("wuxue_exp", reward);
 		who->add("g_quest/reward/potential", pot);
 		who->add("g_quest/reward/wuxue", reward);
-		reward_msg=sprintf("°Ñ%s°²È«ËÍµ½£¬µÃµ½ÁË%sµãÎäÑ§ºÍ%sµãÇ±ÄÜ¡£\n",
+		reward_msg=sprintf("æŠŠ%så®‰å…¨é€åˆ°ï¼Œå¾—åˆ°äº†%sç‚¹æ­¦å­¦å’Œ%sç‚¹æ½œèƒ½ã€‚\n",
 			ob->name(1), chinese_number(reward), chinese_number(pot));
-		tell_object(who, "¹§Ï²Äã£¡\nÄã"+reward_msg);
+		tell_object(who, "æ­å–œä½ ï¼\nä½ "+reward_msg);
 		MONITOR_D->report_system_object_msg(who, reward_msg);
 		break;
 		case "dancer":
@@ -91,10 +91,10 @@ int accept_object(object who, object ob)
 		who->add("combat_exp", reward);
 		who->add("g_quest/reward/potential", pot);
 		who->add("g_quest/reward/combat_exp", reward);
-		reward_msg=sprintf("°Ñ%s°²È«ËÍµ½£¬µÃµ½ÁË%sµÀÐÐºÍ%sµãÇ±ÄÜ¡£\n",
+		reward_msg=sprintf("æŠŠ%så®‰å…¨é€åˆ°ï¼Œå¾—åˆ°äº†%sé“è¡Œå’Œ%sç‚¹æ½œèƒ½ã€‚\n",
 			ob->name(1), COMBAT_D->chinese_daoxing(reward),
 			chinese_number(pot));
-		tell_object(who, "¹§Ï²Äã£¡\nÄã"+reward_msg);
+		tell_object(who, "æ­å–œä½ ï¼\nä½ "+reward_msg);
 		MONITOR_D->report_system_object_msg(who, reward_msg);
 		break;
 		case "knight":
@@ -108,9 +108,9 @@ int accept_object(object who, object ob)
 		silver->move(who);
 		who->add("g_quest/reward/potential", pot);
 		who->add("g_quest/reward/silver", reward);
-		reward_msg=sprintf("°Ñ%s°²È«ËÍµ½£¬µÃµ½ÁË%sÁ½°×ÒøºÍ%sµãÇ±ÄÜ¡£\n",
+		reward_msg=sprintf("æŠŠ%så®‰å…¨é€åˆ°ï¼Œå¾—åˆ°äº†%sä¸¤ç™½é“¶å’Œ%sç‚¹æ½œèƒ½ã€‚\n",
 			ob->name(1), chinese_number(reward), chinese_number(pot));
-		tell_object(who, "¹§Ï²Äã£¡\nÄã"+reward_msg);
+		tell_object(who, "æ­å–œä½ ï¼\nä½ "+reward_msg);
 		MONITOR_D->report_system_object_msg(who, reward_msg);
 		break;
 	}

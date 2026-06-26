@@ -9,11 +9,11 @@ int update_condition(object me, int duration)
 {
    if( duration < 1 ) return 0;
    if( !living(me) ) {
-      message("vision", HIR""+me->name() + "身中情毒，痛苦的按着胸口．\n"NOR, environment(me), me);
+      message("vision", HIR""+me->name() + "韬腑鎯呮瘨锛岀棝鑻︾殑鎸夌潃鑳稿彛锛嶾n"NOR, environment(me), me);
    }
    else {
-      tell_object(me, HIR "情毒发作了。\n" NOR );
-      message("vision", HIR""+me->name() + "身中情毒，痛苦的按着胸口．\n"NOR,
+      tell_object(me, HIR "鎯呮瘨鍙戜綔浜嗐�俓n" NOR );
+      message("vision", HIR""+me->name() + "韬腑鎯呮瘨锛岀棝鑻︾殑鎸夌潃鑳稿彛锛嶾n"NOR,
             environment(me), me);
    }
    me->receive_wound("kee", 100);

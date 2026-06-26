@@ -2,11 +2,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "�ڶ�����");
+  set ("short", "第二走廊");
   set ("long", @LONG
-һ�����������ȱ��ֳ��˺ü����ؿ�,�����ǵڶ���.����Ըо��õ�
-���ص�Σ��.�ǳ��й���������,ϰ���Եĵ����̷�.���ͳ�,�ƺͶ�
-������ì�ܵĽ�֯�š�
+一条长长的走廊被分成了好几个关口,这里是第二关.你可以感觉得到
+隐藏的危机.非常中国风格的走廊,习惯性的雕龙刻凤.美和丑,善和恶
+就这样矛盾的交织着。
 LONG);
 
   set("exits", ([ /* sizeof() == 4 */
@@ -34,16 +34,16 @@ int do_defend(string arg)
 
    if (who->query("id")!=OBSTACLE_D->query("cated_id"))return 0;
    
-   if (!arg) return notify_fail("��Ҫ˭����������?\n");
+   if (!arg) return notify_fail("你要谁防守这里呢?\n");
 
    if (arg=="none") 
 	{
-		write("�㳷��������ķ���\n");
+		write("你撤掉了这里的防守\n");
 		me->delete("shouhu")	;
 		return 1;
 	}
 
-   write("��ָ��"+arg+"��������\n");   
+   write("你指定"+arg+"防守这里\n");   
    me->set("shouhu",arg);
    return 1;
 }
@@ -63,7 +63,7 @@ int valid_leave (object who, string dir)
     	    if (man=find_player(shouhu))
 	      {
 		if (environment(man)==me)
-		   return notify_fail(man->query("name")+"��������,��Ҫ������Ź���ȥ\n");
+		   return notify_fail(man->query("name")+"防守这里,你要打败他才过得去\n");
 	      }
           }
     } 

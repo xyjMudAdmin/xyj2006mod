@@ -2,11 +2,11 @@ inherit ROOM;
 
 void create ()
 {
-        set ("short", "¾²ĞÄÌÃ");
+        set ("short", "é™å¿ƒå ‚");
         set ("long", @LONG
 
-ÕâÀïÒ»Æ¬¿ÕÁé£¬·Â·ğÓëÊÀ¸ô¾ø£¬Äã¿ÉÒÔÔÚÕâÀïË¼¿¼£¬ÁìÎòÄãµÄÎä¹¦£¬
-»Ö¸´ÄÚÁ¦£¬ÒÔ×¼±¸ÔÙ´Î½øÈë(enter)ĞÈ·çÑªÓêµÄÃÅÅÉÕ½³¡¡£
+è¿™é‡Œä¸€ç‰‡ç©ºçµï¼Œä»¿ä½›ä¸ä¸–éš”ç»ï¼Œä½ å¯ä»¥åœ¨è¿™é‡Œæ€è€ƒï¼Œé¢†æ‚Ÿä½ çš„æ­¦åŠŸï¼Œ
+æ¢å¤å†…åŠ›ï¼Œä»¥å‡†å¤‡å†æ¬¡è¿›å…¥(enter)è…¥é£è¡€é›¨çš„é—¨æ´¾æˆ˜åœºã€‚
 LONG);
 
        	set("no_pkmeet", 1);
@@ -32,12 +32,12 @@ int do_enter()
 	me = this_player();
 	
 	if(!me->query_temp("mpwar_chance"))
-	    {write("ÄãÒÑ¾­ËÀÁËÎå´Î£¬²»ÄÜÔÙ½øÈëÃÅÅÉÕ½³¡ÁË£¬ÇëÀë¿ª(likai)ÕâÀï¡£\n");
+	    {write("ä½ å·²ç»æ­»äº†äº”æ¬¡ï¼Œä¸èƒ½å†è¿›å…¥é—¨æ´¾æˆ˜åœºäº†ï¼Œè¯·ç¦»å¼€(likai)è¿™é‡Œã€‚\n");
 	     return 1;
 	    }
 	    
 	if(me->is_busy())
-	    {write("ÄãÕıÃ¦×ÅÄØ¡£\n");
+	    {write("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
 	     return 1;
 	    }    
 	        
@@ -48,7 +48,7 @@ int do_enter()
         me->set("eff_sen",me->query("max_sen"));
         me->set("kee",me->query("max_kee"));
         me->set("sen",me->query("max_sen"));
-        message_vision("$NÔÙ´Î½øÈëÁËÃÅÅÉÕ½³¡¡£\n",me);
+        message_vision("$Nå†æ¬¡è¿›å…¥äº†é—¨æ´¾æˆ˜åœºã€‚\n",me);
 	return 1;
 	    
 }	
@@ -57,7 +57,7 @@ int do_likai()
 {
 	object me = this_player();
 	if(me->query_temp("mpwar_chance"))
-	  {write("Äã»¹ÓĞ»ú»áÎª×Ô¼ºÃÅÅÉÕù¹â£¬ÕâÃ´¿ì¾ÍÏëÀë¿ªÁË£¿\n");
+	  {write("ä½ è¿˜æœ‰æœºä¼šä¸ºè‡ªå·±é—¨æ´¾äº‰å…‰ï¼Œè¿™ä¹ˆå¿«å°±æƒ³ç¦»å¼€äº†ï¼Ÿ\n");
 	   return 1;
 	  } 
 	me->move("/d/city/kezhan");
@@ -68,6 +68,6 @@ int do_likai()
 
 int do_get()
 {
-	write("Õ½³¡ÄÚ²»ÄÜÓÃget¡£\n");
+	write("æˆ˜åœºå†…ä¸èƒ½ç”¨getã€‚\n");
 	   return 1;	  
 }	   	   

@@ -1,13 +1,13 @@
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 // modified by vikee 2000.11
 
 inherit NPC;
 
 void create()
 {
-        set_name("ÊØÖù¾ŞÁú", ({ "dragon", "long" }));
+        set_name("å®ˆæŸ±å·¨é¾™", ({ "dragon", "long" }));
         set("title", "");
-        set("race","Ò°ÊŞ");
+        set("race","é‡å…½");
         set("age", 999);
         set("attitude", "aggressive");
         set("str", 40);
@@ -25,7 +25,7 @@ void create()
         set("mana_factor", 60);
         set("combat_exp", 500000);
         set("daoxing", 700000);
-        set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°×¦", "Î²°Í", "¶ÇÆ¤", "ºó×¦"}) );
+        set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰çˆª", "å°¾å·´", "è‚šçš®", "åçˆª"}) );
         set("verbs", ({ "bite", "claw"}) );
 
         set_skill("force", 120);

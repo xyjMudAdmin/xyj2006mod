@@ -4,12 +4,12 @@ inherit F_VENDOR;
 
 void create()
 {
-     set_name("»ð÷è÷ë",({"sheying shi","sheyingshi","shi","»ð÷è÷ë"}));
-     set("title","ÉãÓ°Ê¦");
-     set("gender","ÄÐÐÔ");
+     set_name("ç«éº’éºŸ",({"sheying shi","sheyingshi","shi","ç«éº’éºŸ"}));
+     set("title","æ‘„å½±å¸ˆ");
+     set("gender","ç”·æ€§");
      set("age",22);
      set("per",30);
-     set("long","ÕâÎ»ÉãÓ°Ê¦µÄÀ´Àú·Ç³£ÉñÃØ,µ«ÊÇ¿´ÆðÀ´³äÂúÁËÒÕÊõ¼ÒµÄÆøÖÊ¡£\n");
+     set("long","è¿™ä½æ‘„å½±å¸ˆçš„æ¥åŽ†éžå¸¸ç¥žç§˜,ä½†æ˜¯çœ‹èµ·æ¥å……æ»¡äº†è‰ºæœ¯å®¶çš„æ°”è´¨ã€‚\n");
      set("combat",10000);
      set_skill("unarmed",50);
    set("no_accept",0);
@@ -38,15 +38,15 @@ void greeting(object ob)
 
      switch( random(3) ) {
      case 0:
-            say("»ð÷è÷ë×ß¹ýÀ´£¬Î¢Ð¦×ÅËµµÀ£ºÕâÎ»" +
+            say("ç«éº’éºŸèµ°è¿‡æ¥ï¼Œå¾®ç¬‘ç€è¯´é“ï¼šè¿™ä½" +
 RANK_D->query_respect(ob)
-             + "£¬À´ÕÕÕÅÏà,Áô¸ö¼ÍÄî°É¡£\n",this_object());
+             + "ï¼Œæ¥ç…§å¼ ç›¸,ç•™ä¸ªçºªå¿µå§ã€‚\n",this_object());
             break;
      case 1:
-            say("»ð÷è÷ë²»ÖªµÀÔÚ¿´Ê²Ã´,ÓÐÈË½øÀ´ÁËÒ²Ã»ÓÐ·´Ó¦¡£\n",this_object());
+            say("ç«éº’éºŸä¸çŸ¥é“åœ¨çœ‹ä»€ä¹ˆ,æœ‰äººè¿›æ¥äº†ä¹Ÿæ²¡æœ‰ååº”ã€‚\n",this_object());
             break;
      case 2:
-            say("»ð÷è÷ë¼ûµ½ÓÐÈË½øÀ´£¬Á¢¿Ì·ÅÏÂÊÖÖÐµÄÏà»ú£¬ÈÈÇéµØ´òÕÐºô¡£\n",this_object());
+            say("ç«éº’éºŸè§åˆ°æœ‰äººè¿›æ¥ï¼Œç«‹åˆ»æ”¾ä¸‹æ‰‹ä¸­çš„ç›¸æœºï¼Œçƒ­æƒ…åœ°æ‰“æ‹›å‘¼ã€‚\n",this_object());
             break;
      }
 }
@@ -57,7 +57,7 @@ int accept_object(object me,object ob)
    ob=this_object();
 
 
-   if ((string)ob->query("name")=="Éã»êÏ»"
+   if ((string)ob->query("name")=="æ‘„é­‚åŒ£"
        && (string)ob->query("id")=="camera")
    {
      command("thank" + me->query("id"));

@@ -1,6 +1,6 @@
 
 
-//¸ºÔğ´æ·ÅÑı¡£
+//è´Ÿè´£å­˜æ”¾å¦–ã€‚
 
 #include <ansi.h>
 #define SHILI_D "/adm/daemons/shili"
@@ -50,8 +50,8 @@ void create()
 
 string query_family_type(string fam)
 {
-    if(fam=="¶«º£Áú¹¬"||fam=="·½´çÉ½ÈıĞÇ¶´"||fam=="Îå×¯¹Û"||fam=="½«¾ü¸®"||
-	fam=="ÔÂ¹¬"||fam=="ÄÏº£ÆÕÍÓÉ½"||fam=="À¥ÂØÉ½ÓñĞé¶´")
+    if(fam=="ä¸œæµ·é¾™å®«"||fam=="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´"||fam=="äº”åº„è§‚"||fam=="å°†å†›åºœ"||
+	fam=="æœˆå®«"||fam=="å—æµ·æ™®é™€å±±"||fam=="æ˜†ä»‘å±±ç‰è™šæ´")
 	return "xian";
     return "yao";	
 }
@@ -93,19 +93,19 @@ string add_new_yao(object me)
       str=yao->invocation(me,lvl,loc);
    if(yaotype=="xian"){
    if(mytype!=postype){
-       str=str+"Ò»´ø»¤·¨¡£\nÄãËÙÈ¥ÈÅÂÒËûÃÇµÄ²¿Êğ£¡\n";
+       str=str+"ä¸€å¸¦æŠ¤æ³•ã€‚\nä½ é€Ÿå»æ‰°ä¹±ä»–ä»¬çš„éƒ¨ç½²ï¼\n";
    }else if(fam==me->query("family/family_name")){
-       str=str+"¾ÓÈ»ÔÚÒ»´ø»ıµÂĞĞÉÆ¡£\nÄãËÙÈ¥³ÔÁËÕâ¸ö¿ñÈË¡£\n";
+       str=str+"å±…ç„¶åœ¨ä¸€å¸¦ç§¯å¾·è¡Œå–„ã€‚\nä½ é€Ÿå»åƒäº†è¿™ä¸ªç‹‚äººã€‚\n";
    }else {
-       str=str+"Ìæ"+fam+"¾È¼ÃÆ¶Ãñ,\nÄãÈ¥¸øÕâ¸ö¿ñÍ½µãÑÕÉ«¿´¿´¡£\n";
+       str=str+"æ›¿"+fam+"æ•‘æµè´«æ°‘,\nä½ å»ç»™è¿™ä¸ªç‹‚å¾’ç‚¹é¢œè‰²çœ‹çœ‹ã€‚\n";
    }
 }else{
 if(mytype!=postype){
-       str=str+"Ò»´ø»¤·¨¡£\nÄãËÙÈ¥ÈÅÂÒËûÃÇµÄ²¿Êğ£¡\n";
+       str=str+"ä¸€å¸¦æŠ¤æ³•ã€‚\nä½ é€Ÿå»æ‰°ä¹±ä»–ä»¬çš„éƒ¨ç½²ï¼\n";
    }else if(fam==me->query("family/family_name")){
-       str=str+"Ò»´øÈÅÂÒ¡£\nÄãËÙÈ¥ÏûÃğÖ®¡£\n";
+       str=str+"ä¸€å¸¦æ‰°ä¹±ã€‚\nä½ é€Ÿå»æ¶ˆç­ä¹‹ã€‚\n";
    }else {
-       str=str+"Ò»´øÈÅÂÒ¡£\nÄãËÙÈ¥Öú"+fam+"ÏûÃğÖ®¡£\n";
+       str=str+"ä¸€å¸¦æ‰°ä¹±ã€‚\nä½ é€Ÿå»åŠ©"+fam+"æ¶ˆç­ä¹‹ã€‚\n";
    }
    }
 
@@ -123,9 +123,9 @@ string query_yao(object me)
     
     if(mapp(mieyao=me->query("mieyao"))){
        if(time()<me->query("mieyao_time")+600)
-      return ("²»ÊÇÈÃÄãÈ¥É±ÁË"+mieyao["place"]+"µÄ"+mieyao["name"]+"Ã´?\n");
+      return ("ä¸æ˜¯è®©ä½ å»æ€äº†"+mieyao["place"]+"çš„"+mieyao["name"]+"ä¹ˆ?\n");
         else{
-         str="ÄãÕæÊÇÃ»ÓÃ£¬ÎÒÔÙ¸øÄãÒ»´Î»ú»á£¡\n";
+         str="ä½ çœŸæ˜¯æ²¡ç”¨ï¼Œæˆ‘å†ç»™ä½ ä¸€æ¬¡æœºä¼šï¼\n";
          me->add("faith",-1);
          lvl=me->query_temp("mieyao/level");
          if(lvl>0)lvl--;
@@ -139,7 +139,7 @@ string query_yao(object me)
          me->set_temp("mieyao/level",lvl);
        
         if(!wizardp(me) &&time()-me->query("mieyao_time")<(int)(120+12*me->quary_temp("mieyao/level")))
-           return ("ĞÁ¿àÄãÁË£¬Äã»¹ÊÇÏÈÏÂÈ¥ĞİÏ¢Ò»ÏÂ°É£¡\n");  
+           return ("è¾›è‹¦ä½ äº†ï¼Œä½ è¿˜æ˜¯å…ˆä¸‹å»ä¼‘æ¯ä¸€ä¸‹å§ï¼\n");  
     }
  
     str+=add_new_yao(me); 

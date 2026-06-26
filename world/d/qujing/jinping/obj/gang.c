@@ -3,13 +3,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name("½ğµÆ¸×", ({"jindeng gang", "gang"}));
+  set_name("é‡‘ç¯ç¼¸", ({"jindeng gang", "gang"}));
   set_weight(5000000);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¸ö×°×ÅËÖºÏÏãÓÍµÄ´ó¸×£¬ÀïÃæÓĞËÄÊ®¾Å¸ù´óµÆÂí¡£\n");
-    set("unit", "¸ö");
+    set("long", "ä¸€ä¸ªè£…ç€é…¥åˆé¦™æ²¹çš„å¤§ç¼¸ï¼Œé‡Œé¢æœ‰å››åä¹æ ¹å¤§ç¯é©¬ã€‚\n");
+    set("unit", "ä¸ª");
   }
 }
 
@@ -24,10 +24,10 @@ void burning ()
 {
   object where = environment(this_object());
   string *msgs = ({
-    "½ğµÆ¸×ÀïµÆ»ğÒ»ÉÁ¡£\n",
-    "½ğµÆ¸×ÀïµÄµÆ»ğ±»·çÒ»´µ£¬ÌøÁËÒ»ÏÂ¡£\n",
-    "µÆ»ğÉÁÁËÒ»ÉÁ¡£\n",
-    "µÆ»ğÔÚ¸×ÀïÌøÁËÒ»ÏÂ¡£\n",
+    "é‡‘ç¯ç¼¸é‡Œç¯ç«ä¸€é—ªã€‚\n",
+    "é‡‘ç¯ç¼¸é‡Œçš„ç¯ç«è¢«é£ä¸€å¹ï¼Œè·³äº†ä¸€ä¸‹ã€‚\n",
+    "ç¯ç«é—ªäº†ä¸€é—ªã€‚\n",
+    "ç¯ç«åœ¨ç¼¸é‡Œè·³äº†ä¸€ä¸‹ã€‚\n",
   });
   tell_room (where,msgs[random(sizeof(msgs))]); 
   remove_call_out ("burning");

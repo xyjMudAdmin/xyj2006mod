@@ -1,18 +1,18 @@
 
-//Î÷Ñó½£Êõ
+//è¥¿æ´‹å‰‘æœ¯
 
 inherit ITEM;
 void create()
 {
-        set_name("¡¼»¨½£ÈëÃÅ¡½", ({"hua jian", "book"}));
+        set_name("ã€–èŠ±å‰‘å…¥é—¨ã€—", ({"hua jian", "book"}));
         set_weight(1000);
         if( clonep() )
         set_default_object(__FILE__);
         else {
-        set("unit", "±¾");
+        set("unit", "æœ¬");
         set("value", 100);
   set("long",
-"Ò»±¾±¡±¡µÄĞ¡²á×Ó£®\n´«Ëµ´ÓÎ÷Ñó½ø¹±¶øÀ´£®\n£®£®£®£®\n");
+"ä¸€æœ¬è–„è–„çš„å°å†Œå­ï¼\nä¼ è¯´ä»è¥¿æ´‹è¿›è´¡è€Œæ¥ï¼\nï¼ï¼ï¼ï¼\n");
         set("material", "paper");
         set("skill", ([
                         "name": "westsword",

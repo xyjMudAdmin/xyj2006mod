@@ -9,11 +9,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("áùáí",({"bi an","bi","an","long","bian","dragon"}));
-  set("long","ÁúÉú¾Å×Ó²»³ÉÁú£¬¸÷ÓÐËùºÃ£ºáùáíÄËµÚ¶þ×Ó£¬Æ½ÉúºÃËÏ¡£\n");
-  set("gender", "ÄÐÐÔ");
+  set_name("ç‹´çŠ´",({"bi an","bi","an","long","bian","dragon"}));
+  set("long","é¾™ç”Ÿä¹å­ä¸æˆé¾™ï¼Œå„æœ‰æ‰€å¥½ï¼šç‹´çŠ´ä¹ƒç¬¬äºŒå­ï¼Œå¹³ç”Ÿå¥½è®¼ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 39);
-  set("title", "ÁúÍõ¾Å×ÓÖ®");
+  set("title", "é¾™çŽ‹ä¹å­ä¹‹");
   set("class","dragon");
   set("attitude", "peaceful");
   set("max_kee", 1200);
@@ -56,7 +56,7 @@ void create()
   set("chat_msg_combat", ({
     (: cast_spell, "hufa" :),
     (: exert_function, "shield" :),
-    "áùáíº°µÀ£º³ýÁËÄã»¹ÄÜÊÇË­£¿\n,"
+    "ç‹´çŠ´å–Šé“ï¼šé™¤äº†ä½ è¿˜èƒ½æ˜¯è°ï¼Ÿ\n,"
   }) );
 
   setup();  
@@ -70,7 +70,7 @@ int accept_fight(object me)
 {
   command("consider");
   command("grin");
-  command("say ÎÒ×÷Ìì¶ªÁËÒ»¿ÅÃ÷Öé£¬Ò»¶¨ÊÇÄãÕâ"+RANK_D->query_rude(me)+"ÍµµÄ£¡");
+  command("say æˆ‘ä½œå¤©ä¸¢äº†ä¸€é¢—æ˜Žç ï¼Œä¸€å®šæ˜¯ä½ è¿™"+RANK_D->query_rude(me)+"å·çš„ï¼");
   command("kill "+ me->query("id"));
   return 1;
 }
@@ -88,10 +88,10 @@ void die()
 	  who=present(whoid,environment());
      if((who->query("fangcun/panlong_longgong")=="begin")&&(who->query_temp("fangcun/panlong_longgong_longzhu")!="done")&&(environment()))
 	  {
-	       message_vision("\n\n$N¹°ÊÖµÀ£º"  + RANK_D->query_respect(who) + "Îä¹¦¸ßÇ¿£¬Õâ¿ÅÒøÁúÖé¾ÍËÍ¸øÄãÁË£®\n\n",me,who);
-           message_vision("$N¸ø$nÒ»¿ÅÒøÉ«µÄÁúÖé£®\n",me, who);
-	 	   message_vision(HIC"$Nà«à«µØÄîÁË¼¸¾äÖäÓï¡£\n"NOR,me, who);
-    	   message_vision(HIC"\nÖ»¼û$N½ÅÏÂÍ»È»Ó¿ÆðÒ»¹ÉË®²¨£¬Ë®Á÷¹ýºó£¬$NËæÖ®²»¼ûÁË£¡\n"NOR,me,who);
+	       message_vision("\n\n$Næ‹±æ‰‹é“ï¼š"  + RANK_D->query_respect(who) + "æ­¦åŠŸé«˜å¼ºï¼Œè¿™é¢—é“¶é¾™ç å°±é€ç»™ä½ äº†ï¼Ž\n\n",me,who);
+           message_vision("$Nç»™$nä¸€é¢—é“¶è‰²çš„é¾™ç ï¼Ž\n",me, who);
+	 	   message_vision(HIC"$Nå–ƒå–ƒåœ°å¿µäº†å‡ å¥å’’è¯­ã€‚\n"NOR,me, who);
+    	   message_vision(HIC"\nåªè§$Nè„šä¸‹çªç„¶æ¶Œèµ·ä¸€è‚¡æ°´æ³¢ï¼Œæ°´æµè¿‡åŽï¼Œ$Néšä¹‹ä¸è§äº†ï¼\n"NOR,me,who);
            longzhu=new("/d/sea/obj/longzhu2");
 		   longzhu->move(who);
 		   destruct(me);

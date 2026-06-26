@@ -4,10 +4,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("ÂôÓã¸ÍµÄ", ({"seller"}));
-        set("gender", "ÄĞĞÔ");
+        set_name("å–é±¼ç«¿çš„", ({"seller"}));
+        set("gender", "ç”·æ€§");
         set("age", 59);
-        set("long", "Õâ¸öÂôÓã¸ÍµÄÒÑ¾­ÔÚÕâ´ôÁËÈıÊ®¶àÄêÁË¡£\n");
+        set("long", "è¿™ä¸ªå–é±¼ç«¿çš„å·²ç»åœ¨è¿™å‘†äº†ä¸‰åå¤šå¹´äº†ã€‚\n");
         set("per",30);
         set("combat_exp", 20000);
 	set("daoxing",20000);	
@@ -30,7 +30,7 @@ void greeting(object ob)
         
      if( !ob || !visible(ob) || environment(ob) != environment() ) return;
      if( !map=present("yu gan", ob))    
-     say( name()+"º°µÀ£º¿Í¹ÙÀ´µöÓã°¡£¬ÎåÁ½Òø×Ó¾Í¿ÉÒÔÂòµ½Óã¸Í¡£\n");
+     say( name()+"å–Šé“ï¼šå®¢å®˜æ¥é’“é±¼å•Šï¼Œäº”ä¸¤é“¶å­å°±å¯ä»¥ä¹°åˆ°é±¼ç«¿ã€‚\n");
 }
 
 int accept_object(object who, object ob)
@@ -39,7 +39,7 @@ int accept_object(object who, object ob)
 
        if (ob->query("money_id") && ob->value() >= 500)
        {
-        tell_object(who,"ÕâÊÇÓã¸Í£¬ÄúÄÃºÃÁË¡£\n");
+        tell_object(who,"è¿™æ˜¯é±¼ç«¿ï¼Œæ‚¨æ‹¿å¥½äº†ã€‚\n");
         yugan = new("/d/jz/obj/yugan");
         yugan->move(this_player());
         return 1;

@@ -8,16 +8,16 @@ void remove_effect(object me, int amount);
 int exert(object me, object target)
 {
         int skill;
-if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-return notify_fail("Äã²»ÊÇÊñÉ½µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
+if(me->query("family/family_name")!="èœ€å±±æ´¾")
+return notify_fail("ä½ ä¸æ˜¯èœ€å±±å¼Ÿå­ï¼Œä¸èƒ½ä½¿ç”¨è¿™é¡¹æŠ€èƒ½ï¼\n");
         if( (int)me->query("force") < 100 )     
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
         if( (int)me->query("kee") < 50 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã¡£\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ã€‚\n");
         if( (int)me->query("sen") < 50 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ã€‚\n");
         if( (int)me->query_temp("powerup") ) 
-                return notify_fail("ÄãÒÑ¾­ÔÚÔË¹¦ÖÐÁË¡£\n");
+                return notify_fail("ä½ å·²ç»åœ¨è¿åŠŸä¸­äº†ã€‚\n");
 
         skill = me->query_skill("force");
 
@@ -26,7 +26,7 @@ return notify_fail("Äã²»ÊÇÊñÉ½µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
         me->receive_damage("sen", 30);
 
         message_vision(
-HIR "$N¶¨¾¦±ÕÄ¿£¬ÔËÆð×ÏÏ¼Éñ¹¦³ä·ÖÈ¼ÉÕÆð×Ô¼ºµÄÐ¡ÓîÖæ£¬ÒÔÌá¸ß×Ô¼ºµÄ·ÀÓùÁ¦¡£¡£¡£\n" NOR, me);
+HIR "$Nå®šç›é—­ç›®ï¼Œè¿èµ·ç´«éœžç¥žåŠŸå……åˆ†ç‡ƒçƒ§èµ·è‡ªå·±çš„å°å®‡å®™ï¼Œä»¥æé«˜è‡ªå·±çš„é˜²å¾¡åŠ›ã€‚ã€‚ã€‚\n" NOR, me);
 
         me->add_temp("apply/armor", skill/3);
         me->set_temp("powerup", 1);
@@ -42,7 +42,7 @@ void remove_effect(object me, int amount)
 {
         me->add_temp("apply/armor", - amount);
         me->delete_temp("powerup");
-tell_object(me, "ÄãµÄÐ¡ÓîÖæÒÑ¾­È¼ÉÕ¾¡ÁË£¬»¹ÊÇ¸Ï¿ìÊÕ¹¦°É¡£\n");
+tell_object(me, "ä½ çš„å°å®‡å®™å·²ç»ç‡ƒçƒ§å°½äº†ï¼Œè¿˜æ˜¯èµ¶å¿«æ”¶åŠŸå§ã€‚\n");
         return;
 }
 

@@ -9,8 +9,8 @@ string ask_age()
                 (: $2->query("age")*12+$2->query("month")
                         < $1->query("age")*12+$1->query("month") :), me);
         no = sizeof(ob) + 1;
-        return me->name()+RANK_D->query_respect(me)+"µÄÄêÁäÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÖĞÅÅÃûµÚ"
-                +chinese_number(no)+"¡£";
+        return me->name()+RANK_D->query_respect(me)+"çš„å¹´é¾„åœ¨è¥¿æ¸¸è®°2006ç›®å‰ä¸­æ’åç¬¬"
+                +chinese_number(no)+"ã€‚";
 }
 string ask_beauty()
 {
@@ -20,8 +20,8 @@ string ask_beauty()
         ob = filter_array(ob,
                 (: $2->query("per")     < $1->query("per") :), me);
         no = sizeof(ob) + 1;
-        return me->name()+RANK_D->query_respect(me)+"µÄÈİÃ²ÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÖĞÅÅÃûµÚ"
- +chinese_number(no)+"¡£";
+        return me->name()+RANK_D->query_respect(me)+"çš„å®¹è²Œåœ¨è¥¿æ¸¸è®°2006ç›®å‰ä¸­æ’åç¬¬"
+ +chinese_number(no)+"ã€‚";
 }
 int ask_force()
 {
@@ -31,8 +31,8 @@ int ask_force()
         ob = filter_array(ob,
                 (: $2->query("max_force")      < $1->query("max_force") :), me);
         no = sizeof(ob) + 1;
-        command("say "+me->name()+RANK_D->query_respect(me)+"µÄÄÚÁ¦ÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÖĞÅÅÃûµÚ"
-                +chinese_number(no)+"¡£");
+        command("say "+me->name()+RANK_D->query_respect(me)+"çš„å†…åŠ›åœ¨è¥¿æ¸¸è®°2006ç›®å‰ä¸­æ’åç¬¬"
+                +chinese_number(no)+"ã€‚");
         return 1;
 }
 int ask_spells()
@@ -43,8 +43,8 @@ int ask_spells()
         ob = filter_array(ob,
                 (: $2->query("max_mana")      < $1->query("max_mana") :), me);
         no = sizeof(ob) + 1;
-        command("say "+me->name()+RANK_D->query_respect(me)+"µÄ·¨Á¦ÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÅÅÃûµÚ"
- +chinese_number(no)+"¡£");
+        command("say "+me->name()+RANK_D->query_respect(me)+"çš„æ³•åŠ›åœ¨è¥¿æ¸¸è®°2006ç›®å‰æ’åç¬¬"
+ +chinese_number(no)+"ã€‚");
         return 1;
 }
 int ask_pk()
@@ -55,8 +55,8 @@ int ask_pk()
         ob = filter_array(ob,
                 (: $2->query("PKS")      < $1->query("PKS") :), me);
         no = sizeof(ob) + 1;
-        command("say "+me->name()+RANK_D->query_respect(me)+"µÄÉ±º¦Íæ¼ÒÊıÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÅÅÃûµÚ"
-                +chinese_number(no)+"¡£");
+        command("say "+me->name()+RANK_D->query_respect(me)+"çš„æ€å®³ç©å®¶æ•°åœ¨è¥¿æ¸¸è®°2006ç›®å‰æ’åç¬¬"
+                +chinese_number(no)+"ã€‚");
         return 1;
 }
 int ask_mk()
@@ -67,8 +67,8 @@ int ask_mk()
         ob = filter_array(ob,
                 (: $2->query("MKS")      < $1->query("MKS") :), me);
         no = sizeof(ob) + 1;
- command("say "+me->name()+RANK_D->query_respect(me)+"µÄÉ±º¦£Î£Ğ£ÃÊıÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÅÅÃûµÚ"
-                +chinese_number(no)+"¡£");
+ command("say "+me->name()+RANK_D->query_respect(me)+"çš„æ€å®³ï¼®ï¼°ï¼£æ•°åœ¨è¥¿æ¸¸è®°2006ç›®å‰æ’åç¬¬"
+                +chinese_number(no)+"ã€‚");
         return 1;
 }
 int ask_exp()
@@ -79,10 +79,10 @@ int ask_exp()
         ob = filter_array(ob,
                 (: $2->query("combat_exp")      < $1->query("combat_exp") :), me);
         no = sizeof(ob) + 1;
-        command("say "+me->name()+RANK_D->query_respect(me)+"µÄÎäÑ§ÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÔÚÏßÍæ¼ÒÖĞÅÅÃûµÚ"
-                +chinese_number(no)+"¡£");
-        message_vision(CYN "$NÖ¸×Å$nÔŞÌ¾µÀ£º¡°"+me->name()+"ÊÇÎ÷ÓÎ¼Ç2006ÖĞ"HIC"µÚ"
-                +HIC+chinese_number(no)+"¸ßÊÖ"+NOR+CYN+"£¡¡±\n" NOR, this_object(), me);
+        command("say "+me->name()+RANK_D->query_respect(me)+"çš„æ­¦å­¦åœ¨è¥¿æ¸¸è®°2006ç›®å‰åœ¨çº¿ç©å®¶ä¸­æ’åç¬¬"
+                +chinese_number(no)+"ã€‚");
+        message_vision(CYN "$NæŒ‡ç€$nèµå¹é“ï¼šâ€œ"+me->name()+"æ˜¯è¥¿æ¸¸è®°2006ä¸­"HIC"ç¬¬"
+                +HIC+chinese_number(no)+"é«˜æ‰‹"+NOR+CYN+"ï¼â€\n" NOR, this_object(), me);
         return 1;
 }
 int ask_daoxing()
@@ -93,17 +93,17 @@ int ask_daoxing()
  ob = filter_array(ob,
                 (: $2->query("daoxing")      < $1->query("daoxing") :), me);
         no = sizeof(ob) + 1;
-        command("say "+me->name()+RANK_D->query_respect(me)+"µÄµÀĞĞÔÚÎ÷ÓÎ¼Ç2006Ä¿Ç°ÔÚÏßÍæ¼ÒÖĞÅÅÃûµÚ"
-                +chinese_number(no)+"¡£");
-        message_vision(CYN "$NÖ¸×Å$nÔŞÌ¾µÀ£º¡°"+me->name()+"ÊÇÎ÷ÓÎ¼Ç2006ÖĞµÚ"
-                +HIC+chinese_number(no)+"¸ßÊÖ"+NOR+CYN+"£¡¡±\n" NOR, this_object(), me);
+        command("say "+me->name()+RANK_D->query_respect(me)+"çš„é“è¡Œåœ¨è¥¿æ¸¸è®°2006ç›®å‰åœ¨çº¿ç©å®¶ä¸­æ’åç¬¬"
+                +chinese_number(no)+"ã€‚");
+        message_vision(CYN "$NæŒ‡ç€$nèµå¹é“ï¼šâ€œ"+me->name()+"æ˜¯è¥¿æ¸¸è®°2006ä¸­ç¬¬"
+                +HIC+chinese_number(no)+"é«˜æ‰‹"+NOR+CYN+"ï¼â€\n" NOR, this_object(), me);
         return 1;
 }
 
 void create()
 {
-        set_name("ÌÆÈı²Ø",({"tang seng","seng"}));
-        set("gender","ÄĞĞÔ");
+        set_name("å”ä¸‰è—",({"tang seng","seng"}));
+        set("gender","ç”·æ€§");
         set("age",40);
         set("per", 30);
         set("int", 30);
@@ -112,17 +112,17 @@ void create()
         set("cor", 25);
         set("cps", 99);
         set("long", @LONG
-Ëû¾ÍÊÇÎ÷ÌìÈ¡¾­µÄÌÆÉ®ÁË£¬·ğ·¨ĞŞÎªÉî²»¿É²â£¬Î÷ÌìÈ¡¾­Ôì¾ÍÎŞÊıÉúÁé¡£
-µ«ÊÇÈç¹ûÄãÒª´òÌıÒ»Ğ©Õâ¸öÉñ»°ÊÀ½çÉÏµÄÊÂÇé£¬Ëû»áºÜÈÈĞÄµØ¸æËßÄã¡£
+ä»–å°±æ˜¯è¥¿å¤©å–ç»çš„å”åƒ§äº†ï¼Œä½›æ³•ä¿®ä¸ºæ·±ä¸å¯æµ‹ï¼Œè¥¿å¤©å–ç»é€ å°±æ— æ•°ç”Ÿçµã€‚
+ä½†æ˜¯å¦‚æœä½ è¦æ‰“å¬ä¸€äº›è¿™ä¸ªç¥è¯ä¸–ç•Œä¸Šçš„äº‹æƒ…ï¼Œä»–ä¼šå¾ˆçƒ­å¿ƒåœ°å‘Šè¯‰ä½ ã€‚
 
-´òÌıÄêÁäÓÃ ask seng about age
-´òÌıÈİÃ²ÓÃ ask seng about beauty
-´òÌıµÀĞĞÓÃ ask seng about exp
-´òÌı£Ğ£ËÓÃ ask seng about pk
-´òÌı·¨Á¦ÓÃ ask seng about spells
-´òÌıÄÚÁ¦ÓÃ ask seng about force
-´òÌıÉ±ÈËÓÃ ask seng about mk
-´òÌıµÀĞĞÓÃ ask seng about daoxing
+æ‰“å¬å¹´é¾„ç”¨ ask seng about age
+æ‰“å¬å®¹è²Œç”¨ ask seng about beauty
+æ‰“å¬é“è¡Œç”¨ ask seng about exp
+æ‰“å¬ï¼°ï¼«ç”¨ ask seng about pk
+æ‰“å¬æ³•åŠ›ç”¨ ask seng about spells
+æ‰“å¬å†…åŠ›ç”¨ ask seng about force
+æ‰“å¬æ€äººç”¨ ask seng about mk
+æ‰“å¬é“è¡Œç”¨ ask seng about daoxing
 LONG);
         set("daoxing",1000000);
         set("combat_exp", 5000000);
@@ -141,7 +141,7 @@ LONG);
         set_skill("parry", 300);
         set_skill("force", 300);
         set_skill("literate", 300);
-        set("title", HIY "ÄÏÎŞ°¢ÃÖÌ´™“·ğ" NOR);
+        set("title", HIY "å—æ— é˜¿å¼¥æª€æª½ä½›" NOR);
         set("attitude", "friendly");
         set("inquiry",([
                 "spells": (: ask_spells :),

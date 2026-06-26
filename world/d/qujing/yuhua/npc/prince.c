@@ -4,9 +4,9 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÀÏÍõÒ¯", ({"lao wangye", "wangye", "wang", "ye"}));
-  set("title", "Óñ»ªÏØ");
-  set("gender", "ÄÐÐÔ");
+  set_name("è€çŽ‹çˆ·", ({"lao wangye", "wangye", "wang", "ye"}));
+  set("title", "çŽ‰åŽåŽ¿");
+  set("gender", "ç”·æ€§");
   set("age", 60);
   set("per", 25);
   set("attitude", "peaceful");
@@ -34,10 +34,10 @@ int accept_object(object me, object ob)
         object lw;
         lw=new("/u/mind/lwbook.c");
         
- if((string)ob->query("name")=="ÌìÏÂÃûÆ÷²ÐÆ×" )
+ if((string)ob->query("name")=="å¤©ä¸‹åå™¨æ®‹è°±" )
         {
          command("smile");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓÐÐÄÈË£¬ÎÒ¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œæˆ‘å°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
         lw->move(me);
         
@@ -70,11 +70,11 @@ void announce_success (object who)
   who->add("obstacle/number",1);
   who->set("obstacle/yuhua","done");
   who->add("daoxing",i+4000);
-  command("chat "+who->query("name")+"±ªÍ·É½Ñ°µÃÈý±øÆ÷£¬Öñ½ÚÉ½ÖÆ·þ¾ÅÍ·Ê¨¹Ö£¡");
-  command("chat "+who->query("name")+"Ë³Àû´³¹ýÎ÷ÐÐÓÖÒ»¹Ø£¡");
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+  command("chat "+who->query("name")+"è±¹å¤´å±±å¯»å¾—ä¸‰å…µå™¨ï¼Œç«¹èŠ‚å±±åˆ¶æœä¹å¤´ç‹®æ€ªï¼");
+  command("chat "+who->query("name")+"é¡ºåˆ©é—¯è¿‡è¥¿è¡Œåˆä¸€å…³ï¼");
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   who->save();
 }
-ÿ
+ï¿½

@@ -9,14 +9,14 @@ inherit NECK;
 
 void create ()
 {
-  set_name(HIR "¾ÅÇ§¾Å°Ù¾ÅÊ®¾Å¶äÃµ¹å" NOR, ({ "flower"}));
+  set_name(HIR "ä¹åƒä¹ç™¾ä¹åä¹æœµç«ç‘°" NOR, ({ "flower"}));
   set_weight(100);
-  set("long","Ò»ÊøÃµ¹å£¬ËÍ¸øÎÒµÄ°®ÈË"+query("name")+"¡£\n");
-  set("unit", "°Ñ");
+  set("long","ä¸€æŸç«ç‘°ï¼Œé€ç»™æˆ‘çš„çˆ±äºº"+query("name")+"ã€‚\n");
+  set("unit", "æŠŠ");
   set("armor_prop/armor", 1);
   set("armor_prop/personality", 2);
-  set("unequip_msg","$N½«"+query("name")+"ÇáÇáµØÕªÏÂÀ´¡­¡­¡£\n");
-  set("wear_msg", "$N´÷ÉÏ"+query("name")+"£¬²»½ûÁ÷³ö¼¸µÎÇéÈËµÄÑÛÀá¡£\n");
+  set("unequip_msg","$Nå°†"+query("name")+"è½»è½»åœ°æ‘˜ä¸‹æ¥â€¦â€¦ã€‚\n");
+  set("wear_msg", "$Næˆ´ä¸Š"+query("name")+"ï¼Œä¸ç¦æµå‡ºå‡ æ»´æƒ…äººçš„çœ¼æ³ªã€‚\n");
   setup();
 }
 

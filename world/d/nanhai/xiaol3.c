@@ -4,10 +4,10 @@ inherit ROOM;
 
 void create()
 {
-	set("short", "С·");
+	set("short", "小路");
 	set("long", @LONG
 
-����һ��ͨ����ɽ��С·����·����Խ��Խ�����ߣ��ֲ�ҲԽ��Խ���ˡ�
+这是一条通往后山的小路，道路至此越来越不好走，分叉也越来越多了。
 LONG
 	);
 	set("exits", ([ /* sizeof() == 3 */

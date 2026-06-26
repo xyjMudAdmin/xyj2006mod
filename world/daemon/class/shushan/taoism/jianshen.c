@@ -16,21 +16,21 @@ int cast(object me, object target)
    ||   !target->is_character()
    ||   target->is_corpse()
    ||   target==me)
-     return notify_fail("ÄãÒª¶ÔË­Ê©¡¸½£Éñ¡¹£¿\n");
-    if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-                return notify_fail("Äã²»ÊÇÊñÉ½µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
+     return notify_fail("ä½ è¦å¯¹è°æ–½ã€Œå‰‘ç¥žã€ï¼Ÿ\n");
+    if(me->query("family/family_name")!="èœ€å±±æ´¾")
+                return notify_fail("ä½ ä¸æ˜¯èœ€å±±å¼Ÿå­ï¼Œä¸èƒ½ä½¿ç”¨è¿™é¡¹æŠ€èƒ½ï¼\n");
 
    if((int)me->query_skill("taoism", 1) < 50 )
-     return notify_fail("ÄãµÄÌìÊ¦ÏÉ·¨»ðºò²»¹»£¬ÄÄ¿ÉÄÜºô»½³ö¡¸½£Éñ¡¹£¡\n");
+     return notify_fail("ä½ çš„å¤©å¸ˆä»™æ³•ç«å€™ä¸å¤Ÿï¼Œå“ªå¯èƒ½å‘¼å”¤å‡ºã€Œå‰‘ç¥žã€ï¼\n");
 
    if((int)me->query("mana") < 125+(int)me->query("mana_factor") )
-     return notify_fail("ÄãµÄ·¨Á¦²»¹»£¬ºô»½³ö¡¸½£Éñ¡¹¿ÖÅÂÒ²Ã»ÓÐÊ²Ã´ÓÃ£¡\n");
+     return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼Œå‘¼å”¤å‡ºã€Œå‰‘ç¥žã€ææ€•ä¹Ÿæ²¡æœ‰ä»€ä¹ˆç”¨ï¼\n");
 
    if((int)me->query("force") < 100 )
-     return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬ÎÞ·¨½«¡¸½£Éñ¡¹ºô»½³öÀ´¡£\n");
+     return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œæ— æ³•å°†ã€Œå‰‘ç¥žã€å‘¼å”¤å‡ºæ¥ã€‚\n");
 
    if((int)me->query("sen") < 10 )
-     return notify_fail("ÄãÏÖÔÚÉñÖÇ²»Çå£¡\n");
+     return notify_fail("ä½ çŽ°åœ¨ç¥žæ™ºä¸æ¸…ï¼\n");
 
    me->add("mana", -125-(int)me->query("mana_factor"));
    me->add("force", -100);
@@ -38,11 +38,11 @@ int cast(object me, object target)
 
    if( random(me->query("max_mana")) < 50 ) 
    {
-     write("ÕâÒ»´ÎºÃÏó²»Áé¡£\n");
+     write("è¿™ä¸€æ¬¡å¥½è±¡ä¸çµã€‚\n");
      return 1;
    }
         s_num = (int)(random(me->query_skill("spells")/20)) + (int)(me->query_skill("spells")/20)+ 1;
-   msg = HIC "$N¿ÚÖÐÄîÄîÓÐ´Ç£¬Í»È»Ìì¿ÕÖÐ³öÏÖ¡¸½£Éñ¡¹µÄÉíÓ°£¡³ÉÇ§ÉÏÍò°ÑÁé½£Ïò$n·ÉÈ¥£¡\n" NOR;
+   msg = HIC "$Nå£ä¸­å¿µå¿µæœ‰è¾žï¼Œçªç„¶å¤©ç©ºä¸­å‡ºçŽ°ã€Œå‰‘ç¥žã€çš„èº«å½±ï¼æˆåƒä¸Šä¸‡æŠŠçµå‰‘å‘$né£žåŽ»ï¼\n" NOR;
 
    ap = me->query_skill("spells");
    ap =  ap * ap * ap / 100;
@@ -52,19 +52,19 @@ int cast(object me, object target)
    {
         damage = s_num * 10 ;
         damage +=(int)me->query("mana_factor")-random((int)target->query("mana_factor"));
-        msg += HIC "½á¹û$nÉíÖÐ"+chinese_number(s_num)+"½££¡\n" NOR;
+        msg += HIC "ç»“æžœ$nèº«ä¸­"+chinese_number(s_num)+"å‰‘ï¼\n" NOR;
         target->receive_wound("kee", damage, me);
         me->improve_skill("taoism", s_num, 1);
      }
      else if ( chance > 33 ) 
      {
         damage = s_num * 6 ;
-        msg += HIC "½á¹û$n±»"+chinese_number(s_num)+"½£²ÁÉË£¡\n" NOR;
+        msg += HIC "ç»“æžœ$nè¢«"+chinese_number(s_num)+"å‰‘æ“¦ä¼¤ï¼\n" NOR;
         target->receive_wound("kee", damage, target);
         me->improve_skill("taoism", s_num, 1);
      } 
    else
-     msg += "µ«ÊÇ±»$nÈ«¶ã¿ªÁË¡£\n";
+     msg += "ä½†æ˜¯è¢«$nå…¨èº²å¼€äº†ã€‚\n";
 
    message_vision(msg, me, target);
    if( damage > 0 ) COMBAT_D->report_status(target);

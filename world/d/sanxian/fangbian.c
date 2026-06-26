@@ -2,9 +2,9 @@
 inherit ROOM;
 void create()
 {
-        set("short", "·½±ãÖ®´¦");
+        set("short", "æ–¹ä¾¿ä¹‹å¤„");
         set("long", @LONG
-ÕâÀï¾ÍÊÇ·½±ãÖ®´¦£¬ÓĞÒ»¸ö³ôºæºæµÄ·à¿Ó£¬É¢·¢×Å¶ñĞÄµÄÎ¶µÀ¡£
+è¿™é‡Œå°±æ˜¯æ–¹ä¾¿ä¹‹å¤„ï¼Œæœ‰ä¸€ä¸ªè‡­çƒ˜çƒ˜çš„ç²ªå‘ï¼Œæ•£å‘ç€æ¶å¿ƒçš„å‘³é“ã€‚
 LONG
   );
   set("exits",([
@@ -14,7 +14,7 @@ LONG
       
      ]) );  
         set("no_magic",1);
-        create_door("northwest", "Ä¾ÃÅ", "southeast", DOOR_CLOSED);
+        create_door("northwest", "æœ¨é—¨", "southeast", DOOR_CLOSED);
         setup();
 } 
 
@@ -30,10 +30,10 @@ int do_look(string arg)
    object me;
 
    me = this_player();
-   if (!arg || (arg != "·à¿Ó" && arg != "cesspit"))
+   if (!arg || (arg != "ç²ªå‘" && arg != "cesspit"))
       return 0;
    if(me->query_temp("marks/foundcesspit"))
-      tell_object(me, "Ò»¸ö·à¿Ó£¬ºÃÏóÌ«¸É¾»ÁËµã¡£¿Ï¶¨ÓĞ¹Å¹Ö£¡¹ûÈ»ÓĞ¸öĞ¡¶´(hole)¡£¡£¡£\n");
+      tell_object(me, "ä¸€ä¸ªç²ªå‘ï¼Œå¥½è±¡å¤ªå¹²å‡€äº†ç‚¹ã€‚è‚¯å®šæœ‰å¤æ€ªï¼æœç„¶æœ‰ä¸ªå°æ´(hole)ã€‚ã€‚ã€‚\n");
         me->set_temp("marks/foundhole", 1);
    return 1;
 }
@@ -47,12 +47,12 @@ int do_search(string arg)
    llvl = (int)me->query("kar");
    if (!arg) {
       if(random(100) < llvl) {
-         tell_object(me, "Äã·¢ÏÖ·à¿Ó(cesspit)ÀïÓĞĞ©ËéÊ¯£¬Ïë×ĞÏ¸¿´¿´¡£\n");
+         tell_object(me, "ä½ å‘ç°ç²ªå‘(cesspit)é‡Œæœ‰äº›ç¢çŸ³ï¼Œæƒ³ä»”ç»†çœ‹çœ‹ã€‚\n");
          me->set_temp("marks/foundcesspit", 1);
          return 1;
       }
-      message_vision("$NÎæ×¡±Ç×Ó£¬ÒÖÖÆ×¡¶ñĞÄ£¬ÄÍĞÄµØ²é¿´×Å·à¿Ó¡£¡£¡£¡£\n", me);
-      tell_object(me, "ÕâÃ´³ôµÄµØ·½£¬±ğÕÒÀ²£¬Ì«³ôÁË£¡£¡£¡\n");
+      message_vision("$Næ‚ä½é¼»å­ï¼ŒæŠ‘åˆ¶ä½æ¶å¿ƒï¼Œè€å¿ƒåœ°æŸ¥çœ‹ç€ç²ªå‘ã€‚ã€‚ã€‚ã€‚\n", me);
+      tell_object(me, "è¿™ä¹ˆè‡­çš„åœ°æ–¹ï¼Œåˆ«æ‰¾å•¦ï¼Œå¤ªè‡­äº†ï¼ï¼ï¼\n");
       return 1;
    }
    return 0;
@@ -67,25 +67,25 @@ int getting(string arg)
                 
         if(!arg || arg=="")
         {
-                write("ÄãÒª×êÊ²Ã´£¿\n");
+                write("ä½ è¦é’»ä»€ä¹ˆï¼Ÿ\n");
                 return 1;
         }
-        if( arg == "¶´" || arg == "hole" || arg == "Ğ¡¶´")
+        if( arg == "æ´" || arg == "hole" || arg == "å°æ´")
         {
         me = this_player();
         if(me->query_temp("marks/foundhole")){
-        message_vision("$NÄó×¡±Ç×Ó£¬Ëõ½ôÉí×Ó£¬´Ó·à¿ÓÀïµÄĞ¡¶´×êÁË½øÈ¥¡£\n", me);
+        message_vision("$Næä½é¼»å­ï¼Œç¼©ç´§èº«å­ï¼Œä»ç²ªå‘é‡Œçš„å°æ´é’»äº†è¿›å»ã€‚\n", me);
         me->start_busy(2);
         call_out("zuaning",2,me);
         me->stop_busy();
-        message("vision","ÅÀÁËÒ»¶Î£¬±ä³ÉÁËÒ»¸öĞ¡µÀ£¬"+me->name() + "¸Ï½ô×êÁË³öÀ´¡£\n", environment(me),me);
+        message("vision","çˆ¬äº†ä¸€æ®µï¼Œå˜æˆäº†ä¸€ä¸ªå°é“ï¼Œ"+me->name() + "èµ¶ç´§é’»äº†å‡ºæ¥ã€‚\n", environment(me),me);
         return 1;
         }
         }
 
         else
         {
-                write("Õâ"+arg+"ÓĞÉ¶ºÃ×êµÄ£¬ÒÔÎªÄãÊÇÀÏÊó°¡£¿\n");
+                write("è¿™"+arg+"æœ‰å•¥å¥½é’»çš„ï¼Œä»¥ä¸ºä½ æ˜¯è€é¼ å•Šï¼Ÿ\n");
                 return 1;
         }
 
@@ -94,7 +94,7 @@ int zuaning(object me)
 {
         if( !me->is_ghost()) {
         me->move(__DIR__"xiaodao");
-        message_vision("ÅÀÁËÒ»¶Î£¬±ä³ÉÁËÒ»¸öĞ¡µÀ£¬$N¸Ï½ô×êÁË³öÀ´¡£\n", me);
+        message_vision("çˆ¬äº†ä¸€æ®µï¼Œå˜æˆäº†ä¸€ä¸ªå°é“ï¼Œ$Nèµ¶ç´§é’»äº†å‡ºæ¥ã€‚\n", me);
         }
         return 1;
 }

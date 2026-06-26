@@ -2,7 +2,7 @@
    autdor: ken@XAJH2
    modified by Ammy@YSZZ 
    2001/04/13
-   ĞèÒªÏàÓ¦ĞŞ¸ÄDNS_MASTER ÖĞµÄ×ÔÎÒÉè¶¨²¿·Ö
+   éœ€è¦ç›¸åº”ä¿®æ”¹DNS_MASTER ä¸­çš„è‡ªæˆ‘è®¾å®šéƒ¨åˆ†
  */ 
  
 #include <net/daemons.h>
@@ -27,7 +27,7 @@ string gateway(string pattern)
         str_f="/www/cgi-bin/inc_footer.c"->gateway();
         
         str =str_h;
-        str +="<br><div align=center><br>¡ù&nbsp;"+MUD_NAME+"¡ùÁ¬ÏßÄà°ÍÁĞ±í</div>";
+        str +="<br><div align=center><br>â€»&nbsp;"+MUD_NAME+"â€»è¿çº¿æ³¥å·´åˆ—è¡¨</div>";
         str += "<table border=0 widtd='700' cellspacing=0 cellpadding=0 align=center>";
         str += "<tr><td bgcolor='black'> ";
         str +="<table border=0 widtd='100%' cellspacing=1 cellpadding=4>";       
@@ -41,7 +41,7 @@ string gateway(string pattern)
                 if( !mapp(mudlist[pattern]) )
                         return str_h+"<font color=red>"
                         "<br><br><br><div align=center>"+upper_case(pattern)
-                        +"Ã»ÓĞÕÒµ½</div><br><br><br></font>"
+                        +"æ²¡æœ‰æ‰¾åˆ°</div><br><br><br></font>"
                         +str_f;
 
                 matches = mudlist[pattern];
@@ -67,27 +67,27 @@ string gateway(string pattern)
                 	undefinedp( mudlist[pattern]["MUDNAME"] ) ?
                 	 pattern : mudlist[pattern]["MUDNAME"],
                 	undefinedp( mudlist[pattern]["VERSION"] ) ?
-                	 "²»Ïé" : mudlist[pattern]["VERSION"],
+                	 "ä¸ç¥¥" : mudlist[pattern]["VERSION"],
                 	get_mudlib( mudlist[pattern]["MUDLIB"] ),
                 	get_driver( mudlist[pattern]["DRIVER"] ),
                 	undefinedp( mudlist[pattern]["TCP"] ) ?
-                	 "²»Ïé" : mudlist[pattern]["TCP"],
+                	 "ä¸ç¥¥" : mudlist[pattern]["TCP"],
                 	undefinedp(mudlist[pattern]["ENCODING"])? 
-                	"²»Ïê": (mudlist[pattern]["ENCODING"]=="GB"?"¼òÌåºº×Ö":"·±Ìåºº×Ö"),
+                	"ä¸è¯¦": (mudlist[pattern]["ENCODING"]=="GB"?"ç®€ä½“æ±‰å­—":"ç¹ä½“æ±‰å­—"),
                 	mail_link( mudlist[pattern]["ADM_EMAIL"] ),
                 	web_link( mudlist[pattern]["MUD_WEB"] ),
                 	undefinedp( mudlist[pattern]["TIME"] ) ?
-                	 "²»Ïé" : mudlist[pattern]["HOST"],
+                	 "ä¸ç¥¥" : mudlist[pattern]["HOST"],
                 	undefinedp( mudlist[pattern]["HOSTADDRESS"]) ?
-                	 "²»Ïé" : mudlist[pattern]["HOSTADDRESS"],
+                	 "ä¸ç¥¥" : mudlist[pattern]["HOSTADDRESS"],
                 	undefinedp( mudlist[pattern]["PORT"]) ?
-                	 "²»Ïé" : mudlist[pattern]["PORT"],
+                	 "ä¸ç¥¥" : mudlist[pattern]["PORT"],
                 	undefinedp( mudlist[pattern]["PORTUDP"]) ?
-                	 "²»Ïé" : mudlist[pattern]["PORTUDP"],
+                	 "ä¸ç¥¥" : mudlist[pattern]["PORTUDP"],
                 	undefinedp( mudlist[pattern]["USERS"] ) ? 
-                	 "²»Ïê" : mudlist[pattern]["USERS"],
+                	 "ä¸è¯¦" : mudlist[pattern]["USERS"],
                 	undefinedp( mudlist[pattern]["TIME"] ) ? 
-                	 "²»Ïê" : mudlist[pattern]["TIME"],
+                	 "ä¸è¯¦" : mudlist[pattern]["TIME"],
                 );
 
 			str+="</td></tr></table>";
@@ -100,8 +100,8 @@ string gateway(string pattern)
         matches = filter_array(matches, (: $(mudlist)[$1]["_dns_no_contact"] == 0 :));
 
 	str +="<tr bgcolor=#fafafa align=center>";
-	str +="<td width=50>MUD</td><td width=300>ÖĞÎÄÃû³Æ</td>
-	      <td width=200>¹ú¼ÊÍøÂ·µØÖ·</td><td width=50>²ººÅ</td><td width=100>ÈËÊı</td>";
+	str +="<td width=50>MUD</td><td width=300>ä¸­æ–‡åç§°</td>
+	      <td width=200>å›½é™…ç½‘è·¯åœ°å€</td><td width=50>åŸ å·</td><td width=100>äººæ•°</td>";
        	str +="</tr>";
         for(loop = 0, size = sizeof(matches); loop<size; loop++) 
         {      
@@ -146,10 +146,10 @@ string gateway(string pattern)
 
         str += "</table></td></tr></table>";
 
-        str += sprintf("<div align=right>¹²ÓĞ<font color=red>"+
-                        sizeof(mudlist)+ " </font>¸ö Mud Æô¶¯ÁË InterMud£¬ÆäÖĞ <font color=red>"+
-                        sizeof(matches)+" </font>¸ö Mud Óë "
-                        "%s</font> Á¬Ïß&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>",
+        str += sprintf("<div align=right>å…±æœ‰<font color=red>"+
+                        sizeof(mudlist)+ " </font>ä¸ª Mud å¯åŠ¨äº† InterMudï¼Œå…¶ä¸­ <font color=red>"+
+                        sizeof(matches)+" </font>ä¸ª Mud ä¸ "
+                        "%s</font> è¿çº¿&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>",
                         CHINESE_MUD_NAME
                         );
 
@@ -168,7 +168,7 @@ private string get_mudlib(string s)
        	case "ES":
                 return sprintf("<a href=http://192.168.0.1/>%s</a>", s);                           
         default:
-                return "²»Ïé";
+                return "ä¸ç¥¥";
         }
 }
 
@@ -181,18 +181,18 @@ private string get_driver(string s)
                 case "MudOS":
                         return "<a href=http://www.mudos.org>" + s + "</a>";
                 default:
-                        return "²»Ïé";
+                        return "ä¸ç¥¥";
         }
 }
 
 private string mail_link(string s)
 {
-        if( sizeof(s) < 3 )     return "²»Ïé";
+        if( sizeof(s) < 3 )     return "ä¸ç¥¥";
         return sprintf("<a href=mailto:%s>%s</a>", s, s);
 }
 
 private string web_link(string s)
 {
-        if( sizeof(s) < 4 )     return "²»Ïé";
+        if( sizeof(s) < 4 )     return "ä¸ç¥¥";
         return sprintf("<a href=%s>%s</a>", s, s);
 }

@@ -6,15 +6,15 @@ inherit ITEM;
 int get_gift(string arg);
 void create()
 {
-  set_name(HIY"ÀñÎïÌ¨" NOR ,({"gift table","table"}));
-  set("long","ÕâÊÇÎ÷ÓÎ¼Ç2006Î×Ê¦ÎªÁË½±ÀøÐÂÊÖ×öµÄÀñÎïÌ¨£¬Íæ¼Ò¿ÉÒÔÔÚÕâÀïÄÃ(take)ÀñÎï(gift)¡£");
-  set("unit", "¸ö");
+  set_name(HIY"ç¤¼ç‰©å°" NOR ,({"gift table","table"}));
+  set("long","è¿™æ˜¯è¥¿æ¸¸è®°2006å·«å¸ˆä¸ºäº†å¥–åŠ±æ–°æ‰‹åšçš„ç¤¼ç‰©å°ï¼ŒçŽ©å®¶å¯ä»¥åœ¨è¿™é‡Œæ‹¿(take)ç¤¼ç‰©(gift)ã€‚");
+  set("unit", "ä¸ª");
   set("value", 1000000000000);
 }
 void init()
 {
   if (!wizardp(this_player())) 
-   set("no_get","Õâ¸ö¶«Î÷ÄÃ²»ÆðÀ´¡£\n");
+   set("no_get","è¿™ä¸ªä¸œè¥¿æ‹¿ä¸èµ·æ¥ã€‚\n");
   add_action("get_gift","take");
 }
 int get_gift(string arg)
@@ -22,8 +22,8 @@ int get_gift(string arg)
   object me = this_player();
   object lw;
   if (arg!="gift")      return 0;
-  if (me->query("newbie_gift")) return notify_fail("ÄãÒÑ¾­ÄÃ¹ýÀñÎïÁË,±ðÌ«Ì°ÐÄÓ´£¡\n");
-  message_vision("$N´ÓÀñÎïÌ¨ÉÏÄÃÏÂÒ»·ÝÀñÎï¡£\n" NOR, me);
+  if (me->query("newbie_gift")) return notify_fail("ä½ å·²ç»æ‹¿è¿‡ç¤¼ç‰©äº†,åˆ«å¤ªè´ªå¿ƒå“Ÿï¼\n");
+  message_vision("$Nä»Žç¤¼ç‰©å°ä¸Šæ‹¿ä¸‹ä¸€ä»½ç¤¼ç‰©ã€‚\n" NOR, me);
   lw=new("/u/vikee/gift");
   lw->move(me);
   me->set("newbie_gift",1);

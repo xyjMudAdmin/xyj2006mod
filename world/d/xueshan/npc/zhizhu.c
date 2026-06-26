@@ -4,8 +4,8 @@ inherit NPC;
 void create()
 {
 
-  set_name("五彩蜘蛛", ({ "wucai zhizhu", "zhizhu" }) );
-  set("race", "野兽");
+  set_name("浜斿僵铚樿洓", ({ "wucai zhizhu", "zhizhu" }) );
+  set("race", "閲庡吔");
   set("age", 100);
 
   set("attitude", "aggressive");
@@ -20,7 +20,7 @@ void create()
   map_skill("unarmed", "cuixin-zhang");
   map_skill("dodge", "xiaoyaoyou");
 
-  set("limbs", ({ "头部", "身体", "前腿","后腿", "尾巴" }) );
+  set("limbs", ({ "澶撮儴", "韬綋", "鍓嶈吙","鍚庤吙", "灏惧反" }) );
   set("verbs", ({ "bite"}));
 
   setup();
@@ -37,7 +37,7 @@ void unconcious ()
   ob->set("cook/type","zhizhu");
   ob->set("cook/value",5);
   ob->move(where);
-  message_vision ("\n$N缩成一团，不再动了。\n",me);
+  message_vision ("\n$N缂╂垚涓�鍥紝涓嶅啀鍔ㄤ簡銆俓n",me);
   destruct (me);
 }
 

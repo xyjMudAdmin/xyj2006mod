@@ -1,10 +1,10 @@
-// /d/shulin/valley.c²Ø·çÁéÖéµÄµØ·½
+// /d/shulin/valley.cè—é£çµç çš„åœ°æ–¹
 inherit ROOM;
 int do_out();
 void create()
 {
-        set("short", "Ê÷ÁÖ");
-        set("long", "ÕâÊÇÒ»¸öÉ½¹È£¬µ½´¦ÊÇÌÒÊ÷£¬½áÂúÁËÌÒ×Ó¡£\n");
+        set("short", "æ ‘æ—");
+        set("long", "è¿™æ˜¯ä¸€ä¸ªå±±è°·ï¼Œåˆ°å¤„æ˜¯æ¡ƒæ ‘ï¼Œç»“æ»¡äº†æ¡ƒå­ã€‚\n");
         set("objects", ([
              __DIR__"npc/shuyao" : 1,
         ]));
@@ -19,7 +19,7 @@ int do_out()
 {
  object room;
  object who = this_player();
-  message_vision("$NÊÔ×ÅÍù¶´ÀïÅÀ£¬Í»È»Ò»¹Éº®·ç´µÀ´£¬$NÈ«Éí¶¼±»¶³½©ÁË£¡\n",who);
+  message_vision("$Nè¯•ç€å¾€æ´é‡Œçˆ¬ï¼Œçªç„¶ä¸€è‚¡å¯’é£å¹æ¥ï¼Œ$Nå…¨èº«éƒ½è¢«å†»åƒµäº†ï¼\n",who);
   who->recieve_damage(who->query("kee")/5);
   who->recieve_wound(who->query("max_kee")/5);
   who->start_busy(5);

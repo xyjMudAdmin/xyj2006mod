@@ -4,10 +4,10 @@ inherit NPC;
 
 void create()
 {
-     set_name(HIR"Ò¹²æ"NOR, ({"ye cha","yecha"}));
-       set("long", "°Ë²¿ÌìÁúÖĞµÄÒ¹²æÉñ\n");
-       set("title", HIB"°Ë²¿ÌìÁú"NOR);
-       set("gender", "Å®ĞÔ");
+     set_name(HIR"å¤œå‰"NOR, ({"ye cha","yecha"}));
+       set("long", "å…«éƒ¨å¤©é¾™ä¸­çš„å¤œå‰ç¥\n");
+       set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
+       set("gender", "å¥³æ€§");
        set("age", 50);
         set("attitude", "heroism");
        set("per", 50);
@@ -45,7 +45,7 @@ void create()
         map_skill("spells", "gouhunshu");
 
         set("inquiry", ([
-                "ÖÚÉñµî" : (: ask_tianshen :),
+                "ä¼—ç¥æ®¿" : (: ask_tianshen :),
                 "shendian" : (: ask_tianshen :),
                 ]) );
 
@@ -58,7 +58,7 @@ void create()
                 (: exert_function, "recover" :),
                 (: cast_spell, "gouhun" :)
         }) );
- create_family("ÑÖÂŞµØ¸®", 2, "ÄãºÃ");
+ create_family("é˜ç½—åœ°åºœ", 2, "ä½ å¥½");
 setup();
   carry_object("/d/obj/weapon/whip/longsuo")->wield();
         carry_object("/d/obj/weapon/sword/qinghong")->wield();
@@ -67,7 +67,7 @@ void die()
 {
    object me = query_temp("my_killer");
    me->set_temp("babu/yecha","done");
- message_vision (HIY"Ğ¡×Ó£¬ÎÒ¼Ç×¡ÄãÁË¡£\n"NOR);
+ message_vision (HIY"å°å­ï¼Œæˆ‘è®°ä½ä½ äº†ã€‚\n"NOR);
   destruct (this_object());
   return ;
 }
@@ -75,11 +75,11 @@ string ask_tianshen()
 {
         object me = this_player();
         if ( (string)me->query_temp("babu/yecha") == "done")
-                return "ÓÖÀ´ÕÒÎÒ¸ÉÂğ£¿\n";
-  command("say ÄãÏëÖªµÀÖÚÉñÖ®µîÔÚÄÄÀï£¿\n");
-   command("say ÕâÈİÒ×£¬É±ÁËÎÒ°É£¡\n");
+                return "åˆæ¥æ‰¾æˆ‘å¹²å—ï¼Ÿ\n";
+  command("say ä½ æƒ³çŸ¥é“ä¼—ç¥ä¹‹æ®¿åœ¨å“ªé‡Œï¼Ÿ\n");
+   command("say è¿™å®¹æ˜“ï¼Œæ€äº†æˆ‘å§ï¼\n");
    kill_ob(me);
-  return "½ĞÄãÖªµÀ±¾ÉñµÄÀ÷º¦£¡\n";
+  return "å«ä½ çŸ¥é“æœ¬ç¥çš„å‰å®³ï¼\n";
 }
 void kill_ob (object ob)
 {

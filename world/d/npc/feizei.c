@@ -5,24 +5,24 @@
 inherit F_DBASE;
 
 string *families = ({
-  "´óÑ©É½",
-  "·½´çÉ½ÈıĞÇ¶´",
-  "ÔÂ¹¬",
-  "ÄÏº£ÆÕÍÓÉ½",
-  "ÑÖÂŞµØ¸®",
-  "ÅÌË¿¶´",
-  "½«¾ü¸®",
-  "¶«º£Áú¹¬",
-  "Ïİ¿ÕÉ½ÎŞµ×¶´",
-  "Îå×¯¹Û",
-  "»ğÔÆ¶´",
-  "ÊñÉ½½£ÅÉ",
-  "´óÌÆ»Ê¹¬",
-  "ÎÚ¼¦¹ú",
-  "±¦Ïó¹ú",
-  "ÌìóÃ¹ú",
-  "Å®¶ù¹ú",
-  "Óñ»ªÏØ",
+  "å¤§é›ªå±±",
+  "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´",
+  "æœˆå®«",
+  "å—æµ·æ™®é™€å±±",
+  "é˜ç½—åœ°åºœ",
+  "ç›˜ä¸æ´",
+  "å°†å†›åºœ",
+  "ä¸œæµ·é¾™å®«",
+  "é™·ç©ºå±±æ— åº•æ´",
+  "äº”åº„è§‚",
+  "ç«äº‘æ´",
+  "èœ€å±±å‰‘æ´¾",
+  "å¤§å”çš‡å®«",
+  "ä¹Œé¸¡å›½",
+  "å®è±¡å›½",
+  "å¤©ç«ºå›½",
+  "å¥³å„¿å›½",
+  "ç‰åå¿",
 });
 
 string *feizei=({"fei-putuo","fei-moon","fei-wzg","fei-shushan","fei-hyd",
@@ -43,7 +43,7 @@ void choose_npc()
         object *list, newob;
         string str,m_name;
         string smp;
-        smp  = "±¾ÃÅÕòÉ½Ö®±¦";
+        smp  = "æœ¬é—¨é•‡å±±ä¹‹å®";
                    
         j = random(sizeof(families));
         k = random(sizeof(families));
@@ -54,90 +54,90 @@ void choose_npc()
         
         switch(families[k])
         {
-                case "·½´çÉ½ÈıĞÇ¶´":
-                        m_name="ÆĞÌáÀÏ×æ(Master puti)";//
+                case "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´":
+                        m_name="è©æè€ç¥–(Master puti)";//
                         newob->carry_object("/d/npc/obj/stick");
                         break;
-                case "ÔÂ¹¬":
-                        m_name="Î÷ÍõÄ¸(Xi wangmu)";//
+                case "æœˆå®«":
+                        m_name="è¥¿ç‹æ¯(Xi wangmu)";//
                         newob->carry_object("/d/npc/obj/whip");
                         break;
-                case "ÑÖÂŞµØ¸®":
-                        m_name="µØ²ØÍõÆĞÈø(Dizang pusa)";//
+                case "é˜ç½—åœ°åºœ":
+                        m_name="åœ°è—ç‹è©è¨(Dizang pusa)";//
                         newob->carry_object("/d/npc/obj/whip");
                         break;
-                case "Ïİ¿ÕÉ½ÎŞµ×¶´":
-                        m_name="ÓñÊó¾«(Yu shu)";//
+                case "é™·ç©ºå±±æ— åº•æ´":
+                        m_name="ç‰é¼ ç²¾(Yu shu)";//
                         newob->carry_object("/d/npc/obj/blade");
                         break;
-                case "½«¾ü¸®":
-                        m_name="°×·¢ÀÏÈË(lao ren)";//
+                case "å°†å†›åºœ":
+                        m_name="ç™½å‘è€äºº(lao ren)";//
                         newob->carry_object("/d/npc/obj/axe");
                            break;
-                case "»ğÔÆ¶´":
-                        m_name="»Æ·É»¢(huang feihu)";//
+                case "ç«äº‘æ´":
+                        m_name="é»„é£è™(huang feihu)";//
                         newob->carry_object("/d/npc/obj/spear");
                         break;
-                case "´óÑ©É½":
-                        m_name="´óÅôÃ÷Íõ(Dapeng mingwang)";//
+                case "å¤§é›ªå±±":
+                        m_name="å¤§é¹æ˜ç‹(Dapeng mingwang)";//
                         newob->carry_object("/d/npc/obj/qin");
                         break;
-                case "Îå×¯¹Û":
-                        m_name="ÕòÔª´óÏÉ(Zhenyuan daxian)";
+                case "äº”åº„è§‚":
+                        m_name="é•‡å…ƒå¤§ä»™(Zhenyuan daxian)";
                         if(random(2)) 
                            newob->carry_object("/d/npc/obj/staff");
                         else
                            newob->carry_object("/d/obj/drug/renshen-guo");
                         break;
-                case "ÄÏº£ÆÕÍÓÉ½":
-                        m_name="¹ÛÒôÆĞÈø(Guanyin pusa)";//
+                case "å—æµ·æ™®é™€å±±":
+                        m_name="è§‚éŸ³è©è¨(Guanyin pusa)";//
                         newob->carry_object("/d/npc/obj/staff");
                         break;
-                case "¶«º£Áú¹¬":
-                        m_name="°½¹ã(Ao guang)";//
+                case "ä¸œæµ·é¾™å®«":
+                        m_name="æ•–å¹¿(Ao guang)";//
                         newob->carry_object("/d/npc/obj/fork");
                         break;
-                case "ÅÌË¿¶´":
-                        m_name="×ÏÏ¼ÏÉ×Ó(zixia xianzi)";//
+                case "ç›˜ä¸æ´":
+                        m_name="ç´«éœä»™å­(zixia xianzi)";//
                         newob->carry_object("/d/npc/obj/whip");
                         break;
-                case "ÊñÉ½½£ÅÉ":
-                        m_name="ÊñÉ½½£Ê¥(jian sheng)";//
+                case "èœ€å±±å‰‘æ´¾":
+                        m_name="èœ€å±±å‰‘åœ£(jian sheng)";//
                         newob->carry_object("/d/npc/obj/sword");
                         break;
-                case "´óÌÆ»Ê¹¬":
-                        m_name="ÌÆÌ«×Ú(tang taizong)";//
+                case "å¤§å”çš‡å®«":
+                        m_name="å”å¤ªå®—(tang taizong)";//
                         newob->carry_object("/d/npc/obj/mace");
-                        smp = "´óÌÆ¹ú±¦";
+                        smp = "å¤§å”å›½å®";
                         break;
-                case  "ÎÚ¼¦¹ú":
-                        m_name="ÎÚ¼¦¹ú¹úÍõ(wuji guowang)";//
+                case  "ä¹Œé¸¡å›½":
+                        m_name="ä¹Œé¸¡å›½å›½ç‹(wuji guowang)";//
                         newob->carry_object("/d/npc/obj/kui");
-                        smp = "ÎÚ¼¦¹ú¹ú±¦";
+                        smp = "ä¹Œé¸¡å›½å›½å®";
                         break;
-                case  "±¦Ïó¹ú":
-                        m_name="±¦Ïó¹ú¹úÍõ(baoxiang guowang)";//
+                case  "å®è±¡å›½":
+                        m_name="å®è±¡å›½å›½ç‹(baoxiang guowang)";//
                         newob->carry_object("/d/npc/obj/magua");
-                        smp = "±¦Ïó¹ú¹ú±¦";
+                        smp = "å®è±¡å›½å›½å®";
                         break;
-                case  "ÌìóÃ¹ú":
-                        m_name="ÌìóÃ¹ú¹úÍõ(tianzhu guowang)";//
+                case  "å¤©ç«ºå›½":
+                        m_name="å¤©ç«ºå›½å›½ç‹(tianzhu guowang)";//
                         newob->carry_object("/d/npc/obj/pifeng");
-                        smp = "ÌìóÃ¹ú¹ú±¦";
+                        smp = "å¤©ç«ºå›½å›½å®";
                         break;
-                case  "Å®¶ù¹ú":
-                        m_name="Å®¶ù¹ú¹úÍõ(nuer guowang)";//
+                case  "å¥³å„¿å›½":
+                        m_name="å¥³å„¿å›½å›½ç‹(nuer guowang)";//
                         newob->carry_object("/d/npc/obj/ring");
-                        smp = "Å®¶ù¹ú¹ú±¦";
+                        smp = "å¥³å„¿å›½å›½å®";
                         break;
-                case  "Óñ»ªÏØ":
-                        m_name="Óñ»ªÏØÏØÁî(yuhua xianling)";//
+                case  "ç‰åå¿":
+                        m_name="ç‰åå¿å¿ä»¤(yuhua xianling)";//
                         newob->carry_object("/d/npc/obj/shoes");
-                        smp = "Óñ»ªÏØ¹ú±¦";
+                        smp = "ç‰åå¿å›½å®";
                         break;
                         
         }
-message("system",HIW"¡¾"+HIR+"´óÌÆ¸æÊ¾"+HIW+"¡¿"+HIY+m_name+NOR"£ºÏÖÓĞÃÉÃæ·ÉÔôµÁ×ß"+smp+"£¬ÏÖÒÑÌÓ´ÜÖÁ"+families[j]+"Ò»´ø,É±ÎŞÉâ¡£\n"NOR,users());
+message("system",HIW"ã€"+HIR+"å¤§å”å‘Šç¤º"+HIW+"ã€‘"+HIY+m_name+NOR"ï¼šç°æœ‰è’™é¢é£è´¼ç›—èµ°"+smp+"ï¼Œç°å·²é€ƒçªœè‡³"+families[j]+"ä¸€å¸¦,æ€æ— èµ¦ã€‚\n"NOR,users());
 remove_call_out("choose_npc");
           call_out("choose_npc",600);
        

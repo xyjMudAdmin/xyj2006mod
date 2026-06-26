@@ -1,14 +1,14 @@
-// ÆÙ²¼ÄÚ
+// ç€‘å¸ƒå†…
 // by lestat 2001
 
 inherit ROOM;
 #include <ansi.h>
 void create()
 {
-	set("short", HIC"ÆÙ²¼ÄÚ"NOR);
+	set("short", HIC"ç€‘å¸ƒå†…"NOR);
 	set("long", @LONG
-ÄãÑÛÇ°Ò»ÁÁ£¬Ô­À´ÔÚÕâÆÙ²¼ÄÚ±ðÓÐ¶´Ìì£¬¶´ÍâµÄ´óÆÙ²¼ÈçÓñÁúÐü¿Õ£¬¹ö¹ö¶ø
-ÏÂ£¬ÓÈËÆÒ»ÕÅË®Á±¹ÒÔÚ¶´¿Ú£¬¶ú±ßºäÁûÁûµÄÏìÉù²»¾øÓÚ¶ú¡£
+ä½ çœ¼å‰ä¸€äº®ï¼ŒåŽŸæ¥åœ¨è¿™ç€‘å¸ƒå†…åˆ«æœ‰æ´žå¤©ï¼Œæ´žå¤–çš„å¤§ç€‘å¸ƒå¦‚çŽ‰é¾™æ‚¬ç©ºï¼Œæ»šæ»šè€Œ
+ä¸‹ï¼Œå°¤ä¼¼ä¸€å¼ æ°´å¸˜æŒ‚åœ¨æ´žå£ï¼Œè€³è¾¹è½°è‹è‹çš„å“å£°ä¸ç»äºŽè€³ã€‚
 LONG );
 	set("exits", ([
 		"north" : __DIR__"gudi",
@@ -30,9 +30,9 @@ int do_jump(string arg)
         if ( new_sen > ob->query("sen") ) new_sen = ob->query("sen") + 1;
         if( !arg || arg=="" ) return 0;
         if( arg != "down" )
-                return notify_fail("ÄãÒªÍùÄÄÀïÌø£¿\n");
-        tell_object(ob, HIR"ÄãÑÛ¾¦Ò»±Õ£¬×ÝÉíÒ»Ô¾£¬ÏòË®Á±ÌøÈ¥¡£¡£¡£¡£\n"NOR);
-        message("vision", NOR"Ö»¼û" + ob->query("name") + "ÑÛ¾¦Ò»±Õ£¬×ÝÉíÏòË®Á±ÌøÈ¥¡£¡£¡£¡£\n"NOR, environment(ob), ob);
+                return notify_fail("ä½ è¦å¾€å“ªé‡Œè·³ï¼Ÿ\n");
+        tell_object(ob, HIR"ä½ çœ¼ç›ä¸€é—­ï¼Œçºµèº«ä¸€è·ƒï¼Œå‘æ°´å¸˜è·³åŽ»ã€‚ã€‚ã€‚ã€‚\n"NOR);
+        message("vision", NOR"åªè§" + ob->query("name") + "çœ¼ç›ä¸€é—­ï¼Œçºµèº«å‘æ°´å¸˜è·³åŽ»ã€‚ã€‚ã€‚ã€‚\n"NOR, environment(ob), ob);
         if((ob->query_skill("dodge",1)<30)){ ob->unconcious();
         ob->receive_damage("sen",new_sen);
         ob->move(__DIR__"yanfeng");

@@ -6,9 +6,9 @@ inherit F_VENDOR_SALE;
 void create()
 {
   reload("tianzhu_tian_niu");
-  set_name("Ìðæ¤", ({"tian niu", "tian", "niu"}));
+  set_name("ç”œå¦ž", ({"tian niu", "tian", "niu"}));
   set("shop_id", ({"tianniu", "tian", "niu"}));
-  set("gender", "Å®ÐÔ");
+  set("gender", "å¥³æ€§");
   set("combat_exp", 2000);
   set("age", 17);
   set("per", 30);
@@ -39,11 +39,11 @@ int accept_object(object me, object ob)
   {
         object lw;
         lw=new("/u/mind/lwbook.c");
- //if((string)ob->query("name")=="Ãñ¼ä»õÃ±" )
+ //if((string)ob->query("name")=="æ°‘é—´è´§å¸½" )
  if(((string)ob->query("id")=="huomao")&&!userp(ob))
         {
          command("fool");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓÐÐÄÈË£¬ÎÒ¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œæˆ‘å°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
         lw->move(me);
         return 1;       

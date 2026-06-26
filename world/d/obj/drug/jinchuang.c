@@ -1,4 +1,4 @@
-// jinchuang.c ½ð´´Ò©
+// jinchuang.c é‡‘åˆ›è¯
 
 inherit COMBINED_ITEM;
 
@@ -12,15 +12,15 @@ void init()
 
 void create()
 {
-        set_name("½ð´´Ò©", ({"jinchuang yao", "yao", "jinchuang"}));
+        set_name("é‡‘åˆ›è¯", ({"jinchuang yao", "yao", "jinchuang"}));
         if (clonep())
                 set_default_object(__FILE__);
         else {
-             set("base_unit","°ü");
-        set("unit","Ð©");
-                set("long", "ÕâÊÇÒ»°üÖÎÉËµÄ½ð´´Ò©¡£\n");
+             set("base_unit","åŒ…");
+        set("unit","äº›");
+                set("long", "è¿™æ˜¯ä¸€åŒ…æ²»ä¼¤çš„é‡‘åˆ›è¯ã€‚\n");
                 set("value", 100);
-				set("drug_type", "Á¼Ò©");
+				set("drug_type", "è‰¯è¯");
         }
    set_amount(1);
         setup();
@@ -29,16 +29,16 @@ void create()
 int do_eat(string arg)
 {
         if (!id(arg))
-                return notify_fail("ÄãÒª³ÔÊ²Ã´Ò©£¿\n");
+                return notify_fail("ä½ è¦åƒä»€ä¹ˆè¯ï¼Ÿ\n");
         
         else if (this_player()->query("eff_kee") == 
             this_player()->query("max_kee"))
-                 {write("ÄãÏÖÔÚ²»ÐèÒªÓÃ½ð´´Ò©¡£\n");
+                 {write("ä½ çŽ°åœ¨ä¸éœ€è¦ç”¨é‡‘åˆ›è¯ã€‚\n");
                   return 1;
                  }
         else {
                 this_player()->receive_curing("kee", 100);
-                message_vision("$N³ÔÏÂÒ»°ü½ð´´Ò©£¬ÆøÉ«¿´ÆðÀ´ºÃ¶àÁË¡£\n",this_player());
+                message_vision("$Nåƒä¸‹ä¸€åŒ…é‡‘åˆ›è¯ï¼Œæ°”è‰²çœ‹èµ·æ¥å¥½å¤šäº†ã€‚\n",this_player());
  if (query_amount()>1)
 add_amount(-1);
 else destruct(this_object());

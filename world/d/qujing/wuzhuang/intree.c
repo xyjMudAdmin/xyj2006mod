@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.9
 //  /d/qujing/wuzhuang/intree.c
 
@@ -11,13 +11,13 @@ void appear(object ob);
 
 void create ()
 {
-   set ("short", "¹ûÊ÷ÉÏ");
+   set ("short", "æœæ ‘ä¸Š");
    set ("long", @LONG
 
-ÄãÖÕÓÚÅÀµ½ÁË¹ûÊ÷µÄ¶¥ÉÏ£¬ÈË²Î¹ûÔÚÄãµÄÉí±ßÒ¡°Ú²»¶¨£¬ÕâÈË²Î¹û
-ÈıÇ§ÄêÒ»¿ª»¨£¬ÈıÇ§ÄêÒ»½á¹û£¬ÔÙÈıÇ§Äê²ÅµÃÊì£¬¶ÌÍ·Ò»ÍòÄê²Å¿É
-³Ô£¬ÄÇ¹û×ÓµÄÄ£Ñù£¬¾ÍºÍÈı³¯Î´ÂúµÄĞ¡º¢ÏàËÆ£¬ËÄÖ«ÆëÈ«£¬Îå¹Ù¾ã
-È«¡£
+ä½ ç»ˆäºçˆ¬åˆ°äº†æœæ ‘çš„é¡¶ä¸Šï¼Œäººå‚æœåœ¨ä½ çš„èº«è¾¹æ‘‡æ‘†ä¸å®šï¼Œè¿™äººå‚æœ
+ä¸‰åƒå¹´ä¸€å¼€èŠ±ï¼Œä¸‰åƒå¹´ä¸€ç»“æœï¼Œå†ä¸‰åƒå¹´æ‰å¾—ç†Ÿï¼ŒçŸ­å¤´ä¸€ä¸‡å¹´æ‰å¯
+åƒï¼Œé‚£æœå­çš„æ¨¡æ ·ï¼Œå°±å’Œä¸‰æœæœªæ»¡çš„å°å­©ç›¸ä¼¼ï¼Œå››è‚¢é½å…¨ï¼Œäº”å®˜ä¿±
+å…¨ã€‚
 
 LONG);
 
@@ -40,25 +40,25 @@ int do_hit()
        
        if( ob->is_busy() )
 	        {
-              message_vision("ÄãÏÖÔÚÕıÃ¦×ÅÄØ¡£\n"NOR,ob);
+              message_vision("ä½ ç°åœ¨æ­£å¿™ç€å‘¢ã€‚\n"NOR,ob);
 			  return 1;
 			}
         if( where->query("killed")||
             ob->query("kill_tree") )
             {
-              message_vision("Õâ¿ÃÊ÷ÒÑ¾­¿İÎ®ÁË¡£\n"NOR,ob);
+              message_vision("è¿™æ£µæ ‘å·²ç»æ¯èäº†ã€‚\n"NOR,ob);
 			  return 1;
 			}
                 
         if(!wield=ob->query_temp("weapon"))
             {
-              message_vision("ÄãÓ¦¸ÃÕÒ¸ö¶«Î÷À´´òÈË²Î¹û¡£\n"NOR,ob);
+              message_vision("ä½ åº”è¯¥æ‰¾ä¸ªä¸œè¥¿æ¥æ‰“äººå‚æœã€‚\n"NOR,ob);
 			  return 1;
 			}
         
 		if (ob->query_temp("get_guo")>=6)
            {
-              message_vision("±ğÌ«Ì°ĞÄÁË¡£\n"NOR,ob);
+              message_vision("åˆ«å¤ªè´ªå¿ƒäº†ã€‚\n"NOR,ob);
 			  return 1;
 		   }
 
@@ -66,12 +66,12 @@ int do_hit()
            {
 			if(( wield->query("id") != "jinji zi")||( ! ob->query_temp("prepared") ))
 			   {
-				message_vision(HIC"Ö»¼û$N¾ÙÆğÊÖÖĞ"+wield->query("name")+"£¬¶Ô×ÅÈË²Î¹ûÇÃÈ¥£¬\n",ob);
-                message_vision(HIC"ÈË²Î¹ûÖ»ÊÇ¹¾ÂµÒ»Éù£¬×êµ½µØÏÂ²»¼ûÁË¡£\n",ob);
+				message_vision(HIC"åªè§$Nä¸¾èµ·æ‰‹ä¸­"+wield->query("name")+"ï¼Œå¯¹ç€äººå‚æœæ•²å»ï¼Œ\n",ob);
+                message_vision(HIC"äººå‚æœåªæ˜¯å’•ç¢Œä¸€å£°ï¼Œé’»åˆ°åœ°ä¸‹ä¸è§äº†ã€‚\n",ob);
                 return 1;
                }
-			message_vision(HIC"Ö»¼û$N¾ÙÆğÊÖÖĞ"+wield->query("name")+"£¬¶Ô×ÅÊ÷ÉÏµÄ¹û×ÓÔÒÈ¥¡£\n"NOR,ob);
-            message_vision(HIC"Ò»¸öÈË²Î¹ûÆ®È»µÄÂäÔÚ$NµÄÅÌ×ÓÀïÃæ¡£\n"NOR,ob);
+			message_vision(HIC"åªè§$Nä¸¾èµ·æ‰‹ä¸­"+wield->query("name")+"ï¼Œå¯¹ç€æ ‘ä¸Šçš„æœå­ç ¸å»ã€‚\n"NOR,ob);
+            message_vision(HIC"ä¸€ä¸ªäººå‚æœé£˜ç„¶çš„è½åœ¨$Nçš„ç›˜å­é‡Œé¢ã€‚\n"NOR,ob);
             guo3=new("/d/obj/drug/renshen-take");
             guo3->move(ob);
             ob->start_busy(random(10)+5);
@@ -82,29 +82,29 @@ int do_hit()
 		if( wield->query("id") != "jinji zi"|| 
            ob->query("obstacle/wzg") == "done" )
            {
-           message_vision(HIC"Ö»¼û$N¾ÙÆğÊÖÖĞ"+wield->query("name")+"£¬¶Ô×ÅÈË²Î¹ûÇÃÈ¥£¬\n",ob);
-           message_vision(HIC"ÈË²Î¹ûÖ»ÊÇ¹¾ÂµÒ»Éù£¬×êµ½µØÏÂ²»¼ûÁË¡£\n",ob);
+           message_vision(HIC"åªè§$Nä¸¾èµ·æ‰‹ä¸­"+wield->query("name")+"ï¼Œå¯¹ç€äººå‚æœæ•²å»ï¼Œ\n",ob);
+           message_vision(HIC"äººå‚æœåªæ˜¯å’•ç¢Œä¸€å£°ï¼Œé’»åˆ°åœ°ä¸‹ä¸è§äº†ã€‚\n",ob);
            return 1;
             }
         
          else  
                 if( ! ob->query_temp("prepared") )
                    {
-           message_vision(HIC"Ö»¼û$N¾ÙÆğÊÖÖĞ"+wield->query("name")+"£¬¶Ô×ÅÈË²Î¹ûÇÃÈ¥£¬\n",ob);
-           message_vision(HIC"ÈË²Î¹ûÖ»ÊÇ¹¾ÂµÒ»Éù£¬×êµ½µØÏÂ²»¼ûÁË¡£\n",ob);
+           message_vision(HIC"åªè§$Nä¸¾èµ·æ‰‹ä¸­"+wield->query("name")+"ï¼Œå¯¹ç€äººå‚æœæ•²å»ï¼Œ\n",ob);
+           message_vision(HIC"äººå‚æœåªæ˜¯å’•ç¢Œä¸€å£°ï¼Œé’»åˆ°åœ°ä¸‹ä¸è§äº†ã€‚\n",ob);
            return 1;
                   }
 if ( ob->query("obstacle/wzg") == "done")
                   {
-                message_vision(HIC"Ö»¼û$N¾ÙÆğÊÖÖĞ"+wield->query("name")+"£¬¶Ô×ÅÊ÷ÉÏµÄÈË²Î¹ûÇÃÈ¥¡£\n",ob);
-                message_vision(HIC"Ò»¸öÈË²Î¹ûÆ®È»µÄÂäÔÚ$NµÄÅÌ×ÓÀïÃæ¡£\n"NOR,ob);
+                message_vision(HIC"åªè§$Nä¸¾èµ·æ‰‹ä¸­"+wield->query("name")+"ï¼Œå¯¹ç€æ ‘ä¸Šçš„äººå‚æœæ•²å»ã€‚\n",ob);
+                message_vision(HIC"ä¸€ä¸ªäººå‚æœé£˜ç„¶çš„è½åœ¨$Nçš„ç›˜å­é‡Œé¢ã€‚\n"NOR,ob);
              guo2=new("/d/obj/drug/renshenguo-fake");
                 guo2->move(ob);
                 return 1;
                   }
                 
-  message_vision(HIC"Ö»¼û$N¾ÙÆğÊÖÖĞ"+wield->query("name")+"£¬¶Ô×ÅÊ÷ÉÏµÄ¹û×ÓÔÒÈ¥¡£\n"NOR,ob);
-  message_vision(HIC"Ò»¸öÈË²Î¹ûÆ®È»µÄÂäÔÚ$NµÄÅÌ×ÓÀïÃæ¡£\n"NOR,ob);
+  message_vision(HIC"åªè§$Nä¸¾èµ·æ‰‹ä¸­"+wield->query("name")+"ï¼Œå¯¹ç€æ ‘ä¸Šçš„æœå­ç ¸å»ã€‚\n"NOR,ob);
+  message_vision(HIC"ä¸€ä¸ªäººå‚æœé£˜ç„¶çš„è½åœ¨$Nçš„ç›˜å­é‡Œé¢ã€‚\n"NOR,ob);
   remove_call_out("kill");
   remove_call_out("appear");
   call_out("kill",5,ob);
@@ -124,15 +124,15 @@ void appear(object ob)
         a->move(where);
         b->move(where);
 
-        message_vision(HIW"\nºöÈ»Çå·ç¡¢Ã÷ÔÂ´³ÁË½øÀ´¡£\n",ob);
-        message_vision(HIG"Çå·çÆÆ¿Ú´óÂî£º$N,Õâ¸ö»ìµ°£¬ÍµÎÒÃÇÎå×¯¹ÛµÄÈË²Î¹û¡£\n",ob);
-        message_vision(HIG"Ã÷ÔÂÆÆ¿Ú´óÂî£º$N,Äã±ÈÖí»¹²öÂğ£¿\n",ob);
-        message_vision(HIG"Çå·çÆÆ¿Ú´óÂî£º$N,ÄãÕâ¸öÔô×Ó£¬Ò»¼ÒÈË¶¼ÊÇÔô£¬²ÅÉú³öÕâÑùµÄÔôÈË¡£\n",ob);
-        message_vision(HIG"Ã÷ÔÂÆÆ¿Ú´óÂî£º$N,¿ì°ÑÈË²Î¹û´Ó¶Ç×ÓÀï¸øÎÒÍÂ³öÀ´¡£\n",ob);
-        message_vision(HIG"Çå·çÆÆ¿Ú´óÂî£º$N,ÄãÊÇ²»ÊÇÆ½Ê±Ò²ÊÇÍµ¼¦Ãş¹·µÄ»õÉ«¡£\n",ob);
-        message_vision(HIG"Ã÷ÔÂÆÆ¿Ú´óÂî£º$N,ÎÒ¿´ÄãÊÇÒ»ÉíµÄÔô¹ÇÍ·¡£\n",ob);
-        message_vision(HIG"Çå·çÆÆ¿Ú´óÂî£º$N,ÄãÒ»¶¨²»µÃºÃËÀ¡£\n",ob);
-        message_vision(HIG"Ã÷ÔÂÆÆ¿Ú´óÂî£º$N,ËûÂèµÄ£¬±ğ¹ÖÀÏ×Ó²»¿ÍÆøÁË¡£\n",ob);
+        message_vision(HIW"\nå¿½ç„¶æ¸…é£ã€æ˜æœˆé—¯äº†è¿›æ¥ã€‚\n",ob);
+        message_vision(HIG"æ¸…é£ç ´å£å¤§éª‚ï¼š$N,è¿™ä¸ªæ··è›‹ï¼Œå·æˆ‘ä»¬äº”åº„è§‚çš„äººå‚æœã€‚\n",ob);
+        message_vision(HIG"æ˜æœˆç ´å£å¤§éª‚ï¼š$N,ä½ æ¯”çŒªè¿˜é¦‹å—ï¼Ÿ\n",ob);
+        message_vision(HIG"æ¸…é£ç ´å£å¤§éª‚ï¼š$N,ä½ è¿™ä¸ªè´¼å­ï¼Œä¸€å®¶äººéƒ½æ˜¯è´¼ï¼Œæ‰ç”Ÿå‡ºè¿™æ ·çš„è´¼äººã€‚\n",ob);
+        message_vision(HIG"æ˜æœˆç ´å£å¤§éª‚ï¼š$N,å¿«æŠŠäººå‚æœä»è‚šå­é‡Œç»™æˆ‘åå‡ºæ¥ã€‚\n",ob);
+        message_vision(HIG"æ¸…é£ç ´å£å¤§éª‚ï¼š$N,ä½ æ˜¯ä¸æ˜¯å¹³æ—¶ä¹Ÿæ˜¯å·é¸¡æ‘¸ç‹—çš„è´§è‰²ã€‚\n",ob);
+        message_vision(HIG"æ˜æœˆç ´å£å¤§éª‚ï¼š$N,æˆ‘çœ‹ä½ æ˜¯ä¸€èº«çš„è´¼éª¨å¤´ã€‚\n",ob);
+        message_vision(HIG"æ¸…é£ç ´å£å¤§éª‚ï¼š$N,ä½ ä¸€å®šä¸å¾—å¥½æ­»ã€‚\n",ob);
+        message_vision(HIG"æ˜æœˆç ´å£å¤§éª‚ï¼š$N,ä»–å¦ˆçš„ï¼Œåˆ«æ€ªè€å­ä¸å®¢æ°”äº†ã€‚\n",ob);
 
   where->set("killer",ob->query("id"));
 }
@@ -143,11 +143,11 @@ void kill(object ob)
         object a = find_living("qing feng");
         object b = find_living("ming yue");
 
-        message_vision(HIC"Ö»¼û$NÆøµÄÂúÁ³Í¨ºì£¬ÕæÊÇ¸öÅ­·¢³å¹Ú¡£\n",ob);
-        message_vision(HIC"$NÂÕÆğÊÖÖĞµÄ"+wield->query("name")+"¶Ô×ÅÈË²Î¹ûÊ÷ºİÃüµÄÔÒÁËÏÂÈ¥¡£\n"NOR,ob);
-        message_vision(HIC"¿ÉÁ¯Ò»¿ÃÇ°Äê¹ÅÊ÷¾ÍÕâÑùÂıÂıµÄ¿İÎ®ÁË¡£\n"NOR,ob);
-        message("channel:chat",HIC"¡¾ÏĞÁÄ¡¿Ã÷ÔÂ(Ming yue)£º²»ºÃÁË£¡"+ob->query("name")+"°ÑÈË²Î¹ûÊ÷ÔÒµ¹ÁË¡£\n"NOR,users());
-        tell_object(ob,"Ã÷ÔÂ£¬Çå·ç·ÉÒ²ËÆµÄÌÓ×ßÁË¡£\n");
+        message_vision(HIC"åªè§$Næ°”çš„æ»¡è„¸é€šçº¢ï¼ŒçœŸæ˜¯ä¸ªæ€’å‘å†²å† ã€‚\n",ob);
+        message_vision(HIC"$NæŠ¡èµ·æ‰‹ä¸­çš„"+wield->query("name")+"å¯¹ç€äººå‚æœæ ‘ç‹ å‘½çš„ç ¸äº†ä¸‹å»ã€‚\n"NOR,ob);
+        message_vision(HIC"å¯æ€œä¸€æ£µå‰å¹´å¤æ ‘å°±è¿™æ ·æ…¢æ…¢çš„æ¯èäº†ã€‚\n"NOR,ob);
+        message("channel:chat",HIC"ã€é—²èŠã€‘æ˜æœˆ(Ming yue)ï¼šä¸å¥½äº†ï¼"+ob->query("name")+"æŠŠäººå‚æœæ ‘ç ¸å€’äº†ã€‚\n"NOR,users());
+        tell_object(ob,"æ˜æœˆï¼Œæ¸…é£é£ä¹Ÿä¼¼çš„é€ƒèµ°äº†ã€‚\n");
         destruct(a);
         destruct(b);
         where->set("killed",1);

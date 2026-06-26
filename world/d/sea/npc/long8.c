@@ -9,11 +9,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("½ðâ¥",({"jin ni","jin","ni","long","jinni","dragon"}));
-  set("long","ÁúÉú¾Å×Ó²»³ÉÁú£¬¸÷ÓÐËùºÃ£º½ðâ¥ÄËµÚ°Ë×Ó£¬Æ½ÉúºÃÑÌ»ð¡£\n");
-  set("gender", "ÄÐÐÔ");
+  set_name("é‡‘çŒŠ",({"jin ni","jin","ni","long","jinni","dragon"}));
+  set("long","é¾™ç”Ÿä¹å­ä¸æˆé¾™ï¼Œå„æœ‰æ‰€å¥½ï¼šé‡‘çŒŠä¹ƒç¬¬å…«å­ï¼Œå¹³ç”Ÿå¥½çƒŸç«ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 22);
-  set("title", "ÁúÍõ¾Å×ÓÖ®");
+  set("title", "é¾™çŽ‹ä¹å­ä¹‹");
   set("class","dragon");
   set("attitude", "peaceful");
   set("max_kee", 1200);
@@ -73,10 +73,10 @@ void die()
 	  who=present(whoid,environment());
      if((who->query("fangcun/panlong_longgong")=="begin")&&(who->query_temp("fangcun/panlong_longgong_longzhu")!="done")&&(environment()))
 	  {
-	       message_vision("\n\n$N¹°ÊÖµÀ£º"  + RANK_D->query_respect(who) + "Îä¹¦¸ßÇ¿£¬Õâ¿ÅÀ¶ÁúÖé¾ÍËÍ¸øÄãÁË£®\n\n",me,who);
-           message_vision("$N¸ø$nÒ»¿ÅÀ¶É«µÄÁúÖé£®\n",me, who);
-	 	   message_vision(HIC"$Nà«à«µØÄîÁË¼¸¾äÖäÓï¡£\n"NOR,me, who);
-    	   message_vision(HIC"\nÖ»¼û$N½ÅÏÂÍ»È»Ó¿ÆðÒ»¹ÉË®²¨£¬Ë®Á÷¹ýºó£¬$NËæÖ®²»¼ûÁË£¡\n"NOR,me,who);
+	       message_vision("\n\n$Næ‹±æ‰‹é“ï¼š"  + RANK_D->query_respect(who) + "æ­¦åŠŸé«˜å¼ºï¼Œè¿™é¢—è“é¾™ç å°±é€ç»™ä½ äº†ï¼Ž\n\n",me,who);
+           message_vision("$Nç»™$nä¸€é¢—è“è‰²çš„é¾™ç ï¼Ž\n",me, who);
+	 	   message_vision(HIC"$Nå–ƒå–ƒåœ°å¿µäº†å‡ å¥å’’è¯­ã€‚\n"NOR,me, who);
+    	   message_vision(HIC"\nåªè§$Nè„šä¸‹çªç„¶æ¶Œèµ·ä¸€è‚¡æ°´æ³¢ï¼Œæ°´æµè¿‡åŽï¼Œ$Néšä¹‹ä¸è§äº†ï¼\n"NOR,me,who);
            longzhu=new("/d/sea/obj/longzhu8");
 		   longzhu->move(who);
 		   destruct(me);

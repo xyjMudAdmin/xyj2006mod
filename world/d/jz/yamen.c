@@ -2,16 +2,16 @@
 inherit ROOM;
 void create ()
 {
-        set ("short", "½­ÖÝÖª¸®");
+        set ("short", "æ±Ÿå·žçŸ¥åºœ");
         set ("long", @LONG
 
-ÀëÀÏÔ¶Äã¾Í¿´µ½Ò»¿éØÒ£º
+ç¦»è€è¿œä½ å°±çœ‹åˆ°ä¸€å—åŒ¾ï¼š
 
-[31m        ¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö
-        ¡ö                                      ¡ö
-        ¡ö  [1;37m    ½­      ÖÝ      Öª      ¸®   [0;31m   ¡ö
-        ¡ö                                      ¡ö
-        ¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö¡ö[m
+[31m        â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– 
+        â–                                       â– 
+        â–   [1;37m    æ±Ÿ      å·ž      çŸ¥      åºœ   [0;31m   â– 
+        â–                                       â– 
+        â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– â– [m
 LONG);
         set("exits",
         ([ //sizeof() == 4
@@ -29,7 +29,7 @@ int valid_leave(object me, string dir)
 {       if (dir == "west") {
         if (objectp(present("yayi", environment(me)))) {
   if(!present("zhuang zhi", me) && me->query("office_number") < 300 )
-return notify_fail("ÑÃÒÛºÈµÀ£ºÃ»ÓÐ×´Ö½£¨zhuang zhi£©£¬ÎªºÎÂÒ´³£¿ËÙËÙÀëÈ¥£¡\n");
+return notify_fail("è¡™å½¹å–é“ï¼šæ²¡æœ‰çŠ¶çº¸ï¼ˆzhuang zhiï¼‰ï¼Œä¸ºä½•ä¹±é—¯ï¼Ÿé€Ÿé€Ÿç¦»åŽ»ï¼\n");
                 }
         return ::valid_leave(me, dir);
         }

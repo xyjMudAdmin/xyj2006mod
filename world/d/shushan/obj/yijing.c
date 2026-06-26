@@ -2,13 +2,13 @@ inherit ITEM;
 
 void create()
 {
-        set_name( "Ò×¾­", ({ "shu", "book" }));
+        set_name( "æ˜“ç»", ({ "shu", "book" }));
         set_weight(200);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "±¾");
-                set("long", "ÕâÊÇÒ»²áÒ×¾­¡£\n");
+                set("unit", "æœ¬");
+                set("long", "è¿™æ˜¯ä¸€å†Œæ˜“ç»ã€‚\n");
                 set("value", 500);
                 set("material", "paper");
                 set("skill", ([

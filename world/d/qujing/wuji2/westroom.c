@@ -5,12 +5,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Î÷Ïá·¿");
+  set ("short", "è¥¿å¢æˆ¿");
   set ("long", @LONG
 
-´Ë¼äÄËËÂÖĞÖ÷³ÖµÄìø·¿£¬µ«Òò½üÀ´Ò¹¼äÄÖ¹í£¬Ö÷³ÖÒÑ°áÈ¥±ğ´¦¡£Îİ
-ÖĞ³ÂÉèÉõÊÇµäÑÅ¡£Á½±ßÊé¼ÜÉÏ°ÚÂúÁË¾­Êé£¬³¯ÄÏµÄ°¸ÉÏÓĞÒ»¶¦ÏãÂ¯
-È´ºÃÏóºÃ¾ÃÃ»ÈËÉÏÏãÁË¡£
+æ­¤é—´ä¹ƒå¯ºä¸­ä¸»æŒçš„ç¦…æˆ¿ï¼Œä½†å› è¿‘æ¥å¤œé—´é—¹é¬¼ï¼Œä¸»æŒå·²æ¬å»åˆ«å¤„ã€‚å±‹
+ä¸­é™ˆè®¾ç”šæ˜¯å…¸é›…ã€‚ä¸¤è¾¹ä¹¦æ¶ä¸Šæ‘†æ»¡äº†ç»ä¹¦ï¼Œæœå—çš„æ¡ˆä¸Šæœ‰ä¸€é¼é¦™ç‚‰
+å´å¥½è±¡å¥½ä¹…æ²¡äººä¸Šé¦™äº†ã€‚
 
 LONG);
 
@@ -25,7 +25,7 @@ LONG);
 
 void init()
 {
-  add_action ("do_find","ËÄ´¦ÕÒÕÒ");
+  add_action ("do_find","å››å¤„æ‰¾æ‰¾");
   add_action ("do_find","zhaozhao");
 
 }
@@ -38,11 +38,11 @@ int do_find()
   if (me->query("leave_gui")!=1) return 0;
   if (who->query("obstacle/qujing")!="ren")return 0;
   if (who->is_busy()) 
- 	return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ¡£\n");
+ 	return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢ã€‚\n");
   who->start_busy(3);
-  if (random(5)) return notify_fail("ÄãËÄ´¦·­ÕÒ,µ«ÊÇÃ»ÓĞÕÒµ½Ê²Ã´¶«Î÷!\n"); 
+  if (random(5)) return notify_fail("ä½ å››å¤„ç¿»æ‰¾,ä½†æ˜¯æ²¡æœ‰æ‰¾åˆ°ä»€ä¹ˆä¸œè¥¿!\n"); 
 
-  message_vision ("$NÑÛÇ°Ò»ÁÁ,°¡,ºÃÒ»¸ö±¦±´,¾¹È»ÕÒµ½ÁË¡£\n",who);
+  message_vision ("$Nçœ¼å‰ä¸€äº®,å•Š,å¥½ä¸€ä¸ªå®è´,ç«Ÿç„¶æ‰¾åˆ°äº†ã€‚\n",who);
   jade = new(__DIR__"obj/jade.c");
   jade->move(who);
   set("leave_gui",0);
@@ -58,7 +58,7 @@ int valid_leave (object who, string dir)
     {
    if (who->query_temp("have_dream")!=0)
       {
-      message_vision("$NÇáÉùËµµÀ:´ËÊÂÖ»ÅÂ»¹ÓĞõèõÎ,ÎÒÏëÁôÏÂÀ´¿´¿´¡£\n",who);        return 0;     	
+      message_vision("$Nè½»å£°è¯´é“:æ­¤äº‹åªæ€•è¿˜æœ‰è¹Šè··,æˆ‘æƒ³ç•™ä¸‹æ¥çœ‹çœ‹ã€‚\n",who);        return 0;     	
       }
     }
   }

@@ -7,8 +7,8 @@ inherit NPC;
 
 #include <ansi.h>
 #include <login.h>
-int  do_sm();  //Ñ¡Ôñ×øÆï
-int  do_dispose(string arg);//É±×øÆï
+int  do_sm();  //é€‰æ‹©åéª‘
+int  do_dispose(string arg);//æ€åéª‘
 /*
 int  do_upgrade(string arg);
 int  do_list();
@@ -27,10 +27,10 @@ int check_legal_id(string name);
 void confirm_dispose(string arg, object ob, object fabao_ob);
 
 string* pet_type_name=({
-        "Êó","Å£","»¢","ÍÃ","Áú","Éß",
-        "Âí","Ñò","ºï","¼¦","¹·","Öí",
-        "Ã¨","ĞÜ","Ê¨","ÀÇ","±ª","ºü",
-        "õõ","Äñ","³æ","÷è÷ë",
+        "é¼ ","ç‰›","è™","å…”","é¾™","è›‡",
+        "é©¬","ç¾Š","çŒ´","é¸¡","ç‹—","çŒª",
+        "çŒ«","ç†Š","ç‹®","ç‹¼","è±¹","ç‹",
+        "è²‚","é¸Ÿ","è™«","éº’éºŸ",
         });
 string* pet_id_surfix=({
         "shu","niu","hu","tu","long","she",
@@ -39,18 +39,18 @@ string* pet_id_surfix=({
         "diao","niao","chong","qilin",
         });
 string* pet_unit_name=({
-        "Ö»","Í·","Í·","Ö»","Ìõ","Ìõ",
-        "Æ¥","Í·","Í·","Ö»","Ìõ","Í·",
-        "Ö»","Í·","Í·","Í·","Æ¥","Ö»",
-        "Ö»","Ö»","Ìõ","Í·",
+        "åª","å¤´","å¤´","åª","æ¡","æ¡",
+        "åŒ¹","å¤´","å¤´","åª","æ¡","å¤´",
+        "åª","å¤´","å¤´","å¤´","åŒ¹","åª",
+        "åª","åª","æ¡","å¤´",
         });
 void create()
 {
-  set_name("ÀÏ°å", ({"boss"}));
-  set("title","³èÎïµêÀÏ°å");
-  set("gender", "ÄĞĞÔ");
+  set_name("è€æ¿", ({"boss"}));
+  set("title","å® ç‰©åº—è€æ¿");
+  set("gender", "ç”·æ€§");
   set("age", 32);
-  set("long","Ò»¸öÉí×ÅÆÓËØµÄÀÏ°å£¬ÊÇ¹Ø¶«´ó·çÌÃÉèÔÚ³¤°²¶«½¼Ìá¹©¸÷Àà×øÆïµÄ¡£\nÔÚÕâÀïÄã¿ÉÒÔÑ¡Ôñ(choose)×Ô¼º³ÆĞÄÈçÒâµÄ×øÆï¡£\n");
+  set("long","ä¸€ä¸ªèº«ç€æœ´ç´ çš„è€æ¿ï¼Œæ˜¯å…³ä¸œå¤§é£å ‚è®¾åœ¨é•¿å®‰ä¸œéƒŠæä¾›å„ç±»åéª‘çš„ã€‚\nåœ¨è¿™é‡Œä½ å¯ä»¥é€‰æ‹©(choose)è‡ªå·±ç§°å¿ƒå¦‚æ„çš„åéª‘ã€‚\n");
   set("attitude", "peaceful");
   setup();
   carry_object("/d/obj/cloth/linen")->wear();
@@ -87,7 +87,7 @@ void accept_kill(object me)
                 ob=new("/d/city/npc/xunluobing");
                 ob->move(environment());
         }
-        message_vision("\nºöÈ»´ÓÃÅÍâ³å½øÀ´¸öÑ²Âß¹Ù±ø£¬¶Ô$N´óº°Ò»Éù¡°¸ÉÊ²Ã´£¿ÏëÉ±ÈËÄ±²ÆÃ´£¡\n\n",me);        
+        message_vision("\nå¿½ç„¶ä»é—¨å¤–å†²è¿›æ¥ä¸ªå·¡é€»å®˜å…µï¼Œå¯¹$Nå¤§å–Šä¸€å£°â€œå¹²ä»€ä¹ˆï¼Ÿæƒ³æ€äººè°‹è´¢ä¹ˆï¼\n\n",me);        
 
         ob->kill_ob(me);
         ob->set_leader(me);
@@ -107,17 +107,17 @@ int do_sm()
         object me = this_player();
                    
         if( me->query("daoxing") < 20000)
-//              return notify_fail("ÄãµÄµÀĞĞÌ«µÍ£¬²»ÄÜ»¿Ñø×øÆï¡£\n");
-                return notify_fail("ÄãµÄµÀĞĞÌ«µÍ£¬¼´Ê¹ÑøÁË×øÆï£¬Ò²»áÀëÄã¶øÈ¥¡£\n");
+//              return notify_fail("ä½ çš„é“è¡Œå¤ªä½ï¼Œä¸èƒ½è±¢å…»åéª‘ã€‚\n");
+                return notify_fail("ä½ çš„é“è¡Œå¤ªä½ï¼Œå³ä½¿å…»äº†åéª‘ï¼Œä¹Ÿä¼šç¦»ä½ è€Œå»ã€‚\n");
         if( me->query("pet")) 
-//              return notify_fail("ÄãÒÑ¾­ÑøÁËÒ»Í·×øÆïÁË£¬ÇëÓÃ dispose ¹é»¹ÄãÏÖÔÚµÄ×øÆï¡\n");
-                return notify_fail("ÄãÒÑ¾­ÓĞÁËÒ»Í·×øÆïÁË£¬ËùÎ½Ò»É½²»Èİ¶ş»¢¡£\nÇëÓÃ dispose É±ÁËËü£¬ÔÙÑø°É!\n");
-        write("ÄúÒªÑøÄÄÀà×øÆï£º\n");
-        write(" 1. Êó   2. Å£   3. »¢   4. ÍÃ  5. Áú  6. Éß\n");
-        write(" 7. Âí   8. Ñò   9. ºï  10. ¼¦ 11. ¹· 12. Öí\n");
-        write("13. Ã¨  14. ĞÜ  15. Ê¨  16. ÀÇ 17. ±ª 18. ºü\n");
-        write("19. õõ  20. Äñ  21. ³æ  22. ÷è÷ë\n");
-        write("ÇëÑ¡Ôñ£º(q ¼üÈ¡Ïû)");
+//              return notify_fail("ä½ å·²ç»å…»äº†ä¸€å¤´åéª‘äº†ï¼Œè¯·ç”¨ dispose å½’è¿˜ä½ ç°åœ¨çš„åéª‘î“¢n");
+                return notify_fail("ä½ å·²ç»æœ‰äº†ä¸€å¤´åéª‘äº†ï¼Œæ‰€è°“ä¸€å±±ä¸å®¹äºŒè™ã€‚\nè¯·ç”¨ dispose æ€äº†å®ƒï¼Œå†å…»å§!\n");
+        write("æ‚¨è¦å…»å“ªç±»åéª‘ï¼š\n");
+        write(" 1. é¼    2. ç‰›   3. è™   4. å…”  5. é¾™  6. è›‡\n");
+        write(" 7. é©¬   8. ç¾Š   9. çŒ´  10. é¸¡ 11. ç‹— 12. çŒª\n");
+        write("13. çŒ«  14. ç†Š  15. ç‹®  16. ç‹¼ 17. è±¹ 18. ç‹\n");
+        write("19. è²‚  20. é¸Ÿ  21. è™«  22. éº’éºŸ\n");
+        write("è¯·é€‰æ‹©ï¼š(q é”®å–æ¶ˆ)");
         input_to( (: get_subtype :), me);
         return 1;
 }
@@ -131,13 +131,13 @@ void get_subtype(string arg, object ob)
     
           if (order <= 0 || order > 22)  {
                 
-                write("µ½´ó·çÌÃ×öÂòÂô¾ÍµÃÊØ¹æ¾Ø£¬Ñ¡ÁË×øÆï¾Í²»ÄÜºó»ÚÁË£¬³ı·ÇÄãÉ±(dispose)ÁËËü£º\n");
-                write("ÄúÒªÑøÄÄÀà×øÆï£º\n");
-                write(" 1. Êó   2. Å£   3. »¢   4. ÍÃ  5. Áú  6. Éß\n");
-                write(" 7. Âí   8. Ñò   9. ºï  10. ¼¦ 11. ¹· 12. Öí\n");
-                write("13. Ã¨  14. ĞÜ  15. Ê¨  16. ÀÇ 17. ±ª 18. ºü\n");
-                write("19. õõ  20. Äñ  21. ³æ  22. ÷è÷ë\n");
-                write("ÇëÑ¡Ôñ£º(q ¼üÈ¡Ïû)");
+                write("åˆ°å¤§é£å ‚åšä¹°å–å°±å¾—å®ˆè§„çŸ©ï¼Œé€‰äº†åéª‘å°±ä¸èƒ½åæ‚”äº†ï¼Œé™¤éä½ æ€(dispose)äº†å®ƒï¼š\n");
+                write("æ‚¨è¦å…»å“ªç±»åéª‘ï¼š\n");
+                write(" 1. é¼    2. ç‰›   3. è™   4. å…”  5. é¾™  6. è›‡\n");
+                write(" 7. é©¬   8. ç¾Š   9. çŒ´  10. é¸¡ 11. ç‹— 12. çŒª\n");
+                write("13. çŒ«  14. ç†Š  15. ç‹®  16. ç‹¼ 17. è±¹ 18. ç‹\n");
+                write("19. è²‚  20. é¸Ÿ  21. è™«  22. éº’éºŸ\n");
+                write("è¯·é€‰æ‹©ï¼š(q é”®å–æ¶ˆ)");
                 input_to( (: get_subtype :), ob);
                 return;
         }
@@ -145,7 +145,7 @@ void get_subtype(string arg, object ob)
         ob->set_temp("pet/pet_type",  order);
 
         write("\n");
-        write("ÇëÉè¶¨×øÆïµÄĞÔ±ğ(ĞÛĞÔ£º1  ´ÆĞÔ:£°)£º");
+        write("è¯·è®¾å®šåéª‘çš„æ€§åˆ«(é›„æ€§ï¼š1  é›Œæ€§:ï¼)ï¼š");
         input_to( (: get_gender :), ob ); 
 }
 
@@ -156,14 +156,14 @@ void get_gender(string arg, object ob)
 
           if (gender != 0 && gender != 1)  {
                 write("\n");
-                write("ÇëÉè¶¨×øÆïµÄĞÔ±ğ(ĞÛĞÔ£º1  ´ÆĞÔ:£°)£º");
+                write("è¯·è®¾å®šåéª‘çš„æ€§åˆ«(é›„æ€§ï¼š1  é›Œæ€§:ï¼)ï¼š");
                 input_to( (: get_gender :), ob );
                 return;
             }
-        ob->set_temp("pet/pet_gender",gender?"ÄĞĞÔ":"Å®ĞÔ");
+        ob->set_temp("pet/pet_gender",gender?"ç”·æ€§":"å¥³æ€§");
 
         write("\n");
-        write("ÇëÉè¶¨Ó¢ÎÄ id £º");
+        write("è¯·è®¾å®šè‹±æ–‡ id ï¼š");
         input_to( (: get_id :), ob );
 }
 int check_legal_id(string id)
@@ -173,30 +173,30 @@ int check_legal_id(string id)
         object ppl;     
         i = strlen(id);
     if( (strlen(id) < 3) || (strlen(id) > 20 ) ) {
-                write("¶Ô²»Æğ£¬Ó¢ÎÄ id ±ØĞëÊÇ 3 µ½ 20 ¸öÓ¢ÎÄ×ÖÄ¸¡£\n");
+                write("å¯¹ä¸èµ·ï¼Œè‹±æ–‡ id å¿…é¡»æ˜¯ 3 åˆ° 20 ä¸ªè‹±æ–‡å­—æ¯ã€‚\n");
                 return 0;
     }
     while(i--)
         if( id[i] != ' ' && (id[i]<'a' || id[i]>'z') )  {
-                write("¶Ô²»Æğ£¬Ó¢ÎÄ id Ö»ÄÜÓÃÓ¢ÎÄ×ÖÄ¸¡£\n");
+                write("å¯¹ä¸èµ·ï¼Œè‹±æ–‡ id åªèƒ½ç”¨è‹±æ–‡å­—æ¯ã€‚\n");
                 return 0;
         }
 
         ppl = LOGIN_D->find_body(id);
         if(ppl || id=="guest" || id=="new") {
-            write("Õâ¸öÃû×ÖÓë±ğµÄÍæ¼ÒIDÏàÍ¬ÁË£®£®£®");
+            write("è¿™ä¸ªåå­—ä¸åˆ«çš„ç©å®¶IDç›¸åŒäº†ï¼ï¼ï¼");
             return 0;
         }
 
         if( file_size(sprintf("/data/user/%c/%s",id[0],id)
                     + __SAVE_EXTENSION__) >= 0 ) {
-            write("Õâ¸öÃû×ÖÒÑ¾­±»±ğµÄÍæ¼ÒÊ¹ÓÃÁË£®£®£®");
+            write("è¿™ä¸ªåå­—å·²ç»è¢«åˆ«çš„ç©å®¶ä½¿ç”¨äº†ï¼ï¼ï¼");
             return 0;
         } 
     legalid = explode(read_file(BANNED_ID), "\n");
     for(i=0; i<sizeof(legalid); i++)   {
         if( id == legalid[i] )   {
-                write("¶Ô²»Æğ£¬ÕâÖÖ id »áÔì³ÉÆäËûÈËµÄÀ§ÈÅ¡£\n");
+                write("å¯¹ä¸èµ·ï¼Œè¿™ç§ id ä¼šé€ æˆå…¶ä»–äººçš„å›°æ‰°ã€‚\n");
                 return 0;
         }
     }
@@ -211,17 +211,17 @@ int check_legal_name(string name, int max_len)
         
         i = strlen(name);
     if( (strlen(name) < 2) || (strlen(name) > max_len ) ) {
-        write( sprintf("¶Ô²»Æğ£¬×øÆïÖĞÎÄ×Ö±ØĞëÊÇ 1 µ½ %d ¸öÖĞÎÄ×Ö¡£\n",
+        write( sprintf("å¯¹ä¸èµ·ï¼Œåéª‘ä¸­æ–‡å­—å¿…é¡»æ˜¯ 1 åˆ° %d ä¸ªä¸­æ–‡å­—ã€‚\n",
          max_len/2) );
                 return 0;
     }
     while(i--)   {
         if( name[i]<=' ' )   {
-                write("¶Ô²»Æğ£¬×øÆïÖĞÎÄ×Ö²»ÄÜÓÃ¿ØÖÆ×ÖÔª¡£\n");
+                write("å¯¹ä¸èµ·ï¼Œåéª‘ä¸­æ–‡å­—ä¸èƒ½ç”¨æ§åˆ¶å­—å…ƒã€‚\n");
                 return 0;
         }
         if( i%2==0 && !is_chinese(name[i..<0]) )  {
-                write("¶Ô²»Æğ£¬ÇëÄúÓÃ¡¸ÖĞÎÄ¡¹¸ø×øÆïÈ¡Ãû×Ö¡£\n");
+                write("å¯¹ä¸èµ·ï¼Œè¯·æ‚¨ç”¨ã€Œä¸­æ–‡ã€ç»™åéª‘å–åå­—ã€‚\n");
                 return 0;
         }
     }
@@ -234,7 +234,7 @@ void get_id(string arg, object ob)
 {
         arg = lower_case(arg);
         if( !check_legal_id(arg) )   {
-                write("ÇëÉè¶¨Ó¢ÎÄ id £º");
+                write("è¯·è®¾å®šè‹±æ–‡ id ï¼š");
                 input_to( (: get_id :), ob ); 
                 return;
         }
@@ -244,9 +244,9 @@ void get_id(string arg, object ob)
         pet_id_surfix[ob->query_temp("pet/pet_type")-1]);
         
         write("\n");
-        write("ÏÖÔÚÄã¿ÉÒÔÉè¶¨ÖĞÎÄÃû£¬Çë×¢Òâ£¬ÄãÉè¶¨µÄÖĞÎÄÃû»á¼ÓÉÏ»ù±¾Ãû¡£\n");
-        write("±ÈÈçÄãÑ¡ÔñµÄÊÇÍÃ£¬ÖĞÎÄÃûÎªĞ¡°×, Ãû×Ö¾Í»áÎªĞ¡°×ÍÃ\n");
-        write("ÇëÉè¶¨ÖĞÎÄÃû£º(¿É¼ÓÑÕÉ«)");
+        write("ç°åœ¨ä½ å¯ä»¥è®¾å®šä¸­æ–‡åï¼Œè¯·æ³¨æ„ï¼Œä½ è®¾å®šçš„ä¸­æ–‡åä¼šåŠ ä¸ŠåŸºæœ¬åã€‚\n");
+        write("æ¯”å¦‚ä½ é€‰æ‹©çš„æ˜¯å…”ï¼Œä¸­æ–‡åä¸ºå°ç™½, åå­—å°±ä¼šä¸ºå°ç™½å…”\n");
+        write("è¯·è®¾å®šä¸­æ–‡åï¼š(å¯åŠ é¢œè‰²)");
         input_to( (: get_name :), ob);
 }
 
@@ -274,9 +274,9 @@ void get_name(string arg, object ob)
         arg = replace_string(arg, "$NOR$", "");
 
         if( !check_legal_name(arg, 12) )  {
-        write("ÏÖÔÚÄã¿ÉÒÔÉè¶¨ÖĞÎÄÃû£¬Çë×¢Òâ£¬ÄãÉè¶¨µÄÖĞÎÄÃû»á¼ÓÉÏ»ù±¾Ãû¡£\n");
-        write("±ÈÈçÄãÑ¡ÔñµÄÊÇÍÃ£¬ÖĞÎÄÃûÎªĞ¡°×, Ãû×Ö¾Í»áÎªĞ¡°×ÍÃ\n");
-            write("ÇëÉè¶¨ÖĞÎÄÃû£º(¿É¼ÓÑÕÉ«)");
+        write("ç°åœ¨ä½ å¯ä»¥è®¾å®šä¸­æ–‡åï¼Œè¯·æ³¨æ„ï¼Œä½ è®¾å®šçš„ä¸­æ–‡åä¼šåŠ ä¸ŠåŸºæœ¬åã€‚\n");
+        write("æ¯”å¦‚ä½ é€‰æ‹©çš„æ˜¯å…”ï¼Œä¸­æ–‡åä¸ºå°ç™½, åå­—å°±ä¼šä¸ºå°ç™½å…”\n");
+            write("è¯·è®¾å®šä¸­æ–‡åï¼š(å¯åŠ é¢œè‰²)");
                 input_to( (: get_name :), ob);
                 return;
         }
@@ -303,14 +303,14 @@ void get_name(string arg, object ob)
         ob->set_temp("pet/pet_name", arg );
         
         write("\n");
-        write("ÇëÃèÊö×øÆï£º");
+        write("è¯·æè¿°åéª‘ï¼š");
         input_to( (: get_desc :), ob);
 }
 
 void get_desc(string arg, object ob)
 {
         if( !check_legal_name(arg, 60) )  {
-                write("ÇëÃèÊö×øÆï£º");
+                write("è¯·æè¿°åéª‘ï¼š");
                 input_to( (: get_desc :), ob);
                 return;
         }
@@ -318,7 +318,7 @@ void get_desc(string arg, object ob)
         ob->set_temp("pet/pet_desc",  arg);
         
         write("\n");
-        write("×øÆïÓÃÁ¿´Ê£º(Return for default)");
+        write("åéª‘ç”¨é‡è¯ï¼š(Return for default)");
         input_to( (: get_unit :), ob);
 }
 
@@ -329,7 +329,7 @@ void get_unit(string arg, object ob)
     if( arg == "" )
        pet_unit = "";
         else if( !check_legal_name(arg, 2) )  {
-           write("×øÆïÓÃÁ¿´Ê£º(Return for defult)");
+           write("åéª‘ç”¨é‡è¯ï¼š(Return for defult)");
            input_to( (: get_unit :), ob);
            return;
     }
@@ -365,9 +365,9 @@ void build_pet(object ob)
         
         newob->set("weight", 1000);
         
-        newob->set("long", pet_desc+"\n"+"ËüÊÇ"+ob->query("name")+
+        newob->set("long", pet_desc+"\n"+"å®ƒæ˜¯"+ob->query("name")+
 
-        "µÄ×øÆï¡£\n");
+        "çš„åéª‘ã€‚\n");
 
         if( pet_unit != "" )
            newob->set("unit", pet_unit);
@@ -393,8 +393,8 @@ void build_pet(object ob)
         ob->set("pet/pet_unit", pet_unit);
 
         newob->setup();
-        msg="$N×ªÉíµ½ÎİºóÂí³¡Ç£ÁËÒ»Í·"+pet_name+"³öÀ´¡£\n"+
-            "¹§Ï²$nÑøÁË"+pet_name+"£¬ÒÔºó$n¿ÉÒªºÃºÃ´ıËü¡£\n";
+        msg="$Nè½¬èº«åˆ°å±‹åé©¬åœºç‰µäº†ä¸€å¤´"+pet_name+"å‡ºæ¥ã€‚\n"+
+            "æ­å–œ$nå…»äº†"+pet_name+"ï¼Œä»¥å$nå¯è¦å¥½å¥½å¾…å®ƒã€‚\n";
         message_vision(msg,this_object(),ob);
         if( !newob->move(ob) )
            newob->move(environment(ob));
@@ -410,16 +410,16 @@ int  do_dispose(string arg)
    string pet_id;
     
    if (!ob->query("pet/pet_id"))
-      return notify_fail("Äã²¢Ã»ÓĞ×øÆï£¬À´´ÕÊ²Ã´ÈÈÄÖ£¿\n");
+      return notify_fail("ä½ å¹¶æ²¡æœ‰åéª‘ï¼Œæ¥å‡‘ä»€ä¹ˆçƒ­é—¹ï¼Ÿ\n");
    pet_id=ob->query("pet/pet_id");
    if( !objectp(pet_ob=present(pet_id, ob)) && 
        !objectp(pet_ob=present(pet_id, environment(ob))))
-      return notify_fail("ÄãµÄ×øÆïÃ»ºÍÄãÒ»ÆğÀ´Âğ?\n");
+      return notify_fail("ä½ çš„åéª‘æ²¡å’Œä½ ä¸€èµ·æ¥å—?\n");
       
    if(pet_ob->query("owner") != ob->query("id")) 
-      return notify_fail("Õâ......Õâ¸ö×øÆïºÃÏó²»ÊÇÄãµÄÒ®£¡\n");
+      return notify_fail("è¿™......è¿™ä¸ªåéª‘å¥½è±¡ä¸æ˜¯ä½ çš„è€¶ï¼\n");
       
-   write("ÄãÈ·¶¨ÒªÔ×É±ÄãµÄ"+pet_ob->query("name")+"(y/n)");
+   write("ä½ ç¡®å®šè¦å®°æ€ä½ çš„"+pet_ob->query("name")+"(y/n)");
    if (ob->query_temp("pet")==1)
    {
      ob->set_temp("apply/dodge",0);
@@ -437,7 +437,7 @@ void confirm_dispose(string arg, object ob, object pet_ob)
 
    if( arg == "y" || arg == "Y" )  {
         ob->delete("pet");
-        msg="\n$N°§Ô¹µØ¿´ÁË$nÒ»ÑÛ£¬µ¹ÔÚÑª²´Ö®ÖĞ£¬Ò»Ë«ÎŞÉñµÄÑÛ¾¦¾ÓÈ»»¹Õö×Å¡£¡£¡£\n";
+        msg="\n$Nå“€æ€¨åœ°çœ‹äº†$nä¸€çœ¼ï¼Œå€’åœ¨è¡€æ³Šä¹‹ä¸­ï¼Œä¸€åŒæ— ç¥çš„çœ¼ç›å±…ç„¶è¿˜çç€ã€‚ã€‚ã€‚\n";
         message_vision(msg,pet_ob,ob);
         destruct( pet_ob );
 //add by yudian

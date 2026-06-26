@@ -3,11 +3,11 @@ inherit NPC;
 int give_gift();
 void create()
 {
-    set_name(HIC"ÀñÎï´óÊ¹"NOR, ({ "da shi"}));
+    set_name(HIC"ç¤¼ç‰©å¤§ä½¿"NOR, ({ "da shi"}));
        set("age", 18+random(10));
-       set("gender", "ÄÐÐÔ");
-  set("title", HIR"Î÷ÓÎ¼Ç2006×¨ÓÃ"NOR);
-       set("long","ÕâÎ»¾ÍÊÇÓÉ¾ÅÌì´óÈËÃ»ÊÂ¸É£¬ÉîÒ¹¸Ï×ÅÐ´³öÀ´µÄÀñÎïÊ¹Õß¡£\n");
+       set("gender", "ç”·æ€§");
+  set("title", HIR"è¥¿æ¸¸è®°2006ä¸“ç”¨"NOR);
+       set("long","è¿™ä½å°±æ˜¯ç”±ä¹å¤©å¤§äººæ²¡äº‹å¹²ï¼Œæ·±å¤œèµ¶ç€å†™å‡ºæ¥çš„ç¤¼ç‰©ä½¿è€…ã€‚\n");
         set("attitude", "peaceful");
   set("str", 50);
   set("kar", 50);
@@ -27,9 +27,9 @@ set("mana", 1000);
        set_skill("parry", 1000);
    set("inquiry",([
   "gift": (: give_gift :),
-  "ÀñÎï": (: give_gift :),
-   "ÐÂÄê": (: give_gift :),
-   "¹ýÄê": (: give_gift :),
+  "ç¤¼ç‰©": (: give_gift :),
+   "æ–°å¹´": (: give_gift :),
+   "è¿‡å¹´": (: give_gift :),
 ]));
      setup();
 }
@@ -38,19 +38,19 @@ int give_gift()
    object me;
    me=this_player();
         if(!me) return 0;
-         if (me->query("take/ÐÂÄê")=="2002")
+         if (me->query("take/æ–°å¹´")=="2002")
 {
-message_vision("\n\nÀñÎï´óÊ¹ÒÉ»óµÄ¿´×ÅÄãµÀ£ºÄã²»ÊÇÓÖÏëÀ´»ìÒ»·ÝÀñÎï°É£¿\n\n"NOR,me);
+message_vision("\n\nç¤¼ç‰©å¤§ä½¿ç–‘æƒ‘çš„çœ‹ç€ä½ é“ï¼šä½ ä¸æ˜¯åˆæƒ³æ¥æ··ä¸€ä»½ç¤¼ç‰©å§ï¼Ÿ\n\n"NOR,me);
 return 1;
 }
-           me->set("take/ÐÂÄê","2002");
+           me->set("take/æ–°å¹´","2002");
                if (me->query("combat_exp")<=100000)
 me->add("potential",10000);
  if ((me->query("combat_exp")>=100001)&&(me->query("combat_exp")<=200000))
 me->add("potential",30000);
                if (me->query("combat_exp")>200000)
 me->add("potential",50000);
- message_vision("\n\nÀñÎï´óÊ¹¹°ÊÖºØµÀ£º"+HIR"ÐÂ   "+HIY"Äê   "+BLU"¿ì   "+HIG"ÀÖ   "+HIC"\n\n"+HIW"                       Íò   "+HIB"ÊÂ   "+HIC"Èç   "+HIM"Òâ\n\n"NOR,me);
-         write ("ÔÚ2002ÄêÐÂÄêµ½À´Ö®¼Ê£¬ÄãµÃµ½Î÷ÓÎ¼Ç2006Î×Ê¦×éµÄÐÂÄê×£¸££¬ÄãµÄÇ±ÄÜÔö³¤ÁË¡£\n");
+ message_vision("\n\nç¤¼ç‰©å¤§ä½¿æ‹±æ‰‹è´ºé“ï¼š"+HIR"æ–°   "+HIY"å¹´   "+BLU"å¿«   "+HIG"ä¹   "+HIC"\n\n"+HIW"                       ä¸‡   "+HIB"äº‹   "+HIC"å¦‚   "+HIM"æ„\n\n"NOR,me);
+         write ("åœ¨2002å¹´æ–°å¹´åˆ°æ¥ä¹‹é™…ï¼Œä½ å¾—åˆ°è¥¿æ¸¸è®°2006å·«å¸ˆç»„çš„æ–°å¹´ç¥ç¦ï¼Œä½ çš„æ½œèƒ½å¢žé•¿äº†ã€‚\n");
 return 1;
 }

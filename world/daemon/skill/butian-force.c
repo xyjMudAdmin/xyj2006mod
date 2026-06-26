@@ -1,4 +1,4 @@
-//  butian-force²¹ÌìÐÄ·¨
+//  butian-forceè¡¥å¤©å¿ƒæ³•
 // /daemon/skill/butian-force.c
 // writted by mind 2001/2
 
@@ -8,20 +8,20 @@ int valid_enable(string usage) { return usage=="force"; }
 int valid_learn(object me) { return 1; }
 int practice_skill(object me)
 {
-        if( (string)me->query("family/family_name")!="Èý½çÉ¢ÏÉ")
-                return notify_fail("Äã·ÇÉ¢ÏÉ£¬ÔÙÁ·ÓÐº¦ÎÞÒæ¡£\n");
+        if( (string)me->query("family/family_name")!="ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ éžæ•£ä»™ï¼Œå†ç»ƒæœ‰å®³æ— ç›Šã€‚\n");
 
         if( !environment(me)->query("butian-force_practice") )
-                return notify_fail("²¹ÌìÐÄ·¨Ö»ÄÜÔÚÌØÊâµÄ·¨Ì¨ÉÏ²Å¿ÉÁ·¡£\n");
+                return notify_fail("è¡¥å¤©å¿ƒæ³•åªèƒ½åœ¨ç‰¹æ®Šçš„æ³•å°ä¸Šæ‰å¯ç»ƒã€‚\n");
 
         if( (int)me->query_skill("butian-force",1) >= 200 )
-                return notify_fail("ÄãµÄ²¹ÌìÐÄ·¨ºÜÄÑÌá¸ßÁË¡£\n");
+                return notify_fail("ä½ çš„è¡¥å¤©å¿ƒæ³•å¾ˆéš¾æé«˜äº†ã€‚\n");
         if( (int)me->query("kee") < 30 )
-                return notify_fail("ÄãµÄÆø²»¹»¡£\n");
+                return notify_fail("ä½ çš„æ°”ä¸å¤Ÿã€‚\n");
         if( (int)me->query("sen") < 30 )
-                return notify_fail("ÄãµÄÉñ²»¹»¡£\n");
+                return notify_fail("ä½ çš„ç¥žä¸å¤Ÿã€‚\n");
         if( (int)me->query("force") < 10 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿ");
         me->receive_damage("kee", 30);
         me->receive_damage("sen", 30);
         me->add("force", -10);

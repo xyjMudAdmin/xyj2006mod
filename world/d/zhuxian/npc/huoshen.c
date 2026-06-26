@@ -4,8 +4,8 @@ int fire();
 inherit NPC;
 void create()
 {
-  set_name("»ðÉñ", ({"huo shen", "huoshen", "shen"}));
-  set("gender", "ÄÐÐÔ");
+  set_name("ç«ç¥ž", ({"huo shen", "huoshen", "shen"}));
+  set("gender", "ç”·æ€§");
     set("attitude", "peaceful");
   set("combat_exp", 3000000);
   set("daoxing", 3000000);
@@ -50,7 +50,7 @@ void create()
 int fire()
 {
 remove_call_out("hurting");
-message_vision( HIR "\n\n$N¿ÚÖÐÄîÄîÓÐ´Ê£¬Ò»Õó»ð¹âÏ®À´£¡£¡\n\n" NOR,
+message_vision( HIR "\n\n$Nå£ä¸­å¿µå¿µæœ‰è¯ï¼Œä¸€é˜µç«å…‰è¢­æ¥ï¼ï¼\n\n" NOR,
 this_object());
 call_out("hurting",random(10)+2);
 
@@ -62,7 +62,7 @@ int hurting()
         int i;
         int dam;
         object *inv;
-        message_vision( HIR "\n\n»ð£¬»ð£¬»ð£¬Õû¸öÊÀ½ç¾ÍÖ»Ê£ÏÂ»ð£¡£¡£¡\n\n" NOR, this_object());
+        message_vision( HIR "\n\nç«ï¼Œç«ï¼Œç«ï¼Œæ•´ä¸ªä¸–ç•Œå°±åªå‰©ä¸‹ç«ï¼ï¼ï¼\n\n" NOR, this_object());
         inv = all_inventory(environment(this_object()));
         for(i=sizeof(inv)-1; i>=0; i--)
         if( living(inv[i]))
@@ -83,9 +83,9 @@ void die()
 
 	rope = new(rp);
     if( environment() ) {
-    message("vision", "»ðÖÕÓÚÏ¨ÃðÁË£¬ÊÀ½çÖØÐÂÇå¾»ÏÂÀ´£¬»ðÉñËÆºõµôÏÂÁËÒ»Ñù¶«Î÷¡£\n", environment());
+    message("vision", "ç«ç»ˆäºŽç†„ç­äº†ï¼Œä¸–ç•Œé‡æ–°æ¸…å‡€ä¸‹æ¥ï¼Œç«ç¥žä¼¼ä¹ŽæŽ‰ä¸‹äº†ä¸€æ ·ä¸œè¥¿ã€‚\n", environment());
     }
     rope->move(environment(this_object()));
     destruct(this_object());
 }
-ÿ
+ï¿½

@@ -8,20 +8,20 @@ int answer_me();
                     if( (string)ob->query("id")=="loyal bonnet" )
 {
 who->set("yudian/bonnet",0);
-                    command("say ºÃ½èºÃ»¹£¬ÔÙ½è²»ÄÑ¡£");
+                    command("say å¥½å€Ÿå¥½è¿˜ï¼Œå†å€Ÿä¸éš¾ã€‚");
     return 1;
 }
 }
 void create()
 {
-         set_name(HIY"Óêµã"NOR, ({"guan jia","guanjia"}));
+         set_name(HIY"é›¨ç‚¹"NOR, ({"guan jia","guanjia"}));
    set ("long", @LONG
-    ËıÊÇÔÚÕâÀï¸ºÔğ¸ø´ó¼Ò·¢ÀñÎï(gift)Å¶£¬
-    ËıÉíÉÏ»¹ÓĞÌìÊ¦·¨¹Ú(bonnet)ÄØ!
-    ²»ĞÅÄã¾ÍÈ¥ÎÊÎÊ(ask)Ëı¡£¼ÇµÃ£¬ÌìÊ¦·¨¹ÚÓÃÍêÁËÒª»¹Å¶£¡
+    å¥¹æ˜¯åœ¨è¿™é‡Œè´Ÿè´£ç»™å¤§å®¶å‘ç¤¼ç‰©(gift)å“¦ï¼Œ
+    å¥¹èº«ä¸Šè¿˜æœ‰å¤©å¸ˆæ³•å† (bonnet)å‘¢!
+    ä¸ä¿¡ä½ å°±å»é—®é—®(ask)å¥¹ã€‚è®°å¾—ï¼Œå¤©å¸ˆæ³•å† ç”¨å®Œäº†è¦è¿˜å“¦ï¼
 LONG);
-           set("gender", "Å®ĞÔ");
-              set("title",HIG"³¬¼¶¹Ü¼Ò"NOR);
+           set("gender", "å¥³æ€§");
+              set("title",HIG"è¶…çº§ç®¡å®¶"NOR);
                  set("age", 20);
         set("per", 40);
        set("attitude", "peaceful");
@@ -31,9 +31,9 @@ LONG);
 set("inquiry", ([
            "bonnet":(:give_bonnet:),
           "gift":(:give_dan:),
-            "ÀñÎï":(:give_dan:),
-            "ÌìÊ¦·¨¹Ú":(:give_bonnet:),
-            "·¨¹Ú":(:give_bonnet:),
+            "ç¤¼ç‰©":(:give_dan:),
+            "å¤©å¸ˆæ³•å† ":(:give_bonnet:),
+            "æ³•å† ":(:give_bonnet:),
            "name":(:answer_me:),
 ]));
         setup();
@@ -49,8 +49,8 @@ void init()
 }
 int answer_me()
 {
-command("say ÎÒÊÇ³¬¼¶¹Ü¼ÒÓêµã£¬ÔÚÕâÀï
-·¢·ÅÌìÊ¦·¨¹ÚºÍËÍÀñÎï¸ø´ó¼ÒµÄ¡£\n");
+command("say æˆ‘æ˜¯è¶…çº§ç®¡å®¶é›¨ç‚¹ï¼Œåœ¨è¿™é‡Œ
+å‘æ”¾å¤©å¸ˆæ³•å† å’Œé€ç¤¼ç‰©ç»™å¤§å®¶çš„ã€‚\n");
 return 1;
 }
 int give_dan()
@@ -60,19 +60,19 @@ object who=this_player();
 if (!userp(who))
 {
 command("heng");
-command("say Ê²Ã´Ğ¡Ã¨Ğ¡¹·Ò²À´ÒªÀñÎï£¿£¡");
+command("say ä»€ä¹ˆå°çŒ«å°ç‹—ä¹Ÿæ¥è¦ç¤¼ç‰©ï¼Ÿï¼");
 command("qi");
 return 1;
 }
          if (this_player()->query("yudian/gift")=="got")
 {
-          message_vision("$N¶Ô×Å$nºßÁËÒ»Éù¡£\n",this_object(),this_player());
-       command("say ÀñÎïÖ»ÓĞÒ»·İ£¡Áì¹ı¾Í²»¸øÁË£¡");
+          message_vision("$Nå¯¹ç€$nå“¼äº†ä¸€å£°ã€‚\n",this_object(),this_player());
+       command("say ç¤¼ç‰©åªæœ‰ä¸€ä»½ï¼é¢†è¿‡å°±ä¸ç»™äº†ï¼");
   return 1;
 }
 //    dan=new("/u/yudian/obj/new_dan");
 //    dan->move(who);
-//message_vision("$NÄî¶¯ÖäÓï£º¹ş¿âÄÇÂêËûËû!\n$N¸ø$nÒ»Á£ÉñÏÉ¾ìÂÂåĞÒ£µ¤¡£\n",this_object(),this_player());
+//message_vision("$Nå¿µåŠ¨å’’è¯­ï¼šå“ˆåº“é‚£ç›ä»–ä»–!\n$Nç»™$nä¸€ç²’ç¥ä»™çœ·ä¾£é€é¥ä¸¹ã€‚\n",this_object(),this_player());
 who->set("combat_exp",20000);
 who->set("daoxing",20000);
 who->set("force",400);
@@ -82,7 +82,7 @@ who->set("mana",400);
 who->set("maximum_force",400);
 who->set("maximum_mana",400);
 who->set("potential",20000);
-message_vision("$NÄî¶¯ÖäÓï£º¹ş¿âÄÇÂêËûËû!\n$NÊÖÒ»Ö¸£¬$nÖ»¾õµÃÖÜÉíÆøÑª·­ÌÚ£¬ËÆºõÎäÑ§¡¢µÀĞĞ¶¼ÓĞËù½ø¾³¡£\n",this_object(),this_player());
+message_vision("$Nå¿µåŠ¨å’’è¯­ï¼šå“ˆåº“é‚£ç›ä»–ä»–!\n$Næ‰‹ä¸€æŒ‡ï¼Œ$nåªè§‰å¾—å‘¨èº«æ°”è¡€ç¿»è…¾ï¼Œä¼¼ä¹æ­¦å­¦ã€é“è¡Œéƒ½æœ‰æ‰€è¿›å¢ƒã€‚\n",this_object(),this_player());
      who->set("yudian/gift","got");
 return 1;
 }
@@ -93,27 +93,27 @@ return 1;
 if (!userp(who))
 { 
 command("heng");
-command("say Ê²Ã´Ğ¡Ã¨Ğ¡¹·Ò²À´Òª¶«Î÷£¿£¡");
+command("say ä»€ä¹ˆå°çŒ«å°ç‹—ä¹Ÿæ¥è¦ä¸œè¥¿ï¼Ÿï¼");
 command("qi");
 return 1;
 }
           if (this_player()->query("yudian/bonnet")=="got")
  {
-           message_vision("$N¶Ô×Å$nºßÁËÒ»Éù¡£\n",this_object(),this_player());
-          command("say ÉÏ´Î¸øÄãµÄ»¹Ã»»¹ÄØ£¡²»¸øÁË£¡");
+           message_vision("$Nå¯¹ç€$nå“¼äº†ä¸€å£°ã€‚\n",this_object(),this_player());
+          command("say ä¸Šæ¬¡ç»™ä½ çš„è¿˜æ²¡è¿˜å‘¢ï¼ä¸ç»™äº†ï¼");
    return 1;
   }
       bonnet=new("/d/lingtai/obj/faguan");
   bonnet->move(who);
-message_vision("$NÄî¶¯ÖäÓï£º¹ş¿âÄÇÂêËûËû!Ö»¼ûÂşÌìÑ©·É£¬$N±ä³öÒ»¸öÌìÊ¦·¨¹Ú¡£\n$N¸ø$nÒ»¶¥ÌìÊ¦·¨¹Ú¡£\n",this_object(),this_player());
+message_vision("$Nå¿µåŠ¨å’’è¯­ï¼šå“ˆåº“é‚£ç›ä»–ä»–!åªè§æ¼«å¤©é›ªé£ï¼Œ$Nå˜å‡ºä¸€ä¸ªå¤©å¸ˆæ³•å† ã€‚\n$Nç»™$nä¸€é¡¶å¤©å¸ˆæ³•å† ã€‚\n",this_object(),this_player());
       who->set("yudian/bonnet","got");
-           command("say ÓÃÍêÁË¼ÇµÃ»¹ÎÒÅ¶£¬·ñÔòÏÂ´Î²»¸øÁË£¡");
+           command("say ç”¨å®Œäº†è®°å¾—è¿˜æˆ‘å“¦ï¼Œå¦åˆ™ä¸‹æ¬¡ä¸ç»™äº†ï¼");
  return 1;
   }
 void greeting(object ob)
 {
          if( !ob || !visible(ob) || environment(ob) != environment() || ob->query("yudian/gift")=="got") return;
-say(name()+"ÉñÃØµØËµ£º¡°ÏëÒªÀñÎïÂğ£¿ÕÒÎÒ°¡£¡²»¹ı£¬ÄãÖ»ÓĞÒ»´Î»ú»áÅ¶£¡¹ş¹ş£¡¡±\n"NOR);
+say(name()+"ç¥ç§˜åœ°è¯´ï¼šâ€œæƒ³è¦ç¤¼ç‰©å—ï¼Ÿæ‰¾æˆ‘å•Šï¼ä¸è¿‡ï¼Œä½ åªæœ‰ä¸€æ¬¡æœºä¼šå“¦ï¼å“ˆå“ˆï¼â€\n"NOR);
 
 /*
 if (random(10))
@@ -121,25 +121,25 @@ if (random(10))
   switch(random(19))
   {
    case 0:
-	message("system", HIM"¿ÕÆøÖĞÁ÷ÌÊ×ÅÅ¨Å¨µÄ½ÚÈÕÆø·Õ,´º½Ú¾ÍÒªµ½ÁË!\n"NOR,users());
+	message("system", HIM"ç©ºæ°”ä¸­æµæ·Œç€æµ“æµ“çš„èŠ‚æ—¥æ°”æ°›,æ˜¥èŠ‚å°±è¦åˆ°äº†!\n"NOR,users());
 	break;
    case 1:
-	message("system", HIR"ºäµØÒ»¸ö´óµØºìÔÚ¿ÕÖĞÑ¤ÀÃµØÕÀ¿ª...\n"NOR,users());
+	message("system", HIR"è½°åœ°ä¸€ä¸ªå¤§åœ°çº¢åœ¨ç©ºä¸­ç»šçƒ‚åœ°ç»½å¼€...\n"NOR,users());
 	break;
    case 2:
-	message("system", HIG"ÏÉÂÂÇéÔµÈ«ÌåÎ×Ê¦×£ÄúĞÂ´ºÓä¿ì!\n"NOR,users());
+	message("system", HIG"ä»™ä¾£æƒ…ç¼˜å…¨ä½“å·«å¸ˆç¥æ‚¨æ–°æ˜¥æ„‰å¿«!\n"NOR,users());
 	break;
    case 3:
-	message("system", HIM"ÏÉÂÂÇéÔµÈ«ÌåÎ×Ê¦×£ÄúĞÂµÄÒ»ÄêÍòÊÂÈçÒâ!!\n"NOR,users());
+	message("system", HIM"ä»™ä¾£æƒ…ç¼˜å…¨ä½“å·«å¸ˆç¥æ‚¨æ–°çš„ä¸€å¹´ä¸‡äº‹å¦‚æ„!!\n"NOR,users());
 	break;
    case 4:
-	message("system", HIY"ÏÉÂÂÇéÔµÈ«ÌåÎ×Ê¦×£ÄúĞÂµÄÒ»Äê¹¤×÷Ë³Àû!\n"NOR,users());
+	message("system", HIY"ä»™ä¾£æƒ…ç¼˜å…¨ä½“å·«å¸ˆç¥æ‚¨æ–°çš„ä¸€å¹´å·¥ä½œé¡ºåˆ©!\n"NOR,users());
 	break;
    case 5:
-	message("system", HIY"ÏÉÂÂÇéÔµÈ«ÌåÎ×Ê¦×£ÄúĞÂÄãµÄÒ»ÄêÑ§Ï°½ø²½!\n"NOR,users());
+	message("system", HIY"ä»™ä¾£æƒ…ç¼˜å…¨ä½“å·«å¸ˆç¥æ‚¨æ–°ä½ çš„ä¸€å¹´å­¦ä¹ è¿›æ­¥!\n"NOR,users());
 	break;
    case 6:
-	message("system", HIG"ÏÉÂÂÇéÔµÈ«ÌåÎ×Ê¦×£ÄúĞÂÄãµÄÒ»ÄêÉíÌå½¡¿µ!\n"NOR,users());
+	message("system", HIG"ä»™ä¾£æƒ…ç¼˜å…¨ä½“å·«å¸ˆç¥æ‚¨æ–°ä½ çš„ä¸€å¹´èº«ä½“å¥åº·!\n"NOR,users());
 	break;
    default:
 	break;

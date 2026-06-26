@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑýÉñÖ®Õù £±¡££°
+//  å¦–ç¥žä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.6
 //  /d/qujing/yunzhan/shanlu3.c
 
@@ -8,12 +8,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "É½ÁÖ");
+  set ("short", "å±±æž—");
   set ("long", @LONG
 
-×ßÔÚÁÖÖÐ£¬Ê±³£ÄÜÌýµ½´ÔÁÖÖ®ÉÏÒ°º×·¢³öµÄ¼âà¦Ö®Éù£¬³É¾«µÄºüÀê
-ºÍÒ°ÀÇ´ÓÄãÃæÇ°´©À´´©È¥£¬ÕæÊÇÈÃÈËÐÄ¾ªÈâÌø£¬ÄãµÄ½ÅÏÂÓÐÒ»´Ô¹à
-Ä¾(bush)ÔÚ·çµÄ´µ¶¯ÏÂÆð¸¡²»¶¨¡£
+èµ°åœ¨æž—ä¸­ï¼Œæ—¶å¸¸èƒ½å¬åˆ°ä¸›æž—ä¹‹ä¸Šé‡Žé¹¤å‘å‡ºçš„å°–å”³ä¹‹å£°ï¼Œæˆç²¾çš„ç‹ç‹¸
+å’Œé‡Žç‹¼ä»Žä½ é¢å‰ç©¿æ¥ç©¿åŽ»ï¼ŒçœŸæ˜¯è®©äººå¿ƒæƒŠè‚‰è·³ï¼Œä½ çš„è„šä¸‹æœ‰ä¸€ä¸›çŒ
+æœ¨(bush)åœ¨é£Žçš„å¹åŠ¨ä¸‹èµ·æµ®ä¸å®šã€‚
 LONG);
 
   set("exits", ([
@@ -35,16 +35,16 @@ int do_kan(string arg)
         object wield;
 
         if(!wield=ob->query_temp("weapon"))
-                return notify_fail("ÄãÊÖÖÐÃ»ÓÐÀûÆ÷¡£\n");
+                return notify_fail("ä½ æ‰‹ä¸­æ²¡æœ‰åˆ©å™¨ã€‚\n");
 
         if( ! arg || arg != "bush" )
-                return notify_fail("ÄãÒª¿³Ê²Ã´£¿\n");
+                return notify_fail("ä½ è¦ç ä»€ä¹ˆï¼Ÿ\n");
 
         if(((string)wield->query("skill_type")!="sword"
              && ((string)wield->query("skill_type")!="blade")))
-                return notify_fail("ÄãÓ¦¸ÃÕÒ°Ñ½££¬»òÊÇµ¶Ê²Ã´µÄ¡£\n");
+                return notify_fail("ä½ åº”è¯¥æ‰¾æŠŠå‰‘ï¼Œæˆ–æ˜¯åˆ€ä»€ä¹ˆçš„ã€‚\n");
 
-        message_vision(HIR"$N¶Ô×Å¹àÄ¾´ÔÃÍ¿³ÁËÒ»Õó£¬Ëæ×Å¹àÄ¾µÄµ¹ÏÂ£¬¾ÓÈ»·¢ÏÖÁËÒ»¸ö¶´¿Ú¡£\n"NOR,ob);
+        message_vision(HIR"$Nå¯¹ç€çŒæœ¨ä¸›çŒ›ç äº†ä¸€é˜µï¼Œéšç€çŒæœ¨çš„å€’ä¸‹ï¼Œå±…ç„¶å‘çŽ°äº†ä¸€ä¸ªæ´žå£ã€‚\n"NOR,ob);
                 set("exits/down", __DIR__"in1");
                 remove_call_out("close");
                 call_out("close", 5, this_object());
@@ -52,6 +52,6 @@ int do_kan(string arg)
 }
 void close(object room)
 {
-        message("vision","·çÒ»´µ£¬ÓÖÓÐÒ»Ð©¹àÄ¾ÒÆÁË¹ýÀ´£¬¸ÕºÃ¶Â×¡ÁË¶´¿Ú¡£\n", room);
+        message("vision","é£Žä¸€å¹ï¼Œåˆæœ‰ä¸€äº›çŒæœ¨ç§»äº†è¿‡æ¥ï¼Œåˆšå¥½å µä½äº†æ´žå£ã€‚\n", room);
         room->delete("exits/down");
 }

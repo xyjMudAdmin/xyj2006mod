@@ -35,12 +35,12 @@ string *dirs = ({
 void create()
 {
         seteuid(getuid());
-        set_name("µÁ±¦·ÉÔô",({"zei"}));
+        set_name("ç›—å®é£è´¼",({"zei"}));
 //	mapping name;
 	
 //	name=NAME_D->random_name("yaoguai");
 //	set_name(name["name"], name["id"]);
-//    set("title", HIB"ÌìÍ¥Í¨¼©µÁ±¦Ôô"NOR);
+//    set("title", HIB"å¤©åº­é€šç¼‰ç›—å®è´¼"NOR);
         set("age",30);
  
         set("str",30);
@@ -108,11 +108,11 @@ void copy_status(object me)
 	
 	name=NAME_D->random_name("yaoguai");
 	set_name(name["name"], name["id"]);
-    set("title", HIB"ÌìÍ¥Í¨¼©µÁ±¦Ôô"NOR);
+    set("title", HIB"å¤©åº­é€šç¼‰ç›—å®è´¼"NOR);
 
-//        set_name("·ÉÔô",({"fei zei","zei"}));
-//        set("title",query("target")+"µÁ±¦·ÉÔô");
-        set("enable_type","·ÉÔô");
+//        set_name("é£è´¼",({"fei zei","zei"}));
+//        set("title",query("target")+"ç›—å®é£è´¼");
+        set("enable_type","é£è´¼");
         set("str",30);
         set("int",30);
         set("con",30);
@@ -192,7 +192,7 @@ int random_place(object me, string dirs)
                    continue;
 
                if(me->move(newob)) {
-                   message_vision("$N×ßÁË¹ıÀ´¡£\n",me);
+                   message_vision("$Nèµ°äº†è¿‡æ¥ã€‚\n",me);
                    return 1;
                }
              }
@@ -229,16 +229,16 @@ void die()
                 return; 
         }
         CHANNEL_D->do_channel( this_object(), "rumor",
-        sprintf("µÁ±¦%sµÄ"NOR+HIW"%s"HIM"±»"HIY"%s"HIM"¾ÍµØÕı·¨ÁË¡£"NOR,query("target"),query("name"), ob->name() ));
+        sprintf("ç›—å®%sçš„"NOR+HIW"%s"HIM"è¢«"HIY"%s"HIM"å°±åœ°æ­£æ³•äº†ã€‚"NOR,query("target"),query("name"), ob->name() ));
         reward = query("nk_gain") * query("nk_factor");
         ob->add("kill/nkgain",reward);
         ob->add("daoxing",reward);
         ob->add("potential", reward*2/3);
-        tell_object(ob,"\nÄãÉ±ËÀµÁ±¦Ñı¹Ö,ÌìÍ¥ÌØ´ÍÄã"+COMBAT_D->chinese_daoxing(reward)+"µÀĞĞºÍ"
-                + reward/2 + "µãÇ±ÄÜ£¡\n" );
-        MONITOR_D->report_system_object_msg(ob,"µÃµ½ÁË"+COMBAT_D->chinese_daoxing(reward)+"µÀĞĞºÍ"
+        tell_object(ob,"\nä½ æ€æ­»ç›—å®å¦–æ€ª,å¤©åº­ç‰¹èµä½ "+COMBAT_D->chinese_daoxing(reward)+"é“è¡Œå’Œ"
+                + reward/2 + "ç‚¹æ½œèƒ½ï¼\n" );
+        MONITOR_D->report_system_object_msg(ob,"å¾—åˆ°äº†"+COMBAT_D->chinese_daoxing(reward)+"é“è¡Œå’Œ"
 
-                + reward/2 + "µãÇ±ÄÜ£¡");
+                + reward/2 + "ç‚¹æ½œèƒ½ï¼");
         ::die();
 }
 
@@ -285,9 +285,9 @@ void leave()
       if(this_object()) {
         if(environment())
 {
-command("say ºÙºÙ£¬¶ãÁËÕâÃ´¾ÃÁË£¬¿´À´ÊÇ·çÆ½ÀË¾²ÁË¡£¡£¡£");
+command("say å˜¿å˜¿ï¼Œèº²äº†è¿™ä¹ˆä¹…äº†ï¼Œçœ‹æ¥æ˜¯é£å¹³æµªé™äº†ã€‚ã€‚ã€‚");
           message("vision",HIB + name() + 
-                  "Éí×ÓÒ»»Î£¬±ä³ÉÒ»¹ÉÇàÑÌÉ¢È¥ÁË¡£\n" NOR,environment());
+                  "èº«å­ä¸€æ™ƒï¼Œå˜æˆä¸€è‚¡é’çƒŸæ•£å»äº†ã€‚\n" NOR,environment());
 }
         destruct(this_object());
       }

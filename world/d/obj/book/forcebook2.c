@@ -5,13 +5,13 @@ void init();
 
 void create()
 {
-  set_name("¡¼·üÄ§É½ÐÄ¾­¡½", ({"fumo book", "fumo", "book", "forcebook", "shu", "xinjing"}));
+  set_name("ã€–ä¼é­”å±±å¿ƒç»ã€—", ({"fumo book", "fumo", "book", "forcebook", "shu", "xinjing"}));
   set_weight(1000);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "±¾");
-    set("long", "Ò»¸öÓÍ²¼Æ¤µÄÐ¡²á×Ó£¬Ç°Ò»°ëÈ´²»ÖªÊ²Ã´Ô­Òò±»³¶µôÁË¡£\n");
+    set("unit", "æœ¬");
+    set("long", "ä¸€ä¸ªæ²¹å¸ƒçš®çš„å°å†Œå­ï¼Œå‰ä¸€åŠå´ä¸çŸ¥ä»€ä¹ˆåŽŸå› è¢«æ‰¯æŽ‰äº†ã€‚\n");
     set("material", "cloth");
     set("value", 500000);
   }
@@ -33,22 +33,22 @@ int do_read(string arg)
   object me=this_player(),book=this_object();
   int sen_cost, gain,forcelev,exp;
 
-  if( !book->id(arg) ) return notify_fail("ÄãÒª¶ÁÊ²Ã´£¿\n");
-  if( environment(book)!=me ) return notify_fail("ÊéÒªÄÃÆðÀ´¶Á¡£\n");
-  if(me->is_busy()) return notify_fail("ÄãÏÖÔÚÃ¦×ÅÄØ£¬»¹ÊÇµÈ¾²ÏÂÐÄÀ´ÔÙ¶ÁÊé°É£¡\n");
-  if(me->is_fighting()) return notify_fail("ÁÙÕóÄ¥Ç¹¿ÉÀ´²»¼°À²£¡\n");
+  if( !book->id(arg) ) return notify_fail("ä½ è¦è¯»ä»€ä¹ˆï¼Ÿ\n");
+  if( environment(book)!=me ) return notify_fail("ä¹¦è¦æ‹¿èµ·æ¥è¯»ã€‚\n");
+  if(me->is_busy()) return notify_fail("ä½ çŽ°åœ¨å¿™ç€å‘¢ï¼Œè¿˜æ˜¯ç­‰é™ä¸‹å¿ƒæ¥å†è¯»ä¹¦å§ï¼\n");
+  if(me->is_fighting()) return notify_fail("ä¸´é˜µç£¨æžªå¯æ¥ä¸åŠå•¦ï¼\n");
   if( (int)me->query_skill("force",1)<100 )
-    return notify_fail("ÄãÄÃÆðÊé×ÐÏ¸¶ÁÁË°ëÌì£¬µ«ÔõÃ´Ò²¶Á²»¶®¡£\n");
+    return notify_fail("ä½ æ‹¿èµ·ä¹¦ä»”ç»†è¯»äº†åŠå¤©ï¼Œä½†æ€Žä¹ˆä¹Ÿè¯»ä¸æ‡‚ã€‚\n");
   if( (int)me->query_skill("force",1)>140 )
-    return notify_fail("ÄãÔÚÕâ·½ÃæÒÑ¾­ºÜÓÐÔìÒè£¬Õâ±¾Êé²»»áÈÃÄã³¤½ø¶àÉÙ¡£\n");
+    return notify_fail("ä½ åœ¨è¿™æ–¹é¢å·²ç»å¾ˆæœ‰é€ è¯£ï¼Œè¿™æœ¬ä¹¦ä¸ä¼šè®©ä½ é•¿è¿›å¤šå°‘ã€‚\n");
   exp=(int)me->query("combat_exp");
   forcelev=(int)me->query_skill("force", 1);
   if(exp*10 < forcelev*forcelev*forcelev)
-    return notify_fail("ÄãµÄµÀÐÐ²»¹»£¬ÔÙÔõÃ´¶ÁÒ²Ã»ÓÃ¡£\n");
+    return notify_fail("ä½ çš„é“è¡Œä¸å¤Ÿï¼Œå†æ€Žä¹ˆè¯»ä¹Ÿæ²¡ç”¨ã€‚\n");
   sen_cost=20+(40-(int)me->query_int())+(35-(int)me->query_kar());
 if ( sen_cost < 10 )  sen_cost = 10 ;
   if( (int)me->query("sen")<sen_cost )
-    return notify_fail("ÄãÏÖÔÚÍ·ÔÎÄÔÕÍ£¬¸ÃÐÝÏ¢ÐÝÏ¢ÁË¡£\n");	
+    return notify_fail("ä½ çŽ°åœ¨å¤´æ™•è„‘èƒ€ï¼Œè¯¥ä¼‘æ¯ä¼‘æ¯äº†ã€‚\n");	
 	me->receive_damage("sen", sen_cost);
   
   gain = (int)me->query_skill("literate", 1);
@@ -57,8 +57,8 @@ if ( sen_cost < 10 )  sen_cost = 10 ;
   if (gain <= 0) gain = 1;
   me->improve_skill("force", gain);
 
-  message_vision("$NÕý×¨ÐÄµØÑÐ¶Á"+book->query("name")+"¡£\n", me);
-  tell_object(me, "ÄãÑÐ¶ÁÓÐ¹ØÄÚ¹¦ÐÄ·¨µÄ¼¼ÇÉ£¬ËÆºõÓÐµãÐÄµÃ¡£\n");
+  message_vision("$Næ­£ä¸“å¿ƒåœ°ç ”è¯»"+book->query("name")+"ã€‚\n", me);
+  tell_object(me, "ä½ ç ”è¯»æœ‰å…³å†…åŠŸå¿ƒæ³•çš„æŠ€å·§ï¼Œä¼¼ä¹Žæœ‰ç‚¹å¿ƒå¾—ã€‚\n");
 
   return 1;
 }

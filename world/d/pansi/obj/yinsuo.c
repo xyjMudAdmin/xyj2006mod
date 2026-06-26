@@ -7,17 +7,17 @@ inherit WHIP;
 #include <ansi.h>
 void create()
 {
-        set_name("ÒøË÷½ğÁå", ({"yinsuo jinling", "whip"}));
+        set_name("é“¶ç´¢é‡‘é“ƒ", ({"yinsuo jinling", "whip"}));
         set_weight(5000);
 if( clonep() )
                 set_default_object(__FILE__);
         else {
-set("long","Ò»ÌõÒø°×É«µÄ³¤Ë÷£¬Ï¸¿´ÉÏÃæ×ºÂúÁË½ğÁå£¬²øÔÚÊÖÉÏÍğÈ»¾ÍÊÇÒ»¸±ÊÖÁ´¡£\n");
-                set("unit", "¸±");
+set("long","ä¸€æ¡é“¶ç™½è‰²çš„é•¿ç´¢ï¼Œç»†çœ‹ä¸Šé¢ç¼€æ»¡äº†é‡‘é“ƒï¼Œç¼ åœ¨æ‰‹ä¸Šå®›ç„¶å°±æ˜¯ä¸€å‰¯æ‰‹é“¾ã€‚\n");
+                set("unit", "å‰¯");
 //	set("replace_file", "/d/obj/weapon/whip/pibian");
                 set("value", 12000);
-		set("wield_msg", "$N×óÊÖÇáÑï£¬¶£¶£µ±µ±Ò»ÕóÉùÏìÒ»ÌõÒøÉ«³ñ´øºöµØË¦ÁË³öÀ´\n");
-		set("unwield_msg", "$N°ÑÊÖÖĞ$n²ø»ØÊÖÍó£®\n");
+		set("wield_msg", "$Nå·¦æ‰‹è½»æ‰¬ï¼Œå®å®å½“å½“ä¸€é˜µå£°å“ä¸€æ¡é“¶è‰²ç»¸å¸¦å¿½åœ°ç”©äº†å‡ºæ¥\n");
+		set("unwield_msg", "$NæŠŠæ‰‹ä¸­$nç¼ å›æ‰‹è…•ï¼\n");
 		set("weapon_prop/courage", 20);
 		}
         init_whip(100);
@@ -27,13 +27,13 @@ mixed hit_ob(object me, object victim)
 {
     int damage_bonus = 0;
     
-    if( (string)me->query("family/family_name") == "ÅÌË¿¶´"
+    if( (string)me->query("family/family_name") == "ç›˜ä¸æ´"
                 && me->query_skill("yinsuo-jinling",1) > 1)
     damage_bonus = me->query_skill("yinsuo-jinling",1);
     damage_bonus = (damage_bonus+random(damage_bonus))/2;
 
     victim->receive_wound("kee",damage_bonus);
-    return HIC"ÒøË÷"+HIY"½ğÁå"+HIW"ÉÏÏ¼¹âÓ³Éä£¡\n" NOR;
+    return HIC"é“¶ç´¢"+HIY"é‡‘é“ƒ"+HIW"ä¸Šéœå…‰æ˜ å°„ï¼\n" NOR;
 
 }
 

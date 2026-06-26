@@ -6,11 +6,11 @@ int perform(object me, object target)
 {
 	string msg;
         string *style_mix= ({
-HIG "$N»ØÊ×Ò»Ğ¦£¬ÊÖÉÏÑ¸ËÙ·¢³öÒ»ÕĞ¡£\n" NOR,
-HIW "$NÂüÈ»³öÊÖ£¬Ê¹µÃ·ç×Ë´ÂÔ¼£¬Æ®ÒİÎŞ±È¡£\n" NOR,
-HIG "$NÍµÑÛÏàêï£¬ÒÀÁµ»Ø»¤¡£\n" NOR,
-HIW "$NÔÎÉúË«¼Õ£¬ëïÌóĞßÉ¬¡£\n" NOR,
-HIG "$NÊ¹³ö×îºóÒ»ÕĞ£¬ĞÄÒâÖĞÎÂÑÅ¿î¿î£¬·ç¹âì½ì»¡£\n" NOR,
+HIG "$Nå›é¦–ä¸€ç¬‘ï¼Œæ‰‹ä¸Šè¿…é€Ÿå‘å‡ºä¸€æ‹›ã€‚\n" NOR,
+HIW "$Næ›¼ç„¶å‡ºæ‰‹ï¼Œä½¿å¾—é£å§¿ç»°çº¦ï¼Œé£˜é€¸æ— æ¯”ã€‚\n" NOR,
+HIG "$Nå·çœ¼ç›¸è§‘ï¼Œä¾æ‹å›æŠ¤ã€‚\n" NOR,
+HIW "$Næ™•ç”ŸåŒé¢Šï¼Œè…¼è…†ç¾æ¶©ã€‚\n" NOR,
+HIG "$Nä½¿å‡ºæœ€åä¸€æ‹›ï¼Œå¿ƒæ„ä¸­æ¸©é›…æ¬¾æ¬¾ï¼Œé£å…‰æ—–æ—ã€‚\n" NOR,
 });
 
 	int extra_me, extra_you,i,gen;
@@ -20,23 +20,23 @@ HIG "$NÊ¹³ö×îºóÒ»ÕĞ£¬ĞÄÒâÖĞÎÂÑÅ¿î¿î£¬·ç¹âì½ì»¡£\n" NOR,
 	if( !target
 	||	!target->is_character()
 	||	!me->is_fighting(target) )
-		return notify_fail("£ÛĞÄĞÄÏàÓ³£İÖ»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+		return notify_fail("ï¼»å¿ƒå¿ƒç›¸æ˜ ï¼½åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
         if(!me->query("married"))
-          return notify_fail("ÄãÉĞÎ´½á»é£¬Ê¹²»³ö£ÛĞÄĞÄÏàÓ³£İ¡£\n");
+          return notify_fail("ä½ å°šæœªç»“å©šï¼Œä½¿ä¸å‡ºï¼»å¿ƒå¿ƒç›¸æ˜ ï¼½ã€‚\n");
         if(!objectp(you=present(me->query("couple/id"),environment(me))))
-          return notify_fail("ÄãµÄÅäÅ¼²»ÔÚ´Ë´¦£¡\n");
+          return notify_fail("ä½ çš„é…å¶ä¸åœ¨æ­¤å¤„ï¼\n");
 	if(me->is_busy()||you->is_busy())
-	  return notify_fail("ÄãÃÇÕıÃ¦×ÅÄØ£¡\n");
+	  return notify_fail("ä½ ä»¬æ­£å¿™ç€å‘¢ï¼\n");
 	extra_me=(int)me->query_temp("apply/damage")+(int)me->query_str()*(int)me->query_str()/30;
 	extra_you=(int)you->query_temp("apply/damage")+(int)you->query_str()*(int)you->query_str()/30;
         me->add_temp("apply/damage",(extra_you+extra_me)/2);
         you->add_temp("apply/damage",(extra_you+extra_me)/2);
-        if(me->query("gender")=="ÄĞĞÔ")gen=0;
+        if(me->query("gender")=="ç”·æ€§")gen=0;
         else gen=1;
         
         you->kill_ob(target);
-        message_vision(HIC"$NÊÖÖĞÕĞÊ½¶¸È»¼Ó½ô£¬ĞÎ³ÉÒ»Æ¬±ùÂÖºá¿Õ¡¢Çå¹âÆÌµØµÄ¹â¾°¡£\n"
-                       +"$n³¯$NÒ»Ğ¦£¬ÂíÉÏÔ¾ÈëÕ½ÍÅ¡£"NOR,me,you);
+        message_vision(HIC"$Næ‰‹ä¸­æ‹›å¼é™¡ç„¶åŠ ç´§ï¼Œå½¢æˆä¸€ç‰‡å†°è½®æ¨ªç©ºã€æ¸…å…‰é“ºåœ°çš„å…‰æ™¯ã€‚\n"
+                       +"$næœ$Nä¸€ç¬‘ï¼Œé©¬ä¸Šè·ƒå…¥æˆ˜å›¢ã€‚"NOR,me,you);
 	for(i=0;i<sizeof(style_mix);i++)
 	if(i%2==gen){
 	  message_vision(style_mix[i],me);
@@ -49,7 +49,7 @@ HIG "$NÊ¹³ö×îºóÒ»ÕĞ£¬ĞÄÒâÖĞÎÂÑÅ¿î¿î£¬·ç¹âì½ì»¡£\n" NOR,
 
         me->add_temp("apply/damage",-(extra_you+extra_me)/2);
         you->add_temp("apply/damage",-(extra_you+extra_me)/2);
-        message_vision(HIC"ÕâÒ»Â·Îä¹¦Ê¹À´£¬$NºÍ$nĞÄÖĞ¶¼ÔÌº¬×ÅÎŞÏŞµÄÈáÇéÃÛÒâ¡£"NOR,me,you);
+        message_vision(HIC"è¿™ä¸€è·¯æ­¦åŠŸä½¿æ¥ï¼Œ$Nå’Œ$nå¿ƒä¸­éƒ½è•´å«ç€æ— é™çš„æŸ”æƒ…èœœæ„ã€‚"NOR,me,you);
 	me->start_busy(2);
 	you->start_busy(2);
 	return 1;

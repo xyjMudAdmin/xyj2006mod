@@ -42,47 +42,47 @@ string *dirs1 = ({
 });
 
 string *names = ({
-	"ºüÀê",
-	"ºÚĞÜ",
-	"¹·ĞÜ",
-	"°×ĞÜ",
-	"Ğ«×Ó",
-	"òÚò¼",
-	"»¨±ª",
-	"°ßÂí",
-	"ºÚÊ¨",
-	"»ÆÊ¨",
-	"²òÀÇ",
-	"ÀÏ»¢",
-	"Ê¨×Ó",
-	"»ÆÊ¨",
-	"°×Ê¨",
-	"»¨±ª",
-	"É½±ª",
-	"²İ±ª",
-	"´óµñ",
-	"Âíºï",
-	"â¨ºï",
-	"Ô³ºï",
-	"»ÒÀÇ",
-	"Ò°Öí",
-	"ÂíÂ¹",
-	"°×Â¹",
-	"»ÒÂ¹",
-	"ºÚÂ¹",
-	"»¨ºüÀê",
-	"°×ºüÀê",
-	"»ÒºüÀê",
-	"ĞÉĞÉ",
-	"áôáô",
-	"Ë®Å£",
-	"êóÅ£",
-	"Ò°Å£",
-	"°×Êó",
-	"»ÒÊó",
-	"ºÚÂìÒÏ",
-	"ÂìÒÏ",
-	"°×ÒÏ",
+	"ç‹ç‹¸",
+	"é»‘ç†Š",
+	"ç‹—ç†Š",
+	"ç™½ç†Š",
+	"èå­",
+	"èœˆèš£",
+	"èŠ±è±¹",
+	"æ–‘é©¬",
+	"é»‘ç‹®",
+	"é»„ç‹®",
+	"è±ºç‹¼",
+	"è€è™",
+	"ç‹®å­",
+	"é»„ç‹®",
+	"ç™½ç‹®",
+	"èŠ±è±¹",
+	"å±±è±¹",
+	"è‰è±¹",
+	"å¤§é›•",
+	"é©¬çŒ´",
+	"çŒ•çŒ´",
+	"çŒ¿çŒ´",
+	"ç°ç‹¼",
+	"é‡çŒª",
+	"é©¬é¹¿",
+	"ç™½é¹¿",
+	"ç°é¹¿",
+	"é»‘é¹¿",
+	"èŠ±ç‹ç‹¸",
+	"ç™½ç‹ç‹¸",
+	"ç°ç‹ç‹¸",
+	"çŒ©çŒ©",
+	"ç‹’ç‹’",
+	"æ°´ç‰›",
+	"ç‰¦ç‰›",
+	"é‡ç‰›",
+	"ç™½é¼ ",
+	"ç°é¼ ",
+	"é»‘èš‚èš",
+	"èš‚èš",
+	"ç™½èš",
 });
 
 int random_place(object me, string* dirs);
@@ -92,7 +92,7 @@ void setname()
         int i;
 	string name;
         i=random(sizeof(names));
-	name=names[i]+(random(2)?"¾«":"¹Ö");
+	name=names[i]+(random(2)?"ç²¾":"æ€ª");
 	
 	set_name(name, ({ "yao guai", "guai" }) );
 		
@@ -102,7 +102,7 @@ void create()
 {        
 	setname();
 	set("age", 100+random(80));
-	set("gender", random(2)?"ÄĞĞÔ":"Å®ĞÔ");
+	set("gender", random(2)?"ç”·æ€§":"å¥³æ€§");
 	set("attitude", "heroism");
 	set("per", 40);
         set("str", 100);
@@ -153,7 +153,7 @@ int random_place(object me, string* dirs)
 		   continue;
 
                if(me->move(newob)) {
-		   message_vision("$N×ßÁË¹ıÀ´¡£\n",me);
+		   message_vision("$Nèµ°äº†è¿‡æ¥ã€‚\n",me);
 		   return 1;
 	       }
 	     }
@@ -176,13 +176,13 @@ string invocation(object me, int level)
 	set("kind",me->query("rulaitask/kind"));
 	set("level",level);
 	
-	if(!random_place(guai, dirs))  return "Ã»Ñı¹Ö¡£";
+	if(!random_place(guai, dirs))  return "æ²¡å¦–æ€ªã€‚";
 	
 	env=environment(guai);
 	where=guai->query("name");
 	  
 	if(env)
-	 where += "ÔÚ"+MISC_D->find_place(env);
+	 where += "åœ¨"+MISC_D->find_place(env);
 	return where;
 	
 	
@@ -198,7 +198,7 @@ void copy_status(object me, int level)
 	if(i>0) {
 		skill_value=values(me_skill);
 		max_value=skill_value[0];
-		while(i--) { // ÕÒ³öÍæ¼Òskill×î´óÖµ
+		while(i--) { // æ‰¾å‡ºç©å®¶skillæœ€å¤§å€¼
 		    if(skill_value[i]>max_value)
 			max_value=skill_value[i];
 		}
@@ -294,23 +294,23 @@ int accept_fight(object ob)
 {	
         object me=this_object();
 	if (ob != owner())
-	{message_vision(CYN"$NËµµÀ£º¿ì×ß¿ª£¬Òª²»ÎÒ³ÔÁËÄã¡£\n"NOR,me);
+	{message_vision(CYN"$Nè¯´é“ï¼šå¿«èµ°å¼€ï¼Œè¦ä¸æˆ‘åƒäº†ä½ ã€‚\n"NOR,me);
 	 return 0;
 	}
 	
-	else {if ( query("kind")!="½µ" )
+	else {if ( query("kind")!="é™" )
 	           {
-	           	command("say ÎÒ²»ÕÒÄã£¬Äãµ¹ËÍÉÏÃÅÀ´ÁË£¬ÎÒ¾Í³ÉÈ«ÁËÄã¡£");
+	           	command("say æˆ‘ä¸æ‰¾ä½ ï¼Œä½ å€’é€ä¸Šé—¨æ¥äº†ï¼Œæˆ‘å°±æˆå…¨äº†ä½ ã€‚");
 	                me->kill_ob(ob);
 	                return 1;
                    }
                 else {  
                 	if ( query("eff_kee") < query("max_kee") 
                 	     || query("eff_sen") < query("max_sen") )
-                	     {message_vision(CYN"$NËµµÀ£ºÎÒÊÜÉËÁË£¬ÕâÑù´ò²»¹«Æ½°É¡£\n"NOR,me);
+                	     {message_vision(CYN"$Nè¯´é“ï¼šæˆ‘å—ä¼¤äº†ï¼Œè¿™æ ·æ‰“ä¸å…¬å¹³å§ã€‚\n"NOR,me);
                 	      return 0;
                 	     }
-                	command("say ·Ï»°ÉÙËµ£¬¾¡¹Ü·ÅÂí¹ıÀ´£¬¿´Ë­ÅÂË­¡£");
+                	command("say åºŸè¯å°‘è¯´ï¼Œå°½ç®¡æ”¾é©¬è¿‡æ¥ï¼Œçœ‹è°æ€•è°ã€‚");
                 	remove_call_out("check_result");
 	                call_out("check_result", 1, me, ob);
                 	return 1;
@@ -331,11 +331,11 @@ void heart_beat()
         && query("eff_kee") >= query("max_kee") / 2 
         && !query_skill("tonsillit",1)
         && !query_skill("shushan-force",1)
-        && query("kind") != "½µ" 
+        && query("kind") != "é™" 
         && query("eff_kee") <  query("max_kee") )
      command("exert heal");
       
-   if (query("kee") < query("eff_kee")-10 && query("kind") != "½µ")
+   if (query("kee") < query("eff_kee")-10 && query("kind") != "é™")
          command("exert recover");
    if (query("sen") < query("eff_sen")-10) 
      command("exert refresh");
@@ -370,9 +370,9 @@ int check_result(object me, object ob)
 			|| (int)me->query("kee") < 1 
 			|| (int)me->query("sen") < 1 ) return 1;
 			
-		if (random(3) < 1)  command ("say ÎÒ»¹Ã»×¼±¸ºÃ£¬Äã¾Í¿ª´òÁË£¬²»ËãÊı¡£");
+		if (random(3) < 1)  command ("say æˆ‘è¿˜æ²¡å‡†å¤‡å¥½ï¼Œä½ å°±å¼€æ‰“äº†ï¼Œä¸ç®—æ•°ã€‚");
 		      else { if (ob->query_temp("rulaitask/fight_time"))
-		                   { command ("say ÎÒÏÖÔÚ·½ÖªÌìÍâÓĞÌì£¬ÈËÍâÓĞÈË£¬ÎÒ»¹Òª»ØÉ½¶à¶àĞŞÁ¶£¬¸æ´ÇÁË¡£");
+		                   { command ("say æˆ‘ç°åœ¨æ–¹çŸ¥å¤©å¤–æœ‰å¤©ï¼Œäººå¤–æœ‰äººï¼Œæˆ‘è¿˜è¦å›å±±å¤šå¤šä¿®ç‚¼ï¼Œå‘Šè¾äº†ã€‚");
 		   	             ob->set("rulaitask/accomplish",1);
 		   	             ob->set("rulaitask/end_time",time());
 		   	             ob->delete_temp("rulaitask/fight_time");
@@ -381,7 +381,7 @@ int check_result(object me, object ob)
 		   	             return 1;
 		   	            }
 		   	       
-		   	         else { command ("say ÎÒÒ»Ê±´óÒâ£¬Ò²Ã»¾¡È«Á¦£¬ÎÒ²»·ş£¬ÔÙ±ÈÒ»´Î¡£");
+		   	         else { command ("say æˆ‘ä¸€æ—¶å¤§æ„ï¼Œä¹Ÿæ²¡å°½å…¨åŠ›ï¼Œæˆ‘ä¸æœï¼Œå†æ¯”ä¸€æ¬¡ã€‚");
 		   	                ob->set_temp("rulaitask/fight_time",1);
 		   	                return 1;
 		   	              }
@@ -389,7 +389,7 @@ int check_result(object me, object ob)
                }
                     
             else  {
-                 	command("say ¹ş¹ş£¬ÄãÊäÁË£¬ÎÒÌìÏÂÎŞµĞ¡£");
+                 	command("say å“ˆå“ˆï¼Œä½ è¾“äº†ï¼Œæˆ‘å¤©ä¸‹æ— æ•Œã€‚");
                  	return 1;
                   }
 }
@@ -402,18 +402,18 @@ int do_persuade(string arg)
 	
 	if(!arg) return 0;
 	ob = present(arg, environment(me));
-	if (!ob)   return notify_fail("ÄãÒªÈ°Ë­£¿\n");
-	if (me->query("rulaitask/kind") != "È°"  || ob->query("kind") != "È°") return 0;
+	if (!ob)   return notify_fail("ä½ è¦åŠè°ï¼Ÿ\n");
+	if (me->query("rulaitask/kind") != "åŠ"  || ob->query("kind") != "åŠ") return 0;
 	
 	if (me->is_busy())
-	     return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+	     return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
 	
-	me->command("say ·ÅÏÂÍÀµ¶£¬Á¢µØ³É·ğ¡£");
+	me->command("say æ”¾ä¸‹å± åˆ€ï¼Œç«‹åœ°æˆä½›ã€‚");
 	
-	if ( !living(ob) )   return notify_fail("ºÜÏÔÈ»£¬"+ob->name()+"Ìı²»¼ûÄãËµµÄ»°¡£\n");
+	if ( !living(ob) )   return notify_fail("å¾ˆæ˜¾ç„¶ï¼Œ"+ob->name()+"å¬ä¸è§ä½ è¯´çš„è¯ã€‚\n");
 	
 	if ( me != ob->query("owner") || !ob->is_fighting(me) )
-	     { message_vision(CYN"$NËµµÀ£ºÄãÂŞàÂĞ©Ê²Ã´£¬¿ì¹ö¿ª¡£\n"NOR,ob);
+	     { message_vision(CYN"$Nè¯´é“ï¼šä½ ç½—å—¦äº›ä»€ä¹ˆï¼Œå¿«æ»šå¼€ã€‚\n"NOR,ob);
 	       return 1;
 	      }
 	 	 
@@ -422,7 +422,7 @@ int do_persuade(string arg)
 	 
 	 if ( guai_eff_kee*100/guai_max_kee < 15 )
 	      {
-	      	command("say ÄãËµµÄÓĞµÀÀí£¬ÎÒÕâ¾Í»ØÉ½È¥¡£");
+	      	command("say ä½ è¯´çš„æœ‰é“ç†ï¼Œæˆ‘è¿™å°±å›å±±å»ã€‚");
 	      	me->set("rulaitask/accomplish",1);
 	      	me->set("rulaitask/end_time",time());
 	      	me->delete("rulaitask/get");
@@ -432,21 +432,21 @@ int do_persuade(string arg)
 	       
 	   else if ( guai_eff_kee*100/guai_max_kee < 20 )
 	        {
-	        	command("say Äã¿´ÎÒÏÖÔÚ£¬²»±È×ö·ğ¿ìÀÖÂğ¡£");
+	        	command("say ä½ çœ‹æˆ‘ç°åœ¨ï¼Œä¸æ¯”åšä½›å¿«ä¹å—ã€‚");
 	        	me->start_busy(1+random(3));
                         return 1;
                  }
                  
             else {
             	     me->start_busy(3);
-            	     return notify_fail(ob->name()+"Õı×¨ĞÄÖÂÖ¾Õ½¶·£¬ÀÁµÃÀíÄã¡£\n");
+            	     return notify_fail(ob->name()+"æ­£ä¸“å¿ƒè‡´å¿—æˆ˜æ–—ï¼Œæ‡’å¾—ç†ä½ ã€‚\n");
             	  }
 }
 
 
 void die()
 {       object me = owner();
-	if (me->query("rulaitask/kind") == "É±"  && query("kind") == "É±")
+	if (me->query("rulaitask/kind") == "æ€"  && query("kind") == "æ€")
 	     {me->set("rulaitask/accomplish",1);
 	      me->set("rulaitask/end_time",time());
 	      me->delete("rulaitask/get");
@@ -463,8 +463,8 @@ int accept_object (object who, object ob)
   object guai;
   guai = this_object();
   
-  if ( ob->name() != "½ğ´´Ò©" || ob->query("id") != "jinchuang yao" )
-       { message_vision(CYN"$NËµµÀ£ºÕâÊÇÊ²Ã´ÍæÒâ¶ù£¬Ïë¶¾ËÀÎÒ°¡¡£\n"NOR,guai);
+  if ( ob->name() != "é‡‘åˆ›è¯" || ob->query("id") != "jinchuang yao" )
+       { message_vision(CYN"$Nè¯´é“ï¼šè¿™æ˜¯ä»€ä¹ˆç©æ„å„¿ï¼Œæƒ³æ¯’æ­»æˆ‘å•Šã€‚\n"NOR,guai);
          return 0;
         }
     else { guai->receive_curing("kee", 100);
@@ -472,7 +472,7 @@ int accept_object (object who, object ob)
            command("exert recover");
            call_out ("destruct_ob",1,ob);
            if ( query("eff_kee") == query("max_kee") )
-                message_vision(CYN"$NËµµÀ£ºÎÒºÃÁË£¬À´À´À´£¬ÔÛÃÇÔÙ´óÕ½Èı°Ù»ØºÏ¡£\n"NOR,guai);
+                message_vision(CYN"$Nè¯´é“ï¼šæˆ‘å¥½äº†ï¼Œæ¥æ¥æ¥ï¼Œå’±ä»¬å†å¤§æˆ˜ä¸‰ç™¾å›åˆã€‚\n"NOR,guai);
            return 1;
           }
 }

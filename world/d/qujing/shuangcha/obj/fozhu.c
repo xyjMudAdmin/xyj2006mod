@@ -4,13 +4,13 @@
 inherit NECK;
 void create()
 {
-      set_name(YEL"Ì´Ä¾·ğÖé"NOR,({"fo zhu","zhu"}));
-      set("long","Ò»´®ÉÏµÈÌ´Ä¾×ö³ÉµÄ·ğÖé¡£\n");
+      set_name(YEL"æª€æœ¨ä½›ç "NOR,({"fo zhu","zhu"}));
+      set("long","ä¸€ä¸²ä¸Šç­‰æª€æœ¨åšæˆçš„ä½›ç ã€‚\n");
       if( clonep() )
                 set_default_object(__FILE__);
         else {
       set("value",100);
-      set("unit","´®");
+      set("unit","ä¸²");
       set("weight",5000);
       set("armor_prop/armor",5);
       setup();

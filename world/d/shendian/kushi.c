@@ -3,10 +3,10 @@
 inherit ROOM;
 void create()
 {
-  set("short", HIC"¿İÊÒ"NOR);
+  set("short", HIC"æ¯å®¤"NOR);
   set ("long", @LONG
 
-ÕâÀïÊÇÌìÉñÌ¨ÉÏµÄÆäÖĞÒ»¸ö·¿¼ä¡£ÊÇÖÚÉñ×øìøµÄµØ·½¡£
+è¿™é‡Œæ˜¯å¤©ç¥å°ä¸Šçš„å…¶ä¸­ä¸€ä¸ªæˆ¿é—´ã€‚æ˜¯ä¼—ç¥åç¦…çš„åœ°æ–¹ã€‚
 
 LONG);
   set("exits", ([ /* sizeof() == 1 */
@@ -49,26 +49,26 @@ void init()
         sencost = 30+(myforce/5);
 
   if ((int)me->query("sen")<=sencost)
-      return notify_fail("ÄãÉñÖÇ²»Çå£¬ÔÙÕâÑùÏÂÈ¥»áÓĞÎ£ÏÕµÄ£¡\n");
+      return notify_fail("ä½ ç¥æ™ºä¸æ¸…ï¼Œå†è¿™æ ·ä¸‹å»ä¼šæœ‰å±é™©çš„ï¼\n");
   if(me->query("force")<=(sencost/2))
-    return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¬ÄÑÒÔÁì»á¸ßÉîµÄÄÚ¹¦¡£\n");
+    return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼Œéš¾ä»¥é¢†ä¼šé«˜æ·±çš„å†…åŠŸã€‚\n");
   me->receive_damage("sen", sencost);
   me->add("force", -(sencost/2));
-   tell_object (me, "ÄãµÄ¡¸»ù±¾ÄÚ¹¦¡¹ÂÔÓĞ½øÕ¹¡£\n");
+   tell_object (me, "ä½ çš„ã€ŒåŸºæœ¬å†…åŠŸã€ç•¥æœ‰è¿›å±•ã€‚\n");
   me->improve_skill("force",learned);
    return 1;
     }
     else
     {
-    message_vision(HIY"$NÔõÃ´½øÀ´µÄ£¬»ØÈ¥°É£¡\n"NOR,this_player());
-   message_vision(HIY"$N±»Ò»Ö»ÎŞĞĞµÄÊÖ×¥»ØÁËÄÏ³Ç¿ÍÕ»£¡\n"NOR,this_player());
+    message_vision(HIY"$Næ€ä¹ˆè¿›æ¥çš„ï¼Œå›å»å§ï¼\n"NOR,this_player());
+   message_vision(HIY"$Nè¢«ä¸€åªæ— è¡Œçš„æ‰‹æŠ“å›äº†å—åŸå®¢æ ˆï¼\n"NOR,this_player());
    this_player()->move("/d/city/kezhan");
     return 1;
     }
    }
    else
    {
-   message_vision(HIW"$NµÄĞŞÎªÒÑ¾­¹»¸ßÁË£¡\n"NOR,this_player());
+   message_vision(HIW"$Nçš„ä¿®ä¸ºå·²ç»å¤Ÿé«˜äº†ï¼\n"NOR,this_player());
        return 1;
    }
 }

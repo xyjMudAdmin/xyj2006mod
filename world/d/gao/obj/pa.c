@@ -10,12 +10,12 @@ inherit F_UNIQUE;
 
 void create()
 {
-  set_name("Ð¡¶¤îÙ", ({ "ding pa", "pa","rake" }) );
+  set_name("å°é’‰é’¯", ({ "ding pa", "pa","rake" }) );
   set_weight(9000);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "±ú");
+    set("unit", "æŸ„");
     set("value", 100);
     set("no_drop",1);
     set("no_give",1);
@@ -24,8 +24,8 @@ void create()
     set("no_sell",1);
     set("time", 3);
     set("material", "iron");
-    set("long", "Ò»±ú½ð¹â²Ó²ÓµÄÐ¡¶¤°Ò£¬¾ÝËµÄÜ´óÄÜÐ¡¡£\n");
-    set("wield_msg", "$NÂÕÆðÒ»±ú$n£¬½ÐÁËÉù¡°´ó¡±,¶¤°Ò¹ûÈ»±äµÄÊ®·Ö³ÆÊÖ¡£\n");
+    set("long", "ä¸€æŸ„é‡‘å…‰ç¿ç¿çš„å°é’‰è€™ï¼Œæ®è¯´èƒ½å¤§èƒ½å°ã€‚\n");
+    set("wield_msg", "$NæŠ¡èµ·ä¸€æŸ„$nï¼Œå«äº†å£°â€œå¤§â€,é’‰è€™æžœç„¶å˜çš„ååˆ†ç§°æ‰‹ã€‚\n");
   }
   setup();
 }
@@ -43,21 +43,21 @@ int ji_ob(object victim)
 	object zhu;
 
         if(me->is_busy())
-                return notify_fail("ÄãÕýÃ¦×ÅÄØ£¬ÎÞ·¨¼À³öÐ¡¶¤°Ò¡£\n");
+                return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œæ— æ³•ç¥­å‡ºå°é’‰è€™ã€‚\n");
         if( !victim)
-                return notify_fail("ÄãÏë¼ÀµÄÈË²»ÔÚÕâÀï¡£\n");
+                return notify_fail("ä½ æƒ³ç¥­çš„äººä¸åœ¨è¿™é‡Œã€‚\n");
         if( where->query("no_magic"))
-                return notify_fail("ÕâÀï²»ÄÜ¼ÀÐ¡¶¤°Ò¡£\n");
+                return notify_fail("è¿™é‡Œä¸èƒ½ç¥­å°é’‰è€™ã€‚\n");
         if( !me->is_fighting())
-                return notify_fail("Ö»ÓÐÕ½¶·ÖÐ²ÅÄÜ¼ÀÐ¡¶¤°Ò¡£\n");
+                return notify_fail("åªæœ‰æˆ˜æ–—ä¸­æ‰èƒ½ç¥­å°é’‰è€™ã€‚\n");
         if( (int)me->query("mana") < 1000 )
-                return notify_fail("ÄãµÄ·¨Á¦²»ÄÜ¿ØÖÆÐ¡¶¤°Ò¡£\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸èƒ½æŽ§åˆ¶å°é’‰è€™ã€‚\n");
         if( (int)me->query("sen") < 200 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬ºÜÄÑ¼ÝÔ¦Ð¡¶¤°Ò¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œå¾ˆéš¾é©¾é©­å°é’‰è€™ã€‚\n");
 
 
-        message_vision(HIC"\n$N´óº°Ò»Éù¡°Éã¡±£¬ÊÖÒ»»Ó£¬¼À³öÁË$n¡£¡£¡£\n"NOR, me, seal);
-message_vision(HIC"$n¡¸ºô¡¹µØÒ»ÏÂ·Éµ½°ë¿Õ£¬Ö»¼ûºì¹âÒ»ÉÁ£¬ÓÖÎÈÎÈµÄÂäµ½ÁË$NÊÖÖÐ¡£\n"NOR,me,seal);
+        message_vision(HIC"\n$Nå¤§å–Šä¸€å£°â€œæ‘„â€ï¼Œæ‰‹ä¸€æŒ¥ï¼Œç¥­å‡ºäº†$nã€‚ã€‚ã€‚\n"NOR, me, seal);
+message_vision(HIC"$nã€Œå‘¼ã€åœ°ä¸€ä¸‹é£žåˆ°åŠç©ºï¼Œåªè§çº¢å…‰ä¸€é—ªï¼Œåˆç¨³ç¨³çš„è½åˆ°äº†$Næ‰‹ä¸­ã€‚\n"NOR,me,seal);
 
 	seteuid(getuid());
         zhu = new("/d/gao/npc/bajie");
@@ -85,7 +85,7 @@ int ji (string target)
   object victim;
 
   if (!target)
-    return notify_fail("ÄãÏë¶ÔË­¼À"+name+"£¿\n");
+    return notify_fail("ä½ æƒ³å¯¹è°ç¥­"+name+"ï¼Ÿ\n");
 
   victim=present(target,environment(me));
   return seal->ji_ob(victim);

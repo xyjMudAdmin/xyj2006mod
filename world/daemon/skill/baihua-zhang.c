@@ -1,4 +1,4 @@
-//¡¾°Ù»¨ÕÆ¡¿baihua-zhang.c
+//ã€ç™¾èŠ±æŽŒã€‘baihua-zhang.c
 // cglaem...12/08/96.
 //menpai skill
 //lestat modi for dtxy
@@ -6,45 +6,45 @@
 inherit SKILL;
 
 mapping *action = ({
-	([	"action":		"$NÇ³Ç³Ò»Ð¦£¬Ò»ÕÐ"+MAG"¡¸×ÔÔÚ·É»¨ÇáËÆÃÎ¡¹"+NOR"ÈôÓÐÈôÎÞµØÅÄÏò$nµÄ$l",
+	([	"action":		"$Næµ…æµ…ä¸€ç¬‘ï¼Œä¸€æ‹›"+MAG"ã€Œè‡ªåœ¨é£žèŠ±è½»ä¼¼æ¢¦ã€"+NOR"è‹¥æœ‰è‹¥æ— åœ°æ‹å‘$nçš„$l",
 		"dodge":		-50,
 		"parry":		-50,
 		"force":		150,
-		"damage_type":	"ðöÉË",
+		"damage_type":	"ç˜€ä¼¤",
 	]),
-	([	"action":		"$NÉíÐÎÒ»¶Ù£¬ËÆÓÐÍËÒâ¡£$nÕý´ý·´¹¥£¬\nºö¼û$NÏËÏËÎåÖ¸£¬Ö±·÷$nË«Ä¿¡£ÕýÊÇ¡°°Ù»¨ÕÆ¡±Ö®É±ÊÖ"+HIR"¡¸Ò»Ö¦ºìÐÓ³öÇ½À´¡¹"+NOR,
+	([	"action":		"$Nèº«å½¢ä¸€é¡¿ï¼Œä¼¼æœ‰é€€æ„ã€‚$næ­£å¾…åæ”»ï¼Œ\nå¿½è§$Nçº¤çº¤äº”æŒ‡ï¼Œç›´æ‹‚$nåŒç›®ã€‚æ­£æ˜¯â€œç™¾èŠ±æŽŒâ€ä¹‹æ€æ‰‹"+HIR"ã€Œä¸€æžçº¢æå‡ºå¢™æ¥ã€"+NOR,
 		"dodge":		-50,
 		"parry":		-50,
 		"force":		220,
-		"damage_type":	"´ÌÉË",
-                        "weapon":		"ÓÒÊÖÕÆ",
+		"damage_type":	"åˆºä¼¤",
+                        "weapon":		"å³æ‰‹æŽŒ",
 	]),
-	([	"action":		"Ö»¼û$NæÌÈ»Ò»Ð¦£¬Ë«ÕÆ·­·É£¬Ò»ÕÐ"+HIM"¡¸ÈËÃæÌÒ»¨ÏàÓ³ºì¡¹"+NOR"µ±ÕæÊÇÃîµ½ºÁáÛ",
+	([	"action":		"åªè§$Nå«£ç„¶ä¸€ç¬‘ï¼ŒåŒæŽŒç¿»é£žï¼Œä¸€æ‹›"+HIM"ã€Œäººé¢æ¡ƒèŠ±ç›¸æ˜ çº¢ã€"+NOR"å½“çœŸæ˜¯å¦™åˆ°æ¯«å·…",
 		"dodge":		-20,
 		"parry":		-20,
 		"force":		170,
-		"damage_type":	"ðöÉË",
+		"damage_type":	"ç˜€ä¼¤",
 	]),
-	([	"action":		"$NÏËÑüÒ»°Ú£¬¶¸È»»¬³öÊý³ß£¬ÓÒÊÖË³ÊÆÒ»ÕÐ"+HIY"¡¸»Æ¾ÕÖ¦Í·ÉúÏþº®¡¹"+NOR"Íù$nµÄ$lÅÄÈ¥",
+	([	"action":		"$Nçº¤è…°ä¸€æ‘†ï¼Œé™¡ç„¶æ»‘å‡ºæ•°å°ºï¼Œå³æ‰‹é¡ºåŠ¿ä¸€æ‹›"+HIY"ã€Œé»„èŠæžå¤´ç”Ÿæ™“å¯’ã€"+NOR"å¾€$nçš„$læ‹åŽ»",
 		"dodge":		-15,
 		"parry":		-15,
 		"force":		160,
-		"damage_type":	"ðöÉË",
+		"damage_type":	"ç˜€ä¼¤",
 	]),
-            ([	"action":		"Ö»¼û$NË«´½½ô±Õ£¬ÃæÉ«ÄýÖØ£¬Ò»ÕÐ"+HIW"¡¸´Ë»¨¿ª¾¡¸üÎÞ»¨¡¹"+NOR"È«Á¦»÷Ïò$nµÄ$l",
+            ([	"action":		"åªè§$NåŒå”‡ç´§é—­ï¼Œé¢è‰²å‡é‡ï¼Œä¸€æ‹›"+HIW"ã€Œæ­¤èŠ±å¼€å°½æ›´æ— èŠ±ã€"+NOR"å…¨åŠ›å‡»å‘$nçš„$l",
 		"dodge":		-5,
 		"parry":		-5,
 		"force":		180,
-		"damage_type":	"ðöÉË",
+		"damage_type":	"ç˜€ä¼¤",
 	]),
 });
 
 int valid_learn(object me)
 {
-	if( (string)me->query("gender") != "Å®ÐÔ" )
-		return notify_fail("°Ù»¨ÕÆÊÇÖ»ÓÐÅ®×Ó²ÅÄÜÁ·µÄÎä¹¦¡£\n");
+	if( (string)me->query("gender") != "å¥³æ€§" )
+		return notify_fail("ç™¾èŠ±æŽŒæ˜¯åªæœ‰å¥³å­æ‰èƒ½ç»ƒçš„æ­¦åŠŸã€‚\n");
 	if( me->query_temp("weapon") || me->query_temp("secondary_weapon") )
-		return notify_fail("Á·°Ù»¨ÕÆ±ØÐë¿ÕÊÖ¡£\n");
+		return notify_fail("ç»ƒç™¾èŠ±æŽŒå¿…é¡»ç©ºæ‰‹ã€‚\n");
 	return 1;
 }
 
@@ -61,11 +61,11 @@ mapping query_action(object me, object weapon)
 int practice_skill(object me)
 {
 	if( (int)me->query("sen") < 30)
-		return notify_fail("ÄãµÄ¾«ÉñÎÞ·¨¼¯ÖÐÁË£¬ÐÝÏ¢Ò»ÏÂÔÙÁ·°É¡£\n");
+		return notify_fail("ä½ çš„ç²¾ç¥žæ— æ³•é›†ä¸­äº†ï¼Œä¼‘æ¯ä¸€ä¸‹å†ç»ƒå§ã€‚\n");
 	if( (int)me->query("kee") < 30 )
-		return notify_fail("ÄãÏÖÔÚÊÖ×ãËáÈí£¬ÐÝÏ¢Ò»ÏÂÔÙÁ·°É¡£\n");
+		return notify_fail("ä½ çŽ°åœ¨æ‰‹è¶³é…¸è½¯ï¼Œä¼‘æ¯ä¸€ä¸‹å†ç»ƒå§ã€‚\n");
 	if( (int)me->query("force") < 10 )
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»ÁË¡£\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿäº†ã€‚\n");
 
 	me->receive_damage("sen", 30);
 	me->add("force", -10);

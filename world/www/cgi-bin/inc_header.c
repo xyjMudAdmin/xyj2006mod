@@ -2,7 +2,7 @@
 	www/cgi-bin/inc_header.c
 	Created by Ammy@YSZZ
 	2001/04/13
-	ÔÚÃ¿¸öÒ³ÃæµÄ¶¥²¿µ÷ÓÃ
+	åœ¨æ¯ä¸ªé¡µé¢çš„é¡¶éƒ¨è°ƒç”¨
 */
 	
 #include <mudlib.h>
@@ -13,7 +13,7 @@ string gateway()
 {
         string ret;
         
-        ret="<head><title>"+MUD_NAME+"ÔÚÏß²éÑ¯</title>\n";
+        ret="<head><title>"+MUD_NAME+"åœ¨çº¿æŸ¥è¯¢</title>\n";
         ret+="<link rel='stylesheet' href='../style.css'>\n";
         ret+="</HEAD>\n";
         
@@ -22,32 +22,32 @@ string gateway()
 width='100%'>\n";
         //ret+="<tr>\n";
         //ret+="<td valign='top' width='50%'><a href='http://floveu.126.com'><img
-//alt='Î÷ÓÎ¼Ç2006Ö÷Ò³' border='0'
+//alt='è¥¿æ¸¸è®°2006ä¸»é¡µ' border='0'
 //src='http://202.119.144.5/~mudadm/mudweb/FLOG_YSZZ.gif'></a></td>\n";
         ret+="<td align='center' valign='top' width='50%'>\n";
         ret+="    <table border='0' cellPadding='2' cellSpacing='0'>\n";
         ret+="          <tr>
-                        <td align='center'><font face='ËÎÌå'
-style='font-size:9pt'><b><a href='/index.html'>Î÷ÓÎ¼Ç2006ÔÚÏß²éÑ¯ÏµÍ³</a></b></font></td>
+                        <td align='center'><font face='å®‹ä½“'
+style='font-size:9pt'><b><a href='/index.html'>è¥¿æ¸¸è®°2006åœ¨çº¿æŸ¥è¯¢ç³»ç»Ÿ</a></b></font></td>
                         </tr>\n";
         ret+="<tr>
-          <td align='center'><a href='board_list.c'>ÁôÑÔ°å</a>
-            | <a href='wizlist.c'>Î×Ê¦ÁĞ±í</a> | <a href='who.c'>ÔÚÏßÓÃ»§</a>
-            | <a href='topn.c'>ÔÚÏß¸ßÊÖ</a> | <a href='topten.c'>TOPTEN</a>
-            | <a href='mudlist.c'>Á¬ÏßÄà°Í</a></td>
+          <td align='center'><a href='board_list.c'>ç•™è¨€æ¿</a>
+            | <a href='wizlist.c'>å·«å¸ˆåˆ—è¡¨</a> | <a href='who.c'>åœ¨çº¿ç”¨æˆ·</a>
+            | <a href='topn.c'>åœ¨çº¿é«˜æ‰‹</a> | <a href='topten.c'>TOPTEN</a>
+            | <a href='mudlist.c'>è¿çº¿æ³¥å·´</a></td>
           </tr>\n";
         //ret+="<form action='login.c' method='post' id=login name=login>\n";
         //ret+="<tr><td align='center'><table><tr>\n";
-        //ret+="<td><b>ÓÃ»§:</b><br><INPUT type='text' name='name' size='10' value='' 
+        //ret+="<td><b>ç”¨æˆ·:</b><br><INPUT type='text' name='name' size='10' value='' 
 //class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'></td>\n";
-        //ret+="<td><b>ÃÜÂë:</b><br><INPUT type='password' name='pass' size='10' value=''
+        //ret+="<td><b>å¯†ç :</b><br><INPUT type='password' name='pass' size='10' value=''
 //class=input onFocus=this.select() onMouseOver=this.focus()  style='BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;font-size:9pt'></td>\n";
         //ret+="<td valign='bottom'><INPUT
 //src='http://202.119.144.5/~mudadm/mudweb/button_login.gif' type='image'
 //value='Login' name='submit' type='submit' border=0 hspace=4></td>\n";
         //ret+="</tr>\n";
-        //ret+="<tr><td colspan='3' align='center'><font face='ËÎÌå'
-//style='font-size:9pt'><a href=passwd.c>Íü¼ÇÄãµÄÃÜÂë£¿</a></font></td></tr>\n";
+        //ret+="<tr><td colspan='3' align='center'><font face='å®‹ä½“'
+//style='font-size:9pt'><a href=passwd.c>å¿˜è®°ä½ çš„å¯†ç ï¼Ÿ</a></font></td></tr>\n";
         //ret+="</table></td></tr></form></table></td></tr></table>\n";
         return ret;                             
 }

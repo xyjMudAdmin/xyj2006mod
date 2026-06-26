@@ -75,7 +75,7 @@ varargs mixed do_emote(object me, string verb, string arg, int channel_emote, in
 		if(!channel_emote)  return 0;
 		if(verb[0] < 0x80)  return 0;
 		if(rumor_emote)
-		   user_emote = "某人" + verb + "\n";
+		   user_emote = "鏌愪汉" + verb + "\n";
                 else {
                   if(!channel_emote || ! intermud)
 		     user_emote = me->name() + verb + "\n";
@@ -89,7 +89,7 @@ varargs mixed do_emote(object me, string verb, string arg, int channel_emote, in
 	if ( stringp(arg) && arg != "" ) {
 		target = present(arg, environment(me));
 
-		notify_fail("你要对谁做这个动作？\n"); 
+		notify_fail("浣犺瀵硅皝鍋氳繖涓姩浣滐紵\n"); 
 		
 		if(!objectp(target)) {
 			// If not channel emote, only search target in our environment.
@@ -127,7 +127,7 @@ varargs mixed do_emote(object me, string verb, string arg, int channel_emote, in
 	if( stringp(str = emote[verb]["myself" + msg_postfix]) ) {
 		if_execute = " ";
 		if(rumor_emote)
-		   str = replace_string(str, "$N", "某人");
+		   str = replace_string(str, "$N", "鏌愪汉");
         else
 		   str = replace_string(str, "$N", me->name());
 		str = replace_string(str, "$P", gender_self(my_gender));
@@ -148,7 +148,7 @@ varargs mixed do_emote(object me, string verb, string arg, int channel_emote, in
 	if( objectp(target) && stringp(str = emote[verb]["target"]) ) {
 		if_execute = " ";
 		if(rumor_emote)
-		   str = replace_string(str, "$N", "某人");
+		   str = replace_string(str, "$N", "鏌愪汉");
         else
 		   str = replace_string(str, "$N", me->name());
 		str = replace_string(str, "$P", gender_pronoun(my_gender));
@@ -167,7 +167,7 @@ varargs mixed do_emote(object me, string verb, string arg, int channel_emote, in
 	if( stringp(str = emote[verb]["others"+msg_postfix]) ) {
 		if_execute = " ";
 		if(rumor_emote)
-		   str = replace_string(str, "$N", "某人");
+		   str = replace_string(str, "$N", "鏌愪汉");
         else if(!channel_emote || !intermud)
 		   str = replace_string(str, "$N", me->name());
 		str = replace_string(str, "$P", gender_pronoun(my_gender));
@@ -188,8 +188,8 @@ varargs mixed do_emote(object me, string verb, string arg, int channel_emote, in
 		} else return str;
 	}
 if(objectp(target)) {
- if(!living(target)) write(HIW"但是很显然，"+target->name(1)+"现在的状态没法给你任何答复。\n"NOR);
- else if (interactive(target)&&query_idle(target)>300) write(YEL+"但是"+target->name(1)+"已经发呆"HIR+chinese_number(query_idle(target)/60)+NOR YEL"分钟，看来不会有反应了！\n"NOR);
+ if(!living(target)) write(HIW"浣嗘槸寰堟樉鐒讹紝"+target->name(1)+"鐜板湪鐨勭姸鎬佹病娉曠粰浣犱换浣曠瓟澶嶃�俓n"NOR);
+ else if (interactive(target)&&query_idle(target)>300) write(YEL+"浣嗘槸"+target->name(1)+"宸茬粡鍙戝憜"HIR+chinese_number(query_idle(target)/60)+NOR YEL"鍒嗛挓锛岀湅鏉ヤ笉浼氭湁鍙嶅簲浜嗭紒\n"NOR);
 
    }
 	// Let NPC know we are doing emote on him.

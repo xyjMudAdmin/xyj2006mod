@@ -26,8 +26,8 @@ void leave();
 
 void create()
 {
-        set_name(HIW"ÌÆÉ®"NOR,({"tang sanzhang","sanzhang"}));
-        set("gender","ÄĞĞÔ");
+        set_name(HIW"å”åƒ§"NOR,({"tang sanzhang","sanzhang"}));
+        set("gender","ç”·æ€§");
         set("age",40);
         set("per", 30);
         set("int", 30);
@@ -36,7 +36,7 @@ void create()
         set("cor", 25);
         set("cps", 99);
         set("long", @LONG
-Ëû¾ÍÊÇÎ÷ÌìÈ¡¾­µÄÌÆÉ®ÁË£¬·ğ·¨ĞŞÎªÉî²»¿É²â£¬Î÷ÌìÈ¡¾­Ôì¾ÍÎŞÊıÉúÁé¡£
+ä»–å°±æ˜¯è¥¿å¤©å–ç»çš„å”åƒ§äº†ï¼Œä½›æ³•ä¿®ä¸ºæ·±ä¸å¯æµ‹ï¼Œè¥¿å¤©å–ç»é€ å°±æ— æ•°ç”Ÿçµã€‚
 LONG);
         set("daoxing",1000000);
         set("combat_exp", 12345);
@@ -57,7 +57,7 @@ LONG);
         set_skill("force", 40);
         set_skill("unarmed", 40);
         
-        set("title", HIY "´óÌÆÊ¥É®" NOR);
+        set("title", HIY "å¤§å”åœ£åƒ§" NOR);
         set("attitude", "friendly");
        set("chat_chance", 10);
         set("chat_msg", ({
@@ -102,8 +102,8 @@ int do_qk(string arg)
      
       if(cast_id=="qiankun" || arg=="qiankun")
      
-       tell_object(who,"ÄãÒşÒşµÄÌıµ½ÕòÔª´óÏÉµÄÉùÒô£ºÄãÕâÄæÍ½£¡"
-                +"¾¹È»Ïë³ÔÌÆÉ®Èâ£¬ĞİÒªÓÃÎÒ¹ÛÖĞ·¨Êõ£¬ÒÔÃâÇ£´øÎÒÈ«¹ÛµÜ×Ó£¡\n");
+       tell_object(who,"ä½ éšéšçš„å¬åˆ°é•‡å…ƒå¤§ä»™çš„å£°éŸ³ï¼šä½ è¿™é€†å¾’ï¼"
+                +"ç«Ÿç„¶æƒ³åƒå”åƒ§è‚‰ï¼Œä¼‘è¦ç”¨æˆ‘è§‚ä¸­æ³•æœ¯ï¼Œä»¥å…ç‰µå¸¦æˆ‘å…¨è§‚å¼Ÿå­ï¼\n");
       return 1;
  
    
@@ -112,7 +112,7 @@ int do_no(string arg)
 {
         object who = this_player();
         object me = this_object();
-        message_vision("$N¹í¹íËìËì²»ÖªÏë¸ÉÊ²Ã´£¬$n¾¯ÌèµÄ¶¢×Å$N¡£\n",who,me);
+        message_vision("$Né¬¼é¬¼é‚é‚ä¸çŸ¥æƒ³å¹²ä»€ä¹ˆï¼Œ$nè­¦æƒ•çš„ç›¯ç€$Nã€‚\n",who,me);
         return 1;
 }
 
@@ -124,7 +124,7 @@ void kill_ob (object ob)
   object swk = present ("sun xingzhe", where);
   object zbj = present ("zhu bajie", where);
   object shs = present ("sha heshang", where);
-  message_vision ("\n$N´óÉù¼±ºô: Í½¶ù¾ÈÎÒ......\n",me);
+  message_vision ("\n$Nå¤§å£°æ€¥å‘¼: å¾’å„¿æ•‘æˆ‘......\n",me);
   set_temp("my_killer",ob);
   ob->set_temp("qujing_kill",1);
   
@@ -145,7 +145,7 @@ void die ()
      if( present("sun xingzhe",where) || present("zhu bajie",where)
         ||  present("ha heshang",where) )
           {
-           message_vision ("\n$N´óºô: Í½¶ù¾ÈÎÒ......\n",me);
+           message_vision ("\n$Nå¤§å‘¼: å¾’å„¿æ•‘æˆ‘......\n",me);
            set("eff_kee", 5000);
            set("eff_gin", 5000);
            set("eff_sen", 5000);
@@ -164,8 +164,8 @@ void die ()
                 return; 
         }      
         
-        message_vision(HIG"$NÕÅ¿ªÑªÅè´ó¿Ú£¬Ò»¿Ú½«ÌÆÉ®ÍÌÏÂ¶ÇÁË¡£\n"NOR,ob);
-        message("system",HIG"¡¾"+HIR+"Î÷ÌìÈ¡¾­"+HIG+"¡¿"+HIW+"ÈçÀ´·ğ×æ"+HIG"£ºÍêµ°ÁË£¬½ñ¶ùÕæÊÇÍêµ°ÁË£¡ÌÆÈı²ØÔÚ"+query("target")+"±»"+ob->query("name")+"³ÔµôÁË¡£\n"NOR,users());
+        message_vision(HIG"$Nå¼ å¼€è¡€ç›†å¤§å£ï¼Œä¸€å£å°†å”åƒ§åä¸‹è‚šäº†ã€‚\n"NOR,ob);
+        message("system",HIG"ã€"+HIR+"è¥¿å¤©å–ç»"+HIG+"ã€‘"+HIW+"å¦‚æ¥ä½›ç¥–"+HIG"ï¼šå®Œè›‹äº†ï¼Œä»Šå„¿çœŸæ˜¯å®Œè›‹äº†ï¼å”ä¸‰è—åœ¨"+query("target")+"è¢«"+ob->query("name")+"åƒæ‰äº†ã€‚\n"NOR,users());
 //ob->add("max_force",100);
 //ob->add("max_mana",100);
 //ob->add("maximum_force",100);
@@ -176,8 +176,8 @@ void die ()
         ob->add("potential",2500);
         ob->delete_temp("qujing_kill");        
         ob->save();
-        tell_object(ob,"\nÄãµÃµ½ÁË"+COMBAT_D->chinese_daoxing(10000)+"µÀĞĞºÍ"
-+ "2500µãÇ±ÄÜ,¶øÇÒÓÖÄêÇáÁËĞí¶à¡£\n" );
+        tell_object(ob,"\nä½ å¾—åˆ°äº†"+COMBAT_D->chinese_daoxing(10000)+"é“è¡Œå’Œ"
++ "2500ç‚¹æ½œèƒ½,è€Œä¸”åˆå¹´è½»äº†è®¸å¤šã€‚\n" );
         load_object("/obj/empty");
         me->move("/obj/empty");
         destruct (me);
@@ -206,9 +206,9 @@ void unconcious()
   if(this_object()) {
         if(environment(me))
      {
-      command("say Í½µÜÃÇ£¬¿´À´ÎÒÃÇµÃ¼Ó½ô¸ÏÂ·ÁË¡£¡£¡£");
+      command("say å¾’å¼Ÿä»¬ï¼Œçœ‹æ¥æˆ‘ä»¬å¾—åŠ ç´§èµ¶è·¯äº†ã€‚ã€‚ã€‚");
       message("vision",HIB + name() + 
-                  "´ø×ÅÖÚÍ½µÜ£¬³¯×ÅÎ÷ÌìµÄ·½Ïò×ßÈ¥¡£\n" NOR,environment());
+                  "å¸¦ç€ä¼—å¾’å¼Ÿï¼Œæœç€è¥¿å¤©çš„æ–¹å‘èµ°å»ã€‚\n" NOR,environment());
      }
 
   
@@ -249,7 +249,7 @@ int random_place(object me, string dirs)
                    continue;
 
                if(me->move(newob)) {
-                   message_vision("$N×ßÁË¹ıÀ´¡£\n",me);
+                   message_vision("$Nèµ°äº†è¿‡æ¥ã€‚\n",me);
                    tudi();
                    return 1;
                }
@@ -346,12 +346,12 @@ int do_block(string arg)
    
     if (t==1) {
         
-        message_vision("$n³Ë$NÒ»¸ö²»×¢Òâ£¬¼±Ã¦ÁïÁË¹ıÈ¥¡£\n",me,who);
+        message_vision("$nä¹˜$Nä¸€ä¸ªä¸æ³¨æ„ï¼Œæ€¥å¿™æºœäº†è¿‡å»ã€‚\n",me,who);
         return 0;
     }
    
-        message_vision("$NÒ»ÉìÊÖÀ¹ÔÚ$nÃæÇ°£¬¸ßÉù½ĞµÀ£º\n"+
-                " ËÀÑı¹Ö£¬ÏÖÔÚÏëÅÜÀ´²»¼±ÁË,ÄÃÃüÀ´°É£¡\n\n",me,who);
-        tell_object(who,me->name()+"Ò»°ÑÀ¹×¡ÁËÄã£¡\n");
+        message_vision("$Nä¸€ä¼¸æ‰‹æ‹¦åœ¨$né¢å‰ï¼Œé«˜å£°å«é“ï¼š\n"+
+                " æ­»å¦–æ€ªï¼Œç°åœ¨æƒ³è·‘æ¥ä¸æ€¥äº†,æ‹¿å‘½æ¥å§ï¼\n\n",me,who);
+        tell_object(who,me->name()+"ä¸€æŠŠæ‹¦ä½äº†ä½ ï¼\n");
         return 1;
 }

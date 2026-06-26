@@ -1,5 +1,5 @@
 //lestat for moon
-//2001 ÈıÎŞÈı²»ÊÖ
+//2001 ä¸‰æ— ä¸‰ä¸æ‰‹
  
 #include <ansi.h>
 
@@ -16,43 +16,43 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸ºìÑÕ°×·¢¡¹?\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œçº¢é¢œç™½å‘ã€?\n");
         if(me->query_temp("BAIFA_perform")) 
-                return notify_fail("ÄãÒÑ¾­Ê¹³ö¡¸ºìÑÕ°×·¢¡¹ÁË£¡\n");
+                return notify_fail("ä½ å·²ç»ä½¿å‡ºã€Œçº¢é¢œç™½å‘ã€äº†ï¼\n");
         if( time()-(int)me->query_temp("BAIFA_end") < 10 )
-                return notify_fail("¾øÕĞÓÃ¶à¾Í²»ÁéÁË£¡\n");
+                return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
         if (!present("wuxian qin", me))
-                return notify_fail("ÄãÊÖÖĞÎŞÇÙÈçºÎµ¯×à?\n");
+                return notify_fail("ä½ æ‰‹ä¸­æ— ç´å¦‚ä½•å¼¹å¥?\n");
         if(!me->is_fighting(target) )
-                return notify_fail("ºìÑÕ°×·¢Ö»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ!!\n");
+                return notify_fail("çº¢é¢œç™½å‘åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨!!\n");
 
         if((int)me->query("max_force") <1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") <500 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("chixin-jian",1) <100)
-                return notify_fail("ÄãµÄ³ÕĞÄ½£¼¶±ğ»¹²»¹»Ê©Õ¹ÕâÒ»ÕĞºìÑÕ°×·¢!!\n");
+                return notify_fail("ä½ çš„ç—´å¿ƒå‰‘çº§åˆ«è¿˜ä¸å¤Ÿæ–½å±•è¿™ä¸€æ‹›çº¢é¢œç™½å‘!!\n");
         if((int)me->query_skill("yueying-wubu",1) <100)
-                return notify_fail("ÄãµÄÔÂÓ°Îè²½µÈ¼¶²»¹»!!\n");
+                return notify_fail("ä½ çš„æœˆå½±èˆæ­¥ç­‰çº§ä¸å¤Ÿ!!\n");
         if((int)me->query_skill("qin",1) <100)
-                return notify_fail("ÄãµÄÇÙÒÕµÈ¼¶²»¹»!!\n");
+                return notify_fail("ä½ çš„ç´è‰ºç­‰çº§ä¸å¤Ÿ!!\n");
         if ( me->query_skill_mapped("parry") != "chixin-jian" )
-                return notify_fail("ÄãÎŞ·¨Ê¹ÓÃºìÑÕ°×·¢!!\n");
+                return notify_fail("ä½ æ— æ³•ä½¿ç”¨çº¢é¢œç™½å‘!!\n");
         if (!present("wuxian qin", me))
-                return notify_fail("¡¸ºìÑÕ°×·¢¡¹±ØĞëÓĞÆßÏÒÇÙÅäºÏ²ÅÄÜÊ¹ÓÃ¡£\n");
-        if(me->query("family/family_name") != "ÅÌË¿¶´" )
-                return notify_fail("Äã²»ÊÇÅÌË¿¶´ÃÅÈË,ÇÙÒÕÔçÒÑÉúÊè!!\n");
+                return notify_fail("ã€Œçº¢é¢œç™½å‘ã€å¿…é¡»æœ‰ä¸ƒå¼¦ç´é…åˆæ‰èƒ½ä½¿ç”¨ã€‚\n");
+        if(me->query("family/family_name") != "ç›˜ä¸æ´" )
+                return notify_fail("ä½ ä¸æ˜¯ç›˜ä¸æ´é—¨äºº,ç´è‰ºæ—©å·²ç”Ÿç–!!\n");
         me->delete("env/brief_message");
         target->delete("env/brief_message");
         weapon=me->query_temp("weapon");
-     msg = HIM  "$NÌø³öÕ¾È¦£¬È¡ÇÙÒ»ÕÅ£¬ÅÌÏ¥×øÔÚµØÉÏ£¬½«ÇÙ·ÅÔÚÏ¥ÉÏ£¬Ê®¾è¼â¼â²¦¶¯ÇÙÏÒ£¬¾¹ÊÇ£Û³ÕĞÄÇé³¤½£·¨£İµÄ¾«Ëè£­£­
-	\n"HIR"             ¡ººìÑÕ"HIW"°×·¢¡»
-	\n"MAG"£­£­Ö»¼û$N"HIW"°×·¢"NOR+MAG"Æ®Æ®£¬Ë«Ö¸ÂÖµ¯£¬ÂşÌì"HIW"°×·¢"NOR+MAG"ë³ëµ°ã¾íÏò$n£¡\n\n" NOR;
+     msg = HIM  "$Nè·³å‡ºç«™åœˆï¼Œå–ç´ä¸€å¼ ï¼Œç›˜è†ååœ¨åœ°ä¸Šï¼Œå°†ç´æ”¾åœ¨è†ä¸Šï¼Œåæå°–å°–æ‹¨åŠ¨ç´å¼¦ï¼Œç«Ÿæ˜¯ï¼»ç—´å¿ƒæƒ…é•¿å‰‘æ³•ï¼½çš„ç²¾é«“ï¼ï¼
+	\n"HIR"             ã€çº¢é¢œ"HIW"ç™½å‘ã€
+	\n"MAG"ï¼ï¼åªè§$N"HIW"ç™½å‘"NOR+MAG"é£˜é£˜ï¼ŒåŒæŒ‡è½®å¼¹ï¼Œæ¼«å¤©"HIW"ç™½å‘"NOR+MAG"æ°¤æ°²èˆ¬å·å‘$nï¼\n\n" NOR;
     message_vision(msg, me, target);
         skill = me->query_skill("whip");
         me->set_temp("BAIFA_perform", 1);
@@ -70,49 +70,49 @@ void checking(object me, object target)
         if ( me->query_temp("BAIFA_perform")  ) {
         if (!objectp(weapon = me->query_temp("weapon"))
         || (string)weapon->query("skill_type") != "sword") {
-                tell_object(me, "\nÄãÎŞ·¨Ê¹ÓÃ³ÕĞÄÇé³¤½££¬¡¸ºìÑÕ°×·¢¡¹µÄ¹¥ÊÆ±ã¼´Íß½â£¡\n" NOR);
+                tell_object(me, "\nä½ æ— æ³•ä½¿ç”¨ç—´å¿ƒæƒ…é•¿å‰‘ï¼Œã€Œçº¢é¢œç™½å‘ã€çš„æ”»åŠ¿ä¾¿å³ç“¦è§£ï¼\n" NOR);
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if (!present("wuxian qin", me)) {
-                tell_object(me, "\nÄãÊÖÖĞÎŞÇÙÈçºÎµ¯×à?\n\n" NOR);
+                tell_object(me, "\nä½ æ‰‹ä¸­æ— ç´å¦‚ä½•å¼¹å¥?\n\n" NOR);
                 me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if ( weapon->query("weapon_prop") == 0 ) {
-                tell_object(me, "\nÄãµÄ"+weapon->name()+"ÒÑ»Ù£¬ÎŞ·¨³ÖĞø¡¸ºìÑÕ°×·¢¡¹µÄ¹¥ÊÆ£¡\n\n" );
+                tell_object(me, "\nä½ çš„"+weapon->name()+"å·²æ¯ï¼Œæ— æ³•æŒç»­ã€Œçº¢é¢œç™½å‘ã€çš„æ”»åŠ¿ï¼\n\n" );
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if ( (int)me->query("force") < 1000  ) {
-                tell_object(me, "\nÄãµÄÄÚÁ¦ºó¼Ì²»×ã£¬ÄÑÒÔ³ÖĞø¡¸ºìÑÕ°×·¢¡¹µÄÍşÁ¦¡£\n\n" );
+                tell_object(me, "\nä½ çš„å†…åŠ›åç»§ä¸è¶³ï¼Œéš¾ä»¥æŒç»­ã€Œçº¢é¢œç™½å‘ã€çš„å¨åŠ›ã€‚\n\n" );
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if ( (int)me->query("sen") < 200  ) {
-                tell_object(me, "\nÄãµÄ¾«ÉñÌ«²î£¬Ö»ºÃÊÕÆğ¡¸ºìÑÕ°×·¢¡¹¡£\n\n" );
+                tell_object(me, "\nä½ çš„ç²¾ç¥å¤ªå·®ï¼Œåªå¥½æ”¶èµ·ã€Œçº¢é¢œç™½å‘ã€ã€‚\n\n" );
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if ( me->query_skill_mapped("sword") != "chixin-jian" ) {
-                tell_object(me, "\nÄã×ª¶øÊ©Õ¹ÆäËû±Ş·¨£¬ÎŞ·¨ÔÙÒÔ¡¸ºìÑÕ°×·¢¡¹¹¥µĞ£¡\n\n" );
+                tell_object(me, "\nä½ è½¬è€Œæ–½å±•å…¶ä»–é­æ³•ï¼Œæ— æ³•å†ä»¥ã€Œçº¢é¢œç™½å‘ã€æ”»æ•Œï¼\n\n" );
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if ( me->query_skill_mapped("parry") != "chixin-jian" ) {
-                tell_object(me, "\nÄã×ª¶øÊ©Õ¹ÆäËû½£·¨£¬ÎŞ·¨ÔÙÒÔ¡¸ºìÑÕ°×·¢¡¹¹¥µĞ£¡\n\n" );
+                tell_object(me, "\nä½ è½¬è€Œæ–½å±•å…¶ä»–å‰‘æ³•ï¼Œæ— æ³•å†ä»¥ã€Œçº¢é¢œç™½å‘ã€æ”»æ•Œï¼\n\n" );
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
            }
            else if (!me->is_fighting()) {
-                tell_object(me,  "\nÄãÏÖÔÚÃ»ÓĞºÍÈË¹ıÕĞ£¬µ±ÏÂÊÕ»ØÁË¡¸ºìÑÕ°×·¢¡¹µÄ¹¥ÊÆ¡£\n\n" );
+                tell_object(me,  "\nä½ ç°åœ¨æ²¡æœ‰å’Œäººè¿‡æ‹›ï¼Œå½“ä¸‹æ”¶å›äº†ã€Œçº¢é¢œç™½å‘ã€çš„æ”»åŠ¿ã€‚\n\n" );
 		me->delete_temp("BAIFA_perform");
 		me->set_temp("BAIFA_end",time());
                 return;
@@ -128,7 +128,7 @@ void checking(object me, object target)
 void remove_effect(object me, int amount)
 {       
 	if ( me->query_temp("BAIFA_perform") ) {
-        message_vision(HIM"$NĞÄÍ·Ò»Ëá,ÇáÉùÌ¾µÀ:µ¯Ö¸ºìÑÕÀÏ,É²ÄÇ·¼»ª¡£\n"NOR, me);
+        message_vision(HIM"$Nå¿ƒå¤´ä¸€é…¸,è½»å£°å¹é“:å¼¹æŒ‡çº¢é¢œè€,åˆ¹é‚£èŠ³åã€‚\n"NOR, me);
         me->delete_temp("BAIFA_perform");
         me->set_temp("BAIFA_end",time());
          }

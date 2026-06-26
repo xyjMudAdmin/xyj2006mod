@@ -24,8 +24,8 @@ void set_skills(int max_value, int level)
 	map_skill("blade", "bingpo-blade");
 	map_skill("parry", "bingpo-blade");
 	map_skill("dodge", "xiaoyaoyou");
-	create_family("´óÑ©É½",2 , "µÜ×Ó");
-        set("title",HIY"Ô¡»ğ·ï»Ë"NOR);
+	create_family("å¤§é›ªå±±",2 , "å¼Ÿå­");
+        set("title",HIY"æµ´ç«å‡¤å‡°"NOR);
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));
 	set("chat_chance_combat", 20);

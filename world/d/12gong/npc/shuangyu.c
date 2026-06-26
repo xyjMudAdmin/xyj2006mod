@@ -5,11 +5,11 @@ inherit NPC;
  
 void create()
 {
-        set_name("°¢²¼ÂŞµÒ", ({"aphrodite", "shuang yu"}));
-        set("long", "ºÅ³Æ×îÃÀÀöµÄÊ¥¶·Ê¿£¬²¢ÒÔÃµ¹åÎªÎäÆ÷¡£Ò²ÊÇ±È½ÏĞ°¶ñµÄ»Æ½ğÊ¥
-¶·Ê¿£¬µ«ÔÚÚ¤½çÖ®Õ½ÖĞÈÔÎªÑÅµäÄÈÏ×Éí¡£ ÊØ»¤×ÅË«Óã×ù.\n");
-        set("gender","ÄĞĞÔ");
-        set("title", "¡¾"+HIY"»Æ½ğÊ¥¶·Ê¿"+NOR"¡¿");
+        set_name("é˜¿å¸ƒç½—ç‹„", ({"aphrodite", "shuang yu"}));
+        set("long", "å·ç§°æœ€ç¾ä¸½çš„åœ£æ–—å£«ï¼Œå¹¶ä»¥ç«ç‘°ä¸ºæ­¦å™¨ã€‚ä¹Ÿæ˜¯æ¯”è¾ƒé‚ªæ¶çš„é»„é‡‘åœ£
+æ–—å£«ï¼Œä½†åœ¨å†¥ç•Œä¹‹æˆ˜ä¸­ä»ä¸ºé›…å…¸å¨œçŒ®èº«ã€‚ å®ˆæŠ¤ç€åŒé±¼åº§.\n");
+        set("gender","ç”·æ€§");
+        set("title", "ã€"+HIY"é»„é‡‘åœ£æ–—å£«"+NOR"ã€‘");
         set("age",37);
         set("con",60);
         set("per",32);
@@ -19,7 +19,7 @@ void create()
         set("daoxing",10000000);
         set("chat_chance",20);
         set("chat_msg", ({
-                "°¢²¼ÂŞµÒËµµÀ£º¾¿¾¹Ë­ÄÜ´³¹ı»Æ½ğÊ®¶ş¹¬ÄÃµ½»Æ½ğÊ¥ÒÂÄØ?\n"   
+                "é˜¿å¸ƒç½—ç‹„è¯´é“ï¼šç©¶ç«Ÿè°èƒ½é—¯è¿‡é»„é‡‘åäºŒå®«æ‹¿åˆ°é»„é‡‘åœ£è¡£å‘¢?\n"   
         }));
         set_skill("dodge", 300);
         set("cant_be_smashed",1);
@@ -60,7 +60,7 @@ void init()
 int do_none()
 {
         object me = this_object();
-		message_vision("$NÀäĞ¦Ò»Éù£ºÔÚÊØ»¤ÑÅµäÄÈÅ®Éñ×îºóµÄ»Æ½ğ¹¬µîÀï,ÄãÏëË£Ê²Ã´»¨Ñù£¿\n",me);
+		message_vision("$Nå†·ç¬‘ä¸€å£°ï¼šåœ¨å®ˆæŠ¤é›…å…¸å¨œå¥³ç¥æœ€åçš„é»„é‡‘å®«æ®¿é‡Œ,ä½ æƒ³è€ä»€ä¹ˆèŠ±æ ·ï¼Ÿ\n",me);
         return 1;
 } 
 void check()
@@ -83,16 +83,16 @@ void check()
         case 0:
         {
        
-         message_vision(HIC"$NÄîÁËÒ»Éù£º#$%^%!£¬±ä³ÉÒ»Ö»Ë«Í·¹ÖÓã£¡\n",ob);
+         message_vision(HIC"$Nå¿µäº†ä¸€å£°ï¼š#$%^%!ï¼Œå˜æˆä¸€åªåŒå¤´æ€ªé±¼ï¼\n",ob);
 
         if(random(2)==0)
                 {
-              message_vision(HIM"¹ÖÓãÕÅ¿ª´ó×ì£¬¶Ô×Å$NÒ»Õó¿ñËº£¡\n"NOR,me);
+              message_vision(HIM"æ€ªé±¼å¼ å¼€å¤§å˜´ï¼Œå¯¹ç€$Nä¸€é˜µç‹‚æ’•ï¼\n"NOR,me);
               me->add("eff_kee",-query("max_kee")/10);
               me->add("eff_sen",-query("max_sen")/10);
                 }
         else
-        message_vision(HIG"$NÒ»¸ö¼±×ª£¬¶á¿ªÕâ¶áÃüÒ»»÷£¡\n"NOR,me);
+        message_vision(HIG"$Nä¸€ä¸ªæ€¥è½¬ï¼Œå¤ºå¼€è¿™å¤ºå‘½ä¸€å‡»ï¼\n"NOR,me);
          }
         break;
 
@@ -100,7 +100,7 @@ void check()
         {
        
          if( present("aphrodite two",environment())) return;
-      message_vision(HIW"$NÒ¡ÉíÒ»±ä£¬·Ö³öÁíÍâÒ»¸ö×Ô¼ºÀ´£¡\n",ob);
+      message_vision(HIW"$Næ‘‡èº«ä¸€å˜ï¼Œåˆ†å‡ºå¦å¤–ä¸€ä¸ªè‡ªå·±æ¥ï¼\n",ob);
       me2->move(environment());
       me2->kill_ob(me);
           
@@ -111,19 +111,19 @@ void check()
         case 3:
         {
         rose=new("/d/12gong/npc/obj/rose.c");
-        message_vision(HIC"$N×ìÀïÏÎ×ÅÒ»Ö»ºìÃµ¹å£¬Ö»¼û$N×ì´½Î¢¶¯£¬ºìÃµ¹åÈçÀëÏÒµÄ¼ı´ÌÏò$n£¡\n"NOR,ob,me);
+        message_vision(HIC"$Nå˜´é‡Œè¡”ç€ä¸€åªçº¢ç«ç‘°ï¼Œåªè§$Nå˜´å”‡å¾®åŠ¨ï¼Œçº¢ç«ç‘°å¦‚ç¦»å¼¦çš„ç®­åˆºå‘$nï¼\n"NOR,ob,me);
         rose->move(environment(this_object()));
 
          if(random(3)==0)
                 {
-              message_vision(HIM"$N±»ºìÃµ¹åµÄ¶¾´Ì´ÌÉËÁËÉíÌå£¡\n");
+              message_vision(HIM"$Nè¢«çº¢ç«ç‘°çš„æ¯’åˆºåˆºä¼¤äº†èº«ä½“ï¼\n");
               me->add("eff_kee",-query("max_kee")/10);
               me->add("eff_sen",-query("max_sen")/10);
               rose->move(environment());
                 }
         else
         
-        message_vision(HIG"$N¿´×¼ºìÃµ¹å·ÉÀ´µÄ·½Ïò£¬Ë³ÊÆ½Ó×¡ÁËºìÃµ¹å£¡\n"NOR,me);
+        message_vision(HIG"$Nçœ‹å‡†çº¢ç«ç‘°é£æ¥çš„æ–¹å‘ï¼Œé¡ºåŠ¿æ¥ä½äº†çº¢ç«ç‘°ï¼\n"NOR,me);
         rose->move(me);
 
          }
@@ -144,12 +144,12 @@ void die()
         if((ob&&ob->query("12gong/baoping")=="done") && (ob&&ob->query("12gong/shuangyu")!="done"))
         {
         ob->start_busy(3);
-        message("chat",HIY+"¡¾»Æ½ğÊ®¶ş¹¬¡¿ÑÅµäÄÈ(Athena):"+ob->name()+
-        "ÖÕÓÚ´³ÍêÁË»Æ½ğÊ®¶ş¹¬£¡\n"NOR,users());
+        message("chat",HIY+"ã€é»„é‡‘åäºŒå®«ã€‘é›…å…¸å¨œ(Athena):"+ob->name()+
+        "ç»ˆäºé—¯å®Œäº†é»„é‡‘åäºŒå®«ï¼\n"NOR,users());
         ob->set("12gong/shuangyu","done");
         ob->add("12gong/number",1);
      ob->add("daoxing", 10000);
-        tell_object(ob,"ÄãÓ®µÃÁËÊ®ÄêµÀĞĞ");
+        tell_object(ob,"ä½ èµ¢å¾—äº†åå¹´é“è¡Œ");
         }
        ::die();
 }

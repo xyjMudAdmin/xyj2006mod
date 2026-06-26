@@ -7,8 +7,8 @@ inherit NPC;
 #include <soldier_skill.h>
 void create()
 {
-	set_name("��ӥ",({ "lao ying", "hufa" }) );
-	set("long", "һֻ�õ��������ӥ����˵�Ǵ����������µĵ����ɽ���\n");
+	set_name("老鹰",({ "lao ying", "hufa" }) );
+	set("long", "一只得道多年的老鹰，传说是大鹏明王手下的得力干将。\n");
 	set("attitude", "friendly");
 	set("max_gin", 1000);
 	set("max_kee", 1000);
@@ -40,7 +40,7 @@ int heal_up()
 void leave()
 {
 	message("vision",
-		HIB + "��ӥһ����ণ�չ������ˣ�\n\n" NOR, environment(),
+		HIB + "老鹰一声长唳，展翅飞走了！\n\n" NOR, environment(),
 		this_object() );
 	destruct(this_object());
 }
@@ -49,7 +49,7 @@ void invocation(object who)
 	int i;
 	object *enemy;
 	message("vision",
-		HIC "ֻ������л���һ����ɫ���磬һֻأӥ���˶�����\n\n" NOR,environment(), this_object() );
+		HIC "只见天空中划出一道黑色闪电，一只兀鹰飞扑而来。\n\n" NOR,environment(), this_object() );
 	enemy = who->query_enemy();
 	i = sizeof(enemy);
 	while(i--) {

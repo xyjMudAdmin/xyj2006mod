@@ -5,9 +5,9 @@ int leave_here();
 
 void create()
 {
-       set_name("¸ßĞ¡½ã", ({"gao xiaojie", "xiaojie", "gao"}));
-       set("long","¸ß×¯Ö÷µÄÅ®¶ù£¬ÌìÉúÀö×Ë£®\n");
-       set("gender", "Å®ĞÔ");
+       set_name("é«˜å°å§", ({"gao xiaojie", "xiaojie", "gao"}));
+       set("long","é«˜åº„ä¸»çš„å¥³å„¿ï¼Œå¤©ç”Ÿä¸½å§¿ï¼\n");
+       set("gender", "å¥³æ€§");
        set("age", 40);
        set("attitude", "peaceful");
        set("shen_type", 1);
@@ -21,7 +21,7 @@ void create()
         carry_object("/d/gao/obj/pink_cloth")->wear();
 
 set("inquiry", ([
-"Àë¿ª" : (: leave_here :),
+"ç¦»å¼€" : (: leave_here :),
 "leave" : (: leave_here :),
 ]) );
 
@@ -34,14 +34,14 @@ int leave_here()
  object obp;
  if (me->query_temp("obstacle/yuanwai")==1)
  {
- 	say("ÄÇ¾ÍÓĞÀÍ´óÏÉÁË£¡\n");
- 	say("¸ßĞ¡½ã×ªÉí´ÓĞ¡ÃÅ³öÈ¥ÁË£¡\n");
+ 	say("é‚£å°±æœ‰åŠ³å¤§ä»™äº†ï¼\n");
+ 	say("é«˜å°å§è½¬èº«ä»å°é—¨å‡ºå»äº†ï¼\n");
  	me->set_temp("obstacle/gao_asked",1);
 	destruct(ob);
  }
  else
  {
- 	say("¸ßÏÔÈ»²»ÖªµÀÄãÔÚËµÊ²Ã´£¡\n");
+ 	say("é«˜æ˜¾ç„¶ä¸çŸ¥é“ä½ åœ¨è¯´ä»€ä¹ˆï¼\n");
  }
  return 1;
 }

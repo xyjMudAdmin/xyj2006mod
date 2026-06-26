@@ -12,9 +12,9 @@ int update_condition(object me, int duration)
         object env=environment(me);
 	int damage;
 	string *msg=({
-	BLU"ÄãÍ»È»±³ÉÏÁ¹à²à²µÄ,Àäº¹Ö±Á÷, ÊÇ²»ÊÇÓÐ¹í?\n"NOR,
-	BLU"Äã»ØÏëÆðËù×ö¹ýµÄ×ïÄõ,±³ÉÏÀäº¹Ö±Á÷. \n"NOR,
-	HIY"Í»È»ÌìÉÏµçÉÁÀ×Ãù,Ò»¸öÅùö¨´òÔÚÄãµÄÍ·ÉÏ.\n"NOR,
+	BLU"ä½ çªç„¶èƒŒä¸Šå‡‰å—–å—–çš„,å†·æ±—ç›´æµ, æ˜¯ä¸æ˜¯æœ‰é¬¼?\n"NOR,
+	BLU"ä½ å›žæƒ³èµ·æ‰€åšè¿‡çš„ç½ªå­½,èƒŒä¸Šå†·æ±—ç›´æµ. \n"NOR,
+	HIY"çªç„¶å¤©ä¸Šç”µé—ªé›·é¸£,ä¸€ä¸ªéœ¹é›³æ‰“åœ¨ä½ çš„å¤´ä¸Š.\n"NOR,
 	}); 	
 	if(env) {
 	    if(!env->query("no_fight") && !env->query("no_magic"))

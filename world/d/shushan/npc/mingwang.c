@@ -1,10 +1,10 @@
 //Cracked by Roath
-//【蜀山剑派】dhxy-evil 2000.7.5
+//銆愯渶灞卞墤娲俱�慸hxy-evil 2000.7.5
 inherit NPC;
 
 void create()
 {
-        set_name("镇狱明王", ({ "zhenyu mingwang", "wang" }));
+        set_name("闀囩嫳鏄庣帇", ({ "zhenyu mingwang", "wang" }));
         set("title", "");
         set("age", 1000);
         set("attitude", "aggressive");
@@ -53,7 +53,7 @@ void create()
 void die()
 {
         if( environment() ) {
-        message("sound", "\n镇狱明王道：“我没办法了...”\n", environment());
+        message("sound", "\n闀囩嫳鏄庣帇閬擄細鈥滄垜娌″姙娉曚簡...鈥漒n", environment());
         }
         destruct(this_object());
 }

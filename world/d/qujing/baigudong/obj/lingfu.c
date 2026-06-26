@@ -4,13 +4,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name("ÇåÕÎÁé·û", ({"lingfu", "fu"}));
+  set_name("æ¸…ç˜´çµç¬¦", ({"lingfu", "fu"}));
   set_weight(100);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "µÀ");
-    set("long", "Ò»µÀ¿ÌÁËĞ©Ææ¹ÖµÄÎÄ×ÖµÄ·û¡£\n");
+    set("unit", "é“");
+    set("long", "ä¸€é“åˆ»äº†äº›å¥‡æ€ªçš„æ–‡å­—çš„ç¬¦ã€‚\n");
   }
   set("is_monitored",1);
   setup();

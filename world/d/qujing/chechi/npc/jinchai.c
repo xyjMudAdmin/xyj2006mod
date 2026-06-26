@@ -4,10 +4,10 @@ inherit NPC;
 
 void create()
 {
-  set_name("½ğîÎÅ®", ({"jinchai nu", "nu", "girl"}) );
-  set("gender", "Å®ĞÔ" );
+  set_name("é‡‘é’—å¥³", ({"jinchai nu", "nu", "girl"}) );
+  set("gender", "å¥³æ€§" );
   set("age", 20);
-  set("long","Ò»Î»ÁøÃ¼·ÛÃæº¬Ğ¦£¬¶êÈ¹ÁìÂ¶ËÖĞØµÄÃÀÅ®¡£\n");
+  set("long","ä¸€ä½æŸ³çœ‰ç²‰é¢å«ç¬‘ï¼Œè›¾è£™é¢†éœ²é…¥èƒ¸çš„ç¾å¥³ã€‚\n");
 
   set("combat_exp", 2500);
   set("str", 15);
@@ -29,12 +29,12 @@ void init()
 void says (object me)
 {
   string *msgs = ({
-    "$N³Ô³ÔÒ»Ğ¦£¬Ãò×ì¿´×ÅÄã¡£\n",
-    "$Nº¬ÇéÂöÂöµØ¶ÔÄãËµ¡­¡­ÎÒ¡­¡­\n",
-    "¿´À´$NºÜÏë¸úÄã¡­¡­Èç¹ûÄãÔ¸Òâ£¬Ò²ÇëÏÂÒ»´Î sleep ÃüÁî¡£\n",
-    "$N³å×ÅÄã»áĞÄµØÒ»Ğ¦£¬µãÁËµãÍ·¡£\n",
-    "$NºÜÏë¸úÄã¡­¡­\n",
-    "$N¶ÔÄãÍñ¶ûÒ»Ğ¦¡£\n",
+    "$Nåƒåƒä¸€ç¬‘ï¼ŒæŠ¿å˜´çœ‹ç€ä½ ã€‚\n",
+    "$Nå«æƒ…è„‰è„‰åœ°å¯¹ä½ è¯´â€¦â€¦æˆ‘â€¦â€¦\n",
+    "çœ‹æ¥$Nå¾ˆæƒ³è·Ÿä½ â€¦â€¦å¦‚æœä½ æ„¿æ„ï¼Œä¹Ÿè¯·ä¸‹ä¸€æ¬¡ sleep å‘½ä»¤ã€‚\n",
+    "$Nå†²ç€ä½ ä¼šå¿ƒåœ°ä¸€ç¬‘ï¼Œç‚¹äº†ç‚¹å¤´ã€‚\n",
+    "$Nå¾ˆæƒ³è·Ÿä½ â€¦â€¦\n",
+    "$Nå¯¹ä½ å©‰å°”ä¸€ç¬‘ã€‚\n",
   });
   message_vision (msgs[random(sizeof(msgs))],me);
   remove_call_out ("says");
@@ -46,7 +46,7 @@ int do_sleep ()
 {
   object me = this_object();
   object who = this_player();
-  message_vision ("$NÂ§×Å$nÈáÈíµÄÉíÌå£¬²»ÓÉµÃĞÄ×íÉñÃÔ¡­¡­\n\n",who,me);
+  message_vision ("$Næ‚ç€$næŸ”è½¯çš„èº«ä½“ï¼Œä¸ç”±å¾—å¿ƒé†‰ç¥è¿·â€¦â€¦\n\n",who,me);
   who->command_function("remove all");
   who->start_busy(3,3);
   remove_call_out ("get_fainted");
@@ -60,12 +60,12 @@ void get_fainted (object who, object me)
 {
   object *objs = all_inventory(who);
   int i = sizeof (objs);
-  message_vision ("$N¶Ô$nÉñÃØµØÒ»Ğ¦¡£\n\n",me,who);
+  message_vision ("$Nå¯¹$nç¥ç§˜åœ°ä¸€ç¬‘ã€‚\n\n",me,who);
   who->unconcious();    
   while (i--)
   {
     object obj = objs[i];
-    message_vision ("$N´Ó$nÉíÉÏÄÃ³ö"+obj->query("name")+"¡£\n",me,who);
+    message_vision ("$Nä»$nèº«ä¸Šæ‹¿å‡º"+obj->query("name")+"ã€‚\n",me,who);
     obj->move(me);
     destruct(obj);
   }
@@ -75,11 +75,11 @@ int accept_object(object me, object ob)
         object lw;
         lw=new("/u/mind/lwbook.c");
         
-//if((string)ob->query("name")=="´ßÇéÃØÒ©" )
+//if((string)ob->query("name")=="å‚¬æƒ…ç§˜è¯" )
 if((string)ob->query("id")=="cuiqing miyao" )
         {
          command("smile");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓĞĞÄÈË£¬ÎÒ¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œæˆ‘å°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
 	lw->move(me);
 	 me->save();

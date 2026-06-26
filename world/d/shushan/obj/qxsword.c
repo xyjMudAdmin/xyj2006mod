@@ -1,5 +1,5 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 
 #include <weapon.h>
 
@@ -7,19 +7,19 @@ inherit SWORD;
 
 void create()
 {
-        set_name("ÆßĞÇ½£", ({"qixing sword", "sword"}));
+        set_name("ä¸ƒæ˜Ÿå‰‘", ({"qixing sword", "sword"}));
         set_weight(10000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
-                set("long", "Ò»°Ñ´øÓĞÆßĞÇµÄ½££¬¿´ÆğÀ´·Ç³£µÄ»ªÀö£®\n");
+                set("unit", "æŠŠ");
+                set("long", "ä¸€æŠŠå¸¦æœ‰ä¸ƒæ˜Ÿçš„å‰‘ï¼Œçœ‹èµ·æ¥éå¸¸çš„åä¸½ï¼\n");
                 set("value", 10000);
                 set("material", "crimsonsteel");
                 set("wield_msg",
-"$N¡¸à§¡¹µØÒ»Éù³é³öÒ»°Ñ$nÎÕÔÚÊÖÖĞ£®\n");
+"$Nã€Œå”°ã€åœ°ä¸€å£°æŠ½å‡ºä¸€æŠŠ$næ¡åœ¨æ‰‹ä¸­ï¼\n");
                 set("unwield_msg",
-"$N½«ÊÖÖĞµÄ$n²åÈëÑü¼ä£¬×ì½ÇÂ¶³öÒ»Ë¿Ğ¦Òâ£®\n");
+"$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°é—´ï¼Œå˜´è§’éœ²å‡ºä¸€ä¸ç¬‘æ„ï¼\n");
 
         }
         init_sword(80);

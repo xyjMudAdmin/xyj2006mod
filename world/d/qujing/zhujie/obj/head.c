@@ -5,13 +5,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name("Ê¨×ÓÍ·", ({"shizi tou", "tou"}));
+  set_name("ç‹®å­å¤´", ({"shizi tou", "tou"}));
   set_weight(1000);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»Ö»±»ÆëÆë¿³¶ÏµÄÊ¨×ÓÍ·¡£\n");
-    set("unit", "Ö»");
+    set("long", "ä¸€åªè¢«é½é½ç æ–­çš„ç‹®å­å¤´ã€‚\n");
+    set("unit", "åª");
     set("material", "bone");
   }
   setup();

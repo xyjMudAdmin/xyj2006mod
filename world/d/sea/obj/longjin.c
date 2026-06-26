@@ -8,18 +8,18 @@ inherit WHIP;
 
 void create()
 {
-        set_name(HIY"ÈíÁú½î"NOR, ({"ruan longjin", "longjin","whip"}));
+        set_name(HIY"è½¯é¾™ç­‹"NOR, ({"ruan longjin", "longjin","whip"}));
         set_weight(10000);
         set("no_sell",1);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
 
-set("long",HIC"Ò»Ìõ³¤Ô¼ÎåÁù³ßµÄÈíÁú½î£¬ÖÊµØ¼á¹Ì£¬ÈáÈÍÓĞÓà£¬ÕæÊÇÖÆ³É±Ş×ÓµÄ×î¼Ñ²ÄÁÏ£®\n"NOR);
-                set("unit", "Ìõ");
+set("long",HIC"ä¸€æ¡é•¿çº¦äº”å…­å°ºçš„è½¯é¾™ç­‹ï¼Œè´¨åœ°åšå›ºï¼ŒæŸ”éŸ§æœ‰ä½™ï¼ŒçœŸæ˜¯åˆ¶æˆé­å­çš„æœ€ä½³ææ–™ï¼\n"NOR);
+                set("unit", "æ¡");
 	set("replace_file", "/d/obj/weapon/whip/pibian");
-		set("wield_msg", HIC"Ö»¼û$N´ÓÑü¼ä³é³öÒ»ÌõÇàÉ«Áú½î£¬ºôºô×÷Ïì£¬¾¹´øÁúÒ÷£®\n"NOR);
-		set("unwield_msg", "$N°ÑÊÖÖĞ$n²ø»ØÑü¼ä£®\n");
+		set("wield_msg", HIC"åªè§$Nä»è…°é—´æŠ½å‡ºä¸€æ¡é’è‰²é¾™ç­‹ï¼Œå‘¼å‘¼ä½œå“ï¼Œç«Ÿå¸¦é¾™åŸï¼\n"NOR);
+		set("unwield_msg", "$NæŠŠæ‰‹ä¸­$nç¼ å›è…°é—´ï¼\n");
 		set("weapon_prop/courage", 5);
         }
         init_whip(200);

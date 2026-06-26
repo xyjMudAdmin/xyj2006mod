@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // created 11/5/1997 by snowcat
@@ -9,8 +9,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÀÏ¹«¹«", ({"gong gong", "gong"}));
-  set("gender", "ÄĞĞÔ");
+  set_name("è€å…¬å…¬", ({"gong gong", "gong"}));
+  set("gender", "ç”·æ€§");
   set("age", 80);
   set("con", 20);
   set("cor", 20);
@@ -65,7 +65,7 @@ void greeting (object me, object who)
       environment(who) != environment(me))
   return;
 
-  message_vision ("$N¶Ô$nËµµÀ£º°¦°¦£¬¿É¼ûÎáĞ¡Å®ÀÏÆŞ£¿\n",me,who);
+  message_vision ("$Nå¯¹$nè¯´é“ï¼šå”‰å”‰ï¼Œå¯è§å¾å°å¥³è€å¦»ï¼Ÿ\n",me,who);
 }
 
 void unconcious()
@@ -84,7 +84,7 @@ void die ()
     ob->set_temp("obstacle/sanda_gonggong_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("\n$N·­µ¹ÔÚµØÉÏ£¬ËÀÁË£¬ÏÖ³öÒ»¶Ñ°×¹Ç¡£\n",me);
+  message_vision ("\n$Nç¿»å€’åœ¨åœ°ä¸Šï¼Œæ­»äº†ï¼Œç°å‡ºä¸€å †ç™½éª¨ã€‚\n",me);
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(environment(me));
   load_object("/obj/empty");
@@ -134,11 +134,11 @@ void check()
 
   rulai = load_object("/d/qujing/lingshan/npc/rulai");
 
-  CHANNEL_D->do_channel(rulai,"chat",ob->query("name")+"»ÛÑÛÊ¶Ñı¾«£¡");
-  message("channel:chat",HIY"¡¾¹ı¹ØÕ¶½«¡¿¹ÛÒôÆĞÈø(guanyin pusa)£º"+ob->query("name")+"´³¹ıÎ÷ĞĞÈ¡¾­[1;37mµÚÁù¹Ø£¡\n"NOR,users());
-  tell_object (ob,"ÄãÓ®µÃÁË"+chinese_number(3)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀĞĞ£¡\n");
+  CHANNEL_D->do_channel(rulai,"chat",ob->query("name")+"æ…§çœ¼è¯†å¦–ç²¾ï¼");
+  message("channel:chat",HIY"ã€è¿‡å…³æ–©å°†ã€‘è§‚éŸ³è©è¨(guanyin pusa)ï¼š"+ob->query("name")+"é—¯è¿‡è¥¿è¡Œå–ç»[1;37mç¬¬å…­å…³ï¼\n"NOR,users());
+  tell_object (ob,"ä½ èµ¢å¾—äº†"+chinese_number(3)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   ob->save();
   remove_call_out("des");
   call_out("destruct",1);

@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // created 11/5/1997 by snowcat
@@ -9,8 +9,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("Å®×Ó", ({"nu zi", "nu", "zi"}));
-  set("gender", "Å®ĞÔ");
+  set_name("å¥³å­", ({"nu zi", "nu", "zi"}));
+  set("gender", "å¥³æ€§");
   set("age", 18);
   set("con", 20);
   set("cor", 20);
@@ -70,7 +70,7 @@ void greeting (object me, object who)
   if (! who ||
       environment(who) != environment(me))
     return;
-  message_vision ("$N¶Ô$nËµµÀ£ºÓ´£¬¿Í´ÓºÎÀ´£¿\n",me,who);
+  message_vision ("$Nå¯¹$nè¯´é“ï¼šå“Ÿï¼Œå®¢ä»ä½•æ¥ï¼Ÿ\n",me,who);
 
 }
 
@@ -90,7 +90,7 @@ void die ()
     ob->set_temp("obstacle/sanda_nuzi_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("\n$N·­µ¹ÔÚµØÉÏ£¬ËÀÁË£¬ÏÖ³öÒ»¶Ñ°×¹Ç¡£\n",me);
+  message_vision ("\n$Nç¿»å€’åœ¨åœ°ä¸Šï¼Œæ­»äº†ï¼Œç°å‡ºä¸€å †ç™½éª¨ã€‚\n",me);
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(environment(me));
   load_object("/obj/empty");

@@ -8,18 +8,18 @@ inherit SPEAR;
 
 void create()
 {
-set_name(HIW "·½Ìì»¯êª" NOR, ({"huaji", "ji","spear"}));
+set_name(HIW "æ–¹å¤©åŒ–æˆŸ" NOR, ({"huaji", "ji","spear"}));
 set_weight(1500);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
 
- set("long","Ò»¸ù³¤Ò»ÕÉ°Ë£¬ºìÓ§ÒøÈĞ½ğ¸ËµÄ·½Ìì»¯êª¡£\n");
-set("unit", "¸ù");
+ set("long","ä¸€æ ¹é•¿ä¸€ä¸ˆå…«ï¼Œçº¢ç¼¨é“¶åˆƒé‡‘æ†çš„æ–¹å¤©åŒ–æˆŸã€‚\n");
+set("unit", "æ ¹");
 set("replace_file", "/d/obj/weapon/spear/huaji");
 set("value", 20000);
-set("wield_msg", "$NÒ»Éù»¢ºğ£¬ÍĞÆğÒ»¸ùºìÓ§ÒøÈĞ½ğ¸ËµÄ·½Ìì»¯êª\n");
-set("unwield_msg", "$N°ÑÊÖÖĞ$n±³ÔÚÁË±³ºó£®\n");
+set("wield_msg", "$Nä¸€å£°è™å¼ï¼Œæ‰˜èµ·ä¸€æ ¹çº¢ç¼¨é“¶åˆƒé‡‘æ†çš„æ–¹å¤©åŒ–æˆŸ\n");
+set("unwield_msg", "$NæŠŠæ‰‹ä¸­$nèƒŒåœ¨äº†èƒŒåï¼\n");
 set("weapon_prop/strength", 10);
         }
 init_spear(100);

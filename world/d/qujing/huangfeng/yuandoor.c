@@ -6,11 +6,11 @@ inherit ROOM;
 
 void create ()
 {
-	set ("short", "Ô°ÃÅ");
+	set ("short", "å›­é—¨");
 	set ("long", @LONG
 
-Ò»ÉÈĞ¡ÌúÃÅ¡£ÃÅÉÏĞ´×Å¡°ºóÔ°¡±¶ş×Ö¡£ÃÅÇ°ÊØÎÀÉ­ÑÏ¡£Äã×¢Òâ
-µ½ÃÅÉÏ¹Ò×ÅÒ»¿é´óËø£¬¿´À´Ïë½øÈ¥¼«Îª²»Ò×¡£
+ä¸€æ‰‡å°é“é—¨ã€‚é—¨ä¸Šå†™ç€â€œåå›­â€äºŒå­—ã€‚é—¨å‰å®ˆå«æ£®ä¸¥ã€‚ä½ æ³¨æ„
+åˆ°é—¨ä¸ŠæŒ‚ç€ä¸€å—å¤§é”ï¼Œçœ‹æ¥æƒ³è¿›å»æä¸ºä¸æ˜“ã€‚
 
 LONG);
 
@@ -30,7 +30,7 @@ int valid_leave(object me, string dir)
 {
   if (dir == "north" && 
       member_array("hu xianfeng",me->parse_command_id_list())==-1)
-    return notify_fail("ÄãÒÔÎªË­¶¼¿ÉÒÔËæ±ã³öÈëºóÔ°Âğ?\n");
+    return notify_fail("ä½ ä»¥ä¸ºè°éƒ½å¯ä»¥éšä¾¿å‡ºå…¥åå›­å—?\n");
   return ::valid_leave(me, dir);
 }
 
@@ -46,10 +46,10 @@ int do_open(string arg)
         me = this_player();
 
         if( !arg || arg != "door" ) 
-                return notify_fail("ÄãÒª´ò¿ªÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æ‰“å¼€ä»€ä¹ˆï¼Ÿ\n");
 
         if( !(key = present("jin yaoshi", me)) ) 
-                return notify_fail("Ã»ÓĞÔ¿³×ÔõÃ´¿ªÃÅ£¿\n");
+                return notify_fail("æ²¡æœ‰é’¥åŒ™æ€ä¹ˆå¼€é—¨ï¼Ÿ\n");
 
         //now we are ready to open...
         if( !(nroom = find_object(__DIR__"yuan")) )
@@ -57,7 +57,7 @@ int do_open(string arg)
 
 //        set("exits/north", __DIR__"yuan");
 //        nroom->set("exits/south", __FILE__);
-        message_vision("$NÄÃ³ö"+HIY+"½ğÔ¿³×"+NOR+"£¬´ò¿ªÌúÃÅ, ÇáÇá×ß½øÁËºóÔ°¡£\n", me );
+        message_vision("$Næ‹¿å‡º"+HIY+"é‡‘é’¥åŒ™"+NOR+"ï¼Œæ‰“å¼€é“é—¨, è½»è½»èµ°è¿›äº†åå›­ã€‚\n", me );
 	me->move(nroom);
         me->set_temp("used_huangtong_key", 1);
         destruct(key);

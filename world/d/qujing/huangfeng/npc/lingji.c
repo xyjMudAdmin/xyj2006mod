@@ -4,12 +4,12 @@ inherit NPC;
 #include <ansi.h>
 void create()
 {
-   set_name("Áé¼ªÆÐÈø", ({ "lingji pusa", "ling ji", "pusa" }));
-   set("long","Ò»¸ö´ÈÏéµÄÁéÉ½ÆÐÈø¡£");
-   set("gender", "ÄÐÐÔ");
+   set_name("çµå‰è©è¨", ({ "lingji pusa", "ling ji", "pusa" }));
+   set("long","ä¸€ä¸ªæ…ˆç¥¥çš„çµå±±è©è¨ã€‚");
+   set("gender", "ç”·æ€§");
    set("age", 35);
    set("attitude", "peaceful");
-   set("rank_info/self", "Æ¶É®");
+   set("rank_info/self", "è´«åƒ§");
    set("class", "bonze");
            set("str",24);
    set("per",100);//means no rong-mao description.
@@ -73,10 +73,10 @@ void announce_success (object who)
   who->add("obstacle/number",1);
   who->set("obstacle/hfg","done");
          who->add("daoxing",i+2000);
-me->command("chat "+who->query("name")+"»Æ·çÉ½»Æ·çÁëÊÕ½µ»Æ·ç¹Ö£¡");
-  message("channel:chat",HIY"¡¾¹ý¹ØÕ¶½«¡¿¹ÛÒôÆÐÈø(guanyin pusa)£º"+who->query("name")+"´³¹ýÎ÷ÐÐÈ¡¾­[1;37mµÚÁù¹Ø£¡\n"NOR,users());
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(3)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+me->command("chat "+who->query("name")+"é»„é£Žå±±é»„é£Žå²­æ”¶é™é»„é£Žæ€ªï¼");
+  message("channel:chat",HIY"ã€è¿‡å…³æ–©å°†ã€‘è§‚éŸ³è©è¨(guanyin pusa)ï¼š"+who->query("name")+"é—¯è¿‡è¥¿è¡Œå–ç»[1;37mç¬¬å…­å…³ï¼\n"NOR,users());
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(3)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   who->save();
 }

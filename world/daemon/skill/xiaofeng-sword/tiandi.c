@@ -12,32 +12,32 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕÐ¡¸ÌìµØÍ¬ÊÙ¡¹£¿\n");
-         if(me->query("family/family_name") != "Îå×¯¹Û" )
-                return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¬Ò²ÏëÓÃ¡¸ÌìµØÍ¬ÊÙ¡¹?\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›ã€Œå¤©åœ°åŒå¯¿ã€ï¼Ÿ\n");
+         if(me->query("family/family_name") != "äº”åº„è§‚" )
+                return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼Œä¹Ÿæƒ³ç”¨ã€Œå¤©åœ°åŒå¯¿ã€?\n");
         if(!me->is_fighting())
-                return notify_fail("¡¸ÌìµØÍ¬ÊÙ¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œå¤©åœ°åŒå¯¿ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
 
         if((int)me->query("max_force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") < 500 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
               
         if (me->query_skill_mapped("force")!="zhenyuan-force")
-                return notify_fail("ÌìµØÍ¬ÊÙ±ØÐëÅäºÏÕòÔªÉñ¹¦²ÅÄÜÊ¹ÓÃ¡£\n");
+                return notify_fail("å¤©åœ°åŒå¯¿å¿…é¡»é…åˆé•‡å…ƒç¥žåŠŸæ‰èƒ½ä½¿ç”¨ã€‚\n");
           
 
 
    i=(int)me->query_skill("xiaofeng-sword",1)+(int)me->query_kar();
 
         if( i < 120)
-                return notify_fail("ÄãµÄÏþ·ç²ÐÔÂ½£¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„æ™“é£Žæ®‹æœˆå‰‘çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
 
-   message_vision(HIW"\n$NÇåÐ¥Ò»Éù£ºÊ¹³öÁËÒ»ÕÐ¡¸ÌìµØÍ¬ÊÙ¡¹£¡\n"NOR,me);
+   message_vision(HIW"\n$Næ¸…å•¸ä¸€å£°ï¼šä½¿å‡ºäº†ä¸€æ‹›ã€Œå¤©åœ°åŒå¯¿ã€ï¼\n"NOR,me);
 
    me->delete("env/brief_message");
    target->delete("env/brief_message");

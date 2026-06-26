@@ -4,12 +4,12 @@ inherit F_MASTER;
 
 void create()
 {
-   set_name("¹âÃ÷ÂŞºº", ({ "luo han", "luohan" }));
-   set("title", "Ê®°ËÂŞºº");   
+   set_name("å…‰æ˜ç½—æ±‰", ({ "luo han", "luohan" }));
+   set("title", "åå…«ç½—æ±‰");   
    set("long", @LONG
-ÄÏº£¹ÛÒô×ùÏÂÊ®°ËÂŞºº¡£
+å—æµ·è§‚éŸ³åº§ä¸‹åå…«ç½—æ±‰ã€‚
 LONG);
-   set("gender", "ÄĞĞÔ");
+   set("gender", "ç”·æ€§");
    set("age", 25);
    set("attitude", "heroism");
    set("per", 9);

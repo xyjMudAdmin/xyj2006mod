@@ -4,15 +4,15 @@ inherit ITEM;
 
 void create()
 {
-        set_name(WHT"¾§Ê¯"NOR, ({"jing shi", "shi"}));
+        set_name(WHT"æ™¶çŸ³"NOR, ({"jing shi", "shi"}));
 	set_weight(500);
 	if( clonep() )
     		set_default_object(__FILE__);
   	else {
 		set("no_sell",1);
 		set("value",100);
-		set("unit","¿Å");
-		set("long","Ò»¿éÆÕÍ¨µÄ¾§Ê¯£¬ºÃÏóÊÇ´«ËµÖĞÆß²ÊË®¾§·ç»¯ºóµÄ²úÎï¡£\n");
+		set("unit","é¢—");
+		set("long","ä¸€å—æ™®é€šçš„æ™¶çŸ³ï¼Œå¥½è±¡æ˜¯ä¼ è¯´ä¸­ä¸ƒå½©æ°´æ™¶é£åŒ–åçš„äº§ç‰©ã€‚\n");
 	}
 	setup();
 }

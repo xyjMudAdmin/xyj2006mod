@@ -1,122 +1,122 @@
-// �����硤���μǡ��汾��������
+// 神话世界·西游记·版本４．５０
 /* <SecCrypt CPL V3R05> */
  
-// ������½���qingyu-sword.c
+// 晓风残月剑，qingyu-sword.c
 // created 5-13-97 pickle
 
 /*
-������½�    dodge  -10    parry  0    damage  20
-�˽������������������������ĺ�ʫ�⣬��Ϊ����
-������ϲ��
+晓风残月剑    dodge  -10    parry  0    damage  20
+此剑法用意高妙，轻巧潇洒，剑中颇含诗意，多为江湖
+年少所喜。
 */
 
-// ��µ��գ�ˮ��й�أ������°�����������
-// �ɻ����Σ�˿��������ҹ�꣬�°׷���
-// �𲨵�ת
+// 皓月当空，水银泄地，花明月暗，清雨朦胧
+// 飞花似梦，丝雨如愁，潇湘夜雨，月白风清
+// 金波低转
 
 inherit SKILL;
 #include <ansi.h>
 mapping *action = ({
-   ([   "name":        "��µ���",
+   ([   "name":        "皓月当空",
      "action":
-"$N��ƮƮ������Ծ������$w�������������⻷����$n��$lȦȥ",
+"$N轻飘飘地纵身跃起，手中$w连续划出几个光环，向$n的$l圈去",
      "dodge":     -15,
      "parry":     10,
      "damage":     20,
-     "damage_type":     "����"
+     "damage_type":     "割伤"
    ]),
-   ([   "name":        "ˮ��й��",
+   ([   "name":        "水银泄地",
      "action":
-"$N˫��һ�٣���ֱԾ������$w��ͣ�ز����ţ�\n"
-"����ס$nȫ�������ơ�ˮ��й�ء���Ȼ���޿ײ���",
+"$N双脚一顿，笔直跃起，手中$w不停地颤抖着，\n"
+"笼罩住$n全身。这势「水银泄地」果然是无孔不入",
      "dodge":     -5,
      "parry":     -10,
      "damage":     35,
-     "damage_type":     "����"
+     "damage_type":     "刺伤"
    ]),
-   ([   "name":        "�����°�",
+   ([   "name":        "花明月暗",
      "action":
-"$N����$w�����㺮�⣬ָ��$nǰ��Ѩ����$n��ר����־�ضԸ��Ž��У�\n"
-"����$N������������$n��$l�����ơ������°���������ã�ʵ���ѷ�",
+"$N手中$w带起点点寒光，指向$n前胸穴道。$n正专心致志地对付着剑招，\n"
+"不料$N左手运力拍向$n的$l。这势「花明月暗」亦真亦幻，实是难防",
      "dodge":     -5,
      "parry":     -5,
      "damage":     45,
-     "damage_type":     "����"
+     "damage_type":     "震伤"
    ]),
-   ([   "name":        "��������",
+   ([   "name":        "清雨朦胧",
      "action":
-"$N��$n�������ߣ�����$wȥ��Ʈ��������ֻ����$n�ۻ����ҡ�\n"
-"�ô�������$N������������һ��$w����$n��$l����",
+"$N在$n四周游走，手中$w去势飘忽不定，只看得$n眼花缭乱。\n"
+"趁此良机，$N于朦朦胧胧中一抖$w，向$n的$l疾挑",
      "dodge":     -15,
      "parry":     5,
      "damage":     45,
-     "damage_type":     "����"
+     "damage_type":     "刺伤"
    ]),
-   ([   "name":        "�ɻ�����",
+   ([   "name":        "飞花似梦",
      "action":
-"��ս�У�$N��$n��ǰббԾ��������$w��������һ�������$n��$l",
+"激战中，$N从$n面前斜斜跃过，手中$w划出五朵桃花，点向$n的$l",
      "dodge":     -5,
      "parry":     0,
      "damage":     35,
-     "damage_type":     "����"
+     "damage_type":     "刺伤"
    ]),
-   ([   "name":        "˿�����",
+   ([   "name":        "丝雨如愁",
      "action":
-"$Nչ�����Σ�$w֮�������಻���ز���$n��$l��\n"
-"ʫ�ƣ��ޱ�˿��ϸ��$N�����й�Ȼ���ʫ����ζ",
+"$N展开身形，$w之攻势绵绵不绝地缠向$n的$l。\n"
+"诗云：无边丝雨细如愁。$N的这招果然深得诗中三味",
      "dodge":     -20,
      "parry":     10,
      "damage":     40,
-     "damage_type":     "����"
+     "damage_type":     "割伤"
    ]),
-   ([   "name":        "����ҹ��",
+   ([   "name":        "潇湘夜雨",
      "action":
-"$N��������$w��������㺮�⣬��ס$n���ظ���ֻ��$n��������\n"
-"���С�����ҹ�꡹ֱ��ϸ�����ܣ�$nʵ�ڲ�֪$w��Ҫָ���Լ����Ϻδ�",
+"$N仗起手中$w，带出点点寒光，罩住$n的胸腹，只等$n的破绽。\n"
+"这招「潇湘夜雨」直如细雨般紧密，$n实在不知$w将要指向自己身上何处",
      "dodge":     -5,
      "parry":     -10,
      "damage":     40,
-     "damage_type":     "����"
+     "damage_type":     "刺伤"
    ]),
-   ([   "name":        "�°׷���",
+   ([   "name":        "月白风清",
      "action":
-"$N����$w�й�ֱ�������ٴ���$n��ǰ�ġ�\n"
-"���С��°׷��塹���˶�Ŀһ�¡�$nֻ������һ����$w�Ѵ̵���$l",
+"$N手中$w中宫直进，疾速刺向$n的前心。\n"
+"这招「月白风清」令人耳目一新。$n只觉浑身一紧，$w已刺到了$l",
      "dodge":     -15,
      "parry":     15,
      "damage":     45,
-     "damage_type":     "����"
+     "damage_type":     "刺伤"
    ]),
-   ([   "name":        "�𲨵�ת",
+   ([   "name":        "金波低转",
      "action":
-"$N����$w��$n�����ּ��̣�������$nҪ�м�ʱ��\n"
-"$wȴͻȻת����$n�����㣡���С��𲨵�ת��ȷʵ���Ī��",
+"$N手中$w向$n的右手疾刺，但正当$n要招架时，\n"
+"$w却突然转向了$n的左足！这招「金波低转」确实神鬼莫测",
      "dodge":     -5,
      "parry":     -15,
      "damage":     45,
-     "damage_type":     "����"
+     "damage_type":     "刺伤"
    ]),
-([ "name": "��ǰ����",
+([ "name": "花前月下",
    "action":
-HIC"$Nһ�С���ǰ���¡�,�����϶��²���,ģ����ֺ��,����̵صĹ⾰.\n"
-"�ҽ�ȴ�ǲ�ס����,���ʻ���չ����,���ػ���,ֻ�ε�$n�ۻ�����."NOR,
+HIC"$N一招「花前月下」,左剑自上而下搏击,模拟冰轮横空,清光铺地的光景.\n"
+"右剑却是不住颤动,如鲜花招展风中,来回挥削,只晃得$n眼花撩乱."NOR,
     "dodge": -80,
     "parry": -50,
      "damage": 150,
      "force" : 100,
-    "damage_type": "����"
+    "damage_type": "刺伤"
 ]),
 });
 int valid_learn(object me)
 {
    object ob;
-// if( (string)me->query("gender") !="����")
-//  return notify_fail("������½�ֻ�����Ӳ���ѧϰ!!\n");
+// if( (string)me->query("gender") !="男性")
+//  return notify_fail("晓风残月剑只有男子才能学习!!\n");
    if( (int)me->query("max_force") < 50 )
-     return notify_fail("���������Ϊ�����������½�ѧ��Ҳû�á�\n");
+     return notify_fail("你的内力修为不够深，晓风残月剑学了也没用。\n");
    if (!(ob = me->query_temp("weapon"))
       || (string)ob->query("skill_type") != "sword" )
-     return notify_fail("���������һ����������ϰ������\n");
+     return notify_fail("你必须先找一柄剑才能练习剑法。\n");
    return 1;
 }
 
@@ -124,17 +124,17 @@ int practice_skill(object me)
 {
    int dod=(int)me->query_skill("dodge");
    int swo=(int)me->query_skill("xiaofeng-sword");
-    if( (string)me->query("gender") !="����")
-   return notify_fail("������½�ֻ�����Ӳſ�����ϰ!!\n");
+    if( (string)me->query("gender") !="男性")
+   return notify_fail("晓风残月剑只有男子才可以练习!!\n");
 if (dod<swo/2)
-     return notify_fail("������������Ͻ���������ȥ�ܿ��ܻ��˵��Լ���\n");
+     return notify_fail("你的身法跟不上剑法，练下去很可能会伤到自己。\n");
    if ((int)me->query("kee") < 30)
-     return notify_fail("������Ƿ�ѣ�ǿ��������·罣�к����档\n");
+     return notify_fail("你体质欠佳，强练晓风残月风剑有害无益。\n");
    if ((int)me->query("force") < 5)
-     return notify_fail("���������㣬ǿ��������·罣���߻���ħ��Σ�ա�\n");
+     return notify_fail("你内力不足，强练晓风残月风剑有走火入魔的危险。\n");
    me->receive_damage("kee", 30);
    me->add("force", -5);
-   message_vision("$NĬĬ������һ�����Ȼ������һ��������½���\n", me);
+   message_vision("$N默默回忆了一会儿，然后练了一遍晓风残月剑。\n", me);
    return 1;
 }
 

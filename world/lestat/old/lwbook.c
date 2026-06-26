@@ -15,21 +15,21 @@ void announce(object who)
     if(!this_object()) return;
     if(!who) return;
     CHANNEL_D->do_channel(this_object(), "rumor", 
-            who->query("name")+"µÃµ½ÁË"+name()+"£¡\n");
+            who->query("name")+"å¾—åˆ°äº†"+name()+"ï¼\n");
 }
 
 void create()
 {
-        set_name(HIW "¡¶¾Å×ªÕæ¾­¡·" NOR, ({"jiuzhuan zhenjing", "zhenjing"}));
+        set_name(HIW "ã€Šä¹è½¬çœŸç»ã€‹" NOR, ({"jiuzhuan zhenjing", "zhenjing"}));
         set_weight(5);
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("unit", "±¾");
+                set("unit", "æœ¬");
 set("no_give",1);
 set("no_drop",1);
 set("no_get",1);
-                set("long", "Ò»±¾µã½âĞşĞşÉñ»úµÄ¾Å×ªÕæ¾­£¬ÉÏÃæë³ëµôÁÈÆ¡£¡£¡£\n");
+                set("long", "ä¸€æœ¬ç‚¹è§£ç„ç„ç¥æœºçš„ä¹è½¬çœŸç»ï¼Œä¸Šé¢æ°¤æ°²è¢…ç»•ã€‚ã€‚ã€‚\n");
                 set("value", 10000);
 
         }
@@ -44,7 +44,7 @@ int do_read(string arg)
 
         object me = this_player();
   
-        if (!id(arg)) return notify_fail("ÄãÒª¶ÁÊ²Ã´£¿\n");
+        if (!id(arg)) return notify_fail("ä½ è¦è¯»ä»€ä¹ˆï¼Ÿ\n");
         
 
   
@@ -55,7 +55,7 @@ int do_read(string arg)
         j = random(1000);
 
 
-        message_vision(HIB "$NÆÈ²»¼°´ıµØ·­ÔÄ×Å¡¶¾Å×ªÕæ¾­¡·£¡ \nºßºßß´ß´µØ¶ÁÁËÆğÀ´£¬¿ÚË®Ö±Á÷¡£\n" NOR, me);  
+        message_vision(HIB "$Nè¿«ä¸åŠå¾…åœ°ç¿»é˜…ç€ã€Šä¹è½¬çœŸç»ã€‹ï¼ \nå“¼å“¼å½å½åœ°è¯»äº†èµ·æ¥ï¼Œå£æ°´ç›´æµã€‚\n" NOR, me);  
 //	if (!me->query("wizgift/jinchai")) 
 //	{
 	me->add("wizgift/jinchai",1);
@@ -63,16 +63,16 @@ int do_read(string arg)
         me->add("potential",j+800);
         me->add("combat_exp",j+3000);
 	log_file("static/jinchai","["+ctime(time())+"] "+
-        sprintf("%s(%s)¶ÁÁË%O\n",
+        sprintf("%s(%s)è¯»äº†%O\n",
          this_player()->query("name"),this_player()->query("id"),
  this_object()));
         
-        tell_object (me,"Äã·Â·ğÁìÎòÁËĞ©Ìì»úµØÀí£¬µÃµ½ÁË"+chinese_number(3)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀĞĞ
-ºÍ"+chinese_number(j+3000)+"µãÎäÑ§£¬ÒÔ¼°"+chinese_number(j+800)+"µãÇ±ÄÜ£¡
-Ğëô§¡£¡£¡£¡£¡£
-¡¶¾Å×ªÕæ¾­¡·»¯×÷Ò»Ö»°×º×³åÌì¶øÈ¥£¬Äã²»½ûßñĞê²»ÒÑ¡£\n");
+        tell_object (me,"ä½ ä»¿ä½›é¢†æ‚Ÿäº†äº›å¤©æœºåœ°ç†ï¼Œå¾—åˆ°äº†"+chinese_number(3)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œ
+å’Œ"+chinese_number(j+3000)+"ç‚¹æ­¦å­¦ï¼Œä»¥åŠ"+chinese_number(j+800)+"ç‚¹æ½œèƒ½ï¼
+é¡»è‡¾ã€‚ã€‚ã€‚ã€‚ã€‚
+ã€Šä¹è½¬çœŸç»ã€‹åŒ–ä½œä¸€åªç™½é¹¤å†²å¤©è€Œå»ï¼Œä½ ä¸ç¦å”å˜˜ä¸å·²ã€‚\n");
 //	}
         destruct(this_object());
 

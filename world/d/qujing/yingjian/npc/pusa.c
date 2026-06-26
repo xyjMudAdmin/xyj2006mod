@@ -4,15 +4,15 @@ inherit NPC;
 #include <ansi.h>
 void create()
 {
-   set_name("½ÒÚÐ", ({ "jie di"}));
-   set("title", "¹ÛÒôÊÌÕß");
+   set_name("æ­è°›", ({ "jie di"}));
+   set("title", "è§‚éŸ³ä¾è€…");
    set("long", @LONG
-¹ÛÒôÆÐÈøµÄÊÌÕß¡£
+è§‚éŸ³è©è¨çš„ä¾è€…ã€‚
 LONG);
-   set("gender", "ÄÐÐÔ");
+   set("gender", "ç”·æ€§");
    set("age", 35);
    set("attitude", "peaceful");
-   set("rank_info/self", "Æ¶É®");
+   set("rank_info/self", "è´«åƒ§");
    set("class", "bonze");
    set("str",24);
    set("per",100);//means no rong-mao description.
@@ -75,18 +75,18 @@ void announce_success (object who)
     return;  
     
   i = random(600);
-  message_vision (HIY"Ò»Æ¬ÏéÔÆ¹ýºó£¬½ÒÚÐ³öÏÖÔÚÄãÃæÇ°£¡\n",who);
-  message_vision (HIY"\nÖ»Ìý½ÒÚÐÅ­³âÒ»Éù°½ÈòÁúÍõÓñÁúÈýÌ«×Ó»¹²»°Ý¹ýÈ¡¾­ÈË£¡\n",who);
-  message_vision (HIY"\nºöÈ»°×ÁúÆËµ¹ÔÚµØ£¬±ä³ÉÁËÒ»Æ¥°×Âí¡£\n",who);
+  message_vision (HIY"ä¸€ç‰‡ç¥¥äº‘è¿‡åŽï¼Œæ­è°›å‡ºçŽ°åœ¨ä½ é¢å‰ï¼\n",who);
+  message_vision (HIY"\nåªå¬æ­è°›æ€’æ–¥ä¸€å£°æ•–é—°é¾™çŽ‹çŽ‰é¾™ä¸‰å¤ªå­è¿˜ä¸æ‹œè¿‡å–ç»äººï¼\n",who);
+  message_vision (HIY"\nå¿½ç„¶ç™½é¾™æ‰‘å€’åœ¨åœ°ï¼Œå˜æˆäº†ä¸€åŒ¹ç™½é©¬ã€‚\n",who);
   horse->move(here);
   who->add("obstacle/number",1);
 who->set("obstacle/yj","done");
   who->add("daoxing",i+8000);
-  command("chat "+who->query("name")+"Ó¥³î½§½µ·þ°×ÁúÂí£¡");
-command("chat "+who->query("name")+"Ë³Àû´³¹ýÎ÷ÐÐÓÖÒ»¹Ø£¡");
-  tell_object (who,"ÄãÓ®µÃÁË"+chinese_number(4)+"Äê"+
-                   chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+  command("chat "+who->query("name")+"é¹°æ„æ¶§é™æœç™½é¾™é©¬ï¼");
+command("chat "+who->query("name")+"é¡ºåˆ©é—¯è¿‡è¥¿è¡Œåˆä¸€å…³ï¼");
+  tell_object (who,"ä½ èµ¢å¾—äº†"+chinese_number(4)+"å¹´"+
+                   chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
 	  command("wave");
 	  who->save();
 }

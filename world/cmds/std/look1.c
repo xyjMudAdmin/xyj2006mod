@@ -16,81 +16,81 @@ int look_room_item(object me, string arg);
 string do_query(object obj);
 // mon 6/6/98
 string *peep_msg = ({
-	"ºÃÏñÓĞÈËÌ½Í·Ì½ÄÔµØÏòÕâ±ßÕÅÍûÁË¼¸ÑÛ¡£\n",
-	"$NÌ½Í·Ì½ÄÔµØÏòÕâ±ßÕÅÍûÁË¼¸ÑÛ¡£\n",
-	"ÄãºöÈ»¾õµÃËÆºõÓĞË«ÑÛ¾¦ÔÚ±³ºó¶¢×ÅÄã¿´¡£\n",
+	"å¥½åƒæœ‰äººæ¢å¤´æ¢è„‘åœ°å‘è¿™è¾¹å¼ æœ›äº†å‡ çœ¼ã€‚\n",
+	"$Næ¢å¤´æ¢è„‘åœ°å‘è¿™è¾¹å¼ æœ›äº†å‡ çœ¼ã€‚\n",
+	"ä½ å¿½ç„¶è§‰å¾—ä¼¼ä¹æœ‰åŒçœ¼ç›åœ¨èƒŒåç›¯ç€ä½ çœ‹ã€‚\n",
 	});
 
 string *look_level_boy = ({
- BLU "Ã¼ÍáÑÛĞ±£¬ğøÍ·Ñ¢½Å£¬²»ÏóÈËÑù\n" NOR,
- BLU "ßÚÑÀßÖ×ì£¬ºÚÈç¹øµ×£¬Ææ³óÎŞ±È\n" NOR,
- BLU "ÃæÈç½ÛÆ¤£¬Í·Ö×ÈçÖí£¬ÈÃÈË²»ÏëÔÙ¿´µÚ¶şÑÛ\n" NOR,
- HIB "ÔôÃ¼ÊóÑÛ£¬Éí¸ßÈı³ß£¬ÍğÈôºï×´\n" NOR,
- HIB "·ÊÍ·´ó¶ú£¬¸¹Ô²Èç¹Ä£¬ÊÖ½Å¶Ì´Ö£¬ÁîÈË·¢Ğ¦\n" NOR,
- NOR "Ãæ¼Õ°¼Ïİ£¬Êİ¹ÇÁæØê£¬¿ÉÁ¯¿ÉÌ¾\n" NOR,
- NOR "ÉµÍ·ÉµÄÔ£¬³Õ³Õº©º©£¬¿´À´µ¹Ò²ÀÏÊµ\n" NOR,
- NOR "ÏàÃ²Æ½Æ½£¬²»»á¸øÈËÁôÏÂÊ²Ã´Ó¡Ïó\n" NOR,
- YEL "°ò´óÑüÔ²£¬ÂúÁ³ºáÈâ£¬¶ñĞÎ¶ñÏà\n" NOR,
- YEL "ÑüÔ²±³ºñ£¬ÃæÀ«¿Ú·½£¬¹Ç¸ñ²»·²\n" NOR,
- RED "Ã¼Ä¿ÇåĞã£¬¶ËÕı´ó·½£¬Ò»±íÈË²Å\n" NOR,
- RED "Ë«ÑÛ¹â»ªÓ¨Èó£¬Í¸³öÉãÈËĞÄÆÇµÄ¹âÃ¢\n" NOR,
- HIY "¾Ù¶¯ÈçĞĞÔÆÓÎË®£¬¶ÀÔÌ·çÇé£¬ÎüÒıËùÓĞÒìĞÔÄ¿¹â\n" NOR,
- HIY "Ë«Ä¿ÈçĞÇ£¬Ã¼ÉÒ´«Çé£¬Ëù¼ûÕßÎŞ²»ÎªÖ®ĞÄ¶¯\n" NOR,
- HIR "·ÛÃæÖì´½£¬Éí×Ë¿¡ÇÎ£¬¾ÙÖ¹·çÁ÷ÎŞÏŞ\n" NOR,
- HIR "·áÉñÈçÓñ£¬Ä¿ËÆÀÊĞÇ£¬ÁîÈË¹ıÄ¿ÄÑÍü\n" NOR,
- MAG "ÃæÈçÃÀÓñ£¬·Û×±Óñ×Á£¬¿¡ÃÀ²»·²\n" NOR,
- MAG "Æ®Òİ³ö³¾£¬äìÈ÷¾øÂ×\n" NOR,
- MAG "·áÉñ¿¡ÀÊ£¬³¤ÉíÓñÁ¢£¬ÍğÈçÓñÊ÷ÁÙ·ç\n" NOR,
- HIM "ÉñÇåÆøË¬£¬¹Ç¸ñÇåÆæ£¬ÍğÈôÏÉÈË\n" NOR,
- HIM "Ò»ÅÉÉñÈËÆø¶È£¬ÏÉ·çµÀ¹Ç£¬¾ÙÖ¹³ö³¾\n" NOR,
+ BLU "çœ‰æ­ªçœ¼æ–œï¼Œç˜Œå¤´ç™£è„šï¼Œä¸è±¡äººæ ·\n" NOR,
+ BLU "å‘²ç‰™å’§å˜´ï¼Œé»‘å¦‚é”…åº•ï¼Œå¥‡ä¸‘æ— æ¯”\n" NOR,
+ BLU "é¢å¦‚æ¡”çš®ï¼Œå¤´è‚¿å¦‚çŒªï¼Œè®©äººä¸æƒ³å†çœ‹ç¬¬äºŒçœ¼\n" NOR,
+ HIB "è´¼çœ‰é¼ çœ¼ï¼Œèº«é«˜ä¸‰å°ºï¼Œå®›è‹¥çŒ´çŠ¶\n" NOR,
+ HIB "è‚¥å¤´å¤§è€³ï¼Œè…¹åœ†å¦‚é¼“ï¼Œæ‰‹è„šçŸ­ç²—ï¼Œä»¤äººå‘ç¬‘\n" NOR,
+ NOR "é¢é¢Šå‡¹é™·ï¼Œç˜¦éª¨ä¼¶ä»ƒï¼Œå¯æ€œå¯å¹\n" NOR,
+ NOR "å‚»å¤´å‚»è„‘ï¼Œç—´ç—´æ†¨æ†¨ï¼Œçœ‹æ¥å€’ä¹Ÿè€å®\n" NOR,
+ NOR "ç›¸è²Œå¹³å¹³ï¼Œä¸ä¼šç»™äººç•™ä¸‹ä»€ä¹ˆå°è±¡\n" NOR,
+ YEL "è†€å¤§è…°åœ†ï¼Œæ»¡è„¸æ¨ªè‚‰ï¼Œæ¶å½¢æ¶ç›¸\n" NOR,
+ YEL "è…°åœ†èƒŒåšï¼Œé¢é˜”å£æ–¹ï¼Œéª¨æ ¼ä¸å‡¡\n" NOR,
+ RED "çœ‰ç›®æ¸…ç§€ï¼Œç«¯æ­£å¤§æ–¹ï¼Œä¸€è¡¨äººæ‰\n" NOR,
+ RED "åŒçœ¼å…‰åè¹æ¶¦ï¼Œé€å‡ºæ‘„äººå¿ƒé­„çš„å…‰èŠ’\n" NOR,
+ HIY "ä¸¾åŠ¨å¦‚è¡Œäº‘æ¸¸æ°´ï¼Œç‹¬è•´é£æƒ…ï¼Œå¸å¼•æ‰€æœ‰å¼‚æ€§ç›®å…‰\n" NOR,
+ HIY "åŒç›®å¦‚æ˜Ÿï¼Œçœ‰æ¢¢ä¼ æƒ…ï¼Œæ‰€è§è€…æ— ä¸ä¸ºä¹‹å¿ƒåŠ¨\n" NOR,
+ HIR "ç²‰é¢æœ±å”‡ï¼Œèº«å§¿ä¿Šä¿ï¼Œä¸¾æ­¢é£æµæ— é™\n" NOR,
+ HIR "ä¸°ç¥å¦‚ç‰ï¼Œç›®ä¼¼æœ—æ˜Ÿï¼Œä»¤äººè¿‡ç›®éš¾å¿˜\n" NOR,
+ MAG "é¢å¦‚ç¾ç‰ï¼Œç²‰å¦†ç‰ç¢ï¼Œä¿Šç¾ä¸å‡¡\n" NOR,
+ MAG "é£˜é€¸å‡ºå°˜ï¼Œæ½‡æ´’ç»ä¼¦\n" NOR,
+ MAG "ä¸°ç¥ä¿Šæœ—ï¼Œé•¿èº«ç‰ç«‹ï¼Œå®›å¦‚ç‰æ ‘ä¸´é£\n" NOR,
+ HIM "ç¥æ¸…æ°”çˆ½ï¼Œéª¨æ ¼æ¸…å¥‡ï¼Œå®›è‹¥ä»™äºº\n" NOR,
+ HIM "ä¸€æ´¾ç¥äººæ°”åº¦ï¼Œä»™é£é“éª¨ï¼Œä¸¾æ­¢å‡ºå°˜\n" NOR,
 });
 
 string *look_level_girl = ({
-  BLU "³óÈçÎŞÑÎ£¬×´ÈçÒ¹²æ\n" NOR,
-  BLU "Íá±ÇĞ±ÑÛ£¬Á³É«»Ò°Ü£¬Ö±Èç¹í¹ÖÒ»°ã\n" NOR,
-  BLU "°Ë×ÖÃ¼£¬Èı½ÇÑÛ£¬¼¦Æ¤»Æ·¢£¬ÈÃÈËÒ»¼û¾ÍÏëÍÂ\n" NOR,
-  HIB "ÑÛĞ¡Èç¶¹£¬Ã¼Ã«Ï¡Êè£¬ÊÖÈçºï×¦£¬²»³ÉÈËÑù\n" NOR,
-  HIB "Ò»×ì´ó±©ÑÀ£¬ÈÃÈËÒ»¿´¾ÍÃ»ºÃ¸Ğ\n" NOR,
-  NOR "ÂúÁ³¸í´ñ£¬Æ¤É«´ÖºÚ£¬³óÂª²»¿°\n" NOR,
-  NOR "¸É»Æ¿İÊİ£¬Á³É«À°»Æ£¬ºÁÎŞÅ®ÈËÎ¶\n" NOR,
-  YEL "Éí²ÄÊİĞ¡£¬¼¡·ôÎŞ¹â£¬Á½ÑÛÎŞÉñ\n" NOR,
-  YEL "Ëä²»±êÖÂ£¬µ¹Ò²°×¾»£¬ÓĞĞ©¶¯ÈËÖ®´¦\n" NOR,
-  RED "¼¡·ôÎ¢·á£¬ÑÅµ­ÎÂÍğ£¬ÇåĞÂ¿ÉÈË\n" NOR,
-  RED "ÏÊÑŞåûÃÄ£¬¼¡·ôÓ¨Í¸£¬ÒıÈËåÚË¼\n" NOR,
-  HIR "½¿Ğ¡Ááçç£¬ÍğÈç·ÉÑàÔÙÊÀ£¬³ş³ş¶¯ÈË\n" NOR,
-  HIR "ÈùÄıĞÂÀó£¬¼¡·ôÊ¤Ñ©£¬Ä¿ÈôÇïË®" NOR,
-  HIW "·ÛÄÛ°×ÖÁ£¬ÈçÉÖÒ©ÁıÑÌ£¬ÎíÀï¿´»¨\n" NOR,
-  HIW "·áĞØÏ¸Ñü£¬Ñıæ¬¶à×Ë£¬ÈÃÈËÒ»¿´¾ÍĞÄÌø²»ÒÑ\n" NOR,
-  MAG "½¿Èô´º»¨£¬ÃÄÈçÇïÔÂ£¬ÕæµÄÄÜ³ÁÓãÂäÑã\n" NOR,
-  MAG "Ã¼Ä¿Èç»­£¬¼¡·ôÊ¤Ñ©£¬Õæ¿ÉÎ½±ÕÔÂĞß»¨\n" NOR,
-  MAG "ÆøÖÊÃÀÈçÀ¼£¬²Å»ªğ¥±ÈÉ½£¬ÁîÈË¼ûÖ®ÍüË×\n" NOR,
-  HIM "²ÓÈôÃ÷Ï¼£¬±¦ÈóÈçÓñ£¬»ĞÈçÉñåúÏÉ×Ó\n" NOR,
-  HIM "ÃÀÈôÌìÏÉ£¬²»Õ´Ò»Ë¿ÑÌ³¾" NOR,
-  HIM "ÍğÈç"+HIW+"Óñµñ±ùËÜ"+HIM+"£¬ËÆÃÎËÆ»Ã£¬ÒÑ²»ÔÙÊÇ·²¼äÈËÎï\n" NOR,
+  BLU "ä¸‘å¦‚æ— ç›ï¼ŒçŠ¶å¦‚å¤œå‰\n" NOR,
+  BLU "æ­ªé¼»æ–œçœ¼ï¼Œè„¸è‰²ç°è´¥ï¼Œç›´å¦‚é¬¼æ€ªä¸€èˆ¬\n" NOR,
+  BLU "å…«å­—çœ‰ï¼Œä¸‰è§’çœ¼ï¼Œé¸¡çš®é»„å‘ï¼Œè®©äººä¸€è§å°±æƒ³å\n" NOR,
+  HIB "çœ¼å°å¦‚è±†ï¼Œçœ‰æ¯›ç¨€ç–ï¼Œæ‰‹å¦‚çŒ´çˆªï¼Œä¸æˆäººæ ·\n" NOR,
+  HIB "ä¸€å˜´å¤§æš´ç‰™ï¼Œè®©äººä¸€çœ‹å°±æ²¡å¥½æ„Ÿ\n" NOR,
+  NOR "æ»¡è„¸ç–™ç˜©ï¼Œçš®è‰²ç²—é»‘ï¼Œä¸‘é™‹ä¸å ª\n" NOR,
+  NOR "å¹²é»„æ¯ç˜¦ï¼Œè„¸è‰²è…Šé»„ï¼Œæ¯«æ— å¥³äººå‘³\n" NOR,
+  YEL "èº«æç˜¦å°ï¼Œè‚Œè‚¤æ— å…‰ï¼Œä¸¤çœ¼æ— ç¥\n" NOR,
+  YEL "è™½ä¸æ ‡è‡´ï¼Œå€’ä¹Ÿç™½å‡€ï¼Œæœ‰äº›åŠ¨äººä¹‹å¤„\n" NOR,
+  RED "è‚Œè‚¤å¾®ä¸°ï¼Œé›…æ·¡æ¸©å®›ï¼Œæ¸…æ–°å¯äºº\n" NOR,
+  RED "é²œè‰³å¦åªšï¼Œè‚Œè‚¤è¹é€ï¼Œå¼•äººéæ€\n" NOR,
+  HIR "å¨‡å°ç²ç‘ï¼Œå®›å¦‚é£ç‡•å†ä¸–ï¼Œæ¥šæ¥šåŠ¨äºº\n" NOR,
+  HIR "è…®å‡æ–°è”ï¼Œè‚Œè‚¤èƒœé›ªï¼Œç›®è‹¥ç§‹æ°´" NOR,
+  HIW "ç²‰å«©ç™½è‡³ï¼Œå¦‚èŠè¯ç¬¼çƒŸï¼Œé›¾é‡Œçœ‹èŠ±\n" NOR,
+  HIW "ä¸°èƒ¸ç»†è…°ï¼Œå¦–å¨†å¤šå§¿ï¼Œè®©äººä¸€çœ‹å°±å¿ƒè·³ä¸å·²\n" NOR,
+  MAG "å¨‡è‹¥æ˜¥èŠ±ï¼Œåªšå¦‚ç§‹æœˆï¼ŒçœŸçš„èƒ½æ²‰é±¼è½é›\n" NOR,
+  MAG "çœ‰ç›®å¦‚ç”»ï¼Œè‚Œè‚¤èƒœé›ªï¼ŒçœŸå¯è°“é—­æœˆç¾èŠ±\n" NOR,
+  MAG "æ°”è´¨ç¾å¦‚å…°ï¼Œæ‰åé¦¥æ¯”å±±ï¼Œä»¤äººè§ä¹‹å¿˜ä¿—\n" NOR,
+  HIM "ç¿è‹¥æ˜éœï¼Œå®æ¶¦å¦‚ç‰ï¼Œæå¦‚ç¥å¦ƒä»™å­\n" NOR,
+  HIM "ç¾è‹¥å¤©ä»™ï¼Œä¸æ²¾ä¸€ä¸çƒŸå°˜" NOR,
+  HIM "å®›å¦‚"+HIW+"ç‰é›•å†°å¡‘"+HIM+"ï¼Œä¼¼æ¢¦ä¼¼å¹»ï¼Œå·²ä¸å†æ˜¯å‡¡é—´äººç‰©\n" NOR,
 });
 
 string *per_msg_kid1 = ({
-        CYN "ÔÂÃ¼ĞÇÑÛ£¬ÁéÆøÊ®×ã¡£\n" NOR,
-        CYN "»úÁé»îÆÃ£¬ÉñÌ¬·Ç·²¡£\n" NOR,
-        CYN "ÃæÈôÇïÔÂ£¬É«ÈçÏş»¨¡£\n" NOR,
+        CYN "æœˆçœ‰æ˜Ÿçœ¼ï¼Œçµæ°”åè¶³ã€‚\n" NOR,
+        CYN "æœºçµæ´»æ³¼ï¼Œç¥æ€éå‡¡ã€‚\n" NOR,
+        CYN "é¢è‹¥ç§‹æœˆï¼Œè‰²å¦‚æ™“èŠ±ã€‚\n" NOR,
 });
 
 string *per_msg_kid2 = ({
-        CYN "Â¡¶î´óÑÛ£¬Á³É«ºìÈó¡£\n" NOR,
-        CYN "ÅÖÅÖà½à½£¬¶ºÈËÏ²»¶¡£\n" NOR,
-        CYN "Ï¸Æ¤ÄÛÈâ£¬¿Ú³İÁæÀş¡£\n" NOR,
+        CYN "éš†é¢å¤§çœ¼ï¼Œè„¸è‰²çº¢æ¶¦ã€‚\n" NOR,
+        CYN "èƒ–èƒ–å˜Ÿå˜Ÿï¼Œé€—äººå–œæ¬¢ã€‚\n" NOR,
+        CYN "ç»†çš®å«©è‚‰ï¼Œå£é½¿ä¼¶ä¿ã€‚\n" NOR,
 });
 
 string *per_msg_kid3 = ({
-        CYN "Éí²Äïó°«£¬ÉµÀïÉµÆø¡£\n" NOR,
-        CYN "·Ê·ÊÅÖÅÖ£¬Ğ¡±ÇĞ¡ÑÛ¡£\n" NOR,
-        CYN "´ôÍ·´ôÄÔ£¬±¿ÊÖ±¿½Å¡£\n" NOR,
+        CYN "èº«æçŸ¬çŸ®ï¼Œå‚»é‡Œå‚»æ°”ã€‚\n" NOR,
+        CYN "è‚¥è‚¥èƒ–èƒ–ï¼Œå°é¼»å°çœ¼ã€‚\n" NOR,
+        CYN "å‘†å¤´å‘†è„‘ï¼Œç¬¨æ‰‹ç¬¨è„šã€‚\n" NOR,
 });
 
 string *per_msg_kid4 = ({
-        CYN "ÅîÍ·¹¸½Å£¬Á³»Æ¼¡Êİ¡£\n" NOR,
-        CYN "ÉñÈçÄ¾¼¦£¬ÃæÓĞ²¡É«¡£\n" NOR,
-        CYN "Îå¹Ù²»Õû£¬ËÄÖ«²»½à¡£\n" NOR,
+        CYN "è“¬å¤´å¢è„šï¼Œè„¸é»„è‚Œç˜¦ã€‚\n" NOR,
+        CYN "ç¥å¦‚æœ¨é¸¡ï¼Œé¢æœ‰ç—…è‰²ã€‚\n" NOR,
+        CYN "äº”å®˜ä¸æ•´ï¼Œå››è‚¢ä¸æ´ã€‚\n" NOR,
 });
 
 // snowcat 12/20/97
@@ -101,7 +101,7 @@ string ride_suffix (object me)
 
   ridee = me->ride();
   if (ridee)
-    ridemsg = ridee->query("ride/msg")+"ÔÚ"+ridee->name()+"ÉÏ";
+    ridemsg = ridee->query("ride/msg")+"åœ¨"+ridee->name()+"ä¸Š";
   return ridemsg;
 }
 //add by JackyBoy@XAJH 2006/5/6
@@ -147,11 +147,11 @@ int look_room(object me, object env)
 	string ridemsg = "";
 
 	if( !env ) {
-		write("ÄãµÄËÄÖÜ»ÒÃÉÃÉµØÒ»Æ¬£¬Ê²Ã´Ò²Ã»ÓĞ¡£\n");
+		write("ä½ çš„å››å‘¨ç°è’™è’™åœ°ä¸€ç‰‡ï¼Œä»€ä¹ˆä¹Ÿæ²¡æœ‰ã€‚\n");
 		return 1;
 	}
 	  str = sprintf( "%s  %s\n    %s%s",
-     env->query("short")?(env->query("outdoors")?HIR"¡¼"HIG+(string)env->query("short")+HIR"¡½"NOR:HIR"¡¼"HIY+(string)env->query("short")+HIR"¡½"NOR): "",
+     env->query("short")?(env->query("outdoors")?HIR"ã€–"HIG+(string)env->query("short")+HIR"ã€—"NOR:HIR"ã€–"HIY+(string)env->query("short")+HIR"ã€—"NOR): "",
      wizardp(me)?WHT+" - "+file_name(env)+NOR: "",
      env->query("long")? env->query("long"): "\n",
      env->query("outdoors")? NATURE_D->outdoor_room_description() : "" );
@@ -163,21 +163,21 @@ int look_room(object me, object env)
 				dirs[i] = 0;
 		dirs -= ({ 0 });
 		if (env->query("no_look") && !wizardp(me))
-			str += "    ÕâÀïµÄ³öÂ·¿´²»Çå³ş¡£\n";
+			str += "    è¿™é‡Œçš„å‡ºè·¯çœ‹ä¸æ¸…æ¥šã€‚\n";
 		else if( sizeof(dirs)==0 )
-			str += "    ÕâÀïÃ»ÓĞÈÎºÎÃ÷ÏÔµÄ³öÂ·¡£\n";
+			str += "    è¿™é‡Œæ²¡æœ‰ä»»ä½•æ˜æ˜¾çš„å‡ºè·¯ã€‚\n";
 		else if( sizeof(dirs)==1 ) {
-			str += "    ÕâÀïÎ¨Ò»µÄ³ö¿ÚÊÇ " + BOLD + dirs[0] + NOR;
+			str += "    è¿™é‡Œå”¯ä¸€çš„å‡ºå£æ˜¯ " + BOLD + dirs[0] + NOR;
 			if (env->query("no_look"))
-			    	str += "<¿´²»¼û>";
-			str += "¡£\n";
+			    	str += "<çœ‹ä¸è§>";
+			str += "ã€‚\n";
 
 		} else {
-			str += sprintf("    ÕâÀïÃ÷ÏÔµÄ³ö¿ÚÊÇ " + BOLD + "%s" + NOR + " ºÍ " + BOLD + "%s" + NOR,
-				implode(dirs[0..sizeof(dirs)-2], "¡¢"), dirs[sizeof(dirs)-1]);
+			str += sprintf("    è¿™é‡Œæ˜æ˜¾çš„å‡ºå£æ˜¯ " + BOLD + "%s" + NOR + " å’Œ " + BOLD + "%s" + NOR,
+				implode(dirs[0..sizeof(dirs)-2], "ã€"), dirs[sizeof(dirs)-1]);
 			if (env->query("no_look"))
-			    	str += " <¿´²»¼û>";
-			str += "¡£\n";
+			    	str += " <çœ‹ä¸è§>";
+			str += "ã€‚\n";
 		
 		} 
 	}
@@ -192,7 +192,7 @@ int look_room(object me, object env)
 		if( inv[i]==me ) continue;
 		if (env->query("no_look"))
 		{
-		    	str1 += "  " + "Ä£ºıµÄÓ°×Ó";
+		    	str1 += "  " + "æ¨¡ç³Šçš„å½±å­";
 			if (! wizardp(me))
 			{
 			    	str1 += "\n";
@@ -206,7 +206,7 @@ int look_room(object me, object env)
 		else	
 			str1 += "  " + inv[i]->short();
 		if (env->query("no_look"))
-		    	str1 += " <¿´²»¼û>";
+		    	str1 += " <çœ‹ä¸è§>";
 	    	str1 += "\n";
 		str2 = str1 + str2;
 	}
@@ -253,7 +253,7 @@ int look_item(object me, object obj)
 	inv = all_inventory(obj);
 	if( sizeof(inv) ) {
 		inv = map_array(inv, "inventory_look", this_object() );
-		message("vision", sprintf("ÀïÃæÓĞ£º\n  %s\n",
+		message("vision", sprintf("é‡Œé¢æœ‰ï¼š\n  %s\n",
 			implode(inv, "\n  ") ), me);
 	}
 	return 1;
@@ -271,25 +271,25 @@ string per_status_msg(int age, int per, string gender)
 		else 	return ( per_msg_kid4[random(sizeof(per_msg_kid4))]);
 		}
 		
-	if ( gender == "ÄĞĞÔ" ) {
+	if ( gender == "ç”·æ€§" ) {
 		if ( per>=10&&per<=30 )
 			return ( look_level_boy[per-10]);
 		else if (per>30)
 		       return ( look_level_boy[20]);
-		else return "³¤µÃÔõÑùÄãÃ»Ê²Ã´¸ÅÄî¡£\n";
+		else return "é•¿å¾—æ€æ ·ä½ æ²¡ä»€ä¹ˆæ¦‚å¿µã€‚\n";
 
 		}
 		
-	if ( gender == "Å®ĞÔ" ) {
+	if ( gender == "å¥³æ€§" ) {
 		if ( per>=10&&per<=29 )
 			return ( look_level_girl[per-10]);
 		else if (per>29)
 		       return ( look_level_girl[20]);
-		else return "³¤µÃÔõÑùÄãÃ»Ê²Ã´¸ÅÄî¡£\n";
+		else return "é•¿å¾—æ€æ ·ä½ æ²¡ä»€ä¹ˆæ¦‚å¿µã€‚\n";
 
                 }
 	else return "";
-//	else return "³¤µÃÔõÑùÄãÃ»Ê²Ã´¸ÅÄî¡£\n";
+//	else return "é•¿å¾—æ€æ ·ä½ æ²¡ä»€ä¹ˆæ¦‚å¿µã€‚\n";
 }
 
 int look_living(object me, object obj)
@@ -315,7 +315,7 @@ int look_living(object me, object obj)
 		ogender=obj->query("gender");
 		orace=obj->query("race");
 		oage=obj->query("age");
-//fake_age is set as the age when player ²»¶éÂÖ»Ø¡£
+//fake_age is set as the age when player ä¸å •è½®å›ã€‚
 //so later on, he/she always looks like the age of that time:)
 //but need a "look" to activate all the relatived settings...weiqi
 //only when one is not in the status of "bian", check his/her
@@ -352,7 +352,7 @@ int look_living(object me, object obj)
      }
 	if( me!=obj && obj->visible(me) && environment(me) &&
 	    !environment(me)->query("no_look") )
-		message("vision", me->name() + "Õı¶¢×ÅÄã¿´£¬²»ÖªµÀ´òĞ©Ê²Ã´Ö÷Òâ¡£\n", obj);
+		message("vision", me->name() + "æ­£ç›¯ç€ä½ çœ‹ï¼Œä¸çŸ¥é“æ‰“äº›ä»€ä¹ˆä¸»æ„ã€‚\n", obj);
 
 	str = obj->long();
 
@@ -368,22 +368,22 @@ int look_living(object me, object obj)
 
         if(obj->query_temp("d_mana")==0 || obj->query_temp("is_character")) {
 	
-	if( orace=="ÈËÀà"
+	if( orace=="äººç±»"
 	&&	intp(oage) )
 		if(oage<10) {
-			str += sprintf("%s¿´ÆğÀ´ÏÔÈ»»¹²»µ½Ê®Ëê¡£\n", pro);
+			str += sprintf("%sçœ‹èµ·æ¥æ˜¾ç„¶è¿˜ä¸åˆ°åå²ã€‚\n", pro);
 		}
 		else{
-			str += sprintf("%sÊÇÒ»Î»%s¶àËêµÄ%s¡£\n", pro, chinese_number(oage / 10 * 10),RANK_D->query_respect(obj));
+			str += sprintf("%sæ˜¯ä¸€ä½%så¤šå²çš„%sã€‚\n", pro, chinese_number(oage / 10 * 10),RANK_D->query_respect(obj));
 		}
 
 	//check about wife and husband
 	if((obj->parse_command_id_list())[0]==me->query("couple/id") ) {
-		if( (string)me->query("gender")=="Å®ĞÔ" ){
-		str += sprintf("%sÊÇÄãµÄÕÉ·ò¡£\n", pro);
+		if( (string)me->query("gender")=="å¥³æ€§" ){
+		str += sprintf("%sæ˜¯ä½ çš„ä¸ˆå¤«ã€‚\n", pro);
 		}
 		else{
-			str += sprintf("%sÊÇÄãµÄÆŞ×Ó¡£\n", pro);
+			str += sprintf("%sæ˜¯ä½ çš„å¦»å­ã€‚\n", pro);
 		}
 	}
 	// If we both has family, check if we have any relations.
@@ -393,31 +393,31 @@ int look_living(object me, object obj)
 	&&	fam["family_name"] == my_fam["family_name"] ) {
 	
 		if( fam["generation"]==my_fam["generation"] ) {
-			if( ogender == "ÄĞĞÔ" )
-				str += sprintf( pro + "ÊÇÄãµÄ%s%s¡£\n",
-					my_fam["master_id"] == fam["master_id"] ? "": "Í¬ÃÅ",
-					my_fam["enter_time"] > fam["enter_time"] ? "Ê¦ĞÖ": "Ê¦µÜ");
+			if( ogender == "ç”·æ€§" )
+				str += sprintf( pro + "æ˜¯ä½ çš„%s%sã€‚\n",
+					my_fam["master_id"] == fam["master_id"] ? "": "åŒé—¨",
+					my_fam["enter_time"] > fam["enter_time"] ? "å¸ˆå…„": "å¸ˆå¼Ÿ");
 			else
-				str += sprintf( pro + "ÊÇÄãµÄ%s%s¡£\n",
-					my_fam["master_id"] == fam["master_id"] ? "": "Í¬ÃÅ",
-					my_fam["enter_time"] > fam["enter_time"] ? "Ê¦½ã": "Ê¦ÃÃ");
+				str += sprintf( pro + "æ˜¯ä½ çš„%s%sã€‚\n",
+					my_fam["master_id"] == fam["master_id"] ? "": "åŒé—¨",
+					my_fam["enter_time"] > fam["enter_time"] ? "å¸ˆå§": "å¸ˆå¦¹");
 		} else if( fam["generation"] < my_fam["generation"] ) {
 			if( member_array(my_fam["master_id"],
 			    obj->parse_command_id_list())>-1  )
-				str += pro + "ÊÇÄãµÄÊ¦¸¸¡£\n";
+				str += pro + "æ˜¯ä½ çš„å¸ˆçˆ¶ã€‚\n";
 			else if( my_fam["generation"] - fam["generation"] > 1 )
-				str += pro + "ÊÇÄãµÄÍ¬ÃÅ³¤±²¡£\n";
+				str += pro + "æ˜¯ä½ çš„åŒé—¨é•¿è¾ˆã€‚\n";
 			else if( fam["enter_time"] < my_fam["enter_time"] )
-				str += pro + "ÊÇÄãµÄÊ¦²®¡£\n";
+				str += pro + "æ˜¯ä½ çš„å¸ˆä¼¯ã€‚\n";
 			else
-				str += pro + "ÊÇÄãµÄÊ¦Êå¡£\n";
+				str += pro + "æ˜¯ä½ çš„å¸ˆå”ã€‚\n";
 		} else {
 			if( fam["generation"] - my_fam["generation"] > 1 )
-				str += pro + "ÊÇÄãµÄÍ¬ÃÅÍí±²¡£\n";
+				str += pro + "æ˜¯ä½ çš„åŒé—¨æ™šè¾ˆã€‚\n";
 			else if( fam["master_id"] == me->query("id") )
-				str += pro + "ÊÇÄãµÄµÜ×Ó¡£\n";
+				str += pro + "æ˜¯ä½ çš„å¼Ÿå­ã€‚\n";
 			else
-				str += pro + "ÊÇÄãµÄÊ¦Ö¶¡£\n";
+				str += pro + "æ˜¯ä½ çš„å¸ˆä¾„ã€‚\n";
 		}
 	}
 
@@ -439,14 +439,14 @@ int look_living(object me, object obj)
 	
 	ridemsg = ride_suffix(obj);
 	if (ridemsg)
-		str += pro + "Õı" + ridemsg + "¡£\n";
+		str += pro + "æ­£" + ridemsg + "ã€‚\n";
 		
 	inv = all_inventory(obj);
 	if( sizeof(inv) ) {
 		inv = map_array(inv, "inventory_look", this_object(), obj->is_corpse()? 0 : 1 );
 		inv -= ({ 0 });
 		if( sizeof(inv) )
-			str += sprintf( obj->is_corpse() ? "%sµÄÒÅÎïÓĞ£º\n%s\n" : "Ö»¼û%s£º\n%s\n",
+			str += sprintf( obj->is_corpse() ? "%sçš„é—ç‰©æœ‰ï¼š\n%s\n" : "åªè§%sï¼š\n%s\n",
 				pro, implode(inv, "\n") );
 	}
         
@@ -457,7 +457,7 @@ int look_living(object me, object obj)
 	if( obj!=me 
 	&&	living(obj)
 	&&	random((int)obj->query("bellicosity")/10) > (int)me->query_per() ) {
-		write( obj->name() + "Í»È»×ª¹ıÍ·À´µÉÄãÒ»ÑÛ¡£\n");
+		write( obj->name() + "çªç„¶è½¬è¿‡å¤´æ¥çªä½ ä¸€çœ¼ã€‚\n");
 		COMBAT_D->auto_fight(obj, me, "berserk");
 		return 1;
 	}
@@ -480,7 +480,7 @@ string inventory_look(object obj, int flag)
 	string str;
 	str = obj->short();
 	if( obj->query("equipped") )
-		str = HIC "  ¡Ì" NOR + do_query(obj);
+		str = HIC "  âˆš" NOR + do_query(obj);
 	else if( !flag )
 		str = "    " + str;
 	else return 0;
@@ -494,7 +494,7 @@ int look_room_item(object me, string arg)
 	mapping item, exits;
 
 	if( !objectp(env = environment(me)) )
-		return notify_fail("ÕâÀïÖ»ÓĞ»ÒÃÉÃÉµØÒ»Æ¬£¬Ê²Ã´Ò²Ã»ÓĞ¡£\n");
+		return notify_fail("è¿™é‡Œåªæœ‰ç°è’™è’™åœ°ä¸€ç‰‡ï¼Œä»€ä¹ˆä¹Ÿæ²¡æœ‰ã€‚\n");
 
 	if( mapp(item = env->query("item_desc")) && !undefinedp(item[arg]) ) {
 		if( stringp(item[arg]) )
@@ -505,7 +505,7 @@ int look_room_item(object me, string arg)
 		return 1;
 	}
     	if (env->query("no_look"))
-  		return notify_fail("ÄãÊ²Ã´Ò²¿´²»¼û¡£\n");
+  		return notify_fail("ä½ ä»€ä¹ˆä¹Ÿçœ‹ä¸è§ã€‚\n");
 	if( mapp(exits = env->query("exits")) && exits[arg] && !undefinedp(exits[arg]) ) {
 		if( (objectp(exits[arg]) && env=exits[arg]) ||
 		    objectp(env = load_object(exits[arg])) ) {
@@ -517,11 +517,11 @@ int look_room_item(object me, string arg)
 			    tell_room(env, msg);
 			}
 		} else {
-		  return notify_fail("ÄãÊ²Ã´Ò²¿´²»¼û¡£\n");
+		  return notify_fail("ä½ ä»€ä¹ˆä¹Ÿçœ‹ä¸è§ã€‚\n");
 		}
 		return 1;
 	}
-	return notify_fail("ÄãÒª¿´Ê²Ã´£¿\n");
+	return notify_fail("ä½ è¦çœ‹ä»€ä¹ˆï¼Ÿ\n");
 }
 string do_query(object obj)
 {
@@ -533,41 +533,41 @@ string do_query(object obj)
         switch( obj->query("armor_type") ) {
                 case "cloth":
                 case "armor":
-                        str = "Éí´©Ò»"+ units + str;
+                        str = "èº«ç©¿ä¸€"+ units + str;
                         break;
                 case "boots":
-                        str = "½ÅÉÏ´©×ÅÒ»" + units + str;
+                        str = "è„šä¸Šç©¿ç€ä¸€" + units + str;
                         break;
                 case "head":
                 case "neck":
                 case "wrists":
                 case "finger":
                 case "hands":
-                        str ="´÷×ÅÒ»"+ units + str;
+                        str ="æˆ´ç€ä¸€"+ units + str;
                         break;
                 case "waist":
-                        str = "Ñü¼ä°óµÃÓĞÒ»"+units+str;
+                        str = "è…°é—´ç»‘å¾—æœ‰ä¸€"+units+str;
                         break;
                 case "flower":
-                        str = "Í·ÉÏ´÷×ÅÒ»"+units+str;
+                        str = "å¤´ä¸Šæˆ´ç€ä¸€"+units+str;
                         break;
                 default:
-                        str = "×°±¸×Å"+str; 
+                        str = "è£…å¤‡ç€"+str; 
                         }
         else
         if( obj->wield() )
                 if (obj->query("skill_type")=="throwing")
-                str ="ÉíÉÏ´ø×Å"+str;
+                str ="èº«ä¸Šå¸¦ç€"+str;
                 else
-                str ="ÊÖ³ÖÒ»" + units + str;
+                str ="æ‰‹æŒä¸€" + units + str;
         return str;     
 }
 int help (object me)
 {
 	write(@HELP
-Ö¸Áî¸ñÊ½: look [<ÎïÆ·>|<ÉúÎï>|<·½Ïò>]
+æŒ‡ä»¤æ ¼å¼: look [<ç‰©å“>|<ç”Ÿç‰©>|<æ–¹å‘>]
  
-Õâ¸öÖ¸ÁîÈÃÄã²é¿´ÄãËùÔÚµÄ»·¾³¡¢Ä³¼şÎïÆ·¡¢ÉúÎï¡¢»òÊÇ·½Ïò¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ æŸ¥çœ‹ä½ æ‰€åœ¨çš„ç¯å¢ƒã€æŸä»¶ç‰©å“ã€ç”Ÿç‰©ã€æˆ–æ˜¯æ–¹å‘ã€‚
  
 HELP
 );

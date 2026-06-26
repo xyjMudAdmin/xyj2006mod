@@ -2,11 +2,11 @@
 inherit ROOM;
 void create ()
 {
-  set ("short", "�ٵ�");
+  set ("short", "官道");
   set ("long", @LONG
 
-  ����һ������������Ĺٵ����������ߵ��˲��࣬��Ϊ·��
-�������˻������µĺۼ���
+  这是一条并不算宽阔的官道，看起来走的人不多，因为路上
+很少有人或动物留下的痕迹。
 LONG);
   set("exits", ([ /* sizeof() == 2 */
   "south" : __DIR__"road1",

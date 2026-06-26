@@ -4,9 +4,9 @@ inherit STAFF;
 
 void create()
 {
-  set_name("Ê¨ÍÈ¹Ç", ({ "shitui gu", "gu", "staff" }) );
+  set_name("ç‹®è…¿éª¨", ({ "shitui gu", "gu", "staff" }) );
   init_staff(20);
-  set("unit", "¸ù");
+  set("unit", "æ ¹");
   set_weight(600);
   if( clonep() )
      set_default_object(__FILE__);
@@ -14,7 +14,7 @@ void create()
     set("value", 260);
     set("material", "metal");
   }
-  set("wield_msg","$N²ÙÆğ$nÎÕÔÚÊÖÀï¡£\n");
+  set("wield_msg","$Næ“èµ·$næ¡åœ¨æ‰‹é‡Œã€‚\n");
   setup();
 }
 

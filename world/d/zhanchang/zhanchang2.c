@@ -3,9 +3,9 @@ inherit WARPLACE;
 
 void create()
 {
-	set("short", "Õ½³¡");
+	set("short", "æˆ˜åœº");
 	set("long", @LONG
-ÃÅÅÉÕ½¶·µÄ³¡µØ¡£
+é—¨æ´¾æˆ˜æ–—çš„åœºåœ°ã€‚
 LONG
 	);
 

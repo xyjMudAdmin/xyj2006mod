@@ -59,12 +59,12 @@ void morefile(string cmd, string *text, int line)
                                 }
                         write(text[line]+"\n");
                         }
-                        if( line>=sizeof(text) ) return printf(HIW"-----------------------   [    ÎÄ   ¼ş   ½á   Êø    ]   -----------------------\n"NOR);
+                        if( line>=sizeof(text) ) return printf(HIW"-----------------------   [    æ–‡   ä»¶   ç»“   æŸ    ]   -----------------------\n"NOR);
 ;
                         break;
         }
-        printf(HIM MUD_NAME + HIW + " >> Î´Íê¼ÌĞø " HIY "%d%%" HIW " << " NOR "(" HIC "ENTER" NOR " ¼ÌĞøÏÂÒ»Ò³£¬" HIC 
-                "q" NOR " Àë¿ª£¬" HIC "b" NOR " Ç°Ò»Ò³)", (line*100/sizeof(text)));
+        printf(HIM MUD_NAME + HIW + " >> æœªå®Œç»§ç»­ " HIY "%d%%" HIW " << " NOR "(" HIC "ENTER" NOR " ç»§ç»­ä¸‹ä¸€é¡µï¼Œ" HIC 
+                "q" NOR " ç¦»å¼€ï¼Œ" HIC "b" NOR " å‰ä¸€é¡µ)", (line*100/sizeof(text)));
         input_to("morefile", text, line);
 }
 
@@ -89,7 +89,7 @@ void more(string cmd, string *text, int line)
         if( line>=sizeof(text) ) return;
         break;
     }
-    printf("== Î´Íê¼ÌĞø " HIY "%d%%" NOR " == ("+HIC+"q"+NOR+" Àë¿ª£¬"+HIC+"b"+NOR+" Ç°Ò»Ò³£¬ÆäËû¼ÌĞøÏÂÒ»Ò³)",
+    printf("== æœªå®Œç»§ç»­ " HIY "%d%%" NOR " == ("+HIC+"q"+NOR+" ç¦»å¼€ï¼Œ"+HIC+"b"+NOR+" å‰ä¸€é¡µï¼Œå…¶ä»–ç»§ç»­ä¸‹ä¸€é¡µ)",
         (line*100/sizeof(text)) );
     input_to("more", text, line);
 }
@@ -102,8 +102,8 @@ void start_more(string msg)
 void start_more_file(string msg,string file)
 {
         if (!stringp(msg)) return;
-        write(HIW"-----------------------   [    ÎÄ   ¼ş   ¿ª   Ê¼    ]   -----------------------\n"+
-                  "ÎÄ¼şÃû£º "+file+HIW" ¡£\n-------------------------------------------------------------------------------\n"NOR);
+        write(HIW"-----------------------   [    æ–‡   ä»¶   å¼€   å§‹    ]   -----------------------\n"+
+                  "æ–‡ä»¶åï¼š "+file+HIW" ã€‚\n-------------------------------------------------------------------------------\n"NOR);
         write("\n");
         morefile("", explode(msg, "\n"), 0);
 }

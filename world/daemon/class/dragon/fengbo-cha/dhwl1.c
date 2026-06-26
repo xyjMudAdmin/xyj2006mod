@@ -19,14 +19,14 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸´óº£ÎÞÁ¿¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œå¤§æµ·æ— é‡ã€ï¼Ÿ\n");
     
     
     if (!me->query_temp("dhwl"))
-           return notify_fail("ÄãÃ»ÓÐÐîÁ¦¡£\n");
+           return notify_fail("ä½ æ²¡æœ‰è“„åŠ›ã€‚\n");
            
     if (me->query_temp("dhwl_target") != target)
-           return notify_fail("Äã¸ã´í¶ÔÏóÁË°É¡£\n");              
+           return notify_fail("ä½ æžé”™å¯¹è±¡äº†å§ã€‚\n");              
            
     weapon=me->query_temp("weapon");
     how_long = me->query_temp("dhwl");
@@ -35,8 +35,8 @@ int perform(object me, object target)
     if (how_long > 10) times=10;
     
     
-    message_vision(HIC"$N³¤Ð¥Ò»Éù£¬ÌìµØÎªÖ®±äÉ«£¬ÊÖÖÐ"+weapon->name()+HIC"¾íÆðÒ»ÕóÕð¶úÓûÁûµÄº£³±Éù£¬±©·çÖèÓêµØÏ®Ïò$n¡£
-$nÖ»¾õµÃ$N¼¤µ´ÆðÀ´µÄÕæÆøÒÔº£ÄÉ°Ù´¨°ãµÄÆøÊÆÒ»ÀË½ÓÒ»ÀËÆËÀ´£¬Á¬ºôÎüÒ²¸Ðµ½À§ÄÑÁË¡£\n"NOR,me,target);
+    message_vision(HIC"$Né•¿å•¸ä¸€å£°ï¼Œå¤©åœ°ä¸ºä¹‹å˜è‰²ï¼Œæ‰‹ä¸­"+weapon->name()+HIC"å·èµ·ä¸€é˜µéœ‡è€³æ¬²è‹çš„æµ·æ½®å£°ï¼Œæš´é£Žéª¤é›¨åœ°è¢­å‘$nã€‚
+$nåªè§‰å¾—$Næ¿€è¡èµ·æ¥çš„çœŸæ°”ä»¥æµ·çº³ç™¾å·èˆ¬çš„æ°”åŠ¿ä¸€æµªæŽ¥ä¸€æµªæ‰‘æ¥ï¼Œè¿žå‘¼å¸ä¹Ÿæ„Ÿåˆ°å›°éš¾äº†ã€‚\n"NOR,me,target);
 
     me->delete_temp("no_move");
     me->add_temp("apply/damage",how_long*5);
@@ -45,7 +45,7 @@ $nÖ»¾õµÃ$N¼¤µ´ÆðÀ´µÄÕæÆøÒÔº£ÄÉ°Ù´¨°ãµÄÆøÊÆÒ»ÀË½ÓÒ»ÀËÆËÀ´£¬Á¬ºôÎüÒ²¸Ðµ½À§ÄÑÁË¡£\n
        COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
     
     if (target->query("eff_kee")<0 || !living(target))  
-                       {str=target->name()+"ÖÐÁË"+me->name()+"µÄ¡¸´óº£ÎÞÁ¿¡¹£¬ÔÚ"+me->name()+"µÄÄÚÁ¦Õðµ´ÏÂ£¬¶ÙÊ±ÍÂÑªÉíÍö£¡";
+                       {str=target->name()+"ä¸­äº†"+me->name()+"çš„ã€Œå¤§æµ·æ— é‡ã€ï¼Œåœ¨"+me->name()+"çš„å†…åŠ›éœ‡è¡ä¸‹ï¼Œé¡¿æ—¶åè¡€èº«äº¡ï¼";
 	                CHANNEL_D->do_channel(me, "rumor",str);
 	                me->delete_temp("last_channel_msg");}
 

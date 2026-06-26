@@ -1,78 +1,78 @@
 inherit NPC;
 #include <ansi.h>
 #include <obstacle.h>
-#define LIMIT_LENGTH    40 // ³¤¶È
+#define LIMIT_LENGTH    40 // é•¿åº¦
 string replace_long(string long);
 void random_place(object who,object seal);
 mapping *wheres=({
-      (["chinese":                "¼ÀÈü¹ú",
+      (["chinese":                "ç¥­èµ›å›½",
        "weizhi" :              "/d/qujing/jisaiguo",]), 
- (["chinese":                "³¤°²³ÇÍâ",
+ (["chinese":                "é•¿å®‰åŸå¤–",
         "weizhi" :              "/d/changan",]), 
-  (["chinese":                "³¤°²³Ç¶«",
+  (["chinese":                "é•¿å®‰åŸä¸œ",
        "weizhi" :              "/d/eastway",]), 
-  (["chinese":                "¸ßÀÏ×¯",
+  (["chinese":                "é«˜è€åº„",
        "weizhi" :              "/d/gao",]), 
-  (["chinese":                "¿ª·â³Ç",
+  (["chinese":                "å¼€å°åŸ",
        "weizhi" :              "/d/kaifeng",]), 
-  (["chinese":                "·½´çÉ½",
+  (["chinese":                "æ–¹å¯¸å±±",
        "weizhi" :              "/d/lingtai",]), 
-  (["chinese":                "ÔÂ¹¬",
+  (["chinese":                "æœˆå®«",
        "weizhi" :              "/d/moon",]), 
-  (["chinese":                "ÆÕÍÓÉ½",
+  (["chinese":                "æ™®é™€å±±",
        "weizhi" :              "/d/nanhai",]), 
-  (["chinese":                "Áú¹¬",
+  (["chinese":                "é¾™å®«",
        "weizhi" :              "/d/sea",]), 
-  (["chinese":                "³¤°²³ÇÎ÷",
+  (["chinese":                "é•¿å®‰åŸè¥¿",
        "weizhi" :              "/d/westway",]), 
-  (["chinese":                "Îå×¯¹Û",
+  (["chinese":                "äº”åº„è§‚",
        "weizhi" :              "/d/qujing/wuzhuang",]), 
-  (["chinese":                "ºìÂ¥Ò»ÃÎ",
+  (["chinese":                "çº¢æ¥¼ä¸€æ¢¦",
        "weizhi" :              "/d/ourhome/honglou",]), 
-  (["chinese":                "µØ¸®",
+  (["chinese":                "åœ°åºœ",
        "weizhi" :              "/d/death",]), 
-  (["chinese":                "ÅîÀ³ÏÉµº",
+  (["chinese":                "è“¬è±ä»™å²›",
        "weizhi" :              "/d/penglai",]), 
-  (["chinese":                "´óÑ©É½",
+  (["chinese":                "å¤§é›ªå±±",
        "weizhi" :              "/d/xueshan",]), 
-  (["chinese":                "±ªÍ·É½",
+  (["chinese":                "è±¹å¤´å±±",
        "weizhi" :              "/d/qujing/baotou",]), 
-      (["chinese":                "ÎÚ¼¦¹ú",
+      (["chinese":                "ä¹Œé¸¡å›½",
        "weizhi" :              "/d/qujing/wuji",]), 
-      (["chinese":                "³µ³Ù¹ú",
+      (["chinese":                "è½¦è¿Ÿå›½",
        "weizhi" :              "/d/qujing/chechi",]), 
-      (["chinese":                "±¦Ïó¹ú",
+      (["chinese":                "å®è±¡å›½",
        "weizhi" :              "/d/qujing/baoxiang",]), 
-      (["chinese":                "±ÈÇğ¹ú",
+      (["chinese":                "æ¯”ä¸˜å›½",
        "weizhi" :              "/d/qujing/biqiu",]), 
-      (["chinese":                "¶«ÍÁ´óÌÆ",
+      (["chinese":                "ä¸œåœŸå¤§å”",
        "weizhi" :              "/d/city",]), 
-      (["chinese":                "·ïÏÉ¿¤",
+      (["chinese":                "å‡¤ä»™éƒ¡",
        "weizhi" :              "/d/qujing/fengxian",]), 
-      (["chinese":                "½ğÆ½¸®",
+      (["chinese":                "é‡‘å¹³åºœ",
        "weizhi" :              "/d/qujing/jinping",]), 
-      (["chinese":                "Å®¶ù¹ú",
+      (["chinese":                "å¥³å„¿å›½",
        "weizhi" :              "/d/qujing/nuerguo",]), 
-       (["chinese":                "ÇÕ·¨¹ú",
+       (["chinese":                "é’¦æ³•å›½",
        "weizhi" :              "/d/qujing/qinfa",]), 
-       (["chinese":                "ÌìóÃ¹ú",
+       (["chinese":                "å¤©ç«ºå›½",
        "weizhi" :              "/d/qujing/tianzhu",]), 
-       (["chinese":                "Óñ»ªÏØ",
+       (["chinese":                "ç‰åå¿",
        "weizhi" :              "/d/qujing/yuhua",]), 
-       (["chinese":                "ÌìóÃ¹ú",
+       (["chinese":                "å¤©ç«ºå›½",
        "weizhi" :              "/d/qujing/tianzhu",]), 
-       (["chinese":                "Öì×Ï¹ú",
+       (["chinese":                "æœ±ç´«å›½",
        "weizhi" :              "/d/qujing/zhuzi",]), 
       });
 
       void create()
 {
-        set_name("ÖÓØ¸", ({"zhong kui", "zhongkui", "kui"}));
-        set("title", WHT"¹í¼û³î"NOR);
-        set("gender", "ÄĞĞÔ" );
+        set_name("é’Ÿé¦—", ({"zhong kui", "zhongkui", "kui"}));
+        set("title", WHT"é¬¼è§æ„"NOR);
+        set("gender", "ç”·æ€§" );
         set("age", 30);
     set("per", 100);
- set("long", "ÉÏÌìÈëµØÎŞËù²»ÄÜµÄ×¥¹í´óÏÉ£¬ÄãÔÚÕâÀï¿ÉÒÔ½µÑı(xiangyao)¡£\n");
+ set("long", "ä¸Šå¤©å…¥åœ°æ— æ‰€ä¸èƒ½çš„æŠ“é¬¼å¤§ä»™ï¼Œä½ åœ¨è¿™é‡Œå¯ä»¥é™å¦–(xiangyao)ã€‚\n");
 
         set("class", "taoist");
         set("combat_exp", 3000000);
@@ -109,50 +109,50 @@ int do_quest()
 	string kind,where;
 	
 	who=this_player();
-	message_vision("$N³ÏĞÄ³ÏÒâµØ¶Ô$nËµ£º¡°µÜ×ÓÔ¸ÒâÇ°È¥½µÑı³ıÄ§£¡¡±\n",who,this_object());
+	message_vision("$Nè¯šå¿ƒè¯šæ„åœ°å¯¹$nè¯´ï¼šâ€œå¼Ÿå­æ„¿æ„å‰å»é™å¦–é™¤é­”ï¼â€\n",who,this_object());
 	if (who->query("obstacle/number") < sizeof(obstacles) && !wizardp(who))
-             {message_vision(CYN"\n$NËµµÀ£º$nÉĞÎ´È¡µÃÕæ¾­£¬µÃ³ÉÕı¹û£¬ÈçºÎÄÜ½µÄ§³ı¹Ö¡£\n"NOR,this_object(),who);
+             {message_vision(CYN"\n$Nè¯´é“ï¼š$nå°šæœªå–å¾—çœŸç»ï¼Œå¾—æˆæ­£æœï¼Œå¦‚ä½•èƒ½é™é­”é™¤æ€ªã€‚\n"NOR,this_object(),who);
               return 1;
              }
         if( who->query("canoetask/get") )
-             {message_vision(CYN"\n$NËµµÀ£ºÎÒ²»ÊÇÒÑ¾­¸øÁËÈÎÎñ¸ø$nÂğ£¬¿ì¿ìÆğ³Ì¡£\n"NOR,this_object(),who);
+             {message_vision(CYN"\n$Nè¯´é“ï¼šæˆ‘ä¸æ˜¯å·²ç»ç»™äº†ä»»åŠ¡ç»™$nå—ï¼Œå¿«å¿«èµ·ç¨‹ã€‚\n"NOR,this_object(),who);
               return 1;
              }
         
         if( who->query("canoetask/fail") )
-             {message_vision(CYN"\n$NËµµÀ£º$nÏÈµ½ìø·¿²ÎÎò£¬ÒÔÌá¸ß×ÔÉíµÄĞŞĞĞ£¬ÔÙÀ´ÄÃÈÎÎñ°É¡£\n"NOR,this_object(),who);
+             {message_vision(CYN"\n$Nè¯´é“ï¼š$nå…ˆåˆ°ç¦…æˆ¿å‚æ‚Ÿï¼Œä»¥æé«˜è‡ªèº«çš„ä¿®è¡Œï¼Œå†æ¥æ‹¿ä»»åŠ¡å§ã€‚\n"NOR,this_object(),who);
               return 1;
              }
         
         if( who->query("canoetask/accomplish") )
-             {message_vision(CYN"\n$NËµµÀ£º½µÑı³ıÄ§¹ÌÈ»ÖØÒª£¬Ò²Ç§Íò²»ÒªºöÂÔ×ÔÉíµÄĞŞĞĞ£¬·ñÔò
-ºÜÈİÒ×»áÁî×ÔÉí¶éÈëÄ§µÀµÄ£¬ÄãÕâ¾ÍÈ¥ìø·¿ºÃºÃ²ÎÎò¸Õ²ÅµÄÕ½¶·È¥°É¡£\n"NOR,who);
+             {message_vision(CYN"\n$Nè¯´é“ï¼šé™å¦–é™¤é­”å›ºç„¶é‡è¦ï¼Œä¹Ÿåƒä¸‡ä¸è¦å¿½ç•¥è‡ªèº«çš„ä¿®è¡Œï¼Œå¦åˆ™
+å¾ˆå®¹æ˜“ä¼šä»¤è‡ªèº«å •å…¥é­”é“çš„ï¼Œä½ è¿™å°±å»ç¦…æˆ¿å¥½å¥½å‚æ‚Ÿåˆšæ‰çš„æˆ˜æ–—å»å§ã€‚\n"NOR,who);
               return 1;
              }
              
 	if((time()-who->query("canoetask/last_time"))<3)
 	{
-		command("say ÏÖÔÚ»¹Ëã±È½ÏÌ«Æ½£¬ÄãÏÈÈ¥ĞªÁË°É¡£");
+		command("say ç°åœ¨è¿˜ç®—æ¯”è¾ƒå¤ªå¹³ï¼Œä½ å…ˆå»æ­‡äº†å§ã€‚");
 		return 1;
 	}
 	seal=new(__DIR__"obj/seal");
 	seal->set("master", who);
         random_place(who,seal);
        
-        //È·¶¨ÈÎÎñµÈ¼¶
+        //ç¡®å®šä»»åŠ¡ç­‰çº§
         level = random(10);
         if (level<4) level=1;
         else if (level<7) level=2;
         else if (level<9) level=3;
         else level=4;
         
-        //È·¶¨ÈÎÎñÖÖÀà
+        //ç¡®å®šä»»åŠ¡ç§ç±»
         i = random(5);
-        if (i==0) kind="É±";
-        else if (i==1) kind="ÇÜ";
-        else if (i==2) kind="½µ";
-        else if (i==3) kind="ÊÕ";
-        else kind="È°";
+        if (i==0) kind="æ€";
+        else if (i==1) kind="æ“’";
+        else if (i==2) kind="é™";
+        else if (i==3) kind="æ”¶";
+        else kind="åŠ";
         
         who->set("canoetask/get",1);
         who->set("canoetask/level",level);
@@ -163,54 +163,54 @@ int do_quest()
         seal->set("times",random(5)+3);
         switch (kind)
           {
-          	case "É±":
+          	case "æ€":
           	 {
-          	 message_vision(CYN"\n$NËµµÀ£ºÏÖÔÚÓĞ¸öÑıÄõÔÚ"+where+"¸½½ü³öÃ»£¬´Ë¹Ö
-ÒÑ¾­²ĞÉ±ÁË²»ÉÙÎŞ¹¼£¬¶ñ¹áÂúÓ¯ÁË£¬ÄãÕâ¾ÍÈ¥°ÑËü³ıµô¡£\n"NOR,this_object(),who);
+          	 message_vision(CYN"\n$Nè¯´é“ï¼šç°åœ¨æœ‰ä¸ªå¦–å­½åœ¨"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ª
+å·²ç»æ®‹æ€äº†ä¸å°‘æ— è¾œï¼Œæ¶è´¯æ»¡ç›ˆäº†ï¼Œä½ è¿™å°±å»æŠŠå®ƒé™¤æ‰ã€‚\n"NOR,this_object(),who);
 		 break;
 		 }
-          	case "ÇÜ":
+          	case "æ“’":
           	 {
-          	 message_vision(CYN"\n$NËµµÀ£ºÏÖÔÚÓĞ¸öÑıÄõÔÚ"+where+"¸½½ü³öÃ»£¬´Ë¹Ö
-ÉĞÎ´¶ñ¹áÂúÓ¯£¬ÄãÕâ¾ÍÈ¥°ÑËüÉúÇÜ»ØÀ´£¬ÈÃÎÒÇ××Ôµã»¯Ëü¡£\n"NOR,this_object(),who);
+          	 message_vision(CYN"\n$Nè¯´é“ï¼šç°åœ¨æœ‰ä¸ªå¦–å­½åœ¨"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ª
+å°šæœªæ¶è´¯æ»¡ç›ˆï¼Œä½ è¿™å°±å»æŠŠå®ƒç”Ÿæ“’å›æ¥ï¼Œè®©æˆ‘äº²è‡ªç‚¹åŒ–å®ƒã€‚\n"NOR,this_object(),who);
 		 break;
 		 }
-          	case "½µ":
+          	case "é™":
           	{
-          	message_vision(CYN"\n$NËµµÀ£ºÏÖÔÚÓĞ¸öÑıÄõÔÚ"+where+"¸½½ü³öÃ»£¬´Ë¹Ö
-¸Õ¸ÕµÀÂú³öÉ½È´ºÃÓÂ¶·ºİ£¬ÄãÈ¥ºİºİ½ÌÑµ£¨fight£©ËüÒ»»Ø¡£\n"NOR,this_object(),who);
+          	message_vision(CYN"\n$Nè¯´é“ï¼šç°åœ¨æœ‰ä¸ªå¦–å­½åœ¨"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ª
+åˆšåˆšé“æ»¡å‡ºå±±å´å¥½å‹‡æ–—ç‹ ï¼Œä½ å»ç‹ ç‹ æ•™è®­ï¼ˆfightï¼‰å®ƒä¸€å›ã€‚\n"NOR,this_object(),who);
  		break;
  		}
-		case "È°":
+		case "åŠ":
 		{
-		message_vision(CYN"\n$NËµµÀ£ºÏÖÔÚÓĞ¸öÑıÄõÔÚ"+where+"¸½½ü³öÃ»£¬´Ë¹Ö
-±¾ĞÔ²»»µ£¬Ö»ÊÇÎ´ÄÜ³åÆÆÃÔ½ò£¬ÄãÕâ¾ÍÈ¥µã»¯£¨persuade£©Ëü¡£\n"NOR,this_object(),who);
+		message_vision(CYN"\n$Nè¯´é“ï¼šç°åœ¨æœ‰ä¸ªå¦–å­½åœ¨"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ª
+æœ¬æ€§ä¸åï¼Œåªæ˜¯æœªèƒ½å†²ç ´è¿·æ´¥ï¼Œä½ è¿™å°±å»ç‚¹åŒ–ï¼ˆpersuadeï¼‰å®ƒã€‚\n"NOR,this_object(),who);
         	break;
         	}
-                case "ÊÕ":
+                case "æ”¶":
 		{
-		message_vision(CYN"\n$NËµµÀ£ºÏÖÔÚÓĞ¸öÑıÄõÔÚ"+where+"¸½½ü³öÃ»£¬´Ë¹Ö
-ÌìÉú×ÊÖÊ·Ç·²£¬ÊÇ¸ö¿ÉÔìÖ®²Ä£¬ÄãÈ¥°ÑËüÊÕ·ş£¨shoufu£©°É¡£\nÕâ¸ö×Ï½ğÁ¶Ñıºø×ÔÓĞÉñÆæÃîÓÃ£¬Äã´ø×Å¡£"NOR,this_object(),who);
+		message_vision(CYN"\n$Nè¯´é“ï¼šç°åœ¨æœ‰ä¸ªå¦–å­½åœ¨"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ª
+å¤©ç”Ÿèµ„è´¨éå‡¡ï¼Œæ˜¯ä¸ªå¯é€ ä¹‹æï¼Œä½ å»æŠŠå®ƒæ”¶æœï¼ˆshoufuï¼‰å§ã€‚\nè¿™ä¸ªç´«é‡‘ç‚¼å¦–å£¶è‡ªæœ‰ç¥å¥‡å¦™ç”¨ï¼Œä½ å¸¦ç€ã€‚"NOR,this_object(),who);
 new(__DIR__"obj/zijinhu")->move(who);
           	}
         }
-        message_vision(CYN"\n½Ó×Å£¬$N¸ø$nÒ»ÕÅ·û£¬ËµµÀ£º²ÎÎòÕâÕÅ·û¶ÔÄãºÜÓĞ°ïÖú¡£\n"NOR,this_object(),who);
+        message_vision(CYN"\næ¥ç€ï¼Œ$Nç»™$nä¸€å¼ ç¬¦ï¼Œè¯´é“ï¼šå‚æ‚Ÿè¿™å¼ ç¬¦å¯¹ä½ å¾ˆæœ‰å¸®åŠ©ã€‚\n"NOR,this_object(),who);
       //  who->set("canoetask/where",where);
         who->set("canoetask/start_time",time());
-        MONITOR_D->report_system_msg (who->name()+"½Óµ½Ò»¸öÄÑ¶È"+chinese_number(level)+"µÄ"+kind+"ÑıÈÎÎñ¡£");
+        MONITOR_D->report_system_msg (who->name()+"æ¥åˆ°ä¸€ä¸ªéš¾åº¦"+chinese_number(level)+"çš„"+kind+"å¦–ä»»åŠ¡ã€‚");
       return 1;
 }
 int accept_object(object who, object ob)
 {
        if(!ob->query("canoetask"))
            return 0;
-       if(who->query("canoetask/kind") != "ÊÕ"||!who->query_temp("canoetask/shoufu"))
+       if(who->query("canoetask/kind") != "æ”¶"||!who->query_temp("canoetask/shoufu"))
            return 0;
        who->start_busy(2);
        who->set("canoetask/accomplish",1);
        who->delete_temp("canoetask/shoufu");
-       if(random(2)) message_vision(CYN"$NÔŞĞíµØÅÄÅÄ$nµÄÍ·Ëµ£º¡°ºÃº¢×Ó£¬Õæ´ÏÃ÷£¡ÈıÊ®ÄêºóÒ»¶¨³¬¹ıÎÒ£¡¡±\n", this_object(),who);
-       else message_vision(CYN"$NÓÃÁ¦µÄÅÄ×Å$nµÄ±³Ëµ£º¡°ºÃº¢×Ó£¬×öµÃ²»´í£¡¡±ÄãÈ¥ìø·¿²ÎÎò°É¡£\n", this_object(),who);   
+       if(random(2)) message_vision(CYN"$Nèµè®¸åœ°æ‹æ‹$nçš„å¤´è¯´ï¼šâ€œå¥½å­©å­ï¼ŒçœŸèªæ˜ï¼ä¸‰åå¹´åä¸€å®šè¶…è¿‡æˆ‘ï¼â€\n", this_object(),who);
+       else message_vision(CYN"$Nç”¨åŠ›çš„æ‹ç€$nçš„èƒŒè¯´ï¼šâ€œå¥½å­©å­ï¼Œåšå¾—ä¸é”™ï¼â€ä½ å»ç¦…æˆ¿å‚æ‚Ÿå§ã€‚\n", this_object(),who);   
        return 1;
 }
 
@@ -263,7 +263,7 @@ string replace_long(string long)
 	{
 		if(blank_flag<-random(2)-2)
 		{
-			target+="¡ö";
+			target+="â– ";
 			length++;
 			if(random(2) || length>2)
 			{
@@ -284,10 +284,10 @@ int do_cancel()
 	object who = this_player();
 	
 	if (!who->query("canoetask/get"))
-	     {tell_object(who,"ÄãÃ»ÓĞÈÎÎñÔÚÉí¡£\n"); return 1;}
+	     {tell_object(who,"ä½ æ²¡æœ‰ä»»åŠ¡åœ¨èº«ã€‚\n"); return 1;}
 	if(present("ghost seal",who)) destruct(present("ghost seal", who));   
-	who->command("say Õâ¸öÈÎÎñµÜ×Ó¿ÖÅÂÎŞÄÜÎªÁ¦¡£");
-	message_vision(CYN"\n$NËµµÀ£ººÃ°É£¬·ûÎÒÊÕ»ØÈ¥ÁË£¬Äãµ½ìø·¿ºÃºÃ²ÎÎòÈ¥°É¡£\n"NOR,this_object(),who);
+	who->command("say è¿™ä¸ªä»»åŠ¡å¼Ÿå­ææ€•æ— èƒ½ä¸ºåŠ›ã€‚");
+	message_vision(CYN"\n$Nè¯´é“ï¼šå¥½å§ï¼Œç¬¦æˆ‘æ”¶å›å»äº†ï¼Œä½ åˆ°ç¦…æˆ¿å¥½å¥½å‚æ‚Ÿå»å§ã€‚\n"NOR,this_object(),who);
 	who->set("canoetask/fail",1);
 	who->delete("canoetask/get");
 	return 1;

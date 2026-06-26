@@ -1,11 +1,11 @@
 //file		: PkGame.c
-//purpose 	: ÍÀÈË´óÈü¿ØÖÆÎÄ¼ş(ÀÏcanÎÒ¸Ä³ÉCS ´óÈüÁË)
+//purpose 	: å± äººå¤§èµ›æ§åˆ¶æ–‡ä»¶(è€canæˆ‘æ”¹æˆCS å¤§èµ›äº†)
 //created	: 02-1-17 9:34
 //by 		: Canoe@DHXY-Online
 
-//history	: 02-1-17 9:34 Canoe ´´½¨ÎÄ¼ş
+//history	: 02-1-17 9:34 Canoe åˆ›å»ºæ–‡ä»¶
 
-// ¸ù¾İ ·ÉÌìÖí(canoe) PkGameÔ´´úÂë¸ÄĞ´csÏµÍ³ by take 02-1-30 15:41
+// æ ¹æ® é£å¤©çŒª(canoe) PkGameæºä»£ç æ”¹å†™csç³»ç»Ÿ by take 02-1-30 15:41
 
 inherit F_DBASE;
 #include <ansi.h>
@@ -19,8 +19,8 @@ int present_users(object me);
 
 int PK_Start = 0 ,TWin = 0 ,CtWin = 0; 
 
-int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·ÅÔÚnatured.c ÀïÃæ¡£
-{                       //°×³Ôcanoe,·ÅÔÚnatured.cÀïÃæ»¹²»Èç×ö¸önpcÓÉÍæ¼ÒÉêÇë×Ô¶¯¿ªÈü,cs´óÈüÏµÍ³ÒÑ¾­È«²¿Íê³É.(take×¢)
+int main(object me, string arg)	//åªæ˜¯é›å½¢ï¼Œå¯ä»¥åŠ å…¥call_outæ§åˆ¶è‡ªåŠ¨å¼€èµ›ã€‚æœ€å¥½æ”¾åœ¨natured.c é‡Œé¢ã€‚
+{                       //ç™½åƒcanoe,æ”¾åœ¨natured.cé‡Œé¢è¿˜ä¸å¦‚åšä¸ªnpcç”±ç©å®¶ç”³è¯·è‡ªåŠ¨å¼€èµ›,cså¤§èµ›ç³»ç»Ÿå·²ç»å…¨éƒ¨å®Œæˆ.(takeæ³¨)
 	int i,j,k ;
 	string cStatus,tStatus,name,faction ;
 	object *oUser,*tUser,ob,*Ffire,fire,*inv ;
@@ -30,19 +30,19 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
 	if( !arg ) 
 	{
 		if ( !PK_Start )
-			write("¡¾ CS ´óÈü¡¿»¹Ã»ÓĞ¿ªÊ¼¡£\n");
+			write("ã€ CS å¤§èµ›ã€‘è¿˜æ²¡æœ‰å¼€å§‹ã€‚\n");
 		else
 		{
 			if (wizardp(me)) 
 			{
 				cStatus = chinese_number ( TWin );
-				write(HIW"\n¡¾ CS ´óÈü¡¿"+HIR"×İ»ğ·¸"+HIW"×éÒÑ¾­»ñµÃ"HIY+ cStatus +HIW"´ÎÊ¤Àû¡£\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘"+HIR"çºµç«çŠ¯"+HIW"ç»„å·²ç»è·å¾—"HIY+ cStatus +HIW"æ¬¡èƒœåˆ©ã€‚\n"NOR);
 				cStatus = chinese_number ( CtWin );
-				write(HIW"\n¡¾ CS ´óÈü¡¿"+HIG"´óÏÀ"+HIW"×éÒÑ¾­»ñµÃ"HIY+ cStatus +HIW"´ÎÊ¤Àû¡£\n"NOR);
-				write(HIW"\n¡¾ CS ´óÈü¡¿±¾¾Ö±ÈÈü"+HIR"×İ»ğ·¸"+HIW"×é»¹Ê£ÏÂ:\n\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘"+HIG"å¤§ä¾ "+HIW"ç»„å·²ç»è·å¾—"HIY+ cStatus +HIW"æ¬¡èƒœåˆ©ã€‚\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘æœ¬å±€æ¯”èµ›"+HIR"çºµç«çŠ¯"+HIW"ç»„è¿˜å‰©ä¸‹:\n\n"NOR);
 				for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
 	                	{
-        	        		if( (oUser[i]->query_temp("pkgame")=="t") && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	        		if( (oUser[i]->query_temp("pkgame")=="t") && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
                 		        {
                 		        	cStatus = HIR""+oUser[i]->query("name")+" ("+oUser[i]->query("id")+")"NOR ;
                 				inv = all_inventory(oUser[i]);
@@ -54,27 +54,27 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
                                         	write (cStatus+"	");
                                         }
 	         		}
-                		write(HIW"\n\n¡¾ CS ´óÈü¡¿±¾¾Ö±ÈÈü"+HIG"´óÏÀ"+HIW"×é»¹Ê£ÏÂ:\n\n"NOR);
+                		write(HIW"\n\nã€ CS å¤§èµ›ã€‘æœ¬å±€æ¯”èµ›"+HIG"å¤§ä¾ "+HIW"ç»„è¿˜å‰©ä¸‹:\n\n"NOR);
                 		for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
 	                	{
-        	        		if( (oUser[i]->query_temp("pkgame")=="ct") && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	        		if( (oUser[i]->query_temp("pkgame")=="ct") && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
                 				write(HIG""+oUser[i]->query("name")+" ("+oUser[i]->query("id")+")	"NOR);
                 		}
                 		cStatus = chinese_number ( 7 - ( time() - this_object()->query("PkTime") )/ 60  ) ;
-				write(HIW"\n\n\n¡¾ CS ´óÈü¡¿±¾¾Ö»¹Ê£"BLINK HIY+cStatus+NOR""+HIW"·ÖÖÓ¡£\n\n"NOR);
+				write(HIW"\n\n\nã€ CS å¤§èµ›ã€‘æœ¬å±€è¿˜å‰©"BLINK HIY+cStatus+NOR""+HIW"åˆ†é’Ÿã€‚\n\n"NOR);
 				return 1;
 			}
 			
 			if (me->query_temp("pkgame") == "t") 
 			{
 				cStatus = chinese_number ( TWin );
-				write(HIW"\n¡¾ CS ´óÈü¡¿ÄãµÄĞ¡×éÒÑ¾­»ñµÃ"HIG+ cStatus +HIW"´ÎÊ¤Àû¡£\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘ä½ çš„å°ç»„å·²ç»è·å¾—"HIG+ cStatus +HIW"æ¬¡èƒœåˆ©ã€‚\n"NOR);
 				cStatus = chinese_number ( CtWin );
-				write(HIW"\n¡¾ CS ´óÈü¡¿¶Ô·½Ğ¡×éÒÑ¾­»ñµÃ"HIR+ cStatus +HIW"´ÎÊ¤Àû¡£\n"NOR);
-				write(HIW"\n¡¾ CS ´óÈü¡¿±¾¾Ö±ÈÈüÄãµÄĞ¡×é»¹Ê£ÏÂ:\n\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘å¯¹æ–¹å°ç»„å·²ç»è·å¾—"HIR+ cStatus +HIW"æ¬¡èƒœåˆ©ã€‚\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘æœ¬å±€æ¯”èµ›ä½ çš„å°ç»„è¿˜å‰©ä¸‹:\n\n"NOR);
 				for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
 	                	{
-        	        		if( (oUser[i]->query_temp("pkgame")=="t") && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	        		if( (oUser[i]->query_temp("pkgame")=="t") && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
                 		        {
                 		        	cStatus = HIG""+oUser[i]->query("name")+" ("+oUser[i]->query("id")+")"NOR ;
                 				inv = all_inventory(oUser[i]);
@@ -86,10 +86,10 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
                                         	write (cStatus+"	");
                                         }
 	         		}
-                		write(HIW"\n\n¡¾ CS ´óÈü¡¿±¾¾Ö±ÈÈü¶Ô·½Ğ¡×é»¹Ê£ÏÂ:\n\n"NOR);
+                		write(HIW"\n\nã€ CS å¤§èµ›ã€‘æœ¬å±€æ¯”èµ›å¯¹æ–¹å°ç»„è¿˜å‰©ä¸‹:\n\n"NOR);
                 		for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
 	                	{
-        	        		if( (oUser[i]->query_temp("pkgame")=="ct") && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	        		if( (oUser[i]->query_temp("pkgame")=="ct") && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
                 				write(HIR""+oUser[i]->query("name")+" ("+oUser[i]->query("id")+")	"NOR);
                 		}   	        	
 			}
@@ -97,24 +97,24 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
 			if (me->query_temp("pkgame") == "ct") 	
 			{
 				cStatus = chinese_number ( CtWin );
-				write(HIW"\n¡¾ CS ´óÈü¡¿ÄãµÄĞ¡×éÒÑ¾­»ñµÃ"HIG+ cStatus +HIW"´ÎÊ¤Àû¡£\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘ä½ çš„å°ç»„å·²ç»è·å¾—"HIG+ cStatus +HIW"æ¬¡èƒœåˆ©ã€‚\n"NOR);
 				cStatus = chinese_number ( TWin );
-				write(HIW"\n¡¾ CS ´óÈü¡¿¶Ô·½Ğ¡×éÒÑ¾­»ñµÃ"HIR+ cStatus +HIW"´ÎÊ¤Àû¡£\n"NOR);
-				write(HIW"\n¡¾ CS ´óÈü¡¿±¾¾Ö±ÈÈüÄãµÄĞ¡×é»¹Ê£ÏÂ:\n\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘å¯¹æ–¹å°ç»„å·²ç»è·å¾—"HIR+ cStatus +HIW"æ¬¡èƒœåˆ©ã€‚\n"NOR);
+				write(HIW"\nã€ CS å¤§èµ›ã€‘æœ¬å±€æ¯”èµ›ä½ çš„å°ç»„è¿˜å‰©ä¸‹:\n\n"NOR);
 				for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
 	                	{
-        	        		if( (oUser[i]->query_temp("pkgame")=="ct") && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	        		if( (oUser[i]->query_temp("pkgame")=="ct") && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
                 				write(HIG""+oUser[i]->query("name")+" ("+oUser[i]->query("id")+")	"NOR);
                 		}
-                		write(HIW"\n\n¡¾ CS ´óÈü¡¿±¾¾Ö±ÈÈü¶Ô·½Ğ¡×é»¹Ê£ÏÂ:\n\n"NOR);
+                		write(HIW"\n\nã€ CS å¤§èµ›ã€‘æœ¬å±€æ¯”èµ›å¯¹æ–¹å°ç»„è¿˜å‰©ä¸‹:\n\n"NOR);
                 		for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
 	                	{
-        	        		if( (oUser[i]->query_temp("pkgame")=="t") && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	        		if( (oUser[i]->query_temp("pkgame")=="t") && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
                 				write(HIR""+oUser[i]->query("name")+" ("+oUser[i]->query("id")+")	"NOR);
                 		}   	        
                 	}		
 	     	cStatus = chinese_number ( 7 - ( time() - this_object()->query("PkTime") )/ 60  ) ;
-		write(HIW"\n\n\n¡¾ CS ´óÈü¡¿±¾¾Ö»¹Ê£"BLINK HIY+cStatus+NOR""+HIW"·ÖÖÓ¡£\n\n"NOR);
+		write(HIW"\n\n\nã€ CS å¤§èµ›ã€‘æœ¬å±€è¿˜å‰©"BLINK HIY+cStatus+NOR""+HIW"åˆ†é’Ÿã€‚\n\n"NOR);
 		}
 		return 1 ;
 	}	
@@ -122,35 +122,35 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
 	{
 		cStatus = SECURITY_D->get_status(me);
 		if( cStatus != "(admin)" && cStatus != "(arch)" )
-		return notify_fail("Ö»ÓĞ (arch) ÒÔÉÏµÄÎ×Ê¦²ÅÄÜÆô¶¯ CS ´óÈü ¡£\n");
+		return notify_fail("åªæœ‰ (arch) ä»¥ä¸Šçš„å·«å¸ˆæ‰èƒ½å¯åŠ¨ CS å¤§èµ› ã€‚\n");
 		if( sscanf(arg, "%s %s", name, faction)==2 )
 		{
 			ob = find_player(name);
-                	if ( !ob ) return notify_fail("ÕÒ²»µ½Õâ¸öÍæ¼Ò¡£\n");
+                	if ( !ob ) return notify_fail("æ‰¾ä¸åˆ°è¿™ä¸ªç©å®¶ã€‚\n");
                 	if ( faction != "ct" && faction != "t")
-                		return notify_fail("ÄãÖ»ÄÜÖ¸¶¨Íæ¼ÒÎª [ t ] »òÕß [ ct ]\n");
+                		return notify_fail("ä½ åªèƒ½æŒ‡å®šç©å®¶ä¸º [ t ] æˆ–è€… [ ct ]\n");
                 	if ( ob->query_temp("in_hell") )
-                		return notify_fail("ÕâÎ»Íæ¼ÒÒÑ¾­Áé»ê³ö¿Ç£¬²»ÄÜ²Î¼Ó±ÈÈü¡£\n");
+                		return notify_fail("è¿™ä½ç©å®¶å·²ç»çµé­‚å‡ºå£³ï¼Œä¸èƒ½å‚åŠ æ¯”èµ›ã€‚\n");
                		if ( faction == "t")
                		{
                			ob->set_temp("pkgame","t");
-               			faction = "×İ»ğ·¸";
+               			faction = "çºµç«çŠ¯";
                		}
                		if ( faction == "ct")
                		{
                			ob->set_temp("pkgame","ct");
-               			faction = "´óÏÀ";
+               			faction = "å¤§ä¾ ";
                		}
-               		message( "system", HIR"¡¾ CS ´óÈü¡¿£º "+ob->query("family/family_name")+HIY""+ob->query("name")+HIR"¼ÓÈë"HIY+faction+HIR"×é¡£\n" NOR, users() );
+               		message( "system", HIR"ã€ CS å¤§èµ›ã€‘ï¼š "+ob->query("family/family_name")+HIY""+ob->query("name")+HIR"åŠ å…¥"HIY+faction+HIR"ç»„ã€‚\n" NOR, users() );
                		return 1;
         	}
 		if ( arg != "start" && arg != "over" )
-			return notify_fail("Ö¸Áî¸ñÊ½£ºPkGame [ start | over ]\n");
+			return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šPkGame [ start | over ]\n");
 	}
 	if ( arg =="start" )
 	{
 		if ( (me) && (PK_Start) )
-			return notify_fail(" CS ´óÈüÒÑ¾­Æô¶¯¡£\n");
+			return notify_fail(" CS å¤§èµ›å·²ç»å¯åŠ¨ã€‚\n");
 		PK_Start = 1 ;
 		this_object()->set( "PkTime" , time() );
 		tUser = users();
@@ -184,18 +184,18 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
    		if ( !j ) 
    		{
    			CtWin=5;
-			message( "system", BLINK HIR"\n\n¡¾ CS ´óÈü¡¿£º ÓÉÓÚ×İ»ğ·¸×éÈ«Ìå³ÉÔ±³öÏÖÒâÍâ£¬±ÈÈü½áÊø£¡\n\n" NOR, users() );
+			message( "system", BLINK HIR"\n\nã€ CS å¤§èµ›ã€‘ï¼š ç”±äºçºµç«çŠ¯ç»„å…¨ä½“æˆå‘˜å‡ºç°æ„å¤–ï¼Œæ¯”èµ›ç»“æŸï¼\n\n" NOR, users() );
    			call_out("sort",1);
    			return 1;
    		}
    		if ( !k ) 
    		{
    			TWin=5;
-			message( "system", BLINK HIR"\n\n¡¾ CS ´óÈü¡¿£º ÓÉÓÚ´óÏÀ×éÈ«Ìå³ÉÔ±³öÏÖÒâÍâ£¬±ÈÈü½áÊø£¡\n\n" NOR, users() );
+			message( "system", BLINK HIR"\n\nã€ CS å¤§èµ›ã€‘ï¼š ç”±äºå¤§ä¾ ç»„å…¨ä½“æˆå‘˜å‡ºç°æ„å¤–ï¼Œæ¯”èµ›ç»“æŸï¼\n\n" NOR, users() );
    			call_out("sort",1);
    			return 1;
    		}
-   		message( "chat", HIY"\n\n¡¾Ì«Æ½Ê¢ÊÀ¡¿Ë³·ç¶ú(Shunfeng er)£ºÌıËµÇ°¼¸ÈÕÒ»»ïµÁÔôÍµ×ß»ğµÂÕæ¾ıµÄ»ğÁé·ûºó²»ÖªÈ¥Ïò¡£¡£¡£¡£¡£¡£\n\n"NOR, users() );
+   		message( "chat", HIY"\n\nã€å¤ªå¹³ç››ä¸–ã€‘é¡ºé£è€³(Shunfeng er)ï¼šå¬è¯´å‰å‡ æ—¥ä¸€ä¼™ç›—è´¼å·èµ°ç«å¾·çœŸå›çš„ç«çµç¬¦åä¸çŸ¥å»å‘ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n\n"NOR, users() );
 		for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
         	{
               oUser[i]->set_temp("block_msg/all", 0);
@@ -215,14 +215,14 @@ int main(object me, string arg)	//Ö»ÊÇ³ûĞÎ£¬¿ÉÒÔ¼ÓÈëcall_out¿ØÖÆ×Ô¶¯¿ªÈü¡£×îºÃ·Å
 	        }      
 		fire = new("/d/dntg/sky/obj/huolingfu");
 		fire->move(tUser[j]);
-	     	message_vision (HIR"\n\n»ğÁé·ûÔÚ$NÉíÉÏ³öÏÖ£¬ÏÖÔÚ¿ªÊ¼ĞĞ¶¯£¡\n"NOR, tUser[j]);
+	     	message_vision (HIR"\n\nç«çµç¬¦åœ¨$Nèº«ä¸Šå‡ºç°ï¼Œç°åœ¨å¼€å§‹è¡ŒåŠ¨ï¼\n"NOR, tUser[j]);
 		call_out("check_player",5);
 		call_out( "ToOver" ,60*7 );
 	}
 	else
 	{
 		if ( (me) && (!PK_Start) )
-			return notify_fail(" £Ã£Ó ´óÈü»¹Ã»ÓĞÆô¶¯£¬ÔõÃ´ÄÜ¹Ø±Õ£¿\n");
+			return notify_fail(" ï¼£ï¼³ å¤§èµ›è¿˜æ²¡æœ‰å¯åŠ¨ï¼Œæ€ä¹ˆèƒ½å…³é—­ï¼Ÿ\n");
 		sort();
 	}
 	return 1;
@@ -237,7 +237,7 @@ void ToOver()
         		sort();
         		return;
         	}
-	message( "system", BLINK HIR"\n¡¾ CS ´óÈü¡¿£º ±¾¾Ö½áÊø£¬´Ë¾Ö±ÈÈü"+HIY"´óÏÀ"+BLINK HIR"×é»ñÊ¤,Çë¸÷Î»×¼±¸5ÃëÖÓºó¿ªÊ¼ÏÂÒ»¾Ö±ÈÈü¡£¡£¡£¡£¡£¡£\n" NOR, users() );
+	message( "system", BLINK HIR"\nã€ CS å¤§èµ›ã€‘ï¼š æœ¬å±€ç»“æŸï¼Œæ­¤å±€æ¯”èµ›"+HIY"å¤§ä¾ "+BLINK HIR"ç»„è·èƒœ,è¯·å„ä½å‡†å¤‡5ç§’é’Ÿåå¼€å§‹ä¸‹ä¸€å±€æ¯”èµ›ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n" NOR, users() );
 	call_out("over" , 1);
 }
 
@@ -251,12 +251,12 @@ void sort()
 	remove_call_out("over");
 	remove_call_out("ToOver");
 	remove_call_out("main");
-	if ( CtWin >= 5 ) faction = "´óÏÀ";
-	if ( TWin >= 5 ) faction = "×İ»ğ·¸";
+	if ( CtWin >= 5 ) faction = "å¤§ä¾ ";
+	if ( TWin >= 5 ) faction = "çºµç«çŠ¯";
 	if ( (CtWin >= 5) || (TWin >= 5) )
-	message( "system", BLINK HIR"\n\n¡¾ CS ´óÈü¡¿£º ±¾´óÈü½áÊø£¬"+HIY""+ faction +BLINK HIR"×é»ñµÃ×Ü¹Ú¾ü£¡\n\n" NOR, users() );
+	message( "system", BLINK HIR"\n\nã€ CS å¤§èµ›ã€‘ï¼š æœ¬å¤§èµ›ç»“æŸï¼Œ"+HIY""+ faction +BLINK HIR"ç»„è·å¾—æ€»å† å†›ï¼\n\n" NOR, users() );
 	else
-	message( "system", BLINK HIR"\n\n¡¾ CS ´óÈü¡¿£º ±¾´óÈüÓÉÓÚÌØÊâÔ­Òò±»ÆÈÖĞÖ¹£¡\n\n" NOR, users() );
+	message( "system", BLINK HIR"\n\nã€ CS å¤§èµ›ã€‘ï¼š æœ¬å¤§èµ›ç”±äºç‰¹æ®ŠåŸå› è¢«è¿«ä¸­æ­¢ï¼\n\n" NOR, users() );
 	oUser = users();
 	for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
         {
@@ -271,7 +271,7 @@ void sort()
         			oUser[i]->add("combat_exp",present_exp);
         			oUser[i]->add("potential",present_potential);
         			oUser[i]->add("daoxing",present_daoxing);
-							message( "chat", HIC"¡¾"+HIY"´óÄñÍõ×Ó"+HIC"¡¿£º "HIC+oUser[i]->query("family/family_name")+HIY""+oUser[i]->query("name")+HIC"»ñµÃ£Ã£Ó´óÈü½±Àø£ºÎäÑ§"+chinese_number (present_exp)+"µã£¬µÀĞĞ"+chinese_number (present_daoxing/1000)+"Äê£¬Ç±ÄÜ"+chinese_number (present_potential)+"µã¡£\n" NOR, users() );
+							message( "chat", HIC"ã€"+HIY"å¤§é¸Ÿç‹å­"+HIC"ã€‘ï¼š "HIC+oUser[i]->query("family/family_name")+HIY""+oUser[i]->query("name")+HIC"è·å¾—ï¼£ï¼³å¤§èµ›å¥–åŠ±ï¼šæ­¦å­¦"+chinese_number (present_exp)+"ç‚¹ï¼Œé“è¡Œ"+chinese_number (present_daoxing/1000)+"å¹´ï¼Œæ½œèƒ½"+chinese_number (present_potential)+"ç‚¹ã€‚\n" NOR, users() );
 	       		  if ( wintimes < oUser[i]->query_temp("pgwin") )
 	       		  {
 	       		  	winner = oUser[i];
@@ -300,7 +300,7 @@ void sort()
   {
   	skill=keys(winner->query_skills())[random(sizeof(keys(winner->query_skills())))];
 		winner->set_skill(skill,winner->query_skills()[skill]+1);
-		message( "chat", HIC"\n\n¡¾"+HIY"´óÄñÍõ×Ó"+HIC"¡¿£º¹§Ï² "HIC+winner->query("family/family_name")+HIY""+winner->query("name")+HIC"»ñµÃ£Ã£Ó´óÈü½±Àø£º"BLINK HIY+to_chinese(skill)+NOR""+HIC"Ò»¼¶¡£\n" NOR, users() );
+		message( "chat", HIC"\n\nã€"+HIY"å¤§é¸Ÿç‹å­"+HIC"ã€‘ï¼šæ­å–œ "HIC+winner->query("family/family_name")+HIY""+winner->query("name")+HIC"è·å¾—ï¼£ï¼³å¤§èµ›å¥–åŠ±ï¼š"BLINK HIY+to_chinese(skill)+NOR""+HIC"ä¸€çº§ã€‚\n" NOR, users() );
 	}
   Ffire = children ("/d/dntg/sky/obj/huolingfu");
 	for ( i = 0 ; i < sizeof(Ffire) ; i ++ )
@@ -341,7 +341,7 @@ void query_Win(string arg)
 	oUser = users();
 	for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
         {
-        	if ( (oUser[i]->query_temp("pkgame")) && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) )
+        	if ( (oUser[i]->query_temp("pkgame")) && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) )
         		{
 	       			oUser[i]->set_temp("block_msg/all", 1);
         			oUser[i]->move("/u/take/waitpk");
@@ -373,7 +373,7 @@ void check_player()
         oUser = users();
         for ( i = 0 ; i < sizeof(oUser) ; i ++ ) 
         {
-        	if ( (oUser[i]->query_temp("pkgame")) && (environment(oUser[i])->query("no_fight")) && (environment(oUser[i])->query("short") != HIR"CSĞİÏ¢ÊÒ"NOR) && (!wizardp(oUser[i])) )
+        	if ( (oUser[i]->query_temp("pkgame")) && (environment(oUser[i])->query("no_fight")) && (environment(oUser[i])->query("short") != HIR"CSä¼‘æ¯å®¤"NOR) && (!wizardp(oUser[i])) )
         	{
         		oUser[i]->add("eff_kee",-oUser[i]->query("max_kee")/10);
                 	oUser[i]->add("eff_sen",-oUser[i]->query("max_sen")/10);
@@ -382,7 +382,7 @@ void check_player()
                 	oUser[i]->add("force",-oUser[i]->query("max_force")/10);
                 	oUser[i]->add("mana",-oUser[i]->query("max_mana")/10);
                 	oUser[i]->set_temp("last_damage_from",oUser[i]);
-			message( "tell", HIW"¡¾ CS ´óÈü¡¿£ºÓÉÓÚÄãÔÚ±ÈÈüÆÚ¼ä¶ãÔÚ°²È«Çø£¬ÄãµÄ¾«Éñ£¬ÆøÑª£¬ÄÚÁ¦ºÍ·¨Á¦¶¼ÓĞËùÏÂ½µ¡£Äã»¹ÊÇ¾¡¿ìÀë¿ª°²È«Çø°É£¡\n\n" NOR, oUser[i] );
+			message( "tell", HIW"ã€ CS å¤§èµ›ã€‘ï¼šç”±äºä½ åœ¨æ¯”èµ›æœŸé—´èº²åœ¨å®‰å…¨åŒºï¼Œä½ çš„ç²¾ç¥ï¼Œæ°”è¡€ï¼Œå†…åŠ›å’Œæ³•åŠ›éƒ½æœ‰æ‰€ä¸‹é™ã€‚ä½ è¿˜æ˜¯å°½å¿«ç¦»å¼€å®‰å…¨åŒºå§ï¼\n\n" NOR, oUser[i] );
 		}
 	}
 	call_out("check_player",5);
@@ -391,9 +391,9 @@ void check_player()
 int help(object me)
 {
   write(@HELP
-Ö¸Áî¸ñÊ½ : PkGame [ start | over ]
+æŒ‡ä»¤æ ¼å¼ : PkGame [ start | over ]
 
-ÀûÓÃ´ËÒ»Ö¸Áî¿É²ì¿´¡¢Æô¶¯ºÍ¹Ø±Õ CS ´óÈü¡£
+åˆ©ç”¨æ­¤ä¸€æŒ‡ä»¤å¯å¯Ÿçœ‹ã€å¯åŠ¨å’Œå…³é—­ CS å¤§èµ›ã€‚
 HELP
     );
     return 1;

@@ -12,7 +12,7 @@ void do_yorn(string yn, object me, string arg);
 void create() 
 {
         seteuid(getuid());
-        set("name", "ÀëÏßÖ¸Áî");
+        set("name", "ç¦»çº¿æŒ‡ä»¤");
         set("id", "quit");
 }
 
@@ -29,25 +29,25 @@ object ob;
 
         if(!force_quit) {
         if ( me->query_temp("no_move") )
-                return notify_fail("Äã±»¶¨×¡ÁË£¬ÄÄÀïÍËµÃ³öÓÎÏ·£¡\n");
+                return notify_fail("ä½ è¢«å®šä½äº†ï¼Œå“ªé‡Œé€€å¾—å‡ºæ¸¸æˆï¼\n");
         if ( me->query_condition("no_pk_time") > 120 )
-                return notify_fail("Äã¸ÕÉ±ÁËÈË£¬²»ÄÜÍË³öÓÎÏ·£¡\n");
+                return notify_fail("ä½ åˆšæ€äº†äººï¼Œä¸èƒ½é€€å‡ºæ¸¸æˆï¼\n");
         if ( me->query_temp("pkgame") )
-                return notify_fail("Äã±ÈÍêÁËÈüÔÙ×ßÒ²²»³ÙÑ½£¡\n");
+                return notify_fail("ä½ æ¯”å®Œäº†èµ›å†èµ°ä¹Ÿä¸è¿Ÿå‘€ï¼\n");
         if(!me->query_temp("suicide_countdown")) {
           if( me->is_busy() )
-                return notify_fail("( ÄãÉÏÒ»¸ö¶¯×÷»¹Ã»ÓĞÍê³É£¬²»ÄÜÍË³ö¡£)\n");
+                return notify_fail("( ä½ ä¸Šä¸€ä¸ªåŠ¨ä½œè¿˜æ²¡æœ‰å®Œæˆï¼Œä¸èƒ½é€€å‡ºã€‚)\n");
         } //to allow halt suicide :D by mon 9/9/97
 
         if( !wizardp(me) && environment(me) && 
           environment(me)->query("no_quit") && link_ob )
-                        return notify_fail("ÕâÀï²»×¼ÍË³öÓÎÏ·¡£\n");
+                        return notify_fail("è¿™é‡Œä¸å‡†é€€å‡ºæ¸¸æˆã€‚\n");
         }
         if (!wizardp(me) && time()-(int)me->query("birthday") < 3600 )
          {
-          write("\nÓÉÓÚÄúµÄÕËºÅÊÇĞÂ½¨µÄ£¬ÎªÁË¼õÉÙÏµÍ³¿ªÏú£®£®£®\n");
-          write("ÓÎÏ·¹æ¶¨±ØĞèÁ¬ÏßÒ»Ğ¡Ê±ÒÔÉÏ²Å¿É´æµµ£¡\n\n");
-          write("Äú¾ö¶¨ÏëÒª±£ÁôÕâ¸öÕËºÅÂğ£¿"HIY"[Y/N]"NOR);
+          write("\nç”±äºæ‚¨çš„è´¦å·æ˜¯æ–°å»ºçš„ï¼Œä¸ºäº†å‡å°‘ç³»ç»Ÿå¼€é”€ï¼ï¼ï¼\n");
+          write("æ¸¸æˆè§„å®šå¿…éœ€è¿çº¿ä¸€å°æ—¶ä»¥ä¸Šæ‰å¯å­˜æ¡£ï¼\n\n");
+          write("æ‚¨å†³å®šæƒ³è¦ä¿ç•™è¿™ä¸ªè´¦å·å—ï¼Ÿ"HIY"[Y/N]"NOR);
           input_to("do_yorn",me,arg);
          }
        else
@@ -65,7 +65,7 @@ object ob;
 
                 // Are we possessing in others body ?
                 if( link_ob->is_character() ) {
-                        write("ÄãµÄ»êÆÇ»Øµ½" + link_ob->name(1) + "µÄÉíÉÏ¡£\n");
+                        write("ä½ çš„é­‚é­„å›åˆ°" + link_ob->name(1) + "çš„èº«ä¸Šã€‚\n");
                         exec(link_ob, me);
                         link_ob->setup();
                         return 1;
@@ -76,15 +76,15 @@ object ob;
                 link_ob->save();
                 destruct(link_ob);
         }
-         write("\n»¶Ó­ÏÂ´ÎÔÙÀ´£¡\n");
+         write("\næ¬¢è¿ä¸‹æ¬¡å†æ¥ï¼\n");
          if(!wizardp(me) || !me->query("env/invisibility"))
-         message("system", me->name() + "Àë¿ªÓÎÏ·¡£\n", environment(me), me);
+         message("system", me->name() + "ç¦»å¼€æ¸¸æˆã€‚\n", environment(me), me);
          if (!wizardp(me))
          CHANNEL_D->do_channel(this_object(), "sys",
-                me->name() + "(" + capitalize(me->query("id")) + ")" + "Àë¿ªÓÎÏ·ÁË¡£");
+                me->name() + "(" + capitalize(me->query("id")) + ")" + "ç¦»å¼€æ¸¸æˆäº†ã€‚");
          else
          CHANNEL_D->do_channel(this_object(), "wiz",
-                me->name() + "(" + capitalize(me->query("id")) + ")" + "Àë¿ªÓÎÏ·ÁË¡£");
+                me->name() + "(" + capitalize(me->query("id")) + ")" + "ç¦»å¼€æ¸¸æˆäº†ã€‚");
          me->save();
      if (!wizardp(me))
 {
@@ -103,12 +103,12 @@ void do_yorn(string yn, object me, string arg)
      object *inv;
      if(!me) return;
      if(!yn) {
-         write("Ê²Ã´£¿\n");
+         write("ä»€ä¹ˆï¼Ÿ\n");
          return;
      }
      if(yn[0]=='y' || yn[0]=='Y' )
      {
-        write("\n\nÄú¾ö¶¨±£ÁôÕËºÅ£¬²¢·µ»Ø¼ÌĞøÓÎÏ·£¡\n");
+        write("\n\næ‚¨å†³å®šä¿ç•™è´¦å·ï¼Œå¹¶è¿”å›ç»§ç»­æ¸¸æˆï¼\n");
         return;
      }
                 write("\n");
@@ -126,10 +126,10 @@ void do_yorn(string yn, object me, string arg)
         if(couple)
           rm("/data/mail/"+couple[0..0]+"/"+couple+__SAVE_EXTENSION__);
       LOGIN_D->set_banned_name(me->name(1),0);
-      write("\n"+me->name()+"£¬»¶Ó­ÄúÏÂ´ÎÔÙÀ´£¡\n");
-      message("system", me->name() + "("+me->query("id")+")ÓÀÔ¶µØÀë¿ªÁËÎÒÃÇ£¡\n", environment(me), me);
+      write("\n"+me->name()+"ï¼Œæ¬¢è¿æ‚¨ä¸‹æ¬¡å†æ¥ï¼\n");
+      message("system", me->name() + "("+me->query("id")+")æ°¸è¿œåœ°ç¦»å¼€äº†æˆ‘ä»¬ï¼\n", environment(me), me);
       CHANNEL_D->do_channel(this_object(), "sys",
-       me->name() + "(" + capitalize(me->query("id")) + ")" + "¾ö¶¨·ÅÆú¸ÃÕËºÅ¡£");
+       me->name() + "(" + capitalize(me->query("id")) + ")" + "å†³å®šæ”¾å¼ƒè¯¥è´¦å·ã€‚");
       log_file("no_reg",
       sprintf("%s(%s) abandoned on %s from %s\n", geteuid(me), me->name(), ctime(time()), (string)query_ip_name(me) ) );
       destruct(me);
@@ -147,11 +147,11 @@ int do_drop(object me, object obj)
         }
         if (obj->move(environment(me))) {
                 if( obj->is_character() )
-                        message_vision("$N½«$n´Ó±³ÉÏ·ÅÁËÏÂÀ´£¬ÌÉÔÚµØÉÏ¡£\n", me, obj);
+                        message_vision("$Nå°†$nä»èƒŒä¸Šæ”¾äº†ä¸‹æ¥ï¼Œèººåœ¨åœ°ä¸Šã€‚\n", me, obj);
                 else {
-                        message_vision( sprintf("$N¶ªÏÂÒ»%s$n¡£\n",     obj->query("unit")), me, obj );
+                        message_vision( sprintf("$Nä¸¢ä¸‹ä¸€%s$nã€‚\n",     obj->query("unit")), me, obj );
                         if( !obj->query("value") && !obj->value() ) {
-                                tell_object(me,"ÒòÎªÕâÑù¶«Î÷²¢²»ÖµÇ®£¬ËùÒÔÈËÃÇ²¢²»»á×¢Òâµ½ËüµÄ´æÔÚ¡£\n");
+                                tell_object(me,"å› ä¸ºè¿™æ ·ä¸œè¥¿å¹¶ä¸å€¼é’±ï¼Œæ‰€ä»¥äººä»¬å¹¶ä¸ä¼šæ³¨æ„åˆ°å®ƒçš„å­˜åœ¨ã€‚\n");
                                 destruct(obj);
                         }
                 }
@@ -163,9 +163,9 @@ int do_drop(object me, object obj)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : quit
+æŒ‡ä»¤æ ¼å¼ : quit
 
-µ±ÄãÏëÔİÊ±Àë¿ªÊ±, ¿ÉÀûÓÃ´ËÒ»Ö¸Áî¡£
+å½“ä½ æƒ³æš‚æ—¶ç¦»å¼€æ—¶, å¯åˆ©ç”¨æ­¤ä¸€æŒ‡ä»¤ã€‚
 HELP
     );
     return 1;

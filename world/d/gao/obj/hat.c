@@ -6,7 +6,7 @@ inherit HEAD;
 
 void create()
 {
-        set_name("Õ±Ã±", ({ "hat" }) );
+        set_name("æ¯¡å¸½", ({ "hat" }) );
         set_weight(800);
         if( clonep() )
                 set_default_object(__FILE__);
@@ -14,13 +14,13 @@ void create()
                 
 
 
-        set("long", "Ò»¶¥ÆÕÍ¨µÄÃ±×Ó£¬Èç¹ûÄãÕÒµ½ÏÂÃæ£´Ñù¶«Î÷£º
-    1¡¢»¢Æ¤Ã±
-    2¡¢ºÚË¿Ã±
-    3¡¢Å£Æ¤Ã±
-    4¡¢ÉµÃ±
-È»ºó¾Í¿ÉÒÔÖÃ°ì(zhiban)³öÒ»Ì×Ãñ¼ä»õÃ±£¬ÌìóÃµÄÌğæ¤ÂôµÃÊ®·Öºì»ğ¡£\n");
-                set("unit", "¶¥");
+        set("long", "ä¸€é¡¶æ™®é€šçš„å¸½å­ï¼Œå¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼”æ ·ä¸œè¥¿ï¼š
+    1ã€è™çš®å¸½
+    2ã€é»‘ä¸å¸½
+    3ã€ç‰›çš®å¸½
+    4ã€å‚»å¸½
+ç„¶åå°±å¯ä»¥ç½®åŠ(zhiban)å‡ºä¸€å¥—æ°‘é—´è´§å¸½ï¼Œå¤©ç«ºçš„ç”œå¦å–å¾—ååˆ†çº¢ç«ã€‚\n");
+                set("unit", "é¡¶");
                 set("material", "cloth");
                 set("value", 100);
                 set("armor_prop/armor", 2);
@@ -45,10 +45,10 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == "»¢Æ¤Ã±") {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == "ºÚË¿Ã±") {jiding = 1; jiding1 = inv[i];}
-                        if(inv[i]->query("name") == "Å£Æ¤Ã±") {dusi = 1; dusi1 = inv[i];}
-                        if(inv[i]->query("name") == "ÉµÃ±") {zhugan = 1;  zhugan1 = inv[i];}
+                        if(inv[i]->query("name") == "è™çš®å¸½") {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == "é»‘ä¸å¸½") {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "ç‰›çš®å¸½") {dusi = 1; dusi1 = inv[i];}
+                        if(inv[i]->query("name") == "å‚»å¸½") {zhugan = 1;  zhugan1 = inv[i];}
                         
 
                 }
@@ -61,13 +61,13 @@ if( geng && jiding && dusi && zhugan)
         
         minmao = new("/d/city/obj/minmao");
         minmao->move(me);
-message_vision("$N°ÑÕâĞ©Ã±×Ó·ÖÀàµş·ÅÔÚÒ»Æğ£¬ÖÃ°ìÁËÒ»Ì×Ãñ¼ä»õÃ±£¡\n",this_player());
+message_vision("$NæŠŠè¿™äº›å¸½å­åˆ†ç±»å æ”¾åœ¨ä¸€èµ·ï¼Œç½®åŠäº†ä¸€å¥—æ°‘é—´è´§å¸½ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$N¾õµÃÕâĞ©Ã±×Ó²»µ«ºÃ¿´£¬¶øÇÒÓĞÈ¤£®\n",this_player());
+message_vision("$Nè§‰å¾—è¿™äº›å¸½å­ä¸ä½†å¥½çœ‹ï¼Œè€Œä¸”æœ‰è¶£ï¼\n",this_player());
 
 return 1;
 }

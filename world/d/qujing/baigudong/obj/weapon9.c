@@ -4,9 +4,9 @@ inherit DAGGER;
 
 void create()
 {
-  set_name("ÈË¹ÇÈĞ", ({ "rengu ren", "ren", "dagger" }) );
+  set_name("äººéª¨åˆƒ", ({ "rengu ren", "ren", "dagger" }) );
   init_dagger(20);
-  set("unit", "°Ñ");
+  set("unit", "æŠŠ");
   set_weight(500);
   if( clonep() )
      set_default_object(__FILE__);

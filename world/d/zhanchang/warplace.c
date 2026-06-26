@@ -6,10 +6,10 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Õ½³¡");
+  set ("short", "æˆ˜åœº");
   set ("long", @LONG
 
-ÃÅÅÉÕ½¶·µÄ³¡µØ
+é—¨æ´¾æˆ˜æ–—çš„åœºåœ°
 
 LONG);
 
@@ -50,13 +50,13 @@ void init()
 
 int do_kill()
 {
-	write("ÕâÀï²»ĞèÒªÓÃÕâ¸öÃüÁî¡£\n");
+	write("è¿™é‡Œä¸éœ€è¦ç”¨è¿™ä¸ªå‘½ä»¤ã€‚\n");
 	return 1;
 }
 	
 int do_quit()
 {
-	write("ÔÚÕ½³¡ÄÚ²»ÄÜÍË³öÓÎÏ·¡£\n");
+	write("åœ¨æˆ˜åœºå†…ä¸èƒ½é€€å‡ºæ¸¸æˆã€‚\n");
 	return 1;
 }
 
@@ -65,7 +65,7 @@ int do_cast(string spell)
 {
 	if(spell=="shuidun" || spell=="tudun" || spell=="huodun"
 	   || spell=="escape" || spell=="miwu")
-	  {write("Äã²»ÄÜÓÃÕâ¸ö·¨Êõ¡£\n");
+	  {write("ä½ ä¸èƒ½ç”¨è¿™ä¸ªæ³•æœ¯ã€‚\n");
 	   return 1;
 	  }
 	  
@@ -74,14 +74,14 @@ int do_cast(string spell)
 	  
 int do_ji()
 {
-	write("Õ½³¡ÄÚ²»ÄÜÓÃji¡£\n");
+	write("æˆ˜åœºå†…ä¸èƒ½ç”¨jiã€‚\n");
 	   return 1;	  
 }
 	   
 int valid_leave(object me, string dir)
 {
 	if(time()-me->query_temp("warmove")<3)
-	   return notify_fail("ÄãÏÖÔÚ²»ÄÜÒÆ¶¯¡£\n");
+	   return notify_fail("ä½ ç°åœ¨ä¸èƒ½ç§»åŠ¨ã€‚\n");
 	
 	if(me->is_fighting())
 	   {me->set_temp("warmove",time());
@@ -93,6 +93,6 @@ int valid_leave(object me, string dir)
 
 int do_get()
 {
-	write("Õ½³¡ÄÚ²»ÄÜÓÃget¡£\n");
+	write("æˆ˜åœºå†…ä¸èƒ½ç”¨getã€‚\n");
 	   return 1;	  
 }	   	   

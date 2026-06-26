@@ -16,25 +16,25 @@ int cast(object me, object target)
         ||   !target->is_character()
         ||   target->is_corpse()
         ||   target==me)
-                return notify_fail("ÄãÒª¶ÔË­ÓÃ·­ÌìÊÖÓ¡£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°ç”¨ç¿»å¤©æ‰‹å°ï¼Ÿ\n");
 
         if (!target->is_fighting(me))
-               return notify_fail("Ö»ÓÐÔÚÕ½¶·ÖÐ²ÅÄÜÊ¹ÓÃ·­ÌìÊÖÓ¡£¡\n");
+               return notify_fail("åªæœ‰åœ¨æˆ˜æ–—ä¸­æ‰èƒ½ä½¿ç”¨ç¿»å¤©æ‰‹å°ï¼\n");
 
         if((int)me->query("kee") < 100 )
-                return notify_fail("ÄãÌåÁ¦²»×ã£¬ÓÃ²»ÁË·­ÌìÊÖÓ¡£¡\n");
+                return notify_fail("ä½ ä½“åŠ›ä¸è¶³ï¼Œç”¨ä¸äº†ç¿»å¤©æ‰‹å°ï¼\n");
 
         if((int)me->query("force") < 100 )
-                return notify_fail("ÄãÐëÔË×ãÄÚÁ¦²ÅÄÜÊ¹ÓÃ·­ÌìÊÖÓ¡£¡\n");
+                return notify_fail("ä½ é¡»è¿è¶³å†…åŠ›æ‰èƒ½ä½¿ç”¨ç¿»å¤©æ‰‹å°ï¼\n");
 
         if((int)me->query_skill("yuxu-spells", 1) < 40 )
-                return notify_fail("ÄãµÄÓñÐéÏÉ·¨»¹²»¹»´¿Êì¡£\n");
+                return notify_fail("ä½ çš„çŽ‰è™šä»™æ³•è¿˜ä¸å¤Ÿçº¯ç†Ÿã€‚\n");
 
         if((int)me->query("mana") < 300 )
-                return notify_fail("ÄãµÄ·¨Á¦²»×ãÒÔÕÐÀ´·­ÌìÓ¡ÓùµÐ£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸è¶³ä»¥æ‹›æ¥ç¿»å¤©å°å¾¡æ•Œï¼\n");
 
-        msg = HIC"\n$NË«Ä¿Å­ÊÓ$n£¬Í»È»ÉìÊÖÒ»»Ó£¬Ò»¸ö½ðÉ«´óÓ¡´ÓÌì¶øÏÂ"
-                 +"Ò»µÀ½ð¹âÏò$nÕÖÈ¥£¡\n" NOR;
+        msg = HIC"\n$NåŒç›®æ€’è§†$nï¼Œçªç„¶ä¼¸æ‰‹ä¸€æŒ¥ï¼Œä¸€ä¸ªé‡‘è‰²å¤§å°ä»Žå¤©è€Œä¸‹"
+                 +"ä¸€é“é‡‘å…‰å‘$nç½©åŽ»ï¼\n" NOR;
 
         ap=(int)me->query_skill("yuxu-spells", 1)
               +(int)me->query_skill("spells", 1)/2;
@@ -55,29 +55,29 @@ int cast(object me, object target)
         damage=(me->query("mana_factor")+me->query("str")+random(damage))*2;
         if (dp<30)
           {           
-          msg += HIC "²»ÁÏ$nÔçÒÔ¿´´©£¬·¨Á¦Ò»¶¥£¬½ð¹â·´Ïò$NÕÖÈ¥£¡\n"
-              +"$NÌÛµÃÍÛÍÛÂÒ½Ð£¬Éí×Ó¼º±»½ð¹âÕÖÁË½øÈ¥£¡\n"NOR;
+          msg += HIC "ä¸æ–™$næ—©ä»¥çœ‹ç©¿ï¼Œæ³•åŠ›ä¸€é¡¶ï¼Œé‡‘å…‰åå‘$Nç½©åŽ»ï¼\n"
+              +"$Nç–¼å¾—å“‡å“‡ä¹±å«ï¼Œèº«å­å·±è¢«é‡‘å…‰ç½©äº†è¿›åŽ»ï¼\n"NOR;
           message_vision(msg, me, target);
           me->add("kee", me->query("str")*2);
           me->start_busy(30-dp+random(10));
           }
         else if (dp<60 && dp>30)
           {           
-          msg += HIC "$nÁ¬Ã¦ºóÍË½«$NµÄ½ð¹â±Æ¿ª¡£\n"NOR;
+          msg += HIC "$nè¿žå¿™åŽé€€å°†$Nçš„é‡‘å…‰é€¼å¼€ã€‚\n"NOR;
           message_vision(msg, me, target);
           me->start_busy(1+random(2));
           }
         else if (dg<50)
           {           
-          msg += HIC "$n×ÝÉíÏòºóÒ»Ô¾£¬ÉÁ¹ýÁËÕâÒ»»÷¡£\n"NOR;
+          msg += HIC "$nçºµèº«å‘åŽä¸€è·ƒï¼Œé—ªè¿‡äº†è¿™ä¸€å‡»ã€‚\n"NOR;
           message_vision(msg, me, target);
           me->start_busy(1+random(2));
           target->start_busy(random(3));
           }
         else 
           {           
-          msg += HIC "$nÑÛ¿´×Å½ð¹âÕÖÀ´£¬¾¹Ã»·¨±Æ¿ª£¬±»$NµÄ½ð¹âÀÎÀÎÕÖ×¡£¬$NÁ¬Ã¦ÔÙ³öÒ»µÀ½ð¹â£¬"
-              +"$n±»ÅüÁË¸öÕý×Å£¡\n"NOR;
+          msg += HIC "$nçœ¼çœ‹ç€é‡‘å…‰ç½©æ¥ï¼Œç«Ÿæ²¡æ³•é€¼å¼€ï¼Œè¢«$Nçš„é‡‘å…‰ç‰¢ç‰¢ç½©ä½ï¼Œ$Nè¿žå¿™å†å‡ºä¸€é“é‡‘å…‰ï¼Œ"
+              +"$nè¢«åŠˆäº†ä¸ªæ­£ç€ï¼\n"NOR;
           message_vision(msg, me, target);
           target->receive_damage("kee",damage,me);
           me->start_busy(random(3));

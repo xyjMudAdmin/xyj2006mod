@@ -6,13 +6,13 @@ inherit ITEM;
 
 void create()
 {
-        set_name(MAG"×ÏºùÂ«"NOR, ({"jiujianxian xinwu","xinwu","hulu"}));
+        set_name(MAG"ç´«è‘«èŠ¦"NOR, ({"jiujianxian xinwu","xinwu","hulu"}));
         set_weight(1000);
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("long", "¾Æ½£ÏÉËæÉí´ø×Å×°¾ÆµÄºùÂ«¡£\n");
-                set("unit", "¸ö");
+                set("long", "é…’å‰‘ä»™éšèº«å¸¦ç€è£…é…’çš„è‘«èŠ¦ã€‚\n");
+                set("unit", "ä¸ª");
                 set("value", 10);
                 set("replace_file", "/d/ourhome/obj/hulu");
         }

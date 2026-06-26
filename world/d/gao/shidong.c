@@ -5,10 +5,10 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Ê¯¶´");
+  set ("short", "çŸ³æ´ž");
   set ("long", @LONG
 
-¶´ÃÅÓÉÁ½¿é´óÊ¯°åÒÀÉ½ÊÆÐÞÝÝ¶ø³É¡£¿´ÆðÀ´×öµÄÑÏÑÏÊµÊµ¡£
+æ´žé—¨ç”±ä¸¤å—å¤§çŸ³æ¿ä¾å±±åŠ¿ä¿®è‘ºè€Œæˆã€‚çœ‹èµ·æ¥åšçš„ä¸¥ä¸¥å®žå®žã€‚
 
 LONG);
 
@@ -34,27 +34,27 @@ int do_za (string arg)
   if ((arg != "shimen" &&
        arg != "door"))
   {
-    message_vision("$NÏëÔÒÊ²Ã´¡£\n",me);
+    message_vision("$Næƒ³ç ¸ä»€ä¹ˆã€‚\n",me);
     return 1;
   }
   
   if (! weapon)
   {
-    message_vision ("$N³à²²ÉÏÕóÄó×ÅÈ­Í·ÍùÊ¯ÃÅÉÏÒ»ÔÒ£¡\n",me);
-    message_vision ("ÅÒµØÒ»Éù$NÖ»¾õµÃ¹ÇÍ·¶¼ÕðËéÁË£¡\n",me);
+    message_vision ("$Nèµ¤è†Šä¸Šé˜µæç€æ‹³å¤´å¾€çŸ³é—¨ä¸Šä¸€ç ¸ï¼\n",me);
+    message_vision ("ä¹“åœ°ä¸€å£°$Nåªè§‰å¾—éª¨å¤´éƒ½éœ‡ç¢Žäº†ï¼\n",me);
     me->unconcious();
   }
   else
   {
-    message_vision("$N¹Ä×ã¾¢£¬ÂÖÆð$nÏò´óÃÅÔÒÈ¥¡£\n",me,weapon);
+    message_vision("$Né¼“è¶³åŠ²ï¼Œè½®èµ·$nå‘å¤§é—¨ç ¸åŽ»ã€‚\n",me,weapon);
     if (! this_object()->query("exits/south"))
     {
-      message_vision ("ÅÒµØÒ»ÉùÃÅ¿ªÁË£¡\n",me);
+      message_vision ("ä¹“åœ°ä¸€å£°é—¨å¼€äº†ï¼\n",me);
       me->set_temp("obstacle/zhu_shidong",1);
     }
     else
     {
-      	message_vision ("ÅÒµØÒ»ÉùÔÒÔÚÒÑ¾­´ò¿ªµÄÃÅÉÏ£¡\n",me);
+      	message_vision ("ä¹“åœ°ä¸€å£°ç ¸åœ¨å·²ç»æ‰“å¼€çš„é—¨ä¸Šï¼\n",me);
     }
     if (me->query("force") <= 1000)     
       me->unconcious();

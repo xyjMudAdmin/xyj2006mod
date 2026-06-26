@@ -5,13 +5,13 @@ inherit SHIELD;
 
 void create()
 {
-  set_name(HIM"Ç¬À¤¶Ü"NOR, ({ "dun" }) );
+  set_name(HIM"ä¹¾å¤ç›¾"NOR, ({ "dun" }) );
 //  set_name(names[i], ({ids[i], "dun", "shield"}));
   set_weight(1000);
   if ( clonep() )
      set_default_object(__FILE__);
   else {
-   set("unit", "¼ş");
+   set("unit", "ä»¶");
    set("value", 0);
    set("no_put",1);
    set("no_zm",1);

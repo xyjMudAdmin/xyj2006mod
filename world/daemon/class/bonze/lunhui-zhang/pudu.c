@@ -16,32 +16,32 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸´È¹âÆÕ¶É¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œæ…ˆå…‰æ™®æ¸¡ã€ï¼Ÿ\n");
 
         if(!me->is_fighting())
-                return notify_fail("¡¸´È¹âÆÕ¶É¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œæ…ˆå…‰æ™®æ¸¡ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
         
-        if(me->query("family/family_name")!="ÄÏº£ÆÕÍÓÉ½")
-                return notify_fail("²»ÊÇ·ðÃÅµÜ×Ó²»ÄÜÓÃ¡¸´È¹âÆÕ¶É¡¹£¡\n");
-        // ·ðÃÅÉ±Æø¸ß£¿ºÃÏó²»·ûºÏÏÖÊµ£¬ËùÒÔÉè¶¨ÕâÉ±ÆøÌõ¼þ
+        if(me->query("family/family_name")!="å—æµ·æ™®é™€å±±")
+                return notify_fail("ä¸æ˜¯ä½›é—¨å¼Ÿå­ä¸èƒ½ç”¨ã€Œæ…ˆå…‰æ™®æ¸¡ã€ï¼\n");
+        // ä½›é—¨æ€æ°”é«˜ï¼Ÿå¥½è±¡ä¸ç¬¦åˆçŽ°å®žï¼Œæ‰€ä»¥è®¾å®šè¿™æ€æ°”æ¡ä»¶
         if( (int)me->query("bellicosity") > 300 )
-        return notify_fail("ÄãµÄÉ±ÆøÌ«ÖØ£¬ÎÞ·¨Ê©Õ¹·ðÃÅ¾ø¼¼¡£\n");
+        return notify_fail("ä½ çš„æ€æ°”å¤ªé‡ï¼Œæ— æ³•æ–½å±•ä½›é—¨ç»æŠ€ã€‚\n");
                 
         if (me->query_skill_mapped("force")!="lotusforce")
-                return notify_fail("¡¸´È¹âÆÕ¶É¡¹±ØÐëÒÔÁ«Ì¨ÐÄ·¨Îªµ××Ó£¡\n");
+                return notify_fail("ã€Œæ…ˆå…‰æ™®æ¸¡ã€å¿…é¡»ä»¥èŽ²å°å¿ƒæ³•ä¸ºåº•å­ï¼\n");
                 
         if((int)me->query("max_force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 300 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
         if((int)me->query("sen") < 300 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
         if((int)me->query_skill("lotusforce", 1) < 80)
-                return notify_fail("ÄãµÄÁ«Ì¨ÐÄ·¨ÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„èŽ²å°å¿ƒæ³•ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
         if((int)me->query_skill("lunhui-zhang", 1) < 80)
-                return notify_fail("ÄãµÄÂÖ»ØÕÈÐÞÎª»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
-        message_vision(HIY"$NÆø³Áµ¤Ìï£¬ÓÌÈç½ð¸Õ»ëÉí·¢½ð¹â£¬ÕÐ×ª·ðÃÅÕý×Ú¾øÕÐ¡¸´È¹âÆÕ¶É¡¹£¬Ïò$nÁ¬Ðø·¢¶¯½ø¹¥£¡\n"NOR,me,target);
+                return notify_fail("ä½ çš„è½®å›žæ–ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
+        message_vision(HIY"$Næ°”æ²‰ä¸¹ç”°ï¼ŒçŠ¹å¦‚é‡‘åˆšæµ‘èº«å‘é‡‘å…‰ï¼Œæ‹›è½¬ä½›é—¨æ­£å®—ç»æ‹›ã€Œæ…ˆå…‰æ™®æ¸¡ã€ï¼Œå‘$nè¿žç»­å‘åŠ¨è¿›æ”»ï¼\n"NOR,me,target);
         me->set("ciguangpudu", 6);
         COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
         
@@ -56,7 +56,7 @@ int perform(object me, object target)
         
         me->delete("ciguangpudu");
         me->start_busy(2+random(1));
-        message_vision(HIW"$NµÍÒ÷¡°°¢ÃÖÍÓ·ð£¡¡±¡¸´È¹âÆÕ¶É¡¹ÓÃ¹¦Íê±Ï£¬ÉíÉÏµ­µ­µÄ½ð¹âÂýÂýÒþÈ¥.\n"NOR,me,target);
+        message_vision(HIW"$Nä½ŽåŸâ€œé˜¿å¼¥é™€ä½›ï¼â€ã€Œæ…ˆå…‰æ™®æ¸¡ã€ç”¨åŠŸå®Œæ¯•ï¼Œèº«ä¸Šæ·¡æ·¡çš„é‡‘å…‰æ…¢æ…¢éšåŽ».\n"NOR,me,target);
         message_vision(msg,me,target);
         me->add("kee", -100);
         me->add("force", -100);

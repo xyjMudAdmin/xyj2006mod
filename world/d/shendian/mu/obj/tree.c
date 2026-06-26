@@ -2,8 +2,8 @@ inherit ITEM;
 #include <ansi.h>
 void create()
 {
-        set_name(BLINK HIG "Ê÷" NOR , ({ BLINK HIG "tree" NOR, "shu" }) );
-        set("long", BLINK HIG "Ò»¿Ã²ÎÌì´óÊ÷ \n" NOR);
+        set_name(BLINK HIG "æ ‘" NOR , ({ BLINK HIG "tree" NOR, "shu" }) );
+        set("long", BLINK HIG "ä¸€æ£µå‚å¤©å¤§æ ‘ \n" NOR);
         set("no_get",1);
         setup();
 }

@@ -7,13 +7,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name(HIC"Ò¹Ã÷Öé"NOR, ({ "yeming zhu","zhu" }));
+  set_name(HIC"å¤œæ˜ç "NOR, ({ "yeming zhu","zhu" }));
   set_weight(500);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¿Å¿ÉÒÔÒ¹¼ä·¢¹âµÄÖé×Ó£¬¾İËµ¼ÛÖµÁ¬³Ç£¡\n");
-    set("unit", "¿Å");
+    set("long", "ä¸€é¢—å¯ä»¥å¤œé—´å‘å…‰çš„ç å­ï¼Œæ®è¯´ä»·å€¼è¿åŸï¼\n");
+    set("unit", "é¢—");
     set("material", "gold");
     set("value", 60000);
   }

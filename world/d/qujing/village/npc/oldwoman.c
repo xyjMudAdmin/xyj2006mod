@@ -5,11 +5,11 @@ inherit NPC;
 
 void create()
 {
-   set_name("¸¾ÈË", ({ "woman", "fu ren"}));
-   set("gender", "Å®ÐÔ" );
+   set_name("å¦‡äºº", ({ "woman", "fu ren"}));
+   set("gender", "å¥³æ€§" );
    set("age", 45);
    set("per",40);
-   set("long","Ò»Î»²»Ê©Ö¬·ÛÓÌÃÀ£¬·çÁ÷»¹ËÆÉÙÄê²ÅµÄÃÀ¸¾¡£\n");
+   set("long","ä¸€ä½ä¸æ–½è„‚ç²‰çŠ¹ç¾Žï¼Œé£Žæµè¿˜ä¼¼å°‘å¹´æ‰çš„ç¾Žå¦‡ã€‚\n");
    set("combat_exp", 600+random(400));
    set("daoxing", 600+random(400));
    set("attitude", "friendly");
@@ -38,16 +38,16 @@ void checking(object ob)
         if( ob->query_temp("yao_killed") <3 
           && ob->query_temp("seen") )
                 {
-	message_vision(CYN"$N¶Ô$n¿à¿àµÄ°§ÇóµÀ£ºÈ¥°ïÎÒÉ±ÁËÄÇÐ©Ñý¹Ö°É¡£ºÃÂð£¿\n"NOR,me,ob);
+	message_vision(CYN"$Nå¯¹$nè‹¦è‹¦çš„å“€æ±‚é“ï¼šåŽ»å¸®æˆ‘æ€äº†é‚£äº›å¦–æ€ªå§ã€‚å¥½å—ï¼Ÿ\n"NOR,me,ob);
         return;
                 }
         if( ob->query_temp("yao_killed") 
         && ! ob->query_temp("cao_given") )
           {
-        message_vision(CYN"$N¶Ô$nËµµÀ£ºÕâÎ»"+RANK_D->query_respect(ob)+"ÄÜ·ñÔÙ°ïÎÒÈ¥Ñ°ÕÒ"+RED"ÆßÒ¶ÇíÖ¥²Ý"NOR+CYN"£¿\n"NOR,me,ob);
+        message_vision(CYN"$Nå¯¹$nè¯´é“ï¼šè¿™ä½"+RANK_D->query_respect(ob)+"èƒ½å¦å†å¸®æˆ‘åŽ»å¯»æ‰¾"+RED"ä¸ƒå¶ç¼èŠè‰"NOR+CYN"ï¼Ÿ\n"NOR,me,ob);
         return;
           }
-        message_vision(CYN"$N¶Ô×Å$nËµµÀ£ºÌýËµÕâÎ»"+RANK_D->query_respect(ob)+"ÊÇÈ¥Î÷ÌìÈ¡Õæ¾­µÄ£¬ÄÜ·ñ(yes)°ï¸öÃ¦ÄØ£¿\n"NOR,me,ob);
+        message_vision(CYN"$Nå¯¹ç€$nè¯´é“ï¼šå¬è¯´è¿™ä½"+RANK_D->query_respect(ob)+"æ˜¯åŽ»è¥¿å¤©å–çœŸç»çš„ï¼Œèƒ½å¦(yes)å¸®ä¸ªå¿™å‘¢ï¼Ÿ\n"NOR,me,ob);
         
         ob->set_temp("womenask","yes");
         return;
@@ -57,7 +57,7 @@ int do_yes()
 	object me=this_player();
 	if( me->query_temp("womenask")=="yes")
 	{
-	message_vision(CYN"$N¶Ô×Å$nµãµãÍ·µÀ£ºÔ¸ÎªÐ§ÀÍ¡£\n"NOR,me,ob);
+	message_vision(CYN"$Nå¯¹ç€$nç‚¹ç‚¹å¤´é“ï¼šæ„¿ä¸ºæ•ˆåŠ³ã€‚\n"NOR,me,ob);
 	call_out("give_task",1+random(2),me,ob);
 	return 1;
 	}
@@ -66,7 +66,7 @@ int do_yes()
 	
 int give_task(object me,object ob)
 {
-	tell_object(me,CYN"¸¾ÈË¶ÔÄãËµµÀ£ºÎÒÃÇ¼Ò±±ÃæÓÐÐ©Ñý¹ÖÔÚ×÷ÂÒ£¬²»ÖªÄãÄÜ·ñ°ïÎÒÉ±ÁËËûÃÇ°¡£¿\n"NOR);
+	tell_object(me,CYN"å¦‡äººå¯¹ä½ è¯´é“ï¼šæˆ‘ä»¬å®¶åŒ—é¢æœ‰äº›å¦–æ€ªåœ¨ä½œä¹±ï¼Œä¸çŸ¥ä½ èƒ½å¦å¸®æˆ‘æ€äº†ä»–ä»¬å•Šï¼Ÿ\n"NOR);
 	me->delete_temp("womenask");
 	me->set_temp("seen",1);
 	return 1;
@@ -77,17 +77,17 @@ int accept_object(object who,object ob)
 {
       
 
-         if( ob->name() == RED "ÆßÒ¶ÇíÖ¥²Ý" NOR )
+         if( ob->name() == RED "ä¸ƒå¶ç¼èŠè‰" NOR )
                 {
                 if( !who->query_temp("yao_killed") )
                   {
-                command("say Äã»¹ÊÇÏÈÈ¥°ïÎÒÉ±ÁËÄÇÐ©Ñý¹Ö°É¡£ºÃÂð£¿");
+                command("say ä½ è¿˜æ˜¯å…ˆåŽ»å¸®æˆ‘æ€äº†é‚£äº›å¦–æ€ªå§ã€‚å¥½å—ï¼Ÿ");
                 return 0;
                   }
                 command("smile");
                 command("nod");
                 who->set_temp("cao_given",1);
-                this_object()->set_name("æêÉ½ÀÏÄ¸",({"lishan laomu","lao mu"}));
+                this_object()->set_name("éªŠå±±è€æ¯",({"lishan laomu","lao mu"}));
                 call_out("pass",1,this_player());
                 return 1;
                 }
@@ -109,11 +109,11 @@ void pass(object ob)
   ob->add("obstacle/number",1);
   ob->set("obstacle/village","done");
        ob->add("daoxing",i+2000);
-  command("chat "+ob->query("name")+"¾­×¡ÄÍÐÄÓëÓÂÆøµÄ¿¼Ñé£¡");
-  message("channel:chat",HIY"¡¾¹ý¹ØÕ¶½«¡¿¹ÛÒôÆÐÈø(guanyin pusa)£º"+ob->name()+"´³¹ýÎ÷ÐÐÈ¡¾­[1;37mµÚ°Ë¹Ø£¡\n"NOR,users());
-  tell_object (ob,"ÄãÓ®µÃÁË"+chinese_number(3)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀÐÐ£¡\n");
+  command("chat "+ob->query("name")+"ç»ä½è€å¿ƒä¸Žå‹‡æ°”çš„è€ƒéªŒï¼");
+  message("channel:chat",HIY"ã€è¿‡å…³æ–©å°†ã€‘è§‚éŸ³è©è¨(guanyin pusa)ï¼š"+ob->name()+"é—¯è¿‡è¥¿è¡Œå–ç»[1;37mç¬¬å…«å…³ï¼\n"NOR,users());
+  tell_object (ob,"ä½ èµ¢å¾—äº†"+chinese_number(3)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   ob->delete("seen");
   ob->save();
   destruct(this_object());

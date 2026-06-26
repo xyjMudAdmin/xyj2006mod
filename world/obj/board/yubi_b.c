@@ -2,10 +2,10 @@
 inherit BULLETIN_BOARD;
 void create()
 {
-set_name("À¥ÂØÉ½Óñ±Ú", ({ "board" }) );
+set_name("æ˜†ä»‘å±±ç‰å£", ({ "board" }) );
 set("location", "/d/kunlun/gate");
   set("board_id", "yubi_b");
-  set("long",     "ÕâÊÇÒ»¿éÃ÷ÁÁÈç¾µµÄÊ¯±Ú¡£\n" );
+  set("long",     "è¿™æ˜¯ä¸€å—æ˜äº®å¦‚é•œçš„çŸ³å£ã€‚\n" );
   setup();
   set("capacity", 100);
   replace_program(BULLETIN_BOARD);

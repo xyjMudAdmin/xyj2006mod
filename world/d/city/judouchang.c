@@ -3,10 +3,10 @@ inherit ROOM;
 
 void create()
 {
-        set("short",HIR "¾ö¶·³¡" NOR);
+        set("short",HIR "å†³æ–—åœº" NOR);
         set("long", @LONG
-¾ö¶·³¡ÊÇ×¨Îª½â¾ö´óÌÆÕù¶·¶øÉèÁ¢µÄ¡£ÔÚÕâÀï¾ö¶·£¬ÉúËÀ×Ô¸º,²»ÓÃµ£ĞÄ
-PKºó¹û¡£Ç½ÉÏÌù×Å¸öÌù×Ó(tiezi),ºÃÏóÊÇ¹«¸æ¡£
+å†³æ–—åœºæ˜¯ä¸“ä¸ºè§£å†³å¤§å”äº‰æ–—è€Œè®¾ç«‹çš„ã€‚åœ¨è¿™é‡Œå†³æ–—ï¼Œç”Ÿæ­»è‡ªè´Ÿ,ä¸ç”¨æ‹…å¿ƒ
+PKåæœã€‚å¢™ä¸Šè´´ç€ä¸ªè´´å­(tiezi),å¥½è±¡æ˜¯å…¬å‘Šã€‚
 LONG );
         set("no_steal",1);
         set("no_beg",1);
@@ -14,11 +14,11 @@ LONG );
             "tiezi" : @TEXT
 
 ----------------------------------------------------------------------
-¾ö¶·³¡ÆôÕß£º
+å†³æ–—åœºå¯è€…ï¼š
 
-¾ö¶·Ë«·ÅÊ¹ÓÃ juedou ÃüÁîÕ÷Çó¶Ô·½Òâ¼û£¬µ±Ë«·ÅÍ¬Òâºó¼È¿ªÊ¼¾ö¶·¡£
-¾ö¶·ºóÊ¤ÀûÕß¿ÉÓÃ xiaochu ÃüÁîÏû³ıPK¼ÇÂ¼£¬°ÜÕßºó¹û×Ô¸º¡£
-                                            ´óÌÆÎ×Ê¦Ğ¡×é
+å†³æ–—åŒæ”¾ä½¿ç”¨ juedou å‘½ä»¤å¾æ±‚å¯¹æ–¹æ„è§ï¼Œå½“åŒæ”¾åŒæ„åæ—¢å¼€å§‹å†³æ–—ã€‚
+å†³æ–—åèƒœåˆ©è€…å¯ç”¨ xiaochu å‘½ä»¤æ¶ˆé™¤PKè®°å½•ï¼Œè´¥è€…åæœè‡ªè´Ÿã€‚
+                                            å¤§å”å·«å¸ˆå°ç»„
 ----------------------------------------------------------------------
 
 TEXT
@@ -39,32 +39,32 @@ int do_kill(string arg)
 	object me;
 	me = this_player();
 	if(!arg || !objectp(obj = present(arg, environment(me))))
-		return notify_fail("ÄãÏë¹¥»÷Ë­£¿\n");
+		return notify_fail("ä½ æƒ³æ”»å‡»è°ï¼Ÿ\n");
 	if( !obj->is_character() )
-		return notify_fail("¿´Çå³şÒ»µã£¬ÄÇ²¢²»ÊÇÉúÎï¡£\n");
+		return notify_fail("çœ‹æ¸…æ¥šä¸€ç‚¹ï¼Œé‚£å¹¶ä¸æ˜¯ç”Ÿç‰©ã€‚\n");
 	if( obj->is_fighting(me) )
-		return notify_fail("¼ÓÓÍ£¡¼ÓÓÍ£¡¼ÓÓÍ£¡\n");
+		return notify_fail("åŠ æ²¹ï¼åŠ æ²¹ï¼åŠ æ²¹ï¼\n");
 	if( !living(obj) )
-		return notify_fail(obj->name() + "ÒÑ¾­ÎŞ·¨Õ½¶·ÁË¡£\n"); 
-	if(obj==me)	return notify_fail("Äã²»ÄÜ¹¥»÷×Ô¼º¡£\n");
+		return notify_fail(obj->name() + "å·²ç»æ— æ³•æˆ˜æ–—äº†ã€‚\n"); 
+	if(obj==me)	return notify_fail("ä½ ä¸èƒ½æ”»å‡»è‡ªå·±ã€‚\n");
 	if( userp(obj) && (object)obj->query_temp("pending/fight")!=me ) {
-		message_vision("\n$N¶ÔÖø$nËµµÀ£º" 
+		message_vision("\n$Nå¯¹è‘—$nè¯´é“ï¼š" 
 			+ RANK_D->query_self(me) 
-			+ me->name() + "£¬½ñÈÕÓë"
-			+ RANK_D->query_respect(obj) + "¾öÒ»ÉúËÀ£¡\n\n", me, obj);
+			+ me->name() + "ï¼Œä»Šæ—¥ä¸"
+			+ RANK_D->query_respect(obj) + "å†³ä¸€ç”Ÿæ­»ï¼\n\n", me, obj);
 		if( objectp(old_target = me->query_temp("pending/fight")) )
-			tell_object(old_target, YEL + me->name() + "È¡ÏûÁËºÍÄã¾ö¶·µÄÄîÍ·¡£\n" NOR);
+			tell_object(old_target, YEL + me->name() + "å–æ¶ˆäº†å’Œä½ å†³æ–—çš„å¿µå¤´ã€‚\n" NOR);
 		me->set_temp("pending/fight", obj);
-		tell_object(obj, YEL "Èç¹ûÄãÔ¸ÒâºÍ¶Ô·½½øĞĞ¾ö¶·£¬ÇëÄãÒ²¶Ô" + me->name() + "("+(string)me->query("id")+")"+ "ÏÂÒ»´Î juedou Ö¸Áî¡£\n" NOR);
-		write(YEL "Äã±ØĞëµÈ¶Ô·½Í¬Òâ²ÅÄÜ½øĞĞ¾ö¶·¡£\n" NOR);
+		tell_object(obj, YEL "å¦‚æœä½ æ„¿æ„å’Œå¯¹æ–¹è¿›è¡Œå†³æ–—ï¼Œè¯·ä½ ä¹Ÿå¯¹" + me->name() + "("+(string)me->query("id")+")"+ "ä¸‹ä¸€æ¬¡ juedou æŒ‡ä»¤ã€‚\n" NOR);
+		write(YEL "ä½ å¿…é¡»ç­‰å¯¹æ–¹åŒæ„æ‰èƒ½è¿›è¡Œå†³æ–—ã€‚\n" NOR);
 		return 1;
 	}
 	if( obj->query("can_speak") ) {
-		message_vision("\n$N¶ÔÖø$nËµµÀ£º" 
+		message_vision("\n$Nå¯¹è‘—$nè¯´é“ï¼š" 
                         + RANK_D->query_self(me) 
-                        + me->name() + "£¬½ñÈÕÓë"
-                        + RANK_D->query_respect(obj) + "¾öÒ»ÉúËÀ£¡\n\n", me, obj);
-		notify_fail("¿´ÆğÀ´" + obj->name() + "²¢²»Ïë¸úÄã¾ö¶·¡£\n");
+                        + me->name() + "ï¼Œä»Šæ—¥ä¸"
+                        + RANK_D->query_respect(obj) + "å†³ä¸€ç”Ÿæ­»ï¼\n\n", me, obj);
+		notify_fail("çœ‹èµ·æ¥" + obj->name() + "å¹¶ä¸æƒ³è·Ÿä½ å†³æ–—ã€‚\n");
 		if( !userp(obj) && !obj->accept_fight(me) ) return 0;
 		me->kill_ob(obj);
 		me->set_temp("juedou/pks", me->query("PKS"));
@@ -73,7 +73,7 @@ int do_kill(string arg)
 		obj->set_temp("juedou/pks", me->query("PKS"));
 		obj->set_temp("juedou/number", 1);
 	} else {
-		message_vision("\n$N´óºÈÒ»Éù£¬¿ªÊ¼¶Ô$n·¢¶¯¹¥»÷£¡\n\n", me, obj);
+		message_vision("\n$Nå¤§å–ä¸€å£°ï¼Œå¼€å§‹å¯¹$nå‘åŠ¨æ”»å‡»ï¼\n\n", me, obj);
 		me->kill_ob(obj);
 		me->set_temp("juedou/pks", me->query("PKS"));
 		me->set_temp("juedou/number", 1);
@@ -81,7 +81,7 @@ int do_kill(string arg)
 		obj->set_temp("juedou/pks", me->query("PKS"));
 		obj->set_temp("juedou/number", 1);
 	}
-        write_file("/log/static/ATTEMP_KILL",sprintf("%s   ÊÔÍ¼Óë   %s ¾ö¶· on %s\n",
+        write_file("/log/static/ATTEMP_KILL",sprintf("%s   è¯•å›¾ä¸   %s å†³æ–— on %s\n",
         me->name(1),obj->name(1), ctime(time()) ));
 	return 1;
 }
@@ -92,17 +92,17 @@ int do_xiaochu()
 	me = this_player();
 	if( me->query_temp("juedou/number") == 1)
 {
-		if ( me->query_temp("juedou/pks")+1 == me->query("PKS")) //ÑéÖ¤PK¼ÇÂ¼
+		if ( me->query_temp("juedou/pks")+1 == me->query("PKS")) //éªŒè¯PKè®°å½•
 {
-		tell_object(me,"ÄãµÄPK¼ÇÂ¼Ïû³ıÁË¡£\n");
+		tell_object(me,"ä½ çš„PKè®°å½•æ¶ˆé™¤äº†ã€‚\n");
 		me->add("PKS", -1);
 		me->delete_temp("juedou");
 		return 1;
 }
-	        tell_object(me,"¾ö¶·Ã»ÓĞ·Ö³öÊ¤¸º°É£¡\n");
+	        tell_object(me,"å†³æ–—æ²¡æœ‰åˆ†å‡ºèƒœè´Ÿå§ï¼\n");
 	        return 1;
 }
-	tell_object(me,"ÄãÏ¹ÕÛÌÚÊ²Ã´¡£\n");
+	tell_object(me,"ä½ çæŠ˜è…¾ä»€ä¹ˆã€‚\n");
                 return 1;
 }
 

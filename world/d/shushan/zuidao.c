@@ -1,5 +1,5 @@
 // modified by vikee 2000.11
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 
 inherit NPC;
@@ -9,12 +9,12 @@ void attempt_apprentice(object ob);
 
 void create()
 {
-        set_name(HIC"×íµÀÊ¿"NOR, ({ "zui daoshi", "daoshi", "zui" }));
+        set_name(HIC"é†‰é“å£«"NOR, ({ "zui daoshi", "daoshi", "zui" }));
         set("long", 
-"×íµÀÊ¿ÊÇÕÆÃÅÈËµÄÊ¦µÜ£¬ÒòÎªºÃ¾Æ£¬ËùÒÔ×ö²»ÁËÕÆÃÅ¡£\n");
+"é†‰é“å£«æ˜¯æŒé—¨äººçš„å¸ˆå¼Ÿï¼Œå› ä¸ºå¥½é…’ï¼Œæ‰€ä»¥åšä¸äº†æŒé—¨ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
-        set("title","ÊñÉ½½£ÅÉ");
+        set("gender", "ç”·æ€§");
+        set("title","èœ€å±±å‰‘æ´¾");
         set("age", 58);
         set("attitude", "peaceful");
         set("str", 20);
@@ -56,7 +56,7 @@ void create()
         map_skill("sword", "shushan-jian");
         map_skill("unarmed", "hunyuan-zhang");
 
-        create_family("ÊñÉ½½£ÅÉ", 5, "µÜ×Ó");
+        create_family("èœ€å±±å‰‘æ´¾", 5, "å¼Ÿå­");
 
         set("chat_chance_combat", 50);
         set("chat_msg_combat", ({
@@ -66,7 +66,7 @@ void create()
    add_temp("apply/damage", 15);
    add_temp("apply/armor", 40);
    set("inquiry", ([
-   "È¥ÕòÑıËş"     : (: ask_me :),
+   "å»é•‡å¦–å¡”"     : (: ask_me :),
 ]) );
         setup();
         carry_object("d/obj/cloth/daopao")->wear();
@@ -77,42 +77,42 @@ void attempt_apprentice(object ob)
 {
         if ((int)ob->query_int() < 30) 
         {
-                command("say ÒÀÎÒ¿´" + RANK_D->query_respect(ob) + "µÄ×ÊÖÊËÆºõ²»ÊÊºÏÑ§ÎÒÊñÉ½½£ÅÉÎä¹¦£¿");
+                command("say ä¾æˆ‘çœ‹" + RANK_D->query_respect(ob) + "çš„èµ„è´¨ä¼¼ä¹ä¸é€‚åˆå­¦æˆ‘èœ€å±±å‰‘æ´¾æ­¦åŠŸï¼Ÿ");
                 return;
         }
         if ( ob->query("combat_exp") < 150000) {
-                command("say " + RANK_D->query_respect(ob) + "µÄµÀĞĞÊÇ²»ÊÇµÍµÄµã£¿");
+                command("say " + RANK_D->query_respect(ob) + "çš„é“è¡Œæ˜¯ä¸æ˜¯ä½çš„ç‚¹ï¼Ÿ");
                 return;
         }
-        command("say ºÃ°É£¬ÎÒ¾ÍÊÕÏÂÄãÁË¡£");
+        command("say å¥½å§ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚");
         command("recruit " + ob->query("id"));
 }
 int ask_me()
 {
         object ob=this_player();
-        if(ob->query("family/family_name") != "ÊñÉ½½£ÅÉ")
+        if(ob->query("family/family_name") != "èœ€å±±å‰‘æ´¾")
         {
-        command("say ÄãÓÖ²»ÊÇÊñÉ½½£ÅÉµÄ£¬Ë­¹ÜÄã£¡");
+        command("say ä½ åˆä¸æ˜¯èœ€å±±å‰‘æ´¾çš„ï¼Œè°ç®¡ä½ ï¼");
         return 1;
         }
         if(ob->query("nyj/shushan")=="done")
         {
-        command("say ÄãÊÇ²»ÊÇ¼Ç´íÁË£¬Õâ¸öÎÊÌâÄãÎÊ¹ıµÄÁË°É£¡");
+        command("say ä½ æ˜¯ä¸æ˜¯è®°é”™äº†ï¼Œè¿™ä¸ªé—®é¢˜ä½ é—®è¿‡çš„äº†å§ï¼");
         return 1;
         }
         if(ob->query("family/master_name")!= this_object()->query("name"))
         {
-        command("say ÄãÓÖ²»ÊÇÎÒµÄÍ½µÜ£¬Ë­¹ÜÄã£¡");
+        command("say ä½ åˆä¸æ˜¯æˆ‘çš„å¾’å¼Ÿï¼Œè°ç®¡ä½ ï¼");
         return 1;
         }
         command("sigh");
         if(ob->query("combat_exp",1)< 500000)
-        return notify_fail("ÄãµÄµÀĞĞÌ«µÍ£¬»¹ÊÇ²»ÒªÈ¥ËÍËÀ°É£¡");
-        command("say ºÃ°É£¬¿´À´ÎÒÊÇÀ¹²»×¡ÄãÁË£¬ÄãÈ¥°É£¡");
+        return notify_fail("ä½ çš„é“è¡Œå¤ªä½ï¼Œè¿˜æ˜¯ä¸è¦å»é€æ­»å§ï¼");
+        command("say å¥½å§ï¼Œçœ‹æ¥æˆ‘æ˜¯æ‹¦ä¸ä½ä½ äº†ï¼Œä½ å»å§ï¼");
         if(!ob->query("shushan/jiushen_master"))
         {
         ob->set("shushan/jiushen_master",1);
-        command("say ÕâÒ»ÕĞ¾ÆÉñ£¬ÊÇÎªÊ¦Î¨Ò»ÄÜ¸øÄãµÄ£¬¾ø²»±ÈÈÎºÎ·¨Êõ²î£¡ËüÓ¦¸Ã¿ÉÒÔ°ïÄã±£ÃüµÄ£¡");
+        command("say è¿™ä¸€æ‹›é…’ç¥ï¼Œæ˜¯ä¸ºå¸ˆå”¯ä¸€èƒ½ç»™ä½ çš„ï¼Œç»ä¸æ¯”ä»»ä½•æ³•æœ¯å·®ï¼å®ƒåº”è¯¥å¯ä»¥å¸®ä½ ä¿å‘½çš„ï¼");
         }
         ob->set("shushan/ask_zuidao_go", 1);
     return 1;

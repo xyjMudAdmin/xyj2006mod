@@ -5,13 +5,13 @@ inherit ROOM;
 #include <ansi.h>
 
 string *strs = ({
-        " ¾ı²»¼û»ÆºÓÖ®Ë®ÌìÉÏÀ´£¬±¼Á÷µ½º£²»¸´»Ø  \n",
-        " ¾ı²»¼û¸ßÌÃÃ÷¾µ±¯°×·¢£¬³¯ÈçÇåË¿Äº³ÉÑ©   \n",
-        " ÈËÉúµÃÒâĞë¾¡»¶£¬ÄªÊ¹½ğé×¿Õ¶ÔÔÂ         \n",
-        " ÌìÉúÎÒ²Ä±ØÓĞÓÃ¡£Ç§½ğÉ¢Ê§»¹¸´À´         \n",
-        " ÅëÑòÔ×Å£ÇÒÎªÀÖ£¬»áĞëÒ»ÒûÈı°Ù±­      \n",
-        " á¯·ò×Ó£¬µ¤ÇğÉú£¬½«½ø¾Æ£¬¾ıÄªÍ£      \n",
-        " Óë¾ı¸èÒ»Çú£¬Çë¾ıÎªÎÒ²à¶úÌı        \n",
+        " å›ä¸è§é»„æ²³ä¹‹æ°´å¤©ä¸Šæ¥ï¼Œå¥”æµåˆ°æµ·ä¸å¤å›  \n",
+        " å›ä¸è§é«˜å ‚æ˜é•œæ‚²ç™½å‘ï¼Œæœå¦‚æ¸…ä¸æš®æˆé›ª   \n",
+        " äººç”Ÿå¾—æ„é¡»å°½æ¬¢ï¼Œè«ä½¿é‡‘æ¨½ç©ºå¯¹æœˆ         \n",
+        " å¤©ç”Ÿæˆ‘æå¿…æœ‰ç”¨ã€‚åƒé‡‘æ•£å¤±è¿˜å¤æ¥         \n",
+        " çƒ¹ç¾Šå®°ç‰›ä¸”ä¸ºä¹ï¼Œä¼šé¡»ä¸€é¥®ä¸‰ç™¾æ¯      \n",
+        " å²‘å¤«å­ï¼Œä¸¹ä¸˜ç”Ÿï¼Œå°†è¿›é…’ï¼Œå›è«åœ      \n",
+        " ä¸å›æ­Œä¸€æ›²ï¼Œè¯·å›ä¸ºæˆ‘ä¾§è€³å¬        \n",
      });
      
 void init();
@@ -20,10 +20,10 @@ void play(object where);
 void finish_play(object where);
 void create()
 {
-        set("short", "ÌÒ»¨¸ó");
+        set("short", "æ¡ƒèŠ±é˜");
         set("long", @LONG
-ÕâÊÇÒ»¼äÇÙ·¿£¬ÅÌË¿¶´µÜ×Ó¿ÉÒÔÔÚÕâÀïÁ·ÇÙ(play).·¿ÄÚÓĞÕÅÊ¯
-´²£¬Ç½±ÚÉÏĞü×ÅÒ»¸öÆßÏÒÇÙ£¬ÏÒÏß¶¼ÒÑ¾­¶ÏÁË¡£
+è¿™æ˜¯ä¸€é—´ç´æˆ¿ï¼Œç›˜ä¸æ´å¼Ÿå­å¯ä»¥åœ¨è¿™é‡Œç»ƒç´(play).æˆ¿å†…æœ‰å¼ çŸ³
+åºŠï¼Œå¢™å£ä¸Šæ‚¬ç€ä¸€ä¸ªä¸ƒå¼¦ç´ï¼Œå¼¦çº¿éƒ½å·²ç»æ–­äº†ã€‚
 LONG );
        set("exits", ([
                "south" : __DIR__"shiji2",
@@ -58,7 +58,7 @@ void check_time(object where)
 
 void play(object where)
 {
-     message("channel:es",CYN+"¡ó"MAG"ÅÌË¿¶´"CYN"¡ó"WHT"´ºÈıÊ®Äï[Chun sanshiniang]"CYN"£ºÃÅÈË»ØÌÒ»¨¸óÁ·ÇÙ£¡\n"+NOR,users());
+     message("channel:es",CYN+"â—‡"MAG"ç›˜ä¸æ´"CYN"â—‡"WHT"æ˜¥ä¸‰åå¨˜[Chun sanshiniang]"CYN"ï¼šé—¨äººå›æ¡ƒèŠ±é˜ç»ƒç´ï¼\n"+NOR,users());
      where->set("shuilian/start_play",1);
 } 
 
@@ -67,13 +67,13 @@ int do_play()
      object who=this_player();
      
      if(who->is_busy())
-        return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+        return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
      if(!this_object()->query("shuilian/start_play"))
-        return notify_fail("»¹²»µ½Á·ÇÙµÄÊ±ºòÄØ¡£\n");
-     if((string)who->query("family/family_name")!="ÅÌË¿¶´")
-        return notify_fail("ÍâÅÉµÜ×Ó²»µÃÀ´´ËÁ·ÇÙ¡£\n");
-//     tell_object( who,"ÄãµÍÃ¼´¹Ä¿£¬¿ÚÖĞÎ¢ËÌ£º"+strs[random( sizeof(strs) )] );
-     tell_object( who,"ÄãË«ÊÖÊÖÇá²¦ÇÙÏÒ£¬·¢³öÈçÁøÈó·ç°ãµÄÀÖÉù¡£" );
+        return notify_fail("è¿˜ä¸åˆ°ç»ƒç´çš„æ—¶å€™å‘¢ã€‚\n");
+     if((string)who->query("family/family_name")!="ç›˜ä¸æ´")
+        return notify_fail("å¤–æ´¾å¼Ÿå­ä¸å¾—æ¥æ­¤ç»ƒç´ã€‚\n");
+//     tell_object( who,"ä½ ä½çœ‰å‚ç›®ï¼Œå£ä¸­å¾®é¢‚ï¼š"+strs[random( sizeof(strs) )] );
+     tell_object( who,"ä½ åŒæ‰‹æ‰‹è½»æ‹¨ç´å¼¦ï¼Œå‘å‡ºå¦‚æŸ³æ¶¦é£èˆ¬çš„ä¹å£°ã€‚" );
      who->start_busy(5);
      if ( (int)who->query("faith")<40000)
      who->add("faith",1);
@@ -83,13 +83,13 @@ int do_play()
      who->add("potential",3);
      who->receive_damage("kee",20);
      who->receive_damage("sen",20);
-     tell_object(who,"Äã¾õµÃÇÙÒÕ½ø²½ÁË£¡\n");
+     tell_object(who,"ä½ è§‰å¾—ç´è‰ºè¿›æ­¥äº†ï¼\n");
      return 1;
 }
 
 void finish_play(object where)
 {
-     tell_object(where,"ÀÖÉùÃÍµØÒ»Í£,´ºÈıÊ®Äï»º»ºÕ¾ÆğµÀ:½ñÌì¾ÍÁ·µ½ÕâÀï¡£\n");
+     tell_object(where,"ä¹å£°çŒ›åœ°ä¸€åœ,æ˜¥ä¸‰åå¨˜ç¼“ç¼“ç«™èµ·é“:ä»Šå¤©å°±ç»ƒåˆ°è¿™é‡Œã€‚\n");
      where->delete("shuilian/start_play");
 }
 
@@ -100,10 +100,10 @@ int do_han(string arg)
 
 	if( !arg || arg=="" ) return 0;
 
-	if( arg=="Ö¥Âé¿ªÃÅ") 
+	if( arg=="èŠéº»å¼€é—¨") 
 	{
-		tell_object(me,"ÄãÆøÔËµ¤Ìï£¬¶Ô×ÅÇ½±Ú´óºÈÒ»Éù£º¡°Ö¥Âé¿ªÃÅ£¡¡±\n");
-		message("vision", "¹ıÁËÒ»»á¶ù£¬ÄãÖ»Ìıµ½Ò»ÕóºäÂ¡Â¡µÄÏìÉù£¬³öÏÖÁËÒ»µÀ°µÃÅ¡£\n", me);
+		tell_object(me,"ä½ æ°”è¿ä¸¹ç”°ï¼Œå¯¹ç€å¢™å£å¤§å–ä¸€å£°ï¼šâ€œèŠéº»å¼€é—¨ï¼â€\n");
+		message("vision", "è¿‡äº†ä¸€ä¼šå„¿ï¼Œä½ åªå¬åˆ°ä¸€é˜µè½°éš†éš†çš„å“å£°ï¼Œå‡ºç°äº†ä¸€é“æš—é—¨ã€‚\n", me);
 		set("exits/down", __DIR__"shishi4");
 		remove_call_out("close");
 		call_out("close", 5, this_object());
@@ -113,12 +113,12 @@ int do_han(string arg)
 
 void close(object room)
 {
-	message("vision","Ò»ÕóºäÂ¡Â¡µÄÏìÉù¹ıºó£¬Ê¯ÃÅÓÖ»º»ºµØ¹ØÉÏÁË¡£\n", room);
+	message("vision","ä¸€é˜µè½°éš†éš†çš„å“å£°è¿‡åï¼ŒçŸ³é—¨åˆç¼“ç¼“åœ°å…³ä¸Šäº†ã€‚\n", room);
 	room->delete("exits/down");
 }
 int valid_leave(object me,string dir)
 {
-        if(dir=="down" && (!me->query("family") || (me->query("family/family_name")!="ÏÉ½ç")) && present("niang",environment(me))) 
-             return notify_fail("´ºÊ®ÈıÄïÒ»¸öÉÁÉí£¬µ²×¡ÁËÄãµÄÈ¥Â·£¡\n");
+        if(dir=="down" && (!me->query("family") || (me->query("family/family_name")!="ä»™ç•Œ")) && present("niang",environment(me))) 
+             return notify_fail("æ˜¥åä¸‰å¨˜ä¸€ä¸ªé—ªèº«ï¼ŒæŒ¡ä½äº†ä½ çš„å»è·¯ï¼\n");
         return ::valid_leave(me,dir);
 }

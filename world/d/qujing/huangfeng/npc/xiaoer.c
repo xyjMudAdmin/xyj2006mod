@@ -6,10 +6,10 @@ inherit F_VENDOR_SALE;
 void create()
 {
     reload("wang_xiaoer");
-       set_name("ÍõĞ¡¶ş", ({"wang xiaoer", "wang","xiaoer","er","waiter" }));
-       set("long", "Ğ¡¾ÆµêµÄ»ï¼Æ£¬Ò»¸±¾«Ã÷¸ÉÁ·µÄÄ£Ñù£®\n");
-       set("gender", "ÄĞĞÔ");
-	set("title", "»ï¼Æ");
+       set_name("ç‹å°äºŒ", ({"wang xiaoer", "wang","xiaoer","er","waiter" }));
+       set("long", "å°é…’åº—çš„ä¼™è®¡ï¼Œä¸€å‰¯ç²¾æ˜å¹²ç»ƒçš„æ¨¡æ ·ï¼\n");
+       set("gender", "ç”·æ€§");
+	set("title", "ä¼™è®¡");
 	set("combat_exp", 3000);
        set("age", 46);
        set("attitude", "friendly");
@@ -45,9 +45,9 @@ void greeting(object ob)
         if( !ob || environment(ob) != environment() ) return;
         switch( random(1) ) {
                 case 0:
-                        say( name()+"Ğ¦ßäßäµØËµµÀ£ºÕâÎ»" +
+                        say( name()+"ç¬‘å’ªå’ªåœ°è¯´é“ï¼šè¿™ä½" +
 RANK_D->query_respect(ob)
-                                + "£¬½øÀ´ºÈÁ½ÖÑ°É¡£\n");
+                                + "ï¼Œè¿›æ¥å–ä¸¤ç›…å§ã€‚\n");
                         break;
 	}
 }

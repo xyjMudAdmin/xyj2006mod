@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/npc/heshang.c
  
@@ -7,10 +7,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("Äî¾­ºÍÉĞ", ({"he shang","monk"}));
-        set("long", "Ò»Î»´óºÍÉĞ£¬¿´ÆğÀ´´ÈÉÆµÄºÜ£¬¿ÚÀï»¹²»Í£µÄÓ½¾­¡£\n");
+        set_name("å¿µç»å’Œå°š", ({"he shang","monk"}));
+        set("long", "ä¸€ä½å¤§å’Œå°šï¼Œçœ‹èµ·æ¥æ…ˆå–„çš„å¾ˆï¼Œå£é‡Œè¿˜ä¸åœçš„å’ç»ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("attitude", "peaceful");
         set("class", "bonze");
 
@@ -40,7 +40,7 @@ void init()
         if( ob->query_temp("fired") )
         {
         command("fear");
-        command("say ôÂôÄ.....²»¼ûÁË¡£");
+        command("say è¢ˆè£Ÿ.....ä¸è§äº†ã€‚");
         return;
 }
 }

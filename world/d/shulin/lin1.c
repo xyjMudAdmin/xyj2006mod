@@ -3,9 +3,9 @@
 inherit ROOM;
 void create()
 {
-        set("short", "����");
+        set("short", "树林");
         set("long", @LONG
-����һƬï�ܵ����֣������������һ����һ�߽�������·���ʧ�˷���
+这是一片茂密的树林，好象被人设计了一种阵，一走进来，你仿佛迷失了方向。
 LONG );
         set("exits", ([
                 "east" : __FILE__,

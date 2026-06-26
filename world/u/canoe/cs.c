@@ -14,9 +14,9 @@ object *ctUsers = ({});
 
 void create()
 {
-  set_name(HIY"´óÄñÍõ×Ó"NOR, ({ "daniao wangzi", "wangzi" }) );
-  set("title",HIW"£Ã£Ó´óÈü±¨Ãû´óÊ¹"NOR);
-  set("gender", "ÄĞĞÔ");
+  set_name(HIY"å¤§é¸Ÿç‹å­"NOR, ({ "daniao wangzi", "wangzi" }) );
+  set("title",HIW"ï¼£ï¼³å¤§èµ›æŠ¥åå¤§ä½¿"NOR);
+  set("gender", "ç”·æ€§");
   set("age", 20);
   set("combat_exp", 300000+random(20000));
   set("attitude", "heroism");
@@ -32,13 +32,13 @@ void create()
   set_skill("parry", 80);
   set_skill("dodge", 80);
 	set("inquiry", ([
-		"±ÈÈü" : (: start :),
-		"´óÈü" : (: start :),
+		"æ¯”èµ›" : (: start :),
+		"å¤§èµ›" : (: start :),
 		"game" : (: start :),
 		"cs" : (: start :),
 		"cslist" : (: dn :),
-		"²Î¼ÓÈË" : (: dn :),
-		"²Î¼ÓÕß" : (: dn :),
+		"å‚åŠ äºº" : (: dn :),
+		"å‚åŠ è€…" : (: dn :),
 		]) );  
   setup();
 
@@ -53,26 +53,26 @@ void init()
 
 /******************************************************************************
 todo:
-	¿ªÊ¼±¨Ãû¡£
+	å¼€å§‹æŠ¥åã€‚
 ******************************************************************************/
 string start()
 {
 	object me;
 	me = this_player();
-	if ( ob->query("start_baoming") ) return "±¨ÃûÒÑ¾­¿ªÊ¼£¬ÇëÓÃÖ¸Áîbaoming²Î¼ÓÓÎÏ·¡£\n";
-	if ( ob->query("end_baoming") ) return "Õâ´Î±ÈÈüÒÑ¾­¿ªÊ¼£¬µÈÏÂÒ»´Î°É£¡\n";
+	if ( ob->query("start_baoming") ) return "æŠ¥åå·²ç»å¼€å§‹ï¼Œè¯·ç”¨æŒ‡ä»¤baomingå‚åŠ æ¸¸æˆã€‚\n";
+	if ( ob->query("end_baoming") ) return "è¿™æ¬¡æ¯”èµ›å·²ç»å¼€å§‹ï¼Œç­‰ä¸‹ä¸€æ¬¡å§ï¼\n";
 	if ( ob->query("no_baoming") ) return end_time();
-	if ( me->query("daoxing") <= 500000 ) return "ÄãµÀĞĞÌ«Ç³£¬Ö»ÅÂÕÙ¼¯²»µ½¶àÉÙÈË¡£\n";
-	if ( me->query("combat_exp") <= 500000 ) return "ÄãÊµÕ½¾­ÑéÌ«ÉÙ£¬»¹ÊÇÏÈÈ¥±ğµÄµØ·½¶ÍÁ¶¶ÍÁ¶°É¡£\n";
+	if ( me->query("daoxing") <= 500000 ) return "ä½ é“è¡Œå¤ªæµ…ï¼Œåªæ€•å¬é›†ä¸åˆ°å¤šå°‘äººã€‚\n";
+	if ( me->query("combat_exp") <= 500000 ) return "ä½ å®æˆ˜ç»éªŒå¤ªå°‘ï¼Œè¿˜æ˜¯å…ˆå»åˆ«çš„åœ°æ–¹é”»ç‚¼é”»ç‚¼å§ã€‚\n";
 	ob->set("start_baoming",1);
-	message( "system", HIR"¡¾"+HIY"´óÄñÍõ×Ó"+HIR"¡¿£º "HIR+me->query("family/family_name")+HIY""+me->query("name")+HIR"Ç°À´ÑûÇë¸÷Â·ÑıÏÉ²Î¼Ó£Ã£Ó´óÈü,Ô¸Òâ²Î¼ÓÕßÇëÔÚÎå·ÖÖÓÄÚ±¨Ãû¡£\n" NOR, users() );
+	message( "system", HIR"ã€"+HIY"å¤§é¸Ÿç‹å­"+HIR"ã€‘ï¼š "HIR+me->query("family/family_name")+HIY""+me->query("name")+HIR"å‰æ¥é‚€è¯·å„è·¯å¦–ä»™å‚åŠ ï¼£ï¼³å¤§èµ›,æ„¿æ„å‚åŠ è€…è¯·åœ¨äº”åˆ†é’Ÿå†…æŠ¥åã€‚\n" NOR, users() );
           call_out("choose_faction",5*60);
-  return "±ÈÈüÏµÍ³ÒÑ¾­Æô¶¯£¬Çë¿ìÀ´±¨Ãû(baoming)°É¡£\n";
+  return "æ¯”èµ›ç³»ç»Ÿå·²ç»å¯åŠ¨ï¼Œè¯·å¿«æ¥æŠ¥å(baoming)å§ã€‚\n";
 }
 
 /******************************************************************************
 todo:
-	²ÎÈüÕß±¨Ãû¡£
+	å‚èµ›è€…æŠ¥åã€‚
 ******************************************************************************/
 int do_baoming()
 {
@@ -80,35 +80,35 @@ int do_baoming()
 	object me;
 	me = this_player();
 
-	if ( ob->query("end_baoming")) return notify_fail("Õâ´Î£Ã£Ó´óÈüÒÑ¾­Í£Ö¹±¨Ãû¡£\n");
-	if ( !ob->query("start_baoming") ) return notify_fail("£Ã£Ó´óÈü»¹Ã»¿ªÊ¼±¨ÃûÄØ¡£\n");
-if ( me->query_temp("no_heal_up/bian") ) return notify_fail("±ÈÈüµÄÊ±ºò»¹ÊÇ²»Òª±äÉíÁË°É¡£\n");
-	if ( me->query_temp("in_hell") ) return notify_fail("Áé»êÊÇ²»ÄÜ²Î¼Ó±ÈÈüµÄ¡£\n");
-	if ( me->query("daoxing") <= 500000 ) return notify_fail("ÄãµÀĞĞÌ«Ç³£¬»¹ÊÇ²»Òª²Î¼ÓÁË¡£\n");
-	if ( me->query("combat_exp") <= 500000 ) return notify_fail("ÄãÊµÕ½¾­ÑéÌ«ÉÙ£¬»¹ÊÇÏÈÈ¥±ğµÄµØ·½¶ÍÁ¶¶ÍÁ¶°É¡£\n");
+	if ( ob->query("end_baoming")) return notify_fail("è¿™æ¬¡ï¼£ï¼³å¤§èµ›å·²ç»åœæ­¢æŠ¥åã€‚\n");
+	if ( !ob->query("start_baoming") ) return notify_fail("ï¼£ï¼³å¤§èµ›è¿˜æ²¡å¼€å§‹æŠ¥åå‘¢ã€‚\n");
+if ( me->query_temp("no_heal_up/bian") ) return notify_fail("æ¯”èµ›çš„æ—¶å€™è¿˜æ˜¯ä¸è¦å˜èº«äº†å§ã€‚\n");
+	if ( me->query_temp("in_hell") ) return notify_fail("çµé­‚æ˜¯ä¸èƒ½å‚åŠ æ¯”èµ›çš„ã€‚\n");
+	if ( me->query("daoxing") <= 500000 ) return notify_fail("ä½ é“è¡Œå¤ªæµ…ï¼Œè¿˜æ˜¯ä¸è¦å‚åŠ äº†ã€‚\n");
+	if ( me->query("combat_exp") <= 500000 ) return notify_fail("ä½ å®æˆ˜ç»éªŒå¤ªå°‘ï¼Œè¿˜æ˜¯å…ˆå»åˆ«çš„åœ°æ–¹é”»ç‚¼é”»ç‚¼å§ã€‚\n");
 
 	
-	// ÅĞ¶ÏÊÇ·ñÖØ¸´±¨Ãû»òÕßÍ¬ip Í¬port ±¨Ãû
+	// åˆ¤æ–­æ˜¯å¦é‡å¤æŠ¥åæˆ–è€…åŒip åŒport æŠ¥å
 	for ( i = 0; i < sizeof(users); i++ )
 	{
-		if ( users[i] == me ) return notify_fail("Äã²»ÊÇÀ´±¨¹ıÃûÁËÂğ£¿\n");
+		if ( users[i] == me ) return notify_fail("ä½ ä¸æ˜¯æ¥æŠ¥è¿‡åäº†å—ï¼Ÿ\n");
 
 //                if ( (users[i]->query_ip_number() == me->query_ip_number()) && (users[i]->query_ip_port() == me->query_ip_port()) )
-//                       return notify_fail("Äã²»ÄÜÍ¬Ê±¿ªÁ½¸ö»òÁ½¸öÒÔÉÏid²Î¼Ó±ÈÈü¡£\n");
+//                       return notify_fail("ä½ ä¸èƒ½åŒæ—¶å¼€ä¸¤ä¸ªæˆ–ä¸¤ä¸ªä»¥ä¸Šidå‚åŠ æ¯”èµ›ã€‚\n");
 	}
 	
 	// Add this new user
 	users += ({ me });
 	
-	message( "chat", HIC"¡¾"+HIY"´óÄñÍõ×Ó"+HIC"¡¿£º "HIC+me->query("family/family_name")+HIY""+me->query("name")+HIC"±¨Ãû²Î¼Ó£Ã£Ó´óÈü¡£\n" NOR, users() );
+	message( "chat", HIC"ã€"+HIY"å¤§é¸Ÿç‹å­"+HIC"ã€‘ï¼š "HIC+me->query("family/family_name")+HIY""+me->query("name")+HIC"æŠ¥åå‚åŠ ï¼£ï¼³å¤§èµ›ã€‚\n" NOR, users() );
 	return 	1;
 }
 
 /******************************************************************************
 todo:
-	¾ö¶¨²ÎÈüÕß×é±ğ¡£
-	ÏÈ°´scoreÅÅĞò£¬ÔÙÑ¡Ôñ£º(ÏÖÒÑ¸ÄÎªËæ»ú·Ö×é£¬²»ÔÙ°´score ÅÅĞò)
-	ÆæÊıÕßÎªt£¨×İ»ğ·¸£©£»Å¼ÊıÕßÎªct£¨´óÏÀ£©¡£
+	å†³å®šå‚èµ›è€…ç»„åˆ«ã€‚
+	å…ˆæŒ‰scoreæ’åºï¼Œå†é€‰æ‹©ï¼š(ç°å·²æ”¹ä¸ºéšæœºåˆ†ç»„ï¼Œä¸å†æŒ‰score æ’åº)
+	å¥‡æ•°è€…ä¸ºtï¼ˆçºµç«çŠ¯ï¼‰ï¼›å¶æ•°è€…ä¸ºctï¼ˆå¤§ä¾ ï¼‰ã€‚
 ******************************************************************************/
 void choose_faction()
 {
@@ -119,9 +119,9 @@ void choose_faction()
 
   list = ({});
 	
-	// ²ÎÈüÈËÊıÌ«ÉÙ£¬È¡Ïû±ÈÈü¡£
+	// å‚èµ›äººæ•°å¤ªå°‘ï¼Œå–æ¶ˆæ¯”èµ›ã€‚
 	if ( sizeof(users)<2 ) {
-		message( "system", HIR"¡¾"+HIY"´óÄñÍõ×Ó"+HIR"¡¿£º ÓÉÓÚ²ÎÈüÈËÊıÉÙÓÚÊ®ÈË£¬±ÈÈüÈ¡Ïû¡£\n" NOR, users() );
+		message( "system", HIR"ã€"+HIY"å¤§é¸Ÿç‹å­"+HIR"ã€‘ï¼š ç”±äºå‚èµ›äººæ•°å°‘äºåäººï¼Œæ¯”èµ›å–æ¶ˆã€‚\n" NOR, users() );
 		users = ({});
 	  tUsers = ({});
 	  ctUsers = ({});
@@ -130,7 +130,7 @@ void choose_faction()
 	}
 	ob->set("end_baoming",1);
 	
-	// ÉèÖÃÃ¿¸öÈËµÄ×é±ğ£¬²¢¸æËßÆä±¾ÈË¡£
+	// è®¾ç½®æ¯ä¸ªäººçš„ç»„åˆ«ï¼Œå¹¶å‘Šè¯‰å…¶æœ¬äººã€‚
   
   
   /*******************************************************************
@@ -138,13 +138,13 @@ void choose_faction()
   for ( i = 0; i < sizeof(users); i++ )
   {
   	j = random(sizeof(users)-i);
-		message( "system", HIR"¡¾"+HIY"´óÄñÍõ×Ó"+HIR"¡¿£º"+users[i]->query("id")+users[j]->query("id")+" \n" NOR, users() );
+		message( "system", HIR"ã€"+HIY"å¤§é¸Ÿç‹å­"+HIR"ã€‘ï¼š"+users[i]->query("id")+users[j]->query("id")+" \n" NOR, users() );
   	list += ({users[j]});
-  	users[j] = users[sizeof(users)-i];       // ÕâÒ»¾äÓĞÎÊÌâ¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£
+  	users[j] = users[sizeof(users)-i];       // è¿™ä¸€å¥æœ‰é—®é¢˜ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚
   }
-  ÒÔÉÏ²¿·ÖÎª¸ü¸ÄºóËæ»ú·Ö×é·½Ê½¡£
+  ä»¥ä¸Šéƒ¨åˆ†ä¸ºæ›´æ”¹åéšæœºåˆ†ç»„æ–¹å¼ã€‚
   *******************************************************************/
-  // °´score ·Ö×é,ÎªÁË·ÀÖ¹Íæ¼ÒÀûÓÃ´Ë·Ö×é·½Ê½È¡µÃ½±Àø¸Ä³ÉÁ½Á½Ëæ»ú·Ö×é
+  // æŒ‰score åˆ†ç»„,ä¸ºäº†é˜²æ­¢ç©å®¶åˆ©ç”¨æ­¤åˆ†ç»„æ–¹å¼å–å¾—å¥–åŠ±æ”¹æˆä¸¤ä¸¤éšæœºåˆ†ç»„
   list = sort_array(users, (: compare_score :) );      
   users = list;
 	for ( i = 0; i < sizeof(users); i++ )
@@ -153,9 +153,9 @@ void choose_faction()
 		type = i%2 ? (lastType == "t" ? "ct" : "t") : (random(2) ? "t" : "ct");
 		lastType = type;
 		users[i]->set_temp("pkgame", type);
-		message( "tell", HIR"¡¾" + HIY"´óÄñÍõ×Ó" + HIR"¡¿£º ´ÓÏÖÔÚ¿ªÊ¼ÄãÊÇ"BLINK HIY + 
-			(type == "t" ? "×İ»ğ·¸" : "´óÏÀ") +
-			HIR"¡£\n" NOR, users[i] );
+		message( "tell", HIR"ã€" + HIY"å¤§é¸Ÿç‹å­" + HIR"ã€‘ï¼š ä»ç°åœ¨å¼€å§‹ä½ æ˜¯"BLINK HIY + 
+			(type == "t" ? "çºµç«çŠ¯" : "å¤§ä¾ ") +
+			HIR"ã€‚\n" NOR, users[i] );
 		if (type == "t")
 			tUsers += ({ users[i] });
 		else
@@ -163,15 +163,15 @@ void choose_faction()
 	}
 
 /*
-	// Êä³ö×éÔ±Ãûµ¥
-	cslist = HIR"¡¾"+HIY"´óÄñÍõ×Ó"+HIR"¡¿£º ÏµÍ³choose½á¹û£º\n" NOR;
-	cslist += "×İ»ğ·¸×é£º";
+	// è¾“å‡ºç»„å‘˜åå•
+	cslist = HIR"ã€"+HIY"å¤§é¸Ÿç‹å­"+HIR"ã€‘ï¼š ç³»ç»Ÿchooseç»“æœï¼š\n" NOR;
+	cslist += "çºµç«çŠ¯ç»„ï¼š";
 	for ( i = 0; i < sizeof(users); i+=2 )
 	{
 		cslist += users[i]->query("name") + "	";
 	}
 	cslist += "\n";
-	cslist += "´óÏÀ×é£º";
+	cslist += "å¤§ä¾ ç»„ï¼š";
 	for ( i = 1; i < sizeof(users); i+=2 )
 	{
 		cslist += users[i]->query("name") + "	";
@@ -182,7 +182,7 @@ void choose_faction()
 	users = ({});
 	tUsers = ({});
 	ctUsers = ({});
-	message( "system", HIR"\n\n¡¾"+HIY"´óÄñÍõ×Ó"+HIR"¡¿£º CS´óÈüÕıÊ½¿ªÊ¼£¡\n\n" NOR, users() );
+	message( "system", HIR"\n\nã€"+HIY"å¤§é¸Ÿç‹å­"+HIR"ã€‘ï¼š CSå¤§èµ›æ­£å¼å¼€å§‹ï¼\n\n" NOR, users() );
 	ob->set("no_baoming",1);
 	ob->delete("start_baoming");	
 	call_out("wait_start",3);
@@ -195,7 +195,7 @@ void wait_start()
 }
 /******************************************************************************
 todo:
-	User°´scoreÅÅĞò»Øµ÷º¯Êı¡£
+	UseræŒ‰scoreæ’åºå›è°ƒå‡½æ•°ã€‚
 ******************************************************************************/
 int compare_score(object ob1, object ob2)
 {
@@ -209,12 +209,12 @@ int compare_score(object ob1, object ob2)
 
 /******************************************************************************
 todo:
-	·µ»Ø²ÎÈüÕßÃûµ¥¡£
+	è¿”å›å‚èµ›è€…åå•ã€‚
 ******************************************************************************/
 int dn()
 {
 	int i;
-	write("²ÎÈüÕß£º\n");
+	write("å‚èµ›è€…ï¼š\n");
 	for ( i = 0; i < sizeof(users); i++ )
 	{
 		write(users[i]->query("name")+"	");
@@ -225,7 +225,7 @@ int dn()
 	
 /******************************************************************************
 todo:
-	csÓÎÏ·½áÊø£¬Çå³ıÄÚ²¿±äÁ¿¡£
+	csæ¸¸æˆç»“æŸï¼Œæ¸…é™¤å†…éƒ¨å˜é‡ã€‚
 ******************************************************************************/
 void end_game() {
 	children("/u/take/cs")->delete("end_baoming");
@@ -242,7 +242,7 @@ string end_time()
 {
 	string cStatus ;
 	cStatus = chinese_number ( 180 - ( time() - ob->query("End_Time") )/ 60  ) ;
-	if ( !cStatus ) return "£Ã£ÓÏµÍ³³öÏÖÊı¾İÎÊÌâ£¬ÇëÍ¨Öª"+BLINK HIY"¾ÅÌì(take)¡£\n"NOR;
-	cStatus = "±ÈÈü¸Õ½áÊø£¬ÄãµÈ"BLINK HIY+cStatus+NOR"·ÖÖÓÔÙÀ´°É¡£\n";
+	if ( !cStatus ) return "ï¼£ï¼³ç³»ç»Ÿå‡ºç°æ•°æ®é—®é¢˜ï¼Œè¯·é€šçŸ¥"+BLINK HIY"ä¹å¤©(take)ã€‚\n"NOR;
+	cStatus = "æ¯”èµ›åˆšç»“æŸï¼Œä½ ç­‰"BLINK HIY+cStatus+NOR"åˆ†é’Ÿå†æ¥å§ã€‚\n";
 	return cStatus;
 }

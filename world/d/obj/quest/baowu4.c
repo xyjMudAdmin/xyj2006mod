@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("¶¨º£Öé", ({"dinghai zhu","zhu"}));
+        set_name("å®šæµ·ç ", ({"dinghai zhu","zhu"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "´Ë±¦¼Àì¶¿ÕÖĞ£¬ÓĞÎåÉ«ºÁ¹â£¬×İÈ»ÉñÏÉ£¬¹ÛÖ®²»Ã÷£¬Ó¦Ö®²»¼û¡£\n");
-                set("unit", "¼ş");
+                set("long", "æ­¤å®ç¥­æ–¼ç©ºä¸­ï¼Œæœ‰äº”è‰²æ¯«å…‰ï¼Œçºµç„¶ç¥ä»™ï¼Œè§‚ä¹‹ä¸æ˜ï¼Œåº”ä¹‹ä¸è§ã€‚\n");
+                set("unit", "ä»¶");
                 set("lingtaibao","fake");
-                set("owner_name","ÕòÔª´óÏÉ");
+                set("owner_name","é•‡å…ƒå¤§ä»™");
                 set("owner_id","zhenyuan daxian");
         }
 }

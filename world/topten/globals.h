@@ -15,9 +15,9 @@
 #define TOPTEN_RICH 	"/topten/rich.txt"
 #define TOPTEN_PKER	"/topten/pker.txt"
 #define TOPTEN_EXP	"/topten/exp.txt"
-#define RICH_B "Î÷ÓÎ¼Ç2006TOP TENÊ®´ó¸»ÈËÅÅĞĞ°ñ"
-#define PKER_B "Î÷ÓÎ¼Ç2006TOP TENÊ®´óÉ±ÈË¿ñÅÅĞĞ°ñ"
-#define EXP_B  "Î÷ÓÎ¼Ç2006TOP TENÊ®´óEXP¸ßÊÖÅÅĞĞ°ñ"
+#define RICH_B "è¥¿æ¸¸è®°2006TOP TENåå¤§å¯Œäººæ’è¡Œæ¦œ"
+#define PKER_B "è¥¿æ¸¸è®°2006TOP TENåå¤§æ€äººç‹‚æ’è¡Œæ¦œ"
+#define EXP_B  "è¥¿æ¸¸è®°2006TOP TENåå¤§EXPé«˜æ‰‹æ’è¡Œæ¦œ"
 #define TOPTEN_D		"/adm/daemons/toptend"
 
 // Important directories

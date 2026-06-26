@@ -1,11 +1,11 @@
-// jinjia.c ½ğ¼×
+// jinjia.c é‡‘ç”²
 #include <armor.h>
 
 inherit ARMOR;
 
 void create()
 {
-        set_name("÷è÷ë¼×", ({"qilin armor","armor", "jia", "qilin jia"}));
+        set_name("éº’éºŸç”²", ({"qilin armor","armor", "jia", "qilin jia"}));
         set_weight(300);
         if( clonep() )
                 set_default_object(__FILE__);
@@ -13,8 +13,8 @@ void create()
                 set("no_give",1);
                 set("no_drop",1);
                 set("no_sell",1);
-                set("unit", "¼ş");
-                set("long", "Ò»¼ş÷è÷ëÁÛÆ¬×ö³ÉµÄ±¦¼×£®\n");
+                set("unit", "ä»¶");
+                set("long", "ä¸€ä»¶éº’éºŸé³ç‰‡åšæˆçš„å®ç”²ï¼\n");
                 set("material", "steel");
                 set("armor_prop/armor",150);
                 set("armor_prop/dodge", 100);

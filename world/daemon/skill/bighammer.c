@@ -1,8 +1,8 @@
-//¡¾´óÊÆ´¸¡¿??
+//ã€å¤§åŠ¿é”¤ã€‘??
 
 /*
   dodge  5    parry  0    damage  35
-ÍşÁ¦¾Ş´ó£¬ÃüÖĞÆ½Æ½
+å¨åŠ›å·¨å¤§ï¼Œå‘½ä¸­å¹³å¹³
 */
 #include <ansi.h>
 #include <combat.h>
@@ -10,43 +10,43 @@
 inherit SKILL;
 
 mapping *action = ({
-	([	"action":	"$N»ÓÎèÊÖÖĞ$wÒ»ÕĞ[·ğ·¨ÎŞ±ß]ÕÖÃæÔÒÏò",
+	([	"action":	"$NæŒ¥èˆæ‰‹ä¸­$wä¸€æ‹›[ä½›æ³•æ— è¾¹]ç½©é¢ç ¸å‘",
  "dodge":        -10,
  "parry":        0,
 		"damage":	30,
-		"damage_type":	"ÔÒÉË",
+		"damage_type":	"ç ¸ä¼¤",
 	]),
-	([	"action":	"$NÒ»Éù´óºğ£¬ÊÖÖĞ$wÒ»ÕĞ[ºÓ¶«Ê¨ºğ]»¯×öÒ»µÀî¸ÆøÖ±Ï®$1",
+	([	"action":	"$Nä¸€å£°å¤§å¼ï¼Œæ‰‹ä¸­$wä¸€æ‹›[æ²³ä¸œç‹®å¼]åŒ–åšä¸€é“ç½¡æ°”ç›´è¢­$1",
 		"dodge":	15,
 "parry":        5,
 "damage":       40,
-		"damage_type":	"ÔÒÉË",
+		"damage_type":	"ç ¸ä¼¤",
 		"post_action":  (: call_other, __FILE__, "bash_weapon" :),
 	]),
-	([	"action":	"$N½«$w¸ß¾Ù¹ı¼ç£¬¶Ô×¼$nµÄ$l¾ÍÊÇÒ»ÏÂ",
+	([	"action":	"$Nå°†$wé«˜ä¸¾è¿‡è‚©ï¼Œå¯¹å‡†$nçš„$lå°±æ˜¯ä¸€ä¸‹",
 		"dodge":	20,
 		"parry":	-10,
 		"damage":	35,
-		"damage_type":	"ÔÒÉË",
+		"damage_type":	"ç ¸ä¼¤",
 		"post_action":  (: call_other, __FILE__, "bash_weapon" :),
 	]),
-	([	"action":	"$NÉíĞÎÒ»×ª£¬$wÁ¬ÔÒ$nµÄ$1£¬Ê¹µÄÊÇÒ»ÕĞ[·¨ÂÖ³£×ª]£¡",
+	([	"action":	"$Nèº«å½¢ä¸€è½¬ï¼Œ$wè¿ç ¸$nçš„$1ï¼Œä½¿çš„æ˜¯ä¸€æ‹›[æ³•è½®å¸¸è½¬]ï¼",
 		"dodge":	-15,
 		"parry":	5,
 		"damage":	25,
-		"damage_type":	"ÔÒÉË",
+		"damage_type":	"ç ¸ä¼¤",
 	]),
-	([	"action":	"$NÒ»ÊÔ[µ±Í·°ôºÈ]$wÖ»ÔÒ$nÌìÁé",
+	([	"action":	"$Nä¸€è¯•[å½“å¤´æ£’å–]$wåªç ¸$nå¤©çµ",
 		"dodge":	10,
 		"parry":	10,
 		"damage":	40,
-		"damage_type":	"ÔÒÉË",
+		"damage_type":	"ç ¸ä¼¤",
 	]),
-	([	"action":	"$N¿ÚËĞ·ğºÅ£¬$w´ÓÒ»¸ö¹ÖÒìµÄ½Ç¶ÈÒ»Ñ¸À×²»¼°ÑÚ¶úÖ®ÊÆÖ±×²$n",
+	([	"action":	"$Nå£è¯µä½›å·ï¼Œ$wä»ä¸€ä¸ªæ€ªå¼‚çš„è§’åº¦ä¸€è¿…é›·ä¸åŠæ©è€³ä¹‹åŠ¿ç›´æ’$n",
 		"dodge":	-5,
 		"parry":	-10,
 		"damage":	40,
-		"damage_type":	"ÔÒÉË",
+		"damage_type":	"ç ¸ä¼¤",
 		"post_action":  (: call_other, __FILE__, "bash_weapon" :),
 	]),
 });
@@ -68,20 +68,20 @@ void bash_weapon(object me, object victim, object weapon, int damage)
                         + (int)victim->query("str");
                 wap = random(wap);
                 if( wap > 2 * wdp ) {
-                        message_vision(HIW "$NÖ»¾õµÃÊÖÖĞ" + ob->name() + "°Ñ³Ö²»¶¨£¬ÍÑÊÖ·É³ö£¡\n" NOR,
+                        message_vision(HIW "$Nåªè§‰å¾—æ‰‹ä¸­" + ob->name() + "æŠŠæŒä¸å®šï¼Œè„±æ‰‹é£å‡ºï¼\n" NOR,
                                 victim);
                         ob->unequip();
                         ob->move(environment(victim));
                         victim->reset_action();
                 } else if( wap > wdp ) {
-                        message_vision("$NÖ»¾õµÃÊÖÖĞ" + ob->name() + "Ò»Õğ£¬ÏÕĞ©ÍÑÊÖ£¡\n",
+                        message_vision("$Nåªè§‰å¾—æ‰‹ä¸­" + ob->name() + "ä¸€éœ‡ï¼Œé™©äº›è„±æ‰‹ï¼\n",
                                 victim);
                 } else if( wap > wdp / 2 ) {
-                        message_vision(HIW "Ö»Ìı¼û¡¸Å¾¡¹µØÒ»Éù£¬$NÊÖÖĞµÄ" + ob->name()
-                                + "ÒÑ¾­¶ÏÎªÁ½½Ø£¡\n" NOR, victim );
+                        message_vision(HIW "åªå¬è§ã€Œå•ªã€åœ°ä¸€å£°ï¼Œ$Næ‰‹ä¸­çš„" + ob->name()
+                                + "å·²ç»æ–­ä¸ºä¸¤æˆªï¼\n" NOR, victim );
                         ob->unequip();
                         ob->move(environment(victim));
-                        ob->set("name", "¶ÏµôµÄ" + ob->query("name"));
+                        ob->set("name", "æ–­æ‰çš„" + ob->query("name"));
                         //ob->set("value", (int)ob->query("value") / 20);
                         ob->set("value", 0);
                         //so can't sell broken weapon.
@@ -92,8 +92,8 @@ void bash_weapon(object me, object victim, object weapon, int damage)
                         call_out("remove_broken_weapon",random(300)+60,ob);
                         victim->reset_action();
                 } else {
-                        message_vision("$NµÄ" + weapon->name() + "ºÍ$nµÄ" + ob->name()
-                                + "Ïà»÷£¬Ã°³öµãµãµÄ»ğĞÇ¡£\n", me, victim);
+                        message_vision("$Nçš„" + weapon->name() + "å’Œ$nçš„" + ob->name()
+                                + "ç›¸å‡»ï¼Œå†’å‡ºç‚¹ç‚¹çš„ç«æ˜Ÿã€‚\n", me, victim);
                 }
         }
 }
@@ -103,7 +103,7 @@ void remove_broken_weapon(object ob)
 {
   if(ob && environment(ob)) {
     tell_object(environment(ob),
-      "Ò»ÕóÎ¢·ç´µ¹ı£¬"+ob->name()+"»¯ÎªÆ¬Æ¬³¾ÍÁ£¬ÏûÊ§²»¼ûÁË¡£\n");
+      "ä¸€é˜µå¾®é£å¹è¿‡ï¼Œ"+ob->name()+"åŒ–ä¸ºç‰‡ç‰‡å°˜åœŸï¼Œæ¶ˆå¤±ä¸è§äº†ã€‚\n");
     destruct(ob);
   }
 }
@@ -116,11 +116,11 @@ int valid_learn(object me)
         object ob;
 
         if( (int)me->query("max_force") < 50 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬Ã»ÓĞ°ì·¨Á·´óÊÆ´¸¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œæ²¡æœ‰åŠæ³•ç»ƒå¤§åŠ¿é”¤ã€‚\n");
 
         if( !(ob = me->query_temp("weapon"))
         ||      (string)ob->query("skill_type") != "hammer" )
-                return notify_fail("Äã±ØĞëÏÈÕÒÒ»±ú´ó´¸²ÅÄÜÁ·´óÊÆ´¸¡£\n");
+                return notify_fail("ä½ å¿…é¡»å…ˆæ‰¾ä¸€æŸ„å¤§é”¤æ‰èƒ½ç»ƒå¤§åŠ¿é”¤ã€‚\n");
 
         return 1;
 }
@@ -140,10 +140,10 @@ int practice_skill(object me)
         if( (int)me->query("kee") < 50
         ||      (int)me->query("force") < 50 )
                 return
-notify_fail("ÄãµÄÄÚÁ¦»òÆø²»¹»£¬Ã»ÓĞ°ì·¨Á·Ï°´óÊÆ´¸¡£\n");
+notify_fail("ä½ çš„å†…åŠ›æˆ–æ°”ä¸å¤Ÿï¼Œæ²¡æœ‰åŠæ³•ç»ƒä¹ å¤§åŠ¿é”¤ã€‚\n");
         me->receive_damage("kee", 30);
         me->add("force", -5);
-        write("Äã°´×ÅËùÑ§Á·ÁËÒ»±é´óÊÆ´¸¡£\n");
+        write("ä½ æŒ‰ç€æ‰€å­¦ç»ƒäº†ä¸€éå¤§åŠ¿é”¤ã€‚\n");
         return 1;
 }
 

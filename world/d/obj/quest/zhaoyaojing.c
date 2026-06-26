@@ -5,17 +5,17 @@ inherit ITEM;
 
 void create()
 {
-        set_name("ÕÕÑı¾µ", ({"zhaoyao jing", "jing"}));
+        set_name("ç…§å¦–é•œ", ({"zhaoyao jing", "jing"}));
         set_weight(300);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ãæ");
+                set("unit", "é¢");
                 
         set("long",
-"Ò»ÃæÇàÉ«Í­ÖÆµÄÕÕÑı¾µ£¬Ê¹ÌìÉÏµØÏÂµÄÑıÄ§¹í¹ÖÎŞ´¦¶İĞÎ¡£\n");
+"ä¸€é¢é’è‰²é“œåˆ¶çš„ç…§å¦–é•œï¼Œä½¿å¤©ä¸Šåœ°ä¸‹çš„å¦–é­”é¬¼æ€ªæ— å¤„éå½¢ã€‚\n");
         set("material", "steel");
-        set("owner_name", "Àî¾¸");
+        set("owner_name", "æé–");
           set("owner_id", "li jing");
         set("skill", ([
                         "name": "literate",

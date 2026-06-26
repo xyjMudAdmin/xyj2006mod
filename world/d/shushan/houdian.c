@@ -1,13 +1,13 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit ROOM;
 #include <ansi.h>
 void create()
 {
-        set("short", HIG"ºóµî"NOR);
+        set("short", HIG"åæ®¿"NOR);
         set("long", @LONG
-        ÕâÀïÊÇºóµî£¬ºÍÄÏÃæµÄ´óµîÁ¬³ÉÒ»Ìå£¬±±ÃæÊÇ¼ÀìëÌü£¬»¯ÑıÂ¯¾ÍÔÚÀïÃæ¡£
-Î÷ÃæÊÇĞİÏ¢ÊÒ£¬¶«±±ÃæÓĞÒ»ÌõĞ¡Â·Í¨ÍùºóÉ½½ûµØ¡£
+        è¿™é‡Œæ˜¯åæ®¿ï¼Œå’Œå—é¢çš„å¤§æ®¿è¿æˆä¸€ä½“ï¼ŒåŒ—é¢æ˜¯ç¥­ç¥€å…ï¼ŒåŒ–å¦–ç‚‰å°±åœ¨é‡Œé¢ã€‚
+è¥¿é¢æ˜¯ä¼‘æ¯å®¤ï¼Œä¸œåŒ—é¢æœ‰ä¸€æ¡å°è·¯é€šå¾€åå±±ç¦åœ°ã€‚
 LONG
         );
 
@@ -29,8 +29,8 @@ int valid_leave(object me, string dir)
 {
 
    if (dir == "north" ) {
-        if (me->query("family/family_name") != "ÊñÉ½½£ÅÉ")
-        return notify_fail("ÊñÉ½¼ÀìëµÄµØ·½£¬²»ÊÇÄãÈ¥µÄµØ·½¡£\n");
+        if (me->query("family/family_name") != "èœ€å±±å‰‘æ´¾")
+        return notify_fail("èœ€å±±ç¥­ç¥€çš„åœ°æ–¹ï¼Œä¸æ˜¯ä½ å»çš„åœ°æ–¹ã€‚\n");
         }   
         return ::valid_leave(me, dir);
 }

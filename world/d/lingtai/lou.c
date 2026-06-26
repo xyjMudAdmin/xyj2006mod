@@ -7,13 +7,13 @@ int do_qiansi();
 
 void create()
 {
-  set ("short", "Ğ¡ÊÒ");
+  set ("short", "å°å®¤");
   set ("long", @LONG
 
-ÕâÀïÊÇ¾­¸óÖĞµÄÒ»¼äĞ¡ÊÒ£¬ÎªµÜ×ÓÃÇÑĞ¶Á¾­ÊéÌá¹©ÁËÒ»¸ö°²¾²¸ö
-µØ·½£®Ç½ÉÏ¹Ò×ÅÒ»¸öÌõ·ù£¬Ğ´×Å£¢Ç±Ë¼Èë¶¨£¢ËÄ¸öÁú·É·ïÎèµÄ´ó
-×Ö£®¾İËµÔø¾­ÓĞÎ»ÎòĞÔ¼«¸ßµÄÇ°±²Ã¿ÈÕÔÚ´ËÇ±Ë¼, Ò»ÈÕÍ»È»¼ûµ½
-°ËÌõ¾ŞÁúÅÌĞıÓÚ¿ÕÖĞ·­ÔÆÍÂÎí, ¾¹´ÓÖĞÎò³öÁËÇ§¾ù°ô·¨µÄÕæËè.
+è¿™é‡Œæ˜¯ç»é˜ä¸­çš„ä¸€é—´å°å®¤ï¼Œä¸ºå¼Ÿå­ä»¬ç ”è¯»ç»ä¹¦æä¾›äº†ä¸€ä¸ªå®‰é™ä¸ª
+åœ°æ–¹ï¼å¢™ä¸ŠæŒ‚ç€ä¸€ä¸ªæ¡å¹…ï¼Œå†™ç€ï¼‚æ½œæ€å…¥å®šï¼‚å››ä¸ªé¾™é£å‡¤èˆçš„å¤§
+å­—ï¼æ®è¯´æ›¾ç»æœ‰ä½æ‚Ÿæ€§æé«˜çš„å‰è¾ˆæ¯æ—¥åœ¨æ­¤æ½œæ€, ä¸€æ—¥çªç„¶è§åˆ°
+å…«æ¡å·¨é¾™ç›˜æ—‹äºç©ºä¸­ç¿»äº‘åé›¾, ç«Ÿä»ä¸­æ‚Ÿå‡ºäº†åƒå‡æ£’æ³•çš„çœŸé«“.
 
 LONG);
 set("exits", ([ /* sizeof() == 4 */
@@ -33,15 +33,15 @@ int do_qiansi()
 {
 	object me;
     me=this_player();
-if (((string)me->query("family/family_name")!="·½´çÉ½ÈıĞÇ¶´")&&(!wizardp(me)))
-    return notify_fail("²»ÊÇÁéÌ¨µÜ×Ó,Ç±Ë¼Èë¶¨Ò²Ã»ÓĞÓÃ´¦£¡\n");
+if (((string)me->query("family/family_name")!="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´")&&(!wizardp(me)))
+    return notify_fail("ä¸æ˜¯çµå°å¼Ÿå­,æ½œæ€å…¥å®šä¹Ÿæ²¡æœ‰ç”¨å¤„ï¼\n");
 
 	if (me->is_busy() || me->query_temp("pending/exercising")|| me->query_temp("pending/meditating")||me->is_fighting())
-    return notify_fail("ÄãÕıÃ¦×ÅÄØ,¼±Ê²Ã´£¡\n");
+    return notify_fail("ä½ æ­£å¿™ç€å‘¢,æ€¥ä»€ä¹ˆï¼\n");
 
   	if (me->query("fangcun/panlong_qiansi_finish")==1)
 	{
-         message_vision(HIW"$NÅÌÍÈ×øÏÂ£¬ºÏÑÛÇ±Ë¼£¡ÔËÆğĞ¡ÎŞÏà¹¦,Ö»¾õµÃºÄÈ¥µÄÕæÆøÓÖ½¥½¥¾Û»Øµ¤Ìï.\n"NOR,me);
+         message_vision(HIW"$Nç›˜è…¿åä¸‹ï¼Œåˆçœ¼æ½œæ€ï¼è¿èµ·å°æ— ç›¸åŠŸ,åªè§‰å¾—è€—å»çš„çœŸæ°”åˆæ¸æ¸èšå›ä¸¹ç”°.\n"NOR,me);
          if (me->query("force")>=me->query("max_force")*2)
               return 1;
 		 me->add("force",(random(me->query_skill("wuxiangforce")))*4+100);
@@ -65,7 +65,7 @@ if (((string)me->query("family/family_name")!="·½´çÉ½ÈıĞÇ¶´")&&(!wizardp(me)))
 	
 	me->start_busy(random(me->query("int")));
 
-   message_vision(HIW"$NÅÌÍÈ×øÏÂ£¬ºÏÑÛÇ±Ë¼£¡\n"NOR,me);
+   message_vision(HIW"$Nç›˜è…¿åä¸‹ï¼Œåˆçœ¼æ½œæ€ï¼\n"NOR,me);
      
            if ((me->query("fangcun/panlong_qiansi")>=(me->query_skill("qianjun-bang"))/8)&&(me->query("family/generation")<3))
 	{
@@ -98,9 +98,9 @@ void finish_qiansi()
     me=this_player();
 	me->start_busy(60);
 	me->set_temp("fangcun/qiansi_gongxi",1);
-	message_vision(HIY"\n\n\n²»¶àÊ±¶Ù¾õËÄÖÜÔÆÎíçÔÈÆ,ÑÛÇ°½ğ¹â´óÊ¢.$N²»ÓÉµÃÕö¿ªÁËÑÛ¾¦.\n\n"NOR,me);
-	message_vision(HIY"\nÖ»¼ûÂúÎİ×ÓÔÆÎíÃÖÂş,¾¹ÓĞ°ËÌõ¾ŞÁúÒşÒşÅÌĞıÓÚÔÆÎí¼ä.\n\n"NOR,me);
-	message("chat",HIC+"\n\n¡¼"+HIW+"»ÃÏëÎ÷Ìì"+HIC+"¡½Ç§ÀïÑÛ(Qianli yan)£º·½´çÉ½ÈıĞÇ¶´Ç°ÓĞ¹ÉÁéÆø³åÌì¶øÆğ,Äª·ÇÓÖÊÇÄÇÖ»ºï×Ó£®£®£®£®£®£®\n\n\n"NOR,users());
+	message_vision(HIY"\n\n\nä¸å¤šæ—¶é¡¿è§‰å››å‘¨äº‘é›¾ç¼­ç»•,çœ¼å‰é‡‘å…‰å¤§ç››.$Nä¸ç”±å¾—çå¼€äº†çœ¼ç›.\n\n"NOR,me);
+	message_vision(HIY"\nåªè§æ»¡å±‹å­äº‘é›¾å¼¥æ¼«,ç«Ÿæœ‰å…«æ¡å·¨é¾™éšéšç›˜æ—‹äºäº‘é›¾é—´.\n\n"NOR,me);
+	message("chat",HIC+"\n\nã€–"+HIW+"å¹»æƒ³è¥¿å¤©"+HIC+"ã€—åƒé‡Œçœ¼(Qianli yan)ï¼šæ–¹å¯¸å±±ä¸‰æ˜Ÿæ´å‰æœ‰è‚¡çµæ°”å†²å¤©è€Œèµ·,è«éåˆæ˜¯é‚£åªçŒ´å­ï¼ï¼ï¼ï¼ï¼ï¼\n\n\n"NOR,users());
   	call_out("finish_qiansi6",3);
     
 }
@@ -110,8 +110,8 @@ void finish_qiansi2()
 	object me;
     me=this_player();
 	me->set("fangcun/panlong_noway",1);
-	message("chat",HIC+"\n\n¡¼"+HIY+"»ÃÏëÎ÷Ìì"+HIC+"¡½ÆĞÌá×æÊ¦¡¸°¦¡¹µÄÒ»ÉùÌ¾ÁË¿ÚÆø¡£\n\n\n"NOR,users());
-    message("chat",HIC+"¡¼"+HIW+"»ÃÏëÎ÷Ìì"+HIC+"¡½ÆĞÌá×æÊ¦(Master puti)£ºÎÒÍ½¶ù"+me->query("name")+"Ôµ·ÖÎ´¼°£¬ÖÕ²»ÄÜ½âÇ§¾ù°ô·¨Ö®ÉñÔÏ£¬¿ÉÏ§£®£®£®¿ÉÏ§£¡\n\n"NOR,users());
+	message("chat",HIC+"\n\nã€–"+HIY+"å¹»æƒ³è¥¿å¤©"+HIC+"ã€—è©æç¥–å¸ˆã€Œå”‰ã€çš„ä¸€å£°å¹äº†å£æ°”ã€‚\n\n\n"NOR,users());
+    message("chat",HIC+"ã€–"+HIW+"å¹»æƒ³è¥¿å¤©"+HIC+"ã€—è©æç¥–å¸ˆ(Master puti)ï¼šæˆ‘å¾’å„¿"+me->query("name")+"ç¼˜åˆ†æœªåŠï¼Œç»ˆä¸èƒ½è§£åƒå‡æ£’æ³•ä¹‹ç¥éŸµï¼Œå¯æƒœï¼ï¼ï¼å¯æƒœï¼\n\n"NOR,users());
     call_out("finish_qiansi3",3);
 }
 
@@ -119,8 +119,8 @@ void finish_qiansi3()
 {
 	object me;
     me=this_player();
-	message_vision("\n\nÆĞÌá×æÊ¦(Master puti)£ºÊÂµ½Èç½ñÎªÊ¦Ò²Ö»ÓĞËÍÄãµã¶«Î÷,ÒÔÁËÄã¿àĞÄÇ±Ë¼Ö®Ô¸ÁË\n\n"NOR,me);
-  	message_vision(HIY"\nËæ×ÅÆĞÌáÅÛĞäÒ»°Ú,$NÖ»¾õµÃ±ÛÁ¦´óÔö,¶ÔÇ§¾ù°ô·¨µÄÈÏÊ¶ÓÖ½øÁËÒ»²½.\n\n"NOR,me);
+	message_vision("\n\nè©æç¥–å¸ˆ(Master puti)ï¼šäº‹åˆ°å¦‚ä»Šä¸ºå¸ˆä¹Ÿåªæœ‰é€ä½ ç‚¹ä¸œè¥¿,ä»¥äº†ä½ è‹¦å¿ƒæ½œæ€ä¹‹æ„¿äº†\n\n"NOR,me);
+  	message_vision(HIY"\néšç€è©æè¢è¢–ä¸€æ‘†,$Nåªè§‰å¾—è‡‚åŠ›å¤§å¢,å¯¹åƒå‡æ£’æ³•çš„è®¤è¯†åˆè¿›äº†ä¸€æ­¥.\n\n"NOR,me);
     me->add("str",2);
     call_out("finish_qiansi4",2);
 }
@@ -129,7 +129,7 @@ void finish_qiansi4()
 {
 	object me;
     me=this_player();
-	message_vision(HIW"\nÆĞÌá×æÊ¦Ò¡ÁËÒ¡Í·,±ãÆ®È»¶øÈ¥ÁË.\n\n"NOR,me);
+	message_vision(HIW"\nè©æç¥–å¸ˆæ‘‡äº†æ‘‡å¤´,ä¾¿é£˜ç„¶è€Œå»äº†.\n\n"NOR,me);
 }
 
 void finish_qiansi6()
@@ -139,7 +139,7 @@ void finish_qiansi6()
    wan=new("/d/lingtai/npc/wanfeng");
    dao1=new("/d/lingtai/npc/xiao");
   dao1->move(environment(me));
-  message_vision("\n\nÍí·çºÍÒ»¸öĞ¡µÀÊ¿Ìıµ½¶¯¾²ÅÜÁË½øÀ´!\n"NOR,me);
+  message_vision("\n\næ™šé£å’Œä¸€ä¸ªå°é“å£«å¬åˆ°åŠ¨é™è·‘äº†è¿›æ¥!\n"NOR,me);
    wan->move(environment(me));
    call_out("finish_qiansi7",3);
 }
@@ -151,10 +151,10 @@ void finish_qiansi7()
    guang1=new("/d/lingtai/npc/guangxi");
    dao=new("/d/lingtai/npc/xiaodao");
   dao->move(environment(me)); 
-message_vision("\n¹ãôË×Ó¿ì²½×ßÁË½øÀ´£¡\n\n"NOR,me);
+message_vision("\nå¹¿ç¾²å­å¿«æ­¥èµ°äº†è¿›æ¥ï¼\n\n"NOR,me);
    guang1->move(environment(me));
    call_out("finish_qiansi8",5);
-message_vision("\nËæ×Å¹ãôË×ÓµÄºóÃæ»¹¸úÀ´ÁËÉ¨µØµÄĞ¡Í¯£¡\n"NOR,me);
+message_vision("\néšç€å¹¿ç¾²å­çš„åé¢è¿˜è·Ÿæ¥äº†æ‰«åœ°çš„å°ç«¥ï¼\n"NOR,me);
 }
 
 void finish_qiansi8()
@@ -162,7 +162,7 @@ void finish_qiansi8()
    object me,bo;
    me=this_player();
    bo=new("/d/lingtai/npc/shixong");
-   message_vision("\nÇ½½ÇÒ»¸öÈËÓ°ÉÁ¹ı,Ô­À´ÊÇğ«²»·ÖÓÃÒÆĞĞ»»Î»¿´ÈÈÄÖÀ´À²£¡\n"NOR,me);
+   message_vision("\nå¢™è§’ä¸€ä¸ªäººå½±é—ªè¿‡,åŸæ¥æ˜¯çš¤ä¸åˆ†ç”¨ç§»è¡Œæ¢ä½çœ‹çƒ­é—¹æ¥å•¦ï¼\n"NOR,me);
     bo->move(environment(me));
    call_out("finish_qiansi9",3);
 }
@@ -172,7 +172,7 @@ void finish_qiansi9()
    me=this_player();
    hui1=new("/d/lingtai/npc/huigang");
    hui2=new("/d/lingtai/npc/huiliu");
-   message_vision("\n²»Ò»»á,»ÛÁğ,»Û¸Ù Á½Î»µÀ³¤Ò²À´µ½Ğ¡ÊÒ£¡\n"NOR,me);
+   message_vision("\nä¸ä¸€ä¼š,æ…§ç‰,æ…§çº² ä¸¤ä½é“é•¿ä¹Ÿæ¥åˆ°å°å®¤ï¼\n"NOR,me);
     hui1->move(environment(me));
 	hui2->move(environment(me));
    call_out("finish_qiansi10",3);
@@ -185,10 +185,10 @@ void finish_qiansi10()
    yun1=new("/d/lingtai/npc/yunjing");
    yun2=new("/d/lingtai/npc/yunqing");
    yun3=new("/d/lingtai/npc/yunxiao");
-   message_vision("\nÔÆÇå,ÔÆ¾²Ò²Ïà¼Ì¸ÏÀ´£¡\n"NOR,me);
+   message_vision("\näº‘æ¸…,äº‘é™ä¹Ÿç›¸ç»§èµ¶æ¥ï¼\n"NOR,me);
    yun1->move(environment(me));
    yun2->move(environment(me));
-   message_vision("\nÔ¶Ô¶µÄ¾Í´«À´ÔÆÏöµÄÔŞÌ¾Éù.\n"NOR,me);
+   message_vision("\nè¿œè¿œçš„å°±ä¼ æ¥äº‘éœ„çš„èµå¹å£°.\n"NOR,me);
    yun3->move(environment(me));
   call_out("finish_qiansi11",3);
 }
@@ -201,11 +201,11 @@ void finish_qiansi11()
    
     chen=new("/d/lingtai/npc/yingke");
 	zhangdaoling=new("/d/lingtai/npc/zhangdaoling");
-   message_vision("\n¹ãóŞ×Ó´óĞäÆ®Æ®,×ã²»µãµØµÄ»º»º½øÀ´£¡\n"NOR,me);
+   message_vision("\nå¹¿ç­ å­å¤§è¢–é£˜é£˜,è¶³ä¸ç‚¹åœ°çš„ç¼“ç¼“è¿›æ¥ï¼\n"NOR,me);
       guang2->move(environment(me));
-   message_vision("\nÍ»È»ÊÒÍâ´«À´ÌìÊ¦ ÕÅµÀÁêµÄĞ¦Éù.\n"NOR,me);
+   message_vision("\nçªç„¶å®¤å¤–ä¼ æ¥å¤©å¸ˆ å¼ é“é™µçš„ç¬‘å£°.\n"NOR,me);
       zhangdaoling->move(environment(me));
-   message_vision("\nĞ¡ÊÒµÄÃÅ¿ÚÂ¶³öÓ­¿ÍĞ¡Í¯³¿ÔÂµÄĞ¡ÄÔ´ü,ÕıÍµÍµÍùÕâ±ßÇÆÄØ.\n"NOR,me);
+   message_vision("\nå°å®¤çš„é—¨å£éœ²å‡ºè¿å®¢å°ç«¥æ™¨æœˆçš„å°è„‘è¢‹,æ­£å·å·å¾€è¿™è¾¹ç§å‘¢.\n"NOR,me);
 call_out("finish_qiansi12",3);
 }
 
@@ -214,8 +214,8 @@ void finish_qiansi12()
 	object me,yunyang;
     me=this_player();
    yunyang=new("/d/lingtai/npc/yunyang");
-   message_vision(WHT"\n½ÇÂäÀï´«À´ÔÆÑôÕæÈËÑÏÀ÷µÄÉùÒô:³¿·ç,»¹²»È¥É½ÃÅÓ­¿ÍÈ¥£¿\n"NOR,me);
-   message_vision("\n³¿·çÍÂÁËÍÂÉàÍ·Ò»²½Èı»ØÍ·µÄ×ßÁË.\n\n\n"NOR,me);
+   message_vision(WHT"\nè§’è½é‡Œä¼ æ¥äº‘é˜³çœŸäººä¸¥å‰çš„å£°éŸ³:æ™¨é£,è¿˜ä¸å»å±±é—¨è¿å®¢å»ï¼Ÿ\n"NOR,me);
+   message_vision("\næ™¨é£åäº†åèˆŒå¤´ä¸€æ­¥ä¸‰å›å¤´çš„èµ°äº†.\n\n\n"NOR,me);
   yunyang->move(environment(me));
   call_out("finish_qiansi13",5);
 }
@@ -224,11 +224,11 @@ void finish_qiansi13()
 {
   object me;
   me=this_player();
-   	message("chat",HIC+"\n\n¡¼"+HIY+"»ÃÏëÎ÷Ìì"+HIC+"¡½ÆĞÌá×æÊ¦¶Ô"+me->query("name")+"¹ş¹ş´óĞ¦ÁË¼¸Éù¡£\n\n"NOR,users());
+   	message("chat",HIC+"\n\nã€–"+HIY+"å¹»æƒ³è¥¿å¤©"+HIC+"ã€—è©æç¥–å¸ˆå¯¹"+me->query("name")+"å“ˆå“ˆå¤§ç¬‘äº†å‡ å£°ã€‚\n\n"NOR,users());
 
-	message("chat",HIC+"¡¼"+HIW+"»ÃÏëÎ÷Ìì"+HIC+"¡½ÆĞÌá×æÊ¦(Master puti)£º¹ÔÍ½¶ù"+me->query("name")+"ÕâÅÌÁú°ËÊ½¾«Òª¾¹±»ÄãÎò³ö£¬²»¹ıÄÜ²»ÄÜÕÆÎÕ»¹Òª¿´ÄãµÄ
-Ôì»¯£¡"+me->query("name")+",À´,À´,À´,ÎÒÓĞĞ©»°Òª¶ÔÄãËµ£®\n\n\n"NOR,users());
-     message_vision(HIW"\nÖÚÈËÆğÉí³¯ÌìÒ£°İÆĞÌá.\n\n\n"NOR,me);
+	message("chat",HIC+"ã€–"+HIW+"å¹»æƒ³è¥¿å¤©"+HIC+"ã€—è©æç¥–å¸ˆ(Master puti)ï¼šä¹–å¾’å„¿"+me->query("name")+"è¿™ç›˜é¾™å…«å¼ç²¾è¦ç«Ÿè¢«ä½ æ‚Ÿå‡ºï¼Œä¸è¿‡èƒ½ä¸èƒ½æŒæ¡è¿˜è¦çœ‹ä½ çš„
+é€ åŒ–ï¼"+me->query("name")+",æ¥,æ¥,æ¥,æˆ‘æœ‰äº›è¯è¦å¯¹ä½ è¯´ï¼\n\n\n"NOR,users());
+     message_vision(HIW"\nä¼—äººèµ·èº«æœå¤©é¥æ‹œè©æ.\n\n\n"NOR,me);
      me->delete_temp("fangcun/qiansi_gongxi");
 	 me->start_busy(1);
 }

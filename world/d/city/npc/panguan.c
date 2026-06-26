@@ -1,28 +1,28 @@
 #include <ansi.h>
 // Edit By Canoe
-// ÖÇÄÜ»¯
+// æ™ºèƒ½åŒ–
 inherit NPC;
-#define BS "/d/city/prison"  //ÊÜ³Í·£µÄÍæ¼Ò±»ËÍÍùµÄµØµã£¬ÎªÁË±ÜÃâÍæ¼ÒÀûÓÃ´ËNPC×÷±×£¬±ÈÈçËÀ
-                             //ºóËµÔà»°±»ËÍµ½Ñô¼ä´Ó¶ø´ïµ½ÒşÉíµÄÄ¿µÄ£¬ËùÒÔ£¬´ËµØµã×îºÃÔÚµØÓü¡£ 
-                             //×ÔÔì·¿¼ä£º°ÎÉàµØÓü
-#define TJ "/d/city/kezhan"  //ÌúÃæÅĞ¹Ù°ì¹«µØµã£¬ÎªÁË·ÀÖ¹ËûĞÄÌøÍ£Ö¹£¬É¥Ê§¹¦ÄÜ£¬´ËµØµã×îºÃÊÇ¾­³£ÓĞÍæ¼Ò¾­¹ıµÄµØ·½£¬ÖĞĞÄ¹ã³¡×îºÏÊÊ.
+#define BS "/d/city/prison"  //å—æƒ©ç½šçš„ç©å®¶è¢«é€å¾€çš„åœ°ç‚¹ï¼Œä¸ºäº†é¿å…ç©å®¶åˆ©ç”¨æ­¤NPCä½œå¼Šï¼Œæ¯”å¦‚æ­»
+                             //åè¯´è„è¯è¢«é€åˆ°é˜³é—´ä»è€Œè¾¾åˆ°éšèº«çš„ç›®çš„ï¼Œæ‰€ä»¥ï¼Œæ­¤åœ°ç‚¹æœ€å¥½åœ¨åœ°ç‹±ã€‚ 
+                             //è‡ªé€ æˆ¿é—´ï¼šæ‹”èˆŒåœ°ç‹±
+#define TJ "/d/city/kezhan"  //é“é¢åˆ¤å®˜åŠå…¬åœ°ç‚¹ï¼Œä¸ºäº†é˜²æ­¢ä»–å¿ƒè·³åœæ­¢ï¼Œä¸§å¤±åŠŸèƒ½ï¼Œæ­¤åœ°ç‚¹æœ€å¥½æ˜¯ç»å¸¸æœ‰ç©å®¶ç»è¿‡çš„åœ°æ–¹ï¼Œä¸­å¿ƒå¹¿åœºæœ€åˆé€‚.
 string *msg_d = ({
-                      "ËûÂèµÄ","ÄãÂèµÄ","ÉµB","ÎÒ²Ù","²ÙÄã","ºÍÄãÂèË¯",
-                    "²Ù£¡","²Ù!","fuck","FUCK","Fuck","æ»×Ó","f~u~c~k",
-                    "ÄãÄÌÄÌµÄ","ºÍÄãÂè×ö°®","ËıÂèµÄ","ÄãÒ¯Ò¯µÄ",
-                    "·ÅÆ¨","¹öµ°","·Å¹·Æ¨","·ÅÄãÂèµÄÆ¨","tmd",
+                      "ä»–å¦ˆçš„","ä½ å¦ˆçš„","å‚»B","æˆ‘æ“","æ“ä½ ","å’Œä½ å¦ˆç¡",
+                    "æ“ï¼","æ“!","fuck","FUCK","Fuck","å©Šå­","f~u~c~k",
+                    "ä½ å¥¶å¥¶çš„","å’Œä½ å¦ˆåšçˆ±","å¥¹å¦ˆçš„","ä½ çˆ·çˆ·çš„",
+                    "æ”¾å±","æ»šè›‹","æ”¾ç‹—å±","æ”¾ä½ å¦ˆçš„å±","tmd",
                    "wo cao","fUck","fuCk","fucK","Tmd","tMd",
                     "tmD","Tmmd","tMmd","tmMd","tmmD","Tnnd","tNnd",
-                    "tnNd","tnnD","SB","¸ÉÄãÂè","¸ÉÄãÄï",
-                    "¸ÉÄã½ã","¸ÉÄãÀÏÄï","¸ÉÄãÂè","¸ÉÄãÀÏÂè","¸ÉÄãÃÃ","¸ÉÄãĞ¡ÃÃ",
+                    "tnNd","tnnD","SB","å¹²ä½ å¦ˆ","å¹²ä½ å¨˜",
+                    "å¹²ä½ å§","å¹²ä½ è€å¨˜","å¹²ä½ å¦ˆ","å¹²ä½ è€å¦ˆ","å¹²ä½ å¦¹","å¹²ä½ å°å¦¹",
                     "Wo kao","wO kao","wo Kao","wo kAo","wo kaO",
                    "Wokao","wOkao","woKao","wokAo","wokaO",
-                    "cAo","caO","Kao","kAo","kaO","ÈÕÄãÀÏÂè","¸ÉÄãÀÏÄ¸",
-                    "¸ÉÄã¸ç","¸ÉÄãµÜ","sHit","shIt","shiT","¹·Î×Ê¦",
+                    "cAo","caO","Kao","kAo","kaO","æ—¥ä½ è€å¦ˆ","å¹²ä½ è€æ¯",
+                    "å¹²ä½ å“¥","å¹²ä½ å¼Ÿ","sHit","shIt","shiT","ç‹—å·«å¸ˆ",
                     "TMD","tmmd","TMMD","tnnd","TNND","wokao",
-                    "wo kao","ÈÕËÀÄã","¸ÉËÀÄã","¸ÉÄãÄï","ËûÂèÂèµÄ","¹·Æ¨Î×Ê¦",
-                    "²ÙÄã","¹·Æ¨wiz","¹·wiz","ÆÆwiz","ÆÆÎ×Ê¦","ÈÕËÀÄã","shit",
-                      "SHIT","Shit","wocao","wo cao","Ç¿¼éÄã",
+                    "wo kao","æ—¥æ­»ä½ ","å¹²æ­»ä½ ","å¹²ä½ å¨˜","ä»–å¦ˆå¦ˆçš„","ç‹—å±å·«å¸ˆ",
+                    "æ“ä½ ","ç‹—å±wiz","ç‹—wiz","ç ´wiz","ç ´å·«å¸ˆ","æ—¥æ­»ä½ ","shit",
+                      "SHIT","Shit","wocao","wo cao","å¼ºå¥¸ä½ ",
                       
                       });
 
@@ -30,13 +30,13 @@ void punish(object ob,string msg);
 
 void create()
 {
-    set_name(HIR"»·¾³ÅĞ¹Ù"NOR, ({"pan guan", "panguan", "guan"}));
-        set("gender", "ÄĞĞÔ" );
+    set_name(HIR"ç¯å¢ƒåˆ¤å®˜"NOR, ({"pan guan", "panguan", "guan"}));
+        set("gender", "ç”·æ€§" );
         set("age", 35);
-  set("title","ÌúÃæÎŞË½");
+  set("title","é“é¢æ— ç§");
         set("per", 5);
 
- set("long", HIR"ÎŞÈË²»ÖªµÄÌúÃæÅĞ¹Ù£¬×¨ÎªÎ¬»¤±¾Õ¾Á¼ºÃÓÎÏ·»·¾³¶øÉè¡£\n"NOR);
+ set("long", HIR"æ— äººä¸çŸ¥çš„é“é¢åˆ¤å®˜ï¼Œä¸“ä¸ºç»´æŠ¤æœ¬ç«™è‰¯å¥½æ¸¸æˆç¯å¢ƒè€Œè®¾ã€‚\n"NOR);
         set("combat_exp", 5000000);
         set("attitude", "peaceful");
         set_skill("unarmed", 800);
@@ -53,7 +53,7 @@ void create()
        set("max_kee", 40000);
        setup();  
 
-//ÒÔÏÂÊÇ±»¼à¿ØµÄÆµµÀ£¬¸÷MUD²»Í¬¡£
+//ä»¥ä¸‹æ˜¯è¢«ç›‘æ§çš„é¢‘é“ï¼Œå„MUDä¸åŒã€‚
        if( clonep() ) CHANNEL_D->register_relay_channel("rumor");
        if( clonep() ) CHANNEL_D->register_relay_channel("chat");
         if( clonep() ) CHANNEL_D->register_relay_channel("party");
@@ -68,11 +68,11 @@ void relay_channel(object ob, string channel, string msg)
  {
           int i;
           if( !userp(ob) || (channel == "sys") ) 
-                  return; //npcÓëÏµÍ³ĞÅÏ¢²»ÊÜ´ËÏŞÖÆ 
-         if(wizardp(ob)) return;//wizard²»ÊÜÏŞÖÆ
-          for(i=0; i<sizeof(msg_d); i++) //ÖğÌõ¼ìÑé
+                  return; //npcä¸ç³»ç»Ÿä¿¡æ¯ä¸å—æ­¤é™åˆ¶ 
+         if(wizardp(ob)) return;//wizardä¸å—é™åˆ¶
+          for(i=0; i<sizeof(msg_d); i++) //é€æ¡æ£€éªŒ
          {
-              if( strsrch(msg, msg_d[i]) >= 0) //ËÑË÷(ÔÚÆµµÀµÄ»°ÖĞ)
+              if( strsrch(msg, msg_d[i]) >= 0) //æœç´¢(åœ¨é¢‘é“çš„è¯ä¸­)
                     {
                      ob->add_temp("maren",1);  
                        if(ob->query_temp("maren")>1||time()-ob->query("last_maren") <60)
@@ -80,7 +80,7 @@ void relay_channel(object ob, string channel, string msg)
                       ob->delete_temp("maren");
 call_out("punish0",0,ob);
                       }
-else tell_object(ob,HIW"ÄãÍ»È»»ëÉíÒ»¶¶,Ô­À´ÊÇ²»Ğ¡ĞÄÓÃÔà×Ö!\nÄã±»¶¢ÉÏÁË,Ğ¡ĞÄ±»¹ØÅ¶!\n"NOR);
+else tell_object(ob,HIW"ä½ çªç„¶æµ‘èº«ä¸€æŠ–,åŸæ¥æ˜¯ä¸å°å¿ƒç”¨è„å­—!\nä½ è¢«ç›¯ä¸Šäº†,å°å¿ƒè¢«å…³å“¦!\n"NOR);
     ob->set("last_maren", time());   
                      return;  
                     }  
@@ -89,7 +89,7 @@ else tell_object(ob,HIW"ÄãÍ»È»»ëÉíÒ»¶¶,Ô­À´ÊÇ²»Ğ¡ĞÄÓÃÔà×Ö!\nÄã±»¶¢ÉÏÁË,Ğ¡ĞÄ±»¹ØÅ
 void punish0(object ob)
 {
          ob->start_busy(30);
-command("chat* ºöÌıÌúÃæÅĞ¹ÙÒ»ÉùÅ­ºÈ£º"+ob->query("name")+"ÂîÈËÁË£¬Ğ¡µÄÃÇ,´òÈëµØÓü!");
+command("chat* å¿½å¬é“é¢åˆ¤å®˜ä¸€å£°æ€’å–ï¼š"+ob->query("name")+"éª‚äººäº†ï¼Œå°çš„ä»¬,æ‰“å…¥åœ°ç‹±!");
            call_out("punish", 30, ob);
         }
 
@@ -100,19 +100,19 @@ void punish(object ob,string msg)
    if(ob->is_fighting()||ob->is_busy())
     {
     call_out("punish", 1, ob); return; }
-         message_vision(HIC"¿ÕÖĞ·ÉÏÂÒ»¸ùÉş×Ó£¬Ò»ÏÂ¾ÍÌ××¡$NµÄ²±×Ó¡£\n"NOR+CYN"$NÉì³¤ÉàÍ·¡¢·­"+
-   "×Å°×ÑÛµØ±»ÍÏ×ßÁË¡£\n"NOR, ob);
+         message_vision(HIC"ç©ºä¸­é£ä¸‹ä¸€æ ¹ç»³å­ï¼Œä¸€ä¸‹å°±å¥—ä½$Nçš„è„–å­ã€‚\n"NOR+CYN"$Nä¼¸é•¿èˆŒå¤´ã€ç¿»"+
+   "ç€ç™½çœ¼åœ°è¢«æ‹–èµ°äº†ã€‚\n"NOR, ob);
           ob->move("/d/city/prison");
           ob->set("channel/chat_block",time()+900);
-          message_vision(CYN"»·¾³ÅĞ¹Ù¿ñĞ¦µÀ:Ğ¡µÄÃÇ,´óĞÌËÅºò!\n"NOR, ob);
-          message_vision(CYN"Ëµ×Å£¬Éş×ÓÒ»ËÉ£¬$N±»ÈÓÔÚµØÉÏ¡£\n"NOR, ob);
+          message_vision(CYN"ç¯å¢ƒåˆ¤å®˜ç‹‚ç¬‘é“:å°çš„ä»¬,å¤§åˆ‘ä¼ºå€™!\n"NOR, ob);
+          message_vision(CYN"è¯´ç€ï¼Œç»³å­ä¸€æ¾ï¼Œ$Nè¢«æ‰”åœ¨åœ°ä¸Šã€‚\n"NOR, ob);
           inv = all_inventory(ob);
           for(i=0; i<sizeof(inv); i++) 
               {
                          destruct(inv[i]);
                }
           ob->be_ghost(1);
-          ob->add("gab_word",1);  //µÚÒ»´ÎËµÔà»°Ö»ÊÇ¾¯¸æ¡£
+          ob->add("gab_word",1);  //ç¬¬ä¸€æ¬¡è¯´è„è¯åªæ˜¯è­¦å‘Šã€‚
        ob->apply_condition("maren",5+(int)ob->query("gab_word")*5);
           return;
           } 

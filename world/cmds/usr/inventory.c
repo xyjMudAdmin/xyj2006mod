@@ -24,7 +24,7 @@ int main(object me, string arg)
                 if (! ob) ob = find_living(arg);
                 if (! ob) ob = present(arg, environment(me));
                 if (! wizardp(me) && (! ob || me->query("couple/child") != ob->query("id"))) 
-                        return notify_fail("ÄãÒª²ì¿´Ë­µÄ×´Ì¬£¿\n"); 
+                        return notify_fail("ä½ è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n"); 
         }
 
         if (! ob) ob = me;
@@ -33,12 +33,12 @@ int main(object me, string arg)
         inv = all_inventory(ob);
         if (! sizeof(inv))
 	{
-                write((ob == me) ? CLEAN1+"Ä¿Ç°ÄãÉíÉÏÃ»ÓĞÈÎºÎ¶«Î÷¡£\n"
-                                 : ob->name() + "ÉíÉÏÃ»ÓĞĞ¯´øÈÎºÎ¶«Î÷¡£\n");
+                write((ob == me) ? CLEAN1+"ç›®å‰ä½ èº«ä¸Šæ²¡æœ‰ä»»ä½•ä¸œè¥¿ã€‚\n"
+                                 : ob->name() + "èº«ä¸Šæ²¡æœ‰æºå¸¦ä»»ä½•ä¸œè¥¿ã€‚\n");
                 return 1;
         }
-        str = sprintf("%sÉíÉÏ´øÖøÏÂÁĞÕâĞ©¶«Î÷(¸ºÖØ %d%%)£º\n",
-                      (ob == me)? "Äã" : ob->name(),
+        str = sprintf("%sèº«ä¸Šå¸¦è‘—ä¸‹åˆ—è¿™äº›ä¸œè¥¿(è´Ÿé‡ %d%%)ï¼š\n",
+                      (ob == me)? "ä½ " : ob->name(),
                       (int)ob->query_encumbrance() * 100 / (int)ob->query_max_encumbrance()),str+=CLEAN1;
 
 	if (ob == me)
@@ -80,10 +80,10 @@ int main(object me, string arg)
         {        
             if (dk[i] == short_name)
                 // handing now
-                str += HIM "¡õ" NOR;
+                str += HIM "â–¡" NOR;
             else
             if (equiped[dk[i]])
-                str += HIC "¡õ" NOR;
+                str += HIC "â–¡" NOR;
             else
                 str += "  ";
 
@@ -93,10 +93,10 @@ int main(object me, string arg)
         }
 
         if (! total_item)
-                str += "Ä¿Ç°Ã»ÓĞĞ¯´øÎïÆ·¡£\n";
+                str += "ç›®å‰æ²¡æœ‰æºå¸¦ç‰©å“ã€‚\n";
         else
-                str += "Ä¿Ç°Ğ¯´øÁË" + chinese_number(total_item) +
-                       "¼şÎïÆ·¡£\n";
+                str += "ç›®å‰æºå¸¦äº†" + chinese_number(total_item) +
+                       "ä»¶ç‰©å“ã€‚\n";
 
         write(str);
         return 1;
@@ -105,11 +105,11 @@ int main(object me, string arg)
 int help (object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½: inventory
+æŒ‡ä»¤æ ¼å¼: inventory
  
-¿ÉÁĞ³öÄã(Äã)Ä¿Ç°ÉíÉÏËùĞ¯´øµÄËùÓĞÎïÆ·¡£
+å¯åˆ—å‡ºä½ (ä½ )ç›®å‰èº«ä¸Šæ‰€æºå¸¦çš„æ‰€æœ‰ç‰©å“ã€‚
  
-×¢ : ´ËÖ¸Áî¿ÉÒÔ " i " ´úÌæ¡£
+æ³¨ : æ­¤æŒ‡ä»¤å¯ä»¥ " i " ä»£æ›¿ã€‚
  
 HELP );
         return 1;

@@ -1,8 +1,8 @@
-// ÇàÏ¼½£·¨
+// é’éœå‰‘æ³•
 // coded by lestat 2/2/2001
 // updated by xintai 2/3/2001
 
-// ÇàÏ¼½£·¨ dodge -10   parry -10  damage 20 force 100
+// é’éœå‰‘æ³• dodge -10   parry -10  damage 20 force 100
 
 
 inherit SKILL;
@@ -11,201 +11,201 @@ mapping *action =
 ({
 ([
 "action" : 
-"$NÊ¹³ö"+BLINK""+MAG"¡¸ÇåÒûĞ¡×Ã¡¹"NOR"½£±úÌáÆğ£¬½£¼âÏÂÖ¸£¬ÓĞÈçÌáºøÕå¾Æ£¬Ö±»Ó$nµÄ$l",
+"$Nä½¿å‡º"+BLINK""+MAG"ã€Œæ¸…é¥®å°é…Œã€"NOR"å‰‘æŸ„æèµ·ï¼Œå‰‘å°–ä¸‹æŒ‡ï¼Œæœ‰å¦‚æå£¶æ–Ÿé…’ï¼Œç›´æŒ¥$nçš„$l",
 "dodge"  : -20,
 "damage" : 15,
 "parry"  : 10,
 "force"         : 50,
-"skill_name"  : "¡¸ÇåÒûĞ¡×Ã¡¹",
-"damage_type" : "¸îÉË",
+"skill_name"  : "ã€Œæ¸…é¥®å°é…Œã€",
+"damage_type" : "å‰²ä¼¤",
 ]),
 ([
 "action" : 
-"$NÊÖÖĞ$wÓÉÄÚ×ÔÍâÒ»´Ì£¬×óÊÖÈçÕå²èºø£¬Ê¹³ö"+BLINK""+MAG"¡¸É¨Ñ©Åë²è¡¹"NOR"À´",
+"$Næ‰‹ä¸­$wç”±å†…è‡ªå¤–ä¸€åˆºï¼Œå·¦æ‰‹å¦‚æ–ŸèŒ¶å£¶ï¼Œä½¿å‡º"+BLINK""+MAG"ã€Œæ‰«é›ªçƒ¹èŒ¶ã€"NOR"æ¥",
 "dodge"  : -20,
 "damage" : 10,
 "parry"  : -10,
 "force"         : 60,
-"skill_name"  : "¡¸É¨Ñ©Åë²è¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œæ‰«é›ªçƒ¹èŒ¶ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$N×óÕÆºá°ÚĞØÇ°£¬ÓÒÊÖÖĞ$wÇáÇá»Ó·÷£¬È´ÊÇÒ»ÕĞ"+BLINK""+MAG"¡¸¸§ÇÙ°´Ïô¡¹"NOR"",
+"$Nå·¦æŒæ¨ªæ‘†èƒ¸å‰ï¼Œå³æ‰‹ä¸­$wè½»è½»æŒ¥æ‹‚ï¼Œå´æ˜¯ä¸€æ‹›"+BLINK""+MAG"ã€ŒæŠšç´æŒ‰è§ã€"NOR"",
 "dodge"  : -10,
 "damage" : 15,
 "parry"  : -5,
 "force"         : 40,
-"skill_name"  : "¡¸¸§ÇÙ°´Ïô¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€ŒæŠšç´æŒ‰è§ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÒ»ÕĞ"+BLINK""+MAG"¡¸ËÉÏÂ¶ÔŞÄ¡¹"NOR"£¬$w×ÔÓÒÏò×ó»ÓÒ»¸ö´ó»¡£¬´ÌÏò$nµÄ$l",
+"$Nä¸€æ‹›"+BLINK""+MAG"ã€Œæ¾ä¸‹å¯¹å¼ˆã€"NOR"ï¼Œ$wè‡ªå³å‘å·¦æŒ¥ä¸€ä¸ªå¤§å¼§ï¼Œåˆºå‘$nçš„$l",
 "dodge"  : 0,
 "damage" : 20,
 "parry"  : -10,
 "force"         : 50,
-"skill_name"  : "¡¸ËÉÏÂ¶ÔŞÄ¡¹",
-"damage_type" : "¸îÉË",
+"skill_name"  : "ã€Œæ¾ä¸‹å¯¹å¼ˆã€",
+"damage_type" : "å‰²ä¼¤",
 ]),
 ([
 "action" : 
-"$N×óÊÖÈç·÷ÎåÏÒ£¬¾¹ÒÔÕÆÎª½£¹¥Ïò$n£¬È´ÊÇÒ»ÕĞ"+BLINK""+MAG"¡¸³Ø±ßµ÷º×¡¹"NOR"",
+"$Nå·¦æ‰‹å¦‚æ‹‚äº”å¼¦ï¼Œç«Ÿä»¥æŒä¸ºå‰‘æ”»å‘$nï¼Œå´æ˜¯ä¸€æ‹›"+BLINK""+MAG"ã€Œæ± è¾¹è°ƒé¹¤ã€"NOR"",
 "dodge"  : -15,
 "damage" : 20,
 "parry"  : -10,
 "force"         : 50,
-"skill_name"  : "¡¸³Ø±ßµ÷º×¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œæ± è¾¹è°ƒé¹¤ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÒ»ÕĞ"+BLINK""+MAG"¡¸Ğ¡Ô°ÒÕ¾Õ¡¹"NOR"£¬ÊÖÖĞ$wÑ¸¼²Ïò$nµÄÏÂÅÌÁ¬µãÈıµã",
+"$Nä¸€æ‹›"+BLINK""+MAG"ã€Œå°å›­è‰ºèŠã€"NOR"ï¼Œæ‰‹ä¸­$wè¿…ç–¾å‘$nçš„ä¸‹ç›˜è¿ç‚¹ä¸‰ç‚¹",
 "dodge"  : -15,
 "damage" : 20,
 "parry"  : -5,
 "force"         : 50,
-"skill_name"  : "¡¸Ğ¡Ô°ÒÕ¾Õ¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œå°å›­è‰ºèŠã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
-"action" : "$NÊ¹³ö"+BLINK""+MAG"¡¸Î÷´°Ò¹»°¡¹"NOR"£¬ÊÖÖĞ$wÖĞ¹¬Ö±Èë£¬¹¥Ïò$nµÄ$l",
+"action" : "$Nä½¿å‡º"+BLINK""+MAG"ã€Œè¥¿çª—å¤œè¯ã€"NOR"ï¼Œæ‰‹ä¸­$wä¸­å®«ç›´å…¥ï¼Œæ”»å‘$nçš„$l",
 "dodge"  : -5,
 "damage" : 20,
 "parry"  : -10,
 "force"         : 50,
-"skill_name"  : "¡¸Î÷´°Ò¹»°¡¹",
-"damage_type" : "¸îÉË",
+"skill_name"  : "ã€Œè¥¿çª—å¤œè¯ã€",
+"damage_type" : "å‰²ä¼¤",
 ]),
 ([
 "action" : 
-"$N½ÅÏÂ×ó¸ßÓÒµÍ£¬Ò»ÕĞ"+BLINK""+MAG"¡¸ÁøÒñÁª¾ä¡¹"NOR"£¬$wÔÚ¿ÕÖĞ»¯³ÉÒ»µÀ¹â»·£¬¼±¹¥$n",
+"$Nè„šä¸‹å·¦é«˜å³ä½ï¼Œä¸€æ‹›"+BLINK""+MAG"ã€ŒæŸ³è«è”å¥ã€"NOR"ï¼Œ$wåœ¨ç©ºä¸­åŒ–æˆä¸€é“å…‰ç¯ï¼Œæ€¥æ”»$n",
 "dodge"  : -10,
 "damage" : 20,
 "parry"  : -5,
 "force"         : 70,
-"skill_name"  : "¡¸ÁøÒñÁª¾ä¡¹",
-"damage_type" : "ÄÚÉË",
+"skill_name"  : "ã€ŒæŸ³è«è”å¥ã€",
+"damage_type" : "å†…ä¼¤",
 ]),
 ([
-"action" : "$NÊÖÖĞ$wÓÉÏÂ¶øÉÏ¾íÆğ£¬ÓÌÈç´òÆğÖñÁ±Ò»°ã£¬È´ÊÇ"+BLINK""+MAG"¡¸ÖñÁ±ÁÙ³Ø¡¹"NOR"",
+"action" : "$Næ‰‹ä¸­$wç”±ä¸‹è€Œä¸Šå·èµ·ï¼ŒçŠ¹å¦‚æ‰“èµ·ç«¹å¸˜ä¸€èˆ¬ï¼Œå´æ˜¯"+BLINK""+MAG"ã€Œç«¹å¸˜ä¸´æ± ã€"NOR"",
 "dodge"  : -5,
 "damage" : 20,
 "parry"  : -10,
 "force"         : 80,
-"skill_name"  : "¡¸ÖñÁ±ÁÙ³Ø¡¹"NOR"",
-"damage_type" : "¸îÉË",
+"skill_name"  : "ã€Œç«¹å¸˜ä¸´æ± ã€"NOR"",
+"damage_type" : "å‰²ä¼¤",
 ]),
 ([
 "action" : 
-"$N×óÊÖ½£¾÷Ò»Áì£¬ÓÒÊÖ$wÆ½Æ½´ÌÏò$nµÄ$l£¬ÊÇÒ»ÕĞ"+BLINK""+MAG"¡¸Ë«µûÃÔ»Ø¡¹"NOR"",
+"$Nå·¦æ‰‹å‰‘è¯€ä¸€é¢†ï¼Œå³æ‰‹$wå¹³å¹³åˆºå‘$nçš„$lï¼Œæ˜¯ä¸€æ‹›"+BLINK""+MAG"ã€ŒåŒè¶è¿·å›ã€"NOR"",
 "dodge"  : -10,
 "damage" : 20,
 "parry"  : -5,
 "force"         : 100,
-"skill_name"  : "¡¸Ë«µûÃÔ»Ø¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€ŒåŒè¶è¿·å›ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÊÖÖĞ$wºÏÉí¼²´Ì£¬Ò»ÕĞ"+BLINK""+MAG"¡¸¹ÂÔÆ³öÓÔ¡¹"NOR"£¬Ö±Ö¸$nµÄ$l",
+"$Næ‰‹ä¸­$wåˆèº«ç–¾åˆºï¼Œä¸€æ‹›"+BLINK""+MAG"ã€Œå­¤äº‘å‡ºé‡‰ã€"NOR"ï¼Œç›´æŒ‡$nçš„$l",
 "dodge"  : -10,
 "damage" : 35,
 "parry"  : -25,
 "force"         : 120,
-"skill_name"  : "¡¸¹ÂÔÆ³öÓÔ¡¹",
-"damage_type" : "ÄÚÉË",
+"skill_name"  : "ã€Œå­¤äº‘å‡ºé‡‰ã€",
+"damage_type" : "å†…ä¼¤",
 ]),
 ([
 "action" : 
-"$NÒ»ÕĞ"+BLINK""+MAG"¡¸ÓÄÀ¼¿Õ¹È¡¹"NOR"£¬$w¿´ËÆËæÒâµØÒ»»Ó£¬´Ó$n²»¿ÉË¼ÒéµÄ½Ç¶È¹¥Èë",
+"$Nä¸€æ‹›"+BLINK""+MAG"ã€Œå¹½å…°ç©ºè°·ã€"NOR"ï¼Œ$wçœ‹ä¼¼éšæ„åœ°ä¸€æŒ¥ï¼Œä»$nä¸å¯æ€è®®çš„è§’åº¦æ”»å…¥",
 "dodge"  : -10,
 "damage" : 20,
 "parry"  : -25,
 "force"         : 120,
-"skill_name"  : "¡¸ÓÄÀ¼¿Õ¹È¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œå¹½å…°ç©ºè°·ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÊ¹³ö"+BLINK""+MAG"¡¸²è»¨ÂúÂ·¡¹"NOR"£¬Ò»Ê±¼ä¿ÕÖĞ¾¡ÊÇ$wµÄÓ°×Ó£¬Áî$n²»ÖªÈçºÎµÖµ²",
+"$Nä½¿å‡º"+BLINK""+MAG"ã€ŒèŒ¶èŠ±æ»¡è·¯ã€"NOR"ï¼Œä¸€æ—¶é—´ç©ºä¸­å°½æ˜¯$wçš„å½±å­ï¼Œä»¤$nä¸çŸ¥å¦‚ä½•æŠµæŒ¡",
 "dodge"  : -10,
 "damage" : 20,
 "parry"  : -5,
 "force"         : 110,
-"skill_name"  : "¡¸²è»¨ÂúÂ·¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€ŒèŒ¶èŠ±æ»¡è·¯ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÒ»ÕĞ"+BLINK""+MAG"¡¸Ä°Â·²ÉÉ£¡¹"NOR"£¬$wÁ¬µãÊıµã£¬¼²´Ì$nµÄ$l",
+"$Nä¸€æ‹›"+BLINK""+MAG"ã€Œé™Œè·¯é‡‡æ¡‘ã€"NOR"ï¼Œ$wè¿ç‚¹æ•°ç‚¹ï¼Œç–¾åˆº$nçš„$l",
 "dodge"  : -10,
 "damage" : 20,
 "parry"  : -15,
 "force"         : 120,
-"skill_name"  : "¡¸Ä°Â·²ÉÉ£¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œé™Œè·¯é‡‡æ¡‘ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$N´í¿ª½Å²½£¬ÊÖÖĞ$wÍ»È»´Ó×Ô¼ºµÄÀßÏÂ´Ì³ö£¬È´ÊÇÒ»ÕĞ"+BLINK""+MAG"¡¸ÇÙĞÄ½£µ¨¡¹"NOR"",
+"$Né”™å¼€è„šæ­¥ï¼Œæ‰‹ä¸­$wçªç„¶ä»è‡ªå·±çš„è‚‹ä¸‹åˆºå‡ºï¼Œå´æ˜¯ä¸€æ‹›"+BLINK""+MAG"ã€Œç´å¿ƒå‰‘èƒ†ã€"NOR"",
 "dodge"  : -10,
 "damage" : 50,
 "parry"  : -25,
 "force"         : 130,
-"skill_name"  : "¡¸ÇÙĞÄ½£µ¨¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œç´å¿ƒå‰‘èƒ†ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÓÌÈçÔÚË®Ãæ»¬ĞĞÒ»°ã£¬Ò»ÕĞ"+BLINK""+MAG"¡¸³ØÌÁÇïÒ¹¡¹"NOR"£¬Æ½Æ½µØÏò$nµÄ$l»ÓÈ¥",
+"$NçŠ¹å¦‚åœ¨æ°´é¢æ»‘è¡Œä¸€èˆ¬ï¼Œä¸€æ‹›"+BLINK""+MAG"ã€Œæ± å¡˜ç§‹å¤œã€"NOR"ï¼Œå¹³å¹³åœ°å‘$nçš„$læŒ¥å»",
 "dodge"  : 0,
 "damage" : 20,
 "parry"  : -25,
 "force"         : 80,
-"skill_name"  : "¡¸³ØÌÁÇïÒ¹¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œæ± å¡˜ç§‹å¤œã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÒ»ÕĞ"+BLINK""+MAG"¡¸ğ©ÍóÓñïí¡¹"NOR"£¬ÊÖÖĞ$w´Ìµã$nµÄÊÖÍó",
+"$Nä¸€æ‹›"+BLINK""+MAG"ã€Œçš“è…•ç‰é•¯ã€"NOR"ï¼Œæ‰‹ä¸­$wåˆºç‚¹$nçš„æ‰‹è…•",
 "dodge"  : -10,
 "damage" : 15,
 "parry"  : -5,
 "force"         : 100,
-"skill_name"  : "¡¸ğ©ÍóÓñïí¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œçš“è…•ç‰é•¯ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÒ»ÕĞ"+BLINK""+MAG"¡¸Äµµ¤º¬Àá¡¹"NOR"£¬$wÈÆ³öÊı¸öÒøÈ¦£¬Æ½Æ½µØÏò$nµÄ$l¾íÈ¥",
+"$Nä¸€æ‹›"+BLINK""+MAG"ã€Œç‰¡ä¸¹å«æ³ªã€"NOR"ï¼Œ$wç»•å‡ºæ•°ä¸ªé“¶åœˆï¼Œå¹³å¹³åœ°å‘$nçš„$lå·å»",
 "dodge"  : -15,
 "damage" : 20,
 "parry"  : 15,
 "force"         : 150,
-"skill_name"  : "¡¸Äµµ¤º¬Àá¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œç‰¡ä¸¹å«æ³ªã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$N×ó½ÅÇáµãµØÃæ£¬ÉíĞÎÍùÇ°Ò»ÆË£¬Ò»ÕĞ"+BLINK""+MAG"¡¸ÉÖÒ©ÔÌÖé¡¹"NOR"£¬$wÏò$nµÄ$l´ÌÈ¥",
+"$Nå·¦è„šè½»ç‚¹åœ°é¢ï¼Œèº«å½¢å¾€å‰ä¸€æ‰‘ï¼Œä¸€æ‹›"+BLINK""+MAG"ã€ŒèŠè¯è•´ç ã€"NOR"ï¼Œ$wå‘$nçš„$låˆºå»",
 "dodge"  : 0,
 "damage" : 15,
 "parry"  : -15,
 "force"         : 150,
-"skill_name"  : "¡¸ÉÖÒ©ÔÌÖé¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€ŒèŠè¯è•´ç ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 ([
 "action" : 
-"$NÁ³ÏÖ÷öÈ»Ö®É«£¬ËæÒâÒ»ÕĞ"+BLINK""+MAG"¡¸İóİç²Ô²Ô¡¹"NOR"£¬$w´ÌÏò$nµÄ$l",
+"$Nè„¸ç°é»¯ç„¶ä¹‹è‰²ï¼Œéšæ„ä¸€æ‹›"+BLINK""+MAG"ã€Œè’¹è‘­è‹è‹ã€"NOR"ï¼Œ$wåˆºå‘$nçš„$l",
 "dodge"  : -25,
 "damage" : 25,
 "parry"  : -25,
 "force"         : 180,
-"skill_name"  : "¡¸İóİç²Ô²Ô¡¹",
-"damage_type" : "´ÌÉË",
+"skill_name"  : "ã€Œè’¹è‘­è‹è‹ã€",
+"damage_type" : "åˆºä¼¤",
 ]),
 });
 
@@ -215,7 +215,7 @@ int valid_enable(string usage) {
 
 int valid_learn(object me) {
     if( (string)me->query_skill_mapped("force")!= "jiuyin-xinjing")
-     return notify_fail("ÇàÏ¼½£·¨±ØĞëÅäºÏÅÌË¿¶´µÄ¾ÅÒõĞÄ·¨²ÅÄÜÁ·¡£\n");
+     return notify_fail("é’éœå‰‘æ³•å¿…é¡»é…åˆç›˜ä¸æ´çš„ä¹é˜´å¿ƒæ³•æ‰èƒ½ç»ƒã€‚\n");
     return 1;
 }
 
@@ -228,9 +228,9 @@ int practice_skill(object me) {
     object weapon;
     if (!objectp(weapon = me->query_temp("weapon")) ||
 	(string)(weapon->query("skill_type")) != "sword")
-	return notify_fail("ÄãÕâ²ÅÏëÆğÊÖÀïÃ»½££¬ÔõÃ´Á·ÇàÏ¼½£·¨°¡£¿ :)\n");
+	return notify_fail("ä½ è¿™æ‰æƒ³èµ·æ‰‹é‡Œæ²¡å‰‘ï¼Œæ€ä¹ˆç»ƒé’éœå‰‘æ³•å•Šï¼Ÿ :)\n");
     if ((int)(me->query("kee")) < 50)
-	return notify_fail("ÄãÒÑ¾­¾«Æ£Á¦½ß£¬Ã»·¨¶ùÁ·ÏÂÈ¥À²£¡\n");
+	return notify_fail("ä½ å·²ç»ç²¾ç–²åŠ›ç«­ï¼Œæ²¡æ³•å„¿ç»ƒä¸‹å»å•¦ï¼\n");
     me->receive_damage("kee", 30);
     return 1;
 }
@@ -239,14 +239,14 @@ mixed hit_ob(object me, object victim, int damage_bonus)
 {
         if( damage_bonus < 80 ) return 0;
 
-if(me->query("family/family_name") != "ÅÌË¿¶´")
+if(me->query("family/family_name") != "ç›˜ä¸æ´")
 return 0;
         if( random(damage_bonus/2) > victim->query_str() ) {
                 victim->receive_wound("kee", (damage_bonus - 80) / 4 );
                 switch(random(3)) {
-                        case 0: return HIW"$nÉíÉÏ±»½£Æø»®¿ªÒ»µÀÉî¿É¼û¹ÇµÄÉË¿Ú£¡\n"NOR;
-                        case 1: return HIW"$N¾¢Á¦Ò»ÍÂ£¬Ò»µÀ½£Æø´Ó$wÖĞ³å³ö»÷ÖĞ$nµÄ$l£¡\n"NOR;
-                        case 2: return HIW"$NµÍºÈÒ»Éù£¬$wÉÏ½£Ã¢ÍÌÍÂÉÁË¸£¡\n"NOR;
+                        case 0: return HIW"$nèº«ä¸Šè¢«å‰‘æ°”åˆ’å¼€ä¸€é“æ·±å¯è§éª¨çš„ä¼¤å£ï¼\n"NOR;
+                        case 1: return HIW"$NåŠ²åŠ›ä¸€åï¼Œä¸€é“å‰‘æ°”ä»$wä¸­å†²å‡ºå‡»ä¸­$nçš„$lï¼\n"NOR;
+                        case 2: return HIW"$Nä½å–ä¸€å£°ï¼Œ$wä¸Šå‰‘èŠ’ååé—ªçƒï¼\n"NOR;
                 }
         }
 

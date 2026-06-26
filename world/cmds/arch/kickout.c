@@ -5,12 +5,12 @@ inherit F_CLEAN_UP;
 int main(object me, string arg)
 {
         object ob;
-        if(!arg) return notify_fail("Ö¸Áî£ºkick <living>\n");
+        if(!arg) return notify_fail("æŒ‡ä»¤ï¼škick <living>\n");
         ob = find_player(arg);
-        if (!ob) return notify_fail("ÕÒ²»µ½Õâ¸öÍæ¼Ò¡£\n");
-if(ob->query("id")=="bear"&&ob->query("name")=="Ğ¡ĞÜ")
-return notify_fail("ÄãÔõÃ´¿ÉÒÔ°ÑĞ¡ĞÜ´óÉñÌß³öÈ¥ÄØ£¿\n");
-        write("Äã·ÉÆğÒ»½Å½«"+ob->name()+"ÌßµÄ»Ò·ÉÑÌÃğ£¡£¡\n");
+        if (!ob) return notify_fail("æ‰¾ä¸åˆ°è¿™ä¸ªç©å®¶ã€‚\n");
+if(ob->query("id")=="bear"&&ob->query("name")=="å°ç†Š")
+return notify_fail("ä½ æ€ä¹ˆå¯ä»¥æŠŠå°ç†Šå¤§ç¥è¸¢å‡ºå»å‘¢ï¼Ÿ\n");
+        write("ä½ é£èµ·ä¸€è„šå°†"+ob->name()+"è¸¢çš„ç°é£çƒŸç­ï¼ï¼\n");
         ob->set("kickout_time",time());
         ob -> save();
         seteuid(ROOT_UID);
@@ -21,8 +21,8 @@ return notify_fail("ÄãÔõÃ´¿ÉÒÔ°ÑĞ¡ĞÜ´óÉñÌß³öÈ¥ÄØ£¿\n");
 int help(object me)
 {
    write(@HELP
-Ö¸Áî¸ñÊ½: nuke <Íæ¼Ò>
-½«Ä³¸öÍæ¼ÒÌß³ö·çÔÆ£¬²¢ÇÒÊ¹ÆäÔÚÒ»¸öĞ¡Ê±ÄÚ²»¿ÉÒÔÁªÏß
+æŒ‡ä»¤æ ¼å¼: nuke <ç©å®¶>
+å°†æŸä¸ªç©å®¶è¸¢å‡ºé£äº‘ï¼Œå¹¶ä¸”ä½¿å…¶åœ¨ä¸€ä¸ªå°æ—¶å†…ä¸å¯ä»¥è”çº¿
 
 
 HELP

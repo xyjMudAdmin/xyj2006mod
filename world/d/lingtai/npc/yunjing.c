@@ -5,17 +5,17 @@ inherit NPC;
 inherit F_MASTER;
 void create()
 {
-        set_name("ÔÆ¾²", ({"yun jing", "yun"}));
-        set("gender", "ÄĞĞÔ" );
+        set_name("äº‘é™", ({"yun jing", "yun"}));
+        set("gender", "ç”·æ€§" );
         set("age", 33);
-        set("long", "·½´çÉ½ÈıĞÇ¶´µÚÈı´úµÜ×ÓÖĞµÄ½Ü³öÈËÎï£®\n");
+        set("long", "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ç¬¬ä¸‰ä»£å¼Ÿå­ä¸­çš„æ°å‡ºäººç‰©ï¼\n");
         set("combat_exp", 70000);
 	set("daoxing", 100000);
 
         set("attitude", "peaceful");
 	set("int", 25);
 	set("class", "taoist");
-        create_family("·½´çÉ½ÈıĞÇ¶´", 3, "µÜ×Ó");
+        create_family("æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´", 3, "å¼Ÿå­");
 	
         set("eff_dx", 30000);
         set("nkgain", 200);
@@ -71,7 +71,7 @@ void init()
 		{
                  if( !me || !visible(me) || environment(me) != environment() ) return;
 				message_vision("\n\n"NOR,me);
-				command ("say " + "Ê¦ÊåÖÕÇ±Ë¼´óµÀ,ÕæÊÇ¿ÉÏ²¿ÉºØÑ½£¡" );
+				command ("say " + "å¸ˆå”ç»ˆæ½œæ€å¤§é“,çœŸæ˜¯å¯å–œå¯è´ºå‘€ï¼" );
    				message_vision("\n"NOR,me);
                  call_out("destroy", 60, ob);
         }
@@ -80,8 +80,8 @@ void init()
 
 void attempt_apprentice(object ob, object me)
 {
-        command("say ºÜºÃ£¬" + RANK_D->query_respect(ob) +
-"¶à¼ÓÅ¬Á¦£¬ËûÈÕ±Ø¶¨ÓĞ³É¡£\n");
+        command("say å¾ˆå¥½ï¼Œ" + RANK_D->query_respect(ob) +
+"å¤šåŠ åŠªåŠ›ï¼Œä»–æ—¥å¿…å®šæœ‰æˆã€‚\n");
         command("recruit " + ob->query("id") );
 	return;
 }		

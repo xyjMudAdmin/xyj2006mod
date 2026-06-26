@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // name.c
@@ -6,7 +6,7 @@
 #include <ansi.h>
 #include <dbase.h>
 
-static string *my_id;
+nosave string *my_id;
 
 string *query_my_id()
 {
@@ -81,18 +81,18 @@ string drgree,guard,bang_name;
   if( !this_object()->is_character() ) return str;
   if (!raw) {
 	if ((int)query_temp("pending/exercising") != 0)
-			return HIY+name() + "ÅÌÏ¥¶ø×ø,ÕıÔÚĞŞÁ¶ÄÚÁ¦¡£"NOR;
+			return HIY+name() + "ç›˜è†è€Œå,æ­£åœ¨ä¿®ç‚¼å†…åŠ›ã€‚"NOR;
 	else if ((int)query_temp("pending/meditating") != 0)
-			return HIC+name() + "Á½ÑÛÎ¢±Õ,ÅÌÏ¥¶ø×ø,ÕıÔÚÚ¤Ë¼ĞŞÁ¶·¨Á¦."NOR;
+			return HIC+name() + "ä¸¤çœ¼å¾®é—­,ç›˜è†è€Œå,æ­£åœ¨å†¥æ€ä¿®ç‚¼æ³•åŠ›."NOR;
 	else if ((int)query_temp("zuochan") != 0)
-			return HIC+name() + "ÅÌÏ¥×øÔÚÆÑÍÅÉÏ,ÕıÔÚ²ÎÎò·ğ·¨......"NOR;		
+			return HIC+name() + "ç›˜è†ååœ¨è’²å›¢ä¸Š,æ­£åœ¨å‚æ‚Ÿä½›æ³•......"NOR;		
      }
 
   if( !raw && sizeof(mask = query_temp("apply/short")) )
    str = (string)mask[sizeof(mask)-1];
   else {
    if( stringp(nick = query("nickname")) )
-    str = sprintf("¡¸%s¡¹%s", nick, str);
+    str = sprintf("ã€Œ%sã€%s", nick, str);
 
 // by canoe
 if(query("national"))
@@ -118,23 +118,23 @@ if(query("national"))
   }
 
   if( !raw ) {
-   if( this_object()->is_ghost() ) str = HIB "(¹íÆø) " NOR + str;
+   if( this_object()->is_ghost() ) str = HIB "(é¬¼æ°”) " NOR + str;
 if(this_object()->query("id")=="bear"&&this_object()->query("name")
-=="Íæ¾ßĞÜ")
-return name() + "[1;33m¡´Î×Ê¦»úÆ÷ÈËÖĞ¡µ[m";
-   if (this_object()->query_temp("pkgame")=="ct") return HIW"£Ã£Ó´óÈüÑ¡ÊÖ "+this_object()->query("name")+" ("+this_object()->query("id")+")"+ HIC " <´óÏÀ>" NOR;
-   if (this_object()->query_temp("pkgame")=="t") return HIW"£Ã£Ó´óÈüÑ¡ÊÖ "+this_object()->query("name")+" ("+this_object()->query("id")+")"+ HIR " <×İ»ğ·¸>" NOR;
-   if( this_object()->is_fighting() ) str += HIR " <Õ½¶·ÖĞ>" NOR;
-   if( query_temp("netdead") ) str += HIG " <¶ÏÏßÖĞ>" NOR;
-   if( in_input() ) str += HIC " <ÊäÈëÎÄ×ÖÖĞ>" NOR;
-   if( in_edit() ) str += HIY " <±à¼­µµ°¸ÖĞ>" NOR;
+=="ç©å…·ç†Š")
+return name() + "[1;33mã€ˆå·«å¸ˆæœºå™¨äººä¸­ã€‰[m";
+   if (this_object()->query_temp("pkgame")=="ct") return HIW"ï¼£ï¼³å¤§èµ›é€‰æ‰‹ "+this_object()->query("name")+" ("+this_object()->query("id")+")"+ HIC " <å¤§ä¾ >" NOR;
+   if (this_object()->query_temp("pkgame")=="t") return HIW"ï¼£ï¼³å¤§èµ›é€‰æ‰‹ "+this_object()->query("name")+" ("+this_object()->query("id")+")"+ HIR " <çºµç«çŠ¯>" NOR;
+   if( this_object()->is_fighting() ) str += HIR " <æˆ˜æ–—ä¸­>" NOR;
+   if( query_temp("netdead") ) str += HIG " <æ–­çº¿ä¸­>" NOR;
+   if( in_input() ) str += HIC " <è¾“å…¥æ–‡å­—ä¸­>" NOR;
+   if( in_edit() ) str += HIY " <ç¼–è¾‘æ¡£æ¡ˆä¸­>" NOR;
    if( interactive(this_object())
 		&&	query_idle( this_object() ) > 180 &&!query_temp("ext_info") )
 		{
 			 this_object()->improve_skill("idle-force",1);
-			 str +=HIM"<·¢´ô"+ chinese_number(query_idle(this_object())/60) + "·ÖÖÓ>" NOR;
+			 str +=HIM"<å‘å‘†"+ chinese_number(query_idle(this_object())/60) + "åˆ†é’Ÿ>" NOR;
 		}
-   if( this_object()->query("env/invisibility") ) str += HIC"<ÒşÉíÖĞ>"NOR;
+   if( this_object()->query("env/invisibility") ) str += HIC"<éšèº«ä¸­>"NOR;
    if( !living(this_object()) ) str += HIR + query("disable_type") + NOR;
   }
 
@@ -148,7 +148,7 @@ varargs string long(int raw)
   if( !raw && sizeof(mask = query_temp("apply/long")) )
    str = mask[sizeof(mask)-1];
   else if( !stringp(str = query("long")) )
-   str = short(raw) + "¡£\n";
+   str = short(raw) + "ã€‚\n";
 
   if( stringp(extra = this_object()->extra_long()) )
    str += extra;

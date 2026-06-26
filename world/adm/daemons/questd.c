@@ -58,16 +58,16 @@ int quest_reward(object me, object who,object quest_item)
         me->add("daoxing",exp);
         me->add("potential",pot);
         me->add("task_job",1);
-//        tell_object(me,"Äã±»½±ÀøÁË£º\n" +
-//        COMBAT_D->chinese_daoxing(exp) + "µÀĞĞ\n"+
-//            chinese_number(pot) + "µãÇ±ÄÜ\n");
-  tell_object(me, sprintf("Äã»ñµÃÁË"HIR"%s"NOR"µÄµÀĞĞ ,"HIY"%s"NOR"µãÇ±ÄÜ£¡\n"NOR, daoxing(exp),chinese_number(pot)) );
-CHANNEL_D->do_channel(this_object(),"rumor",sprintf(HIG+me->name()+NOR"½«Ñ°µ½µÄ"HIW+quest_item->name()+NOR"ËÍ¸ø"+who->name()+"»ñµÃ"HIR+daoxing(exp)+NOR"µÄµÀĞĞ£¬"HIY+chinese_number(pot)+NOR"µãÇ±ÄÜ\n"));
+//        tell_object(me,"ä½ è¢«å¥–åŠ±äº†ï¼š\n" +
+//        COMBAT_D->chinese_daoxing(exp) + "é“è¡Œ\n"+
+//            chinese_number(pot) + "ç‚¹æ½œèƒ½\n");
+  tell_object(me, sprintf("ä½ è·å¾—äº†"HIR"%s"NOR"çš„é“è¡Œ ,"HIY"%s"NOR"ç‚¹æ½œèƒ½ï¼\n"NOR, daoxing(exp),chinese_number(pot)) );
+CHANNEL_D->do_channel(this_object(),"rumor",sprintf(HIG+me->name()+NOR"å°†å¯»åˆ°çš„"HIW+quest_item->name()+NOR"é€ç»™"+who->name()+"è·å¾—"HIR+daoxing(exp)+NOR"çš„é“è¡Œï¼Œ"HIY+chinese_number(pot)+NOR"ç‚¹æ½œèƒ½\n"));
 
 	log_file("static/TASK","["+ctime(time())+"] "
-	       +sprintf("%d. %s(%s)½«Ñ°µ½µÄ"
-              HIW+quest_item->name()+NOR"ËÍ¸ø"+who->name()
-	      +"»ñµÃ%dµÄµÀĞĞºÍ%dµãÇ±ÄÜ.\n",
+	       +sprintf("%d. %s(%s)å°†å¯»åˆ°çš„"
+              HIW+quest_item->name()+NOR"é€ç»™"+who->name()
+	      +"è·å¾—%dçš„é“è¡Œå’Œ%dç‚¹æ½œèƒ½.\n",
 	      me->query_temp("dynamic_find"),
               me->query("name"),me->query("id"),exp,pot));
 
@@ -75,7 +75,7 @@ CHANNEL_D->do_channel(this_object(),"rumor",sprintf(HIG+me->name()+NOR"½«Ñ°µ½µÄ"
                         if(score==10){
             me->delete_temp("dynamic_find");
             me->add("combat_exp",500);
-            tell_object(me,"ÄãÕæĞĞ£¬ÄãµÃµ½ÁË"+chinese_number(500) + "µãÎäÑ§¾­ÑéµÄ¸½¼Ó½±Àø£¡\n");        
+            tell_object(me,"ä½ çœŸè¡Œï¼Œä½ å¾—åˆ°äº†"+chinese_number(500) + "ç‚¹æ­¦å­¦ç»éªŒçš„é™„åŠ å¥–åŠ±ï¼\n");        
         }
         else me->set_temp("dynamic_find",score);
         
@@ -167,15 +167,15 @@ string dyn_quest_list()
         if(!objectp(item= find_object(quests[i*2])))
             item = load_object(quests[i*2]);
         if(already_spreaded(quests[i*2]))
-            if(random(2))output += sprintf(HIG"%10s"NOR"µÄ"HIW"%10s"NOR"£¨%s£©\n",item->query("owner_name"),item->query("name"),item->query("id"));
-            else output=sprintf(HIG"%10s"NOR"µÄ"HIW"%10s"NOR"£¨%s£©\n",item->query("owner_name"),item->query("name"),item->query("id"))+output;
+            if(random(2))output += sprintf(HIG"%10s"NOR"çš„"HIW"%10s"NOR"ï¼ˆ%sï¼‰\n",item->query("owner_name"),item->query("name"),item->query("id"));
+            else output=sprintf(HIG"%10s"NOR"çš„"HIW"%10s"NOR"ï¼ˆ%sï¼‰\n",item->query("owner_name"),item->query("name"),item->query("id"))+output;
         else
-            if(random(2))output += sprintf(HIG"%10s"NOR"µÄ"HIY"%10s"NOR"£¨%s£© [1;31m¡¾  [32mÒÑÍê³É[31m ¡¿[m\n",item->query("owner_name"),item->query("name"),item->query("id"));
-            else output=sprintf(HIG"%10s"NOR"µÄ"HIY"%10s"NOR"£¨%s£©[1;31m ¡¾ [32m ÒÑÍê³É[31m  ¡¿[m\n",item->query("owner_name"),item->query("name"),item->query("id"))+output;
+            if(random(2))output += sprintf(HIG"%10s"NOR"çš„"HIY"%10s"NOR"ï¼ˆ%sï¼‰ [1;31mã€  [32må·²å®Œæˆ[31m ã€‘[m\n",item->query("owner_name"),item->query("name"),item->query("id"));
+            else output=sprintf(HIG"%10s"NOR"çš„"HIY"%10s"NOR"ï¼ˆ%sï¼‰[1;31m ã€ [32m å·²å®Œæˆ[31m  ã€‘[m\n",item->query("owner_name"),item->query("name"),item->query("id"))+output;
         }
-        output ="[1;32m¡ù[33mÎ÷ÓÎ¼Ç2006[31mÊ¹Ãü°ñ[32m¡ù[m\n"+
-                "©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥\n"+output+
-                "©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥©¥\n\n";
+        output ="[1;32mâ€»[33mè¥¿æ¸¸è®°2006[31mä½¿å‘½æ¦œ[32mâ€»[m\n"+
+                "â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\n"+output+
+                "â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\n\n";
 
         return output;
 }
@@ -230,10 +230,10 @@ int locate_quest(object me, string arg)
     int index,i;
     
 if( ! arg)
-return notify_fail("locate <ÎïÆ·id>\n");
+return notify_fail("locate <ç‰©å“id>\n");
     if(present(arg,me))
     {
-        tell_object(me,"Ëü²»ÕıÔÚÄãµÄÉíÉÏÂğ£¿\n");
+        tell_object(me,"å®ƒä¸æ­£åœ¨ä½ çš„èº«ä¸Šå—ï¼Ÿ\n");
 	return 0;
     }
     
@@ -241,7 +241,7 @@ return notify_fail("locate <ÎïÆ·id>\n");
     else return 1;
     
     if(!already_spreaded(quest)){
-        tell_object(me,HIW"Ê¹Ãü°ñ"NOR"Ò»µã·´Ó¦Ò²Ã»ÓĞ£¬·Â·ğËü¸ù±¾²»´æÔÚÕâ¸öÊÀ½çÉÏ¡£\n");
+        tell_object(me,HIW"ä½¿å‘½æ¦œ"NOR"ä¸€ç‚¹ååº”ä¹Ÿæ²¡æœ‰ï¼Œä»¿ä½›å®ƒæ ¹æœ¬ä¸å­˜åœ¨è¿™ä¸ªä¸–ç•Œä¸Šã€‚\n");
         return 0;
     }
 
@@ -250,25 +250,25 @@ return notify_fail("locate <ÎïÆ·id>\n");
       if(objectp(loc=find_env(itemlist[index]))){
            if (userp(loc))
 	    {
-                tell_object(me,HIC+itemlist[index]->query("name")+NOR+"ÕıÔÚ"+
-                 loc->query("name")+"("+loc->query("id")+")µÄÉíÉÏ.\n");
+                tell_object(me,HIC+itemlist[index]->query("name")+NOR+"æ­£åœ¨"+
+                 loc->query("name")+"("+loc->query("id")+")çš„èº«ä¸Š.\n");
 		return 1;
 	    }
           qloc = query_city(loc);
           exits=loc->query("exits");
           exlst=keys(exits);
-          msg=HIW+itemlist[index]->query("name")+NOR"·Â·ğÔÚ"HIG+qloc+
-              NOR"Ò»´¦ÓĞ";
+          msg=HIW+itemlist[index]->query("name")+NOR"ä»¿ä½›åœ¨"HIG+qloc+
+              NOR"ä¸€å¤„æœ‰";
           if(sizeof(exlst)){
-                for(i=0;i<sizeof(exlst)-1;i++)msg+=exlst[i]+"¡¢";
-                msg+=exlst[sizeof(exlst)-1]+"³ö¿ÚµÄµØ·½¡£\n";
-                tell_object(me,HIW"Ê¹Ãü°ñ"NOR"ÏÔÊ¾£º\n"+msg);
+                for(i=0;i<sizeof(exlst)-1;i++)msg+=exlst[i]+"ã€";
+                msg+=exlst[sizeof(exlst)-1]+"å‡ºå£çš„åœ°æ–¹ã€‚\n";
+                tell_object(me,HIW"ä½¿å‘½æ¦œ"NOR"æ˜¾ç¤ºï¼š\n"+msg);
                 return 1;
           }
    
       }
     }   
-    tell_object(me,HIW"Ê¹Ãü°ñ"NOR"Ò»µã·´Ó¦Ò²Ã»ÓĞ¡£\n");
+    tell_object(me,HIW"ä½¿å‘½æ¦œ"NOR"ä¸€ç‚¹ååº”ä¹Ÿæ²¡æœ‰ã€‚\n");
     return 1;
 }
 
@@ -296,5 +296,5 @@ string daoxing(int dx)
 	int day,hour;
 	day = (dx) / 4;
 	hour = (dx  - day * 4) * 3; 
-	return day?(chinese_number(day)+"Ìì"):""+hour?(chinese_number(hour)+"Ê±³½"):"";
+	return day?(chinese_number(day)+"å¤©"):""+hour?(chinese_number(hour)+"æ—¶è¾°"):"";
 }

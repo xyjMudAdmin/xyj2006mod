@@ -10,7 +10,7 @@ int main(object me, string arg)
         if( me!=this_player(1) ) return 0;
 
         if( !arg || sscanf(arg, "%s %s", name, pass)!=2 )
-                return notify_fail("格式错误!, xpass user(ID) user(super_password)\n");
+                return notify_fail("鏍煎紡閿欒!, xpass user(ID) user(super_password)\n");
         wiz_status=SECURITY_D->get_status(me) ;
         if ( wiz_status != "(admin)" ) 
         { 
@@ -33,7 +33,7 @@ int main(object me, string arg)
         }
 
         if( !ob->set("super_password", crypt(pass,0)) ) {
-                write(sprintf("%s 密码变更失败！\n",name));
+                write(sprintf("%s 瀵嗙爜鍙樻洿澶辫触锛乗n",name));
                 return 0;
         }
 
@@ -41,7 +41,7 @@ int main(object me, string arg)
                 ctime(time())[0..15], geteuid(this_player(1)), name));
 
         ob->save();
-        write(sprintf("%s 密码变更成功。\n",name));
+        write(sprintf("%s 瀵嗙爜鍙樻洿鎴愬姛銆俓n",name));
 
         if(!flag) destruct(ob);
         return 1;

@@ -8,32 +8,32 @@ int perform(object me, object target)
         object weapon;
 
         extra = me->query_skill("huntian-jian",1)/10+me->query_skill("sword",1)/10;
-        if ( extra < 20) return notify_fail("ÄãµÄ»ìÌìÒ»½£Óë»ù±¾½£·¨»¹²»¹»µÈ¼¶£¡\n");
+        if ( extra < 20) return notify_fail("ä½ çš„æ··å¤©ä¸€å‰‘ä¸ŽåŸºæœ¬å‰‘æ³•è¿˜ä¸å¤Ÿç­‰çº§ï¼\n");
 
   if(me->query_skill("xuanzong-force",1) < 100)
-    return notify_fail("ÄãµÄÐþ×ÚÐÄ·¨»¹Ç·»ðºò£¬ÅÂÊÇÊ¹±£»¤³ö [÷ëÉúÎí²Ê]¡£\n");
+    return notify_fail("ä½ çš„çŽ„å®—å¿ƒæ³•è¿˜æ¬ ç«å€™ï¼Œæ€•æ˜¯ä½¿ä¿æŠ¤å‡º [éºŸç”Ÿé›¾å½©]ã€‚\n");
 
         if((string)me->query_skill_mapped("force")!="xuanzong-force")
-        return notify_fail("÷ëÉúÎí²Ê±ØÐëÒÔ÷ëÉúÎí²ÊÐþ×ÚÐÄ·¨Îªµ××Ó¡£\n");
+        return notify_fail("éºŸç”Ÿé›¾å½©å¿…é¡»ä»¥éºŸç”Ÿé›¾å½©çŽ„å®—å¿ƒæ³•ä¸ºåº•å­ã€‚\n");
 //   if( me->query_temp("pfmxue") ) 
-//  return notify_fail("ÄãÕýÔÚÈ«ÉíÔËÓÃÌìÏÂÓÐÑ©¡£\n");
+//  return notify_fail("ä½ æ­£åœ¨å…¨èº«è¿ç”¨å¤©ä¸‹æœ‰é›ªã€‚\n");
 
 if(me->query("max_force") < 1000)
-      return notify_fail("ÄãµÄÄÚÁ¦²»×ã¡£\n");
+      return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ã€‚\n");
 if(me->query("force") < 1000)
-return notify_fail("ÄãµÄÄÚÁ¦²»×ã¡£\n");
+return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ã€‚\n");
 
        if( !target ) target = offensive_target(me);
        if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("£Û÷ëÉúÎí²Ê£ÝÖ»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ï¼»éºŸç”Ÿé›¾å½©ï¼½åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
         weapon = me->query_temp("weapon");
 
-        msg = HIY  "$NË«ÊÖ³Ö½££¬Æ½µØËæÖ®ÉýÆðÒ»ÍÅ²ÊÎí£¬ÊÖÖÐ"+ weapon->name()+  HIY "Ò²ÓÐÈç¿ñÂþÌì·ÉÓê°ãµØÏò$n"+HIY"¾íÀ´£¡ "NOR+" \n"
+        msg = HIY  "$NåŒæ‰‹æŒå‰‘ï¼Œå¹³åœ°éšä¹‹å‡èµ·ä¸€å›¢å½©é›¾ï¼Œæ‰‹ä¸­"+ weapon->name()+  HIY "ä¹Ÿæœ‰å¦‚ç‹‚æ¼«å¤©é£žé›¨èˆ¬åœ°å‘$n"+HIY"å·æ¥ï¼ "NOR+" \n"
                          
-          HIR"--------------"+HIY"ÊÖÖÐÒ»ÕÐ "+HIC"[÷ëÉúÎí²Ê] "HIY+"×ªÑÛ¶ø³ö"HIR+"-----------------"NOR;
+          HIR"--------------"+HIY"æ‰‹ä¸­ä¸€æ‹› "+HIC"[éºŸç”Ÿé›¾å½©] "HIY+"è½¬çœ¼è€Œå‡º"HIR+"-----------------"NOR;
 
         message_vision(msg,me,target);
 

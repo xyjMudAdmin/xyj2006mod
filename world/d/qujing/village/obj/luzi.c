@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.7
 //  /d/qujing/village/obj/luzi.c
 
@@ -10,7 +10,7 @@ inherit HAMMER;
 
 void create()
 {
-  set_name(YEL"¹ÅÍ­ÊŞÂ¯"NOR, ({ "shou lu","luzi"}) );
+  set_name(YEL"å¤é“œå…½ç‚‰"NOR, ({ "shou lu","luzi"}) );
   set_weight(500);
   set_max_encumbrance(20000);
   set_max_items(20);
@@ -21,8 +21,8 @@ void create()
       ash->move(this_object());
     set_default_object(__FILE__);
   } else {
-    set("unit", "Ö»");
-    set("long", "ÕâÊÇ¸öºÜ±ğÖÂµÄÂ¯×Ó¡£\n");
+    set("unit", "åª");
+    set("long", "è¿™æ˜¯ä¸ªå¾ˆåˆ«è‡´çš„ç‚‰å­ã€‚\n");
     set("value", 2000);
     set("no_get",1);
   }

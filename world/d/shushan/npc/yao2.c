@@ -1,23 +1,23 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit NPC;
 
 string *names = ({
-  "³¤ÉàÑı",
-  "ÈıÍÈÑı",
-  "É¨°ÑÑı",
-  "¶ÏÍ·Ñı",
+  "é•¿èˆŒå¦–",
+  "ä¸‰è…¿å¦–",
+  "æ‰«æŠŠå¦–",
+  "æ–­å¤´å¦–",
 });
 
 void create()
 {
   string str;
   set_name(names[random(sizeof(names))], ({"yao guai", "yao", "guai"}));
-  set("race", "Ò°ÊŞ");
+  set("race", "é‡å…½");
   set("age", 100+random(201));
   set("combat_exp", 500000+random(500001));
   set("daoxing", 500000+random(500001));
-  set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°×¦", "Î²°Í", "¶ÇÆ¤", "ºó×¦"}) );
+  set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰çˆª", "å°¾å·´", "è‚šçš®", "åçˆª"}) );
   set("verbs", ({ "bite", "claw"}) );
   set("attitude", "aggressive");
   set("per", 10);

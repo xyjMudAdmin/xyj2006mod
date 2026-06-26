@@ -1,4 +1,4 @@
-// bingpo-hand.c ±ùÆÇµ¶
+// bingpo-hand.c å†°é­„åˆ€
 // /daemon/skill/bingpo-hand.c
 // writted by mind 2001/2
 
@@ -6,32 +6,32 @@
 inherit SKILL;
 #include <ansi.h>
 mapping *action = ({
-([  "action": "$NË«ÕÆÒ»´í£¬Ò»ÕÐ"+HIW"¡¸Ëª»ªÂúµØ¡¹"NOR+"£¬¿ñ·ç°ãÉ¨Ïò$nµÄ$l",
+([  "action": "$NåŒæŽŒä¸€é”™ï¼Œä¸€æ‹›"+HIW"ã€ŒéœœåŽæ»¡åœ°ã€"NOR+"ï¼Œç‹‚é£Žèˆ¬æ‰«å‘$nçš„$l",
     "dodge": 30,
     "parry": -10,
     "force": 100,
-    "damage_type": "ðöÉË",
-    "weapon" : "Ë«ÕÆ",
+    "damage_type": "ç˜€ä¼¤",
+    "weapon" : "åŒæŽŒ",
 ]),
-([  "action": "$NÒ»ÕÐ"+HIW"¡¸·çÑ©ÂþÖÐÖÝ¡¹"NOR+"£¬ÉíÐÎÍ»È»Ðý×ªÆðÀ´ÆËÏò$n£¬Ë«ÕÆÅÄÏò$nµÄ$l", 
+([  "action": "$Nä¸€æ‹›"+HIW"ã€Œé£Žé›ªæ¼«ä¸­å·žã€"NOR+"ï¼Œèº«å½¢çªç„¶æ—‹è½¬èµ·æ¥æ‰‘å‘$nï¼ŒåŒæŽŒæ‹å‘$nçš„$l", 
     "dodge": 20,
     "force": 150,
     "parry": 10,
-    "damage_type": "ðöÉË",
-    "weapon" : "Ë«ÕÆ",
+    "damage_type": "ç˜€ä¼¤",
+    "weapon" : "åŒæŽŒ",
 ]),
-([  "action": "$N½«º®¶¾ÔËÖÁ×óÊÖ£¬Ò»ÕÐ"+HIW"¡¸ÍòÀï¶ìÃ«Ñ©¡¹"NOR+"£¬Ñ¸¼²ÎÞ±ÈµØ×¥Ïò$nµÄ$l",   
+([  "action": "$Nå°†å¯’æ¯’è¿è‡³å·¦æ‰‹ï¼Œä¸€æ‹›"+HIW"ã€Œä¸‡é‡Œé¹…æ¯›é›ªã€"NOR+"ï¼Œè¿…ç–¾æ— æ¯”åœ°æŠ“å‘$nçš„$l",   
     "dodge": 50,
     "force": 200,
     "parry": -40,
-    "damage_type": "×¥ÉË",
-    "weapon": "ÓÒÊÖÎåÖ¸",
+    "damage_type": "æŠ“ä¼¤",
+    "weapon": "å³æ‰‹äº”æŒ‡",
 ]),
-([  "action": "$NºóÍËÒ»²½£¬Í»È»Ò»ÕÐ"+HIW"¡¸±ù·âÇ§Àï¡¹"NOR+"£¬ÕÆÐ®Ææº®Ö®ÆøÅÄÏò$nµÄ$l",   
+([  "action": "$NåŽé€€ä¸€æ­¥ï¼Œçªç„¶ä¸€æ‹›"+HIW"ã€Œå†°å°åƒé‡Œã€"NOR+"ï¼ŒæŽŒæŒŸå¥‡å¯’ä¹‹æ°”æ‹å‘$nçš„$l",   
     "dodge": 60,
     "force": 250,
-    "damage_type": "´ÌÉË",
-    "weapon": "ÓÒÊÖÕÆ",
+    "damage_type": "åˆºä¼¤",
+    "weapon": "å³æ‰‹æŽŒ",
 ]),
 });
 
@@ -44,10 +44,10 @@ mapping query_action(object me)
    me->query("force") > 100 ) {
    me->add("force", -100);
    return ([
-   "action": "$NÄýÉñº¬Ôª£¬»ëÉíÍ¸Ã÷£¬Ò»Ê½"+HIW"¡º±ùÆÇËª»ê¡»"NOR+"£¬ÁèÀ÷ÎÞ±ÈµØ»÷Ïò$n",
+   "action": "$Nå‡ç¥žå«å…ƒï¼Œæµ‘èº«é€æ˜Žï¼Œä¸€å¼"+HIW"ã€Žå†°é­„éœœé­‚ã€"NOR+"ï¼Œå‡ŒåŽ‰æ— æ¯”åœ°å‡»å‘$n",
    "force": 400,
-   "damage_type": "×²ÉË",
-   "weapon": "È«Éí",]);
+   "damage_type": "æ’žä¼¤",
+   "weapon": "å…¨èº«",]);
     }
     return action[random(sizeof(action))];
 }
@@ -55,10 +55,10 @@ mapping query_action(object me)
 int valid_learn(object me)
 {
     if (me->query_temp("weapon") || me->query_temp("secondary_weapon"))
-   return notify_fail("Á·±ùÆÇµ¶±ØÐë¿ÕÊÖ¡£\n");
+   return notify_fail("ç»ƒå†°é­„åˆ€å¿…é¡»ç©ºæ‰‹ã€‚\n");
     
     if ((int)me->query("max_force") < 200)
-   return notify_fail("ÄãµÄÄÚÁ¦Ì«Èõ£¬ÎÞ·¨Á·±ùÆÇµ¶");
+   return notify_fail("ä½ çš„å†…åŠ›å¤ªå¼±ï¼Œæ— æ³•ç»ƒå†°é­„åˆ€");
     return 1;
 }
 
@@ -66,13 +66,13 @@ int valid_learn(object me)
 int practice_skill(object me)
 {
     if ((int)me->query("kee") < 30)
-   return notify_fail("ÄãµÄÌåÁ¦Ì«µÍÁË£¬ÏÈÐÝÏ¢Ò»ÏÂ°É¡£\n");
+   return notify_fail("ä½ çš„ä½“åŠ›å¤ªä½Žäº†ï¼Œå…ˆä¼‘æ¯ä¸€ä¸‹å§ã€‚\n");
     if ((int)me->query("force") < 30)
-   return notify_fail("ÄãµÄÄÚÁ¦²»¹»Á·±ùÆÇµ¶¡£\n");
+   return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿç»ƒå†°é­„åˆ€ã€‚\n");
     
    me->receive_damage("kee", 30);
     me->add("force", -20);
-    write(HIC"Ë«ÕÆ·¢³ö±ùÁè°ãµÄº®¹â¡£\n"NOR);
+    write(HIC"åŒæŽŒå‘å‡ºå†°å‡Œèˆ¬çš„å¯’å…‰ã€‚\n"NOR);
     return 1;
 }
 
@@ -80,16 +80,16 @@ void skill_improved(object me)
 {
         if( (int)me->query_skill("bingpo-hand", 1)  % 10 == 0 ) {
                 tell_object(me,
-                        HIC "\nÄãÍ»È»¾õµÃÐÄ¾³³ÎÇå£¬É±ÆøÄÚÁ²....\n\n" NOR);
+                        HIC "\nä½ çªç„¶è§‰å¾—å¿ƒå¢ƒæ¾„æ¸…ï¼Œæ€æ°”å†…æ•›....\n\n" NOR);
                 me->add("bellicosity", -random( (int)me->query_kar() * 10));
                 if ((int)me->query("bellicosity") < 0 ) me->set("bellicosity", 0);
         }
-        if( !me->query("m_success/Ðþ±ùÁÒÑæ") && (int)me->query_skill("bingpo-hand", 1)>80 && (int)me->query_skill("huoyan-hand", 1)>80){
+        if( !me->query("m_success/çŽ„å†°çƒˆç„°") && (int)me->query_skill("bingpo-hand", 1)>80 && (int)me->query_skill("huoyan-hand", 1)>80){
         me->set_skill("ice_fire_zhang",40);
         me->delete_skill("bingpo-hand");
         me->delete_skill("huoyan-hand");        
-                tell_object(me,"ÄãÈÚ»áÁË±ùÆÇµ¶ºÍ»ðÑæµ¶µÄ¾«Òâ£¬ÒõÑô¹áÔ²£¬Áú»¢½»¼Ã£¬¶ÙÎò³ö"+chinese_number(40)+"¶ÎÐþ±ùÁÒÑæÕÆ¡£\n");
-                me->set("m_success/Ðþ±ùÁÒÑæ",1);
+                tell_object(me,"ä½ èžä¼šäº†å†°é­„åˆ€å’Œç«ç„°åˆ€çš„ç²¾æ„ï¼Œé˜´é˜³è´¯åœ†ï¼Œé¾™è™Žäº¤æµŽï¼Œé¡¿æ‚Ÿå‡º"+chinese_number(40)+"æ®µçŽ„å†°çƒˆç„°æŽŒã€‚\n");
+                me->set("m_success/çŽ„å†°çƒˆç„°",1);
                 
                 }
 }

@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 
@@ -7,13 +7,13 @@ inherit ITEM;
 
 void create()
 {
-        set_name("Ò»¶ÑÔÓ²İ", ({ "zai cao","weed" }) );
+        set_name("ä¸€å †æ‚è‰", ({ "zai cao","weed" }) );
         set_weight(1000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¶Ñ");
-                set("long", "Ò»´ó¶ÑÔÓ²İ¡£\n");
+                set("unit", "å †");
+                set("long", "ä¸€å¤§å †æ‚è‰ã€‚\n");
         }
 }
 

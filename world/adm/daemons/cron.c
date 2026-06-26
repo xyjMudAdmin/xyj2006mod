@@ -51,7 +51,7 @@ void autosave()
  object *user ;
  int i;
         user = users();
- message("channel:chat",HIR"¡¾Ì«Æ½Ê¢ÊÀ¡¿£º"HIY"×Ô¶¯¸üĞÂÎ÷ÓÎ¼Ç2006ÈÎÎñ°ñ¡£\n"NOR,users());
+ message("channel:chat",HIR"ã€å¤ªå¹³ç››ä¸–ã€‘ï¼š"HIY"è‡ªåŠ¨æ›´æ–°è¥¿æ¸¸è®°2006ä»»åŠ¡æ¦œã€‚\n"NOR,users());
         for(i=0; i<sizeof(user); i++) 
         user[i]->save();
 }
@@ -65,7 +65,7 @@ void dianmao()
  user = users();
  if ( member_array(DEBUG,SECURITY_D->query_wizlist()) == -1 && ( sizeof(user) > random(60) + 10 ) )
 	shutdown(0);
- message("channel:chat",HIY+"¡¾´óÌÆÊ¢ÊÀ¡¿ĞìÃ¯¹¦(Xu maogong)£ºÊ±³½ÒÑµ½£¬¸÷Î»Í¬ÈÊËÙµ½´óµîµãÃ®¡£\n"+NOR,users());
+ message("channel:chat",HIY+"ã€å¤§å”ç››ä¸–ã€‘å¾èŒ‚åŠŸ(Xu maogong)ï¼šæ—¶è¾°å·²åˆ°ï¼Œå„ä½åŒä»é€Ÿåˆ°å¤§æ®¿ç‚¹å¯ã€‚\n"+NOR,users());
      iMax = sizeof(user) ;
           for(i=0; i < iMax ; i++)
         {

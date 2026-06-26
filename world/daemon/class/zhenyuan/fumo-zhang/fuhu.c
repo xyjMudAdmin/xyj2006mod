@@ -10,28 +10,28 @@ int perform(object me, object target)
         object weapon;
 
         extra = me->query_skill("fumo-zhang",1)/10+me->query_skill("staff",1)/10;
-        if ( extra < 20) return notify_fail("ÄãµÄ·üÄ§ÕÈ·¨Óë»ù±¾ÕÈ·¨»¹²»¹»´¿Êì£¬ÅÂÊÇÎŞ·¨ÔËÓÃ£¡\n");
-  if(me->query("family/family_name") != "Îå×¯¹Û")
-                return notify_fail("[½µÁú·ü»¢]ÊÇÎå×¯¹Û²»´«Ö®ÃÜ£¡\n");
+        if ( extra < 20) return notify_fail("ä½ çš„ä¼é­”æ–æ³•ä¸åŸºæœ¬æ–æ³•è¿˜ä¸å¤Ÿçº¯ç†Ÿï¼Œæ€•æ˜¯æ— æ³•è¿ç”¨ï¼\n");
+  if(me->query("family/family_name") != "äº”åº„è§‚")
+                return notify_fail("[é™é¾™ä¼è™]æ˜¯äº”åº„è§‚ä¸ä¼ ä¹‹å¯†ï¼\n");
 
   if(me->query_skill("zhenyuan-force",1) < 100)
-    return notify_fail("ÄãµÄÄÚ¹¦µ××Ó²»×ã£¬ÎŞ·¨ÔËÕÈÈç·ç£¬Ê©Õ¹²»³ö½µÁú·ü»¢¡£\n");
+    return notify_fail("ä½ çš„å†…åŠŸåº•å­ä¸è¶³ï¼Œæ— æ³•è¿æ–å¦‚é£ï¼Œæ–½å±•ä¸å‡ºé™é¾™ä¼è™ã€‚\n");
 
         if((string)me->query_skill_mapped("force")!="zhenyuan-force")
-        return notify_fail("½µÁú·ü»¢±ØĞëÒÔÕòÔªÉñ¹¦Îªµ××Ó¡£\n");
+        return notify_fail("é™é¾™ä¼è™å¿…é¡»ä»¥é•‡å…ƒç¥åŠŸä¸ºåº•å­ã€‚\n");
 
   if(me->query("max_force") < 500|| me->query("force")< extra*5)
-      return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¬ÄÑÒÔËæÒâ»Ó¶¯Ò»°ÑìøÕÈ¡£\n");
+      return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼Œéš¾ä»¥éšæ„æŒ¥åŠ¨ä¸€æŠŠç¦…æ–ã€‚\n");
 
        if( !target ) target = offensive_target(me);
        if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("£Û½µÁú·ü»¢£İÖ»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ï¼»é™é¾™ä¼è™ï¼½åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
         weapon = me->query_temp("weapon");
 
-        msg = HIY  "$NÉíĞÍÉÁ¶¯£¬µØÃæËæÖ®Æğ·üÒ»½µ¿ñ·ç£¬ÊÖÖĞ"+ weapon->name()+  "Ò²ÓĞÈç¿ñ·ç±©Óê°ãµØÏò$n¾íÀ´£¡" NOR;
+        msg = HIY  "$Nèº«å‹é—ªåŠ¨ï¼Œåœ°é¢éšä¹‹èµ·ä¼ä¸€é™ç‹‚é£ï¼Œæ‰‹ä¸­"+ weapon->name()+  "ä¹Ÿæœ‰å¦‚ç‹‚é£æš´é›¨èˆ¬åœ°å‘$nå·æ¥ï¼" NOR;
 
         message_vision(msg,me,target);
 

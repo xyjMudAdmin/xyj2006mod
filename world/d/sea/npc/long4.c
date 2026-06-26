@@ -9,11 +9,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("°ÔÏÂ",({"ba xia","ba","xia","long","baxia","dragon"}));
-  set("long","ÁúÉú¾Å×Ó²»³ÉÁú£¬¸÷ÓÐËùºÃ£ºÆÑ°ÔÏÂµÚËÄ×Ó£¬Æ½ÉúºÃ¸ºÖØ¡£\n");
-  set("gender", "ÄÐÐÔ");
+  set_name("éœ¸ä¸‹",({"ba xia","ba","xia","long","baxia","dragon"}));
+  set("long","é¾™ç”Ÿä¹å­ä¸æˆé¾™ï¼Œå„æœ‰æ‰€å¥½ï¼šè’²éœ¸ä¸‹ç¬¬å››å­ï¼Œå¹³ç”Ÿå¥½è´Ÿé‡ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 34);
-  set("title", "ÁúÍõ¾Å×ÓÖ®");
+  set("title", "é¾™çŽ‹ä¹å­ä¹‹");
   set("class","dragon");
   set("attitude", "peaceful");
   set("max_kee", 1200);
@@ -55,7 +55,7 @@ void create()
   set("chat_msg_combat", ({
     (: cast_spell, "hufa" :),
     (: exert_function, "shield" :),
-    "°ÔÏÂÇóÈÄµÀ£º±ð´òÁË£¡±ð´òÁË£¡ÎÒÍ¶½µ£¡\n",
+    "éœ¸ä¸‹æ±‚é¥¶é“ï¼šåˆ«æ‰“äº†ï¼åˆ«æ‰“äº†ï¼æˆ‘æŠ•é™ï¼\n",
     (: command, "surrender" :),
 
   }) );
@@ -70,7 +70,7 @@ void create()
 int accept_fight(object me)
 {
   command("fear");
-  command("say ÎÒÉúÆ½×îÅÂ´ò¼Ü£¬"+RANK_D->query_respect(this_player())+"»¹ÊÇ·ÅÎÒÒ»Âí°É£®£®£®");
+  command("say æˆ‘ç”Ÿå¹³æœ€æ€•æ‰“æž¶ï¼Œ"+RANK_D->query_respect(this_player())+"è¿˜æ˜¯æ”¾æˆ‘ä¸€é©¬å§ï¼Žï¼Žï¼Ž");
   return 0;
 }
 
@@ -88,10 +88,10 @@ void die()
 	  who=present(whoid,environment());
      if((who->query("fangcun/panlong_longgong")=="begin")&&(who->query_temp("fangcun/panlong_longgong_longzhu")!="done")&&(environment()))
 	  {
-	       message_vision("\n\n$N¹°ÊÖµÀ£º"  + RANK_D->query_respect(who) + "Îä¹¦¸ßÇ¿£¬Õâ¿Å³ÈÁúÖé¾ÍËÍ¸øÄãÁË£®\n\n",me,who);
-           message_vision("$N¸ø$nÒ»¿Å³ÈÉ«µÄÁúÖé£®\n",me, who);
-	 	   message_vision(HIC"$Nà«à«µØÄîÁË¼¸¾äÖäÓï¡£\n"NOR,me, who);
-    	   message_vision(HIC"\nÖ»¼û$N½ÅÏÂÍ»È»Ó¿ÆðÒ»¹ÉË®²¨£¬Ë®Á÷¹ýºó£¬$NËæÖ®²»¼ûÁË£¡\n"NOR,me,who);
+	       message_vision("\n\n$Næ‹±æ‰‹é“ï¼š"  + RANK_D->query_respect(who) + "æ­¦åŠŸé«˜å¼ºï¼Œè¿™é¢—æ©™é¾™ç å°±é€ç»™ä½ äº†ï¼Ž\n\n",me,who);
+           message_vision("$Nç»™$nä¸€é¢—æ©™è‰²çš„é¾™ç ï¼Ž\n",me, who);
+	 	   message_vision(HIC"$Nå–ƒå–ƒåœ°å¿µäº†å‡ å¥å’’è¯­ã€‚\n"NOR,me, who);
+    	   message_vision(HIC"\nåªè§$Nè„šä¸‹çªç„¶æ¶Œèµ·ä¸€è‚¡æ°´æ³¢ï¼Œæ°´æµè¿‡åŽï¼Œ$Néšä¹‹ä¸è§äº†ï¼\n"NOR,me,who);
            longzhu=new("/d/sea/obj/longzhu4");
 		   longzhu->move(who);
 		   destruct(me);

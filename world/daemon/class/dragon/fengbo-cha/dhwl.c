@@ -32,25 +32,25 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸´óº£ÎÞÁ¿¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œå¤§æµ·æ— é‡ã€ï¼Ÿ\n");
 
         if(!me->is_fighting())
-               return notify_fail("¡¸´óº£ÎÞÁ¿¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+               return notify_fail("ã€Œå¤§æµ·æ— é‡ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
                 
         if( time()-(int)me->query_temp("dhwl_end") < 6 )
-                return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+                return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
         
-        if (me->query_temp("dhwl")) return notify_fail("ÄãÒÑ¾­ÔÚÐîÁ¦ÁË¡£\n");
-        if( skill < 100 )  return notify_fail("ÄãµÄÁúÉñÐÄ·¨ÐÞÎª²»¹»¡£\n");
-        if( skill_fork < 100 )  return notify_fail("ÄãµÄ»ù±¾²æ·¨Î´¹»´¿Êì¡£\n");
-        if( fengbo_skill < 160 )  return notify_fail("ÄãµÄ·ç²¨Ê®¶þ²æÎ´¹»´¿Êì¡£\n");
+        if (me->query_temp("dhwl")) return notify_fail("ä½ å·²ç»åœ¨è“„åŠ›äº†ã€‚\n");
+        if( skill < 100 )  return notify_fail("ä½ çš„é¾™ç¥žå¿ƒæ³•ä¿®ä¸ºä¸å¤Ÿã€‚\n");
+        if( skill_fork < 100 )  return notify_fail("ä½ çš„åŸºæœ¬å‰æ³•æœªå¤Ÿçº¯ç†Ÿã€‚\n");
+        if( fengbo_skill < 160 )  return notify_fail("ä½ çš„é£Žæ³¢åäºŒå‰æœªå¤Ÿçº¯ç†Ÿã€‚\n");
                
         if( (int)me->query("force") < skill )     
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
  
         me->add("force", -skill);
         me->set_temp("dhwl_target",target);
-        tell_object(me, MAG"Äã²»¶¯ÉùÉ«½«ÁúÉñÐÄ·¨ÔÚÌåÄÚÒ»×ª£¬¾õµÃÒ»¹ÉÕæÆø´Ó½ÅÏÂÓ¿ÈªÑ¨»º»ºÉýÆð¡£\n"NOR);
+        tell_object(me, MAG"ä½ ä¸åŠ¨å£°è‰²å°†é¾™ç¥žå¿ƒæ³•åœ¨ä½“å†…ä¸€è½¬ï¼Œè§‰å¾—ä¸€è‚¡çœŸæ°”ä»Žè„šä¸‹æ¶Œæ³‰ç©´ç¼“ç¼“å‡èµ·ã€‚\n"NOR);
         me->set_temp("no_move",1);  
         me->set_temp("dhwl", 1);
         me->set_temp("before_dhwl_dodge",ini_dodge_apply);
@@ -81,23 +81,23 @@ void check(object me, object target, int dodge_amount)
 	           
 	else {me->add_temp("dhwl",1);
 	      if (me->query_temp("dhwl")==10)
-	            tell_object(me, MAG"ÄãÔËÆøÒ»ÖÜÌì£¬»ëÉí³äÂúÇ¿°ÔµÄÁ¦µÀ¡£Í»È»¼äÄÔ¼ÊÁé¹âÒ»ÉÁ£¬Æø»¯ÎªÉñ£¬Éñ»¯ÎªÐéÖ»³åÍ·¶¥¡£\n\n"NOR);     
+	            tell_object(me, MAG"ä½ è¿æ°”ä¸€å‘¨å¤©ï¼Œæµ‘èº«å……æ»¡å¼ºéœ¸çš„åŠ›é“ã€‚çªç„¶é—´è„‘é™…çµå…‰ä¸€é—ªï¼Œæ°”åŒ–ä¸ºç¥žï¼Œç¥žåŒ–ä¸ºè™šåªå†²å¤´é¡¶ã€‚\n\n"NOR);     
 	      else if (me->query_temp("dhwl")==9)
-	            tell_object(me, MAG"ÄãÍ»¾õÄÚÁ¦ÔË×ªÖÜÉíÎÞ·¨Í»ÆÆ£¬²»½û±ÕÄ¿³ÁË¼£¬È»¶ø¾ÍÔÚ±ÕÉÏË«Ä¿µÄÒ»Ë²¼äÒâÊ¶µ½ÑÛ²»ÊÓ¶ø»êÔÚ¸ÎµÄµÀÀí¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ çªè§‰å†…åŠ›è¿è½¬å‘¨èº«æ— æ³•çªç ´ï¼Œä¸ç¦é—­ç›®æ²‰æ€ï¼Œç„¶è€Œå°±åœ¨é—­ä¸ŠåŒç›®çš„ä¸€çž¬é—´æ„è¯†åˆ°çœ¼ä¸è§†è€Œé­‚åœ¨è‚çš„é“ç†ã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==8)
-	            tell_object(me, MAG"ÄãÐÄÆ½Æø¾²£¬¶ÔÍâ½çµÄàÐÔÓÒà²»Ìý²»Ïë£»¶ú²»ÎÅ¶ø¾«ÔÚÉö£¬³ÁÉíÔËÆø£¬ÄÚÁ¦¸ü¸ßÁËÒ»²ã¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ å¿ƒå¹³æ°”é™ï¼Œå¯¹å¤–ç•Œçš„å˜ˆæ‚äº¦ä¸å¬ä¸æƒ³ï¼›è€³ä¸é—»è€Œç²¾åœ¨è‚¾ï¼Œæ²‰èº«è¿æ°”ï¼Œå†…åŠ›æ›´é«˜äº†ä¸€å±‚ã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==7)
-	            tell_object(me, MAG"ÄãÆÁ×¡ÆøÏ¢£¬ÔË×ªÄÚÁ¦ÓÚ·Î¼ä¡£ºôÎü¾ùÔÈÓÆ³¤£¬ÒÔÈ»´ïµ½ÁË±Ç²»Ïã¶øÆÇÔÚ·ÎµÄ¾³½ç¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ å±ä½æ°”æ¯ï¼Œè¿è½¬å†…åŠ›äºŽè‚ºé—´ã€‚å‘¼å¸å‡åŒ€æ‚ é•¿ï¼Œä»¥ç„¶è¾¾åˆ°äº†é¼»ä¸é¦™è€Œé­„åœ¨è‚ºçš„å¢ƒç•Œã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==6)
-	            tell_object(me, MAG"ÄãÏëÆðÁúÉñÐÄ·¨ËùÑÔ£ºÉà²»Ò÷¶øÉñÔÚÐÄ¡£Á¬Ã¦ÊÕÉùÔËÆø£¬µ«¾õµÃÐÄÁéÖÐÒ»Æ¬¿ÕÁé¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ æƒ³èµ·é¾™ç¥žå¿ƒæ³•æ‰€è¨€ï¼šèˆŒä¸åŸè€Œç¥žåœ¨å¿ƒã€‚è¿žå¿™æ”¶å£°è¿æ°”ï¼Œä½†è§‰å¾—å¿ƒçµä¸­ä¸€ç‰‡ç©ºçµã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==5)
-	            tell_object(me, MAG"Äã½«³ÁÓëµ¤ÌïÖ®Á¦´øÐÐÈ«Éí£¬ÉíÉÏÅ¾Å¾Á¬Ïì£¬ÔË×ª×ÔÈçÖ±³åÈÎ¶½£¬ÈÌ²»×¡×ÝÉù³¤Ð¥¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ å°†æ²‰ä¸Žä¸¹ç”°ä¹‹åŠ›å¸¦è¡Œå…¨èº«ï¼Œèº«ä¸Šå•ªå•ªè¿žå“ï¼Œè¿è½¬è‡ªå¦‚ç›´å†²ä»»ç£ï¼Œå¿ä¸ä½çºµå£°é•¿å•¸ã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==4)
-	            tell_object(me, MAG"ÄãÄ¬ÄîÁúÉñÐÄ·¨£¬ËÄÖ«²»¶¯¶øÒâÔÚÆ¢£¬ÈËËäÎ´¶¯£¬È´Ö»¾õÄÚÁ¦³ÁÓÚµ¤Ìï£¬Á¦Á¿±¶Ôö¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ é»˜å¿µé¾™ç¥žå¿ƒæ³•ï¼Œå››è‚¢ä¸åŠ¨è€Œæ„åœ¨è„¾ï¼Œäººè™½æœªåŠ¨ï¼Œå´åªè§‰å†…åŠ›æ²‰äºŽä¸¹ç”°ï¼ŒåŠ›é‡å€å¢žã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==3)
-	            tell_object(me, MAG"ÄãÊÕÁ²ÐÄÉñ£¬°Ñ½Åµ×ÈÈÆøÔËÖÁÏ¥¼äÌø»·£¬µ«¾õÄÚÁ¦ÔË×ª¼äÉíÇáÎÞ±È¡£\n\n"NOR);
+	            tell_object(me, MAG"ä½ æ”¶æ•›å¿ƒç¥žï¼ŒæŠŠè„šåº•çƒ­æ°”è¿è‡³è†é—´è·³çŽ¯ï¼Œä½†è§‰å†…åŠ›è¿è½¬é—´èº«è½»æ— æ¯”ã€‚\n\n"NOR);
 	      else if (me->query_temp("dhwl")==2)
-	            tell_object(me, MAG"\nÄãÔËÆðÁúÉñÐÄ·¨£¬×ªË²¼äÍ»È»ÖÜÉí¹Ç÷À¸ñ¸ñ×öÏì£¬ÃæÉÏ¸¡ÏÖ³öÕóÕóÇàÆø¡£\n\n"NOR);
+	            tell_object(me, MAG"\nä½ è¿èµ·é¾™ç¥žå¿ƒæ³•ï¼Œè½¬çž¬é—´çªç„¶å‘¨èº«éª¨éª¼æ ¼æ ¼åšå“ï¼Œé¢ä¸Šæµ®çŽ°å‡ºé˜µé˜µé’æ°”ã€‚\n\n"NOR);
 	      	                                          
 	     // me->add_temp("apply/dodge",random(dodge_amount));
 	      
@@ -118,7 +118,7 @@ void remove_effect(object me)
         if (!me->query_temp("dhwl_match_force"))
                me->delete_temp("no_move");
         if (me->query_temp("dhwl"))
-             tell_object(me, GRN"ÄãÖ»¾õÕæÆøÒ»ËÉ£¬Ìá²»Æð¾¢ÁË¡£\n"NOR);
+             tell_object(me, GRN"ä½ åªè§‰çœŸæ°”ä¸€æ¾ï¼Œæä¸èµ·åŠ²äº†ã€‚\n"NOR);
         me->delete_temp("dhwl");
 }
 

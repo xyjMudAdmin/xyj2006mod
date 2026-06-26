@@ -25,8 +25,8 @@ void set_skills(int max_value, int level)
 	map_skill("dodge", "yanxing-steps");
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));
-	create_family("½«¾ü¸®",2 , "µÜ×Ó");
-	set("title",RED"³¬¼¶ÎŞµĞÈı°å¸«"NOR);
+	create_family("å°†å†›åºœ",2 , "å¼Ÿå­");
+	set("title",RED"è¶…çº§æ— æ•Œä¸‰æ¿æ–§"NOR);
         set("chat_chance_combat", 90);
         set("chat_msg_combat", ({
         (: perform_action,"axe", "sanban" :),

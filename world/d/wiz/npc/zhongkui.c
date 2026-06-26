@@ -4,74 +4,74 @@ inherit NPC;
 string replace_long(string long);
 void random_place(object who,object seal);
 mapping *wheres=({
-      (["chinese":                "¼ÀÈü¹ú",
+      (["chinese":                "ç¥­èµ›å›½",
        "weizhi" :              "/d/qujing/jisaiguo",]), 
- (["chinese":                "³¤°²³ÇÍâ",
+ (["chinese":                "é•¿å®‰åŸŽå¤–",
         "weizhi" :              "/d/changan",]), 
-  (["chinese":                "³¤°²³Ç¶«",
+  (["chinese":                "é•¿å®‰åŸŽä¸œ",
        "weizhi" :              "/d/eastway",]), 
-  (["chinese":                "¸ßÀÏ×¯",
+  (["chinese":                "é«˜è€åº„",
        "weizhi" :              "/d/gao",]), 
-  (["chinese":                "¿ª·â³Ç",
+  (["chinese":                "å¼€å°åŸŽ",
        "weizhi" :              "/d/kaifeng",]), 
-  (["chinese":                "·½´çÉ½",
+  (["chinese":                "æ–¹å¯¸å±±",
        "weizhi" :              "/d/lingtai",]), 
-  (["chinese":                "ÔÂ¹¬",
+  (["chinese":                "æœˆå®«",
        "weizhi" :              "/d/moon",]), 
-  (["chinese":                "ÆÕÍÓÉ½",
+  (["chinese":                "æ™®é™€å±±",
        "weizhi" :              "/d/nanhai",]), 
-  (["chinese":                "Áú¹¬",
+  (["chinese":                "é¾™å®«",
        "weizhi" :              "/d/sea",]), 
-  (["chinese":                "³¤°²³ÇÎ÷",
+  (["chinese":                "é•¿å®‰åŸŽè¥¿",
        "weizhi" :              "/d/westway",]), 
-  (["chinese":                "Îå×¯¹Û",
+  (["chinese":                "äº”åº„è§‚",
        "weizhi" :              "/d/qujing/wuzhuang",]), 
-  (["chinese":                "ºìÂ¥Ò»ÃÎ",
+  (["chinese":                "çº¢æ¥¼ä¸€æ¢¦",
        "weizhi" :              "/d/ourhome/honglou",]), 
-  (["chinese":                "µØ¸®",
+  (["chinese":                "åœ°åºœ",
        "weizhi" :              "/d/death",]), 
-  (["chinese":                "ÅîÀ³ÏÉµº",
+  (["chinese":                "è“¬èŽ±ä»™å²›",
        "weizhi" :              "/d/penglai",]), 
-  (["chinese":                "´óÑ©É½",
+  (["chinese":                "å¤§é›ªå±±",
        "weizhi" :              "/d/xueshan",]), 
-  (["chinese":                "±ªÍ·É½",
+  (["chinese":                "è±¹å¤´å±±",
        "weizhi" :              "/d/qujing/baotou",]), 
-      (["chinese":                "ÎÚ¼¦¹ú",
+      (["chinese":                "ä¹Œé¸¡å›½",
        "weizhi" :              "/d/qujing/wuji",]), 
-      (["chinese":                "³µ³Ù¹ú",
+      (["chinese":                "è½¦è¿Ÿå›½",
        "weizhi" :              "/d/qujing/chechi",]), 
-      (["chinese":                "±¦Ïó¹ú",
+      (["chinese":                "å®è±¡å›½",
        "weizhi" :              "/d/qujing/baoxiang",]), 
-      (["chinese":                "±ÈÇð¹ú",
+      (["chinese":                "æ¯”ä¸˜å›½",
        "weizhi" :              "/d/qujing/biqiu",]), 
-      (["chinese":                "¶«ÍÁ´óÌÆ",
+      (["chinese":                "ä¸œåœŸå¤§å”",
        "weizhi" :              "/d/city",]), 
-      (["chinese":                "·ïÏÉ¿¤",
+      (["chinese":                "å‡¤ä»™éƒ¡",
        "weizhi" :              "/d/qujing/fengxian",]), 
-      (["chinese":                "½ðÆ½¸®",
+      (["chinese":                "é‡‘å¹³åºœ",
        "weizhi" :              "/d/qujing/jinping",]), 
-      (["chinese":                "Å®¶ù¹ú",
+      (["chinese":                "å¥³å„¿å›½",
        "weizhi" :              "/d/qujing/nuerguo",]), 
-       (["chinese":                "ÇÕ·¨¹ú",
+       (["chinese":                "é’¦æ³•å›½",
        "weizhi" :              "/d/qujing/qinfa",]), 
-       (["chinese":                "ÌìóÃ¹ú",
+       (["chinese":                "å¤©ç«ºå›½",
        "weizhi" :              "/d/qujing/tianzhu",]), 
-       (["chinese":                "Óñ»ªÏØ",
+       (["chinese":                "çŽ‰åŽåŽ¿",
        "weizhi" :              "/d/qujing/yuhua",]), 
-       (["chinese":                "ÌìóÃ¹ú",
+       (["chinese":                "å¤©ç«ºå›½",
        "weizhi" :              "/d/qujing/tianzhu",]), 
-       (["chinese":                "Öì×Ï¹ú",
+       (["chinese":                "æœ±ç´«å›½",
        "weizhi" :              "/d/qujing/zhuzi",]), 
       });
 
       void create()
 {
-        set_name("ÖÓØ¸", ({"zhong kui", "zhongkui", "kui"}));
-        set("title", WHT"¹í¼û³î"NOR);
-        set("gender", "ÄÐÐÔ" );
+        set_name("é’Ÿé¦—", ({"zhong kui", "zhongkui", "kui"}));
+        set("title", WHT"é¬¼è§æ„"NOR);
+        set("gender", "ç”·æ€§" );
         set("age", 30);
     set("per", 100);
- set("long", "ÉÏÌìÈëµØÎÞËù²»ÄÜµÄ×¥¹í´óÏÉ£¬ÄãÔÚÕâÀï¿ÉÒÔ½µÑý(xiangyao)¡£\n");
+ set("long", "ä¸Šå¤©å…¥åœ°æ— æ‰€ä¸èƒ½çš„æŠ“é¬¼å¤§ä»™ï¼Œä½ åœ¨è¿™é‡Œå¯ä»¥é™å¦–(xiangyao)ã€‚\n");
 
         set("class", "taoist");
         set("combat_exp", 3000000);
@@ -105,17 +105,17 @@ int do_quest()
 	mapping room;
 	
 	who=this_player();
-	message_vision("$N³ÏÐÄ³ÏÒâµØ¶Ô$nËµ£º¡°µÜ×ÓÔ¸ÒâÇ°È¥½µÑý³ýÄ§£¡¡±\n",who,this_object());
+	message_vision("$Nè¯šå¿ƒè¯šæ„åœ°å¯¹$nè¯´ï¼šâ€œå¼Ÿå­æ„¿æ„å‰åŽ»é™å¦–é™¤é­”ï¼â€\n",who,this_object());
 	if((time()-who->query("catch_ghost/last_time"))<300)
 	{
-		command("say ÏÖÔÚ»¹Ëã±È½ÏÌ«Æ½£¬ÄãÏÈÈ¥ÐªÁË°É¡£");
+		command("say çŽ°åœ¨è¿˜ç®—æ¯”è¾ƒå¤ªå¹³ï¼Œä½ å…ˆåŽ»æ­‡äº†å§ã€‚");
 		return 1;
 	}
 	seal=new("/d/g_quest/obj/seal");
 	seal->set("master", who);
         random_place(who,seal);
         command("nod");
-	message_vision("$N¶Ô$nËµµÀ£ºÕâÕÅ·û¸øÄã£¬Äã¿´¿´·ûÉÏÐ´µÄ·ûºÅÈ¥×¥¹í°É¡£\n", 
+	message_vision("$Nå¯¹$nè¯´é“ï¼šè¿™å¼ ç¬¦ç»™ä½ ï¼Œä½ çœ‹çœ‹ç¬¦ä¸Šå†™çš„ç¬¦å·åŽ»æŠ“é¬¼å§ã€‚\n", 
 	this_object(), who);
 	return 1;
 }
@@ -129,32 +129,32 @@ int accept_object(object who, object ob)
 		who!=ob->query("master"))
 		return 0;
 	command("nod");
-	message_vision("$N¶Ô$nËµµÀ£ººÜºÃ£¡\n", this_object(), who);
+	message_vision("$Nå¯¹$nè¯´é“ï¼šå¾ˆå¥½ï¼\n", this_object(), who);
 	times=who->query_temp("catch_ghost");
 	reward=800+random(200)*times+200*times;
-	msg="±»½±ÀøÁË";
+	msg="è¢«å¥–åŠ±äº†";
 	switch(random(3))
 	{
 		case 0:
                         who->add("combat_exp", reward);
 			who->add("catch_ghost/cache/wuxue", reward);
-			msg+=chinese_number(reward)+"µãÎäÑ§¡£\n";
+			msg+=chinese_number(reward)+"ç‚¹æ­¦å­¦ã€‚\n";
 			break;
 		case 1:
                          who->add("daoxing", reward);
 			who->add("catch_ghost/cache/dx", reward);
-			msg+=COMBAT_D->chinese_daoxing(reward)+"µÀÐÐ¡£\n";
+			msg+=COMBAT_D->chinese_daoxing(reward)+"é“è¡Œã€‚\n";
 			break;
 		default:
 			who->add("potential", reward/4);
 			who->add("catch_ghost/cache/pot", reward/4);
-			msg+=chinese_number(reward/4)+"µãÇ±ÄÜ¡£\n";
+			msg+=chinese_number(reward/4)+"ç‚¹æ½œèƒ½ã€‚\n";
 	}
 	who->add_temp("catch_ghost", 1);
 	if(who->query_temp("catch_ghost")>9)
 		who->set_temp("catch_ghost", 0);
-        MONITOR_D->report_system_object_msg(who, "[×¥¹í]"+msg);
-        tell_object(who, "Äã"+msg);
+        MONITOR_D->report_system_object_msg(who, "[æŠ“é¬¼]"+msg);
+        tell_object(who, "ä½ "+msg);
         return 1;
 }
 void random_place(object who,object seal)
@@ -206,7 +206,7 @@ string replace_long(string long)
 	{
 		if(blank_flag<-random(2)-2)
 		{
-			target+="¡ö";
+			target+="â– ";
 			length++;
 			if(random(2) || length>2)
 			{

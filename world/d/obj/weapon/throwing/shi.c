@@ -3,12 +3,12 @@
 inherit THROWING;
 void create()
 {
-        set_name("Ê¯¿é", ({"shi kuai", "shi", "stone"}));
+        set_name("çŸ³å—", ({"shi kuai", "shi", "stone"}));
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ğ©");
-                set("base_unit", "¿é");
+                set("unit", "äº›");
+                set("base_unit", "å—");
                 set("base_weight", 50);
 		set("fill_sea",1);
         }

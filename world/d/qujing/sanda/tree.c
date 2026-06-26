@@ -1,6 +1,6 @@
 //Cracked by Roath
 
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.14
 
 inherit ROOM;
@@ -9,11 +9,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Ê÷ÉÏ");
+  set ("short", "æ ‘ä¸Š");
   set ("long", @LONG
 
-ÕâÊÇÒ»¿Ã´óÌÒÊ÷£¬ÉÏÃæ½ÓÁËºÜ¶àµÄ´óÌÒ×Ó£¬ÄãµÄ¿ÚË®²»½û´ÓÊ÷ÉÏµÎ
-ÁËÏÂÈ¥£¬·ÂËÆÏÂÓêÒ»°ã¡£
+è¿™æ˜¯ä¸€æ£µå¤§æ¡ƒæ ‘ï¼Œä¸Šé¢æ¥äº†å¾ˆå¤šçš„å¤§æ¡ƒå­ï¼Œä½ çš„å£æ°´ä¸ç¦ä»æ ‘ä¸Šæ»´
+äº†ä¸‹å»ï¼Œä»¿ä¼¼ä¸‹é›¨ä¸€èˆ¬ã€‚
 
 LONG);
 
@@ -35,15 +35,15 @@ int do_pick(string arg)
         
         if( !arg || arg != "tao zi")
           {
-          tell_object(ob,"ÄãÒªÕªÊ²Ã´£¿\n");
+          tell_object(ob,"ä½ è¦æ‘˜ä»€ä¹ˆï¼Ÿ\n");
           return 1;
           }
         if( present("tao",ob) )
            {
-           tell_object(ob,RED"ÄãÔõÃ´ÕâÃ´Ì°ĞÄ¡£\n"NOR);
+           tell_object(ob,RED"ä½ æ€ä¹ˆè¿™ä¹ˆè´ªå¿ƒã€‚\n"NOR);
            return 1;
            }
         tao->move(ob);
-        message_vision("$N´ÓÊ÷ÉÏÕªÁËÒ»¿ÃÓÖ´óÓÖºìµÄÌÒ×Ó¡£\n",ob);
+        message_vision("$Nä»æ ‘ä¸Šæ‘˜äº†ä¸€æ£µåˆå¤§åˆçº¢çš„æ¡ƒå­ã€‚\n",ob);
         return 1;
 }        

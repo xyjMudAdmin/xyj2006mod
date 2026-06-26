@@ -6,9 +6,9 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÊØÃÅÑý", ({"shoumen yao", "yao", "shou men", "shoumen"}));
-  set("long","Ò»¸ö»¢Í·»¢ÄÔµÄÐ¡Ñý£¬¿´ÉÏÈ¥ÉµºõºõµÄ¡£\n");
-  set("gender", "ÄÐÐÔ");
+  set_name("å®ˆé—¨å¦–", ({"shoumen yao", "yao", "shou men", "shoumen"}));
+  set("long","ä¸€ä¸ªè™Žå¤´è™Žè„‘çš„å°å¦–ï¼Œçœ‹ä¸ŠåŽ»å‚»ä¹Žä¹Žçš„ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 20+random(15));
   set("attitude", "peaceful");
   set("shen_type", 1);
@@ -48,15 +48,15 @@ void greeting(object me)
 
   if( member_array("hu xianfeng",me->parse_command_id_list())==-1)
     {
-      command("say Ê²Ã´¶«Î÷£¿¾¹¸ÒÔÚÎÒÃÇ»Æ·ç¶´ÀïÂÒ´³£¡");
+      command("say ä»€ä¹ˆä¸œè¥¿ï¼Ÿç«Ÿæ•¢åœ¨æˆ‘ä»¬é»„é£Žæ´žé‡Œä¹±é—¯ï¼");
       kill_ob(me);
       return;
     }
   if( random(myspells+mykar) > diff) return;
   else
     {
-      message_vision(CYN ""+npcname+"¶Ô$N´óºÈµÀ£ºß¾£¡Ê²Ã´¶«Î÷£¡£¿ÐÝÏë´ÓÀÏ×ÓÑÛÏÂÁï¹ýÈ¥£¡\n"NOR, me);
-      message_vision(npcname+"´óº°Ò»Éù£ºÏÖ£¡$N¶ÙÊ±ÏÖ³öÔ­ÐÎ£¬Ô­À´ÊÇ"+me->query("name")+"£¡\n", me);
+      message_vision(CYN ""+npcname+"å¯¹$Nå¤§å–é“ï¼šå‘”ï¼ä»€ä¹ˆä¸œè¥¿ï¼ï¼Ÿä¼‘æƒ³ä»Žè€å­çœ¼ä¸‹æºœè¿‡åŽ»ï¼\n"NOR, me);
+      message_vision(npcname+"å¤§å–Šä¸€å£°ï¼šçŽ°ï¼$Né¡¿æ—¶çŽ°å‡ºåŽŸå½¢ï¼ŒåŽŸæ¥æ˜¯"+me->query("name")+"ï¼\n", me);
       me->delete_temp("spellslevel");
       me->delete_temp("d_mana");
       me->delete_temp("apply/name");

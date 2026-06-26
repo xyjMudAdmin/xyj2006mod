@@ -12,95 +12,95 @@ int main(object me, string arg)
         seteuid(getuid());
 
         if( me->is_fighting() )
-                return notify_fail("ƒ„’˝‘⁄’Ω∂∑£¨∑…≤ªø™°£\n");
+                return notify_fail("‰Ω†Ê≠£Âú®ÊàòÊñóÔºåÈ£û‰∏çÂºÄ„ÄÇ\n");
         if( me->is_busy() || me->query_temp("pending/exercising"))
-                return notify_fail("ƒ„’˝√¶◊≈ƒÿ£¨√ªπ§∑ÚÃ⁄‘∆º›ŒÌ°£\n");
+                return notify_fail("‰Ω†Ê≠£ÂøôÁùÄÂë¢ÔºåÊ≤°Â∑•Â§´ËÖæ‰∫ëÈ©æÈõæ„ÄÇ\n");
 	if( !wizardp(me) && !environment(me)->query("outdoors") )
-		return notify_fail("÷‹Œß√ª”–“ª∆¨‘∆£¨√ª∞Ï∑®Ã⁄‘∆º›ŒÌ°£\n");
+		return notify_fail("Âë®Âõ¥Ê≤°Êúâ‰∏ÄÁâá‰∫ëÔºåÊ≤°ÂäûÊ≥ïËÖæ‰∫ëÈ©æÈõæ„ÄÇ\n");
 	if( me->is_ghost() )
-		return notify_fail("◊ˆ¡ÀπÌ¡À£¨æÕ¿œ µµ„∞…£°\n");
+		return notify_fail("ÂÅö‰∫ÜÈ¨º‰∫ÜÔºåÂ∞±ËÄÅÂÆûÁÇπÂêßÔºÅ\n");
         if( !arg )
-                return notify_fail("ƒ„“™∑…µΩƒƒ¿Ô»•£ø\n");
+                return notify_fail("‰Ω†Ë¶ÅÈ£ûÂà∞Âì™ÈáåÂéªÔºü\n");
 	if( me->query_temp("no_move") )
-	    return notify_fail("ƒ„±ª∂®◊°¡À£¨ƒƒ¿Ô∑…µ√∆¿¥£°\n");
+	    return notify_fail("‰Ω†Ë¢´ÂÆö‰Ωè‰∫ÜÔºåÂì™ÈáåÈ£ûÂæóËµ∑Êù•ÔºÅ\n");
 
 	if( RANK_D->grade_dx( RANK_D->describe_dx( (int)me->query("daoxing") ) ) 
-		< RANK_D->grade_dx(BLU "≥ı¡Ï√Óµ¿" NOR) )
+		< RANK_D->grade_dx(BLU "ÂàùÈ¢ÜÂ¶ôÈÅì" NOR) )
 	{
 		message_vision(HIY
-"$N∑‹¡¶Õ˚…œ“ªÃ¯£¨À∆∫ıœÎ∑…∆¿¥°£Ω·π˚¿Îµÿ≤ªµΩ»˝≥ﬂæÕ“ª∏ˆµπ‘‘¥–À§¡Àœ¬¿¥°£\n"
+"$NÂ•ãÂäõÊúõ‰∏ä‰∏ÄË∑≥Ôºå‰ºº‰πéÊÉ≥È£ûËµ∑Êù•„ÄÇÁªìÊûúÁ¶ªÂú∞‰∏çÂà∞‰∏âÂ∞∫Â∞±‰∏Ä‰∏™ÂÄíÊ†ΩËë±Êëî‰∫Ü‰∏ãÊù•„ÄÇ\n"
 NOR, me);
-		return notify_fail("ƒ„œ÷‘⁄ªπ≥ı¡Ï√Óµ¿∂ºÃ∏≤ª…œ£¨ƒƒ¿Ô∑…µ√∆¿¥°£\n");
+		return notify_fail("‰Ω†Áé∞Âú®ËøòÂàùÈ¢ÜÂ¶ôÈÅìÈÉΩË∞à‰∏ç‰∏äÔºåÂì™ÈáåÈ£ûÂæóËµ∑Êù•„ÄÇ\n");
 	}
 
 	if( RANK_D->grade_fali( RANK_D->describe_fali( (int)me->query("max_mana") ) ) 
-		< RANK_D->grade_fali(HIB "Ã⁄‘∆º›ŒÌ" NOR) )
+		< RANK_D->grade_fali(HIB "ËÖæ‰∫ëÈ©æÈõæ" NOR) )
 	{
 		message_vision(HIY
-"$N∑‹¡¶Õ˚…œ“ªÃ¯£¨À∆∫ıœÎ∑…∆¿¥°£Ω·π˚¿Îµÿ≤ªµΩ»˝≥ﬂæÕ“ª∏ˆµπ‘‘¥–À§¡Àœ¬¿¥°£\n"
+"$NÂ•ãÂäõÊúõ‰∏ä‰∏ÄË∑≥Ôºå‰ºº‰πéÊÉ≥È£ûËµ∑Êù•„ÄÇÁªìÊûúÁ¶ªÂú∞‰∏çÂà∞‰∏âÂ∞∫Â∞±‰∏Ä‰∏™ÂÄíÊ†ΩËë±Êëî‰∫Ü‰∏ãÊù•„ÄÇ\n"
 NOR, me);
-		return notify_fail("ø¥¿¥“‘ƒ„µƒ∑®¡¶–ﬁŒ™ªπ≤ªƒ‹Ã⁄‘∆º›ŒÌ°£\n");
+		return notify_fail("ÁúãÊù•‰ª•‰Ω†ÁöÑÊ≥ïÂäõ‰øÆ‰∏∫Ëøò‰∏çËÉΩËÖæ‰∫ëÈ©æÈõæ„ÄÇ\n");
 	}
 
 	if( (int)me->query("mana") < 200 )
 	{
 		message_vision(HIY
-"$N∑‹¡¶Õ˚…œ“ªÃ¯£¨À∆∫ıœÎ∑…∆¿¥°£Ω·π˚¿Îµÿ≤ªµΩ»˝≥ﬂæÕ“ª∏ˆµπ‘‘¥–À§¡Àœ¬¿¥°£\n"
+"$NÂ•ãÂäõÊúõ‰∏ä‰∏ÄË∑≥Ôºå‰ºº‰πéÊÉ≥È£ûËµ∑Êù•„ÄÇÁªìÊûúÁ¶ªÂú∞‰∏çÂà∞‰∏âÂ∞∫Â∞±‰∏Ä‰∏™ÂÄíÊ†ΩËë±Êëî‰∫Ü‰∏ãÊù•„ÄÇ\n"
 NOR, me);
-		return notify_fail("ƒ„ƒø«∞∑®¡¶≤ªπª≥‰”Ø°£\n");
+		return notify_fail("‰Ω†ÁõÆÂâçÊ≥ïÂäõ‰∏çÂ§üÂÖÖÁõà„ÄÇ\n");
 	}
 
 
         if( (int)me->query("sen") * 100 / (int)me->query("max_sen") < 50 )
                 return
-notify_fail("ƒ„œ÷‘⁄Õ∑ƒ‘≤ªÃ´«Â–—£¨µ±–ƒµÙœ¬¿¥À§À¿°£\n");
+notify_fail("‰Ω†Áé∞Âú®Â§¥ËÑë‰∏çÂ§™Ê∏ÖÈÜíÔºåÂΩìÂøÉÊéâ‰∏ãÊù•ÊëîÊ≠ª„ÄÇ\n");
 
         if( (int)me->query("kee") * 100 / (int)me->query("max_kee") < 50 )
                 return
-notify_fail("ƒ„œÎ∑…∆¿¥£¨ø… «ÃÂ¡¶À∆∫ı”–µ„≤ª÷ß°£\n");
+notify_fail("‰Ω†ÊÉ≥È£ûËµ∑Êù•ÔºåÂèØÊòØ‰ΩìÂäõ‰ºº‰πéÊúâÁÇπ‰∏çÊîØ„ÄÇ\n");
 
         mana_cost=-(100-(int)me->query_skill("spells"))/4-40;
         if(mana_cost > 0) mana_cost=0;
 
-          if( (string)me->query("family/family_name") == "œ›ø’…ΩŒﬁµ◊∂¥") {
-                  message_vision(RED"÷ªº˚$Nø⁄÷–ƒÓ∂Ø”–¥ £¨∫ˆ»ªÀ´±€“ª’Ò£¨ø’÷–¿◊∫‰µÁ≥∏∫⁄ŒÌ¬˛¬˛£¨µ´º˚µÁπ‚∑……¡$NÀÊ÷Æœ˚ ß°≠°≠ \n\n"NOR, me);
+          if( (string)me->query("family/family_name") == "Èô∑Á©∫Â±±Êó†Â∫ïÊ¥û") {
+                  message_vision(RED"Âè™ËßÅ$NÂè£‰∏≠ÂøµÂä®ÊúâËØçÔºåÂøΩÁÑ∂ÂèåËáÇ‰∏ÄÊåØÔºåÁ©∫‰∏≠Èõ∑ËΩ∞ÁîµÊé£ÈªëÈõæÊº´Êº´Ôºå‰ΩÜËßÅÁîµÂÖâÈ£ûÈó™$NÈöè‰πãÊ∂àÂ§±‚Ä¶‚Ä¶ \n\n"NOR, me);
 }
-           if( (string)me->query("family/family_name") == "Ω´æ¸∏Æ") {
-      message_vision(HIR"$N¥È¥Ω¥µ¡À“ª∏ˆœÏ…⁄£¨“ª∆•…Òø•µƒ±¶¬ÌÀÊ…˘∂¯÷¡£¨$N◊›…Ì…œ¬Ì£¨æ¯≥æ∂¯»•°≠°≠ \n\n"NOR, me);
+           if( (string)me->query("family/family_name") == "Â∞ÜÂÜõÂ∫ú") {
+      message_vision(HIR"$NÊíÆÂîáÂêπ‰∫Ü‰∏Ä‰∏™ÂìçÂì®Ôºå‰∏ÄÂåπÁ•ûÈ™èÁöÑÂÆùÈ©¨ÈöèÂ£∞ËÄåËá≥Ôºå$NÁ∫µË∫´‰∏äÈ©¨ÔºåÁªùÂ∞òËÄåÂéª‚Ä¶‚Ä¶ \n\n"NOR, me);
 }
-	if( (string)me->query("family/family_name") == "—÷¬ﬁµÿ∏Æ") {
-		message_vision(HIB"$NÕ˘∫⁄∞µ¥¶“ª÷∏£¨÷ªº˚À˘÷∏÷Æ¥¶∑¬∑≥ˆœ÷“ª…»√≈£¨$N¥Û≤Ω◊ﬂ»Î£¨√≈“≤ÀÊ÷Æœ˚ ß°≠°≠ \n\n"NOR, me);
+	if( (string)me->query("family/family_name") == "ÈòéÁΩóÂú∞Â∫ú") {
+		message_vision(HIB"$NÂæÄÈªëÊöóÂ§Ñ‰∏ÄÊåáÔºåÂè™ËßÅÊâÄÊåá‰πãÂ§Ñ‰ªø‰ΩõÂá∫Áé∞‰∏ÄÊâáÈó®Ôºå$NÂ§ßÊ≠•Ëµ∞ÂÖ•ÔºåÈó®‰πüÈöè‰πãÊ∂àÂ§±‚Ä¶‚Ä¶ \n\n"NOR, me);
               }
-	if( (string)me->query("family/family_name") == "∑Ω¥Á…Ω»˝–«∂¥") {
-		message_vision(HIG"$NƒÌ∏ˆø⁄æ˜£¨ø⁄÷–ƒÓ∂Ø’Ê—‘£¨÷ªº˚œÈπ‚ÕÚµ¿£¨∞◊ŒÌ◊œ∆¯£¨∫Ï‘∆Ã⁄Ã⁄∂¯∆,$N◊›…Ì‘æ…œ£¨∑…≥€∂¯»•......\n\n"NOR, me);
+	if( (string)me->query("family/family_name") == "ÊñπÂØ∏Â±±‰∏âÊòüÊ¥û") {
+		message_vision(HIG"$NÊçª‰∏™Âè£ËØÄÔºåÂè£‰∏≠ÂøµÂä®ÁúüË®ÄÔºåÂè™ËßÅÁ••ÂÖâ‰∏áÈÅìÔºåÁôΩÈõæÁ¥´Ê∞îÔºåÁ∫¢‰∫ëËÖæËÖæËÄåËµ∑,$NÁ∫µË∫´Ë∑É‰∏äÔºåÈ£ûÈ©∞ËÄåÂéª......\n\n"NOR, me);
               }
-        if( (string)me->query("family/family_name") == "‘¬π¨") {
-		message_vision(HIM"$NÂ¸√ƒ“ª–¶£¨–¿»ª∆ŒË£¨ÀÊ◊≈“ª’Ûª®œ„£¨“—œ˚ ß‘⁄‘¬π‚÷–°≠°≠\n"NOR, me);
+        if( (string)me->query("family/family_name") == "ÊúàÂÆ´") {
+		message_vision(HIM"$NÂ¶©Â™ö‰∏ÄÁ¨ëÔºåÊ¨£ÁÑ∂Ëµ∑ËàûÔºåÈöèÁùÄ‰∏ÄÈòµËä±È¶ôÔºåÂ∑≤Ê∂àÂ§±Âú®ÊúàÂÖâ‰∏≠‚Ä¶‚Ä¶\n"NOR, me);
               }
-                if( (string)me->query("family/family_name") == "¿•¬ÿ…Ω”Ò–È∂¥") {
-                message_vision(HIW"$N…Ï ÷“ª’–£¨“ª∂‰¡´ª®∆Ωµÿ∂¯∆,$N◊¯…œ¡´Ã®£¨◊™—€∂¯»•°≠°≠\n"NOR, me);
+                if( (string)me->query("family/family_name") == "ÊòÜ‰ªëÂ±±ÁéâËôöÊ¥û") {
+                message_vision(HIW"$N‰º∏Êâã‰∏ÄÊãõÔºå‰∏ÄÊúµËé≤Ëä±Âπ≥Âú∞ËÄåËµ∑,$NÂùê‰∏äËé≤Âè∞ÔºåËΩ¨ÁúºËÄåÂéª‚Ä¶‚Ä¶\n"NOR, me);
               }
 
-		if( (string)me->query("family/family_name") == "≈ÃÀø∂¥") {
-		message_vision(MAG"$N∞—ø⁄“ª’≈£¨Õ¬≥ˆ“ªµ¿∆ﬂ…´…Òπ‚£¨¡˝’÷∆‰…Ì£¨µ´º˚œºπ‚“ª…¡,$NªØ◊˜“ªµ¿≤ ∫Áœ˚ ßµƒŒﬁ”∞Œﬁ◊Ÿ°≠°≠\n"NOR, me);
+		if( (string)me->query("family/family_name") == "Áõò‰∏ùÊ¥û") {
+		message_vision(MAG"$NÊääÂè£‰∏ÄÂº†ÔºåÂêêÂá∫‰∏ÄÈÅì‰∏ÉËâ≤Á•ûÂÖâÔºåÁ¨ºÁΩ©ÂÖ∂Ë∫´Ôºå‰ΩÜËßÅÈúûÂÖâ‰∏ÄÈó™,$NÂåñ‰Ωú‰∏ÄÈÅìÂΩ©ËôπÊ∂àÂ§±ÁöÑÊó†ÂΩ±Êó†Ë∏™‚Ä¶‚Ä¶\n"NOR, me);
               }
-        if( (string)me->query("family/family_name") == "ŒÂ◊Øπ€") {
-		message_vision(HIB"$N¥Û–‰“ª∞⁄£¨∆Ωµÿ∆…Ì£¨÷ªº˚∑Á∆‘∆”ø£¨$N‘⁄ø’÷–¡¨Ã§≥ˆ«¨¿§∞ÀŒª£¨º∏≤ΩÃ§≥ˆ£¨…Ì–Œ“—»ªœ˚ ß°≠°≠\n"NOR, me);
+        if( (string)me->query("family/family_name") == "‰∫îÂ∫ÑËßÇ") {
+		message_vision(HIB"$NÂ§ßË¢ñ‰∏ÄÊëÜÔºåÂπ≥Âú∞Ëµ∑Ë∫´ÔºåÂè™ËßÅÈ£éËµ∑‰∫ëÊ∂åÔºå$NÂú®Á©∫‰∏≠ËøûË∏èÂá∫‰πæÂù§ÂÖ´‰ΩçÔºåÂá†Ê≠•Ë∏èÂá∫ÔºåË∫´ÂΩ¢Â∑≤ÁÑ∂Ê∂àÂ§±‚Ä¶‚Ä¶\n"NOR, me);
               }
-        if( (string)me->query("family/family_name") == "¥Û—©…Ω") {
-		message_vision(HIW"$NÀÊ ÷“ªª”£¨“ı∑Á¥ÿ”µ£¨“ª≈…∫ÆŒÌ¡˝’÷’Ê…Ì£¨–˝◊™∂¯»•°≠°≠ \n"NOR, me);
+        if( (string)me->query("family/family_name") == "Â§ßÈõ™Â±±") {
+		message_vision(HIW"$NÈöèÊâã‰∏ÄÊå•ÔºåÈò¥È£éÁ∞áÊã•Ôºå‰∏ÄÊ¥æÂØíÈõæÁ¨ºÁΩ©ÁúüË∫´ÔºåÊóãËΩ¨ËÄåÂéª‚Ä¶‚Ä¶ \n"NOR, me);
               }
-        if( (string)me->query("family/family_name") == "ƒœ∫£∆’Õ”…Ω") {
-		message_vision(HIY"$Nø⁄÷–ƒÓ◊≈∑∫≈£¨Ω≈œ¬…˝∆“ª∂‰¡´ª®±¶◊˘£¨ª∫ª∫¿Îµÿ∑…»•°≠°≠  \n"NOR, me);
+        if( (string)me->query("family/family_name") == "ÂçóÊµ∑ÊôÆÈôÄÂ±±") {
+		message_vision(HIY"$NÂè£‰∏≠ÂøµÁùÄ‰ΩõÂè∑ÔºåËÑö‰∏ãÂçáËµ∑‰∏ÄÊúµËé≤Ëä±ÂÆùÂ∫ßÔºåÁºìÁºìÁ¶ªÂú∞È£ûÂéª‚Ä¶‚Ä¶  \n"NOR, me);
               }
-        if( (string)me->query("family/family_name") == "∂´∫£¡˙π¨") {
-		message_vision(HIC"$Nø⁄“°…Ì“ª±‰£¨œ÷≥ˆ‘≠–Œ£¨’˝ «“ªÃı…Ò¡˙£¨ÀÊº¥¥©‘∆∂¯»•°≠°≠ \n"NOR, me);
+        if( (string)me->query("family/family_name") == "‰∏úÊµ∑ÈæôÂÆ´") {
+		message_vision(HIC"$NÂè£ÊëáË∫´‰∏ÄÂèòÔºåÁé∞Âá∫ÂéüÂΩ¢ÔºåÊ≠£ÊòØ‰∏ÄÊù°Á•ûÈæôÔºåÈöèÂç≥Á©ø‰∫ëËÄåÂéª‚Ä¶‚Ä¶ \n"NOR, me);
               }
-        if( (string)me->query("family/family_name") == "ª‘∆∂¥") {
-              message_vision(RED"$Nø⁄ƒÌ∏ˆø⁄æ˜£¨ø⁄÷–ƒÓ∂Ø’Ê—‘,Õª»ª°∞∫‰°±µÿ√∞∆“ªÕ≈∫ÏŒÌ,$NÀÊº¥“˛»Î∫ÏŒÌ÷–°£\n"NOR, me);
+        if( (string)me->query("family/family_name") == "ÁÅ´‰∫ëÊ¥û") {
+              message_vision(RED"$NÂè£Êçª‰∏™Âè£ËØÄÔºåÂè£‰∏≠ÂøµÂä®ÁúüË®Ä,Á™ÅÁÑ∂‚ÄúËΩ∞‚ÄùÂú∞ÂÜíËµ∑‰∏ÄÂõ¢Á∫¢Èõæ,$NÈöèÂç≥ÈöêÂÖ•Á∫¢Èõæ‰∏≠„ÄÇ\n"NOR, me);
               }
-if( (string)me->query("family/family_name") == " Ò…Ω≈…") {
-             message_vision(HIC"$Nø⁄ƒÌ∏ˆø⁄æ˜£¨»”≥ˆ“ª∞—±¶Ω££¨$N∑…≥€∂¯…œ£¨“ª’–°∏”˘Ω£∑…––°πœÚ‘∂∑Ω∑…»•°£°£°£°£\n"NOR, me);
+if( (string)me->query("family/family_name") == "ËúÄÂ±±Ê¥æ") {
+             message_vision(HIC"$NÂè£Êçª‰∏™Âè£ËØÄÔºåÊâîÂá∫‰∏ÄÊääÂÆùÂâëÔºå$NÈ£ûÈ©∞ËÄå‰∏äÔºå‰∏ÄÊãõ„ÄåÂæ°ÂâëÈ£ûË°å„ÄçÂêëËøúÊñπÈ£ûÂéª„ÄÇ„ÄÇ„ÄÇ„ÄÇ\n"NOR, me);
      }
  
 
@@ -122,36 +122,36 @@ if( (string)me->query("family/family_name") == " Ò…Ω≈…") {
               else if(arg=="shushan") loc="/d/shushan/road1";
               else if(arg=="penglai") {
 		if(!(map=present("eastsea map", me)) && !wizardp(me)) {
-			write("ƒ„‘⁄ÃÏ…œ◊™¡À∞ÎÃÏ“≤≤ª÷™∏√Õ˘ƒ«±ﬂ∑…°£°£°£\n");
-			message_vision("\n$N ßÕ˚µÿ¥”‘∆…œÃ¯¡Àœ¬¿¥£°\n", me);
+			write("‰Ω†Âú®Â§©‰∏äËΩ¨‰∫ÜÂçäÂ§©‰πü‰∏çÁü•ËØ•ÂæÄÈÇ£ËæπÈ£û„ÄÇ„ÄÇ„ÄÇ\n");
+			message_vision("\n$NÂ§±ÊúõÂú∞‰ªé‰∫ë‰∏äË∑≥‰∫Ü‰∏ãÊù•ÔºÅ\n", me);
 			return 1;
 			}
-		if( !wizardp(me)&&(string)map->query("unit")!="’≈" ){
-			write("ƒ„‘⁄ÃÏ…œ◊™¡À∞ÎÃÏ“≤≤ª÷™∏√Õ˘ƒ«±ﬂ∑…°£°£°£\n");
-                        message_vision("\n$N ßÕ˚µÿ¥”‘∆…œÃ¯¡Àœ¬¿¥£°\n", me);
+		if( !wizardp(me)&&(string)map->query("unit")!="Âº†" ){
+			write("‰Ω†Âú®Â§©‰∏äËΩ¨‰∫ÜÂçäÂ§©‰πü‰∏çÁü•ËØ•ÂæÄÈÇ£ËæπÈ£û„ÄÇ„ÄÇ„ÄÇ\n");
+                        message_vision("\n$NÂ§±ÊúõÂú∞‰ªé‰∫ë‰∏äË∑≥‰∫Ü‰∏ãÊù•ÔºÅ\n", me);
                         return 1;
                         }
-//		write("ƒ„º›◊≈œÈ‘∆œÚ∂´±ﬂ∫£÷–∑…»•°£°£°£\n\n");
+//		write("‰Ω†È©æÁùÄÁ••‰∫ëÂêë‰∏úËæπÊµ∑‰∏≠È£ûÂéª„ÄÇ„ÄÇ„ÄÇ\n\n");
 		loc="/d/penglai/penglai";
 	}
 	else if(arg=="xueshan") {
 		if(!(map=present("xueshan map", me)) && !wizardp(me)) {
-			write("ƒ„‘⁄ÃÏ…œ◊™¡À∞ÎÃÏ“≤≤ª÷™∏√Õ˘ƒ«±ﬂ∑…°£°£°£\n");
-			message_vision("\n$N ßÕ˚µÿ¥”‘∆…œÃ¯¡Àœ¬¿¥£°\n", me);
+			write("‰Ω†Âú®Â§©‰∏äËΩ¨‰∫ÜÂçäÂ§©‰πü‰∏çÁü•ËØ•ÂæÄÈÇ£ËæπÈ£û„ÄÇ„ÄÇ„ÄÇ\n");
+			message_vision("\n$NÂ§±ÊúõÂú∞‰ªé‰∫ë‰∏äË∑≥‰∫Ü‰∏ãÊù•ÔºÅ\n", me);
 			return 1;
 			}
-		if( !wizardp(me)&&(string)map->query("unit")!="’≈" ){
-                        write("ƒ„‘⁄ÃÏ…œ◊™¡À∞ÎÃÏ“≤≤ª÷™∏√Õ˘ƒ«±ﬂ∑…°£°£°£\n");
-                        message_vision("\n$N ßÕ˚µÿ¥”‘∆…œÃ¯¡Àœ¬¿¥£°\n", me);
+		if( !wizardp(me)&&(string)map->query("unit")!="Âº†" ){
+                        write("‰Ω†Âú®Â§©‰∏äËΩ¨‰∫ÜÂçäÂ§©‰πü‰∏çÁü•ËØ•ÂæÄÈÇ£ËæπÈ£û„ÄÇ„ÄÇ„ÄÇ\n");
+                        message_vision("\n$NÂ§±ÊúõÂú∞‰ªé‰∫ë‰∏äË∑≥‰∫Ü‰∏ãÊù•ÔºÅ\n", me);
                         return 1;
                         }
-//		write("ƒ„º›◊≈œÈ‘∆œÚ¥Û—©…Ω∑…»•°£°£°£\n\n");
+//		write("‰Ω†È©æÁùÄÁ••‰∫ëÂêëÂ§ßÈõ™Â±±È£ûÂéª„ÄÇ„ÄÇ„ÄÇ\n\n");
 		loc="/d/xueshan/binggu";
 	}
  else if(arg=="shennong") {
 if(!wizardp(me)&&(int)me->query("learned_points")<200000)
-            {  write("∑…µΩƒ«±ﬂ“™«Û“™∫‹∏ﬂµƒ°£°£°£\n");
-               message_vision("$N∑…µΩ∞Îø’÷–£¨À∆∫ı∏–µΩ«∞ÕæµƒŒ£œ’£¨ªπ «≤ª∏“»•¡À£°\n",me);
+            {  write("È£ûÂà∞ÈÇ£ËæπË¶ÅÊ±ÇË¶ÅÂæàÈ´òÁöÑ„ÄÇ„ÄÇ„ÄÇ\n");
+               message_vision("$NÈ£ûÂà∞ÂçäÁ©∫‰∏≠Ôºå‰ºº‰πéÊÑüÂà∞ÂâçÈÄîÁöÑÂç±Èô©ÔºåËøòÊòØ‰∏çÊï¢Âéª‰∫ÜÔºÅ\n",me);
            return 1;
 }
                  loc="/d/liandan/xiaolu";
@@ -181,8 +181,8 @@ if(!wizardp(me)&&(int)me->query("learned_points")<200000)
 		loc = "/d/qujing/nuerguo/towna1.c";
 		/*
 		if (me->query("obstacle/nuerguo")!="done" && !wizardp(me)){
-			write("\n“ª’Û∑Á∞—ƒ„∂´µπŒ˜Õ·µÿ¥µ¡Àªÿ¿¥£°\n");
-			write("ø¥—˘◊”∑…≤ªπ˝»•°£\n");
+			write("\n‰∏ÄÈòµÈ£éÊää‰Ω†‰∏úÂÄíË•øÊ≠™Âú∞Âêπ‰∫ÜÂõûÊù•ÔºÅ\n");
+			write("ÁúãÊ†∑Â≠êÈ£û‰∏çËøáÂéª„ÄÇ\n");
 			return 1;
 			}
 		*/
@@ -274,8 +274,8 @@ if(!wizardp(me)&&(int)me->query("learned_points")<200000)
          	loc = "/d/qujing/lingshan/dalu1.c";
 		loc[strlen(loc)-3] = '1'+random(3);
         }else{
-                write("\n\nµΩ¡À£°ƒ„∞¥œ¬‘∆Õ∑Ã¯¡Àœ¬¿¥°£\n");
-                write("ﬂ◊£ø£Æ£Æ£Æ‘ı√¥ªπ‘⁄‘≠¿¥µƒµÿ∑Ω£ø\n");
+                write("\n\nÂà∞‰∫ÜÔºÅ‰Ω†Êåâ‰∏ã‰∫ëÂ§¥Ë∑≥‰∫Ü‰∏ãÊù•„ÄÇ\n");
+                write("Âí¶ÔºüÔºéÔºéÔºéÊÄé‰πàËøòÂú®ÂéüÊù•ÁöÑÂú∞ÊñπÔºü\n");
                 return 1;
         }
 
@@ -286,65 +286,65 @@ if(!wizardp(me)&&(int)me->query("learned_points")<200000)
 	if(MISC_D->random_capture(me,0,1)) return 1;
 
 	if (ridee = me->ride()) {
-	  ridemsg = ridee->query("ride/msg")+"◊≈"+ridee->name();
+	  ridemsg = ridee->query("ride/msg")+"ÁùÄ"+ridee->name();
 	  ridee->move(loc);
 	}  
 	else  
 	  ridemsg = "";
 	                                            	
 	me->move(loc);
-//       write("\n\nµΩ¡À£°ƒ„∞¥œ¬‘∆Õ∑Ã¯¡Àœ¬¿¥°£\n");
+//       write("\n\nÂà∞‰∫ÜÔºÅ‰Ω†Êåâ‰∏ã‰∫ëÂ§¥Ë∑≥‰∫Ü‰∏ãÊù•„ÄÇ\n");
 
-          if( (string)me->query("family/family_name") == "œ›ø’…ΩŒﬁµ◊∂¥") {
-message_vision(RED"\n∫ˆ»ªº‰±Ø∑ÁÏ™Ï™£¨≤“ŒÌ√‘√‘£¨“ı‘∆Àƒ∫œ£¨∑Áπ˝ ˝’Û£¨°∞≈æ°±µƒ“ªπ…∫⁄—Ã…˝∆,$N"+ridemsg+RED"¥”∫⁄—Ã÷–◊ﬂ¡À≥ˆ¿¥°≠°≠ \n"
+          if( (string)me->query("family/family_name") == "Èô∑Á©∫Â±±Êó†Â∫ïÊ¥û") {
+message_vision(RED"\nÂøΩÁÑ∂Èó¥ÊÇ≤È£éÈ£íÈ£íÔºåÊÉ®ÈõæËø∑Ëø∑ÔºåÈò¥‰∫ëÂõõÂêàÔºåÈ£éËøáÊï∞ÈòµÔºå‚ÄúÂï™‚ÄùÁöÑ‰∏ÄËÇ°ÈªëÁÉüÂçáËµ∑,$N"+ridemsg+RED"‰ªéÈªëÁÉü‰∏≠Ëµ∞‰∫ÜÂá∫Êù•‚Ä¶‚Ä¶ \n"
   NOR, me);
 }
-           if( (string)me->query("family/family_name") == "Ω´æ¸∏Æ") {
-   message_vision(HIR"\n ’∂˙”˚¡˚µƒ“ª…˘£∫°∞±æΩ´‘⁄¥À£°°±£¨$N“—¿¥µΩ¥Ûº“—€«∞°£\n"
+           if( (string)me->query("family/family_name") == "Â∞ÜÂÜõÂ∫ú") {
+   message_vision(HIR"\n ÈúáËÄ≥Ê¨≤ËÅãÁöÑ‰∏ÄÂ£∞Ôºö‚ÄúÊú¨Â∞ÜÂú®Ê≠§ÔºÅ‚ÄùÔºå$NÂ∑≤Êù•Âà∞Â§ßÂÆ∂ÁúºÂâç„ÄÇ\n"
   NOR, me);
 }
-	if( (string)me->query("family/family_name")=="—÷¬ﬁµÿ∏Æ") {
-		message_vision(HIB"\n±Ø∑ÁÀƒ∆£¨…±∆¯¬˛ø’£¨∫⁄∞µ∞µæ„ «–©πÌøﬁ…Ò∫ø£¨∞ÈÀÊ◊≈¿‰…≠…≠µƒ–¶…˘£¨$N"+ridemsg+HIB"»Á˜Œ˜»∞„¥”∫⁄∞µ÷–≥ˆœ÷°≠°≠ \n"
+	if( (string)me->query("family/family_name")=="ÈòéÁΩóÂú∞Â∫ú") {
+		message_vision(HIB"\nÊÇ≤È£éÂõõËµ∑ÔºåÊùÄÊ∞îÊº´Á©∫ÔºåÈªëÊöóÊöó‰ø±ÊòØ‰∫õÈ¨ºÂì≠Á•ûÂöéÔºå‰º¥ÈöèÁùÄÂÜ∑Ê£ÆÊ£ÆÁöÑÁ¨ëÂ£∞Ôºå$N"+ridemsg+HIB"Â¶ÇÈ≠ëÈ≠ÖËà¨‰ªéÈªëÊöó‰∏≠Âá∫Áé∞‚Ä¶‚Ä¶ \n"
 NOR, me);
 	}
-            if( (string)me->query("family/family_name")=="∑Ω¥Á…Ω»˝–«∂¥") {
-		message_vision(HIG"\n∫ˆÃ˝µ√ø’÷–”–“ª’Û“Ïœ„œ…¿÷£¨∆Æ∆Æ∂¯¿¥,ø’÷–∆Æ¬‰“ª∂‰∆ﬂ≤ œÈ‘∆£¨$N"+ridemsg+HIG"≤¶ø™‘∆∂À◊ﬂ¡À≥ˆ¿¥°≠°≠°£\n"
+            if( (string)me->query("family/family_name")=="ÊñπÂØ∏Â±±‰∏âÊòüÊ¥û") {
+		message_vision(HIG"\nÂøΩÂê¨ÂæóÁ©∫‰∏≠Êúâ‰∏ÄÈòµÂºÇÈ¶ô‰ªô‰πêÔºåÈ£òÈ£òËÄåÊù•,Á©∫‰∏≠È£òËêΩ‰∏ÄÊúµ‰∏ÉÂΩ©Á••‰∫ëÔºå$N"+ridemsg+HIG"Êã®ÂºÄ‰∫ëÁ´ØËµ∞‰∫ÜÂá∫Êù•‚Ä¶‚Ä¶„ÄÇ\n"
 NOR, me);
             }
-if( (string)me->query("family/family_name") == "¿•¬ÿ…Ω”Ò–È∂¥") {
-message_vision(HIW"\n∫ˆ»ª“ª∂‰¡´ª®Ωµœ¬£¨$N◊ﬂ¡À≥ˆ¿¥°£ \n"
+if( (string)me->query("family/family_name") == "ÊòÜ‰ªëÂ±±ÁéâËôöÊ¥û") {
+message_vision(HIW"\nÂøΩÁÑ∂‰∏ÄÊúµËé≤Ëä±Èôç‰∏ãÔºå$NËµ∞‰∫ÜÂá∫Êù•„ÄÇ \n"
   NOR, me);
 }
-            if( (string)me->query("family/family_name")=="‘¬π¨") {
-		message_vision(HIM"\n÷ªÃ˝µ√∞Îø’÷–œ…¿÷∆Î√˘£¨¥π÷ÈË¨ÁÛ£¨“ª’Ûœ„∑ÁÁŒ√Ï£¨“ÏŒ∂∑º‹∞Î≥Îµ£¨$N"+ridemsg+HIM"∆Æ»ª∂¯÷¡°≠°≠ \n"
+            if( (string)me->query("family/family_name")=="ÊúàÂÆ´") {
+		message_vision(HIM"\nÂè™Âê¨ÂæóÂçäÁ©∫‰∏≠‰ªô‰πêÈΩêÈ∏£ÔºåÂûÇÁè†ÁíéÁèûÔºå‰∏ÄÈòµÈ¶ôÈ£éÁº•Ê∏∫ÔºåÂºÇÂë≥Ëä≥È¶®Ê∞§Ê∞≤Ôºå$N"+ridemsg+HIM"È£òÁÑ∂ËÄåËá≥‚Ä¶‚Ä¶ \n"
 NOR, me);
 	}
-			if( (string)me->query("family/family_name")=="≈ÃÀø∂¥") {
-		message_vision(MAG"\nµ´º˚œºπ‚ÕÚµ¿£¨»≤ «ßÃı£¨π‚Êø≤”¿√£¨”≥ƒø…‰—€£¨“ªµ¿≤ ∫Á¥”ÃÏø’ªÆπ˝£¨$N"+ridemsg+MAG"ÀÊ≤ ∫Á∆Æ»ª∂¯÷¡°≠°≠ \n"
+			if( (string)me->query("family/family_name")=="Áõò‰∏ùÊ¥û") {
+		message_vision(MAG"\n‰ΩÜËßÅÈúûÂÖâ‰∏áÈÅìÔºåÁëûÂΩ©ÂçÉÊù°ÔºåÂÖâÂ©µÁÅøÁÉÇÔºåÊò†ÁõÆÂ∞ÑÁúºÔºå‰∏ÄÈÅìÂΩ©Ëôπ‰ªéÂ§©Á©∫ÂàíËøáÔºå$N"+ridemsg+MAG"ÈöèÂΩ©ËôπÈ£òÁÑ∂ËÄåËá≥‚Ä¶‚Ä¶ \n"
 NOR, me);
 	}
-            if( (string)me->query("family/family_name")=="ŒÂ◊Øπ€") {
-		message_vision(HIB"\n“ª’Û«Â∑Á¥µ¿¥£¨$N"+ridemsg+HIB"¥”ø’÷–Ωµ¬‰°≠°≠ \n"
+            if( (string)me->query("family/family_name")=="‰∫îÂ∫ÑËßÇ") {
+		message_vision(HIB"\n‰∏ÄÈòµÊ∏ÖÈ£éÂêπÊù•Ôºå$N"+ridemsg+HIB"‰ªéÁ©∫‰∏≠ÈôçËêΩ‚Ä¶‚Ä¶ \n"
 NOR, me);
 	}
-            if( (string)me->query("family/family_name")=="¥Û—©…Ω") {
-		message_vision(HIW"\nˆÆ ±º‰£¨¥Û—©∑◊∑…£¨—©ª®ÙÊÙÊ»ÁŒÌæÌ‘∆Ã⁄£¨¿‰∆¯«÷»À£¨$N"+ridemsg+HIW"“‡»Áæß”®ÃﬁÕ∏µƒ—©ª®ÀÊ∑Á∆Æœ¬°≠°≠ \n"
+            if( (string)me->query("family/family_name")=="Â§ßÈõ™Â±±") {
+		message_vision(HIW"\nÈúéÊó∂Èó¥ÔºåÂ§ßÈõ™Á∫∑È£ûÔºåÈõ™Ëä±Áø©Áø©Â¶ÇÈõæÂç∑‰∫ëËÖæÔºåÂÜ∑Ê∞î‰æµ‰∫∫Ôºå$N"+ridemsg+HIW"‰∫¶Â¶ÇÊô∂ËéπÂâîÈÄèÁöÑÈõ™Ëä±ÈöèÈ£éÈ£ò‰∏ã‚Ä¶‚Ä¶ \n"
  NOR, me);
 	}
-            if( (string)me->query("family/family_name")=="ƒœ∫£∆’Õ”…Ω") {
-		message_vision(HIY"\n…≤ƒ«º‰œÈ‘∆Á‘»∆£¨∑π‚ÕÚ’…£¨¡´ª®ÕÚ∂‰£¨¬Á“Ô≤ª∂œ£¨$N"+ridemsg+HIY"Ã§◊≈¡´ª®±¶◊˘£¨–Ï–ÏΩµ¬‰≥æº‰°≠°≠°≠\n"
+            if( (string)me->query("family/family_name")=="ÂçóÊµ∑ÊôÆÈôÄÂ±±") {
+		message_vision(HIY"\nÂàπÈÇ£Èó¥Á••‰∫ëÁº≠ÁªïÔºå‰ΩõÂÖâ‰∏á‰∏àÔºåËé≤Ëä±‰∏áÊúµÔºåÁªúÁªé‰∏çÊñ≠Ôºå$N"+ridemsg+HIY"Ë∏èÁùÄËé≤Ëä±ÂÆùÂ∫ßÔºåÂæêÂæêÈôçËêΩÂ∞òÈó¥‚Ä¶‚Ä¶‚Ä¶\n"
 NOR, me);
 	}
-            if( (string)me->query("family/family_name")=="∂´∫£¡˙π¨") {
-		message_vision(HIC"\nµ´º˚‘∆π‚ÁŒÁø£¨∞Îø’÷–∑¬∑≥Â≥ˆ“ªÃıÀÆ÷˘£¨$N"+ridemsg+HIC"¥”ÀÆ÷˘…œŒ»Œ»Ã¯¬‰µÿœ¬°≠°≠  \n"
+            if( (string)me->query("family/family_name")=="‰∏úÊµ∑ÈæôÂÆ´") {
+		message_vision(HIC"\n‰ΩÜËßÅ‰∫ëÂÖâÁº•ÁºàÔºåÂçäÁ©∫‰∏≠‰ªø‰ΩõÂÜ≤Âá∫‰∏ÄÊù°Ê∞¥Êü±Ôºå$N"+ridemsg+HIC"‰ªéÊ∞¥Êü±‰∏äÁ®≥Á®≥Ë∑≥ËêΩÂú∞‰∏ã‚Ä¶‚Ä¶  \n"
 NOR, me);
 	}
-            if( (string)me->query("family/family_name")=="ª‘∆∂¥") {
-		message_vision(RED"\n“ªÕ≈∫Ï…´µƒ—ÃŒÌ”ø¡Àπ˝¿¥,$N"+ridemsg+RED"Õª»ª¥”¿Ô√Ê±ƒ¡À≥ˆ¿¥. \n"
+            if( (string)me->query("family/family_name")=="ÁÅ´‰∫ëÊ¥û") {
+		message_vision(RED"\n‰∏ÄÂõ¢Á∫¢Ëâ≤ÁöÑÁÉüÈõæÊ∂å‰∫ÜËøáÊù•,$N"+ridemsg+RED"Á™ÅÁÑ∂‰ªéÈáåÈù¢Ëπ¶‰∫ÜÂá∫Êù•. \n"
 NOR, me);
 	}
-            if( (string)me->query("family/family_name")==" Ò…ΩΩ£≈…") {
-		message_vision(HIC"\n“ªµ¿¿∂π‚…¡π˝,$N"+ridemsg+HIC"¥”Ω£…œÃ¯¡Àœ¬¿¥°£ \n"
+            if( (string)me->query("family/family_name")=="ËúÄÂ±±ÂâëÊ¥æ") {
+		message_vision(HIC"\n‰∏ÄÈÅìËìùÂÖâÈó™Ëøá,$N"+ridemsg+HIC"‰ªéÂâë‰∏äË∑≥‰∫Ü‰∏ãÊù•„ÄÇ \n"
 NOR, me);
 	}
 
@@ -354,38 +354,38 @@ NOR, me);
 int help(object me)
 {
         write(@HELP
-÷∏¡Ó∏Ò Ω : fly|fei [ƒøµƒµÿ]
+Êåá‰ª§Ê†ºÂºè : fly|fei [ÁõÆÁöÑÂú∞]
 
-µ±ƒ„µƒµ¿––∫Õ∑®¡¶∏ﬂ«ø ±£¨ƒ„ø…“‘Ã⁄‘∆º›ŒÌ°£
+ÂΩì‰Ω†ÁöÑÈÅìË°åÂíåÊ≥ïÂäõÈ´òÂº∫Êó∂Ôºå‰Ω†ÂèØ‰ª•ËÖæ‰∫ëÈ©æÈõæ„ÄÇ
 
-ƒø«∞ƒ„ø…“‘∑…µΩµƒµÿ∑Ω£∫
-changan         ->≥§∞≤≥«                 kaifeng        ->ø™∑‚≥«
-stone           ->ª®π˚…Ωœ… Ø             sky            ->ƒœÃÏ√≈
-moon        	->¿•¬ÿ…Ω‘¬π¨             penglai        ->≈Ó¿≥œ…µ∫
-lingtai         ->¡ÈÃ®∑Ω¥Á…Ω        	 putuo      	->ƒœ∫£∆’Õ”…Ω
-xueshan	        ->¥Û—©…Ω∫Æ±˘π»           meishan        ->√∑…Ωπ‡Ω≠ø⁄
-wuzhuang        ->ÕÚ Ÿ…ΩŒÂ◊Øπ€
+ÁõÆÂâç‰Ω†ÂèØ‰ª•È£ûÂà∞ÁöÑÂú∞ÊñπÔºö
+changan         ->ÈïøÂÆâÂüé                 kaifeng        ->ÂºÄÂ∞ÅÂüé
+stone           ->Ëä±ÊûúÂ±±‰ªôÁü≥             sky            ->ÂçóÂ§©Èó®
+moon        	->ÊòÜ‰ªëÂ±±ÊúàÂÆ´             penglai        ->Ëì¨Ëé±‰ªôÂ≤õ
+lingtai         ->ÁÅµÂè∞ÊñπÂØ∏Â±±        	 putuo      	->ÂçóÊµ∑ÊôÆÈôÄÂ±±
+xueshan	        ->Â§ßÈõ™Â±±ÂØíÂÜ∞Ë∞∑           meishan        ->Ê¢ÖÂ±±ÁÅåÊ±üÂè£
+wuzhuang        ->‰∏áÂØøÂ±±‰∫îÂ∫ÑËßÇ
 
-baoxiang	->±¶œÛπ˙		 pingding  	->∆Ω∂•…Ω
-yalong    	->—π¡˙…Ω                 wuji           ->Œ⁄º¶π˙
-chechi		->≥µ≥Ÿπ˙ 		 tongtian	->Õ®ÃÏ∫”
-jindou  	->Ω∂µ…Ω 		 nuerguo	->≈Æ∂˘π˙
-dudi   		->∂æµ–…Ω 		 firemount	->ª—Ê…Ω
-jilei    	->ª˝¿◊…Ω 		 jisaiguo	->º¿»¸π˙
-jingjiling	->æ£º¨¡Î		 xiaoxitian	->–°Œ˜ÃÏ
-zhuzi		->÷Ï◊œπ˙		 qilin		->˜Ë˜Î…Ω
-pansi		->≈ÃÀø¡Î		 biqiu		->±»«π˙ 
-qinghua		->«Âª™◊Ø		 wudidong       ->Œﬁµ◊∂¥
-qinfa           ->«’∑®π˙                 fengxian	->∑Ôœ…ø§ 
-yinwu    	->“˛ŒÌ…Ω		 yuhua   	->”Òª™œÿ 
-baotou  	->±™Õ∑…Ω		 zhujie  	->÷ÒΩ⁄…Ω
-jinping 	->Ω∆Ω∏Æ		 qinglong	->«‡¡˙…Ω 
-tianzhu 	->ÃÏÛ√π˙		 maoying 	->√´”±…Ω 
-huangfeng 	->ª∆∑Á¡Î		 heifeng 	->∫⁄∑Á…Ω
-guanyin 	->π€“Ù‘∫		 yingjian 	->”•≥ÓΩß
-kusong          ->ø›À…Ωß                 sisheng 	->Àƒ •…Ω◊Ø
-shuangcha 	->À´≤Ê¡Î		 yunzhan 	->‘∆’ª∂¥
-lingshan        ->¡È…Ω                    
+baoxiang	->ÂÆùË±°ÂõΩ		 pingding  	->Âπ≥È°∂Â±±
+yalong    	->ÂéãÈæôÂ±±                 wuji           ->‰πåÈ∏°ÂõΩ
+chechi		->ËΩ¶ËøüÂõΩ 		 tongtian	->ÈÄöÂ§©Ê≤≥
+jindou  	->ÈáëÂÖúÂ±± 		 nuerguo	->Â•≥ÂÑøÂõΩ
+dudi   		->ÊØíÊïåÂ±± 		 firemount	->ÁÅ´ÁÑ∞Â±±
+jilei    	->ÁßØÈõ∑Â±± 		 jisaiguo	->Á•≠ËµõÂõΩ
+jingjiling	->ËçÜÊ£òÂ≤≠		 xiaoxitian	->Â∞èË•øÂ§©
+zhuzi		->Êú±Á¥´ÂõΩ		 qilin		->È∫íÈ∫üÂ±±
+pansi		->Áõò‰∏ùÂ≤≠		 biqiu		->ÊØî‰∏òÂõΩ 
+qinghua		->Ê∏ÖÂçéÂ∫Ñ		 wudidong       ->Êó†Â∫ïÊ¥û
+qinfa           ->Èí¶Ê≥ïÂõΩ                 fengxian	->Âá§‰ªôÈÉ° 
+yinwu    	->ÈöêÈõæÂ±±		 yuhua   	->ÁéâÂçéÂéø 
+baotou  	->Ë±πÂ§¥Â±±		 zhujie  	->Á´πËäÇÂ±±
+jinping 	->ÈáëÂπ≥Â∫ú		 qinglong	->ÈùíÈæôÂ±± 
+tianzhu 	->Â§©Á´∫ÂõΩ		 maoying 	->ÊØõÈ¢ñÂ±± 
+huangfeng 	->ÈªÑÈ£éÂ≤≠		 heifeng 	->ÈªëÈ£éÂ±±
+guanyin 	->ËßÇÈü≥Èô¢		 yingjian 	->Èπ∞ÊÑÅÊ∂ß
+kusong          ->ÊûØÊùæÊ∂ß                 sisheng 	->ÂõõÂú£Â±±Â∫Ñ
+shuangcha 	->ÂèåÂèâÂ≤≠		 yunzhan 	->‰∫ëÊ†àÊ¥û
+lingshan        ->ÁÅµÂ±±                    
 
 HELP
         );

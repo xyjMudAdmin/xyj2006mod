@@ -6,10 +6,10 @@ int random_go(object me, string* dirs);
 void create()
 {
        reload("xiaoer");
-       set_name("µêĞ¡¶ş", ({"xiao er","xiaoer","xiao","waiter","er"}));
+       set_name("åº—å°äºŒ", ({"xiao er","xiaoer","xiao","waiter","er"}));
        set("shop_id",({"waiter","xiaoer","xiao","er"}));
-       set("shop_title","µêĞ¡¶ş");
-       set("gender", "ÄĞĞÔ");
+       set("shop_title","åº—å°äºŒ");
+       set("gender", "ç”·æ€§");
         set("combat_exp", 1000);
        set("age", 26);
        set("per", 14);
@@ -59,8 +59,8 @@ void greeting(object ob)
         if( !ob || !visible(ob) || environment(ob) != environment() ) return;
         switch( random(3) ) {  // 1/3 chance to greet.
                 case 0:
-                        say( name()+"Ğ¦ßäßäµØËµµÀ£ºÕâÎ»" +RANK_D->query_respect(ob)
-                                + "£¬½øÀ´ĞªĞª½Å£¬ºÈÁ½ÖÑ°É¡£\n");
+                        say( name()+"ç¬‘å’ªå’ªåœ°è¯´é“ï¼šè¿™ä½" +RANK_D->query_respect(ob)
+                                + "ï¼Œè¿›æ¥æ­‡æ­‡è„šï¼Œå–ä¸¤ç›…å§ã€‚\n");
                         break;
         }
 }
@@ -79,21 +79,21 @@ void clear_room()
         if(environment(this_object())){
         inv = all_inventory(environment(this_object()));
       
-        say(name()+"±§Ç¸µØËµµÀ£º¡°Ğ¡µêÇåÉ¨£¬¸÷Î»¿Í¹ÙÔ­ÁÂÔò¸ö¡£¡±\n");
+        say(name()+"æŠ±æ­‰åœ°è¯´é“ï¼šâ€œå°åº—æ¸…æ‰«ï¼Œå„ä½å®¢å®˜åŸè°…åˆ™ä¸ªã€‚â€\n");
       
 
         if ( sizeof(inv) <= 0 ) return ;
 
         for (i = 0;i <sizeof(inv);i++)
         {
-                if(inv[i]->query("race")=="Ò°ÊŞ")
+                if(inv[i]->query("race")=="é‡å…½")
                 {
                         room = place1[random(5)];
-                        say(inv[i]->query("name")+"±»"+name()+"ÓÃÉ¨Öã¸ÏÁË³öÈ¥¡£\n");
+                        say(inv[i]->query("name")+"è¢«"+name()+"ç”¨æ‰«å¸šèµ¶äº†å‡ºå»ã€‚\n");
                         inv[i]->set_temp("no_return",0);
                         inv[i]->set_temp("rider",0);
                         inv[i]->move(room);
-                        tell_room(environment(inv[i]), inv[i]->query("name")+"±»"+name()+"´Ó¿ÍÕ»¸ÏÁË³öÀ´¡£\n");
+                        tell_room(environment(inv[i]), inv[i]->query("name")+"è¢«"+name()+"ä»å®¢æ ˆèµ¶äº†å‡ºæ¥ã€‚\n");
                         race++;
                 }
                 else if(!inv[i]->is_character()&&!inv[i]->query("board_id")) 
@@ -107,8 +107,8 @@ void clear_room()
 
                  }
         }
-      if(race+obj==0) say(name()+"²»»³ºÃÒâµÄÉ¨ÁË°ëÌì£¬·¢ÏÖÃ»Ê²Ã´¿ÉÒÔ´òÉ¨µÄ£¬âóâóµÄ×ø»ØÁË¹ñÌ¨¡£\n");
-      CHANNEL_D->do_channel(this_object(),"sys","¸Ï×ß×øÆï"+chinese_number(race)+"Ö»£¬ÇåÀíÀ¬»ø"+chinese_number(obj)+"¼ş¡£\n");
+      if(race+obj==0) say(name()+"ä¸æ€€å¥½æ„çš„æ‰«äº†åŠå¤©ï¼Œå‘ç°æ²¡ä»€ä¹ˆå¯ä»¥æ‰“æ‰«çš„ï¼Œæ€æ€çš„åå›äº†æŸœå°ã€‚\n");
+      CHANNEL_D->do_channel(this_object(),"sys","èµ¶èµ°åéª‘"+chinese_number(race)+"åªï¼Œæ¸…ç†åƒåœ¾"+chinese_number(obj)+"ä»¶ã€‚\n");
      }
       remove_call_out("clear_room");
       call_out("clear_room",300);
@@ -117,7 +117,7 @@ int accept_object(object who, object ob)
 {
    if (ob->query("money_id") && ob->value() >= 300) 
    {
-     tell_object(who, "Ğ¡¶şÒ»¹şÑü£¬ËµµÀ£º¶àĞ»ÄúÀÏ£¬¿Í¹ÙÇëÉÏÂ¥ĞªÏ¢¡£\n");
+     tell_object(who, "å°äºŒä¸€å“ˆè…°ï¼Œè¯´é“ï¼šå¤šè°¢æ‚¨è€ï¼Œå®¢å®˜è¯·ä¸Šæ¥¼æ­‡æ¯ã€‚\n");
      who->set_temp("rent_paid",1);
      return 1;
    }

@@ -4,15 +4,15 @@ inherit ITEM;
 
 void create()
 {
-    set_name("ÌúºĞ",({"deposit box","box"}));
+    set_name("é“ç›’",({"deposit box","box"}));
     set_weight(1000);
     set_max_encumbrance(10000);
     if( clonep() )
          set_default_object(__FILE__);
     else
      {
-         set("unit", "Ö»");
-         set("long", "ÕâÊÇÒ»Ö»ÓÃÀ´¼Ä´æ¶«Î÷µÄÌúºĞ(Deposit box)¡£\n");
+         set("unit", "åª");
+         set("long", "è¿™æ˜¯ä¸€åªç”¨æ¥å¯„å­˜ä¸œè¥¿çš„é“ç›’(Deposit box)ã€‚\n");
          set("value", 1000);
      }
 }
@@ -27,11 +27,11 @@ int do_mark(string arg)
 {
     object who=this_player();
     object me=this_object();
-    if (!arg) return notify_fail("ÄãÏëÔÚÌúºĞÉÏ±ê¼ÇÊ²Ã´?\n");
+    if (!arg) return notify_fail("ä½ æƒ³åœ¨é“ç›’ä¸Šæ ‡è®°ä»€ä¹ˆ?\n");
     if (stringp(me->query("mark"))) 
-      tell_object(who,"Äã½«ºĞ×ÓÉÏÔ­ÓĞµÄ±ê¼Ç²ÁÈ¥¡£\n");
+      tell_object(who,"ä½ å°†ç›’å­ä¸ŠåŸæœ‰çš„æ ‡è®°æ“¦å»ã€‚\n");
     me->set("mark",arg);
-    tell_object(who,"ÄãÔÚºĞ×ÓÉÏ¿ÌÉÏ¡°"+arg+"¡±µÄ×ÖÑù¡£\n");
-    me->set("long","Ò»¸öÌúºĞ,ÉÏÃæ¿Ì×Å¡°"+arg+"¡±µÄ×ÖÑù¡£\n");
+    tell_object(who,"ä½ åœ¨ç›’å­ä¸Šåˆ»ä¸Šâ€œ"+arg+"â€çš„å­—æ ·ã€‚\n");
+    me->set("long","ä¸€ä¸ªé“ç›’,ä¸Šé¢åˆ»ç€â€œ"+arg+"â€çš„å­—æ ·ã€‚\n");
     return 1;
 }    

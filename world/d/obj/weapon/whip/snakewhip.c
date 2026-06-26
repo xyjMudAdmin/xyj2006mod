@@ -7,18 +7,18 @@ inherit WHIP;
 
 void create()
 {
-set_name(HIW "ÁéÉß±Ş" NOR, ({"snake whip", "whip"}));
+set_name(HIW "çµè›‡é­" NOR, ({"snake whip", "whip"}));
         set_weight(500);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
 
-set("long","ÁÖÔÂÈçºÍÀîåĞÒ£¹²´³ÉßÑ¨£¬½«ÉßÑıµÄÆ¤×ö³ÉµÄ±Ş×Ó¡£\n");
-                set("unit", "Ìõ");
+set("long","æ—æœˆå¦‚å’Œæé€é¥å…±é—¯è›‡ç©´ï¼Œå°†è›‡å¦–çš„çš®åšæˆçš„é­å­ã€‚\n");
+                set("unit", "æ¡");
 	set("replace_file", "/d/obj/weapon/whip/pibian");
 set("value", 15000);
- set("wield_msg", "$N×óÊÖÒ»Ë¦£¬Ò»ÌõÉßĞÍÆ¤±ŞÈÆÑü¶ø³ö\n");
-		set("unwield_msg", "$N°ÑÊÖÖĞ$n²ø»ØÑü¼ä£®\n");
+ set("wield_msg", "$Nå·¦æ‰‹ä¸€ç”©ï¼Œä¸€æ¡è›‡å‹çš®é­ç»•è…°è€Œå‡º\n");
+		set("unwield_msg", "$NæŠŠæ‰‹ä¸­$nç¼ å›è…°é—´ï¼\n");
 		set("weapon_prop/courage", 5);
         }
         init_whip(60);
@@ -28,5 +28,5 @@ set("value", 15000);
 mixed hit_ob(object me, object victim)
 {
 victim->apply_condition("snake_poison",(int)victim->query_condition("snake_poison")+random(3));
-message_vision("$NÉí×ÓÒ»²ü£¬Á³É«°×ÁËĞí¶à£¡\n", victim);
+message_vision("$Nèº«å­ä¸€é¢¤ï¼Œè„¸è‰²ç™½äº†è®¸å¤šï¼\n", victim);
 }

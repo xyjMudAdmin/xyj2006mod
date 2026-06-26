@@ -1,4 +1,4 @@
-// pangu.c ÅÌ¹Å
+// pangu.c ç›˜å¤
 //lestat
 #include <ansi.h>
 
@@ -9,9 +9,9 @@ string unjiebai();
 
 void create()
 {
-        set_name(HIR"ÅÌ¹Å"NOR, ({ "pan gu","gu" }) );
-        set("title", HIR"¿ªÌì±ÙµØ"NOR);
-        set("gender", "ÄĞĞÔ" );
+        set_name(HIR"ç›˜å¤"NOR, ({ "pan gu","gu" }) );
+        set("title", HIR"å¼€å¤©è¾Ÿåœ°"NOR);
+        set("gender", "ç”·æ€§" );
         set("age", 44);
         set("str", 50);
         set("cor", 30);
@@ -19,7 +19,7 @@ void create()
         set("int", 30);
         set("per", 30);
         set("long",
-                "ÉÏ¹ÅÕıÉñ,¿ªÌì±ÙµØ!\n");
+                "ä¸Šå¤æ­£ç¥,å¼€å¤©è¾Ÿåœ°!\n");
         set("max_force", 15000);
         set("force", 15000);
         set("force_factor", 120);
@@ -57,7 +57,7 @@ void create()
         set_temp("apply/defense",200);
         set_skill("dodge", 250);
         set_skill("unarmed", 300);
-        create_family("½«¾ü¸®", 1, "À¶");
+        create_family("å°†å†›åºœ", 1, "è“");
         setup();
         carry_object("/d/obj/armor/jinjia")->wear();
 
@@ -70,7 +70,7 @@ int recruit_apprentice(object ob)
 {
   if( ::recruit_apprentice(ob) )
     ob->set("class", "fighter");
-    ob->set("title", HIR"ÅÌ¹Å¹í¸«´«ÈË"NOR);
+    ob->set("title", HIR"ç›˜å¤é¬¼æ–§ä¼ äºº"NOR);
 }
 
 void attempt_apprentice(object ob)
@@ -78,19 +78,19 @@ void attempt_apprentice(object ob)
         ob=this_player();
   
   if (ob->query("obstacle/number") < 26) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Äã½­ºşÔÄÀúÌ«Ç³ÁË£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "ä½ æ±Ÿæ¹–é˜…å†å¤ªæµ…äº†ï¼\n");
         command("sigh");
         return;
         }
  if( (int)ob->query("pending/kick_out")) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÀÏ·òÆ½Éú×îºŞ²»ÖÒ²»ÒåÖ®ÈË£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "è€å¤«å¹³ç”Ÿæœ€æ¨ä¸å¿ ä¸ä¹‰ä¹‹äººï¼\n");
         command("heng");
         return;
         }
   if (ob->query("combat_exp") < 1000000)
     {
        command("sigh");
-       command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÄãÎä¹¦¸ùµ×Ì«²îÁË£¡\n");
+       command("say è¿™ä½" + RANK_D->query_respect(ob) + "ä½ æ­¦åŠŸæ ¹åº•å¤ªå·®äº†ï¼\n");
        return ;
      }
     command("haha");

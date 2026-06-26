@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // preach.c
@@ -17,24 +17,24 @@ int cast(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­²¼µÀ£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°å¸ƒé“ï¼Ÿ\n");
 
-	if( me->query("family/family_name")!="·½´çÉ½ÈıĞÇ¶´")
-	        return notify_fail("Ö»ÓĞµÀÑ§ÔìÒè¼«¸ßµÄµÀ¼ÒÃÅÏÂ²ÅÄÜ²¼µÀ¡£\n");
+	if( me->query("family/family_name")!="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´")
+	        return notify_fail("åªæœ‰é“å­¦é€ è¯£æé«˜çš„é“å®¶é—¨ä¸‹æ‰èƒ½å¸ƒé“ã€‚\n");
 	if( me->query_temp("preaching") )
-		return notify_fail("ÄãÕıÔÚ²¼µÀ£¡\n");
+		return notify_fail("ä½ æ­£åœ¨å¸ƒé“ï¼\n");
 	if( me->is_fighting() )
-                return notify_fail("²»¿ÉÒÔÒ»±ß´ò¼ÜÒ»±ß²¼µÀ£¡\n");
+                return notify_fail("ä¸å¯ä»¥ä¸€è¾¹æ‰“æ¶ä¸€è¾¹å¸ƒé“ï¼\n");
 	if( target->is_fighting() ) 
-                return notify_fail(target->name() + "ÕıÔÚ´ò¼Ü£¬Ã»¿ÕÀíÄã£¡\n");
+                return notify_fail(target->name() + "æ­£åœ¨æ‰“æ¶ï¼Œæ²¡ç©ºç†ä½ ï¼\n");
 
         if((int)me->query("mana") < 70 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("sen") < 70 )
-                return notify_fail("ÄãÎŞ·¨¼¯ÖĞ¾«Á¦£¡\n");
+                return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
         
-        write("ÄãÒª²¼µÀËûÉíÉÏµÄÊ²Ã´¶«Î÷£¿");
+        write("ä½ è¦å¸ƒé“ä»–èº«ä¸Šçš„ä»€ä¹ˆä¸œè¥¿ï¼Ÿ");
         input_to( (: call_other, __FILE__, "select_object", me, target :));        
         return 1;
 }
@@ -45,7 +45,7 @@ void select_object(object me, object target, string name)
 	int sp,dp;
 	
 	if(!name||name==""){
-		write("Í£Ö¹²¼µÀ¡£\n");
+		write("åœæ­¢å¸ƒé“ã€‚\n");
 		return;
 	}        
 
@@ -53,32 +53,32 @@ void select_object(object me, object target, string name)
 		object *inv;
 		inv = all_inventory(target);
 		if( !sizeof(inv) ){
-			write( target->name() + "ÉíÉÏ¿´ÆğÀ´Ã»ÓĞÊ²÷áÈÃÄãÖµµÃ²¼µÀ¶«Î÷¡£\n");
+			write( target->name() + "èº«ä¸Šçœ‹èµ·æ¥æ²¡æœ‰ä»€éº½è®©ä½ å€¼å¾—å¸ƒé“ä¸œè¥¿ã€‚\n");
 			return;
 		}
 		ob = inv[random(sizeof(inv))];
 	}
 
 	if ( ob->query("no_drop") || ob->query("owner")){
-		write(target->name()+"ºÃÏó²»»áÀí»áÄãËÆµÄ¡£\n");
+		write(target->name()+"å¥½è±¡ä¸ä¼šç†ä¼šä½ ä¼¼çš„ã€‚\n");
 		return;
 	}
 
 	sp = (int)me->query_skill("dao",1) * (int)me->query_skill("dao",1) 
 	 + (int)me->query_cps() * (int)me->query_cps() * (int)me->query_cps() ;
 	if( sp < 5000 ){
-	    write("Äã»¹Ã»ÓĞµ½´ï²¼µÀµÄ½×¶Î¡£\n");
+	    write("ä½ è¿˜æ²¡æœ‰åˆ°è¾¾å¸ƒé“çš„é˜¶æ®µã€‚\n");
 	    return;
 	}
 	dp = (int) target->query("faith")-(int)target->query("bellicosity") + 
 	(int)target->query_cps() * (int)target->query_cps() * (int)target->query_cps() * (int)target->query_cps() +
 	(int)target->query_int()*(int)target->query_int()*(int)target->query_int();
-	tell_object(me, "Äã×¯ÑÏµØÏò" + target->name() + "ËßËµÉí´§"
-			+ ob->query("unit") + ob->name() +"µÄÖÖÖÖ»µ´¦...\n\n");
-	tell_object(target, me->name() + "ÂúÃæ×¯ÑÏ£¬ÏòÄãÄÍĞÄËßËµµÀ£ºÕâÎ»" + RANK_D->query_respect(target) + "£¬ÈËÉúÈçÃÎ£¬·ÅÆú" 
-			+ ob->query("unit") + ob->name() + "°É ...£¡\n\n");
-	message("vision", "Ö»¼û" + me->name() + "ÂúÃæ×¯ÑÏ£¬ÉñÇéÑÏËà£¬\nÏò" 
-		+ target->name() + "²»ÑáÆä·³µØ²¼µÀ×Å£®£®£®",environment(me), ({ me, target }) );
+	tell_object(me, "ä½ åº„ä¸¥åœ°å‘" + target->name() + "è¯‰è¯´èº«æ£"
+			+ ob->query("unit") + ob->name() +"çš„ç§ç§åå¤„...\n\n");
+	tell_object(target, me->name() + "æ»¡é¢åº„ä¸¥ï¼Œå‘ä½ è€å¿ƒè¯‰è¯´é“ï¼šè¿™ä½" + RANK_D->query_respect(target) + "ï¼Œäººç”Ÿå¦‚æ¢¦ï¼Œæ”¾å¼ƒ" 
+			+ ob->query("unit") + ob->name() + "å§ ...ï¼\n\n");
+	message("vision", "åªè§" + me->name() + "æ»¡é¢åº„ä¸¥ï¼Œç¥æƒ…ä¸¥è‚ƒï¼Œ\nå‘" 
+		+ target->name() + "ä¸åŒå…¶çƒ¦åœ°å¸ƒé“ç€ï¼ï¼ï¼",environment(me), ({ me, target }) );
 
 	if( ob->query("equipped"))dp=dp*2;
 	
@@ -95,33 +95,33 @@ private void compelete_preach(object me, object target, object ob, int sp, int d
 
 	me->delete_temp("preaching");
         if(!target) {
-                tell_object(me, "Ì«¿ÉÏ§ÁË£¬Äã¸ø²¼µÀµÄÈËÒÑ¾­²»¼ûÁË¡£\n");
+                tell_object(me, "å¤ªå¯æƒœäº†ï¼Œä½ ç»™å¸ƒé“çš„äººå·²ç»ä¸è§äº†ã€‚\n");
                 return;
         }
 	if( environment(target) != environment(me) ) {
-		tell_object(me, "Ì«¿ÉÏ§ÁË£¬Äã¸ø²¼µÀµÄÈËÒÑ¾­×ßÁË¡£\n");
+		tell_object(me, "å¤ªå¯æƒœäº†ï¼Œä½ ç»™å¸ƒé“çš„äººå·²ç»èµ°äº†ã€‚\n");
 		return;
 	}
 
 	if(!target->query("spi")) {
-		tell_object(me,target->name()+"¶ÔÄãµÄ²¼µÀÎŞ¶¯ÓÚÖÔ£¡\n");
+		tell_object(me,target->name()+"å¯¹ä½ çš„å¸ƒé“æ— åŠ¨äºè¡·ï¼\n");
 		return;
 	}
 	if( living(target) && (random(sp+dp) > dp) && ob->move(environment(me))) 
 	{
-		message_vision("$NÌı×Å$nµÄ²¼µÀ£¬ÉîÓĞ¸Ğ´¥£¬Ò»¼¤¶¯£¬½«Ò»" 
-				+ ob->query("unit") + ob->name() + "¶ªÔÚµØÏÂ¡£\n",target,me);
+		message_vision("$Nå¬ç€$nçš„å¸ƒé“ï¼Œæ·±æœ‰æ„Ÿè§¦ï¼Œä¸€æ¿€åŠ¨ï¼Œå°†ä¸€" 
+				+ ob->query("unit") + ob->name() + "ä¸¢åœ¨åœ°ä¸‹ã€‚\n",target,me);
 		me->start_busy(1);
 	} 
 	else 
 	{
 		if( random(sp+dp) > dp/2 ) {
-                message_vision("$NÏóÒ»¿éÍçÊ¯°ã£¬¶Ô$nµÄ²¼µÀºÁ²»Àí»á¡£\n", target,me);
+                message_vision("$Nè±¡ä¸€å—é¡½çŸ³èˆ¬ï¼Œå¯¹$nçš„å¸ƒé“æ¯«ä¸ç†ä¼šã€‚\n", target,me);
                 me->start_busy(3);
 			return;
 		}
 		else
-		message_vision("$NºİºİµØµÉÁË$nÒ»ÑÛ£¬ºÈµÀ£ºÕæÌÖÑá£¡È¥ËÀÁË°É£¡\n", target,me);
+		message_vision("$Nç‹ ç‹ åœ°çªäº†$nä¸€çœ¼ï¼Œå–é“ï¼šçœŸè®¨åŒï¼å»æ­»äº†å§ï¼\n", target,me);
 		if(!environment(target)->query("no_fight"))	
 		target->fight_ob(me);
 		me->start_busy(3);

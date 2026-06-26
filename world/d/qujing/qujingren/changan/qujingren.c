@@ -1,4 +1,4 @@
-// È¡¾­ÈË-³¤°²Ä£¿é
+// å–ç»äºº-é•¿å®‰æ¨¡å—
 
 #include "/d/qujing/qujingren/qujingren.c"
 

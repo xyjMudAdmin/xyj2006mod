@@ -10,16 +10,16 @@ int  timer_pick(object ob);
 
 void create ()
 {
-	set ("short", "¶¨·çÖùÉÏ");
+	set ("short", "å®šé£æŸ±ä¸Š");
 	set ("long", @LONG
 
-ÅÀÉÏÀ´²Å¿´Çå³ş£¬ÄÇ·Å¹âµÄÔ­À´ÊÇÒ»¿ÅºËÌÒ´óĞ¡µÄÃ÷Öé(ming zhu)¡£
+çˆ¬ä¸Šæ¥æ‰çœ‹æ¸…æ¥šï¼Œé‚£æ”¾å…‰çš„åŸæ¥æ˜¯ä¸€é¢—æ ¸æ¡ƒå¤§å°çš„æ˜ç (ming zhu)ã€‚
 
 LONG);
 
 	set("item_desc", ([ /* sizeof() == 1 */
-  		"ming zhu" : "Ò»¿Å»ëÔ²µÄÖé×Ó£¬ÇÉÃîµÄÇ¶ÔÚÌúÖùÉÏ£¬Öé×Ó·¢³öµ­µ­µÄ¹âÔÎ£¬
-¿´ÉÏÈ¥ëüëüëÊëÊµÄ£¬Äã²»½ûÉìÊÖ¹ıÈ¥£¬Ïë°ÑËüÈ¡³öÀ´¡£
+  		"ming zhu" : "ä¸€é¢—æµ‘åœ†çš„ç å­ï¼Œå·§å¦™çš„åµŒåœ¨é“æŸ±ä¸Šï¼Œç å­å‘å‡ºæ·¡æ·¡çš„å…‰æ™•ï¼Œ
+çœ‹ä¸Šå»æœ¦æœ¦èƒ§èƒ§çš„ï¼Œä½ ä¸ç¦ä¼¸æ‰‹è¿‡å»ï¼Œæƒ³æŠŠå®ƒå–å‡ºæ¥ã€‚
 ",
 ]));
 
@@ -51,8 +51,8 @@ int do_bite(string arg)
    object ob;
    string realzhu="/d/qujing/huangfeng/obj/dingfengzhu.c";
 
-   if(!arg||(arg!="zhu"&&arg!="Ã÷Öé"&&arg!="ming zhu"&&arg!="Öé" && arg!="mingzhu"))
-     return notify_fail("ÄãÒªÒ§Ë­£¿\n");
+   if(!arg||(arg!="zhu"&&arg!="æ˜ç "&&arg!="ming zhu"&&arg!="ç " && arg!="mingzhu"))
+     return notify_fail("ä½ è¦å’¬è°ï¼Ÿ\n");
 
    if(me->query("no_zhu")==0)
        {
@@ -64,11 +64,11 @@ int do_bite(string arg)
     me->set("no_zhu",1);
     remove_call_out("timer_pick");
     call_out("timer_pick",900,me);
-  message_vision(HIC"Ö»¼ûÒ»µÀÏ¼¹âÉÁ¹ı£¬ÄãµÄÑÛÇ°¶ÙÊ±Ò»ÁÁ¡£\n"NOR,who);
-  message_vision(HIC"$NÕÅ¿ª×ì£¬ÇáÇáÒ§ÆğÒ»¿ÅÉÁÁÁµÄÃ÷Öé£¡\n"NOR,who);
+  message_vision(HIC"åªè§ä¸€é“éœå…‰é—ªè¿‡ï¼Œä½ çš„çœ¼å‰é¡¿æ—¶ä¸€äº®ã€‚\n"NOR,who);
+  message_vision(HIC"$Nå¼ å¼€å˜´ï¼Œè½»è½»å’¬èµ·ä¸€é¢—é—ªäº®çš„æ˜ç ï¼\n"NOR,who);
   who->set_temp("obstacle/huangfeng_zhu_getted",1);
      }
-else   message_vision(HIY"$NÓÃ×ìÈ¥Ò§ÄÇÃ÷Öé£¬Í»È»ÑÛÇ°Ò»»¨£¬ÄıÉñÔÙ¿´Ê±£¬¹âÃ£ÏûÉ¢£¬ÄÇÀïÊ²Ã´¶¼Ã»ÓĞ£¡\n"NOR,who);
+else   message_vision(HIY"$Nç”¨å˜´å»å’¬é‚£æ˜ç ï¼Œçªç„¶çœ¼å‰ä¸€èŠ±ï¼Œå‡ç¥å†çœ‹æ—¶ï¼Œå…‰èŒ«æ¶ˆæ•£ï¼Œé‚£é‡Œä»€ä¹ˆéƒ½æ²¡æœ‰ï¼\n"NOR,who);
   return 1;
 }
 
@@ -81,6 +81,6 @@ int timer_pick(object ob)
 int do_get(string arg)
 {
 object who=this_player();
-  message_vision(HIC"$NÕıÀÎÀÎ±§×ÅÌúÖù£¬Î¨¿ÖÒ»¸ö²»Ğ¡ĞÄµøÏÂÈ¥£¬¿´Ñù×ÓÊÇÌÚ²»³öÊÖÀ´ÄÃ¶«Î÷ÁË£¡\n"NOR,who);
+  message_vision(HIC"$Næ­£ç‰¢ç‰¢æŠ±ç€é“æŸ±ï¼Œå”¯æä¸€ä¸ªä¸å°å¿ƒè·Œä¸‹å»ï¼Œçœ‹æ ·å­æ˜¯è…¾ä¸å‡ºæ‰‹æ¥æ‹¿ä¸œè¥¿äº†ï¼\n"NOR,who);
 return 1;
 }

@@ -11,10 +11,10 @@ mapping *all_biao;
 
 void create()
 {
-	set_name("Ë®Â½´ó»á±¨Ãû±í", ({ "biao"}) );
+	set_name("æ°´é™†å¤§ä¼šæŠ¥åè¡¨", ({ "biao"}) );
 	set("long",
-		"Èç¹ûÄãÒª±¨Ãû²Î¼ÓË®Â½´ó»áÇëÓÃ(baoming),²é¿´ÓĞË­±¨ÁËÃûÇëÓÃ(chakan)¡£\n");
-	set("unit", "ÕÅ");
+		"å¦‚æœä½ è¦æŠ¥åå‚åŠ æ°´é™†å¤§ä¼šè¯·ç”¨(baoming),æŸ¥çœ‹æœ‰è°æŠ¥äº†åè¯·ç”¨(chakan)ã€‚\n");
+	set("unit", "å¼ ");
 	set("no_put", 1);
 	set("no_get", 1);
 	set_weight(900000000);
@@ -44,9 +44,9 @@ int do_baoming()
 	age = me->query("age");
 		
 	if (me->query("sldh1"))
-	   return notify_fail("ÄãÒÑ¾­±¨ÃûÁË¡£\n");
+	   return notify_fail("ä½ å·²ç»æŠ¥åäº†ã€‚\n");
 	if (age < 16)
-	   return notify_fail("16ËêÒÔÉÏ²ÅÄÜ±¨Ãû¡£\n");
+	   return notify_fail("16å²ä»¥ä¸Šæ‰èƒ½æŠ¥åã€‚\n");
 	
 	biao = ([]);	
 	pingjia = "/cmds/usr/top.c"->get_score(me);
@@ -66,7 +66,7 @@ int do_baoming()
 	
 	save();
 	
-	tell_object(me,"±¨Ãû³É¹¦£¬×£ÄãÄÃ¸öºÃÃû´Î£¬Çë¿´×îĞÂµÄ¹æÔò£¨help sldh_rules£©£¡\n");
+	tell_object(me,"æŠ¥åæˆåŠŸï¼Œç¥ä½ æ‹¿ä¸ªå¥½åæ¬¡ï¼Œè¯·çœ‹æœ€æ–°çš„è§„åˆ™ï¼ˆhelp sldh_rulesï¼‰ï¼\n");
 	return 1;
 }
 
@@ -78,15 +78,15 @@ int do_chakan()
 	
 	if( !pointerp(all_biao) || !number ) 
 		{
-			write("\n»¹Ã»ÓĞÈË±¨Ãû¡£\n");
+			write("\nè¿˜æ²¡æœ‰äººæŠ¥åã€‚\n");
 			return 1;
 		}
 		
 	list = sort_array(all_biao, (: top_list1 :));
 	list = sort_array(list, (: top_list2 :));
 	
-	write("ÒÑÓĞ "+number+" ¸öÍæ¼Ò±¨Ãû£º
-ID           Ãû×Ö         ×ÛºÏÆÀ¼Û       ÄêÁä
+	write("å·²æœ‰ "+number+" ä¸ªç©å®¶æŠ¥åï¼š
+ID           åå­—         ç»¼åˆè¯„ä»·       å¹´é¾„
 -----------------------------------------------\n");
 	for (i=0;i<number;i++)
 	printf("%-10s   %-10s    %-4d           %d \n",

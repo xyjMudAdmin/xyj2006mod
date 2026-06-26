@@ -3,16 +3,16 @@ inherit ITEM;
 
 void create()
 {
-        set_name(HIY"·¢»ÆÁËµÄÖ½"NOR, ({ "yellow paper", "paper", "Ö½"}) );
+        set_name(HIY"å‘é»„äº†çš„çº¸"NOR, ({ "yellow paper", "paper", "çº¸"}) );
         set_weight(50);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "ÕÅ");
-                set("long", "Ò»ÕÅÒÑ¾­·¢»ÆÁËµÄÖ½£¬ÉÏÃæµÄ×Ö¼£²ÐÈ±²»È«£¬ÄãÒþÔ¼¿É±æ
-        Ê¼»ÊÁê                   
-                      ±¦²Ø    ¶« 
-¼¸¸ö×Ö¡£
+                set("unit", "å¼ ");
+                set("long", "ä¸€å¼ å·²ç»å‘é»„äº†çš„çº¸ï¼Œä¸Šé¢çš„å­—è¿¹æ®‹ç¼ºä¸å…¨ï¼Œä½ éšçº¦å¯è¾¨
+        å§‹çš‡é™µ                   
+                      å®è—    ä¸œ 
+å‡ ä¸ªå­—ã€‚
 \n");
                 
         }
@@ -29,11 +29,11 @@ int do_remember(string arg)
 
    me = this_player();
 
-   if (!arg || (arg != "yellow paper" && arg != "·¢»ÆÁËµÄÖ½"))
+   if (!arg || (arg != "yellow paper" && arg != "å‘é»„äº†çš„çº¸"))
       return 0;
    else {
-      tell_object(me, "Äã×ìÀïà½àì×ÅÊ¼»ÊÁê£¬±¦²Ø£¬¶«Õâ¼¸¸ö×Ö£¬²¢ÀÎÀÎµØ¼ÇÔÚÁËÐÄÀï¡£\n");
-      me->set_temp("mark/Ê¼»ÊÁê",1);
+      tell_object(me, "ä½ å˜´é‡Œå˜Ÿå›”ç€å§‹çš‡é™µï¼Œå®è—ï¼Œä¸œè¿™å‡ ä¸ªå­—ï¼Œå¹¶ç‰¢ç‰¢åœ°è®°åœ¨äº†å¿ƒé‡Œã€‚\n");
+      me->set_temp("mark/å§‹çš‡é™µ",1);
       return 1;
    }
    return 0; 

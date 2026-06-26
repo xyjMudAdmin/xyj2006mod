@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥žè¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼Žï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 //standroom.c used by weiqi...others may hate this format:D
@@ -11,12 +11,12 @@ void check_time(object where);
 int do_hear();
 void create ()
 {
-   set ("short", "¶«Îä³¡");
+   set ("short", "ä¸œæ­¦åœº");
    set ("long", @LONG
 
-·ÅÑÛÍûÈ¥£¬Õâ×ù±ù¹¬Í¨ÌåÑ©Ã÷£¬µ±ÕæÊÇÎ¡¶ë×³¹Û¡£µ«ÊÇ´Ë¿Ì¹¬ÃÅ
-½ô±Õ£¬Ò»Î»ÉíÅûÒø¼×µÄ×³ºººÍÒ»Î»ÃæÄ¿ÒõÉ­µÄÀÏÕßÕýÉñÇé½ôÕÅµØ
-ÊØÔÚÃÅÇ°¡£
+æ”¾çœ¼æœ›åŽ»ï¼Œè¿™åº§å†°å®«é€šä½“é›ªæ˜Žï¼Œå½“çœŸæ˜¯å·å³¨å£®è§‚ã€‚ä½†æ˜¯æ­¤åˆ»å®«é—¨
+ç´§é—­ï¼Œä¸€ä½èº«æŠ«é“¶ç”²çš„å£®æ±‰å’Œä¸€ä½é¢ç›®é˜´æ£®çš„è€è€…æ­£ç¥žæƒ…ç´§å¼ åœ°
+å®ˆåœ¨é—¨å‰ã€‚
 LONG);
 
    //set("item_desc", ([" *** " : " *** \n", ]));
@@ -66,12 +66,12 @@ void check_time(object where)
 }
 void jiang_jing(object where)
 {
-message("channel:es",CYN+"¡ó"WHT"´óÑ©É½"CYN"¡ó"WHT"°×Ïó×ðÕß[Baixiang zunzhe]"CYN":Ñ©É½µÜ×Ó£¬ÏÖÔÚ¿ªÊ¼½²ÊÚµÇÏÉ´ó·¨. \n"+NOR,users());
-   tell_object(where,"µÇÏÉ´ó·¨¿ÉÎ½ÊÇÃ÷Íõ´´Ôì³öÀ´µÄÆæÌØµÄÏÉ·¨.\n");
+message("channel:es",CYN+"â—‡"WHT"å¤§é›ªå±±"CYN"â—‡"WHT"ç™½è±¡å°Šè€…[Baixiang zunzhe]"CYN":é›ªå±±å¼Ÿå­ï¼ŒçŽ°åœ¨å¼€å§‹è®²æŽˆç™»ä»™å¤§æ³•. \n"+NOR,users());
+   tell_object(where,"ç™»ä»™å¤§æ³•å¯è°“æ˜¯æ˜ŽçŽ‹åˆ›é€ å‡ºæ¥çš„å¥‡ç‰¹çš„ä»™æ³•.\n");
    set("jiangjing",1);
      set ("long", @LONG
-        ¾Í¼û×ÅÐ¡Ð¡µÄµØ·½£¬ÓÐ¶þÊ®¶à¸öºÍÄãÒ»¸ö¼¶±ðµÄ
-  Ð¡ÑýÃÇÔÚÌý°×Ïó×ðÕß½²ÏÉ·¨.
+        å°±è§ç€å°å°çš„åœ°æ–¹ï¼Œæœ‰äºŒåå¤šä¸ªå’Œä½ ä¸€ä¸ªçº§åˆ«çš„
+  å°å¦–ä»¬åœ¨å¬ç™½è±¡å°Šè€…è®²ä»™æ³•.
 LONG);
 }
 void finish_jing(object where)
@@ -82,14 +82,14 @@ int do_hear()
 {
    object me=this_player();
    if(me->is_busy())
-      return notify_fail("ÄãÕýÃ¦×ÅÄØ¡£\n");
+      return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
    if(!query("jiangjing"))
-      return notify_fail("°×Ïó×ðÕß»¹Ã»¿ªÊ¼ÊÚ·¨ÄØ.\n");              
-   if((string)me->query("family/family_name")!="´óÑ©É½")
-      return notify_fail("ÍâÅÉµÜ×Ó²»µÃÀ´Ìý½²¡£\n");
+      return notify_fail("ç™½è±¡å°Šè€…è¿˜æ²¡å¼€å§‹æŽˆæ³•å‘¢.\n");              
+   if((string)me->query("family/family_name")!="å¤§é›ªå±±")
+      return notify_fail("å¤–æ´¾å¼Ÿå­ä¸å¾—æ¥å¬è®²ã€‚\n");
     if(me->query("faith")>40000)
-      return notify_fail("Äã¾õµÃ×Ô¼º²»ÓÃÔÙÌý½²ÁË¡£\n");
-    tell_object(me,"ÄãÔÚÅÔÎÅÌý£¬ÈôÓÐËùÎò£¬²»½ûÃ¼»¨ÑÛÐ¦¡£\n");
+      return notify_fail("ä½ è§‰å¾—è‡ªå·±ä¸ç”¨å†å¬è®²äº†ã€‚\n");
+    tell_object(me,"ä½ åœ¨æ—é—»å¬ï¼Œè‹¥æœ‰æ‰€æ‚Ÿï¼Œä¸ç¦çœ‰èŠ±çœ¼ç¬‘ã€‚\n");
    me->start_busy(5);
    me->improve_skill("dengxian-dafa",random((int)(me->query("spi")+me->query("int"))/2));
 //  me->add("faith",1);

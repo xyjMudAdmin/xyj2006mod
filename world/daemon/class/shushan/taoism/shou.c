@@ -1,6 +1,6 @@
-// /daemon/class/shushan/taoism/shou.c ·ÉÁúÌ½ÔÆÊÖ
+// /daemon/class/shushan/taoism/shou.c é£é¾™æ¢äº‘æ‰‹
 // writted bye jie 2001-1-5
-// ¡¶ÏÉ½£ÆæÏÀ´«¡·µÄ·ÉÁúÌ½ÔÆÊÖ
+// ã€Šä»™å‰‘å¥‡ä¾ ä¼ ã€‹çš„é£é¾™æ¢äº‘æ‰‹
 
 #include <ansi.h>
 
@@ -12,23 +12,23 @@ int cast(object me, object target)
 
 	object thing,*inv;
 	if( !target ) target = offensive_target(me);
-        if(me->query("family/family_name") != "ÊñÉ½ÅÉ" )
-        return notify_fail("Äã²»ÊÇÊñÉ½½£ÅÉ£¬²»»áÓÃ¡¸·ÉÁúÌ½ÔÆÊÖ¡¹?\n");
+        if(me->query("family/family_name") != "èœ€å±±æ´¾" )
+        return notify_fail("ä½ ä¸æ˜¯èœ€å±±å‰‘æ´¾ï¼Œä¸ä¼šç”¨ã€Œé£é¾™æ¢äº‘æ‰‹ã€?\n");
 
 	if( !target || !target->is_character() || !me->is_fighting(target) )
-	return notify_fail("¡¸·ÉÁúÌ½ÔÆÊÖ¡¹Ö»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+	return notify_fail("ã€Œé£é¾™æ¢äº‘æ‰‹ã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
 		
 	if( (int)me->query_skill("spells",1)<60)
-	return notify_fail("ÄãµÄÏÉ·çÔÆÌåÊõĞŞÎªÌ«Ç³£¬²»»áÊ¹ÓÃ¡¸·ÉÁúÌ½ÔÆÊÖ¡¹¡£\n");
+	return notify_fail("ä½ çš„ä»™é£äº‘ä½“æœ¯ä¿®ä¸ºå¤ªæµ…ï¼Œä¸ä¼šä½¿ç”¨ã€Œé£é¾™æ¢äº‘æ‰‹ã€ã€‚\n");
 	if( (int)me->query_skill("taoism",1)<60)
-	return notify_fail("ÄãµÄ»ù±¾·¨ÊõĞŞÎªÌ«Ç³£¬²»»áÊ¹ÓÃ¡¸·ÉÁúÌ½ÔÆÊÖ¡¹¡£\n");
+	return notify_fail("ä½ çš„åŸºæœ¬æ³•æœ¯ä¿®ä¸ºå¤ªæµ…ï¼Œä¸ä¼šä½¿ç”¨ã€Œé£é¾™æ¢äº‘æ‰‹ã€ã€‚\n");
 	if( (int)me->query_skill("sevensteps",1)<60)
-	return notify_fail("ÄãµÄÇá¹¦²»¹»Ãô½İ£¬²»ÄÜÊ¹ÓÃ¡¸·ÉÁúÌ½ÔÆÊÖ¡¹¡£\n");
+	return notify_fail("ä½ çš„è½»åŠŸä¸å¤Ÿæ•æ·ï¼Œä¸èƒ½ä½¿ç”¨ã€Œé£é¾™æ¢äº‘æ‰‹ã€ã€‚\n");
 	if( (int)me->query("mana",1)<50)
-	return notify_fail("ÄãÏÖÔÚ·¨Á¦Ì«Èõ£¬²»ÄÜÊ¹ÓÃ¡¸·ÉÁúÌ½ÔÆÊÖ¡¹¡£\n");
+	return notify_fail("ä½ ç°åœ¨æ³•åŠ›å¤ªå¼±ï¼Œä¸èƒ½ä½¿ç”¨ã€Œé£é¾™æ¢äº‘æ‰‹ã€ã€‚\n");
 			
-	msg = HIM "$NÍ»È»ÉíĞÎÒ»Õ¹£¬Ê¹³ö¡¸·ÉÁúÌ½ÔÆÊÖ¡¹Ïò$n»³ÖĞÉìÈ¥£¡\n"NOR;
+	msg = HIM "$Nçªç„¶èº«å½¢ä¸€å±•ï¼Œä½¿å‡ºã€Œé£é¾™æ¢äº‘æ‰‹ã€å‘$næ€€ä¸­ä¼¸å»ï¼\n"NOR;
 
 	if(random(me->query_skill("spells"))>target->query_skill("dodge")/2)
 	{
@@ -38,17 +38,17 @@ int cast(object me, object target)
 	me->add("mana",-random(20));
 	inv=all_inventory(target);
 	if(!sizeof(inv))	{
-		msg +=HIW"$nÉíÉÏ¿Õ¿ÕÈçÒ²£¬$NÊ²Ã´Ò²Ã»¡¸Ì½¡¹µ½£¡\n"NOR;
+		msg +=HIW"$nèº«ä¸Šç©ºç©ºå¦‚ä¹Ÿï¼Œ$Nä»€ä¹ˆä¹Ÿæ²¡ã€Œæ¢ã€åˆ°ï¼\n"NOR;
 	}
 	else	{
 		thing=inv[random(sizeof(inv))];
 		thing->move(me);
-	msg +=HIM"$NÃîÊÖ¿Õ¿Õ£¬´Ó$nÉíÉÏµÃµ½"+thing->query("unit")+thing->query("name")+"£¡\n"NOR;
+	msg +=HIM"$Nå¦™æ‰‹ç©ºç©ºï¼Œä»$nèº«ä¸Šå¾—åˆ°"+thing->query("unit")+thing->query("name")+"ï¼\n"NOR;
 	}
 	} else 
 	{
 		me->start_busy(1);
-	msg += HIW"¿ÉÊÇ$n¿´ÆÆÁË$NµÄÆóÍ¼£¬ÉíĞÎÒ»»ÎÉÁÁË¿ªÈ¥¡£\n"NOR;
+	msg += HIW"å¯æ˜¯$nçœ‹ç ´äº†$Nçš„ä¼å›¾ï¼Œèº«å½¢ä¸€æ™ƒé—ªäº†å¼€å»ã€‚\n"NOR;
 	}
 	message_vision(msg, me, target);
 

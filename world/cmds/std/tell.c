@@ -49,7 +49,7 @@ int main(object me, string arg)
 
 	if( sscanf(target, "%s@%s", target, mud)==2 ) {
 		GTELL->send_gtell(mud, target, me, msg);
-		write("ÍøÂ·Ñ¶Ï¢ÒÑËÍ³ö£¬¿ÉÄÜÒªÉÔºò²ÅÄÜµÃµ½»ØÓ¦¡£\n");
+		write("ç½‘è·¯è®¯æ¯å·²é€å‡ºï¼Œå¯èƒ½è¦ç¨å€™æ‰èƒ½å¾—åˆ°å›åº”ã€‚\n");
 		
 	        // mon 7/29/98
 	        add_id(me, target+"@"+mud);
@@ -60,7 +60,7 @@ int main(object me, string arg)
         if(!block_tell(me)) return 1;
 
 	obj = find_player(target);
-	if(!obj || !me->visible(obj)) return notify_fail("Ã»ÓĞÕâ¸öÈË¡£\n");
+	if(!obj || !me->visible(obj)) return notify_fail("æ²¡æœ‰è¿™ä¸ªäººã€‚\n");
 
 	// mon 7/29/98
 	// when a player set no_tell, if he once initiate to tell
@@ -69,17 +69,17 @@ int main(object me, string arg)
 	allow=obj->query_temp("allow_tell");
 	if(!allow || member_array(me->query("id"), allow)==-1)
 	  if( !wizardp(me) && obj->query("env/block_tell") )
-	    return notify_fail(obj->name(1) + "ÑÛÏÂ²»Ïë¸úÈÎºÎÈËËµ»°¡£\n");
+	    return notify_fail(obj->name(1) + "çœ¼ä¸‹ä¸æƒ³è·Ÿä»»ä½•äººè¯´è¯ã€‚\n");
 
         if(!living(obj) || !interactive(obj)) 
-	  return notify_fail(HIW+obj->name(1)+"ÏÖÔÚµÄ×´Ì¬Ã»·¨¸øÄãÈÎºÎ´ğ¸´¡£\n"NOR);
+	  return notify_fail(HIW+obj->name(1)+"ç°åœ¨çš„çŠ¶æ€æ²¡æ³•ç»™ä½ ä»»ä½•ç­”å¤ã€‚\n"NOR);
 	  
-	write(PTEXT(HBBLU "Äã¸æËß" + obj->name(1) + "£º" + msg + "\n" NOR));
-	if(obj->query("env/reply_msg")&&obj->query("msg_on")) write(GRN+obj->name(1)+"¸øÄãµÄÁôÑÔÊÇ:"HIG+obj->query("env/reply_msg")+"¡£\n"NOR);
+	write(PTEXT(HBBLU "ä½ å‘Šè¯‰" + obj->name(1) + "ï¼š" + msg + "\n" NOR));
+	if(obj->query("env/reply_msg")&&obj->query("msg_on")) write(GRN+obj->name(1)+"ç»™ä½ çš„ç•™è¨€æ˜¯:"HIG+obj->query("env/reply_msg")+"ã€‚\n"NOR);
 	else {
-		tell_object(obj, sprintf(PTEXT(HBBLU "%s¸æËßÄã£º%s\n" NOR),me->name(1)+"("+me->query("id")+")", msg));
-	debug(sprintf(PTEXT( YEL "%s(%s)¸æËß%s(%s)£º%s" NOR),me->name(1),me->query("id"),obj->name(1),obj->query("id"), msg));
-		if (interactive(obj)&&query_idle(obj)>120) write(YEL+"µ«ÊÇ"+obj->name(1)+"ÒÑ¾­·¢´ô"HIR+chinese_number(query_idle(obj)/60)+NOR YEL"·ÖÖÓ£¬¿´À´ÄãÊÇµÃ²»µ½ÈÎºÎ´ğ¸´ÁË£¡\n"+NOR);
+		tell_object(obj, sprintf(PTEXT(HBBLU "%så‘Šè¯‰ä½ ï¼š%s\n" NOR),me->name(1)+"("+me->query("id")+")", msg));
+	debug(sprintf(PTEXT( YEL "%s(%s)å‘Šè¯‰%s(%s)ï¼š%s" NOR),me->name(1),me->query("id"),obj->name(1),obj->query("id"), msg));
+		if (interactive(obj)&&query_idle(obj)>120) write(YEL+"ä½†æ˜¯"+obj->name(1)+"å·²ç»å‘å‘†"HIR+chinese_number(query_idle(obj)/60)+NOR YEL"åˆ†é’Ÿï¼Œçœ‹æ¥ä½ æ˜¯å¾—ä¸åˆ°ä»»ä½•ç­”å¤äº†ï¼\n"+NOR);
 	     }
 
 	obj->set_temp("reply", me->query("id"));
@@ -96,29 +96,29 @@ string remote_tell(string cname, string from, string mud, string to, string msg)
 
 	if( ob = find_player(to) ) {
 	        if(wizardp(ob) && ob->query("env/invisibility"))
-		  return "ÏÖÔÚÕÒ²»µ½Õâ¸öÈË¡£"; //respond no such user.
+		  return "ç°åœ¨æ‰¾ä¸åˆ°è¿™ä¸ªäººã€‚"; //respond no such user.
 
 		// mon 7/29/98
 	    allow=ob->query_temp("allow_tell");
 	    if(!allow || member_array(lower_case(from+"@"+mud), allow)==-1)
 	        if( ob->query("env/block_tell") ) return
-		  ob->query("name")+"ÏÖÔÚ²»ÏëºÍÈÎºÎÈËËµ»°¡£";
+		  ob->query("name")+"ç°åœ¨ä¸æƒ³å’Œä»»ä½•äººè¯´è¯ã€‚";
 
                 if(!living(ob) || !interactive(ob)) 
-	          return ob->query("name")+"ÏÖÔÚÌı²»¼ûÄãËµµÄ»°¡£\n";
+	          return ob->query("name")+"ç°åœ¨å¬ä¸è§ä½ è¯´çš„è¯ã€‚\n";
 
 		if( cname )
-			tell_object(ob, sprintf(PTEXT(HIG "%s(%s@%s)¸æËßÄã£º%s\n" NOR),
+			tell_object(ob, sprintf(PTEXT(HIG "%s(%s@%s)å‘Šè¯‰ä½ ï¼š%s\n" NOR),
 				cname, capitalize(from), mud, msg ));
 		else
-			tell_object(ob, sprintf(PTEXT(HIG "%s@%s ¸æËßÄã£º%s\n" NOR),
+			tell_object(ob, sprintf(PTEXT(HIG "%s@%s å‘Šè¯‰ä½ ï¼š%s\n" NOR),
 				capitalize(from), mud, msg ));
 		ob->set_temp("reply", from+"@"+mud);
 
-		return ob->query("name")+"ÊÕµ½ÁËÄãµÄÏûÏ¢¡£";  
+		return ob->query("name")+"æ”¶åˆ°äº†ä½ çš„æ¶ˆæ¯ã€‚";  
 		// if succeed, return target's name.
 	} else
-		return "ÏÖÔÚÕÒ²»µ½Õâ¸öÈË¡£";
+		return "ç°åœ¨æ‰¾ä¸åˆ°è¿™ä¸ªäººã€‚";
 }
 
 // mon 7/29/98
@@ -137,11 +137,11 @@ void add_id(object me, string id)
 int help(object me)
 {
 	write(@HELP
-Ö¸Áî¸ñÊ½£ºtell <Ä³ÈË> <Ñ¶Ï¢>
+æŒ‡ä»¤æ ¼å¼ï¼štell <æŸäºº> <è®¯æ¯>
 
-Äã¿ÉÒÔÓÃÕâ¸öÖ¸ÁîºÍÆäËûµØ·½µÄÊ¹ÓÃÕßËµ»°¡£
+ä½ å¯ä»¥ç”¨è¿™ä¸ªæŒ‡ä»¤å’Œå…¶ä»–åœ°æ–¹çš„ä½¿ç”¨è€…è¯´è¯ã€‚
 
-ÆäËûÏà¹ØÖ¸Áî£ºreply
+å…¶ä»–ç›¸å…³æŒ‡ä»¤ï¼šreply
 HELP
 	);
 	return 1;

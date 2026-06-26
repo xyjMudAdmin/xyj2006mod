@@ -8,11 +8,11 @@ int main(object me)
        string line="";
        int i;
 
-line += sprintf("%6s %9s %10s %9s %10s\n","³ÇÖ÷","³ÇÊĞÃû","ÈË¿Ú","Ë°ÂÊ","×Ü¿ª·¢¶È");
+line += sprintf("%6s %9s %10s %9s %10s\n","åŸä¸»","åŸå¸‚å","äººå£","ç¨ç‡","æ€»å¼€å‘åº¦");
 line += "-------------------------------------------------------------\n";
  
       dir=get_dir("/data/city/");
-       if(!dir) return notify_fail("Ä¿Ç°»¹Ã»ÓĞ³ÇÊĞ¡£\n");
+       if(!dir) return notify_fail("ç›®å‰è¿˜æ²¡æœ‰åŸå¸‚ã€‚\n");
  	
 	for(i=0;i<sizeof(dir);i++)
       if( sscanf(dir[i], "%s.o", file) ) {
@@ -37,7 +37,7 @@ write(line);
 int help(object me)
 {
 	write(@HELP
-²ì¿´µØÅÌÊı¡£
+å¯Ÿçœ‹åœ°ç›˜æ•°ã€‚
 HELP
     );
     return 1;

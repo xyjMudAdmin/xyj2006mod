@@ -5,9 +5,9 @@ inherit NPC;
 
 void create()
 {
-  set_name("½ð¶¥´óÏÉ", ({ "jinding daxian", "jinding", "daxian" }));
-  set("title", "ÁéÉ½");
-  set("gender", "ÄÐÐÔ");
+  set_name("é‡‘é¡¶å¤§ä»™", ({ "jinding daxian", "jinding", "daxian" }));
+  set("title", "çµå±±");
+  set("gender", "ç”·æ€§");
   set("age", 100);
   set("attitude", "peaceful");
   set("str",40);
@@ -48,10 +48,10 @@ int accept_object(object me, object ob)
         object lw;
         lw=new("/u/mind/lwbook.c");
         
- if((string)ob->query("name")=="ÑÖÍõÉúËÀ²¾" )
+ if((string)ob->query("name")=="é˜ŽçŽ‹ç”Ÿæ­»ç°¿" )
         {
          command("smile");
-         command("say ÕâÎ»" + RANK_D->query_respect(me) +"ÕæÊÇÓÐÐÄÈË£¬ÎÒ¾ÍÔùÒ»ÀñÎïÓèÄã¡£");
+         command("say è¿™ä½" + RANK_D->query_respect(me) +"çœŸæ˜¯æœ‰å¿ƒäººï¼Œæˆ‘å°±èµ ä¸€ç¤¼ç‰©äºˆä½ ã€‚");
         call_out("destroy", 1, ob);
         lw->move(me);
         

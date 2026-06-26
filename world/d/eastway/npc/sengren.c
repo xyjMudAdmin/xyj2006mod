@@ -2,9 +2,9 @@ inherit NPC;
 
 void create()
 {
-	set_name("É®ÈË", ({"seng ren","seng"}));
+	set_name("åƒ§äºº", ({"seng ren","seng"}));
 
-	set("gender", "ÄĞĞÔ");
+	set("gender", "ç”·æ€§");
 	set("attitude", "friendly");
 	set("class", "bonze");
 
@@ -31,4 +31,3 @@ void create()
 
 }
 
-ÿ

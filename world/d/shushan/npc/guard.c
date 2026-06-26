@@ -1,12 +1,12 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit NPC;
 
 void create()
 {
-        set_name("ÊØÉ½½£Í¯", ({ "jian tong", "tong" }));
-        set("title", "ÊñÉ½ÅÉ");
-        set("gender", "ÄĞĞÔ");
+        set_name("å®ˆå±±å‰‘ç«¥", ({ "jian tong", "tong" }));
+        set("title", "èœ€å±±æ´¾");
+        set("gender", "ç”·æ€§");
         set("age", 8 + random(10));
         set("attitude", "peaceful");
         set("str", 18);

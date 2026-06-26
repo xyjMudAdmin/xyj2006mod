@@ -7,15 +7,15 @@ inherit CLOTH;
 
 void create()
 {
-   set_name(HIY"ÉäÊÖÊ¥ÒÂ"NOR, ({ "sheshou shengyi" }) );
+   set_name(HIY"å°„æ‰‹åœ£è¡£"NOR, ({ "sheshou shengyi" }) );
    set_weight(3000);
    if( clonep() )
      set_default_object(__FILE__);
    else {
-     set("unit", "¼ş");
+     set("unit", "ä»¶");
      set("material", "steel");
      set("armor_prop/armor",60);
-     set("no_get","Õâ¼ş»Æ½ğÊ¥ÒÂ²»ÊôÓÚÄã!\n");
+     set("no_get","è¿™ä»¶é»„é‡‘åœ£è¡£ä¸å±äºä½ !\n");
 
    }
    setup();

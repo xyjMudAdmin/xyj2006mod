@@ -8,14 +8,14 @@ inherit CLOTH;
 
 void create()
 {
-        set_name(HIY"½õÒÂ½ğÅÛ"NOR, ({"jinjinyi", "cloth"}));
+        set_name(HIY"é”¦è¡£é‡‘è¢"NOR, ({"jinjinyi", "cloth"}));
         set_weight(3000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long","Ò»¼şÏâÓĞ½ğ±ßµÄ½õÒÂ³¤ÅÛ¡£\n");
+                set("long","ä¸€ä»¶é•¶æœ‰é‡‘è¾¹çš„é”¦è¡£é•¿è¢ã€‚\n");
                 set("material", "cloth");
-                set("unit", "¼ş");
+                set("unit", "ä»¶");
                 set("value", 10000);
                 set("armor_prop/armor", 10);
      set("armor_prop/personality", 2);

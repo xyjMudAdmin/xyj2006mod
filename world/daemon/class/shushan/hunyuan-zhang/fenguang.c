@@ -1,7 +1,7 @@
 //modified by vikee for xlqy-zq station
 //2000-12-5 9:20
 //perform fenguang.
-//»¯È¥¶Ô·½ÄÚÁ¦ºÍ·¨Á¦¡£
+//åŒ–åŽ»å¯¹æ–¹å†…åŠ›å’Œæ³•åŠ›ã€‚
 
 #include <ansi.h>
 inherit SSERVER;
@@ -18,33 +18,33 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª»¯È¥Ë­µÄÄÚÁ¦£¿\n");
-                if(me->query("family/family_name") != "ÊñÉ½ÅÉ" )
-                return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¡\n");
+                return notify_fail("ä½ è¦åŒ–åŽ»è°çš„å†…åŠ›ï¼Ÿ\n");
+                if(me->query("family/family_name") != "èœ€å±±æ´¾" )
+                return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼\n");
 
               if(!me->is_fighting())
-                return notify_fail("ÄãÃÇÃ»ÓÐÔÚ´ò¼Ü£¡\n");
+                return notify_fail("ä½ ä»¬æ²¡æœ‰åœ¨æ‰“æž¶ï¼\n");
         if( time()-(int)me->query_temp("fenguang_end") < 3 )
-          return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+          return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
         if((int)me->query("max_force") < 400 )
-                return notify_fail("ÄãµÄÄÚ¹¦Ì«²î¡£\n");
+                return notify_fail("ä½ çš„å†…åŠŸå¤ªå·®ã€‚\n");
 
         if((int)me->query("force") < 200 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡ÔõÄÜ»¯ËûÈËµ¤Ôª£¿\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼æ€Žèƒ½åŒ–ä»–äººä¸¹å…ƒï¼Ÿ\n");
 
         if((int)me->query("sen") < 100 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
                 
         if((int)me->query("kee") < 100 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
                 
  	if((int)me->query_skill("taoism", 1) < 100)
-          	return notify_fail("ÄãµÄÌìÊ¦ÕýµÀµÈ¼¶²»¹»£¬Ê©ÕâÕÐ¿ÖÅÂÓÐÀ§ÄÑ£¡\n");
+          	return notify_fail("ä½ çš„å¤©å¸ˆæ­£é“ç­‰çº§ä¸å¤Ÿï¼Œæ–½è¿™æ‹›ææ€•æœ‰å›°éš¾ï¼\n");
         if (target->query("force")<100 ||target->query("mana")<100)
-                return notify_fail("¶Ô·½ÒÑÎÞÒÑÎÞ¸¿¼¦Ö®Á¦£¬¸Ï¿ì½ø¹¥°É£¡\n");
+                return notify_fail("å¯¹æ–¹å·²æ— å·²æ— ç¼šé¸¡ä¹‹åŠ›ï¼Œèµ¶å¿«è¿›æ”»å§ï¼\n");
                 
         if((int)me->query_skill("hunyuan-zhang",1) < 100)
-                return notify_fail("ÄãµÄÕÆ·¨»ðºò»¹²»µ½£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„æŽŒæ³•ç«å€™è¿˜ä¸åˆ°ï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
 
 	mypot=(int)me->query_skill("unarmed");
 	mypot=mypot*mypot*mypot/10 + random( (int)me->query("combat_exp"));
@@ -56,25 +56,25 @@ int perform(object me, object target)
                   
         me->delete("env/brief_message");
 	target->delete("env/brief_message");
-	message_vision(HIW"\n$NÈç³ÕÈç¿ñ£¬¿ÚÖÐà«à«×ÔÓï£º\n",me,target);
-	message_vision(HIR"\n´ìÆäÈñ£¬½âÆä·×£¬ºÍÆä¹â£¬Í¬Æä³¾¡£\n",me,target);
-	message_vision(HIW"\n$NÒ»ÕÅÁ³Í»È»±äµÃ²Ò°×£¬ÓÒÕÆÖ±³ö£¬ÃÍµØ¶Ô×¼$nµÄëþÖÐ´óÑ¨°´ÁËÉÏÈ¥£¡\n"NOR,me,target);
+	message_vision(HIW"\n$Nå¦‚ç—´å¦‚ç‹‚ï¼Œå£ä¸­å–ƒå–ƒè‡ªè¯­ï¼š\n",me,target);
+	message_vision(HIR"\næŒ«å…¶é”ï¼Œè§£å…¶çº·ï¼Œå’Œå…¶å…‰ï¼ŒåŒå…¶å°˜ã€‚\n",me,target);
+	message_vision(HIW"\n$Nä¸€å¼ è„¸çªç„¶å˜å¾—æƒ¨ç™½ï¼Œå³æŽŒç›´å‡ºï¼ŒçŒ›åœ°å¯¹å‡†$nçš„è†»ä¸­å¤§ç©´æŒ‰äº†ä¸ŠåŽ»ï¼\n"NOR,me,target);
 	
 	
 	if ( random( mypot + tapot ) > tapot/3 )	
 	{     	
-     	message_vision(HIR"\n$n½ÅÏÂÒ»¸ö²»ÎÈ£¬õÔõÄ¼¸²½£¬Å»³ö¼¸¿ÚÏÊÑª£¬ÃæÉ«²Ô°×ÁËÐí¶à£¡\n"NOR,me,target);
+     	message_vision(HIR"\n$nè„šä¸‹ä¸€ä¸ªä¸ç¨³ï¼Œè¸‰è·„å‡ æ­¥ï¼Œå‘•å‡ºå‡ å£é²œè¡€ï¼Œé¢è‰²è‹ç™½äº†è®¸å¤šï¼\n"NOR,me,target);
           
           damage=damage_pot*2+random(damage_pot)*3; 
-          //Èç¹ûÒ»¸ömindsword=200µÄplayer»¯½âµÄÄÚÁ¦·¶Î§ÊÇ400-1000.          
+          //å¦‚æžœä¸€ä¸ªmindsword=200çš„playeråŒ–è§£çš„å†…åŠ›èŒƒå›´æ˜¯400-1000.          
           
 	    target->add("force",-damage);
             if ((int)target->query("force")<0)
              {
              	target->set("force",0);
-		message_vision(HIR"$nµÄÄÚÁ¦±»»¯¾»£¬ÒÑÎÞ¸¿¼¦Ö®Á¦£¡\n"NOR);
-		str=target->name()+HIM"µÄ"NOR+HIC"ÄÚÁ¦"+HIM"±»"+me->name()+"ÓÃÊñÉ½¾øÑ§"NOR+HIW"¡¸·×¹â»¯Ó°¡¹"+HIM"»¯¾»£¬ÒÑÎÞ¸¿¼¦Ö®Á¦£¡";
-		message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+		message_vision(HIR"$nçš„å†…åŠ›è¢«åŒ–å‡€ï¼Œå·²æ— ç¼šé¸¡ä¹‹åŠ›ï¼\n"NOR);
+		str=target->name()+HIM"çš„"NOR+HIC"å†…åŠ›"+HIM"è¢«"+me->name()+"ç”¨èœ€å±±ç»å­¦"NOR+HIW"ã€Œçº·å…‰åŒ–å½±ã€"+HIM"åŒ–å‡€ï¼Œå·²æ— ç¼šé¸¡ä¹‹åŠ›ï¼";
+		message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
 	     }
 	
 	     target->add("mana",-damage);
@@ -82,11 +82,11 @@ int perform(object me, object target)
 	     if ((int)target->query("mana")<0)
 	     {
 	     	target->set("mana",0);
-	     	message_vision(HIR"$nµÄ·¨Á¦±»»¯¾»£¬ÒÑÎÞ¸¿¼¦Ö®Á¦£¡\n"NOR);
-	     	str=target->name()+HIM"µÄ"NOR+HIC"·¨Á¦"+HIM"±»"+me->name()+"ÓÃÊñÉ½¾øÑ§"NOR+HIW"¡¸·×¹â»¯Ó°¡¹"+HIM"»¯¾»£¬ÒÑÎÞ¸¿¼¦Ö®Á¦£¡";
-		message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+	     	message_vision(HIR"$nçš„æ³•åŠ›è¢«åŒ–å‡€ï¼Œå·²æ— ç¼šé¸¡ä¹‹åŠ›ï¼\n"NOR);
+	     	str=target->name()+HIM"çš„"NOR+HIC"æ³•åŠ›"+HIM"è¢«"+me->name()+"ç”¨èœ€å±±ç»å­¦"NOR+HIW"ã€Œçº·å…‰åŒ–å½±ã€"+HIM"åŒ–å‡€ï¼Œå·²æ— ç¼šé¸¡ä¹‹åŠ›ï¼";
+		message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
 	     }
-           	//Ê©¹¦ÕßÏûºÄÒ»¶¨µÄÄÚÁ¦ºÍ·¨Á¦ºÍ100 pot µÄ¾«Éñ×÷Îª´ú¼Û¡£
+           	//æ–½åŠŸè€…æ¶ˆè€—ä¸€å®šçš„å†…åŠ›å’Œæ³•åŠ›å’Œ100 pot çš„ç²¾ç¥žä½œä¸ºä»£ä»·ã€‚
            	me->add("force", -random(damage/10));  
            	me->add("mana",-random(damage/10));
            	me->receive_damage("sen", 100);
@@ -96,7 +96,7 @@ int perform(object me, object target)
         }
         
         else 
-     	message_vision(HIY"\n$nÉíÐÎÒ»»Î£¬¶ã¹ýÁË$NµÄ¹¥»÷¡£\n"NOR,me,target);
+     	message_vision(HIY"\n$nèº«å½¢ä¸€æ™ƒï¼Œèº²è¿‡äº†$Nçš„æ”»å‡»ã€‚\n"NOR,me,target);
         me->set_temp("fenguang_end",time());
         return 1;
 }

@@ -5,12 +5,12 @@ inherit BOOTS;
 
 void create()
 {
-        set_name(WHT"¼²·çÑ¥"NOR, ({"windy shoes", "shoes" }) );
+        set_name(WHT"ç–¾é£é´"NOR, ({"windy shoes", "shoes" }) );
         set_weight(1500);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ë«");
+                set("unit", "åŒ");
                 set("value", 10000);
                 set("no_sell", 1);
                 set("no_drop", 1);

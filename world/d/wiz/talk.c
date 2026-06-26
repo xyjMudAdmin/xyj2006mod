@@ -4,10 +4,10 @@ int block_cmd(string);
  
 void create ()
 {
-        set ("short", "Î÷ÓÎ¼Ç2006ÁÄÌìÊÒ");
+        set ("short", "è¥¿æ¸¸è®°2006èŠå¤©å®¤");
         set ("long", @LONG
  
-©¥©¥©¥©¥©¥©¥©¥©¥    ÇëÊäÈë help talk À´ÁË½âÁÄÌìÊÒµÄÊ¹ÓÃ·½·¨   ©¥©¥©¥©¥©¥©¥©¥©¥
+â”â”â”â”â”â”â”â”    è¯·è¾“å…¥ help talk æ¥äº†è§£èŠå¤©å®¤çš„ä½¿ç”¨æ–¹æ³•   â”â”â”â”â”â”â”â”
  
 LONG);
         set("exits", ([     
@@ -23,7 +23,7 @@ LONG);
         object ob = this_player();
            ob->set("channels","none");
            ob->command_function("cls");
-tell_object(ob,HIY"             »¶Ó­¹âÁÙÎ÷ÓÎ¼Ç2006ÁÄÌìÊÒ£¡\n\n\n\n"NOR);
+tell_object(ob,HIY"             æ¬¢è¿å…‰ä¸´è¥¿æ¸¸è®°2006èŠå¤©å®¤ï¼\n\n\n\n"NOR);
            ob->set("chat/enter_time",time());
     add_action("block_cmd", "", 1);
     add_action("do_create","create");
@@ -52,8 +52,8 @@ if ( verb == "xyj" ) return 1;
 int valid_leave(object me, string dir)
 {
         if( me->query_temp("chat/room_name") )
-                return notify_fail("Äã»¹ÔÚÁÄÌìÊÒÀïÃæ£¬»¹ÊÇÏÈ(leave)°É¡£\n");      
-        tell_object(me,HIG"Ğ»Ğ»£¬»¶Ó­ÔÙ´Î»İ¹ËÎ÷ÓÎ¼Ç2006³¬¼¶ÁÄÌìÊÒ¡£\n"NOR);   
+                return notify_fail("ä½ è¿˜åœ¨èŠå¤©å®¤é‡Œé¢ï¼Œè¿˜æ˜¯å…ˆ(leave)å§ã€‚\n");      
+        tell_object(me,HIG"è°¢è°¢ï¼Œæ¬¢è¿å†æ¬¡æƒ é¡¾è¥¿æ¸¸è®°2006è¶…çº§èŠå¤©å®¤ã€‚\n"NOR);   
         me->delete("chat/enter_time");
         return ::valid_leave(me, dir);
 }
@@ -68,25 +68,25 @@ int do_create(string arg)
         i = strlen(arg);
 
         if( ! arg )
-                return notify_fail("ÄãÒª´´½¨Ê²Ã´ÁÄÌìÊÒ£¿\n");
+                return notify_fail("ä½ è¦åˆ›å»ºä»€ä¹ˆèŠå¤©å®¤ï¼Ÿ\n");
       
          while(i--) 
                 if( arg[i]<=' ' ) {
-                        write("¶Ô²»Æğ£¬ÄãµÄÁÄÌìÊÒ²»ÄÜÓÃ¿ØÖÆ×ÖÔª¡£\n");
+                        write("å¯¹ä¸èµ·ï¼Œä½ çš„èŠå¤©å®¤ä¸èƒ½ç”¨æ§åˆ¶å­—å…ƒã€‚\n");
                         return 1;
                 }
         
         if( ob->query_temp("chat/leader") == 1 )
-                return notify_fail("ÄúÏÖÔÚÒÑ¾­ÊÇÁÄÌìÊÒµÄÖ÷ÈË¡£\n");
+                return notify_fail("æ‚¨ç°åœ¨å·²ç»æ˜¯èŠå¤©å®¤çš„ä¸»äººã€‚\n");
 
         list = all_inventory(this_object());
 
            for(x=0;x<sizeof(list);x++) {
 if(list[x]->query_temp("chat/room_name") == arg )
-           return notify_fail(HIC"¶Ô²»Æğ£¬ÒÑ¾­ÓĞÈËÊ¹ÓÃÕâ¸öÁÄÌìÊÒ£¡\n"NOR);
+           return notify_fail(HIC"å¯¹ä¸èµ·ï¼Œå·²ç»æœ‰äººä½¿ç”¨è¿™ä¸ªèŠå¤©å®¤ï¼\n"NOR);
             }
 
-        tell_object(ob,HIR"Äú´´½¨ÁË "HIC+arg+HIR" ÁÄÌìÊÒ¡£\n"NOR);
+        tell_object(ob,HIR"æ‚¨åˆ›å»ºäº† "HIC+arg+HIR" èŠå¤©å®¤ã€‚\n"NOR);
         ob->set_temp("chat/room_name",arg);
         ob->set_temp("chat/leader",1);
         return 1;
@@ -101,13 +101,13 @@ int do_list()
         list = all_inventory(this_object());
 
         if( !pointerp( list->query_temp("chat/room_name") ))
-            return notify_fail(HIC"ÏÖÔÚÃ»ÓĞÈÎºÎÁÄÌìÊÒ¡£\n"NOR);
-        write("ÏÖÔÚÒÑ¾­´´½¨µÄÁÄÌìÊÒÓĞ£º\n" );
+            return notify_fail(HIC"ç°åœ¨æ²¡æœ‰ä»»ä½•èŠå¤©å®¤ã€‚\n"NOR);
+        write("ç°åœ¨å·²ç»åˆ›å»ºçš„èŠå¤©å®¤æœ‰ï¼š\n" );
     write(HIC"-----------------\n"NOR);
         for(i=0;i<sizeof(list);i++)
 {
          if(! list[i]->query_temp("chat/leader") )  continue;
-        write(HIG+list[i]->name()+NOR+"  µÄ  "+HIY+name=list[i]->query_temp("chat/room_name")+NOR+"  ÁÄÌìÊÒ\n");
+        write(HIG+list[i]->name()+NOR+"  çš„  "+HIY+name=list[i]->query_temp("chat/room_name")+NOR+"  èŠå¤©å®¤\n");
         }
     write(HIC"-----------------\n"NOR);
         return 1;
@@ -121,34 +121,34 @@ int do_join(string arg)
         list = all_inventory(this_object());
 
         if( ! arg)
-                return notify_fail("ÄãÒª¼ÓÈëÊ²Ã´ÁÄÌìÊÒ£¿\n");
+                return notify_fail("ä½ è¦åŠ å…¥ä»€ä¹ˆèŠå¤©å®¤ï¼Ÿ\n");
 
         if( ob->query_temp("chat/room_name") &&
          arg != ob->query_temp("chat/room_name") )
-                return notify_fail("ÇëÏÈÀë¿ª(leave)ÁÄÌìÊÒ£¡\n");
+                return notify_fail("è¯·å…ˆç¦»å¼€(leave)èŠå¤©å®¤ï¼\n");
 
         if( arg == ob->query_temp("chat/room_name") )
-        return notify_fail("ÄãÒÑ¾­ÔÚÕâ¸öÁÄÌìÊÒÀïÃæ¡£\n");
+        return notify_fail("ä½ å·²ç»åœ¨è¿™ä¸ªèŠå¤©å®¤é‡Œé¢ã€‚\n");
 
           for(x=0;x<sizeof(list);x++)
            {
            if( list[x]->query_temp("chat/room_name") &&
                arg != list[x]->query_temp("chat/room_name") )
-            return notify_fail(HIC"¶Ô²»Æğ£¬Ã»ÓĞÕâ¸öÁÄÌìÊÒ£¡\n"NOR);
+            return notify_fail(HIC"å¯¹ä¸èµ·ï¼Œæ²¡æœ‰è¿™ä¸ªèŠå¤©å®¤ï¼\n"NOR);
            }
 
           for(x=0;x<sizeof(list);x++)
            {
            if( arg == list[x]->query_temp("chat/room_name") && 
                       list[x]->query_temp("chat/lock") == 1 )
-            return notify_fail(HIC"¶Ô²»Æğ£¬·¿¼äÒÑ¾­ÉÏËø£¡\n"NOR);
+            return notify_fail(HIC"å¯¹ä¸èµ·ï¼Œæˆ¿é—´å·²ç»ä¸Šé”ï¼\n"NOR);
            }
 
 
         ob->set_temp("chat/room_name",arg);
           for(x=0;x<sizeof(list);x++)
            {
-        tell_object(list[x],ob->name()+"½øÈëÁËÁÄÌìÊÒ¡£\n"NOR);
+        tell_object(list[x],ob->name()+"è¿›å…¥äº†èŠå¤©å®¤ã€‚\n"NOR);
           }
        return 1;
 }
@@ -159,9 +159,9 @@ int do_leave()
         object where=this_object();
 
         if ( ! ob->query_temp("chat/room_name") )
-                return notify_fail("ÄãÏÖÔÚÃ»ÓĞ¼ÓÈëÈÎºÎÁÄÌìÊÒ¡£\n");
+                return notify_fail("ä½ ç°åœ¨æ²¡æœ‰åŠ å…¥ä»»ä½•èŠå¤©å®¤ã€‚\n");
 
-        tell_room(where,ob->name()+"Àë¿ªÁË  "+HIC+ob->query_temp("chat/room_name")+NOR+"  ÁÄÌìÊÒ¡£\n");
+        tell_room(where,ob->name()+"ç¦»å¼€äº†  "+HIC+ob->query_temp("chat/room_name")+NOR+"  èŠå¤©å®¤ã€‚\n");
 
         ob->delete_temp("chat");
         return 1;
@@ -176,24 +176,24 @@ int do_kickout(string arg)
         list = all_inventory(this_object());
 
   if( ! arg )
-                return notify_fail("ÄãÒªÌßË­£¿\n");
+                return notify_fail("ä½ è¦è¸¢è°ï¼Ÿ\n");
 
         if( ! ob->query_temp("chat/leader") )
-                return notify_fail("Äã²»ÊÇÕâ¸ö·¿¼äµÄÀÏ´ó£¡\n");        
+                return notify_fail("ä½ ä¸æ˜¯è¿™ä¸ªæˆ¿é—´çš„è€å¤§ï¼\n");        
 
         target=find_player(arg);
         if( target == ob )
-                return notify_fail("Äã»¹ÊÇ×Ô¼ºÀë¿ª°É¡£\n");
+                return notify_fail("ä½ è¿˜æ˜¯è‡ªå·±ç¦»å¼€å§ã€‚\n");
 
         for(x=0;x<sizeof(list);x++)
            {
            if( target->query_temp("chat/room_name") !=
              list[x]->query_temp("chat/room_name") )
-            return notify_fail(HIC"¶Ô²»Æğ£¬Õâ¸öÁÄÌìÊÒÀïÃæÃ»ÓĞÕâ¸öÈË£¡\n"NOR);
+            return notify_fail(HIC"å¯¹ä¸èµ·ï¼Œè¿™ä¸ªèŠå¤©å®¤é‡Œé¢æ²¡æœ‰è¿™ä¸ªäººï¼\n"NOR);
            }
 
         target->delete_temp("chat/room_name");
-        tell_room(this_object(),target->name()+"±»ÀÏ´óÌßÁË³öÈ¥¡£\n"NOR);
+        tell_room(this_object(),target->name()+"è¢«è€å¤§è¸¢äº†å‡ºå»ã€‚\n"NOR);
         return 1;
 }
 int do_lock()
@@ -201,13 +201,13 @@ int do_lock()
         object ob = this_player();
 
         if( ! ob->query_temp("chat/leader") )
-                return notify_fail("Äã²»ÊÇ·¿¼äµÄÀÏ´ó¡£\n");
+                return notify_fail("ä½ ä¸æ˜¯æˆ¿é—´çš„è€å¤§ã€‚\n");
 
         if( ! ob->query_temp("chat/room_name") )
-                return notify_fail("ÄãÃ»ÓĞ¼ÓÈëÈÎºÎÒ»¸öÁÄÌìÊÒ¡£\n");
+                return notify_fail("ä½ æ²¡æœ‰åŠ å…¥ä»»ä½•ä¸€ä¸ªèŠå¤©å®¤ã€‚\n");
 
         ob->set_temp("chat/lock",1);
-        tell_object(ob,"Äã°Ñ·¿¼äËøÁËÆğÀ´¡£\n");
+        tell_object(ob,"ä½ æŠŠæˆ¿é—´é”äº†èµ·æ¥ã€‚\n");
         return 1;
 }
         
@@ -216,13 +216,13 @@ int do_open()
         object ob = this_player();
 
         if( ! ob->query_temp("chat/leader") )
-                return notify_fail("Äã²»ÊÇ·¿¼äµÄÀÏ´ó¡£\n");
+                return notify_fail("ä½ ä¸æ˜¯æˆ¿é—´çš„è€å¤§ã€‚\n");
 
         if( ! ob->query_temp("chat/room_name") )
- return notify_fail("ÄãÃ»ÓĞ¼ÓÈëÈÎºÎÒ»¸öÁÄÌìÊÒ¡£\n");
+ return notify_fail("ä½ æ²¡æœ‰åŠ å…¥ä»»ä½•ä¸€ä¸ªèŠå¤©å®¤ã€‚\n");
 
         ob->delete_temp("chat/lock");
-        tell_object(ob,"Äã°Ñ·¿¼ä´ò¿ªÁË¡£\n");
+        tell_object(ob,"ä½ æŠŠæˆ¿é—´æ‰“å¼€äº†ã€‚\n");
         return 1;
 }
 
@@ -234,7 +234,7 @@ int do_say(string arg)
         string meroom,obroom;
         string outarg;
         meroom = (string)me->query_temp("chat/room_name");
-        if(!meroom) return notify_fail("Äã»¹ÊÇÏÈ¼ÓÈë»òÔòÏÈ´´½¨Ò»¸öÁÄÌìÊÒ£¡\n");
+        if(!meroom) return notify_fail("ä½ è¿˜æ˜¯å…ˆåŠ å…¥æˆ–åˆ™å…ˆåˆ›å»ºä¸€ä¸ªèŠå¤©å®¤ï¼\n");
         ob=all_inventory(this_object());
         i = sizeof(ob);
         while (i--) {
@@ -248,11 +248,11 @@ int do_say(string arg)
                 }
         }
         if(!stringp(outarg = arg))
-                outarg = "£®£®£®£®£®";
-        message("vision", HIC"¡¾"GRN+me->query_temp("chat/room_name")+HIC"·¿¼ä¡¿"GRN +
+                outarg = "ï¼ï¼ï¼ï¼ï¼";
+        message("vision", HIC"ã€"GRN+me->query_temp("chat/room_name")+HIC"æˆ¿é—´ã€‘"GRN +
         me->query("name") + NOR"(" MAG+ capitalize(me->query("id")) + NOR")" +
-        "ËµµÀ£º" HIC+ outarg + "\n" NOR, target);
-        tell_room(this_object(),HIR"©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n"NOR);
+        "è¯´é“ï¼š" HIC+ outarg + "\n" NOR, target);
+        tell_room(this_object(),HIR"â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n"NOR);
         return 1;
 }
 
@@ -263,7 +263,7 @@ int do_look()
         int i,x,m;
         string meroom,obroom;
         meroom = (string)me->query_temp("chat/room_name");
-        if(!meroom) return notify_fail("Äã»¹ÊÇÏÈ¼ÓÈë»òÔòÏÈ´´½¨Ò»¸öÁÄÌìÊÒ£¡\n");
+        if(!meroom) return notify_fail("ä½ è¿˜æ˜¯å…ˆåŠ å…¥æˆ–åˆ™å…ˆåˆ›å»ºä¸€ä¸ªèŠå¤©å®¤ï¼\n");
         ob=all_inventory(this_object());
   i = sizeof(ob);
         while (i--) {
@@ -276,7 +276,7 @@ int do_look()
                                 target+=({ob[i]});
                 }
         }
-   write("ÄãËùÔÚµÄ "+HIC+me->query_temp("chat/room_name")+NOR+" ÁÄÌìÊÒÈËÎïÓĞ£º\n");
+   write("ä½ æ‰€åœ¨çš„ "+HIC+me->query_temp("chat/room_name")+NOR+" èŠå¤©å®¤äººç‰©æœ‰ï¼š\n");
     write(HIC"---------------------\n"NOR);
         for(x=0;x<sizeof(target);x++)
         {
@@ -289,7 +289,7 @@ int do_look()
         write(GRN+target[x]->name()+"   "NOR);
         }
 write(HIC"\n---------------------\n"NOR);
-    write("ºìÉ«±íÊ¾ÁÄÌìÊÒÖ÷ÈË£¬¾ßÌåhelp talk\n");
+    write("çº¢è‰²è¡¨ç¤ºèŠå¤©å®¤ä¸»äººï¼Œå…·ä½“help talk\n");
 
        return 1;
 }

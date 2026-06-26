@@ -10,101 +10,101 @@ int main(object me, string arg)
         seteuid(getuid());
 
         if( me->is_fighting() )
-                return notify_fail("ÄãÕıÔÚÕ½¶·£¬·É²»¿ª¡£\n");
+                return notify_fail("ä½ æ­£åœ¨æˆ˜æ–—ï¼Œé£ä¸å¼€ã€‚\n");
         if( me->is_busy() || me->query_temp("pending/exercising"))
-                return notify_fail("ÄãÕıÃ¦×ÅÄØ£¬Ã»¹¤·òÌÚÔÆ¼İÎí¡£\n");
+                return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œæ²¡å·¥å¤«è…¾äº‘é©¾é›¾ã€‚\n");
 	if( !wizardp(me) && !environment(me)->query("outdoors") )
-		return notify_fail("ÖÜÎ§Ã»ÓĞÒ»Æ¬ÔÆ£¬Ã»°ì·¨ÌÚÔÆ¼İÎí¡£\n");
+		return notify_fail("å‘¨å›´æ²¡æœ‰ä¸€ç‰‡äº‘ï¼Œæ²¡åŠæ³•è…¾äº‘é©¾é›¾ã€‚\n");
 	if( me->is_ghost() )
-		return notify_fail("×öÁË¹íÁË£¬¾ÍÀÏÊµµã°É£¡\n");
+		return notify_fail("åšäº†é¬¼äº†ï¼Œå°±è€å®ç‚¹å§ï¼\n");
         if( !arg )
-                return notify_fail("ÄãÒª·Éµ½ÄÄÀïÈ¥£¿\n");
+                return notify_fail("ä½ è¦é£åˆ°å“ªé‡Œå»ï¼Ÿ\n");
 	if( me->query_temp("no_move") )
-	    return notify_fail("Äã±»¶¨×¡ÁË£¬ÄÄÀï·ÉµÃÆğÀ´£¡\n");
+	    return notify_fail("ä½ è¢«å®šä½äº†ï¼Œå“ªé‡Œé£å¾—èµ·æ¥ï¼\n");
 
 	if( RANK_D->grade_dx( RANK_D->describe_dx( (int)me->query("daoxing") ) ) 
-		< RANK_D->grade_dx(BLU "³õÁìÃîµÀ" NOR) )
+		< RANK_D->grade_dx(BLU "åˆé¢†å¦™é“" NOR) )
 	{
 		message_vision(HIY
-"$N·ÜÁ¦ÍûÉÏÒ»Ìø£¬ËÆºõÏë·ÉÆğÀ´¡£½á¹ûÀëµØ²»µ½Èı³ß¾ÍÒ»¸öµ¹ÔÔ´ĞË¤ÁËÏÂÀ´¡£\n"
+"$Nå¥‹åŠ›æœ›ä¸Šä¸€è·³ï¼Œä¼¼ä¹æƒ³é£èµ·æ¥ã€‚ç»“æœç¦»åœ°ä¸åˆ°ä¸‰å°ºå°±ä¸€ä¸ªå€’æ ½è‘±æ‘”äº†ä¸‹æ¥ã€‚\n"
 NOR, me);
-		return notify_fail("ÄãÏÖÔÚ»¹³õÁìÃîµÀ¶¼Ì¸²»ÉÏ£¬ÄÄÀï·ÉµÃÆğÀ´¡£\n");
+		return notify_fail("ä½ ç°åœ¨è¿˜åˆé¢†å¦™é“éƒ½è°ˆä¸ä¸Šï¼Œå“ªé‡Œé£å¾—èµ·æ¥ã€‚\n");
 	}
 
 	if( RANK_D->grade_fali( RANK_D->describe_fali( (int)me->query("max_mana") ) ) 
-		< RANK_D->grade_fali(HIB "ÌÚÔÆ¼İÎí" NOR) )
+		< RANK_D->grade_fali(HIB "è…¾äº‘é©¾é›¾" NOR) )
 	{
 		message_vision(HIY
-"$N·ÜÁ¦ÍûÉÏÒ»Ìø£¬ËÆºõÏë·ÉÆğÀ´¡£½á¹ûÀëµØ²»µ½Èı³ß¾ÍÒ»¸öµ¹ÔÔ´ĞË¤ÁËÏÂÀ´¡£\n"
+"$Nå¥‹åŠ›æœ›ä¸Šä¸€è·³ï¼Œä¼¼ä¹æƒ³é£èµ·æ¥ã€‚ç»“æœç¦»åœ°ä¸åˆ°ä¸‰å°ºå°±ä¸€ä¸ªå€’æ ½è‘±æ‘”äº†ä¸‹æ¥ã€‚\n"
 NOR, me);
-		return notify_fail("¿´À´ÒÔÄãµÄ·¨Á¦ĞŞÎª»¹²»ÄÜÌÚÔÆ¼İÎí¡£\n");
+		return notify_fail("çœ‹æ¥ä»¥ä½ çš„æ³•åŠ›ä¿®ä¸ºè¿˜ä¸èƒ½è…¾äº‘é©¾é›¾ã€‚\n");
 	}
 
 	if( (int)me->query("mana") < 200 )
 	{
 		message_vision(HIY
-"$N·ÜÁ¦ÍûÉÏÒ»Ìø£¬ËÆºõÏë·ÉÆğÀ´¡£½á¹ûÀëµØ²»µ½Èı³ß¾ÍÒ»¸öµ¹ÔÔ´ĞË¤ÁËÏÂÀ´¡£\n"
+"$Nå¥‹åŠ›æœ›ä¸Šä¸€è·³ï¼Œä¼¼ä¹æƒ³é£èµ·æ¥ã€‚ç»“æœç¦»åœ°ä¸åˆ°ä¸‰å°ºå°±ä¸€ä¸ªå€’æ ½è‘±æ‘”äº†ä¸‹æ¥ã€‚\n"
 NOR, me);
-		return notify_fail("ÄãÄ¿Ç°·¨Á¦²»¹»³äÓ¯¡£\n");
+		return notify_fail("ä½ ç›®å‰æ³•åŠ›ä¸å¤Ÿå……ç›ˆã€‚\n");
 	}
 
 
         if( (int)me->query("sen") * 100 / (int)me->query("max_sen") < 50 )
                 return
-notify_fail("ÄãÏÖÔÚÍ·ÄÔ²»Ì«ÇåĞÑ£¬µ±ĞÄµôÏÂÀ´Ë¤ËÀ¡£\n");
+notify_fail("ä½ ç°åœ¨å¤´è„‘ä¸å¤ªæ¸…é†’ï¼Œå½“å¿ƒæ‰ä¸‹æ¥æ‘”æ­»ã€‚\n");
 
         if( (int)me->query("kee") * 100 / (int)me->query("max_kee") < 50 )
                 return
-notify_fail("ÄãÏë·ÉÆğÀ´£¬¿ÉÊÇÌåÁ¦ËÆºõÓĞµã²»Ö§¡£\n");
+notify_fail("ä½ æƒ³é£èµ·æ¥ï¼Œå¯æ˜¯ä½“åŠ›ä¼¼ä¹æœ‰ç‚¹ä¸æ”¯ã€‚\n");
 
         mana_cost=-(100-(int)me->query_skill("spells"))/4-40;
         if(mana_cost > 0) mana_cost=0;
 
-                        if( (string)me->query("family/family_name") == "ÔÂ¹¬") 
+                        if( (string)me->query("family/family_name") == "æœˆå®«") 
                 {
-                message_vision(HIM"$NåüÃÄÒ»Ğ¦£¬ĞÀÈ»ÆğÎè£¬Ëæ×ÅÒ»Õó»¨Ïã£¬ÒÑÏûÊ§ÔÚÔÂ¹âÖĞ¡­¡­ \n\n"NOR, me);
+                message_vision(HIM"$Nå¦©åªšä¸€ç¬‘ï¼Œæ¬£ç„¶èµ·èˆï¼Œéšç€ä¸€é˜µèŠ±é¦™ï¼Œå·²æ¶ˆå¤±åœ¨æœˆå…‰ä¸­â€¦â€¦ \n\n"NOR, me);
                 }
 
-                else if( (string)me->query("family/family_name") == "¶«º£Áú¹¬") 
+                else if( (string)me->query("family/family_name") == "ä¸œæµ·é¾™å®«") 
                 {
-                message_vision(HIC"$NÒ¡ÉíÒ»±ä£¬ÏÖ³öÔ­ĞÎ£¬ÕıÊÇÒ»ÌõÉñÁú£¬Ëæ¼´´©ÔÆ¶øÈ¥¡­¡­ \n\n"NOR, me);
+                message_vision(HIC"$Næ‘‡èº«ä¸€å˜ï¼Œç°å‡ºåŸå½¢ï¼Œæ­£æ˜¯ä¸€æ¡ç¥é¾™ï¼Œéšå³ç©¿äº‘è€Œå»â€¦â€¦ \n\n"NOR, me);
                 }
 
-        else if( (string)me->query("family/family_name") == "´óÑ©É½") 
+        else if( (string)me->query("family/family_name") == "å¤§é›ªå±±") 
                 {
-                message_vision(HIW"$NËæÊÖÒ»»Ó£¬Ö»¼ûÒ»ÍÅÑ©Îí¹ü×¡ÕæÉí£¬Ğı×ª¶øÈ¥¡­¡­ \n\n"NOR, me);
+                message_vision(HIW"$Néšæ‰‹ä¸€æŒ¥ï¼Œåªè§ä¸€å›¢é›ªé›¾è£¹ä½çœŸèº«ï¼Œæ—‹è½¬è€Œå»â€¦â€¦ \n\n"NOR, me);
                 }
 
-                else if( (string)me->query("family/family_name") == "·½´çÉ½ÈıĞÇ¶´") 
+                else if( (string)me->query("family/family_name") == "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´") 
                 {
-                message_vision(HIG"$NÄí¸ö¿Ú¾÷£¬¿ÚÖĞÄî¶¯ÕæÑÔ£¬´ó½ĞÒ»Éù£º¡°½î¶·ÔÆ£¡¡±Ö»¼ûÌìÉÏ½µÏÂÒ»¶äÆßÉ«ÔÆ²Ê£¬Äã×İÉíÔ¾ÉÏ£¬·É³Û¶øÈ¥......\n\n"NOR, me);
+                message_vision(HIG"$Næ»ä¸ªå£è¯€ï¼Œå£ä¸­å¿µåŠ¨çœŸè¨€ï¼Œå¤§å«ä¸€å£°ï¼šâ€œç­‹æ–—äº‘ï¼â€åªè§å¤©ä¸Šé™ä¸‹ä¸€æœµä¸ƒè‰²äº‘å½©ï¼Œä½ çºµèº«è·ƒä¸Šï¼Œé£é©°è€Œå»......\n\n"NOR, me);
                 }
 
-                else if( (string)me->query("family/family_name") == "Îå×¯¹Û") 
+                else if( (string)me->query("family/family_name") == "äº”åº„è§‚") 
                 {
-                message_vision(HIB"$N´óĞäÒ»°Ú£¬Ö»¼û·çÆğÔÆÓ¿£¬ÈËÒÑ½è·çÔÆÖ®ÊÆÔÚ¿ÕÖĞ´ó²½ÂõÈ¥¡­¡­ \n\n"NOR, me);
+                message_vision(HIB"$Nå¤§è¢–ä¸€æ‘†ï¼Œåªè§é£èµ·äº‘æ¶Œï¼Œäººå·²å€Ÿé£äº‘ä¹‹åŠ¿åœ¨ç©ºä¸­å¤§æ­¥è¿ˆå»â€¦â€¦ \n\n"NOR, me);
                 }
 
-                else if( (string)me->query("family/family_name") == "½«¾ü¸®") 
+                else if( (string)me->query("family/family_name") == "å°†å†›åºœ") 
                 {
-                message_vision(HIR"$N´é´½´µÁËÒ»¸öÏìÉÚ£¬Ò»Æ¥Éñ¿¥µÄ±¦ÂíËæÉù¶øÖÁ£¬Äã×İÉíÉÏÂí£¬¾ø³¾¶øÈ¥¡­¡­ \n\n"NOR, me);
+                message_vision(HIR"$Næ’®å”‡å¹äº†ä¸€ä¸ªå“å“¨ï¼Œä¸€åŒ¹ç¥éªçš„å®é©¬éšå£°è€Œè‡³ï¼Œä½ çºµèº«ä¸Šé©¬ï¼Œç»å°˜è€Œå»â€¦â€¦ \n\n"NOR, me);
                 }
 
-                else if( (string)me->query("family/family_name") == "»ğÔÆ¶´") 
+                else if( (string)me->query("family/family_name") == "ç«äº‘æ´") 
                 {
-                message_vision(RED"$NÄí¸ö¿Ú¾÷£¬¿ÚÖĞÄî¶¯ÕæÑÔ,Í»È»¡°ºä¡±µØÃ°ÆğÒ»ÍÅºìÎí,ÄãËæ¼´ÒşÈëºìÎíÖĞ.\n\n"NOR, me);
+                message_vision(RED"$Næ»ä¸ªå£è¯€ï¼Œå£ä¸­å¿µåŠ¨çœŸè¨€,çªç„¶â€œè½°â€åœ°å†’èµ·ä¸€å›¢çº¢é›¾,ä½ éšå³éšå…¥çº¢é›¾ä¸­.\n\n"NOR, me);
                 }
 
-                else if( (string)me->query("family/family_name") == "ÄÏº£ÆÕÍÓÉ½") 
+                else if( (string)me->query("family/family_name") == "å—æµ·æ™®é™€å±±") 
                 {
-                message_vision(HIY"$N¿ÚÖĞÄî×Å·ğºÅ£¬½ÅÏÂÉıÆğÏéÔÆ£¬»º»ºÀëµØ·ÉÈ¥¡­¡­ \n\n"NOR, me);
+                message_vision(HIY"$Nå£ä¸­å¿µç€ä½›å·ï¼Œè„šä¸‹å‡èµ·ç¥¥äº‘ï¼Œç¼“ç¼“ç¦»åœ°é£å»â€¦â€¦ \n\n"NOR, me);
                 }
-				else if( (string)me->query("family/family_name") == "ÑÖÂŞµØ¸®") 
+				else if( (string)me->query("family/family_name") == "é˜ç½—åœ°åºœ") 
 				{
-					message_vision(BLU"$NÍùºÚ°µ´¦Ò»Ö¸£¬Ö»¼ûËùÖ¸Ö®´¦·Â·ğ³öÏÖÒ»ÉÈÃÅ£¬$N´ó²½×ßÈë£¬ÃÅÒ²ËæÖ®ÏûÊ§¡­¡­ \n\n"NOR, me);
+					message_vision(BLU"$Nå¾€é»‘æš—å¤„ä¸€æŒ‡ï¼Œåªè§æ‰€æŒ‡ä¹‹å¤„ä»¿ä½›å‡ºç°ä¸€æ‰‡é—¨ï¼Œ$Nå¤§æ­¥èµ°å…¥ï¼Œé—¨ä¹Ÿéšä¹‹æ¶ˆå¤±â€¦â€¦ \n\n"NOR, me);
 				}
                 else 
-                {               message_vision(HIY"$NÊÖÒ»Ö¸£¬ÕÙÀ´Ò»¶äÔÆ²Ê£¬¸ß¸ßĞËĞËµØ×øÁËÉÏÈ¥£¬\n"+"ÔÙ´µÒ»Éù¿ÚÉÚ£¬ËæÖ®ÍùÉÏÈ½È½µØÉıÆğ¡£¡£¡£\n\n"NOR, me);            }
+                {               message_vision(HIY"$Næ‰‹ä¸€æŒ‡ï¼Œå¬æ¥ä¸€æœµäº‘å½©ï¼Œé«˜é«˜å…´å…´åœ°åäº†ä¸Šå»ï¼Œ\n"+"å†å¹ä¸€å£°å£å“¨ï¼Œéšä¹‹å¾€ä¸Šå†‰å†‰åœ°å‡èµ·ã€‚ã€‚ã€‚\n\n"NOR, me);            }
  me->add("mana", mana_cost);
 
         if(arg=="stone") loc="/d/dntg/hgs/entrance";
@@ -119,26 +119,26 @@ notify_fail("ÄãÏë·ÉÆğÀ´£¬¿ÉÊÇÌåÁ¦ËÆºõÓĞµã²»Ö§¡£\n");
 
 	else if(arg=="penglai") {
 		if(!(map=present("eastsea map", me)) && !wizardp(me)) {
-			write("ÄãÔÚÌìÉÏ×ªÁË°ëÌìÒ²²»Öª¸ÃÍùÄÇ±ß·É¡£¡£¡£\n");
-			message_vision("\n$NÊ§ÍûµØ´ÓÔÆÉÏÌøÁËÏÂÀ´£¡\n", me);
+			write("ä½ åœ¨å¤©ä¸Šè½¬äº†åŠå¤©ä¹Ÿä¸çŸ¥è¯¥å¾€é‚£è¾¹é£ã€‚ã€‚ã€‚\n");
+			message_vision("\n$Nå¤±æœ›åœ°ä»äº‘ä¸Šè·³äº†ä¸‹æ¥ï¼\n", me);
 			return 1;
 			}
-		if( !wizardp(me)&&(string)map->query("unit")!="ÕÅ" ){
-			write("ÄãÔÚÌìÉÏ×ªÁË°ëÌìÒ²²»Öª¸ÃÍùÄÇ±ß·É¡£¡£¡£\n");
-                        message_vision("\n$NÊ§ÍûµØ´ÓÔÆÉÏÌøÁËÏÂÀ´£¡\n", me);
+		if( !wizardp(me)&&(string)map->query("unit")!="å¼ " ){
+			write("ä½ åœ¨å¤©ä¸Šè½¬äº†åŠå¤©ä¹Ÿä¸çŸ¥è¯¥å¾€é‚£è¾¹é£ã€‚ã€‚ã€‚\n");
+                        message_vision("\n$Nå¤±æœ›åœ°ä»äº‘ä¸Šè·³äº†ä¸‹æ¥ï¼\n", me);
                         return 1;
                         }
 		loc="/d/penglai/penglai";
 	}
 	else if(arg=="xueshan") {
 		if(!(map=present("xueshan map", me)) && !wizardp(me)) {
-			write("ÄãÔÚÌìÉÏ×ªÁË°ëÌìÒ²²»Öª¸ÃÍùÄÇ±ß·É¡£¡£¡£\n");
-			message_vision("\n$NÊ§ÍûµØ´ÓÔÆÉÏÌøÁËÏÂÀ´£¡\n", me);
+			write("ä½ åœ¨å¤©ä¸Šè½¬äº†åŠå¤©ä¹Ÿä¸çŸ¥è¯¥å¾€é‚£è¾¹é£ã€‚ã€‚ã€‚\n");
+			message_vision("\n$Nå¤±æœ›åœ°ä»äº‘ä¸Šè·³äº†ä¸‹æ¥ï¼\n", me);
 			return 1;
 			}
-		if( !wizardp(me)&&(string)map->query("unit")!="ÕÅ" ){
-                        write("ÄãÔÚÌìÉÏ×ªÁË°ëÌìÒ²²»Öª¸ÃÍùÄÇ±ß·É¡£¡£¡£\n");
-                        message_vision("\n$NÊ§ÍûµØ´ÓÔÆÉÏÌøÁËÏÂÀ´£¡\n", me);
+		if( !wizardp(me)&&(string)map->query("unit")!="å¼ " ){
+                        write("ä½ åœ¨å¤©ä¸Šè½¬äº†åŠå¤©ä¹Ÿä¸çŸ¥è¯¥å¾€é‚£è¾¹é£ã€‚ã€‚ã€‚\n");
+                        message_vision("\n$Nå¤±æœ›åœ°ä»äº‘ä¸Šè·³äº†ä¸‹æ¥ï¼\n", me);
                         return 1;
                         }
 		loc="/d/xueshan/binggu";
@@ -238,8 +238,8 @@ notify_fail("ÄãÏë·ÉÆğÀ´£¬¿ÉÊÇÌåÁ¦ËÆºõÓĞµã²»Ö§¡£\n");
                 loc = "/d/qujing/baigudong/sroad1.c";
                 loc[strlen(loc)-3] = '1'+random(6); 
         }else{
-                write("\n\nµ½ÁË£¡Äã°´ÏÂÔÆÍ·ÌøÁËÏÂÀ´¡£\n");
-                write("ß×£¿£®£®£®ÔõÃ´»¹ÔÚÔ­À´µÄµØ·½£¿\n");
+                write("\n\nåˆ°äº†ï¼ä½ æŒ‰ä¸‹äº‘å¤´è·³äº†ä¸‹æ¥ã€‚\n");
+                write("å’¦ï¼Ÿï¼ï¼ï¼æ€ä¹ˆè¿˜åœ¨åŸæ¥çš„åœ°æ–¹ï¼Ÿ\n");
                 return 1;
         }
 
@@ -250,62 +250,62 @@ if (! loc)
 	if(MISC_D->random_capture(me,0,1)) return 1;
 
 	if (ridee = me->ride()) {
-	  ridemsg = ridee->query("ride/msg")+"×Å"+ridee->name();
+	  ridemsg = ridee->query("ride/msg")+"ç€"+ridee->name();
 	  ridee->move(loc);
 	}  
 	else  
 	  ridemsg = "";
 	                                            	
 	me->move(loc);
-        write("\n\nµ½ÁË£¡Äã°´ÏÂÔÆÍ·ÌøÁËÏÂÀ´¡£\n");
-        if( (string)me->query("family/family_name")=="¶«º£Áú¹¬")
-        {               message_vision(HIC"\n°ë¿ÕÖĞ·Â·ğ³å³öÒ»ÌõË®Öù£¬$N"+ridemsg+"´ÓË®ÖùÉÏÎÈÎÈÌøÂäµØÏÂ¡­¡­ \n"NOR, me);
+        write("\n\nåˆ°äº†ï¼ä½ æŒ‰ä¸‹äº‘å¤´è·³äº†ä¸‹æ¥ã€‚\n");
+        if( (string)me->query("family/family_name")=="ä¸œæµ·é¾™å®«")
+        {               message_vision(HIC"\nåŠç©ºä¸­ä»¿ä½›å†²å‡ºä¸€æ¡æ°´æŸ±ï¼Œ$N"+ridemsg+"ä»æ°´æŸ±ä¸Šç¨³ç¨³è·³è½åœ°ä¸‹â€¦â€¦ \n"NOR, me);
 
         }
 
-       	else if ( (string)me->query("family/family_name")=="ÑÖÂŞµØ¸®")
+       	else if ( (string)me->query("family/family_name")=="é˜ç½—åœ°åºœ")
 		{
-                message_vision(BLU"\n ÒõÓ°ÖĞ´µÆğÒ»ÕóÀä·ç£¬°éËæ×ÅÀäÉ­É­µÄĞ¦Éù£¬$N"+ridemsg+"Èç÷Î÷È°ã´ÓºÚ°µÖĞ³öÏÖ¡­¡­\n"NOR, me); 
+                message_vision(BLU"\n é˜´å½±ä¸­å¹èµ·ä¸€é˜µå†·é£ï¼Œä¼´éšç€å†·æ£®æ£®çš„ç¬‘å£°ï¼Œ$N"+ridemsg+"å¦‚é­‘é­…èˆ¬ä»é»‘æš—ä¸­å‡ºç°â€¦â€¦\n"NOR, me); 
 
 		}
 
-        else if ( (string)me->query("family/family_name")=="ÔÂ¹¬")
+        else if ( (string)me->query("family/family_name")=="æœˆå®«")
         {
-                message_vision(HIM"\nÖ»¼ûÒ»µÀÔÂ¹âÈ÷ÔÚÄãÃæÇ°£¬ÈáÈáµÄ£¬ÀäÀäµÄ£¬$N"+ridemsg+"´ÓÖĞÆ®È»¶øÖÁ¡­¡­ \n"NOR, me);
+                message_vision(HIM"\nåªè§ä¸€é“æœˆå…‰æ´’åœ¨ä½ é¢å‰ï¼ŒæŸ”æŸ”çš„ï¼Œå†·å†·çš„ï¼Œ$N"+ridemsg+"ä»ä¸­é£˜ç„¶è€Œè‡³â€¦â€¦ \n"NOR, me);
 
         }
 
-        else if ( (string)me->query("family/family_name")=="´óÑ©É½")
+        else if ( (string)me->query("family/family_name")=="å¤§é›ªå±±")
         {
-                message_vision(HIW"\nö®Ê±¼ä£¬´óÑ©·×·É£¬$N"+ridemsg+"ÒàÈç¾§Ó¨ÌŞÍ¸µÄÑ©»¨Ëæ·çÆ®ÏÂ¡­¡­  \n"NOR, me);
+                message_vision(HIW"\néœæ—¶é—´ï¼Œå¤§é›ªçº·é£ï¼Œ$N"+ridemsg+"äº¦å¦‚æ™¶è¹å‰”é€çš„é›ªèŠ±éšé£é£˜ä¸‹â€¦â€¦  \n"NOR, me);
  
         }
 
-        else if ( (string)me->query("family/family_name")=="·½´çÉ½ÈıĞÇ¶´")
+        else if ( (string)me->query("family/family_name")=="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´")
         {
-                message_vision(HIG"\n Ö»Ìı¼ûÌìÉÏ´«À´Ò»Éù£º¡°°³À´Ò²£¡¡±£¬ÈËËæÉùµ½£¬$N"+ridemsg+"´Ó½î¶·ÔÆÖĞÈ½È½ÂäÏÂ¡­¡­\n"NOR, me); 
+                message_vision(HIG"\n åªå¬è§å¤©ä¸Šä¼ æ¥ä¸€å£°ï¼šâ€œä¿ºæ¥ä¹Ÿï¼â€ï¼Œäººéšå£°åˆ°ï¼Œ$N"+ridemsg+"ä»ç­‹æ–—äº‘ä¸­å†‰å†‰è½ä¸‹â€¦â€¦\n"NOR, me); 
 
         }
 
-        else if ( (string)me->query("family/family_name")=="Îå×¯¹Û")
+        else if ( (string)me->query("family/family_name")=="äº”åº„è§‚")
         {
-                message_vision(HIB"\n Ò»ÕóÇå·ç´µÀ´£¬$N"+ridemsg+"´Ó¿ÕÖĞ½µÂä¡­¡­\n"NOR, me);
+                message_vision(HIB"\n ä¸€é˜µæ¸…é£å¹æ¥ï¼Œ$N"+ridemsg+"ä»ç©ºä¸­é™è½â€¦â€¦\n"NOR, me);
  
         }
 
-        else if ( (string)me->query("family/family_name")=="½«¾ü¸®")
+        else if ( (string)me->query("family/family_name")=="å°†å†›åºœ")
         {
-                message_vision(HIB"\n Õğ¶úÓûÁûµÄÒ»Éù£º¡°±¾½«ÔÚ´Ë£¡¡±£¬$N"+ridemsg+"ÒÑÀ´µ½´ó¼ÒÑÛÇ°¡£\n"NOR, me);
+                message_vision(HIB"\n éœ‡è€³æ¬²è‹çš„ä¸€å£°ï¼šâ€œæœ¬å°†åœ¨æ­¤ï¼â€ï¼Œ$N"+ridemsg+"å·²æ¥åˆ°å¤§å®¶çœ¼å‰ã€‚\n"NOR, me);
 
         }
-        else if ( (string)me->query("family/family_name")=="»ğÔÆ¶´")
+        else if ( (string)me->query("family/family_name")=="ç«äº‘æ´")
         {
-                message_vision(RED"\n Ò»ÍÅºìÉ«µÄÑÌÎíÓ¿ÁË¹ıÀ´,$N"+ridemsg+"Í»È»´ÓÀïÃæ±ÄÁË³öÀ´.\n"NOR, me);
+                message_vision(RED"\n ä¸€å›¢çº¢è‰²çš„çƒŸé›¾æ¶Œäº†è¿‡æ¥,$N"+ridemsg+"çªç„¶ä»é‡Œé¢è¹¦äº†å‡ºæ¥.\n"NOR, me);
         }
 
-        else if ( (string)me->query("family/family_name")=="ÄÏº£ÆÕÍÓÉ½")
+        else if ( (string)me->query("family/family_name")=="å—æµ·æ™®é™€å±±")
         {
-                message_vision(HIY"\n Ò»ÉùºéÁÁµÄ¡°ÄÏÎŞ°¢Ù£ÍÓ·ğ¡±£¬$N"+ridemsg+"ÒÑ´Ó·ğ¹âÖĞ£¬ÏéÔÆÀï×ß³ö¡­¡­.\n"NOR, me);
+                message_vision(HIY"\n ä¸€å£°æ´ªäº®çš„â€œå—æ— é˜¿ä¼²é™€ä½›â€ï¼Œ$N"+ridemsg+"å·²ä»ä½›å…‰ä¸­ï¼Œç¥¥äº‘é‡Œèµ°å‡ºâ€¦â€¦.\n"NOR, me);
         }       
     return 1;
 }
@@ -313,35 +313,35 @@ if (! loc)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : fly|fei [Ä¿µÄµØ]
+æŒ‡ä»¤æ ¼å¼ : fly|fei [ç›®çš„åœ°]
 
-µ±ÄãµÄµÀĞĞºÍ·¨Á¦¸ßÇ¿Ê±£¬Äã¿ÉÒÔÌÚÔÆ¼İÎí¡£
+å½“ä½ çš„é“è¡Œå’Œæ³•åŠ›é«˜å¼ºæ—¶ï¼Œä½ å¯ä»¥è…¾äº‘é©¾é›¾ã€‚
 
-Ä¿Ç°Äã¿ÉÒÔ·Éµ½µÄµØ·½£º
-changan         ->³¤°²³Ç                 kaifeng        ->¿ª·â³Ç
-stone           ->»¨¹ûÉ½ÏÉÊ¯             sky            ->ÄÏÌìÃÅ
-moon      	->À¥ÂØÉ½ÔÂ¹¬             penglai        ->ÅîÀ³ÏÉµº
-lingtai         ->ÁéÌ¨·½´çÉ½    	 putuo     	->ÄÏº£ÆÕÍÓÉ½
-xueshan	        ->´óÑ©É½º®±ù¹È           meishan        ->Ã·É½¹à½­¿Ú
-wuzhuang        ->ÍòÊÙÉ½Îå×¯¹Û
+ç›®å‰ä½ å¯ä»¥é£åˆ°çš„åœ°æ–¹ï¼š
+changan         ->é•¿å®‰åŸ                 kaifeng        ->å¼€å°åŸ
+stone           ->èŠ±æœå±±ä»™çŸ³             sky            ->å—å¤©é—¨
+moon      	->æ˜†ä»‘å±±æœˆå®«             penglai        ->è“¬è±ä»™å²›
+lingtai         ->çµå°æ–¹å¯¸å±±    	 putuo     	->å—æµ·æ™®é™€å±±
+xueshan	        ->å¤§é›ªå±±å¯’å†°è°·           meishan        ->æ¢…å±±çŒæ±Ÿå£
+wuzhuang        ->ä¸‡å¯¿å±±äº”åº„è§‚
 
-baoxiang	->±¦Ïó¹ú		 pingding  	->Æ½¶¥É½
-yalong    	->Ñ¹ÁúÉ½ 		 wuji           ->ÎÚ¼¦¹ú
-chechi		->³µ³Ù¹ú 		 tongtian	->Í¨ÌìºÓ
-jindou  	->½ğ¶µÉ½ 		 nuerguo	->Å®¶ù¹ú
-dudi   		->¶¾µĞÉ½ 		 firemount	->»ğÑæÉ½
-jilei    	->»ıÀ×É½ 		 jisaiguo	->¼ÀÈü¹ú
-jingjiling	->¾£¼¬Áë		 xiaoxitian	->Ğ¡Î÷Ìì
-zhuzi		->Öì×Ï¹ú		 qilin		->÷è÷ëÉ½
-pansi		->ÅÌË¿Áë		 biqiu		->±ÈÇğ¹ú 
-qinghua		->Çå»ª×¯		 wudidong       ->ÎŞµ×¶´
-qinfa           ->ÇÕ·¨¹ú		 fengxian	->·ïÏÉ¿¤ 
-yinwu    	->ÒşÎíÉ½		 yuhua   	->Óñ»ªÏØ 
-baotou  	->±ªÍ·É½		 zhujie  	->Öñ½ÚÉ½
-jinping 	->½ğÆ½¸®		 qinglong	->ÇàÁúÉ½ 
-tianzhu 	->ÌìóÃ¹ú		 maoying 	->Ã«Ó±É½ 
-lingshan	->ÁéÉ½                   huangfeng	->»Æ·çÁë 
-baigudong   	->°×¹Ç¶´
+baoxiang	->å®è±¡å›½		 pingding  	->å¹³é¡¶å±±
+yalong    	->å‹é¾™å±± 		 wuji           ->ä¹Œé¸¡å›½
+chechi		->è½¦è¿Ÿå›½ 		 tongtian	->é€šå¤©æ²³
+jindou  	->é‡‘å…œå±± 		 nuerguo	->å¥³å„¿å›½
+dudi   		->æ¯’æ•Œå±± 		 firemount	->ç«ç„°å±±
+jilei    	->ç§¯é›·å±± 		 jisaiguo	->ç¥­èµ›å›½
+jingjiling	->è†æ£˜å²­		 xiaoxitian	->å°è¥¿å¤©
+zhuzi		->æœ±ç´«å›½		 qilin		->éº’éºŸå±±
+pansi		->ç›˜ä¸å²­		 biqiu		->æ¯”ä¸˜å›½ 
+qinghua		->æ¸…ååº„		 wudidong       ->æ— åº•æ´
+qinfa           ->é’¦æ³•å›½		 fengxian	->å‡¤ä»™éƒ¡ 
+yinwu    	->éšé›¾å±±		 yuhua   	->ç‰åå¿ 
+baotou  	->è±¹å¤´å±±		 zhujie  	->ç«¹èŠ‚å±±
+jinping 	->é‡‘å¹³åºœ		 qinglong	->é’é¾™å±± 
+tianzhu 	->å¤©ç«ºå›½		 maoying 	->æ¯›é¢–å±± 
+lingshan	->çµå±±                   huangfeng	->é»„é£å²­ 
+baigudong   	->ç™½éª¨æ´
 HELP
         );
         return 1;

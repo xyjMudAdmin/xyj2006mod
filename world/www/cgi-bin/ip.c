@@ -16,21 +16,21 @@ string gateway(string arg)
 	str_f="/www/cgi-bin/inc_footer.c"->gateway();
 	str_m=
 	"<tr bgcolor=fafafa><td><br>
-	ÍøÂç×·²¶IPÁĞ±í¾ø´ó²¿·ÖÀ´×Ô×·²¶<font color=red>2001/03/14</font><br><br>
-	²éÑ¯½á¹û½ö¹©²Î¿¼£¬ÈçÓĞÎÊÌâ¿ÉÒÔ
-	<a href='mailto:ammy%40yszz.net'>Mailto£ºAmmy</a><br><br>
-	Êı¾İ×îºó¸üĞÂ,<font color=red>2001/04/19</font><br><br>
+	ç½‘ç»œè¿½æ•IPåˆ—è¡¨ç»å¤§éƒ¨åˆ†æ¥è‡ªè¿½æ•<font color=red>2001/03/14</font><br><br>
+	æŸ¥è¯¢ç»“æœä»…ä¾›å‚è€ƒï¼Œå¦‚æœ‰é—®é¢˜å¯ä»¥
+	<a href='mailto:ammy%40yszz.net'>Mailtoï¼šAmmy</a><br><br>
+	æ•°æ®æœ€åæ›´æ–°,<font color=red>2001/04/19</font><br><br>
 	</td></tr>";
 	
 	
 	str  = str_h;
-	str +="<div align=center><br>¡ù&nbsp;"+MUD_NAME+"¡ùÍøÂç×·²¶</div>";
+	str +="<div align=center><br>â€»&nbsp;"+MUD_NAME+"â€»ç½‘ç»œè¿½æ•</div>";
         str += "<table border=0 width='400' cellspacing=0 cellpadding=0 align=center>";
         str += "<tr><td bgcolor='black'> ";
         str += "<table border=0 width='100%' cellspacing=1 cellpadding=4>";
   	str += "<form action='ip.c' id=ip name=ip method=post> \n";
   	str += "<tr bgcolor=fafafa><td>
-  		ÇëÊäÈëÄãÒª²éÑ¯µÄIPµØÖ·:
+  		è¯·è¾“å…¥ä½ è¦æŸ¥è¯¢çš„IPåœ°å€:
   		<input class=input type=text name=ip size=20
   	                onFocus=this.select() onMouseOver=this.focus()
                         value='202.119.144.5' 
@@ -68,7 +68,7 @@ string gateway(string arg)
 	if ( !arg || !ip)
 	{
 		str += "<tr bgcolor=fafafa><td><font color=green>";
-		str += "Çë°´ÉÏÃæ¸ñÊ½ÊäÈëÄúÒª²éÑ¯µÄipµØÖ·.";
+		str += "è¯·æŒ‰ä¸Šé¢æ ¼å¼è¾“å…¥æ‚¨è¦æŸ¥è¯¢çš„ipåœ°å€.";
 		str += "</font></td></tr>";
 		str += str_m;
 		str +="</table></td></tr></table>";
@@ -80,7 +80,7 @@ string gateway(string arg)
 	if (sscanf(ip,"%d.%d.%d.%d",ip1,ip2,ip3,ip4)!=4)
 	{
 		str +="<tr bgcolor=fafafa><td><font color=red>";
-		str +="¶Ô²»Æğ£¬Êı¾İ¸ñÊ½´íÎó£¬ÇëÖØĞÂÊäÈë£¡";
+		str +="å¯¹ä¸èµ·ï¼Œæ•°æ®æ ¼å¼é”™è¯¯ï¼Œè¯·é‡æ–°è¾“å…¥ï¼";
 		str += "</font></td></tr>";
 		str += str_m;
 		str +="</table></td></tr></table>";
@@ -91,8 +91,8 @@ string gateway(string arg)
 	from="/adm/daemons/ipd.c"->seek_ip_address(ip);
 	
 	str +="<tr bgcolor=fafafa><td>";
-	str +="ÄúÊäÈëµÄIP:<font color=red>"+ip+"</font>";
-	str +="À´×Ô:<font color=green>"+from+"</font>";
+	str +="æ‚¨è¾“å…¥çš„IP:<font color=red>"+ip+"</font>";
+	str +="æ¥è‡ª:<font color=green>"+from+"</font>";
 	str += "</font></td></tr>";
 	str += str_m;
 	str +="</table></td></tr></table>";

@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.7
 //  /d/qujing/village/npc/yao.c
 
@@ -7,10 +7,10 @@ inherit NPC;
 
 void create()
 {
-   set_name("Ê³ÈËÄ§", ({ "shiren mo", "yao"}));
-   set("gender", "ÄĞĞÔ" );
+   set_name("é£Ÿäººé­”", ({ "shiren mo", "yao"}));
+   set("gender", "ç”·æ€§" );
    set("age", 35);
-   set("long","Ò»¸ö×¨ÃÅ³ÔÈËµÄÀÏÑı¹Ö¡£\n");
+   set("long","ä¸€ä¸ªä¸“é—¨åƒäººçš„è€å¦–æ€ªã€‚\n");
    set("max_kee",1200);
    set("max_force",1200);
    set("force",1200);

@@ -1,6 +1,6 @@
-//È­»÷µÄ×éºÏÈ­
-//lestat for ´óÃ×ÃÇ
-//¸ø´óÃ×Ò»¸ö»ú»á,ËûÃÇ»á´´ÔìÆæ¼£.fool
+//æ‹³å‡»çš„ç»„åˆæ‹³
+//lestat for å¤§ç±³ä»¬
+//ç»™å¤§ç±³ä¸€ä¸ªæœºä¼š,ä»–ä»¬ä¼šåˆ›é€ å¥‡è¿¹.fool
 
 #include <ansi.h>
 
@@ -16,26 +16,26 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»Ì××éºÏÈ­£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€å¥—ç»„åˆæ‹³ï¼Ÿ\n");
 
         if(!me->is_fighting())
-                return notify_fail("×éºÏÈ­Ö»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ£¡\n");
+                return notify_fail("ç»„åˆæ‹³åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
                 
         if( time()-(int)me->query_temp("xiao_end") < 5 )
-          return notify_fail("¾øÕĞÓÃÌ«¶àÈİÒ×±»¶ÔÊÖ¿´ÆÆ£¡\n");
+          return notify_fail("ç»æ‹›ç”¨å¤ªå¤šå®¹æ˜“è¢«å¯¹æ‰‹çœ‹ç ´ï¼\n");
 
         if((int)me->query("force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("kee") < 300 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("boxing", 1) < 50)
-                return notify_fail("ÄãµÄÈ­»÷Ì«²î£¬Ê¹ÓÃÕâÒ»ÕĞ»áÓĞÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„æ‹³å‡»å¤ªå·®ï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
 
 	me->delete("env/brief_message");
 
-	message_vision("\n$NÒ»¸ö»®²½,¾¹´ò³öÒ»Ì××éºÏÈ­£¡\n", me);
+	message_vision("\n$Nä¸€ä¸ªåˆ’æ­¥,ç«Ÿæ‰“å‡ºä¸€å¥—ç»„åˆæ‹³ï¼\n", me);
 
 	COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
         COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
@@ -51,8 +51,8 @@ int perform(object me, object target)
         }
         if (target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
                        {
-                       	str=target->name()+HIM"±»"+me->name()+"ÓÃÒ»Ì×"NOR+HIY"¡¸×éºÏÈ­¡¹"+HIM"´òËÀÁË£¡";
-	                 message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+                       	str=target->name()+HIM"è¢«"+me->name()+"ç”¨ä¸€å¥—"NOR+HIY"ã€Œç»„åˆæ‹³ã€"+HIM"æ‰“æ­»äº†ï¼";
+	                 message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£ã€‘æŸäººï¼š"+str+"\n"NOR,users());
 	               }
         me->set_temp("xiao_end",time());
 	me->start_busy(2);

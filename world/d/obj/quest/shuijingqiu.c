@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 inherit ITEM;
@@ -9,14 +9,14 @@ int do_task();
 
 void create()
 {
-        set_name("Ë®¾§Çò", ({"shuijing qiu","qiu"}));
+        set_name("æ°´æ™¶çƒ", ({"shuijing qiu","qiu"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "ÕâÊÇÒ»¼şÓÃÓÚÑ°ÕÒ¶ªÊ§Îï¼şµÄË®¾§Çò£¬Ëü¾ßÓĞ·Ç·²µÄÄ§Á¦¡£\n"+
-                            "ÄÜÓÃ(locate)ÃüÁîÕÒµ½ÎïÆ·µÄ´ó¸ÅÎ»ÖÃ£¡\n");
-                set("unit", "¼ş");
+                set("long", "è¿™æ˜¯ä¸€ä»¶ç”¨äºå¯»æ‰¾ä¸¢å¤±ç‰©ä»¶çš„æ°´æ™¶çƒï¼Œå®ƒå…·æœ‰éå‡¡çš„é­”åŠ›ã€‚\n"+
+                            "èƒ½ç”¨(locate)å‘½ä»¤æ‰¾åˆ°ç‰©å“çš„å¤§æ¦‚ä½ç½®ï¼\n");
+                set("unit", "ä»¶");
                 set("value", 300);
         }
 }
@@ -32,7 +32,7 @@ void init()
 int do_task()
 {
    string output;
-   output="Ë®¾§ÇòÀïÍ»È»Ó³ÏÖ³öÒ»ÆªÓ¬Í·Ğ¡×Ö£º\n\n"+"/adm/daemons/questd"->dyn_quest_list();
+   output="æ°´æ™¶çƒé‡Œçªç„¶æ˜ ç°å‡ºä¸€ç¯‡è‡å¤´å°å­—ï¼š\n\n"+"/adm/daemons/questd"->dyn_quest_list();
    this_player()->start_more(output);
    return 1;
 }
@@ -43,6 +43,6 @@ int do_locate(string arg)
 {
    if ( ! arg)
 
-   return notify_fail("locate <ÎïÆ·>\n");
+   return notify_fail("locate <ç‰©å“>\n");
    else
-   "/adm/daemons/questd"->locate_quest(this_player(),arg«É…w)öæ»6o~m#£yôŠ
+   "/adm/daemons/questd"->locate_quest(this_player(),argî‚†å€)é²¦ï¿½6o~m#î–¿çƒï¿½

@@ -6,10 +6,10 @@ inherit F_VENDOR_SALE;
 void create()
 {
   reload("huangfeng_doctor_huangfeng");
-  set_name("ÍõÀÏ°å", ({"wang laoban", "wang", "laoban"}));
+  set_name("ç‹è€æ¿", ({"wang laoban", "wang", "laoban"}));
   set("shop_id", ({"laoban", "wang","wang laoban" }));
-  set("shop_title", "ÀÉÖĞ");
-  set("gender", "ÄĞĞÔ");
+  set("shop_title", "éƒä¸­");
+  set("gender", "ç”·æ€§");
   set("combat_exp", 50000);
   set("age", 48);
   set("per", 21);

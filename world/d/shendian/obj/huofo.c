@@ -2,16 +2,16 @@ inherit ITEM;
 #include <ansi.h>
 void create()
 {
-        set_name("»ð·ð", ({"huofo", "fo"}));
+        set_name("ç«ä½›", ({"huofo", "fo"}));
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ö");
-                set("long","Ò»¸ö¿´ÆðÀ´Ïó»ðÖÆµÄ¹Å·ð¡£");
-                set("base_unit", "¸ö");
+                set("unit", "ä¸ª");
+                set("long","ä¸€ä¸ªçœ‹èµ·æ¥è±¡ç«åˆ¶çš„å¤ä½›ã€‚");
+                set("base_unit", "ä¸ª");
                 set("base_weight", 0);
-                set("no_sell","ÕâÃ´Õä¹óµÄ¶«Î÷ÕâÀï¿É²»¸ÒÊÕ£¡" );
-             set("no_give","ÕâÃ´Õä¹óµÄ¶«Î÷¸ø±ðÈË²»´óºÃ°É"); 
+                set("no_sell","è¿™ä¹ˆçè´µçš„ä¸œè¥¿è¿™é‡Œå¯ä¸æ•¢æ”¶ï¼" );
+             set("no_give","è¿™ä¹ˆçè´µçš„ä¸œè¥¿ç»™åˆ«äººä¸å¤§å¥½å§"); 
         }
         setup();
 }
@@ -30,14 +30,14 @@ int do_jie()
      obj2 = present("bingfo", me);
      obj3 = present("shifo", me);
      if(!objectp(obj))
-           return notify_fail("ÄãÊÖÖÐÃ»ÓÐÄ¾·ð£¬ÏÈÕÒµ½Ä¾·ðÔÙËµ°É¡£\n");
+           return notify_fail("ä½ æ‰‹ä¸­æ²¡æœ‰æœ¨ä½›ï¼Œå…ˆæ‰¾åˆ°æœ¨ä½›å†è¯´å§ã€‚\n");
      if(!objectp(obj1)) 
-           return notify_fail("ÄãÊÖÖÐÃ»ÓÐ½ð·ð£¬ÏÈÕÒµ½½ð·ðÔÙËµ°É¡£\n"); 
+           return notify_fail("ä½ æ‰‹ä¸­æ²¡æœ‰é‡‘ä½›ï¼Œå…ˆæ‰¾åˆ°é‡‘ä½›å†è¯´å§ã€‚\n"); 
      if(!objectp(obj2)) 
-           return notify_fail("ÄãÊÖÖÐÃ»ÓÐ±ù·ð£¬ÏÈÕÒµ½±ù·ðÔÙËµ°É¡£\n");
+           return notify_fail("ä½ æ‰‹ä¸­æ²¡æœ‰å†°ä½›ï¼Œå…ˆæ‰¾åˆ°å†°ä½›å†è¯´å§ã€‚\n");
      if(!objectp(obj1)) 
-           return notify_fail("ÄãÊÖÖÐÃ»ÓÐÊ¯·ð£¬ÏÈÕÒµ½Ê¯·ðÔÙËµ°É¡£\n");
-  message_vision(HIY"\nÖ»ÌýîõµÄÒ»Éù£¬$NÊÖÖÐµÄÎå×ð·ðÏñÔÚÒ»ÕóÏ¼¹âÖÐºÏÎªÒ»Ìå£¬ ±ä³ÉÁËÒ»¸ö·ï»ËÄùÅÍ£¡¡£\n"NOR, me);
+           return notify_fail("ä½ æ‰‹ä¸­æ²¡æœ‰çŸ³ä½›ï¼Œå…ˆæ‰¾åˆ°çŸ³ä½›å†è¯´å§ã€‚\n");
+  message_vision(HIY"\nåªå¬é“›çš„ä¸€å£°ï¼Œ$Næ‰‹ä¸­çš„äº”å°Šä½›åƒåœ¨ä¸€é˜µéœžå…‰ä¸­åˆä¸ºä¸€ä½“ï¼Œ å˜æˆäº†ä¸€ä¸ªå‡¤å‡°æ¶…ç£ï¼ã€‚\n"NOR, me);
      pan = new("/d/shendian/obj/niepan")->move(me, 1); 
      destruct(obj);
      destruct(obj1);

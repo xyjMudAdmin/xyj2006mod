@@ -9,8 +9,8 @@ void set_skills(int j, int level)
         object weapon;
         int exp;
 
-        set("family/family_name","´óÑ©É½");
-        me->set("title",HIW"°ÙÄñ³¯·ï"NOR);
+        set("family/family_name","å¤§é›ªå±±");
+        me->set("title",HIW"ç™¾é¸Ÿæœå‡¤"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);

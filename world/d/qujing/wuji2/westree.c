@@ -3,7 +3,7 @@ inherit ROOM;
 
 void create()
 {
-  set ("short", "¶«´ó½Ö");
+  set ("short", "ä¸œå¤§è¡—");
   set ("long", @LONG
 
 east street

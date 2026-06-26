@@ -5,10 +5,10 @@ string ask_tianshen();
  
 void create()
 {
-   set_name(HIR"½ôÄÇÂŞ"NOR, ({"jinna luo","luo"}));
-      set("long", "°Ë²¿ÌìÁúÖĞµÄ½ôÄÇÂŞ\n");
-       set("title", HIB"°Ë²¿ÌìÁú"NOR);
-       set("gender", "Å®ĞÔ");
+   set_name(HIR"ç´§é‚£ç½—"NOR, ({"jinna luo","luo"}));
+      set("long", "å…«éƒ¨å¤©é¾™ä¸­çš„ç´§é‚£ç½—\n");
+       set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
+       set("gender", "å¥³æ€§");
        set("age", 50);
        set("attitude", "peaceful");
        set("per", 10);
@@ -29,7 +29,7 @@ void create()
         set_skill("spells", 300);
         set_skill("force", 300);
         set("inquiry", ([
-                "ÖÚÉñµî" : (: ask_tianshen :),
+                "ä¼—ç¥æ®¿" : (: ask_tianshen :),
                 "shendian" : (: ask_tianshen :),
                 ]) );
    setup();
@@ -40,14 +40,14 @@ string ask_tianshen()
 {
         object me = this_player();
         if ( (string)me->query_temp("babu/jinnaluo") == "begin")
-              return "ÎÒÒªµÄ¶«Î÷ÄÄ£¿\n";
+              return "æˆ‘è¦çš„ä¸œè¥¿å“ªï¼Ÿ\n";
         if ( (string)me->query_temp("babu/jinnaluo") == "done")
-                return "Äã²»ÊÇÀ´¹ıÁËÂğ£¿\n";
-  command("say ÎÒ¿ÉÒÔ¸æËßÄãÖÚÉñÖ®µîÔÚÄÄÀï£¡\n");
+                return "ä½ ä¸æ˜¯æ¥è¿‡äº†å—ï¼Ÿ\n";
+  command("say æˆ‘å¯ä»¥å‘Šè¯‰ä½ ä¼—ç¥ä¹‹æ®¿åœ¨å“ªé‡Œï¼\n");
   command("grin \n");
-   command("say ±¾ÈËÂÔÍ¨ÒôÂÉ£¬È¥°ïÎÒÕÒ°ÑÎåÏÒÇÙ¡£\n");
+   command("say æœ¬äººç•¥é€šéŸ³å¾‹ï¼Œå»å¸®æˆ‘æ‰¾æŠŠäº”å¼¦ç´ã€‚\n");
   me->set_temp("babu/jinnaluo","begin");
-  return "¿ìÈ¥¿ì»ØÅ¶¡£\n";
+  return "å¿«å»å¿«å›å“¦ã€‚\n";
 }
 
 int accept_object(object me, object ob)
@@ -57,16 +57,16 @@ int accept_object(object me, object ob)
    {
      if (ob->query("id") != "wuxian qin")
     {
-      command ("say ÕâÊÇÊ²Ã´ÆÆÀÃ£¿²»Òª¡£");
+      command ("say è¿™æ˜¯ä»€ä¹ˆç ´çƒ‚ï¼Ÿä¸è¦ã€‚");
       call_out("dropthing", 1, thing);
       return 1;
     }
   else
     {
       command ("jump "+ me->query("id"));
-      command ("say "+myname+"²»´íÂï¡£");
-      command ("say ÕæÊÇµÃÀ´È«²»·Ñ¹¤·ò¡£");
-      command ("say ÎÒÖ§³ÖÄãÈ¥ÖÚÉñÖ®µî£¬²»¹ıÄã»¹µÃÈ¥ÎÊÎÊÆäËû°Ë²¿¡£");
+      command ("say "+myname+"ä¸é”™å˜›ã€‚");
+      command ("say çœŸæ˜¯å¾—æ¥å…¨ä¸è´¹å·¥å¤«ã€‚");
+      command ("say æˆ‘æ”¯æŒä½ å»ä¼—ç¥ä¹‹æ®¿ï¼Œä¸è¿‡ä½ è¿˜å¾—å»é—®é—®å…¶ä»–å…«éƒ¨ã€‚");
       me->set_temp("babu/jinnaluo","done");
       call_out("destroy", 1, ob);
       return 1;
@@ -74,7 +74,7 @@ int accept_object(object me, object ob)
   }
   else
   {
-  command ("say Äã¸øÎÒ¶«Î÷¸ÉÂğ£¿");
+  command ("say ä½ ç»™æˆ‘ä¸œè¥¿å¹²å—ï¼Ÿ");
   }
 }
 void destroy(object ob)

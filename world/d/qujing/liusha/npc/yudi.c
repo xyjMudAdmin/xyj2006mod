@@ -4,9 +4,9 @@ inherit NPC;
 #include <ansi.h>
 void create()
 {
-   set_name("Ä¾²æĞĞÕß", ({ "mucha xingzhe", "mucha", "xingzhe" }));
-   set("long","¹ÛÒôÆĞÈø×ùÏÂÍ½µÜ¡£");
-   set("gender", "ÄĞĞÔ");
+   set_name("æœ¨å‰è¡Œè€…", ({ "mucha xingzhe", "mucha", "xingzhe" }));
+   set("long","è§‚éŸ³è©è¨åº§ä¸‹å¾’å¼Ÿã€‚");
+   set("gender", "ç”·æ€§");
    set("age", 35);
    set("attitude", "peaceful");
    set("max_kee", 5000);
@@ -60,11 +60,11 @@ void init()
   me->add("obstacle/number",1);
   me->set("obstacle/liusha","done");
       me->add("daoxing",i+2000);
-  command("chat "+me->name()+"Á÷É³ºÓ½µ·ş¾íÁ±´ó½«£¡");
-message("channel:chat",HIY"¡¾¹ı¹ØÕ¶½«¡¿¹ÛÒôÆĞÈø(guanyin pusa)£º"+me->query("name")+"´³¹ıÎ÷ĞĞÈ¡¾­[1;37mµÚÆß¹Ø£¡\n"NOR,users());
-  tell_object (me,"ÄãÓ®µÃÁË"+chinese_number(3)+"Äê"+
-               chinese_number(i/4)+"Ìì"+
-               chinese_number((i-(i/4)*4)*3)+"Ê±³½µÄµÀĞĞ£¡\n");
+  command("chat "+me->name()+"æµæ²™æ²³é™æœå·å¸˜å¤§å°†ï¼");
+message("channel:chat",HIY"ã€è¿‡å…³æ–©å°†ã€‘è§‚éŸ³è©è¨(guanyin pusa)ï¼š"+me->query("name")+"é—¯è¿‡è¥¿è¡Œå–ç»[1;37mç¬¬ä¸ƒå…³ï¼\n"NOR,users());
+  tell_object (me,"ä½ èµ¢å¾—äº†"+chinese_number(3)+"å¹´"+
+               chinese_number(i/4)+"å¤©"+
+               chinese_number((i-(i/4)*4)*3)+"æ—¶è¾°çš„é“è¡Œï¼\n");
   me->save();
   destruct(ob); 
      return;

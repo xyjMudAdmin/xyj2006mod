@@ -8,46 +8,46 @@ int cast(object me, object target)
 	int ap, dp, success;
 	target = offensive_target(me);
 	//always use the one who is fighting me as target.
-if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-                return notify_fail("Äã²»ÊÇÊñÉ½µÜ×Ó£¬²»ÄÜÊ¹ÓÃÕâÏî¼¼ÄÜ£¡\n");
+if(me->query("family/family_name")!="èœ€å±±æ´¾")
+                return notify_fail("ä½ ä¸æ˜¯èœ€å±±å¼Ÿå­ï¼Œä¸èƒ½ä½¿ç”¨è¿™é¡¹æŠ€èƒ½ï¼\n");
 
 	if( me->is_busy())
-		return notify_fail("ÄãÕıÃ¦×ÅÄØ£¬ÏÈÓ¦¸¶ÑÛÇ°µÄÊÂ°É¡£\n");
+		return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼Œå…ˆåº”ä»˜çœ¼å‰çš„äº‹å§ã€‚\n");
 
 	if( (int)me->query("mana") < 100 )
-		return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË£¡\n");
+		return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ï¼\n");
 
 	if( (int)me->query("sen") < (int)me->query("max_sen")/5 )
-		return notify_fail("Äã¾«ÉñÌ«²î£¬ÄÑÒÔ¼¯ÖĞ¾«Á¦ÄîÖä¡£\n");
+		return notify_fail("ä½ ç²¾ç¥å¤ªå·®ï¼Œéš¾ä»¥é›†ä¸­ç²¾åŠ›å¿µå’’ã€‚\n");
 
 if( (int)me->query_skill("taoism", 1) < 20)
-return notify_fail("ÄãÎ´ÔøÑ§»á½ğ²õÍÑ¿Ç¡£\n");
+return notify_fail("ä½ æœªæ›¾å­¦ä¼šé‡‘è‰è„±å£³ã€‚\n");
 
          if(me->query_temp("in_tiaozhan"))
-        return notify_fail("Äã»¹ÔÚÌôÕ½ÖĞ£¬ÔõÃ´ÄÜÀë¿ªÄØ£¿\n");
+        return notify_fail("ä½ è¿˜åœ¨æŒ‘æˆ˜ä¸­ï¼Œæ€ä¹ˆèƒ½ç¦»å¼€å‘¢ï¼Ÿ\n");
 
 	ap=me->query_skill("spells")+me->query("max_mana")/10;
 	if(target) dp=target->query_skill("spells")+target->query("max_mana")/10;
 
 	if(!me->is_fighting() )
 	{
-message_vision(YEL"$N¿ÚÖĞÍÂ³ö¼¸ÍÅË¿Ïß£¬½«ÉíĞÎ°üÔÚ¼ëÖĞ¡£\n"NOR,me);
-message_vision(YEL"Ö»¼ûÒ»Ö»½ğ²õÆÆ¼ë¶ø·É£¬Ö»ÁôÏÂ¼¸ÂÆ²ÏË¿¡£\n"NOR,me);
+message_vision(YEL"$Nå£ä¸­åå‡ºå‡ å›¢ä¸çº¿ï¼Œå°†èº«å½¢åŒ…åœ¨èŒ§ä¸­ã€‚\n"NOR,me);
+message_vision(YEL"åªè§ä¸€åªé‡‘è‰ç ´èŒ§è€Œé£ï¼Œåªç•™ä¸‹å‡ ç¼•èš•ä¸ã€‚\n"NOR,me);
 		me->add("sen", -me->query("max_sen")/8);
 		me->add("mana", -80);
 		success=1;
 	}
 	else
 	{
-msg=YEL"$N¿ÚÖĞÍÂ³ö¼¸ÍÅË¿Ïß£¬½«ÉíĞÎ°üÔÚ¼ëÖĞ¡£\n"NOR;
+msg=YEL"$Nå£ä¸­åå‡ºå‡ å›¢ä¸çº¿ï¼Œå°†èº«å½¢åŒ…åœ¨èŒ§ä¸­ã€‚\n"NOR;
 		if(random(ap+dp)>dp/2)
 		{
-msg+=YEL"Ö»¼ûÒ»Ö»½ğ²õÆÆ¼ë¶ø·É£¬Ö»ÁôÏÂ¼¸ÂÆ²ÏË¿¡£\n"NOR;
+msg+=YEL"åªè§ä¸€åªé‡‘è‰ç ´èŒ§è€Œé£ï¼Œåªç•™ä¸‹å‡ ç¼•èš•ä¸ã€‚\n"NOR;
 			me->add("sen", -me->query("max_sen")/6);
 			me->add("mana", -50);
 			success=1;
 		}
-else msg+=YEL"µ«$n²»ÎªËù¶¯£¬Õ¶ÆÆ¼ë¿Ç£¬ÓÖÓë$NÕ½ÔÚÁËÒ»´¦¡£\n"NOR;
+else msg+=YEL"ä½†$nä¸ä¸ºæ‰€åŠ¨ï¼Œæ–©ç ´èŒ§å£³ï¼Œåˆä¸$Næˆ˜åœ¨äº†ä¸€å¤„ã€‚\n"NOR;
 		me->add("mana", -50);
 		message_vision(msg, me, target);
 	}
@@ -55,9 +55,9 @@ else msg+=YEL"µ«$n²»ÎªËù¶¯£¬Õ¶ÆÆ¼ë¿Ç£¬ÓÖÓë$NÕ½ÔÚÁËÒ»´¦¡£\n"NOR;
 	{
 start="/d/shushan/dadian";
 		me->move(start);
-message("vision", YEL+me->name()+"µÄÉíÓ°Ò»ÉÁ£¬²»Ö»ºÎÊ±Ò»µ½ÁËÄãµÄÃæÇ°¡£\n"NOR,
+message("vision", YEL+me->name()+"çš„èº«å½±ä¸€é—ªï¼Œä¸åªä½•æ—¶ä¸€åˆ°äº†ä½ çš„é¢å‰ã€‚\n"NOR,
 				  environment(me), me);
-tell_object(me, YEL"ÄãµÄÉíĞÎÒ»¾Û£¬ÔÙ»ØÊ×£¬ÒÔÊÇÍòÀï¿ªÍâ¡£\n"NOR);
+tell_object(me, YEL"ä½ çš„èº«å½¢ä¸€èšï¼Œå†å›é¦–ï¼Œä»¥æ˜¯ä¸‡é‡Œå¼€å¤–ã€‚\n"NOR);
 		return 3+random(3);
 	}
 	return 5+random(5);

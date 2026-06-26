@@ -11,14 +11,14 @@ int main(object me, string arg)
         int t;
         if (!me->query("pet/pet_id"))
 
-          return notify_fail("ÄãÏÖÔÚ²¢Ã»ÓĞÑø³èÎï¡£\n");
-        if (environment(me)->query("short")=="ÀŞÌ¨")
-           return notify_fail("ÀŞÌ¨ÉÏÔõÃ´ÄÜ½Ğ³èÎï°ïÃ¦¡£\n");
+          return notify_fail("ä½ ç°åœ¨å¹¶æ²¡æœ‰å…»å® ç‰©ã€‚\n");
+        if (environment(me)->query("short")=="æ“‚å°")
+           return notify_fail("æ“‚å°ä¸Šæ€ä¹ˆèƒ½å«å® ç‰©å¸®å¿™ã€‚\n");
         if(t=(int)me->query_temp("recall/time_start")) 
           {
        	    if(t<=time() &&
 		    time()< t+90) {
-		  return notify_fail("ÄãµÄ³èÎïÀÛÁË£¬¿´À´Ò»Ê±À´²»ÁË¡£\n");
+		  return notify_fail("ä½ çš„å® ç‰©ç´¯äº†ï¼Œçœ‹æ¥ä¸€æ—¶æ¥ä¸äº†ã€‚\n");
 	          }
 
        	  }
@@ -40,9 +40,9 @@ if( !ob ) ob=find_living(pet_id);
                  ob->set("default_actions", (: call_other, "/adm/daemons/race/beast.c", "query_action" :));
                 ob->setup();
         } else if (ob->query("owner") != me->query("id"))
-                   return notify_fail("ºÃÏóÄãµÄ³èÎï²»¿ÏÌıÄãµÄ»°ÁË£¬Äã»¹ÊÇ×ÔÒÑÈ¥ÕÒÕÒ°É£¡\n");
+                   return notify_fail("å¥½è±¡ä½ çš„å® ç‰©ä¸è‚¯å¬ä½ çš„è¯äº†ï¼Œä½ è¿˜æ˜¯è‡ªå·²å»æ‰¾æ‰¾å§ï¼\n");
         ob->move(environment(me));
-        message_vision("$NÒ»¸ößüÉÚ£¬$nĞË·ÜµØ´ÓÔ¶´¦Ïò$N±¼À´¡£\n",me,ob);
+        message_vision("$Nä¸€ä¸ªå”¿å“¨ï¼Œ$nå…´å¥‹åœ°ä»è¿œå¤„å‘$Nå¥”æ¥ã€‚\n",me,ob);
         me->set_temp("recall/time_start", time());     
    return 1;
 }
@@ -50,9 +50,9 @@ if( !ob ) ob=find_living(pet_id);
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½£º recall
+æŒ‡ä»¤æ ¼å¼ï¼š recall
 
-Õâ¸öÖ¸ÁîÈÃÄã¿ÉÒÔÕÙ»ØÄã×ßÊ§µÄ³èÎï¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ å¯ä»¥å¬å›ä½ èµ°å¤±çš„å® ç‰©ã€‚
 HELP
  );
         return 1;

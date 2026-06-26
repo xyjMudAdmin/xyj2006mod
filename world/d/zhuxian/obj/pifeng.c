@@ -7,15 +7,15 @@ inherit SURCOAT;
 
 void create()
 {
-  set_name(HIG "ÏÉÁéÅû·ç" NOR, ({"xianling pifeng", "pifeng", "cloth"}));
+  set_name(HIG "ä»™çµæŠ«é£" NOR, ({"xianling pifeng", "pifeng", "cloth"}));
   set_weight(4500);
   if( clonep() )
     set_default_object(__FILE__);
   else
   {
-    set("long", "Ò»¼şÅû·ç¡£\n");
+    set("long", "ä¸€ä»¶æŠ«é£ã€‚\n");
     set("material", "leather");
-    set("unit", "¼ş");
+    set("unit", "ä»¶");
     set("value", 700);
     set("armor_prop/armor", 35);
     set("armor_prop/armor_vs_force", 300);

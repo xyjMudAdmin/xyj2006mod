@@ -4,40 +4,40 @@ int main(object ob, string arg)
 {
         object me;
         int turn;
-        string str="µ±Ç°µÄÃğÑıÈÎÎñ£º\n",status="ÒÑ¾­Íê³É",name="Äã";
+        string str="å½“å‰çš„ç­å¦–ä»»åŠ¡ï¼š\n",status="å·²ç»å®Œæˆ",name="ä½ ";
         if (!wizardp(ob) || arg == "") me = ob;
         else
         {
         if( arg ){
         me = present(arg, environment(ob));
         if (!me) me =  find_player(arg);
-        if (!me) return notify_fail("ÄãÒª²ì¿´Ë­µÄÈÎÎñ£¿\n");
+        if (!me) return notify_fail("ä½ è¦å¯Ÿçœ‹è°çš„ä»»åŠ¡ï¼Ÿ\n");
                         }
                         else
                                 me = ob;
         }
         if (me!=ob) name=me->query("name");
         if(!me->query("mieyao"))
-               return notify_fail(name+"ÏÖÔÚÃ»ÓĞÃğÑıÈÎÎñ¡£\n");
+               return notify_fail(name+"ç°åœ¨æ²¡æœ‰ç­å¦–ä»»åŠ¡ã€‚\n");
         str=name+str;
         if (name = me->query("mieyao/name"))
            {
            turn=me->query_temp("mieyao/level")+1;
-           str+="Àî  ¾¸£ºµÚ"+chinese_number(turn)+"¸öÑı¡¸"+ name +"¡¹";
+           str+="æ  é–ï¼šç¬¬"+chinese_number(turn)+"ä¸ªå¦–ã€Œ"+ name +"ã€";
            if (!me->query("mieyao/done"))
-                 str+="Ã»ÓĞÍê³É¡£\n";
+                 str+="æ²¡æœ‰å®Œæˆã€‚\n";
            else
-                 str+="ÒÑ¾­Íê³É¡£\n";
+                 str+="å·²ç»å®Œæˆã€‚\n";
            }
         if (name = me->query("mieyao/name1"))
 
            {
            turn=me->query_temp("mieyao/level1")+1;
-           str+="Ô¬Ììî¸£ºµÚ"+chinese_number(turn)+"¸öÑı¡¸"+ name +"¡¹";
+           str+="è¢å¤©ç½¡ï¼šç¬¬"+chinese_number(turn)+"ä¸ªå¦–ã€Œ"+ name +"ã€";
            if (!me->query("mieyao/done1"))
-                 str+="Ã»ÓĞÍê³É¡£\n";
+                 str+="æ²¡æœ‰å®Œæˆã€‚\n";
            else
-                 str+="ÒÑ¾­Íê³É¡£\n";
+                 str+="å·²ç»å®Œæˆã€‚\n";
            }
         write(str);
         return 1;
@@ -46,9 +46,9 @@ int main(object ob, string arg)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : kquest
+æŒ‡ä»¤æ ¼å¼ : kquest
  
-Õâ¸öÖ¸Áî¿ÉÒÔÏÔÊ¾³öÄãµ±Ç°µÄÃğÑıÈÎÎñ¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥æ˜¾ç¤ºå‡ºä½ å½“å‰çš„ç­å¦–ä»»åŠ¡ã€‚
 
 HELP
         );

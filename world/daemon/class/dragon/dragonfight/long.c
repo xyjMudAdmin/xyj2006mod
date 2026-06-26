@@ -10,25 +10,25 @@ int perform(object me, object target)
 	if( !target
 	||	!target->is_character()
 	||	!me->is_fighting(target) )
-		return notify_fail("²»ÔÚÕ½¶·ÖÐ£¬ÔõÃ´Ê¹ÓÃ"HIY"ÁúÐÐÌìÏÂ"NOR"£¿\n");
-        if((me->query("family/family_name") != "¶«º£Áú¹¬")&&(!wizardp(me)))
-                return notify_fail("Äã·ÇÎÒÁúÍõµÜ×Ó£¬ÔõÄÜÊ¹ÓÃÁú¹¬¾øÕÐ?\n");
+		return notify_fail("ä¸åœ¨æˆ˜æ–—ä¸­ï¼Œæ€Žä¹ˆä½¿ç”¨"HIY"é¾™è¡Œå¤©ä¸‹"NOR"ï¼Ÿ\n");
+        if((me->query("family/family_name") != "ä¸œæµ·é¾™å®«")&&(!wizardp(me)))
+                return notify_fail("ä½ éžæˆ‘é¾™çŽ‹å¼Ÿå­ï¼Œæ€Žèƒ½ä½¿ç”¨é¾™å®«ç»æ‹›?\n");
 	if((int)me->query_skill("dragonfight",1)<120
 	   ||(int)me->query_skill("dragonforce",1)<120) 
-		return notify_fail("ÄãµÄÐÞÎª²»¹»Éî£¬»¹²»ÄÜÁìÎò"HIY"ÁúÐÐÌìÏÂ"NOR"µÄ¾«Ëè¡£\n");
+		return notify_fail("ä½ çš„ä¿®ä¸ºä¸å¤Ÿæ·±ï¼Œè¿˜ä¸èƒ½é¢†æ‚Ÿ"HIY"é¾™è¡Œå¤©ä¸‹"NOR"çš„ç²¾é«“ã€‚\n");
 	if((int)me->query("max_force") < 1000 )
-                return notify_fail("ÄãµÄÄÚ¹¦Ì«²î¡£\n");
+                return notify_fail("ä½ çš„å†…åŠŸå¤ªå·®ã€‚\n");
         if((int)me->query("force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
         if((int)me->query("sen") < 500 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
         if(time()-me->query_temp("lxtx_end")<10)
-               return notify_fail(HIY"ÁúÐÐÌìÏÂ"NOR"²»ÄÜÓÃµÃÕâÃ´Æµ·±£¡\n");         
+               return notify_fail(HIY"é¾™è¡Œå¤©ä¸‹"NOR"ä¸èƒ½ç”¨å¾—è¿™ä¹ˆé¢‘ç¹ï¼\n");         
         me->set_temp("lxtx_end",time());
         me->add("force",-600);
         // dodge
-        msg = HIY "$NÔË×ªÉñ¹¦£¬ÉíÐÎ»¯×÷Ò»ÍÅ°×Îí£¬ËÆºõÒ»ÌõòÔÁúÌÚ¿Õ¶øÆð¡£\n";
-        msg+= HIW "ÕâÕÐ±ÈµÄÊÇÁé¶¯¡£\n"HIY"¡¾·çÆðÔÆÓ¿¡¿ $N´øÆðµÄ¾¢·çÓ¿Ïò$nÈ«Éí£¡\n";
+        msg = HIY "$Nè¿è½¬ç¥žåŠŸï¼Œèº«å½¢åŒ–ä½œä¸€å›¢ç™½é›¾ï¼Œä¼¼ä¹Žä¸€æ¡è›Ÿé¾™è…¾ç©ºè€Œèµ·ã€‚\n";
+        msg+= HIW "è¿™æ‹›æ¯”çš„æ˜¯çµåŠ¨ã€‚\n"HIY"ã€é£Žèµ·äº‘æ¶Œã€‘ $Nå¸¦èµ·çš„åŠ²é£Žæ¶Œå‘$nå…¨èº«ï¼\n";
         damage_bonus=(int)me->query_skill("dodge", 1);
         target_bonus=(int)target->query_skill("dodge", 1);
         if((damage_bonus)>random(target_bonus)) 
@@ -36,15 +36,15 @@ int perform(object me, object target)
            damage=150+(damage_bonus+random(damage_bonus))/2;;
            if(wizardp(me))tell_object(me, sprintf(GRN "damage: %d\n" NOR, damage));
            wound=random(damage-(int)target->query_temp("apply/armor"));
-           msg +=HIB "$n¶ãÉÁ²»¼°£¬±»¾¢·ç´øµ¹ÔÚµØ¡£ \n";
+           msg +=HIB "$nèº²é—ªä¸åŠï¼Œè¢«åŠ²é£Žå¸¦å€’åœ¨åœ°ã€‚ \n";
 	   target->receive_damage("kee", damage, me);
 	   if(wound>0) target->receive_wound("kee", wound, me);
-	   msg+=COMBAT_D->damage_msg(damage, "ÄÚÉË");
+	   msg+=COMBAT_D->damage_msg(damage, "å†…ä¼¤");
 	   }
-           else msg+=GRN"$n¼ûÊÆ²»Ãî£¬¾ÍµØÒ»¹ö¶ã¿ªÁË¡£\n" NOR;
+           else msg+=GRN"$nè§åŠ¿ä¸å¦™ï¼Œå°±åœ°ä¸€æ»šèº²å¼€äº†ã€‚\n" NOR;
         // combat_exp
-        msg+= CYN "$NÇÉÔËÕÆ·¨£¬×óÊÖÐéÌ½£¬ÓÒÊÖÔç¾Í×¥Ïò$nµÄÀß²¿¡£\n";
-        msg+= HIW "ÕâÕÐ±ÈµÄÈ´ÊÇ¾­Ñé¡£\n"CYN"¡¾Éù¶«»÷Î÷¡¿ $NµÄÊÖÕÆÒÑ¾­ÎÞÉùÎÞÏ¢Ìù½ü$n£¡\n";
+        msg+= CYN "$Nå·§è¿æŽŒæ³•ï¼Œå·¦æ‰‹è™šæŽ¢ï¼Œå³æ‰‹æ—©å°±æŠ“å‘$nçš„è‚‹éƒ¨ã€‚\n";
+        msg+= HIW "è¿™æ‹›æ¯”çš„å´æ˜¯ç»éªŒã€‚\n"CYN"ã€å£°ä¸œå‡»è¥¿ã€‘ $Nçš„æ‰‹æŽŒå·²ç»æ— å£°æ— æ¯è´´è¿‘$nï¼\n";
         damage_bonus=(int)me->query("combat_exp");
         target_bonus=(int)target->query("combat_exp");
         if((damage_bonus)>random(target_bonus)) 
@@ -53,15 +53,15 @@ int perform(object me, object target)
            damage=150+(damage_bonus+random(damage_bonus))/2;
            if(wizardp(me))tell_object(me, sprintf(GRN "damage: %d\n" NOR, damage));
            wound=random(damage-(int)target->query_temp("apply/armor")*2);
-           msg +=HIB  "$nµÄÀß²¿ÒÑ±»$NËº³öÌõÑªºÛ¡£ \n";
+           msg +=HIB  "$nçš„è‚‹éƒ¨å·²è¢«$Næ’•å‡ºæ¡è¡€ç—•ã€‚ \n";
 	   target->receive_damage("kee", damage, me);
 	   if(wound>0) target->receive_wound("kee", wound, me);
-	   msg+=COMBAT_D->damage_msg(damage, "ÄÚÉË");
+	   msg+=COMBAT_D->damage_msg(damage, "å†…ä¼¤");
 	   }
-           else msg+=GRN"$nË³ÊÆ×ó×ª£¬ÉñÆæ°ãµØ¶ã¿ª¹¥»÷¡£\n" NOR;   
+           else msg+=GRN"$né¡ºåŠ¿å·¦è½¬ï¼Œç¥žå¥‡èˆ¬åœ°èº²å¼€æ”»å‡»ã€‚\n" NOR;   
         // daoxing
-        msg+= YEL "$NÕÌ×ÅÉîºñµÄµÀÐÐ£¬×óÊÖÇ¿ÐÐ´øÆðÕÆ·çÔÒÏò$n¡£\n";
-        msg+= HIW "ÕâÕÐÈ«¿¿µÀÐÐ¡£\n"NOR YEL"¡¾ÆÆ¸ª³ÁÖÛ¡¿$nÑÛ¿´¶ãÉÁ²»¼°£¡\n";
+        msg+= YEL "$Nä»—ç€æ·±åŽšçš„é“è¡Œï¼Œå·¦æ‰‹å¼ºè¡Œå¸¦èµ·æŽŒé£Žç ¸å‘$nã€‚\n";
+        msg+= HIW "è¿™æ‹›å…¨é é“è¡Œã€‚\n"NOR YEL"ã€ç ´é‡œæ²‰èˆŸã€‘$nçœ¼çœ‹èº²é—ªä¸åŠï¼\n";
         damage_bonus=(int)me->query("daoxing");
         target_bonus=(int)target->query("daoxing");
         if((damage_bonus)>random(target_bonus)) 
@@ -70,15 +70,15 @@ int perform(object me, object target)
            damage=150+(damage_bonus+random(damage_bonus))/2;
            if(wizardp(me))tell_object(me, sprintf(GRN "damage: %d\n" NOR, damage));
            wound=random(damage-(int)target->query_temp("apply/armor")*2);
-           msg +=GRN  "$n±»$NÒ»ÕÆÕð·ÉÒ»ÕÉ¶àÔ¶¡£ \n";
+           msg +=GRN  "$nè¢«$Nä¸€æŽŒéœ‡é£žä¸€ä¸ˆå¤šè¿œã€‚ \n";
 	   target->receive_damage("kee", damage, me);
 	   if(wound>0) target->receive_wound("kee", wound, me);
-	   msg+=COMBAT_D->damage_msg(damage, "ÄÚÉË");
+	   msg+=COMBAT_D->damage_msg(damage, "å†…ä¼¤");
 	   }
-           else msg+=GRN"$nËõ¸¹Í¦ÐØ£¬±©ÍË¶ø³ö£¬¶ã¹ýÁË¹¥»÷¡£\n" NOR;   
+           else msg+=GRN"$nç¼©è…¹æŒºèƒ¸ï¼Œæš´é€€è€Œå‡ºï¼Œèº²è¿‡äº†æ”»å‡»ã€‚\n" NOR;   
         // unarmed
-        msg+= HIR "$N×Ü½á¶àÄêÁ·Ï°ÐÄµÃ£¬ÐéÌ½Ò»ÏÂ£¬×¥×¡$nµÄ±øÈÐ¡£\n";
-        msg+= HIW "ÕâÕÐÈ«¿¿ÕÆ·¨¡£\n"HIR"¡¾Î§Îº¾ÈÕÔ¡¿ $NºÍ$n½üÉíÈâ²«£¡\n";
+        msg+= HIR "$Næ€»ç»“å¤šå¹´ç»ƒä¹ å¿ƒå¾—ï¼Œè™šæŽ¢ä¸€ä¸‹ï¼ŒæŠ“ä½$nçš„å…µåˆƒã€‚\n";
+        msg+= HIW "è¿™æ‹›å…¨é æŽŒæ³•ã€‚\n"HIR"ã€å›´é­æ•‘èµµã€‘ $Nå’Œ$nè¿‘èº«è‚‰æï¼\n";
         damage_bonus=(int)me->query_skill("unarmed", 1);
         target_bonus=(int)target->query_skill("unarmed", 1);
         if((damage_bonus)>random(target_bonus)) 
@@ -86,17 +86,17 @@ int perform(object me, object target)
            damage=150+(damage_bonus+random(damage_bonus))/2;
            if(wizardp(me))tell_object(me, sprintf(GRN "damage: %d\n" NOR, damage));
            wound=random(damage-(int)target->query_temp("apply/armor")*2);
-           msg +=HIB  "$n¿ÕÊÖ¹¦·ò²»ÐÐ£¬ÏÔÈ»³ÔÁË´ó¿÷¡£ \n";
+           msg +=HIB  "$nç©ºæ‰‹åŠŸå¤«ä¸è¡Œï¼Œæ˜¾ç„¶åƒäº†å¤§äºã€‚ \n";
 	   target->receive_damage("kee", damage, me);
 	   if(wound>0) target->receive_wound("kee", wound, me);
-	   msg+=COMBAT_D->damage_msg(damage, "ÄÚÉË");
+	   msg+=COMBAT_D->damage_msg(damage, "å†…ä¼¤");
 	   }
-           else msg+=GRN"$nµÄ¿ÕÊÖ¹¦·ò¾¹È»Ò²²»Àµ£¬¶ã¹ýÁË$NµÄÕÐÊ½¡£\n" NOR;   
-    // ÔËÆø
+           else msg+=GRN"$nçš„ç©ºæ‰‹åŠŸå¤«ç«Ÿç„¶ä¹Ÿä¸èµ–ï¼Œèº²è¿‡äº†$Nçš„æ‹›å¼ã€‚\n" NOR;   
+    // è¿æ°”
     if(!random(5))
         {
-        msg+= CYN "$N±¾ÒÑÁ¦¾¡£¬Ë­ÖªÔËÆø¾¹È»²»´í£¬ÓÖ³öÒ»ÕÐ¡£\n";
-        msg+= HIW "ÕâÕÐÊÇÔËÆø°ïÃ¦¡£\n"CYN"¡¾ÎÞÖÐÉúÓÐ¡¿ $N³Ã$n·ÖÉñÖ®¼Ê±ÆÏò$n£¡\n";
+        msg+= CYN "$Næœ¬å·²åŠ›å°½ï¼Œè°çŸ¥è¿æ°”ç«Ÿç„¶ä¸é”™ï¼Œåˆå‡ºä¸€æ‹›ã€‚\n";
+        msg+= HIW "è¿™æ‹›æ˜¯è¿æ°”å¸®å¿™ã€‚\n"CYN"ã€æ— ä¸­ç”Ÿæœ‰ã€‘ $Nè¶$nåˆ†ç¥žä¹‹é™…é€¼å‘$nï¼\n";
         damage_bonus=(int)me->query_kar();
         target_bonus=(int)target->query_kar();
         if((damage_bonus)>random(target_bonus)) 
@@ -105,12 +105,12 @@ int perform(object me, object target)
            damage=150+(damage_bonus+random(damage_bonus))/2;
            if(wizardp(me)) tell_object(me, sprintf(GRN "damage: %d\n" NOR, damage));
            wound=random(damage-(int)target->query_temp("apply/armor"));
-           msg +=HIB  "$n±»½ÅÏÂÊ¯Í·Ò»°í£¬¶ø±»$N»÷ÖÐÒ»ÕÆ¡£ \n";
+           msg +=HIB  "$nè¢«è„šä¸‹çŸ³å¤´ä¸€ç»Šï¼Œè€Œè¢«$Nå‡»ä¸­ä¸€æŽŒã€‚ \n";
 	   target->receive_damage("kee", damage, me);
 	   if(wound>0) target->receive_wound("kee", wound, me);
-	   msg+=COMBAT_D->damage_msg(damage, "ÄÚÉË");
+	   msg+=COMBAT_D->damage_msg(damage, "å†…ä¼¤");
 	   }
-           else msg+=GRN"$nÓ­·çÊ¹¶æ£¬»Î¹ýÁË$NµÄ¹¥»÷¡£\n" NOR;   
+           else msg+=GRN"$nè¿Žé£Žä½¿èˆµï¼Œæ™ƒè¿‡äº†$Nçš„æ”»å‡»ã€‚\n" NOR;   
         }
         message_vision(msg, me, target);
         me->start_busy(random(3)+2);

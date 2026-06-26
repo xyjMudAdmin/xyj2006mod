@@ -5,20 +5,20 @@ int exert(object me, object target)
 {
         int skill;
         if( (int)me->query("force") < 500 )     
-                return notify_fail("你的内力不够。\n");
+                return notify_fail("浣犵殑鍐呭姏涓嶅銆俓n");
         if( (int)me->query("kee") < 150 )
-                return notify_fail("你的气血不足。\n");
+                return notify_fail("浣犵殑姘旇涓嶈冻銆俓n");
         if( (int)me->query("sen") < 150 )
-                return notify_fail("你的精神不足。\n");
+                return notify_fail("浣犵殑绮剧涓嶈冻銆俓n");
         if( (int)me->query_temp("powerup") ) 
-                return notify_fail("你已经在运功中了。\n");
+                return notify_fail("浣犲凡缁忓湪杩愬姛涓簡銆俓n");
         skill = me->query_skill("xuanzong-force",1);
         if ( skill>=250 ) skill=250;
         me->add("force", -300);
         me->receive_damage("kee", 130);
         me->receive_damage("sen", 100);
         message_vision(
-   HIR"$N运气一纵，从身体里喷出万道红光，将全身罩住。\n"NOR,me);
+   HIR"$N杩愭皵涓�绾碉紝浠庤韩浣撻噷鍠峰嚭涓囬亾绾㈠厜锛屽皢鍏ㄨ韩缃╀綇銆俓n"NOR,me);
         me->add_temp("apply/armor", skill/5);
         me->add_temp("apply/damage", skill/5);
         me->add_temp("apply/attack", skill/5);
@@ -35,6 +35,6 @@ void remove_effect(object me, int amount)
         me->add_temp("apply/attack", -amount);
         me->add_temp("apply/strength", -amount);
         me->delete_temp("powerup");
-        tell_object(me, HIR"你身行一顿，周身的红气又飞回体内。\n");
+        tell_object(me, HIR"浣犺韩琛屼竴椤匡紝鍛ㄨ韩鐨勭孩姘斿張椋炲洖浣撳唴銆俓n");
         return;
 }

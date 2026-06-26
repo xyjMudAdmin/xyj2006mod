@@ -15,18 +15,18 @@ void init ()
 }
 void create()
 {
-        set_name(HIW "»À≤Œπ˚" NOR, ({"renshen guo", "renshenguo", "guo"}));
+        set_name(HIW "‰∫∫ÂèÇÊûú" NOR, ({"renshen guo", "renshenguo", "guo"}));
         set_weight(100);
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("unit", "√∂");
-                set("long", "∞◊∞◊≈÷≈÷µƒ“ª√∂»À≤Œπ˚°£»˝«ßƒÍ“ªø™ª®£¨»˝«ßƒÍ“ªΩ·π˚£¨‘Ÿ»˝«ßƒÍ≤≈µ√ Ï£¨ µ «ÃÏµÿº‰µƒ¡È±¶°£\n");
+                set("unit", "Êûö");
+                set("long", "ÁôΩÁôΩËÉñËÉñÁöÑ‰∏ÄÊûö‰∫∫ÂèÇÊûú„ÄÇ‰∏âÂçÉÂπ¥‰∏ÄÂºÄËä±Ôºå‰∏âÂçÉÂπ¥‰∏ÄÁªìÊûúÔºåÂÜç‰∏âÂçÉÂπ¥ÊâçÂæóÁÜüÔºåÂÆûÊòØÂ§©Âú∞Èó¥ÁöÑÁÅµÂÆù„ÄÇ\n");
                   set("value", 5);
 set("no_put",1);
 set("no_drop",1);
 set("no_sell",1);
-                set("drug_type", "≤π∆∑");
+                set("drug_type", "Ë°•ÂìÅ");
         }
   
         set("is_monitored",1);
@@ -39,11 +39,11 @@ int do_eat(string arg)
 
         object me = this_player();
       
-        if (!id(arg)) return notify_fail("ƒ„“™≥‘ ≤√¥£ø\n");
+        if (!id(arg)) return notify_fail("‰Ω†Ë¶ÅÂêÉ‰ªÄ‰πàÔºü\n");
         if(!this_object()->query("my_owner"))
-                return notify_fail("∏’ƒ√µΩæÕœÎ≥‘?\n");
-if ((string)environment(me)->query("short")=="”ÌÕı¡÷" )
-return notify_fail("’‚¿Ô’‚√¥Œ£œ’ªπ≥‘ ≤√¥∂´Œ˜∞°£ø\n");
+                return notify_fail("ÂàöÊãøÂà∞Â∞±ÊÉ≥ÂêÉ?\n");
+if ((string)environment(me)->query("short")=="Á¶πÁéãÊûó" )
+return notify_fail("ËøôÈáåËøô‰πàÂç±Èô©ËøòÂêÉ‰ªÄ‰πà‰∏úË•øÂïäÔºü\n");
         howmany = (int)me->query("rsg_eaten");
   
         me->set("food", (int)me->max_food_capacity());
@@ -54,17 +54,17 @@ return notify_fail("’‚¿Ô’‚√¥Œ£œ’ªπ≥‘ ≤√¥∂´Œ˜∞°£ø\n");
         if( howmany <= 100 ) me->add_maximum_force(0);
         if( howmany <= 100 ) me->add_maximum_mana(0);
         }
-        else  message_vision(HIY "∫√œÒ≤ª «◊‘º∫µƒ¿Õ∂Ø≥…π˚!\n" NOR, me);  
+        else  message_vision(HIY "Â•ΩÂÉè‰∏çÊòØËá™Â∑±ÁöÑÂä≥Âä®ÊàêÊûú!\n" NOR, me);  
 //       me->set("rsg_eaten", howmany+1);
 
-        message_vision(HIW "$N∞—»À≤Œπ˚Õ˘◊Ï¿Ô“ª»˚£¨»Ã≤ª◊°¥ÛΩ–“ª…˘£∫»À≤Œπ˚∞°»À≤Œπ˚£¨≤ª¿¢ «»À≤Œπ˚£° \nÀµ∞’–À∑‹µ√∂ºøÏ‘Œ¡Àπ˝»•°£\n" NOR, me);  
+        message_vision(HIW "$NÊää‰∫∫ÂèÇÊûúÂæÄÂò¥Èáå‰∏ÄÂ°ûÔºåÂøç‰∏ç‰ΩèÂ§ßÂè´‰∏ÄÂ£∞Ôºö‰∫∫ÂèÇÊûúÂïä‰∫∫ÂèÇÊûúÔºå‰∏çÊÑßÊòØ‰∫∫ÂèÇÊûúÔºÅ \nËØ¥ÁΩ¢ÂÖ¥Â•ãÂæóÈÉΩÂø´Êôï‰∫ÜËøáÂéª„ÄÇ\n" NOR, me);  
 
 //         me->set("obstacle/wuzhuang","done");
 
         //for live forever...
         if( me->query("rsg_eaten") >= 36 )
         {
-                me->announce_live_forever( me->query("name")+"º·≥÷≤ª–∏µÿ≥‘»À≤Œπ˚£¨÷’”⁄–ﬁ≥…¡À≤ª∂È¬÷ªÿ£¨¥”¥ÀÃ¯≥ˆ»˝ΩÁÕ‚£¨≤ª‘⁄ŒÂ––÷–£¨”¿Œﬁ…˙À¿¥Ûœﬁ¡À£°" );
+                me->announce_live_forever( me->query("name")+"ÂùöÊåÅ‰∏çÊáàÂú∞ÂêÉ‰∫∫ÂèÇÊûúÔºåÁªà‰∫é‰øÆÊàê‰∫Ü‰∏çÂ†ïËΩÆÂõûÔºå‰ªéÊ≠§Ë∑≥Âá∫‰∏âÁïåÂ§ñÔºå‰∏çÂú®‰∫îË°å‰∏≠ÔºåÊ∞∏Êó†ÁîüÊ≠ªÂ§ßÈôê‰∫ÜÔºÅ" );
         }
 
 //         me->unconcious();

@@ -1,0 +1,44 @@
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/band
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/logind
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/chinesed
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/convertd
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/emoted
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/channeld
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/monitord
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/natured
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/network/dns_master
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/ftpd
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/combatd
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/miscd
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/obstacled
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/storyd
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/choosed
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /adm/daemons/feizeid
+ -> Error *Error in loading object '/feature/dbase'
+ when loading /d/npc/qujing
+ -> Error *Error in loading object '/adm/daemons/chinesed'
+ when loading /adm/daemons/chinesed
+ -> Error *Error in loading object '/adm/daemons/convertd'
+ when loading /adm/daemons/convertd
+ -> Error *restore_object(): Invalid utf8 string while restoring emote.
+ when loading /adm/daemons/emoted
+ -> Error *Error in loading object '/adm/daemons/chinesed'
+ when loading /adm/daemons/natured
+ -> Error *Error in loading object '/adm/daemons/network/dns_master'
+ when loading /adm/daemons/network/dns_master

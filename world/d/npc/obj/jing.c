@@ -4,13 +4,13 @@ inherit HEAD;
 
 void create()
 {
-        set_name(HIM"·âºç½í"NOR, ({ "jin" }) );
+        set_name(HIM"å°è™¹å·¾"NOR, ({ "jin" }) );
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ù");
-		set("long", "Ò»¸ù·ÛºìµÄË¿´ø£¬ÓÃÀ´Êø·¢¡£\n");
+                set("unit", "æ ¹");
+		set("long", "ä¸€æ ¹ç²‰çº¢çš„ä¸å¸¦ï¼Œç”¨æ¥æŸå‘ã€‚\n");
                 set("value", 0);
                 set("no_zm",1);
                 set("no_give",1);

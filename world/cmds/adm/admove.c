@@ -1,18 +1,18 @@
 // by Canoe
-// ²âÊÔÎïÆ·µÄ¸øÓèÊ±µÄÏûÊ§Çé¿ö
-// Ö»ÄÜ¸øµ½testoneÉíÉÏ
+// æµ‹è¯•ç‰©å“çš„ç»™äºˆæ—¶çš„æ¶ˆå¤±æƒ…å†µ
+// åªèƒ½ç»™åˆ°testoneèº«ä¸Š
 // 2001.07.02
 int main(object me, string arg)
 {
 object who,book;
 if( !objectp(book = present(arg, me)) ) 
-                        return notify_fail("ÄãÉíÉÏÃ»ÓĞ"+arg+"ÕâÑù¶«Î÷¡£\n");
-if(!arg) return notify_fail("ÄãÒª¸øtestoneÊ²Ã´¶«Î÷£¿\n");
+                        return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰"+arg+"è¿™æ ·ä¸œè¥¿ã€‚\n");
+if(!arg) return notify_fail("ä½ è¦ç»™testoneä»€ä¹ˆä¸œè¥¿ï¼Ÿ\n");
 if(!who=find_player("testone"))
-                return notify_fail("testone²»ÔÚmudÀï¡£\n");
+                return notify_fail("testoneä¸åœ¨mudé‡Œã€‚\n");
 if(!book->move(who))
-                return notify_fail("ÒÆ¶¯Ê§°Ü¡£\n");
-write(arg+"³É¹¦ÒÆ¶¯µ½testoneÉíÉÏ¡£\n");
+                return notify_fail("ç§»åŠ¨å¤±è´¥ã€‚\n");
+write(arg+"æˆåŠŸç§»åŠ¨åˆ°testoneèº«ä¸Šã€‚\n");
 return 1;
 } 
  

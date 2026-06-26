@@ -1,35 +1,35 @@
 // 2001-06-10 By canoe
-// ½ğ,Ä¾,Ë®,»ğ,ÍÁ,Ê¥ ÁùÖÖÊôĞÔ
+// é‡‘,æœ¨,æ°´,ç«,åœŸ,åœ£ å…­ç§å±æ€§
 
 #include <ansi.h>
 mapping table=([
-	// ½ğ,Ä¾,Ë®,»ğ,ÍÁ,
-	"½ğ": ({"Ä¾"}),
-	"Ä¾": ({"Ë®"}),
-	"Ë®": ({"»ğ"}),
-	"»ğ": ({"ÍÁ"}),
-	"ÍÁ": ({"½ğ"}),
+	// é‡‘,æœ¨,æ°´,ç«,åœŸ,
+	"é‡‘": ({"æœ¨"}),
+	"æœ¨": ({"æ°´"}),
+	"æ°´": ({"ç«"}),
+	"ç«": ({"åœŸ"}),
+	"åœŸ": ({"é‡‘"}),
 	]);
 string *suss=({
-        "\n$N"HIY"ÉíÉÏÏ¼¹âÒ»ÉÁ,$n¶ÙÊ±ÑÛ»¨çÔÂÒ¡£"NOR,
-        "\n$N"HIR"ÉíĞÎÒ»»Î,ÊôĞÔ·¢»ÓµÃÁÜÀì¾¡ÖÂ¡£"NOR,
-        "\n$N"HIB"ÉñÆæµØÒ»²ü,$n¾¹È»ÃÔÃÔºıºıµØ²»ÖªµÀµÖ¿¹¡£"NOR,
+        "\n$N"HIY"èº«ä¸Šéœå…‰ä¸€é—ª,$né¡¿æ—¶çœ¼èŠ±ç¼­ä¹±ã€‚"NOR,
+        "\n$N"HIR"èº«å½¢ä¸€æ™ƒ,å±æ€§å‘æŒ¥å¾—æ·‹æ¼“å°½è‡´ã€‚"NOR,
+        "\n$N"HIB"ç¥å¥‡åœ°ä¸€é¢¤,$nç«Ÿç„¶è¿·è¿·ç³Šç³Šåœ°ä¸çŸ¥é“æŠµæŠ—ã€‚"NOR,
          });
 int count(object attacker, object target)
 {       
-        string att_shuxing,tar_shuxing;// attacker,targetµÄÊôĞÔ
+        string att_shuxing,tar_shuxing;// attacker,targetçš„å±æ€§
 	int result=1;
 	att_shuxing=attacker->query("shuxing");
 	tar_shuxing=target->query("shuxing");
-	if(userp(target)) return 1; // ¶Ôplayer¹¥»÷Ğ§¹û²»±ä
+	if(userp(target)) return 1; // å¯¹playeræ”»å‡»æ•ˆæœä¸å˜
        if((random(attacker->query("combat_exp"))<random(target->query("combat_exp")))&&!userp(target))
-       // ³èÎïÕ½¶·¼Ó¾­Ñé
+       // å® ç‰©æˆ˜æ–—åŠ ç»éªŒ
        {
        attacker->add("combat_exp",random(50));
        attacker->add("daoxing",random(50));
        }
-       //¼ÓÈëÊ¥ÁéÊŞ 
-       if (attacker->query("shuxing")=="Ê¥"&&target->query("shuxing")!="Ê¥")  // attacker ÊÇÊ¥,target²»ÊÇ
+       //åŠ å…¥åœ£çµå…½ 
+       if (attacker->query("shuxing")=="åœ£"&&target->query("shuxing")!="åœ£")  // attacker æ˜¯åœ£,targetä¸æ˜¯
          {
               message_vision(suss[random(sizeof(suss))],attacker,target);
               result/=100*(random(150)+150);     // damage * 2.25     
@@ -38,15 +38,15 @@ int count(object attacker, object target)
        else if (!target->query("shuxing"))
 	{
 	message_vision(suss[random(sizeof(suss))],attacker,target);
-	 return 2*result; // ¶Ônpc Ğ§¹û*2 
+	 return 2*result; // å¯¹npc æ•ˆæœ*2 
         }
-     	//¶Ônpc¹¥»÷Á¦*2,
-	else if(member_array(att_shuxing, table[tar_shuxing])>-1)  // target ¿ËÖÆ attacker.
+     	//å¯¹npcæ”»å‡»åŠ›*2,
+	else if(member_array(att_shuxing, table[tar_shuxing])>-1)  // target å…‹åˆ¶ attacker.
          {
          	message_vision(suss[random(sizeof(suss))],attacker,target);
          	result/=100*(random(100)+100);	// damage * 1.5	
          }	
-	else if(member_array(tar_shuxing, table[att_shuxing])>-1) //attacker ¿ËÖÆ target.
+	else if(member_array(tar_shuxing, table[att_shuxing])>-1) //attacker å…‹åˆ¶ target.
 	 {
 	 	message_vision(suss[random(sizeof(suss))],attacker,target);
 	 	result/=100*(random(50)+50);      // damage * 0.75

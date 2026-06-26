@@ -7,20 +7,20 @@ int do_sui(string arg);
 
 void create()
 {
- set_name("¾«ÎÀ", ({"jing wei","jing"}));
- set("long", "Ò»Ö»´«ËµÖĞµÄÄñ£¬Ìîº£µÄ¾«ÎÀ¡£\n");
+ set_name("ç²¾å«", ({"jing wei","jing"}));
+ set("long", "ä¸€åªä¼ è¯´ä¸­çš„é¸Ÿï¼Œå¡«æµ·çš„ç²¾å«ã€‚\n");
  set("combat_exp", 2000);
  set("attitude", "friendly");
  seteuid(getuid());
  set("attitude","heroism");
  set("chat_chance",20);
  set("chat_msg", ({
-        "¾«ÎÀ³¤Ì¾µ½£ºÕâÃ£Ã£¶«º££¬Ê²Ã´Ê±ºò²ÅÄÜÌîÆ½£¿\n",
-         "¾«ÎÀ²ÁÁË²Á¶îÍ·µÄº¹£¬Ò»¸±ÎŞ¾«´ò²ÉµÄÑù×Ó¡£"
+        "ç²¾å«é•¿å¹åˆ°ï¼šè¿™èŒ«èŒ«ä¸œæµ·ï¼Œä»€ä¹ˆæ—¶å€™æ‰èƒ½å¡«å¹³ï¼Ÿ\n",
+         "ç²¾å«æ“¦äº†æ“¦é¢å¤´çš„æ±—ï¼Œä¸€å‰¯æ— ç²¾æ‰“é‡‡çš„æ ·å­ã€‚"
          }));
          
  set("inquiry", ([
-         "Ìîº£": (: fill_sea :),
+         "å¡«æµ·": (: fill_sea :),
          "fill sea":(: fill_sea :),
          ]));
  setup();
@@ -31,12 +31,12 @@ int fill_sea()
         object who=this_player();
   if ( (who->query("combat_exp")<10000) || (who->query("daoxing") < 15000 ) || (who->query("live_forever")!=1 )
     {
-    return "Ìîº£¿ÉÊÇ¸öÎ£ÏÕµÄÊÂ£¬ÄãµÄ¹¦Á¦²»¹»£¬Ã°È»Ìîº£»áÈ¥ËÍËÀµÄ¡£\n";
+    return "å¡«æµ·å¯æ˜¯ä¸ªå±é™©çš„äº‹ï¼Œä½ çš„åŠŸåŠ›ä¸å¤Ÿï¼Œå†’ç„¶å¡«æµ·ä¼šå»é€æ­»çš„ã€‚\n";
     }
   else
     {
     who->set_temp("condition_ok", 1);
-    return "ÄãÒª´òËãÌîº£¿ÉÒÔ¸úÎÒÒ»ÆğÈ¥(sui jing wei).\n";
+    return "ä½ è¦æ‰“ç®—å¡«æµ·å¯ä»¥è·Ÿæˆ‘ä¸€èµ·å»(sui jing wei).\n";
     }
     
 }

@@ -5,10 +5,10 @@ inherit NPC;
 
 void create()
 {
-  set_name("Öí¹Ö", ({ "zhu guai","pig" }));
+  set_name("çŒªæ€ª", ({ "zhu guai","pig" }));
   set("age", 600);
-  set("gender", "ÄÐÐÔ");
-  set("long", "Ò»¸öÒ°Öí¹Ö¡£\n");
+  set("gender", "ç”·æ€§");
+  set("long", "ä¸€ä¸ªé‡ŽçŒªæ€ªã€‚\n");
   set("attitude", "peaceful");
   set("str", 50);
   set("per", 10);
@@ -43,7 +43,7 @@ void init()
           object ob = this_player();
 
         if ( ob->query_temp("apply/name")&&
-            ob->query_temp("apply/name")[0] == "´äÀ¼" )
+            ob->query_temp("apply/name")[0] == "ç¿ å…°" )
         {
         command("hug cui lan");
         command("kiss cui lan");
@@ -73,9 +73,9 @@ void move_to_cave (object me)
   //place = "/d/qujing/yunzhan/shulin1";
  // place[strlen(place)-1] = '0'+random(10); 
   if (! where ||
-    where->query("short") == "[33mÊ÷ÁÖ[m")
+    where->query("short") == "[33mæ ‘æž—[m")
     return;
-  message_vision ("\n$N»¯×÷Ò»µÀ½ð¹âÏûÊ§ÁË£¡\n",me);
+  message_vision ("\n$NåŒ–ä½œä¸€é“é‡‘å…‰æ¶ˆå¤±äº†ï¼\n",me);
   me->move("/d/qujing/yunzhan/shulin7");
 }
 void die()
@@ -85,8 +85,8 @@ void die()
 
   if (ob)
   {
-  message_vision(HIR"Ö»¼û$N±ä³ÉµÀµÀ½ð¹âÖ±³åÔÆÏö¡£\n"NOR,me);
-  message_vision(HIR"Ô­À´$NÊÇ¸öÌì¹ÙÏÂ·²£¬Í¶´íÁËÌ¥¡£\n"NOR,me);
+  message_vision(HIR"åªè§$Nå˜æˆé“é“é‡‘å…‰ç›´å†²äº‘éœ„ã€‚\n"NOR,me);
+  message_vision(HIR"åŽŸæ¥$Næ˜¯ä¸ªå¤©å®˜ä¸‹å‡¡ï¼ŒæŠ•é”™äº†èƒŽã€‚\n"NOR,me);
   ob->set_temp("pig_killed",1);
   destruct(me) ;
    }

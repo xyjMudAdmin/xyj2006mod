@@ -58,30 +58,30 @@ void create()
 	minperson=4;
 	allow_leave=1;
 	allow_start=0;
-	Max1=32;//Ò»ĞãµÄ¸öÊı
+	Max1=32;//ä¸€ç§€çš„ä¸ªæ•°
 	Max2=16;
 	Max3=8;
 	Max4=4;
 	Max5=2;
 	Max6=1;
-	Realmode=0;//Êµ¼ÊÉÏÓĞÃ»ÓĞ½±Æ·.
-	roomname="ºÃÔË²©±ıÊÒ";
-		//** ²»Í¬µÄ·¿¼äÓĞ²»Í¬µÄÃû×Ö
+	Realmode=0;//å®é™…ä¸Šæœ‰æ²¡æœ‰å¥–å“.
+	roomname="å¥½è¿åšé¥¼å®¤";
+		//** ä¸åŒçš„æˆ¿é—´æœ‰ä¸åŒçš„åå­—
 	set("no_fight","1");
 	set("no_magic","1");
-	set("short","ºÃÔË²©±ıÊÒ");
+	set("short","å¥½è¿åšé¥¼å®¤");
 	set("long", @LONG
-ÕâÀïÊÇÒ»´¦ºÜÓÄ¾²µÄµØ·½£¬ÓĞÒ»Ê¯×ÀºÍÈô¸ÉÊ¯µÊ£¬ËÄÖÜÊÇÒ»Æ¬ÂÌÉ«µÄÊ÷ÁÖ£¬ÒşÔ¼
-»¹ÄÜÎÅµ½¹ğ»¨µÄÏãÎ¶£¬¿´×Å±ßÉÏÄÇÌõ¾²¾²Á÷×ÅµÄĞ¡Ïª£¬ÄãĞÄÖĞ²»½û·ºÆğÊÅÕßÈçË¹µÄ¸Ğ
-¿®£¬ÔÚÕâÎ¢Î¢µÄÉË¸ĞÖĞ£¬ÇáÌ¾Ò»Éù£ºÓÖµ½ÖĞÇïÁË£®£®£®
-    ÕâÊ±Äã²Å·¢ÏÖÊ¯×ÀÉÏ¿Ì×ÅÒ»Ğ©Ğ¡×Ö(word)£®£®£®
+è¿™é‡Œæ˜¯ä¸€å¤„å¾ˆå¹½é™çš„åœ°æ–¹ï¼Œæœ‰ä¸€çŸ³æ¡Œå’Œè‹¥å¹²çŸ³å‡³ï¼Œå››å‘¨æ˜¯ä¸€ç‰‡ç»¿è‰²çš„æ ‘æ—ï¼Œéšçº¦
+è¿˜èƒ½é—»åˆ°æ¡‚èŠ±çš„é¦™å‘³ï¼Œçœ‹ç€è¾¹ä¸Šé‚£æ¡é™é™æµç€çš„å°æºªï¼Œä½ å¿ƒä¸­ä¸ç¦æ³›èµ·é€è€…å¦‚æ–¯çš„æ„Ÿ
+æ…¨ï¼Œåœ¨è¿™å¾®å¾®çš„ä¼¤æ„Ÿä¸­ï¼Œè½»å¹ä¸€å£°ï¼šåˆåˆ°ä¸­ç§‹äº†ï¼ï¼ï¼
+    è¿™æ—¶ä½ æ‰å‘ç°çŸ³æ¡Œä¸Šåˆ»ç€ä¸€äº›å°å­—(word)ï¼ï¼ï¼
 LONG);
 
 	set("item_desc",(["word":(:look_sign:)]));
   	set("exits",
   	(["south":"/d/city/kezhan",
 	  "north":__DIR__"bobing1"]));
-	//**±¾´¦Ó¦¸ÄÎªÊµ¼ÊµÄ³ö¿Ú
+	//**æœ¬å¤„åº”æ”¹ä¸ºå®é™…çš„å‡ºå£
 
 	set("valid_startroom", 1);
 	// This enables players to save this room as their startroom.
@@ -90,21 +90,21 @@ LONG);
 	setup();
 	
 //        call_other("/obj/board/bobing.c","???");
-	//**Çë¼ÓÈëÒ»¸öÁôÑÔ°å
+	//**è¯·åŠ å…¥ä¸€ä¸ªç•™è¨€æ¿
 }
 
 
 void init(){
-	add_action("fjoin","join");		//¼ÓÈë²©±ı
-	add_action("fleave","leave");		//Àë¿ª
-	add_action("fjoiner","joiner");		//²é¿´¼ÓÈëÕß
-	add_action("fyao","bp");		//²©±ı	
-	add_action("fstartbp","startbp");	//¿ªÊ¼²©±ı
-	add_action("fstopbp","stopbp");		//½áÊø²©±ı
-	add_action("startreal","start");	//Î×Ê¦¾ö¶¨ÕıÊ½¿ªÊ¼
-	add_action("stopreal","stop");		//Î×Ê¦¾ö¶¨½áÊø²©±ı
-	add_action("dkickout","kout");	//Ç¿ÖÆÄ³ÈËÍË³ö²©±ı
-	add_action("fnextbp","nextbp");		//Ç¿ÆÈÌø¹ıÄ³ÈË.
+	add_action("fjoin","join");		//åŠ å…¥åšé¥¼
+	add_action("fleave","leave");		//ç¦»å¼€
+	add_action("fjoiner","joiner");		//æŸ¥çœ‹åŠ å…¥è€…
+	add_action("fyao","bp");		//åšé¥¼	
+	add_action("fstartbp","startbp");	//å¼€å§‹åšé¥¼
+	add_action("fstopbp","stopbp");		//ç»“æŸåšé¥¼
+	add_action("startreal","start");	//å·«å¸ˆå†³å®šæ­£å¼å¼€å§‹
+	add_action("stopreal","stop");		//å·«å¸ˆå†³å®šç»“æŸåšé¥¼
+	add_action("dkickout","kout");	//å¼ºåˆ¶æŸäººé€€å‡ºåšé¥¼
+	add_action("fnextbp","nextbp");		//å¼ºè¿«è·³è¿‡æŸäºº.
 }
 
 void give_cake(object ob)
@@ -113,7 +113,7 @@ void give_cake(object ob)
     
     if(!ob) return;
     cake=new(__DIR__"obj/mooncake");
-    message_vision("$NµÃµ½ÁËÒ»¿é¾«ÃÀµÄ$n£¡\n",ob,cake);
+    message_vision("$Nå¾—åˆ°äº†ä¸€å—ç²¾ç¾çš„$nï¼\n",ob,cake);
     if(!cake->move(ob))
         cake->move(environment(ob));
 }
@@ -123,10 +123,10 @@ int fstopbp()
   object *play,ob;
 //  if(is_busy && !wizardp(this_player())) return 0;
 //  if (!wizardp(this_player()))return 0;
-  if (startbp==0)return notify_fail("²©±ıÒÑ¾­½áÊøÁË\n");
+  if (startbp==0)return notify_fail("åšé¥¼å·²ç»ç»“æŸäº†\n");
   play=users();
-  tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-       "============\n"+roomname+"µÄ²©±ı½áÊøÁË\n"NOR);
+  tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+       "============\n"+roomname+"çš„åšé¥¼ç»“æŸäº†\n"NOR);
   startbp=0;
   return 1;
   
@@ -136,10 +136,10 @@ int fstartbp()
   {
   object *play,ob;
 
-  if (startbp==1) return notify_fail("²©±ıÒÑ¾­¿ªÊ¼ÄØ\n");  	
+  if (startbp==1) return notify_fail("åšé¥¼å·²ç»å¼€å§‹å‘¢\n");  	
   play=users();
-  tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-       "============\n"+roomname+"µÄ²©±ıÏÖÔÚ¿ªÊ¼ÁË\n"NOR);
+  tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+       "============\n"+roomname+"çš„åšé¥¼ç°åœ¨å¼€å§‹äº†\n"NOR);
   startbp=1;
   return 1;
   }
@@ -148,7 +148,7 @@ int fnextbp()
  {
  if (wizardp(this_player()))
    {
-   if (NowLea<0) return notify_fail("»¹Ã»ÓĞÈË¿ªÊ¼²©±ıÄØ\n");
+   if (NowLea<0) return notify_fail("è¿˜æ²¡æœ‰äººå¼€å§‹åšé¥¼å‘¢\n");
    pass_token(NowLea+1,0);
    return 1;
    }
@@ -162,64 +162,64 @@ int dkickout(string arg)
   {
   object ob;
   if (!wizardp(this_player()))return 0;
-  if(!arg) return notify_fail("ÄãÒªÌßË­³öÈ¥£¿\n");
-  if (!objectp(ob=present(arg))) return notify_fail("ÄãÒªÌßË­³öÈ¥£¿\n");
-  if (!query_member(ob)) return notify_fail("´ËÈË²¢Ã»ÓĞ²©±ı£¡\n"); 
+  if(!arg) return notify_fail("ä½ è¦è¸¢è°å‡ºå»ï¼Ÿ\n");
+  if (!objectp(ob=present(arg))) return notify_fail("ä½ è¦è¸¢è°å‡ºå»ï¼Ÿ\n");
+  if (!query_member(ob)) return notify_fail("æ­¤äººå¹¶æ²¡æœ‰åšé¥¼ï¼\n"); 
   delete_member(ob);
   Maxperson++;
-  tell_room(environment(this_player()),HIY+ob->query("name")+"±»Ìß³öÈ¥ÁË\n"NOR);
+  tell_room(environment(this_player()),HIY+ob->query("name")+"è¢«è¸¢å‡ºå»äº†\n"NOR);
 }
 
 string look_sign()
 {
 string restring;
 //if (Realmode) {
-restring="ÕâÀïÊÇ"+roomname+"Èç¹ûÄãÔÚ²âÊÔ¹ı³ÌÖĞ·¢ÏÖÓĞÊ²Ã´Â©¶´£¬ÇëÁªÏµ\n"+
-"Ultra»òCocacola(larnk@usa.net)¡£ÓÎÏ··½·¨ÈçÏÂ:\n"+
-"  ÏÈÒªjoin¼ÓÈëµ½²©±ıÓÎÏ·ÖĞ¡£(ÓÃjoiner¿ÉÒÔ¿´µ½ÒÑ¾­¼ÓÈëµÄÍæ¼ÒÇé¿ö)\n"+
-"  ÔÚÂÖµ½Äã¶ªÊ±£¬ÓÃbpÃüÁî¾Í¿ÉÒÔÁË¡£(ÏÖÔÚ»¹Ã»ÓĞ½±Æ·£¬:)\n"+
-"  ÔÚÀë¿ªÇ°ÒªÏÈÓÃleaveÃüÁî²ÅÄÜÀë¿ª¡£\n"+
-"  ÁíÍâ£¬¹«²¼Ò»ÏÂÕâ¸ö²©±ıÓÎÏ·µÄ¹æÔò(Èç¾õÓĞ²»¶Ô»ò²»Í×Ö®´¦£¬ÇëÁªÏµUltra\n"+
-"»òCocacola)\n"+
-"  ¼¸¸öÈËÂÖÁ÷¶ª6¸ö¹É×Ó£¨ÎÒÃ»·¨ÕÒµ½saiÕâ¸ö×Ö£©£¬´óĞ¡Ë³ĞòÅÅÁĞÈçÏÂ:\n"+
-"  6¸öËÄ        Áù¸¡ºì£¨Í¨³Ô£©ÁíÍâ½±Àø\n"+
-"  6¸öÆäËüµÄ    Áù¸¡ºÚ  \n"+
-"  4¸öËÄ¼ÓÁ½¸öÒ» ×´Ôª²å½ğ»¨  \n"+
-"  5¸ö4         Îå  ºì\n"+
-"  5¸öÆäËûµÄ    Îå  Ö÷\n"+
-"  4¸ö4	       ×´Ôª   1¸ö ×´ÔªÒÔÉÏ¼ÓÇ±ÄÜ10\n"+
-"  1-6¸÷Ò»	¶ÔÌÃ  2¸ö ¼ÓÇ±ÄÜ8\n"+
-"  3¸ö4         Èıºì  4¸ö ¼ÓÇ±ÄÜ4\n"+	
-"  4¸öÒ»ÑùµÄ(³ı4Íâ) ËÄ½ø  8¸ö  ¼ÓÇ±ÄÜ3\n"+
-"  2¸ö4         ¶ş¾Ù	16¸ö   ¼ÓÇ±ÄÜ2\n"+
-"  1¸ö4 	       Ò»Ğã 32¸ö ¼ÓÇ±ÄÜ1\n"+
-"(¸ĞĞ»Ocean¸æËßÎÒ²©±ıµÄ»ù±¾¹æÔò)\n"+
-"ÁíÍâ£¬×´Ôª¹éË­ÊÇ±È´óĞ¡µÄ£¬Ë­µÃµ½×îºóµÄ×´Ôª£¬½«µÃµ½¶îÍâµÄ½±Æ·¡£\n";
+restring="è¿™é‡Œæ˜¯"+roomname+"å¦‚æœä½ åœ¨æµ‹è¯•è¿‡ç¨‹ä¸­å‘ç°æœ‰ä»€ä¹ˆæ¼æ´ï¼Œè¯·è”ç³»\n"+
+"Ultraæˆ–Cocacola(larnk@usa.net)ã€‚æ¸¸æˆæ–¹æ³•å¦‚ä¸‹:\n"+
+"  å…ˆè¦joinåŠ å…¥åˆ°åšé¥¼æ¸¸æˆä¸­ã€‚(ç”¨joinerå¯ä»¥çœ‹åˆ°å·²ç»åŠ å…¥çš„ç©å®¶æƒ…å†µ)\n"+
+"  åœ¨è½®åˆ°ä½ ä¸¢æ—¶ï¼Œç”¨bpå‘½ä»¤å°±å¯ä»¥äº†ã€‚(ç°åœ¨è¿˜æ²¡æœ‰å¥–å“ï¼Œ:)\n"+
+"  åœ¨ç¦»å¼€å‰è¦å…ˆç”¨leaveå‘½ä»¤æ‰èƒ½ç¦»å¼€ã€‚\n"+
+"  å¦å¤–ï¼Œå…¬å¸ƒä¸€ä¸‹è¿™ä¸ªåšé¥¼æ¸¸æˆçš„è§„åˆ™(å¦‚è§‰æœ‰ä¸å¯¹æˆ–ä¸å¦¥ä¹‹å¤„ï¼Œè¯·è”ç³»Ultra\n"+
+"æˆ–Cocacola)\n"+
+"  å‡ ä¸ªäººè½®æµä¸¢6ä¸ªè‚¡å­ï¼ˆæˆ‘æ²¡æ³•æ‰¾åˆ°saiè¿™ä¸ªå­—ï¼‰ï¼Œå¤§å°é¡ºåºæ’åˆ—å¦‚ä¸‹:\n"+
+"  6ä¸ªå››        å…­æµ®çº¢ï¼ˆé€šåƒï¼‰å¦å¤–å¥–åŠ±\n"+
+"  6ä¸ªå…¶å®ƒçš„    å…­æµ®é»‘  \n"+
+"  4ä¸ªå››åŠ ä¸¤ä¸ªä¸€ çŠ¶å…ƒæ’é‡‘èŠ±  \n"+
+"  5ä¸ª4         äº”  çº¢\n"+
+"  5ä¸ªå…¶ä»–çš„    äº”  ä¸»\n"+
+"  4ä¸ª4	       çŠ¶å…ƒ   1ä¸ª çŠ¶å…ƒä»¥ä¸ŠåŠ æ½œèƒ½10\n"+
+"  1-6å„ä¸€	å¯¹å ‚  2ä¸ª åŠ æ½œèƒ½8\n"+
+"  3ä¸ª4         ä¸‰çº¢  4ä¸ª åŠ æ½œèƒ½4\n"+	
+"  4ä¸ªä¸€æ ·çš„(é™¤4å¤–) å››è¿›  8ä¸ª  åŠ æ½œèƒ½3\n"+
+"  2ä¸ª4         äºŒä¸¾	16ä¸ª   åŠ æ½œèƒ½2\n"+
+"  1ä¸ª4 	       ä¸€ç§€ 32ä¸ª åŠ æ½œèƒ½1\n"+
+"(æ„Ÿè°¢Oceanå‘Šè¯‰æˆ‘åšé¥¼çš„åŸºæœ¬è§„åˆ™)\n"+
+"å¦å¤–ï¼ŒçŠ¶å…ƒå½’è°æ˜¯æ¯”å¤§å°çš„ï¼Œè°å¾—åˆ°æœ€åçš„çŠ¶å…ƒï¼Œå°†å¾—åˆ°é¢å¤–çš„å¥–å“ã€‚\n";
 /*}
 else{
-restring="ÕâÀïÊÇ"+roomname+"ÏÖÔÚÓÎÏ·ÕıÊ½½øĞĞ,Äã½«µÃµ½ºÜ·áºñµÄ\n"+
-"½±Æ·(Èç¹ûÄãÔËÆøºÃµÄ»°£¬Ò»Ò¹Ö®¼äÄã¾ÍÊÇÒ»´ú´óÏÀÁË)\n"+
-"Èç¹ûÄãÔÚ²âÊÔ¹ı³ÌÖĞ·¢ÏÖÓĞÊ²Ã´Â©¶´£¬ÇëÁªÏµ\n"+
-"Ultra»òCocacola(larnk@usa.net)¡£ÓÎÏ··½·¨ÈçÏÂ:\n"+
-"ÓÎÏ·¹æÔòÈçÏÂ:\n"+
-"  ÏÈÒªjoin¼ÓÈëµ½²©±ıÓÎÏ·ÖĞ¡£(ÓÃjoiner¿ÉÒÔ¿´µ½ÒÑ¾­¼ÓÈëµÄÍæ¼ÒÇé¿ö)\n"+
-"  ÔÚÂÖµ½Äã¶ªÊ±£¬ÓÃbpÃüÁî¾Í¿ÉÒÔÁË¡£\n"+
-"  ÔÚÀë¿ªÇ°ÒªÏÈÓÃleaveÃüÁî²ÅÄÜÀë¿ª¡£\n"+
-"  ´óĞ¡Ë³ĞòÅÅÁĞÈçÏÂ:\n"+
-"  6¸öËÄ        Áù¸¡ºì£¨Í¨³Ô£©\n"+
-"  6¸öÆäËüµÄ    Áù¸¡ºÚ  \n"+
-"  4¸öËÄ¼ÓÁ½¸öÒ» ×´Ôª²å½ğ»¨  \n"+
-"  5¸ö4         Îå  ºì\n"+
-"  5¸öÆäËûµÄ    Îå  Ö÷\n"+
-"  4¸ö4	       ×´Ôª   1¸ö \n"+
-"  1-6¸÷Ò»	¶ÔÌÃ  2¸ö \n"+
-"  3¸ö4         Èıºì  4¸ö \n"+	
-"  4¸öÒ»ÑùµÄ(³ı4Íâ) ËÄ½ø  8¸ö  \n"+
-"  2¸ö4         ¶ş¾Ù	16¸ö   \n"+
-"  1¸ö4 	       Ò»Ğã 32¸ö \n"+
-"(¸ĞĞ»Ocean¸æËßÎÒ²©±ıµÄ»ù±¾¹æÔò)\n"+
-"ÁíÍâ£¬×´Ôª¹éË­ÊÇ±È´óĞ¡µÄ£¬Ë­µÃµ½×îºóµÄ×´Ôª£¬½«µÃµ½¶îÍâµÄ½±Æ·¡£\n";
-**×´ÔªµÄ¸½¼Ó½±Àø¿ÉÒÔÁíÍâ,Í¬Ê±Äã¿´Ò»ÏÂÄÇĞ©½±Àø¿ÉÒÔ¸Ä¶¯¾Í¸Ä°É.
+restring="è¿™é‡Œæ˜¯"+roomname+"ç°åœ¨æ¸¸æˆæ­£å¼è¿›è¡Œ,ä½ å°†å¾—åˆ°å¾ˆä¸°åšçš„\n"+
+"å¥–å“(å¦‚æœä½ è¿æ°”å¥½çš„è¯ï¼Œä¸€å¤œä¹‹é—´ä½ å°±æ˜¯ä¸€ä»£å¤§ä¾ äº†)\n"+
+"å¦‚æœä½ åœ¨æµ‹è¯•è¿‡ç¨‹ä¸­å‘ç°æœ‰ä»€ä¹ˆæ¼æ´ï¼Œè¯·è”ç³»\n"+
+"Ultraæˆ–Cocacola(larnk@usa.net)ã€‚æ¸¸æˆæ–¹æ³•å¦‚ä¸‹:\n"+
+"æ¸¸æˆè§„åˆ™å¦‚ä¸‹:\n"+
+"  å…ˆè¦joinåŠ å…¥åˆ°åšé¥¼æ¸¸æˆä¸­ã€‚(ç”¨joinerå¯ä»¥çœ‹åˆ°å·²ç»åŠ å…¥çš„ç©å®¶æƒ…å†µ)\n"+
+"  åœ¨è½®åˆ°ä½ ä¸¢æ—¶ï¼Œç”¨bpå‘½ä»¤å°±å¯ä»¥äº†ã€‚\n"+
+"  åœ¨ç¦»å¼€å‰è¦å…ˆç”¨leaveå‘½ä»¤æ‰èƒ½ç¦»å¼€ã€‚\n"+
+"  å¤§å°é¡ºåºæ’åˆ—å¦‚ä¸‹:\n"+
+"  6ä¸ªå››        å…­æµ®çº¢ï¼ˆé€šåƒï¼‰\n"+
+"  6ä¸ªå…¶å®ƒçš„    å…­æµ®é»‘  \n"+
+"  4ä¸ªå››åŠ ä¸¤ä¸ªä¸€ çŠ¶å…ƒæ’é‡‘èŠ±  \n"+
+"  5ä¸ª4         äº”  çº¢\n"+
+"  5ä¸ªå…¶ä»–çš„    äº”  ä¸»\n"+
+"  4ä¸ª4	       çŠ¶å…ƒ   1ä¸ª \n"+
+"  1-6å„ä¸€	å¯¹å ‚  2ä¸ª \n"+
+"  3ä¸ª4         ä¸‰çº¢  4ä¸ª \n"+	
+"  4ä¸ªä¸€æ ·çš„(é™¤4å¤–) å››è¿›  8ä¸ª  \n"+
+"  2ä¸ª4         äºŒä¸¾	16ä¸ª   \n"+
+"  1ä¸ª4 	       ä¸€ç§€ 32ä¸ª \n"+
+"(æ„Ÿè°¢Oceanå‘Šè¯‰æˆ‘åšé¥¼çš„åŸºæœ¬è§„åˆ™)\n"+
+"å¦å¤–ï¼ŒçŠ¶å…ƒå½’è°æ˜¯æ¯”å¤§å°çš„ï¼Œè°å¾—åˆ°æœ€åçš„çŠ¶å…ƒï¼Œå°†å¾—åˆ°é¢å¤–çš„å¥–å“ã€‚\n";
+**çŠ¶å…ƒçš„é™„åŠ å¥–åŠ±å¯ä»¥å¦å¤–,åŒæ—¶ä½ çœ‹ä¸€ä¸‹é‚£äº›å¥–åŠ±å¯ä»¥æ”¹åŠ¨å°±æ”¹å§.
 }
 */
 return restring;
@@ -234,7 +234,7 @@ int startreal()
     {
     Realmode=1;
     pl=users();
-    tell_room(here,"\n"+HIY+ob->query("name")+"Ğû²¼£º"+roomname+"µÄ°Ù±¦ÄÒÕıÊ½´ò¿ª£¬½±Æ·Á¢¼´¶ÒÏÖ£¡\n"NOR);
+    tell_room(here,"\n"+HIY+ob->query("name")+"å®£å¸ƒï¼š"+roomname+"çš„ç™¾å®å›Šæ­£å¼æ‰“å¼€ï¼Œå¥–å“ç«‹å³å…‘ç°ï¼\n"NOR);
     return 1;
     }
   return 0;
@@ -249,8 +249,8 @@ int stopreal()
     {
     Realmode=0;
     pl=users();
-    tell_room(here,"\n"+HIY+ob->query("name")+"Ğû²¼:"+roomname+
-	    "½öÓÃÓÚ²âÊÔºÍÓéÀÖ,°Ù±¦ÄÒÊÕµôÁË£¡\n"NOR);
+    tell_room(here,"\n"+HIY+ob->query("name")+"å®£å¸ƒ:"+roomname+
+	    "ä»…ç”¨äºæµ‹è¯•å’Œå¨±ä¹,ç™¾å®å›Šæ”¶æ‰äº†ï¼\n"NOR);
     return 1;
     } 
   return 0;
@@ -286,10 +286,10 @@ void pass_token(int index,int passmode)
     if ((!passok)||(sizeof(member)<minperson))
        {
        allow_start=0;
-       tell_room(here,"ÅãÄãÍæµÄÈË»¹²»¹»£¬µÈÈËÀ´ÁË°É¡£\n");
+       tell_room(here,"é™ªä½ ç©çš„äººè¿˜ä¸å¤Ÿï¼Œç­‰äººæ¥äº†å§ã€‚\n");
        return;
        }
-    else tell_room(here,"ÏÖÔÚÂÖµ½"+leader->query("name")+"ÖÀÁË¡£\n");	
+    else tell_room(here,"ç°åœ¨è½®åˆ°"+leader->query("name")+"æ·äº†ã€‚\n");	
 //    }
 /*
   if(passmode==1)			//
@@ -303,21 +303,21 @@ void pass_token(int index,int passmode)
   NowLea=index;
 }
 
-int fyao()		//¿ªÊ¼Ò¡¹É×Ó
+int fyao()		//å¼€å§‹æ‘‡è‚¡å­
   {
   object ob;
   int i,j,k;
   ob=this_player();
   i=query_member(ob);
 
-  if(is_busy) return notify_fail("±ğ×Å¼±£¬ÔÙµÈÒ»µÈ£¡\n");
+  if(is_busy) return notify_fail("åˆ«ç€æ€¥ï¼Œå†ç­‰ä¸€ç­‰ï¼\n");
 
   if(check_member()>=minperson) allow_start=1;
 
-  if (allow_start )	//Èç¹ûÈËÊı¹»µÄ»°allow_start>0
+  if (allow_start )	//å¦‚æœäººæ•°å¤Ÿçš„è¯allow_start>0
     {
-    if (startbp==0)return notify_fail("²©±ı»¹Ã»ÓĞ¿ªÊ¼ÄØ\n");
-    if (i>0)		//ÊÇ·ñÒÑ¾­¼ÓÈëµ½ÓÎÏ·ÖĞÁË
+    if (startbp==0)return notify_fail("åšé¥¼è¿˜æ²¡æœ‰å¼€å§‹å‘¢\n");
+    if (i>0)		//æ˜¯å¦å·²ç»åŠ å…¥åˆ°æ¸¸æˆä¸­äº†
       {
       // check leader.
       if(!leader) leader=ob;
@@ -326,31 +326,31 @@ int fyao()		//¿ªÊ¼Ò¡¹É×Ó
       if(environment(leader)!=here) leader=ob;
       NowLea=query_member(leader)-1;
 
-      if(ob==leader)	//ÊÇ·ñÂÖµ½ÄãÁË
+      if(ob==leader)	//æ˜¯å¦è½®åˆ°ä½ äº†
         {
 	    do_yao();
 	    return 1;
-//   	if (do_yao()) return 1;	//¿ªÊ¼Ò¡
-//	pass_token(i,0);//ÈÃÏÂÒ»¸öÒ¡
+//   	if (do_yao()) return 1;	//å¼€å§‹æ‘‡
+//	pass_token(i,0);//è®©ä¸‹ä¸€ä¸ªæ‘‡
 //	return 1;
  	}
-      else notify_fail("»¹Ã»ÂÖµ½ÄãÄØ£¬Ï¹ÈÂÈÂÊ²Ã´Ñ½£¡\n");
+      else notify_fail("è¿˜æ²¡è½®åˆ°ä½ å‘¢ï¼Œçåš·åš·ä»€ä¹ˆå‘€ï¼\n");
       }
-    else notify_fail("ÄãÓ¦¸ÃÏÈ²Î¼Ó½øÈ¥²ÅÄÜºÍ´ó¼ÒÒ»Æğ²¥±ı¡£\n");
+    else notify_fail("ä½ åº”è¯¥å…ˆå‚åŠ è¿›å»æ‰èƒ½å’Œå¤§å®¶ä¸€èµ·æ’­é¥¼ã€‚\n");
     }
-  else notify_fail("ÏÖÔÚÈË»¹²»¹»£¬ÔÙµÈµÈ°É¡£\n");
+  else notify_fail("ç°åœ¨äººè¿˜ä¸å¤Ÿï¼Œå†ç­‰ç­‰å§ã€‚\n");
   }
 
-int fjoiner()		//²é¿´¼ÓÈëÓÎÏ·µÄÈË
+int fjoiner()		//æŸ¥çœ‹åŠ å…¥æ¸¸æˆçš„äºº
   {		
   object ob;
   int i;
   ob=this_player();
   if (!arrayp(member)||sizeof(member)==0) 
-	notify_fail("Ã»ÓĞÈËÔÚÕâÀï²©±ı¡£\n");
+	notify_fail("æ²¡æœ‰äººåœ¨è¿™é‡Œåšé¥¼ã€‚\n");
   else
     {
-    printf("Íæ¼Ò          ×î¸ß½±       Ò»Ğã  ¶ş¾Ù  ËÄ½ø  Èıºì  ¶ÔÌÃ  ×´Ôª\n");
+    printf("ç©å®¶          æœ€é«˜å¥–       ä¸€ç§€  äºŒä¸¾  å››è¿›  ä¸‰çº¢  å¯¹å ‚  çŠ¶å…ƒ\n");
     printf("=============================================================\n");
     for(i=0;i<sizeof(member);i++)
       {
@@ -364,65 +364,65 @@ int fjoiner()		//²é¿´¼ÓÈëÓÎÏ·µÄÈË
       }
     printf("=============================================================\n");
     printf("%-14s%-11s%6d%6d%6d%6d%6d%6d\n",
-	    "×Ü¼Æ","",32-Max1,16-Max2,8-Max3,4-Max4,2-Max5,1-Max6); 
+	    "æ€»è®¡","",32-Max1,16-Max2,8-Max3,4-Max4,2-Max5,1-Max6); 
     printf("=============================================================\n");
     if(winner)
-      printf("ÏÖÔÚµÄ×´Ôª»ñµÃÕßÊÇ£º%s\n",winner->query("name"));
+      printf("ç°åœ¨çš„çŠ¶å…ƒè·å¾—è€…æ˜¯ï¼š%s\n",winner->query("name"));
     if(leader)
-      printf("ÏÖÔÚÂÖµ½%sÖÀÁË¡£\n",leader->query("name"));
+      printf("ç°åœ¨è½®åˆ°%sæ·äº†ã€‚\n",leader->query("name"));
     if(check_member()==0)  game_over(1);
     return 1;
     }
   }
 
-int fleave()		//Àë¿ªÓÎÏ·
+int fleave()		//ç¦»å¼€æ¸¸æˆ
   {
   object ob;
   object nil;
   ob=this_player();
-//  if (allow_leave==0 || is_busy) return notify_fail("ÔİÊ±ÎŞ·¨ÍË³ö\n");
-  if (is_busy) return notify_fail("ÔİÊ±ÎŞ·¨ÍË³ö\n");
-  if (leader && leader!=ob) return notify_fail("±ØĞëÊÇÄã²©µÄÊ±ºò²Å¿ÉÒÔÍË³ö\n");
+//  if (allow_leave==0 || is_busy) return notify_fail("æš‚æ—¶æ— æ³•é€€å‡º\n");
+  if (is_busy) return notify_fail("æš‚æ—¶æ— æ³•é€€å‡º\n");
+  if (leader && leader!=ob) return notify_fail("å¿…é¡»æ˜¯ä½ åšçš„æ—¶å€™æ‰å¯ä»¥é€€å‡º\n");
   if (query_member(ob)) 
     {
     pass_token(query_member(ob),1);
-    message_vision("$NÀë¿ªÁË´ó¼Ò²»Íæ²©±ıÁË\n",ob);
+    message_vision("$Nç¦»å¼€äº†å¤§å®¶ä¸ç©åšé¥¼äº†\n",ob);
     Maxperson++;
     delete_member(ob);
     if(ob==winner) winner=0;
     return 1;
     }
-  else return notify_fail("Äã²¢Ã»ÓĞ¼ÓÈëµ½ÓÎÏ·ÖĞ°¡£¡\n");
+  else return notify_fail("ä½ å¹¶æ²¡æœ‰åŠ å…¥åˆ°æ¸¸æˆä¸­å•Šï¼\n");
   return 1;
   }
 
-int fjoin()		//²Î¼Óµ½ÓÎÏ·ÖĞ
+int fjoin()		//å‚åŠ åˆ°æ¸¸æˆä¸­
   {
   object ob;
   ob=this_player();
   if(check_member()==0)  game_over(1);
 
-  if (startbp==1)return notify_fail("²©±ıÒÑ¾­¿ªÊ¼ÁË,Äã²»ÄÜÔÙ¼ÓÈëÁË\n");
+  if (startbp==1)return notify_fail("åšé¥¼å·²ç»å¼€å§‹äº†,ä½ ä¸èƒ½å†åŠ å…¥äº†\n");
   if (!(query_member(ob))) 
     {
     if (Maxperson>0) 
       {
-      message_vision("$NÀ´ÕâÀïºÍ´ó¼ÒÒ»ÆğÍæ²©±ı£®£®£®\n",ob);
+      message_vision("$Næ¥è¿™é‡Œå’Œå¤§å®¶ä¸€èµ·ç©åšé¥¼ï¼ï¼ï¼\n",ob);
       Maxperson--;
       add_member(ob);
-      ob->delete_temp("cocacola");	//×·¼Ó´Ë¾äÎªÁËÇå³ş±¾À´µÄÊı¾İ
+      ob->delete_temp("cocacola");	//è¿½åŠ æ­¤å¥ä¸ºäº†æ¸…æ¥šæœ¬æ¥çš„æ•°æ®
       ob->set_temp("cocacola/dest","");
       }
-    else tell_object(ob,"ÕâÒ»×ÀÈËÒÑ¾­ÂúÁË£¬Äã»¹ÊÇÈ¥±ğ´¦¿´¿´°É¡£\n");
+    else tell_object(ob,"è¿™ä¸€æ¡Œäººå·²ç»æ»¡äº†ï¼Œä½ è¿˜æ˜¯å»åˆ«å¤„çœ‹çœ‹å§ã€‚\n");
     }
-  else return notify_fail("ÄãÒÑ¾­ÔÚÓÎÏ·ÖĞÁË£¡\n");
+  else return notify_fail("ä½ å·²ç»åœ¨æ¸¸æˆä¸­äº†ï¼\n");
   return 1;
 }
 
-int valid_leave(object me, string dir)		//Àë¿ª·¿¼ä
+int valid_leave(object me, string dir)		//ç¦»å¼€æˆ¿é—´
   {
   if( query_member(me) )
-    return notify_fail("ÄãÒªÏÈÀë¿ª²©±ı×À²ÅÄÜÀë¿ªÕâÀï¡£\n"); 
+    return notify_fail("ä½ è¦å…ˆç¦»å¼€åšé¥¼æ¡Œæ‰èƒ½ç¦»å¼€è¿™é‡Œã€‚\n"); 
   return 1; 
 }
 
@@ -456,8 +456,8 @@ int add_member(object ob)
       allow_start=1;
       if (startbp==1)
         {
-        tell_room(environment(leader),"ºÃÁË£¬ÈË¹»ÁË£¬¿ÉÒÔ¿ªÊ¼ÍæÁË¡£\n");
-        tell_room(environment(leader),leader->query("name")+"ÏÈ¶ª°É¡£\n");
+        tell_room(environment(leader),"å¥½äº†ï¼Œäººå¤Ÿäº†ï¼Œå¯ä»¥å¼€å§‹ç©äº†ã€‚\n");
+        tell_room(environment(leader),leader->query("name")+"å…ˆä¸¢å§ã€‚\n");
         }
       }
     }
@@ -495,10 +495,10 @@ int do_yao()
   s4=random(6)+1;
   s5=random(6)+1;
   s6=random(6)+1;
-  //°´µãÊıÍ³¼Æ
-  c1=countit(s1,s2,s3,s4,s5,s6,1);//Ò»µÄ¸öÊı
-  c2=countit(s1,s2,s3,s4,s5,s6,2);//¶şµÄ¸öÊı
-  c3=countit(s1,s2,s3,s4,s5,s6,3);//ÈıµÄ¸öÊı
+  //æŒ‰ç‚¹æ•°ç»Ÿè®¡
+  c1=countit(s1,s2,s3,s4,s5,s6,1);//ä¸€çš„ä¸ªæ•°
+  c2=countit(s1,s2,s3,s4,s5,s6,2);//äºŒçš„ä¸ªæ•°
+  c3=countit(s1,s2,s3,s4,s5,s6,3);//ä¸‰çš„ä¸ªæ•°
   c4=countit(s1,s2,s3,s4,s5,s6,4);
   c5=countit(s1,s2,s3,s4,s5,s6,5);
   c6=countit(s1,s2,s3,s4,s5,s6,6);
@@ -506,28 +506,28 @@ int do_yao()
 if(c1==6||c2==6||c3==6||c4==6||c5==6||c6==6){
   getaward=6;	
   if(c1==6) {
-	dest="Áù¸¡ºì(Ò»)";
+	dest="å…­æµ®çº¢(ä¸€)";
 	getscore=1201;
   	}	
   if(c2==6) {
-	dest="Áù¸¡ºÚ(¶ş)";
+	dest="å…­æµ®é»‘(äºŒ)";
 	getscore=1202;
 	}
 
   if(c3==6){
-	 dest="Áù¸¡ºÚ(Èı)";
+	 dest="å…­æµ®é»‘(ä¸‰)";
 	getscore=1203;
 	}
   if(c5==6) 
-	{dest="Áù¸¡ºÚ(Îå)";
+	{dest="å…­æµ®é»‘(äº”)";
 	getscore=1204;
 	}
   if(c6==6) 
-	{dest="Áù¸¡ºÚ(Áù)";
+	{dest="å…­æµ®é»‘(å…­)";
 	getscore=1205;
 	}
   if(c4==6) {
-	dest="Áù¸¡ºì(Í¨³Ô)";
+	dest="å…­æµ®çº¢(é€šåƒ)";
 	getscore=1206;
 	}
 
@@ -536,23 +536,23 @@ if(c1==6||c2==6||c3==6||c4==6||c5==6||c6==6){
 else if(c4==5){
   getaward=6;	
   if(c1==1){
-	dest="Îåºì´øÒ»";
+	dest="äº”çº¢å¸¦ä¸€";
 	getscore=1102;
   }
   if(c2==1){
-	dest="Îåºì´ø¶ş";
+	dest="äº”çº¢å¸¦äºŒ";
 	getscore=1103;
   }
   if(c3==1){
-	dest="Îåºì´øÈı";
+	dest="äº”çº¢å¸¦ä¸‰";
 	getscore=1104;
   }
   if(c5==1){
-	dest="Îåºì´øÎå";
+	dest="äº”çº¢å¸¦äº”";
 	getscore=1105;
   }
   if(c6==1){
-	dest="Îåºì´øÁù";
+	dest="äº”çº¢å¸¦å…­";
 	getscore=1106;
   }
 
@@ -562,23 +562,23 @@ else if(c4==5){
 else if(c6==5){
   getaward=6;	
   if(c1==1){
-	dest="ÎåÖ÷(Áù)´øÒ»";
+	dest="äº”ä¸»(å…­)å¸¦ä¸€";
 	getscore=1002;
   }
   if(c2==1){
-	dest="ÎåÖ÷(Áù)´ø¶ş";
+	dest="äº”ä¸»(å…­)å¸¦äºŒ";
 	getscore=1003;
   }
   if(c3==1){
-	dest="ÎåÖ÷(Áù)´øÈı";
+	dest="äº”ä¸»(å…­)å¸¦ä¸‰";
 	getscore=1004;
   }
   if(c5==1){
-	dest="ÎåÖ÷(Áù)´øÎå";
+	dest="äº”ä¸»(å…­)å¸¦äº”";
 	getscore=1005;
   }
   if(c4==1){
-	dest="ÎåÖ÷(Áù)´øËÄ";
+	dest="äº”ä¸»(å…­)å¸¦å››";
 	getscore=1006;
   }
 
@@ -588,23 +588,23 @@ else if(c6==5){
 else if(c5==5){
   getaward=6;	
   if(c1==1){
-	dest="ÎåÖ÷(Îå)´øÒ»";
+	dest="äº”ä¸»(äº”)å¸¦ä¸€";
 	getscore=902;
   }
   if(c2==1){
-	dest="ÎåÖ÷(Îå)´ø¶ş";
+	dest="äº”ä¸»(äº”)å¸¦äºŒ";
 	getscore=903;
   }
   if(c3==1){
-	dest="ÎåÖ÷(Îå)´øÈı";
+	dest="äº”ä¸»(äº”)å¸¦ä¸‰";
 	getscore=904;
   }
   if(c6==1){
-	dest="ÎåÖ÷(Îå)´øÁù";
+	dest="äº”ä¸»(äº”)å¸¦å…­";
 	getscore=905;
   }
   if(c4==1){
-	dest="ÎåÖ÷(Îå)´øËÄ";
+	dest="äº”ä¸»(äº”)å¸¦å››";
 	getscore=906;
   }
 
@@ -613,23 +613,23 @@ else if(c5==5){
 else if(c3==5){
   getaward=6;	
   if(c1==1){
-	dest="ÎåÖ÷(Èı)´øÒ»";
+	dest="äº”ä¸»(ä¸‰)å¸¦ä¸€";
 	getscore=802;
   }
   if(c2==1){
-	dest="ÎåÖ÷(Èı)´ø¶ş";
+	dest="äº”ä¸»(ä¸‰)å¸¦äºŒ";
 	getscore=803;
   }
   if(c5==1){
-	dest="ÎåÖ÷(Èı )´øÎå";
+	dest="äº”ä¸»(ä¸‰ )å¸¦äº”";
 	getscore=804;
   }
   if(c6==1){
-	dest="ÎåÖ÷(Èı)´øÁù";
+	dest="äº”ä¸»(ä¸‰)å¸¦å…­";
 	getscore=805;
   }
   if(c4==1){
-	dest="ÎåÖ÷(Èı)´øËÄ";
+	dest="äº”ä¸»(ä¸‰)å¸¦å››";
 	getscore=806;
   }
 
@@ -639,24 +639,24 @@ else if(c3==5){
 else if(c2==5){
   getaward=6;	
   if(c1==1){
-	dest="ÎåÖ÷(¶ş)´øÒ»";
+	dest="äº”ä¸»(äºŒ)å¸¦ä¸€";
 	getscore=702;
   }
   if(c3==1){
-	dest="ÎåÖ÷(¶ş)´øÈı";
+	dest="äº”ä¸»(äºŒ)å¸¦ä¸‰";
 	getscore=703;
   }
   if(c5==1){
-	dest="ÎåÖ÷(¶ş)´øÎå";
+	dest="äº”ä¸»(äºŒ)å¸¦äº”";
 	getscore=704;
   }
 
   if(c6==1){
-	dest="ÎåÖ÷(¶ş)´øÁù";
+	dest="äº”ä¸»(äºŒ)å¸¦å…­";
 	getscore=705;
   }
   if(c4==1){
-	dest="ÎåÖ÷(¶ş)´øËÄ";
+	dest="äº”ä¸»(äºŒ)å¸¦å››";
 	getscore=706;
   }
 
@@ -665,24 +665,24 @@ else if(c2==5){
 else if(c1==5){
   getaward=6;	
   if(c2==1){
-	dest="ÎåÖ÷(Ò»)´ø¶ş";
+	dest="äº”ä¸»(ä¸€)å¸¦äºŒ";
 	getscore=602;
   }
   if(c3==1){
-	dest="ÎåÖ÷(Ò»)´øÈı";
+	dest="äº”ä¸»(ä¸€)å¸¦ä¸‰";
 	getscore=603;
   }
   if(c5==1){
-	dest="ÎåÖ÷(Ò»)´øÎå";
+	dest="äº”ä¸»(ä¸€)å¸¦äº”";
 	getscore=604;
   }
 
   if(c6==1){
-	dest="ÎåÖ÷(Ò»)´øÁù";
+	dest="äº”ä¸»(ä¸€)å¸¦å…­";
 	getscore=605;
   }
   if(c4==1){
-	dest="ÎåÖ÷(Ò»)´øËÄ";
+	dest="äº”ä¸»(ä¸€)å¸¦å››";
 	getscore=606;
   }
 
@@ -691,47 +691,47 @@ else if(c1==5){
 else if (c4==4){
   getaward=6;	
   if((s1+s2+s3+s4+s5+s6-16)==2){
-	dest="×´Ôª²æ½ğ»¨";
+	dest="çŠ¶å…ƒå‰é‡‘èŠ±";
 	getscore=1300;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==12){
-	dest="×´Ôª´øÊ®¶ş";
+	dest="çŠ¶å…ƒå¸¦åäºŒ";
 	getscore=512;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==11){
-	dest="×´Ôª´øÊ®Ò»";
+	dest="çŠ¶å…ƒå¸¦åä¸€";
 	getscore=511;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==10){
-	dest="×´Ôª´øÊ®";
+	dest="çŠ¶å…ƒå¸¦å";
 	getscore=510;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==9){
-	dest="×´Ôª´ø¾Å";
+	dest="çŠ¶å…ƒå¸¦ä¹";
 	getscore=509;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==8){
-	dest="×´Ôª´ø°Ë";
+	dest="çŠ¶å…ƒå¸¦å…«";
 	getscore=508;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==7){
-	dest="×´Ôª´øÆß";
+	dest="çŠ¶å…ƒå¸¦ä¸ƒ";
 	getscore=507;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==6){
-	dest="×´Ôª´øÁù";
+	dest="çŠ¶å…ƒå¸¦å…­";
 	getscore=506;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==5){
-	dest="×´Ôª´øÎå";
+	dest="çŠ¶å…ƒå¸¦äº”";
 	getscore=505;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==4){
-	dest="×´Ôª´øËÄ";
+	dest="çŠ¶å…ƒå¸¦å››";
 	getscore=504;
 	}
   if((s1+s2+s3+s4+s5+s6-16)==3){
-	dest="×´Ôª´øÈı";
+	dest="çŠ¶å…ƒå¸¦ä¸‰";
 	getscore=503;
 	}
 
@@ -742,45 +742,45 @@ else if(c1==4||c2==4||c3==4||c5==4||c6==4){
   getaward=3;	
   if (c4==2){
 	getscore=302;
-	dest="ËÄ½ø´ø¶ş¾Ù";
+	dest="å››è¿›å¸¦äºŒä¸¾";
 	}
   if(c4==1){
 	getscore=301;
-	dest="ËÄ½ø´øÒ»Ğã";
+	dest="å››è¿›å¸¦ä¸€ç§€";
 	}
   if(c4==0){
 	getscore=300;
-	dest="ËÄ½ø";
+	dest="å››è¿›";
 	}
 }
 
 else if(c4==3) {
 	getaward=4;
 	getscore=400;
-	dest="Èıºì";
+	dest="ä¸‰çº¢";
 	}
 else if(c4==2) {
 	getaward=2;
 	getscore=200;
-	dest="¶ş¾Ù";
+	dest="äºŒä¸¾";
 	}
 
 else if (c4==1){
   if(c1==1&&c2==1&&c3==1&&c5==1&&c6==1) {
 	getaward=5;
 	getscore=500;
-	dest="¶ÔÌÃ";
+	dest="å¯¹å ‚";
 	}
   else {
 	getaward=1;
 	getscore=100;
-	dest="Ò»Ğã";
+	dest="ä¸€ç§€";
 	}
 }
 else {
 	getaward=0;
 	getscore=0;
-	dest="£®£®£®°¥Ñ½£¡Ê²Ã´¶¼²»ÊÇÅ¶£¿£¡\n";
+	dest="ï¼ï¼ï¼å“å‘€ï¼ä»€ä¹ˆéƒ½ä¸æ˜¯å“¦ï¼Ÿï¼\n";
 }
 	
   result=" -------  -------  -------  -------  -------  -------\n"+
@@ -795,9 +795,9 @@ else {
       "|       ||       ||       ||       ||       ||       |\n"+  
       " -------  -------  -------  -------  -------  -------\n";  
   result=sprintf(result,s1,s2,s3,s4,s5,s6);
-  result1="¾ÓÈ»ÊÇ¸ö"+dest+"£¡";
-  message_vision("$N×¥ÆğÁù¸ö¹É×Ó,·ÅÔÚÊÖĞÄÀïÆ´ÃüÒ¡£¬¿ÚÖĞ»¹ÄîÄîÓĞ´ÊµÀ£º\n"+
-  "ÌìÁéÁé£¬µØÁéÁé£®£®£®À´À´À´£¬¿ªÁË£®£®£®\n",ob);
+  result1="å±…ç„¶æ˜¯ä¸ª"+dest+"ï¼";
+  message_vision("$NæŠ“èµ·å…­ä¸ªè‚¡å­,æ”¾åœ¨æ‰‹å¿ƒé‡Œæ‹¼å‘½æ‘‡ï¼Œå£ä¸­è¿˜å¿µå¿µæœ‰è¯é“ï¼š\n"+
+  "å¤©çµçµï¼Œåœ°çµçµï¼ï¼ï¼æ¥æ¥æ¥ï¼Œå¼€äº†ï¼ï¼ï¼\n",ob);
 
   is_busy=1;
   call_out("do_yao1",1+random(2),ob,result,result1,
@@ -833,7 +833,7 @@ void do_yao2(object ob, string re1,int getaward,int getscore,string dest)
     call_out("do_yao3",1+random(2));
 }
 
-string checkcolor(int i)		//¹É×ÓµÄÒ»ºÍËÄ¶¼ÊÇºìÉ«µÄ
+string checkcolor(int i)		//è‚¡å­çš„ä¸€å’Œå››éƒ½æ˜¯çº¢è‰²çš„
   {
   if(i==4) return HIR;
   else if(i==1) return HIR;
@@ -841,7 +841,7 @@ string checkcolor(int i)		//¹É×ÓµÄÒ»ºÍËÄ¶¼ÊÇºìÉ«µÄ
   }
 
 int countit(int s1,int s2,int s3,int s4,int s5,int s6,int sd)
-  {  //¼ÆËãµãÊı
+  {  //è®¡ç®—ç‚¹æ•°
   int i;
   i=0;
   if (s1==sd) i++;
@@ -871,7 +871,7 @@ int getit(object ob,int getaward,int getscore,string dest)
     {
     if (Max1<=0 )
       {
-      tell_room(environment(ob),CYN"¿ÉÏ§°¡£¡Ò»ĞãÒÑÈ«±»²©¹âÁË£¬¼ÌĞøÅ¬Á¦°É£®£®£®\n"NOR);
+      tell_room(environment(ob),CYN"å¯æƒœå•Šï¼ä¸€ç§€å·²å…¨è¢«åšå…‰äº†ï¼Œç»§ç»­åŠªåŠ›å§ï¼ï¼ï¼\n"NOR);
       }
     else 
       {
@@ -881,18 +881,18 @@ int getit(object ob,int getaward,int getscore,string dest)
 //        ob->add("combat_exp",100);
 	ob->add("potential",1);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 1 pot.\n");
-        message_vision(HIY"$N²©µ½Ò»ĞãÒ»¸ö£¬½±Ç±ÄÜ1µã£¡\n"NOR,ob);
+        message_vision(HIY"$Nåšåˆ°ä¸€ç§€ä¸€ä¸ªï¼Œå¥–æ½œèƒ½1ç‚¹ï¼\n"NOR,ob);
         Max1--;
         }
       else 	
-        message_vision(CYN"$N²©µ½Ò»ĞãÒ»¸ö£¬µ«Î×Ê¦»¹Ã»°Ñ±¦ÄÒ´ò¿ª£¬²»ÄÜµÃ½±Æ·.\n"NOR,ob); 
+        message_vision(CYN"$Nåšåˆ°ä¸€ç§€ä¸€ä¸ªï¼Œä½†å·«å¸ˆè¿˜æ²¡æŠŠå®å›Šæ‰“å¼€ï¼Œä¸èƒ½å¾—å¥–å“.\n"NOR,ob); 
       }
     }
   if (getaward==2) 
     {
     if (Max2<=0 )
       {
-      tell_room(environment(ob),CYN"¿ÉÏ§°¡£¡¶ş¾ÙÒÑÈ«±»²©¹âÁË£¬¼ÌĞøÅ¬Á¦°É£®£®£®\n"NOR);
+      tell_room(environment(ob),CYN"å¯æƒœå•Šï¼äºŒä¸¾å·²å…¨è¢«åšå…‰äº†ï¼Œç»§ç»­åŠªåŠ›å§ï¼ï¼ï¼\n"NOR);
       }
     else 
       {
@@ -902,18 +902,18 @@ int getit(object ob,int getaward,int getscore,string dest)
 //	ob->add("combat_exp",200);
 	ob->add("potential",2);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 2 pot.\n");
-	message_vision(HIY"$N²©µ½¶ş¾ÙÒ»¸ö£¬½±Ç±ÄÜ2µã£¡\n"NOR,ob);
+	message_vision(HIY"$Nåšåˆ°äºŒä¸¾ä¸€ä¸ªï¼Œå¥–æ½œèƒ½2ç‚¹ï¼\n"NOR,ob);
 	Max2--;
 	}
       else 	
-        message_vision(CYN"$N²©µ½¶ş¾ÙÒ»¸ö£¬µ«Î×Ê¦»¹Ã»°Ñ±¦ÄÒ´ò¿ª£¬²»ÄÜµÃ½±Æ·.\n"NOR,ob); 
+        message_vision(CYN"$Nåšåˆ°äºŒä¸¾ä¸€ä¸ªï¼Œä½†å·«å¸ˆè¿˜æ²¡æŠŠå®å›Šæ‰“å¼€ï¼Œä¸èƒ½å¾—å¥–å“.\n"NOR,ob); 
       }
     }
   if (getaward==3) 
     {
     if (Max3<=0 )
       {
-      tell_room(environment(ob),CYN"¿ÉÏ§°¡£¡ËÄ½øÒÑÈ«±»²©¹âÁË£¬¼ÌĞøÅ¬Á¦°É£®£®£®\n"NOR);
+      tell_room(environment(ob),CYN"å¯æƒœå•Šï¼å››è¿›å·²å…¨è¢«åšå…‰äº†ï¼Œç»§ç»­åŠªåŠ›å§ï¼ï¼ï¼\n"NOR);
       }
     else 
       {
@@ -923,11 +923,11 @@ int getit(object ob,int getaward,int getscore,string dest)
 //	ob->add("combat_exp",500);
 	ob->add("potential",3);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 3 pot.\n");
-	message_vision(HIY"$N²©µ½ËÄ½øÒ»¸ö£¬½±Ç±ÄÜ3µã£¡\n"NOR,ob);
+	message_vision(HIY"$Nåšåˆ°å››è¿›ä¸€ä¸ªï¼Œå¥–æ½œèƒ½3ç‚¹ï¼\n"NOR,ob);
 	Max3--;
 	}
       else 	
-	message_vision(CYN"$N²©µ½ËÄ½øÒ»¸ö£¬µ«Î×Ê¦»¹Ã»°Ñ±¦ÄÒ´ò¿ª£¬²»ÄÜµÃ½±Æ·.\n"NOR,ob); 
+	message_vision(CYN"$Nåšåˆ°å››è¿›ä¸€ä¸ªï¼Œä½†å·«å¸ˆè¿˜æ²¡æŠŠå®å›Šæ‰“å¼€ï¼Œä¸èƒ½å¾—å¥–å“.\n"NOR,ob); 
 	give_cake(ob);
       }
     }
@@ -935,7 +935,7 @@ int getit(object ob,int getaward,int getscore,string dest)
     {
     if (Max4<=0 )
       {
-      tell_room(environment(ob),CYN"¿ÉÏ§°¡£¡ÈıºìÒÑÈ«±»²©¹âÁË£¬¼ÌĞøÅ¬Á¦°É£®£®£®\n"NOR);
+      tell_room(environment(ob),CYN"å¯æƒœå•Šï¼ä¸‰çº¢å·²å…¨è¢«åšå…‰äº†ï¼Œç»§ç»­åŠªåŠ›å§ï¼ï¼ï¼\n"NOR);
       }
     else 
       {
@@ -945,18 +945,18 @@ int getit(object ob,int getaward,int getscore,string dest)
 //	ob->add("combat_exp",1000);
 	ob->add("potential",4);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 4 pot.\n");
-	message_vision(HIY"$N²©µ½ÈıºìÒ»¸ö£¬½±Ç±ÄÜ4µã£¡\n"NOR,ob);
+	message_vision(HIY"$Nåšåˆ°ä¸‰çº¢ä¸€ä¸ªï¼Œå¥–æ½œèƒ½4ç‚¹ï¼\n"NOR,ob);
 	Max4--;
 	}
       else 	
-        message_vision(CYN"$N²©µ½ÈıºìÒ»¸ö£¬µ«Î×Ê¦»¹Ã»°Ñ±¦ÄÒ´ò¿ª,²»ÄÜµÃ½±Æ·.\n"NOR,ob); 
+        message_vision(CYN"$Nåšåˆ°ä¸‰çº¢ä¸€ä¸ªï¼Œä½†å·«å¸ˆè¿˜æ²¡æŠŠå®å›Šæ‰“å¼€,ä¸èƒ½å¾—å¥–å“.\n"NOR,ob); 
       }
     }
   if (getaward==5) 
     {
     if (Max5<=0 ) 
       {
-      tell_room(environment(ob),CYN"¿ÉÏ§°¡£¡¶ÔÌÃÒÑÈ«±»²©¹âÁË£¬¼ÌĞøÅ¬Á¦°É£®£®£®\n"NOR);
+      tell_room(environment(ob),CYN"å¯æƒœå•Šï¼å¯¹å ‚å·²å…¨è¢«åšå…‰äº†ï¼Œç»§ç»­åŠªåŠ›å§ï¼ï¼ï¼\n"NOR);
       }
     else 
       {
@@ -967,11 +967,11 @@ int getit(object ob,int getaward,int getscore,string dest)
         ob->add("potential",8);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 8 pot.\n");
         message_vision(
-		HIY"$N²©µ½¶ÔÌÃÒ»¸ö£¬½±Ç±ÄÜ8µã£¡\n"NOR,ob);
+		HIY"$Nåšåˆ°å¯¹å ‚ä¸€ä¸ªï¼Œå¥–æ½œèƒ½8ç‚¹ï¼\n"NOR,ob);
         Max5--;
         }
       else 	 
-        message_vision(CYN"$N²©µ½¶ÔÌÃÒ»¸ö£¬µ«Î×Ê¦»¹Ã»°Ñ±¦ÄÒ´ò¿ª£¬²»ÄÜµÃ½±Æ·.\n"NOR,ob); 
+        message_vision(CYN"$Nåšåˆ°å¯¹å ‚ä¸€ä¸ªï¼Œä½†å·«å¸ˆè¿˜æ²¡æŠŠå®å›Šæ‰“å¼€ï¼Œä¸èƒ½å¾—å¥–å“.\n"NOR,ob); 
 	give_cake(ob);
       }
     }
@@ -981,8 +981,8 @@ int getit(object ob,int getaward,int getscore,string dest)
     if ((getscore==1202)||(getscore==1203)||(getscore==1205)||(getscore==1206))
       {
       play=users();
-      tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	      "============\n²»ĞÒ£¬²»ĞÒ£¡"+ob->query("name")+"²©µ½ÁË"+dest+"£¡£¡´Ó´ËÍË³ö²©±ıÈ¦£¡£¡£¡\n"NOR);
+      tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	      "============\nä¸å¹¸ï¼Œä¸å¹¸ï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"ï¼ï¼ä»æ­¤é€€å‡ºåšé¥¼åœˆï¼ï¼ï¼\n"NOR);
       Maxperson++;
       delete_member(ob);
       if(ob==winner) winner=0;
@@ -993,8 +993,8 @@ int getit(object ob,int getaward,int getscore,string dest)
       winner=ob;
             
       play=users();
-      tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-     	      "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"£¡£¡Í¨É±,Ì«¿ÉÅÂÁË£¡£¡£¡\n"NOR); 
+      tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+     	      "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"ï¼ï¼é€šæ€,å¤ªå¯æ€•äº†ï¼ï¼ï¼\n"NOR); 
       
       game_over(0);	
       return 1;	 
@@ -1008,9 +1008,9 @@ int getit(object ob,int getaward,int getscore,string dest)
     if (jinhua==1)
       {
       play=users();
-      tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-     	      "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"£¡£¡\n"+
-	      "²»¹ıÒÑ¾­ÓĞÈË²©µ½×´Ôª²å½ğ»¨,ÏÖÔÚÕù×´ÔªÒÑ¾­Ã»ÓĞÒâÒåÁË£¡£¡£¡\n"NOR); 
+      tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+     	      "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"ï¼ï¼\n"+
+	      "ä¸è¿‡å·²ç»æœ‰äººåšåˆ°çŠ¶å…ƒæ’é‡‘èŠ±,ç°åœ¨äº‰çŠ¶å…ƒå·²ç»æ²¡æœ‰æ„ä¹‰äº†ï¼ï¼ï¼\n"NOR); 
       return 0;
       }
 
@@ -1018,8 +1018,8 @@ int getit(object ob,int getaward,int getscore,string dest)
       {
       winner=ob;
       play=users();
-      tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	      "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"Ì«ĞÒÔËÁË,ÏÖÔÚ¿ÉÊÇ¾ø¶ÔµÄ×´ÔªÁË£¡£¡"NOR);
+      tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	      "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"å¤ªå¹¸è¿äº†,ç°åœ¨å¯æ˜¯ç»å¯¹çš„çŠ¶å…ƒäº†ï¼ï¼"NOR);
       jinhua=1;
       Max5=0;
 /*    ob->add("combat_exp",2000);
@@ -1027,16 +1027,16 @@ int getit(object ob,int getaward,int getscore,string dest)
       if(Realmode) {
       ob->add("potential",10);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 10 pot.\n");
-      message_vision(HIY"$N²©µ½×´ÔªÒ»¸ö£¬½±Ç±ÄÜ10µã£¡\n"NOR,ob);
+      message_vision(HIY"$Nåšåˆ°çŠ¶å…ƒä¸€ä¸ªï¼Œå¥–æ½œèƒ½10ç‚¹ï¼\n"NOR,ob);
       }
 	give_cake(ob);
-     //** Çë¼ÓÈë½±Àø
+     //** è¯·åŠ å…¥å¥–åŠ±
       return 0;		        
       }
 
       play=users();
-      tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	      "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"£¡£¡"NOR);
+      tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	      "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"ï¼ï¼"NOR);
 
 
 
@@ -1044,8 +1044,8 @@ int getit(object ob,int getaward,int getscore,string dest)
         {
         winner=ob;
         play=users();
-        tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	        "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"£¡£¡³ÉÎª"+roomname+"µÄĞÂ×´Ôª£¡£¡£¡\n"NOR);
+        tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	        "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"ï¼ï¼æˆä¸º"+roomname+"çš„æ–°çŠ¶å…ƒï¼ï¼ï¼\n"NOR);
         }
       else
         {
@@ -1053,14 +1053,14 @@ int getit(object ob,int getaward,int getscore,string dest)
         if (ob==winner)
           {
           play=users();
-          tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	        "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"£¡£¡³ÉÎª"+roomname+"µÄĞÂ×´Ôª£¡£¡£¡\n"NOR);
+          tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	        "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"ï¼ï¼æˆä¸º"+roomname+"çš„æ–°çŠ¶å…ƒï¼ï¼ï¼\n"NOR);
           }
         else
           {
           play=users();
-          tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	        "============\nÄ¿Ç°µÄ×´ÔªÊÇ£¡"+winner->query("name")+"£¡£¡£¡\n"NOR);
+          tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	        "============\nç›®å‰çš„çŠ¶å…ƒæ˜¯ï¼"+winner->query("name")+"ï¼ï¼ï¼\n"NOR);
           } 
         }	
    
@@ -1072,11 +1072,11 @@ int getit(object ob,int getaward,int getscore,string dest)
 //      ob->add("combat_exp",2000);
       ob->add("potential",10);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 10 pot.\n");
-//      message_vision(HIY"$N²©µ½×´ÔªÒ»¸ö,½±¾­Ñéµã2000µã,Ç±ÄÜ50µã,ÕÇÎòĞÔ£¬¸ù¹Ç£¬ÁéĞÔ¸÷Ò»µã.\n"NOR,ob);
-      message_vision(HIY"$N²©µ½×´ÔªÒ»¸ö£¬½±Ç±ÄÜ10µã£¡\n"NOR,ob);
+//      message_vision(HIY"$Nåšåˆ°çŠ¶å…ƒä¸€ä¸ª,å¥–ç»éªŒç‚¹2000ç‚¹,æ½œèƒ½50ç‚¹,æ¶¨æ‚Ÿæ€§ï¼Œæ ¹éª¨ï¼Œçµæ€§å„ä¸€ç‚¹.\n"NOR,ob);
+      message_vision(HIY"$Nåšåˆ°çŠ¶å…ƒä¸€ä¸ªï¼Œå¥–æ½œèƒ½10ç‚¹ï¼\n"NOR,ob);
       }
     else 	
-      message_vision(CYN"$N²©µ½×´ÔªÒ»¸ö£¬µ«Î×Ê¦»¹Ã»°Ñ±¦ÄÒ´ò¿ª£¬²»ÄÜµÃ½±Æ·.\n"NOR,ob); 
+      message_vision(CYN"$Nåšåˆ°çŠ¶å…ƒä¸€ä¸ªï¼Œä½†å·«å¸ˆè¿˜æ²¡æŠŠå®å›Šæ‰“å¼€ï¼Œä¸èƒ½å¾—å¥–å“.\n"NOR,ob); 
 	give_cake(ob);
 
     }
@@ -1088,8 +1088,8 @@ int getit(object ob,int getaward,int getscore,string dest)
       {
       winner=ob;
       play=users();
-      tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	      "============\n¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"²©µ½ÁË"+dest+"!!³ÉÎª"+roomname+"µÄĞÂ×´Ôª!!!\n"NOR);
+      tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	      "============\næ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"åšåˆ°äº†"+dest+"!!æˆä¸º"+roomname+"çš„æ–°çŠ¶å…ƒ!!!\n"NOR);
       }
     else 
       {	
@@ -1097,8 +1097,8 @@ int getit(object ob,int getaward,int getscore,string dest)
         {
         winner=ob;
         play=users();
-        tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-	      "============\n¹§Ï²£¬¹§Ï²!"+ob->query("name")+"²©µ½ÁË"+dest+"!!³ÉÎª"+roomname+"µÄĞÂ×´Ôª!!!\n"NOR);
+        tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+	      "============\næ­å–œï¼Œæ­å–œ!"+ob->query("name")+"åšåˆ°äº†"+dest+"!!æˆä¸º"+roomname+"çš„æ–°çŠ¶å…ƒ!!!\n"NOR);
         }
       }
     }
@@ -1118,23 +1118,23 @@ void game_over(int i)
   object *play,ob;
   ob=winner;
   play=users();
-  tell_room(here,HIY"\n\n[²©±ı×îĞÂÏûÏ¢]\n=================================="+
-       "============\n"+roomname+"µÄ²©±ı½áÊøÁË£¡£¡£¡\n"NOR);
+  tell_room(here,HIY"\n\n[åšé¥¼æœ€æ–°æ¶ˆæ¯]\n=================================="+
+       "============\n"+roomname+"çš„åšé¥¼ç»“æŸäº†ï¼ï¼ï¼\n"NOR);
   if(!i) {
       if(winner) {
-        tell_room(here,HIY"¹§Ï²£¬¹§Ï²£¡"+ob->query("name")+"ÈÙÉı×´Ôª£¡\n"NOR);
+        tell_room(here,HIY"æ­å–œï¼Œæ­å–œï¼"+ob->query("name")+"è£å‡çŠ¶å…ƒï¼\n"NOR);
 	if(Realmode) {
 	winner->add("combat_exp",200);
       log_file("bobing",ctime(time())+" "+ob->query("id")+" got 200 dx.\n");
-	tell_room(here,HIY+ob->query("name")+"µÃµ½ÁËÎåÊ®ÌìµÀĞĞ£¡\n"NOR);
+	tell_room(here,HIY+ob->query("name")+"å¾—åˆ°äº†äº”åå¤©é“è¡Œï¼\n"NOR);
 	}
 	give_cake(ob);
       }
 //  if (jinhua!=1)
 //    {
-  //** ÇëÔÚÕâÀï¼ÓÈë¶Ô×´ÔªµÄ½±Àø.
+  //** è¯·åœ¨è¿™é‡ŒåŠ å…¥å¯¹çŠ¶å…ƒçš„å¥–åŠ±.
  //   }
-  //Èç¹ûÃ»ÓĞÔÚÒÔÉÏ¶Ô×´Ôª²å½ğ»¨×ö½±ÀøÇëÔÚ¿ÉÒÔ×ö½±Àø
+  //å¦‚æœæ²¡æœ‰åœ¨ä»¥ä¸Šå¯¹çŠ¶å…ƒæ’é‡‘èŠ±åšå¥–åŠ±è¯·åœ¨å¯ä»¥åšå¥–åŠ±
   }
 
   startbp=0;stopbp=0;

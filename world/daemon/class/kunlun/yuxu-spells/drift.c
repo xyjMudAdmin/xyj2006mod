@@ -7,22 +7,22 @@ inherit SSERVER;
 int cast(object me, object target)
 {
 	if( me->is_fighting() )
-		return notify_fail("Õ½¶·ÖĞÎŞ·¨Ê¹ÓÃ½ğ¹â×İµØ·¨£¡\n");
+		return notify_fail("æˆ˜æ–—ä¸­æ— æ³•ä½¿ç”¨é‡‘å…‰çºµåœ°æ³•ï¼\n");
         if( me->query("mana") < 800 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
         if( me->query("sen") <= 500 )
-                return notify_fail("ÄãµÄ¾«ÉñÌ«²î£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥å¤ªå·®ï¼\n");
         if( time()-(int)me->query_temp("xiao_end") < 30 )
-          return notify_fail("×İµØ½ğ¹â·¨²»ÄÜÁ¬ĞøÊ¹ÓÃ£¡\n");
+          return notify_fail("çºµåœ°é‡‘å…‰æ³•ä¸èƒ½è¿ç»­ä½¿ç”¨ï¼\n");
         if( me->query("faith")<100)
-                return notify_fail("ÒÔÄãÔÚÀ¥ÂØÉ½ÓñĞé¶´µÄÃûÍû£¬»¹²»»áÊ¹ÓÃ½ğ¹â×İµØ·¨¡£\n");
+                return notify_fail("ä»¥ä½ åœ¨æ˜†ä»‘å±±ç‰è™šæ´çš„åæœ›ï¼Œè¿˜ä¸ä¼šä½¿ç”¨é‡‘å…‰çºµåœ°æ³•ã€‚\n");
 	if( me->is_ghost())
-		return notify_fail("¹í»êÎŞ·¨Ê¹ÓÃ½ğ¹â×İµØ·¨£¡\n"); 	
-        if(me->query("family/family_name") != "À¥ÂØÉ½ÓñĞé¶´" )
-                return notify_fail("ÄãÓëÀ¥ÂØÎŞÔµ,ÁìÎò²»µ½ÓñĞéÏÉ·¨µÄ¾«Ëè!!\n");
+		return notify_fail("é¬¼é­‚æ— æ³•ä½¿ç”¨é‡‘å…‰çºµåœ°æ³•ï¼\n"); 	
+        if(me->query("family/family_name") != "æ˜†ä»‘å±±ç‰è™šæ´" )
+                return notify_fail("ä½ ä¸æ˜†ä»‘æ— ç¼˜,é¢†æ‚Ÿä¸åˆ°ç‰è™šä»™æ³•çš„ç²¾é«“!!\n");
 	if( target )
-		return notify_fail("½ğ¹â×İµØ·¨Ö»ÄÜ¶Ô×Ô¼ºÊ¹ÓÃ£¡\n");
-	write("ÄãÒªÒÆ¶¯µ½ÄÄÒ»¸öÈËÉí±ß£¿");
+		return notify_fail("é‡‘å…‰çºµåœ°æ³•åªèƒ½å¯¹è‡ªå·±ä½¿ç”¨ï¼\n");
+	write("ä½ è¦ç§»åŠ¨åˆ°å“ªä¸€ä¸ªäººèº«è¾¹ï¼Ÿ");
 	input_to( (: call_other, __FILE__, "select_target", me :));
 	return 1;
 }
@@ -32,7 +32,7 @@ void select_target(object me, string name)
 	object ob;
 
 	if( !name || name=="" ) {
-		write("ÖĞÖ¹Ê©·¨¡£\n");
+		write("ä¸­æ­¢æ–½æ³•ã€‚\n");
 		return;
 	}
 
@@ -40,42 +40,42 @@ void select_target(object me, string name)
 	if( !ob || !me->visible(ob) || wizardp(ob) )
 		ob = find_living(name);
 	if( !ob || !me->visible(ob) || wizardp(ob) || !environment(ob)) {
-		write("ÄãÎŞ·¨¸ĞÊÜµ½Õâ¸öÈËµÄÁéÁ¦ ....\n");
-		write("ÄãÒªÒÆ¶¯µ½ÄÄÒ»¸öÈËÉí±ß£¿");
+		write("ä½ æ— æ³•æ„Ÿå—åˆ°è¿™ä¸ªäººçš„çµåŠ› ....\n");
+		write("ä½ è¦ç§»åŠ¨åˆ°å“ªä¸€ä¸ªäººèº«è¾¹ï¼Ÿ");
 //		input_to( (: call_other, __FILE__, "select_target", me :));
 		return;
 	}
 	if( me->is_fighting() ) {
-		write("Õ½¶·ÖĞÎŞ·¨Ê¹ÓÃ½ğ¹â×İµØ·¨£¡\n");
+		write("æˆ˜æ–—ä¸­æ— æ³•ä½¿ç”¨é‡‘å…‰çºµåœ°æ³•ï¼\n");
 		return;
 	} else if( me->query("mana") < 800 ) {
-		write("ÄãµÄ·¨Á¦²»¹»£¡\n");
+		write("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 		return;
 	}
 
 	me->add("mana", -75);
 	me->receive_damage("sen", 30);
 	
-        message_vision( HIY "$NµÍÍ·±ÕÄ¿£¬¿ªÊ¼Ê©Õ¹½ğ¹â×İµØÊõ ....\n" NOR, me);
+        message_vision( HIY "$Nä½å¤´é—­ç›®ï¼Œå¼€å§‹æ–½å±•é‡‘å…‰çºµåœ°æœ¯ ....\n" NOR, me);
   	me->set_temp("xiao_end",time());
         if( random(ob->query("max_mana")) < (int)me->query("mana") / 5 ) {
-		write("Äã¸ĞÊÜµ½¶Ô·½µÄÁéÁ¦£¬µ«ÊÇ²»¹»Ç¿ÁÒ¡£\n");
+		write("ä½ æ„Ÿå—åˆ°å¯¹æ–¹çš„çµåŠ›ï¼Œä½†æ˜¯ä¸å¤Ÿå¼ºçƒˆã€‚\n");
 		return;
 	}
 	if( random(me->query_skill("spells")) < (int)ob->query("mana") / 50 ) {
-		write("ÄãÒòÎª²»¹»ÊìÁ·¶øÊ§°ÜÁË¡£\n");
+		write("ä½ å› ä¸ºä¸å¤Ÿç†Ÿç»ƒè€Œå¤±è´¥äº†ã€‚\n");
 		return;
 	}
         if( random(50) > 
 	(int)(me->query_skill("yuxu-spells",1))){
-                write("ÄãÒòÎª²»¹»ÊìÁ·¶øÊ§°ÜÁË¡£\n");
+                write("ä½ å› ä¸ºä¸å¤Ÿç†Ÿç»ƒè€Œå¤±è´¥äº†ã€‚\n");
                 return;
         }
-        message( "vision", HIY "\nÒ»µÀÒ«ÑÛµÄ¹âÃ¢ºöÈ»ÕÖ×¡" + me->name() 
-                + "£¬Ò»µÀ½ğ¹â×êÈëµØÏÂ£¬¹âÃ¢ºÍÈËÒ»ÆëÏûÊ§µÃÎŞÓ°ÎŞ×Ù£¡\n\n", environment(me), ({ me }) );
+        message( "vision", HIY "\nä¸€é“è€€çœ¼çš„å…‰èŠ’å¿½ç„¶ç½©ä½" + me->name() 
+                + "ï¼Œä¸€é“é‡‘å…‰é’»å…¥åœ°ä¸‹ï¼Œå…‰èŠ’å’Œäººä¸€é½æ¶ˆå¤±å¾—æ— å½±æ— è¸ªï¼\n\n", environment(me), ({ me }) );
 	me->move(environment(ob));
         me->start_busy(5);
-	message( "vision", HIY "\nÄãµÄÑÛÇ°Í»È»³öÏÖÒ»ÍÅÒ«ÑÛµÄ¹âÃ¢£¬¹âÃ¢ÖĞ¸¡ÏÖ³öÒ»¸öÈËÓ°£¡\n\n" NOR,
+	message( "vision", HIY "\nä½ çš„çœ¼å‰çªç„¶å‡ºç°ä¸€å›¢è€€çœ¼çš„å…‰èŠ’ï¼Œå…‰èŠ’ä¸­æµ®ç°å‡ºä¸€ä¸ªäººå½±ï¼\n\n" NOR,
 		environment(ob), ({ me }) );
 }
 

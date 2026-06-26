@@ -5,26 +5,26 @@ int pay_player(object who, int amount);
 int help(object me);
 void create()
 {
-        set_name(HIY"´óÌÆ½ğÁú¿¨"NOR, ({"master card","card"}) );
+        set_name(HIY"å¤§å”é‡‘é¾™å¡"NOR, ({"master card","card"}) );
         set_weight(10);
         set("no_get",1);
-        set("no_drop","ÕâÃ´¹óÖØµÄ¶«Î÷ÔõÃ´ÄÜ¶ªµôÄØ¡£\n");
+        set("no_drop","è¿™ä¹ˆè´µé‡çš„ä¸œè¥¿æ€ä¹ˆèƒ½ä¸¢æ‰å‘¢ã€‚\n");
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "ÕÅ");
+                set("unit", "å¼ ");
                 set("material", "steal");
                 set("long", "
-            [1;33m    ´óÌÆ½ğÁú¿¨(Master card)[m   
-¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
-¡ù               [0;1;37;40m  Äú¿ÉÒÔÊ¹ÓÃÈçÏÂÃüÁî£º[m                    ¡ù
-¡ù     È¡Ç®£º    ÃüÁî¸ñÊ½£ºwithdraw <ÊıÁ¿> <»õ±Òµ¥Î»>   ¡ù
-¡ù     È¡Ç±ÄÜ£º  ÃüÁî¸ñÊ½£ºwithdraw <ÊıÁ¿> Ç±ÄÜ         ¡ù
-¡ù     ´æÇ®£º    ÃüÁî¸ñÊ½£ºdeposit  <ÊıÁ¿> <»õ±Òµ¥Î»>   ¡ù
-¡ù     ´æÇ±ÄÜ£º  ÃüÁî¸ñÊ½£ºdeposit  <ÊıÁ¿> Ç±ÄÜ¡£       ¡ù
-¡ù     ²éÑ¯Óà¶î£ºÃüÁî¸ñÊ½£ºbank                         ¡ù
-¡ù     [0;1;37;34mÎ÷ÓÎ¼Ç2006µÄÍ¨ÓÃĞÅÓÃ¿¨£¬´ú±í×ÅÄãÔÚ±¾Õ¾µÄĞÅÓş¡£ [m    ¡ù
-¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù¡ù
+            [1;33m    å¤§å”é‡‘é¾™å¡(Master card)[m   
+â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
+â€»               [0;1;37;40m  æ‚¨å¯ä»¥ä½¿ç”¨å¦‚ä¸‹å‘½ä»¤ï¼š[m                    â€»
+â€»     å–é’±ï¼š    å‘½ä»¤æ ¼å¼ï¼šwithdraw <æ•°é‡> <è´§å¸å•ä½>   â€»
+â€»     å–æ½œèƒ½ï¼š  å‘½ä»¤æ ¼å¼ï¼šwithdraw <æ•°é‡> æ½œèƒ½         â€»
+â€»     å­˜é’±ï¼š    å‘½ä»¤æ ¼å¼ï¼šdeposit  <æ•°é‡> <è´§å¸å•ä½>   â€»
+â€»     å­˜æ½œèƒ½ï¼š  å‘½ä»¤æ ¼å¼ï¼šdeposit  <æ•°é‡> æ½œèƒ½ã€‚       â€»
+â€»     æŸ¥è¯¢ä½™é¢ï¼šå‘½ä»¤æ ¼å¼ï¼šbank                         â€»
+â€»     [0;1;37;34mè¥¿æ¸¸è®°2006çš„é€šç”¨ä¿¡ç”¨å¡ï¼Œä»£è¡¨ç€ä½ åœ¨æœ¬ç«™çš„ä¿¡èª‰ã€‚ [m    â€»
+â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»â€»
 ");         
    }
 }
@@ -58,18 +58,18 @@ int do_deposit(string arg)
 
         me = this_player();
         if( me->is_busy()||me->is_fight())
-            return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ...¡£\n");
+            return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢...ã€‚\n");
         
         if(arg && sscanf(arg, "%d %s", amount, what)==2)
         {
-        if (what=="Ç±ÄÜ")
+        if (what=="æ½œèƒ½")
         {
         if (amount < 1||me->query("potential")-me->query("learned_points") < 1)
-                  return notify_fail("ÄãÏë´æ¶àÉÙÇ±ÄÜ£¿\n");
+                  return notify_fail("ä½ æƒ³å­˜å¤šå°‘æ½œèƒ½ï¼Ÿ\n");
         if (amount>me->query("potential")-me->query("learned_points"))
-                  return notify_fail("ÄãµÄÇ±ÄÜ²»¹»´æ¡£\n");
+                  return notify_fail("ä½ çš„æ½œèƒ½ä¸å¤Ÿå­˜ã€‚\n");
         me->start_busy(1);
-        message_vision(sprintf("$NÄÃ³ö%sµãÇ±ÄÜ£¬´æ½øÁË"HIY"´óÌÆ½ğÁú¿¨"NOR"¡£\n",
+        message_vision(sprintf("$Næ‹¿å‡º%sç‚¹æ½œèƒ½ï¼Œå­˜è¿›äº†"HIY"å¤§å”é‡‘é¾™å¡"NOR"ã€‚\n",
                        chinese_number(amount)), me);
         me->add("c_potential", amount*9/10);
         me->add("potential",-amount);
@@ -78,13 +78,13 @@ int do_deposit(string arg)
         }
         else what_ob = present(what + "_money", me);
         if (!what_ob)  
-             return notify_fail("ÄãÉíÉÏÃ»ÓĞ´øÕâÖÖÇ®¡£\n");
+             return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰å¸¦è¿™ç§é’±ã€‚\n");
         if (amount < 1)
-             return notify_fail("ÄãÏë´æ¶àÉÙ" + what_ob->query("name") + "£¿\n");
+             return notify_fail("ä½ æƒ³å­˜å¤šå°‘" + what_ob->query("name") + "ï¼Ÿ\n");
         if ((int)what_ob->query_amount() < amount)
-             return notify_fail("Äã´øµÄ" + what_ob->query("name") + "²»¹»¡£\n");
+             return notify_fail("ä½ å¸¦çš„" + what_ob->query("name") + "ä¸å¤Ÿã€‚\n");
         me->start_busy(1);
-        message_vision(sprintf("$NÄÃ³ö%s%s%s£¬´æ½øÁË"HIY"´óÌÆ½ğÁú¿¨"NOR"¡£\n",
+        message_vision(sprintf("$Næ‹¿å‡º%s%s%sï¼Œå­˜è¿›äº†"HIY"å¤§å”é‡‘é¾™å¡"NOR"ã€‚\n",
                 chinese_number(amount), what_ob->query("base_unit"),
                 what_ob->query("name")), me);
         me->add("c_balance", what_ob->query("base_value") * amount);
@@ -104,15 +104,15 @@ int do_check()
 
    if(!total || total < 0)  {
         this_player()->set("c_balance", 0);
-        write("ÄúÕâÕÅ¿¨ÉÏÒÑ¾­Ã»Ç®ÁË¡£\n");
+        write("æ‚¨è¿™å¼ å¡ä¸Šå·²ç»æ²¡é’±äº†ã€‚\n");
    }
-   else write("Äú¿¨ÖĞÄ¿Ç°»¹ÓĞ" + money_str(total) + "Óà¶î¡£\n");
+   else write("æ‚¨å¡ä¸­ç›®å‰è¿˜æœ‰" + money_str(total) + "ä½™é¢ã€‚\n");
    total = (int)this_player()->query("c_potential");
    if(!total || total < 0)  {
         this_player()->set("c_potential", 0);
-        return notify_fail("ÄúÕâÕÅ¿¨ÉÏÃ»ÓĞÈÎºÎÇ±ÄÜÓà¶î¡£\n");
+        return notify_fail("æ‚¨è¿™å¼ å¡ä¸Šæ²¡æœ‰ä»»ä½•æ½œèƒ½ä½™é¢ã€‚\n");
    }
-   write("Äú¿¨ÖĞÄ¿Ç°»¹ÓĞ" + chinese_number(total)+ "µãÇ±ÄÜÓà¶î¡£\n");
+   write("æ‚¨å¡ä¸­ç›®å‰è¿˜æœ‰" + chinese_number(total)+ "ç‚¹æ½œèƒ½ä½™é¢ã€‚\n");
    return 1;
 }
 
@@ -124,37 +124,37 @@ int do_withdraw(string arg)
 
         me = this_player();
         if( me->is_busy()||me->is_fight())
-            return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ...¡£\n");
+            return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢...ã€‚\n");
 
         if (arg && sscanf(arg, "%d %s", amount, what) == 2)
         {
         if (amount < 1)
-                   return notify_fail("ÄãÏëÈ¡¶àÉÙ£¿\n");
-        if(what=="Ç±ÄÜ")
+                   return notify_fail("ä½ æƒ³å–å¤šå°‘ï¼Ÿ\n");
+        if(what=="æ½œèƒ½")
         {
         if (amount > me->query("c_potential"))
-                     return notify_fail("Äã¿¨ÀïµÄÇ±ÄÜ²»¹»È¡¡£\n");
+                     return notify_fail("ä½ å¡é‡Œçš„æ½œèƒ½ä¸å¤Ÿå–ã€‚\n");
         me->start_busy(1);
         me->add("c_potential",-amount);
         me->add("potential",amount);
         me->save();
-        message_vision(sprintf("$N´Ó"HIY"´óÌÆ½ğÁú¿¨"NOR"ÀïÈ¡³ö%sµãÇ±ÄÜ¡£\n", 
+        message_vision(sprintf("$Nä»"HIY"å¤§å”é‡‘é¾™å¡"NOR"é‡Œå–å‡º%sç‚¹æ½œèƒ½ã€‚\n", 
                       chinese_number(amount)),me);
         return 1;
         }
         else if (file_size("/obj/money/" + what + ".c") < 0)
-                   return notify_fail("ÄãÏëÈ¡³öÊ²Ã´Ç®£¿\n");
+                   return notify_fail("ä½ æƒ³å–å‡ºä»€ä¹ˆé’±ï¼Ÿ\n");
         what = "/obj/money/" + what;
         if ((v = amount * what->query("base_value")) > me->query("c_balance"))
-                   return notify_fail("Äã¿¨ÀïµÄÇ®²»¹»È¡¡£\n");
+                   return notify_fail("ä½ å¡é‡Œçš„é’±ä¸å¤Ÿå–ã€‚\n");
         if( v < what->query("base_value") ) 
-                   return notify_fail("²»ÒªÕâÑù×ö£¬²»È»¡£¡£¡££¡\n");
+                   return notify_fail("ä¸è¦è¿™æ ·åšï¼Œä¸ç„¶ã€‚ã€‚ã€‚ï¼\n");
         me->start_busy(1);
         rv = v;
         v=v-pay_player(me, rv);
         me->add("c_balance",  -v);
         me->save();
-        message_vision(sprintf("$N´Ó"HIY"´óÌÆ½ğÁú¿¨"NOR"ÀïÈ¡³ö%s¡£\n", money_str(v)),
+        message_vision(sprintf("$Nä»"HIY"å¤§å”é‡‘é¾™å¡"NOR"é‡Œå–å‡º%sã€‚\n", money_str(v)),
                 me);
         return 1;
         }
@@ -165,17 +165,17 @@ string money_str(int amount)
 {        
        string output;
         if (amount / 10000) {
-                output = chinese_number(amount / 10000) + "Á½»Æ½ğ";
+                output = chinese_number(amount / 10000) + "ä¸¤é»„é‡‘";
                 amount %= 10000;
         }
         else
                 output = "";
         if (amount / 100) {
-                output = output + chinese_number(amount / 100) + "Á½°×Òø";
+                output = output + chinese_number(amount / 100) + "ä¸¤ç™½é“¶";
                 amount %= 100;
         }
         if (amount || sizeof(output)<2)
-                return output + chinese_number(amount) + "ÎÄÍ­°å";
+                return output + chinese_number(amount) + "æ–‡é“œæ¿";
         return output;
 }
 int pay_player(object who, int amount)
@@ -212,11 +212,11 @@ int help(object me)
 {
 write(@HELP
         
-È¡Ç®£º  ÃüÁî¸ñÊ½£ºwithdraw <ÊıÁ¿> <»õ±Òµ¥Î»>
-È¡Ç±ÄÜ£ºÃüÁî¸ñÊ½£ºwithdraw <ÊıÁ¿> Ç±ÄÜ
-´æÇ®£º  ÃüÁî¸ñÊ½£ºdeposit  <ÊıÁ¿> <»õ±Òµ¥Î»>
-´æÇ±ÄÜ£ºÃüÁî¸ñÊ½£ºdeposit  <ÊıÁ¿> Ç±ÄÜ
-²éÑ¯Óà¶î£ºÃüÁî¸ñÊ½£ºbank 
+å–é’±ï¼š  å‘½ä»¤æ ¼å¼ï¼šwithdraw <æ•°é‡> <è´§å¸å•ä½>
+å–æ½œèƒ½ï¼šå‘½ä»¤æ ¼å¼ï¼šwithdraw <æ•°é‡> æ½œèƒ½
+å­˜é’±ï¼š  å‘½ä»¤æ ¼å¼ï¼šdeposit  <æ•°é‡> <è´§å¸å•ä½>
+å­˜æ½œèƒ½ï¼šå‘½ä»¤æ ¼å¼ï¼šdeposit  <æ•°é‡> æ½œèƒ½
+æŸ¥è¯¢ä½™é¢ï¼šå‘½ä»¤æ ¼å¼ï¼šbank 
 HELP
     );
     return 1;
@@ -224,7 +224,7 @@ HELP
 
 void destruct_me(object where, object me)
 {
-  message_vision("Ç§Ãæ¹Ö¹í¹íËîËîµØÄÃÆğ$nÈö½Å¾ÍÅÜ£¬¿ì×·£¡\n",where,me);
+  message_vision("åƒé¢æ€ªé¬¼é¬¼ç¥Ÿç¥Ÿåœ°æ‹¿èµ·$næ’’è„šå°±è·‘ï¼Œå¿«è¿½ï¼\n",where,me);
   destruct (me);
 }
 int query_autoload() { return 1; }      

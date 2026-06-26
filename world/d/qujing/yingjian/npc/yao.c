@@ -5,10 +5,10 @@ inherit NPC;
 
 void create()
 {
-   set_name("Ë®Ñı", ({ "shui yao", "yao"}));
-   set("gender", "ÄĞĞÔ" );
+   set_name("æ°´å¦–", ({ "shui yao", "yao"}));
+   set("gender", "ç”·æ€§" );
    set("age", 35);
-   set("long","ÅÌ¾áÔÚË®ÏÂµÄÀÏÑı¹Ö¡£\n");
+   set("long","ç›˜è¸åœ¨æ°´ä¸‹çš„è€å¦–æ€ªã€‚\n");
    set("max_kee",1200);
    set("max_force",1200);
    set("force",1200);

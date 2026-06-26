@@ -6,13 +6,13 @@ string ask_tianshen();
 void create()
 {
         object ob;
-         set_name(HIR"åÈÂ¥ÂŞ"NOR, ({ "jialou luo" }) );
-        set("gender", "ÄĞĞÔ" );
+         set_name(HIR"è¿¦æ¥¼ç½—"NOR, ({ "jialou luo" }) );
+        set("gender", "ç”·æ€§" );
         set("long",
-        "°Ë²¿ÌìÁúÖ®Ò»¡£\n"
+        "å…«éƒ¨å¤©é¾™ä¹‹ä¸€ã€‚\n"
         );
         set("age",50);
-        set("title", HIB"°Ë²¿ÌìÁú"NOR);
+        set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
         set("attitude", "heroism");
         set("str",40);
         set("int",30);
@@ -48,7 +48,7 @@ void create()
         map_skill("sword","bainiao-jian");
         map_skill("unarmed", "yingzhaogong");
         set("inquiry", ([
-                "ÖÚÉñµî" : (: ask_tianshen :),
+                "ä¼—ç¥æ®¿" : (: ask_tianshen :),
                 "shendian" : (: ask_tianshen :),
                 ]) );
         set("chat_chance_combat", 80);
@@ -66,7 +66,7 @@ void die ()
 {
    object me = query_temp("my_killer");
    me->set_temp("babu/jialouluo","done");
-  message_vision (HIY"$NÏÅµÃÈöÍÈ¾ÍÅÜ¡£\n"NOR,this_object());
+  message_vision (HIY"$Nå“å¾—æ’’è…¿å°±è·‘ã€‚\n"NOR,this_object());
   destruct (this_object());
   return ;
 }
@@ -74,12 +74,12 @@ string ask_tianshen()
 {
         object me = this_player();
         if ( (string)me->query_temp("babu/axiuluo") == "done")
-                return "±ğÉ±ÎÒ£¬±ğÉ±ÎÒ£¡\n";
+                return "åˆ«æ€æˆ‘ï¼Œåˆ«æ€æˆ‘ï¼\n";
 
-  command("say ÄãÏëÖªµÀÖÚÉñÖ®µîÔÚÄÄÀï£¿\n");
-   command("say ÕâÈİÒ×£¬É±ÁËÎÒ°É£¡\n");
+  command("say ä½ æƒ³çŸ¥é“ä¼—ç¥ä¹‹æ®¿åœ¨å“ªé‡Œï¼Ÿ\n");
+   command("say è¿™å®¹æ˜“ï¼Œæ€äº†æˆ‘å§ï¼\n");
    kill_ob(me);
-  return "½ĞÄãÖªµÀ±¾ÉñµÄÀ÷º¦£¡\n";
+  return "å«ä½ çŸ¥é“æœ¬ç¥çš„å‰å®³ï¼\n";
 }
 void kill_ob (object ob)
 {

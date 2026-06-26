@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 
 void create()
 {
-        set_name("»ìÔª½ğ¶·", ({"hunyuan dou","dou"}));
+        set_name("æ··å…ƒé‡‘æ–—", ({"hunyuan dou","dou"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "´Ë¶·¿ªÌì³¤³öÀ´£¬ÄÚ²ØÌìµØ°´Èş²Å\n");
-                set("unit", "¼ş");
+                set("long", "æ­¤æ–—å¼€å¤©é•¿å‡ºæ¥ï¼Œå†…è—å¤©åœ°æŒ‰åæ‰\n");
+                set("unit", "ä»¶");
                 set("lingtaibao","fake");
-                 set("owner_name","³ÕÃÎÏÉ¹Ã");
+                 set("owner_name","ç—´æ¢¦ä»™å§‘");
                  set("owner_id","chi meng");
         }
 }

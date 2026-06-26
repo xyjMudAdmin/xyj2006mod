@@ -1,4 +1,4 @@
-// shengsi²ÎÉúËÀ   ziwuliuzhu×ÓÎçÁ÷×¢
+// shengsiå‚ç”Ÿæ­»   ziwuliuzhuå­åˆæµæ³¨
 // /daemon/class/sanxian/mysticism/shengsi.c
 // writted by mind 2001/2
 
@@ -6,37 +6,37 @@
 inherit SSERVER;
 int cast(object me, object target)
 {
-        if (me->query("family/family_name")!="Èý½çÉ¢ÏÉ")
-                return notify_fail("Äã²»ÊÇÈý½çÉ¢ÏÉ£¬²»»á¡¸²ÎÉúËÀ¡¹£¡\n");
+        if (me->query("family/family_name")!="ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ ä¸æ˜¯ä¸‰ç•Œæ•£ä»™ï¼Œä¸ä¼šã€Œå‚ç”Ÿæ­»ã€ï¼\n");
         if (!target)target=offensive_target(me);
         if (!target||!target->is_character() || !me->is_fighting(target))
-                return notify_fail("¡¸²ÎÉúËÀ¡¹Ö»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œå‚ç”Ÿæ­»ã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
         if ((int)me->query_skill("mysticism",1) <80)
-                return notify_fail("Äã[ÐþÐþÉñ»ú]¹¦·ò»¹²»µ½¼Ò£¬²»»á¡¸²ÎÉúËÀ¡¹¡£\n");
+                return notify_fail("ä½ [çŽ„çŽ„ç¥žæœº]åŠŸå¤«è¿˜ä¸åˆ°å®¶ï¼Œä¸ä¼šã€Œå‚ç”Ÿæ­»ã€ã€‚\n");
         if(target->query_temp("mark/ziwuliuzhu") == 1)
-        return notify_fail(target->query("name")+"ÒÑ¾­ÖÐÁË×ÓÎçÁ÷×¢£¡\n");  
+        return notify_fail(target->query("name")+"å·²ç»ä¸­äº†å­åˆæµæ³¨ï¼\n");  
         if ((int)me->query("mana")<200)
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»¡£\n"); 
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿã€‚\n"); 
         if((int)me->query("sen") < 100 )
-                return notify_fail("ÄãÎÞ·¨¼¯ÖÐ¾«Á¦£¡\n");
+                return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
         if (me->query("betrayer") || me->query("betray/count"))
-           return notify_fail("ÈýÐÄ¶þÒâÕßºÜÄÑÁìÎòÉ¢ÏÉµÄ¾«ËèËùÔÚ¡£\n");
+           return notify_fail("ä¸‰å¿ƒäºŒæ„è€…å¾ˆéš¾é¢†æ‚Ÿæ•£ä»™çš„ç²¾é«“æ‰€åœ¨ã€‚\n");
         
         me->add("mana", -200);
         me->receive_damage("sen", 100);
-        message_vision(HIW"$NÆþÖ¸Ò»Ëã£¬¶Ô×Å$n³¤Ì¾Ò»Éù£º¡°ÈêÃü²»¾ÃÒÓ£¡¡±\n" NOR,me,target);
+        message_vision(HIW"$NæŽæŒ‡ä¸€ç®—ï¼Œå¯¹ç€$né•¿å¹ä¸€å£°ï¼šâ€œæ±å‘½ä¸ä¹…çŸ£ï¼â€\n" NOR,me,target);
         
                      
         if (random(me->query("daoxing"))>(int)target->query("daoxing")/3*2 ) {                                   
                 target->start_busy(1);                    
                 me->start_busy(1+random(2));  
-                message_vision(HIC"$n±»$NÒ»²ÎÉúËÀ£¬ÔªÉñ¶ÙÐ¹£¡\n"NOR,me,target);             
+                message_vision(HIC"$nè¢«$Nä¸€å‚ç”Ÿæ­»ï¼Œå…ƒç¥žé¡¿æ³„ï¼\n"NOR,me,target);             
                 target->apply_condition("ziwuliuzhu_poison",1+random(20));
                 target->set_temp("mark/ziwuliuzhu", 1);
-                tell_object(target,HIB"ÃÍµØÀïÄã¸Ð¾õÊ²Ã´ÉñÆæµÄ¶«Î÷ÔÚÄÚÔªÒ»×ª£¬ËÆºõ¶àÁËÊ²Ã´£¬ÓÖËÆºõÉÙÁËÊ²Ã´¡£\n"NOR); 
+                tell_object(target,HIB"çŒ›åœ°é‡Œä½ æ„Ÿè§‰ä»€ä¹ˆç¥žå¥‡çš„ä¸œè¥¿åœ¨å†…å…ƒä¸€è½¬ï¼Œä¼¼ä¹Žå¤šäº†ä»€ä¹ˆï¼Œåˆä¼¼ä¹Žå°‘äº†ä»€ä¹ˆã€‚\n"NOR); 
                 if( living(target) ) target->kill_ob(me);
         } else {        
-                message_vision(HIC"µ«ÊÇ$n±§ÔªÊØ¹Ì£¬»¤×¡ÐÄÉñ£¬µ«Ò²±»ÏÅ³öÒ»ÉíÀäº¹¡£\n"NOR,me,target);
+                message_vision(HIC"ä½†æ˜¯$næŠ±å…ƒå®ˆå›ºï¼ŒæŠ¤ä½å¿ƒç¥žï¼Œä½†ä¹Ÿè¢«å“å‡ºä¸€èº«å†·æ±—ã€‚\n"NOR,me,target);
                 me->start_busy(3);
         }
         return 1;

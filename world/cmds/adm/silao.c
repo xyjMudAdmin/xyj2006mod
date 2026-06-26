@@ -15,19 +15,19 @@ int main(object me, string arg)
                         ob = find_player(arg);
                         if(!ob) ob = find_living(arg);
                         if(!ob) ob = LOGIN_D->find_body(arg);
-                        if(!ob || !me->visible(ob)) return notify_fail("Ã»ÓĞÕâ¸öÈË¡£\n");
+                        if(!ob || !me->visible(ob)) return notify_fail("æ²¡æœ‰è¿™ä¸ªäººã€‚\n");
                         if(ob->query("punished")!=0) {
               log_file("PUNISH_PLAYER", sprintf("%s(%s) free %s from punish on %s.\n", 
                 me->name(1), geteuid(me), arg, ctime(time()) ) );
-              write("ĞÌÂúÊÍ·Å " + ob->name()+"("+arg+ ")£¡\n");
-              tell_object(ob,"ÄãĞÌÂú±»ÊÍ·ÅÁË£¡\n");
-               CHANNEL_D->do_channel(this_object(), "rumor", HIW+ob->name()+HIM"ĞÌÂú±»ÊÍ·ÅÁË£¡");
+              write("åˆ‘æ»¡é‡Šæ”¾ " + ob->name()+"("+arg+ ")ï¼\n");
+              tell_object(ob,"ä½ åˆ‘æ»¡è¢«é‡Šæ”¾äº†ï¼\n");
+               CHANNEL_D->do_channel(this_object(), "rumor", HIW+ob->name()+HIM"åˆ‘æ»¡è¢«é‡Šæ”¾äº†ï¼");
               ob->delete("punished");
               ob->move("/d/city/kezhan");
               ob->set("startroom","/d/city/kezhan");
               ob->save();
             }
-else return notify_fail ("Õâ¸öÍæ¼ÒÃ»ÓĞ¹ØÔÚËÀÀÎ¡£\n");
+else return notify_fail ("è¿™ä¸ªç©å®¶æ²¡æœ‰å…³åœ¨æ­»ç‰¢ã€‚\n");
         }
            else if ( sscanf(arg, "%s because %s",name, reason)==2 ) 
         {
@@ -37,24 +37,24 @@ else return notify_fail ("Õâ¸öÍæ¼ÒÃ»ÓĞ¹ØÔÚËÀÀÎ¡£\n");
         
         if(!ob) ob = LOGIN_D->find_body(name);
 
-        if(!ob || !me->visible(ob)) return notify_fail("Ã»ÓĞÕâ¸öÈË¡£\n");
+        if(!ob || !me->visible(ob)) return notify_fail("æ²¡æœ‰è¿™ä¸ªäººã€‚\n");
 
         if( wizhood(me) != "(admin)"
         &&      wiz_level(me) <= wiz_level(ob) ||name=="canoe")
-                return notify_fail("ÄãÃ»ÓĞ³Í·£" + ob->name() + "µÄÈ¨Àû¡£\n");
+                return notify_fail("ä½ æ²¡æœ‰æƒ©ç½š" + ob->name() + "çš„æƒåˆ©ã€‚\n");
 
         if( me==ob )  return help(me);
-        if (ob->query("punished")) return notify_fail("Õâ¸öÈËÒÑ¾­±»¹ØÔÚËÀÀÎÁË¡£\n");
-          message_vision(HIB"ºöÈ»¼ä¿ñ·çËÄÆğ£¬Ìì»èµØ°µ£¡\n$N±»Ò»ÕóÁú¾í·ç¹Î×ßÁË£¡\n"NOR,ob);
-                tell_object(ob,"ÄãÓÉÓÚ"+reason+"¶ø±»´òÈëËÀÀÎ£¡\n");
+        if (ob->query("punished")) return notify_fail("è¿™ä¸ªäººå·²ç»è¢«å…³åœ¨æ­»ç‰¢äº†ã€‚\n");
+          message_vision(HIB"å¿½ç„¶é—´ç‹‚é£å››èµ·ï¼Œå¤©æ˜åœ°æš—ï¼\n$Nè¢«ä¸€é˜µé¾™å·é£åˆ®èµ°äº†ï¼\n"NOR,ob);
+                tell_object(ob,"ä½ ç”±äº"+reason+"è€Œè¢«æ‰“å…¥æ­»ç‰¢ï¼\n");
                 ob->set("punished",1);
                   ob->move("/d/wiz/punish1");
     if( userp(ob) ) log_file("PUNISH_PLAYER",
  sprintf("%s(%s) punish %s on %s because %s.\n", me->name(1),
         geteuid(me), ob->name(1),ctime(time()),reason ) );
         if( wizardp(ob)) 
-      tell_object(ob, HIW + me->name(1) + "½«Äã´òÈëËÀÀÎ¡£\n" + NOR);
-CHANNEL_D->do_channel(this_object(), "rumor", ob->name()+"ÒòÎª"HIW+reason+HIM+"¶ø×ï´ó¶ñ¼«£¬±»´òÈë"HIW"ËÀÀÎ"HIM"£¡");
+      tell_object(ob, HIW + me->name(1) + "å°†ä½ æ‰“å…¥æ­»ç‰¢ã€‚\n" + NOR);
+CHANNEL_D->do_channel(this_object(), "rumor", ob->name()+"å› ä¸º"HIW+reason+HIM+"è€Œç½ªå¤§æ¶æï¼Œè¢«æ‰“å…¥"HIW"æ­»ç‰¢"HIM"ï¼");
       }
 else  return help(me);
   return 1;
@@ -63,9 +63,9 @@ else  return help(me);
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½£º
-  silao <id> because <Ô­Òò>   ½«Íæ¼Ò´òÈëËÀÀÎ
-  silao -o <id>  ½«Íæ¼ÒÊÍ·Å
+æŒ‡ä»¤æ ¼å¼ï¼š
+  silao <id> because <åŸå› >   å°†ç©å®¶æ‰“å…¥æ­»ç‰¢
+  silao -o <id>  å°†ç©å®¶é‡Šæ”¾
 HELP
         );
         return 1;

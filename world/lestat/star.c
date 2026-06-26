@@ -15,24 +15,24 @@ void create()
   seteuid(getuid());
 
 set("long",@LONG
-    ÕâÊÇÒ»¿ÅÉñÆæµÄÄ§·¨[1;32mĞÇĞÇ[2;37;0m£¬ËüÊÇÓÉ¾ÅÇ§¾Å°Ù¾ÅÊ®¾Å¿ÅÇéÈËµÄÑÛÀáµÎÖÆ¶ø³É£¬Íò·ÖÕä¹ó¡£
+    è¿™æ˜¯ä¸€é¢—ç¥å¥‡çš„é­”æ³•[1;32mæ˜Ÿæ˜Ÿ[2;37;0mï¼Œå®ƒæ˜¯ç”±ä¹åƒä¹ç™¾ä¹åä¹é¢—æƒ…äººçš„çœ¼æ³ªæ»´åˆ¶è€Œæˆï¼Œä¸‡åˆ†çè´µã€‚
 
-    ¼üÈë<help star>ÒÔ»ñµÃ¸ü¶àµÄÄ§·¨¡£
+    é”®å…¥<help star>ä»¥è·å¾—æ›´å¤šçš„é­”æ³•ã€‚
 
 LONG
 );
 
-  set("unit","¿Å");
+  set("unit","é¢—");
   set("value", 10000);
   set("material", "ring");
   set("armor_prop/armor", 100);
   set("armor_type", "cape");
   set("light",1);
-  set("unequip_msg","$N½«[1;32m¡î¡î[2;37;0mÇáÇáµØÕªÏÂÀ´¡­¡­¡£\n");
-  set("wear_msg", "$N´÷ÉÏ[1;32m¡î¡î[2;37;0m£¬¶ÃÎïË¼ÈË£¬²»½ûÁ÷³ö¼¸µÎÏàË¼µÄÀáË®¡£\n");
-  set("no_give","ÕâÃ´Õä¹óÖ®Îï£¬ÄÄÄÜËæ±ã×ªÔù¸øÈË£¿\n");
-  set("no_drop","ÕâÃ´Õä¹óÖ®Îï£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
-    set("no_sell","·²ÈËÄÄÀïÖªµÀ"+this_object()->query("name")+"µÄ¼ÛÖµ£¿»¹ÊÇ×Ô¼ºÁô×Å°É¡£\n");
+  set("unequip_msg","$Nå°†[1;32mâ˜†â˜†[2;37;0mè½»è½»åœ°æ‘˜ä¸‹æ¥â€¦â€¦ã€‚\n");
+  set("wear_msg", "$Næˆ´ä¸Š[1;32mâ˜†â˜†[2;37;0mï¼Œç¹ç‰©æ€äººï¼Œä¸ç¦æµå‡ºå‡ æ»´ç›¸æ€çš„æ³ªæ°´ã€‚\n");
+  set("no_give","è¿™ä¹ˆçè´µä¹‹ç‰©ï¼Œå“ªèƒ½éšä¾¿è½¬èµ ç»™äººï¼Ÿ\n");
+  set("no_drop","è¿™ä¹ˆçè´µä¹‹ç‰©ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
+    set("no_sell","å‡¡äººå“ªé‡ŒçŸ¥é“"+this_object()->query("name")+"çš„ä»·å€¼ï¼Ÿè¿˜æ˜¯è‡ªå·±ç•™ç€å§ã€‚\n");
   setup();
 }
 void init()
@@ -42,9 +42,9 @@ void init()
 
   me = this_player();
   if (me)
-    set_name (me->name(1)+ "µÄ[1;32m¡î¡î[2;37;0m", ({ "my star", "star" }));
+    set_name (me->name(1)+ "çš„[1;32mâ˜†â˜†[2;37;0m", ({ "my star", "star" }));
   else
-    set_name ("¡î¡î", ({ "my star", "star" }));
+    set_name ("â˜†â˜†", ({ "my star", "star" }));
 
    add_action("help","help");
    add_action ("do_wakeup", "wakeup");
@@ -59,12 +59,12 @@ int help(string str)
 
 write(@Help
     
-    Äã¿ÉÒÔÊ¹ÓÃÒÔÏÂµÄÃüÁî:
+    ä½ å¯ä»¥ä½¿ç”¨ä»¥ä¸‹çš„å‘½ä»¤:
        
-       wakeup <Íæ¼Ò>                    <°Ñ»èÃÔ²»ĞÑµÄÍæ¼Ò½ĞĞÑ>
-       full <Íæ¼Ò>                      <È«Ò½, Íæ¼ÒÈôÎŞÊäÈëÔòÄÚ¶¨Îª×Ô¼º>
+       wakeup <ç©å®¶>                    <æŠŠæ˜è¿·ä¸é†’çš„ç©å®¶å«é†’>
+       full <ç©å®¶>                      <å…¨åŒ», ç©å®¶è‹¥æ— è¾“å…¥åˆ™å†…å®šä¸ºè‡ªå·±>
        
-          ×¢£ºÕâ¿ÅĞÇĞÇÖ»¿ÉÒÔÊ¹ÓÃÁù´Î£¬ÓÃÍêÁù´ÎºóËû½«Ê§È¥ËûÔ­ÓĞµÄÄ§Á¦¡£
+          æ³¨ï¼šè¿™é¢—æ˜Ÿæ˜Ÿåªå¯ä»¥ä½¿ç”¨å…­æ¬¡ï¼Œç”¨å®Œå…­æ¬¡åä»–å°†å¤±å»ä»–åŸæœ‰çš„é­”åŠ›ã€‚
 
 Help
 
@@ -85,11 +85,11 @@ int full(string str)
   else
     me=present(lower_case(str), environment(this_player()));
     if(me->query("id")!="gigi")
-return notify_fail("ÕâÑù¶«Î÷ÄãÊÇ´ÓÄÄÍµÀ´µÄ£¿\n");
+return notify_fail("è¿™æ ·ä¸œè¥¿ä½ æ˜¯ä»å“ªå·æ¥çš„ï¼Ÿ\n");
     if(query("used") >= 6)
-          return notify_fail("ÕâÖ»[1;32mĞÇĞÇ[2;37;0mÒÑ¾­ÓÃ¹ıÁù±éÁË£¬±äµÃ÷öÈ»ÎŞÉ«¡£\n");
+          return notify_fail("è¿™åª[1;32mæ˜Ÿæ˜Ÿ[2;37;0må·²ç»ç”¨è¿‡å…­éäº†ï¼Œå˜å¾—é»¯ç„¶æ— è‰²ã€‚\n");
 
-  if (!me) return notify_fail ("[star]: full error: ÕÒ²»µ½"+str+"\n");
+  if (!me) return notify_fail ("[star]: full error: æ‰¾ä¸åˆ°"+str+"\n");
 max=me->query("max_sen");
 me->set("eff_sen", max);
 me->set("sen", max);
@@ -109,7 +109,7 @@ me->set("kee", max);
   me->clear_condition();
   add("used", 1);
 
-  message_vision( "$NµÎÏÂÁËÒ»¿Å¹öÌÌµÄ[1;36mÇéÈËÀá[2;37;0m,"+me->query("name")+"µÄÈ«²¿¾«Á¦Ñ¸ËÙ»Ö¸´ÁË¡£\n",this_player());
+  message_vision( "$Næ»´ä¸‹äº†ä¸€é¢—æ»šçƒ«çš„[1;36mæƒ…äººæ³ª[2;37;0m,"+me->query("name")+"çš„å…¨éƒ¨ç²¾åŠ›è¿…é€Ÿæ¢å¤äº†ã€‚\n",this_player());
 
   return 1;
 }
@@ -120,14 +120,14 @@ int do_wakeup (string str)
   me=this_player();
   if (!str) return notify_fail ("[star]: wakeup error, wakeup <someone>\n");
   if(me->query("id")!="gigi")
-return notify_fail("ÕâÑù¶«Î÷ÄãÊÇ´ÓÄÄÍµÀ´µÄ£¿\n");
+return notify_fail("è¿™æ ·ä¸œè¥¿ä½ æ˜¯ä»å“ªå·æ¥çš„ï¼Ÿ\n");
   if(query("used") >= 6)
-          return notify_fail("ÕâÖ»[1;32mĞÇĞÇ[2;37;0mÒÑ¾­ÓÃ¹ıÁù±éÁË£¬±äµÃ÷öÈ»ÎŞÉ«¡£¡£\n");
+          return notify_fail("è¿™åª[1;32mæ˜Ÿæ˜Ÿ[2;37;0må·²ç»ç”¨è¿‡å…­éäº†ï¼Œå˜å¾—é»¯ç„¶æ— è‰²ã€‚ã€‚\n");
 
   if (!(who=present (lower_case(str), environment(this_player()))) )
-    return notify_fail ("[cloak]: wakeup error, Ã»ÓĞ"+str+"\n");
-   message_vision( "$N½«¸öÒ»¿Å[1;36mÏàË¼Ö®Àá[2;37;0mÇáÇáµÄµÎÂäÔÚÁË$nµÄÁ³ÅÓ¡£\n"+
-   "$n½¥½¥»Ö¸´ÁËÖª¾õ¡£\n",me,who);
+    return notify_fail ("[cloak]: wakeup error, æ²¡æœ‰"+str+"\n");
+   message_vision( "$Nå°†ä¸ªä¸€é¢—[1;36mç›¸æ€ä¹‹æ³ª[2;37;0mè½»è½»çš„æ»´è½åœ¨äº†$nçš„è„¸åºã€‚\n"+
+   "$næ¸æ¸æ¢å¤äº†çŸ¥è§‰ã€‚\n",me,who);
   who->remove_call_out("revive");
   who->revive();
   who->reincarnate();

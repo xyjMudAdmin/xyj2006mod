@@ -9,11 +9,11 @@ int update_condition(object me, int duration)
 {
    if( duration < 1 ) return 0;
    if( !living(me) ) {
-      message("vision", me->name() + "嘶哑着嗓子咳了两声，看来是病了。\n", environment(me), me);
+      message("vision", me->name() + "鍢跺搼鐫�鍡撳瓙鍜充簡涓ゅ０锛岀湅鏉ユ槸鐥呬簡銆俓n", environment(me), me);
    }
    else {
-      tell_object(me, HIB "你嘶哑着嗓子咳了两声，然后又连续咳了好一阵，看来是病了不轻！\n" NOR );
-      message("vision", me->name() + "的身子弓着身子晃了两晃，嘶哑着嗓子咳了两声，看来是病了。\n",
+      tell_object(me, HIB "浣犲樁鍝戠潃鍡撳瓙鍜充簡涓ゅ０锛岀劧鍚庡張杩炵画鍜充簡濂戒竴闃碉紝鐪嬫潵鏄梾浜嗕笉杞伙紒\n" NOR );
+      message("vision", me->name() + "鐨勮韩瀛愬紦鐫�韬瓙鏅冧簡涓ゆ檭锛屽樁鍝戠潃鍡撳瓙鍜充簡涓ゅ０锛岀湅鏉ユ槸鐥呬簡銆俓n",
             environment(me), me);
    }
    me->receive_wound("kee", 1);

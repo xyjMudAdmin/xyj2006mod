@@ -8,13 +8,13 @@ object findbox();
 void create ()
 {
   object box;
-  set ("short", "Ç®×¯µØÏÂÊÒ");
+  set ("short", "é’±åº„åœ°ä¸‹å®¤");
   set ("long", @LONG
   
-Ò»¼ä½ä±¸É­ÑÏµÄµØÏÂÊÒ£¬×¨ÃÅÌá¹©¼Ä´æ·şÎñ¡£Äã¿ÉÒÔÔÚ
-ÕâÀï¼Ä´æ(jicun)ÎïÆ·£¬¼Û¸ñ¹«µÀ£¬²»ÂÛÎïÆ·¹ó¼ú£¬Ò»ÂÉ
-Ã¿Ğ¡Ê±°×ÒøÒ»Á½¡£ÈôÓâÆÚ²»È¡(qu)£¬ÎïÆ·Ã»ÊÕºóÒÔÃ¿Ñù
-ÎÆÒøÊ®Á½µÄµÍ¼Û¹«¿ª³öÊÛ(pick box)¡£
+ä¸€é—´æˆ’å¤‡æ£®ä¸¥çš„åœ°ä¸‹å®¤ï¼Œä¸“é—¨æä¾›å¯„å­˜æœåŠ¡ã€‚ä½ å¯ä»¥åœ¨
+è¿™é‡Œå¯„å­˜(jicun)ç‰©å“ï¼Œä»·æ ¼å…¬é“ï¼Œä¸è®ºç‰©å“è´µè´±ï¼Œä¸€å¾‹
+æ¯å°æ—¶ç™½é“¶ä¸€ä¸¤ã€‚è‹¥é€¾æœŸä¸å–(qu)ï¼Œç‰©å“æ²¡æ”¶åä»¥æ¯æ ·
+çº¹é“¶åä¸¤çš„ä½ä»·å…¬å¼€å‡ºå”®(pick box)ã€‚
 
 LONG);
 
@@ -60,35 +60,35 @@ int do_jicun(string arg)
    int limit;
    int deposit_time,value,afford;
    if (!treasure_box=findbox()) 
-      return notify_fail("¶Ô²»Æğ,±¾Ç®×¯ÔİÍ£ÓªÒµ!\n");
-   if (!arg) return notify_fail("ÄãÒª¼Ä´æÊ²Ã´¶«Î÷?\n");
-   if (sscanf(arg,"%s for %d",arg,deposit_time)!=2) return notify_fail("ÄãÒª¼Ä´æÊ²Ã´¶«Î÷?\n");
+      return notify_fail("å¯¹ä¸èµ·,æœ¬é’±åº„æš‚åœè¥ä¸š!\n");
+   if (!arg) return notify_fail("ä½ è¦å¯„å­˜ä»€ä¹ˆä¸œè¥¿?\n");
+   if (sscanf(arg,"%s for %d",arg,deposit_time)!=2) return notify_fail("ä½ è¦å¯„å­˜ä»€ä¹ˆä¸œè¥¿?\n");
    box=present("deposit box",who);
-   if (!box) return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+   if (!box) return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
    if (deposit_time>24 || deposit_time<1 ||!intp(deposit_time)) 
-      return notify_fail("±¾Ç®×¯¼Ä´æµÄÊ±ÏŞÖ»ÄÜÊÇÒ»ÖÁ¶şÊ®ËÄĞ¡Ê±!\n");
+      return notify_fail("æœ¬é’±åº„å¯„å­˜çš„æ—¶é™åªèƒ½æ˜¯ä¸€è‡³äºŒåå››å°æ—¶!\n");
    box_mark=box->query("mark");
-   if (!box_mark || box_mark!=arg) return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+   if (!box_mark || box_mark!=arg) return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
    limit=(int)who->query_temp("jicun_limit");
-   if (limit && limit>4) return notify_fail("¶Ô²»Æğ,Ã¿¸öÈË×î¶àÖ»ÄÜ¼Ä´æÎå¸öºĞ×Ó¡£\n");
+   if (limit && limit>4) return notify_fail("å¯¹ä¸èµ·,æ¯ä¸ªäººæœ€å¤šåªèƒ½å¯„å­˜äº”ä¸ªç›’å­ã€‚\n");
    if (mapp(treasure_box->query("goods/"+arg)))
-      return notify_fail("±¾Ç®×¯ÒÑ¾­¼Ä´æ×ÅÍ¬Ñù±ê¼ÇµÄÌúºĞÁË,Çë»»¸ö±ê¼ÇÔÙ¼Ä´æ¡£\n");
+      return notify_fail("æœ¬é’±åº„å·²ç»å¯„å­˜ç€åŒæ ·æ ‡è®°çš„é“ç›’äº†,è¯·æ¢ä¸ªæ ‡è®°å†å¯„å­˜ã€‚\n");
    value=deposit_time*100;
    if( !(afford=who->can_afford(value)) )  
      {
-         write("ÄãÃ»ÓĞ×ã¹»µÄÇ®¡£\n");
+         write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„é’±ã€‚\n");
          return 1; 
      }   
    else if( afford == 2 )  
      {
-         write("ÄãÃ»ÓĞ×ã¹»µÄÁãÇ®£¬¶øÒøÆ±ÓÖÃ»ÈËÕÒµÃ¿ª¡£\n");
+         write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„é›¶é’±ï¼Œè€Œé“¶ç¥¨åˆæ²¡äººæ‰¾å¾—å¼€ã€‚\n");
          return 1;
       }
    treasure_box->set("goods/"+arg+"/box",box);
    treasure_box->set("goods/"+arg+"/time",time()+deposit_time*3600);
    treasure_box->set("goods/"+arg+"/box_owner",who->query("id"));
-   message_vision("$N¼Ä´æÌúºĞÒ»Ö»£¬ÆÚÏŞ"
-                +CHINESE_D->chinese_number(deposit_time)+"Ğ¡Ê±¡£\n",who); 
+   message_vision("$Nå¯„å­˜é“ç›’ä¸€åªï¼ŒæœŸé™"
+                +CHINESE_D->chinese_number(deposit_time)+"å°æ—¶ã€‚\n",who); 
    if (!treasure_box->query("goods/number")) treasure_box->set("goods/number",0);
    treasure_box->add("goods/number",1);
    box->move(treasure_box);
@@ -108,24 +108,24 @@ int do_qu(string arg)
    who=this_player();
    me=this_object();
    treasure_box=findbox();
-   if (!treasure_box) return notify_fail("¶Ô²»Æğ,±¾Ç®×¯ÔİÍ£ÓªÒµ!\n");
-   if (!arg) return notify_fail("ÄãÏëÈ¡»ØÊ²Ã´?\n");
-   if (!treasure_box->query("goods/number")) return notify_fail("±¾Ç®×¯»¹Ã»ÓĞÈË¼Ä´æ¹ı¶«Î÷¡£\n");
+   if (!treasure_box) return notify_fail("å¯¹ä¸èµ·,æœ¬é’±åº„æš‚åœè¥ä¸š!\n");
+   if (!arg) return notify_fail("ä½ æƒ³å–å›ä»€ä¹ˆ?\n");
+   if (!treasure_box->query("goods/number")) return notify_fail("æœ¬é’±åº„è¿˜æ²¡æœ‰äººå¯„å­˜è¿‡ä¸œè¥¿ã€‚\n");
    goods_keys=keys(treasure_box->query("goods"));
    goods_number=sizeof(goods_keys);
-   if (goods_number<1) return notify_fail("±¾Ç®×¯»¹Ã»ÓĞÈË¼Ä´æ¹ı¶«Î÷¡£\n");
+   if (goods_number<1) return notify_fail("æœ¬é’±åº„è¿˜æ²¡æœ‰äººå¯„å­˜è¿‡ä¸œè¥¿ã€‚\n");
    for (i=0;i<goods_number;i++)
      {
        if (goods_keys[i]==arg) flag=1;
      }
-   if (!flag) return notify_fail("±¾Ç®×¯Ã»ÓĞÈË¼Ä´æ¹ıÕâ¸ö¶«Î÷!\n");
+   if (!flag) return notify_fail("æœ¬é’±åº„æ²¡æœ‰äººå¯„å­˜è¿‡è¿™ä¸ªä¸œè¥¿!\n");
    box_owner=treasure_box->query("goods/"+arg+"/box_owner");
-   if (box_owner!=who->query("id")) return notify_fail("ÄãÃ»ÓĞ¼Ä´æ¹ıÕâÑù¶«Î÷!\n");
+   if (box_owner!=who->query("id")) return notify_fail("ä½ æ²¡æœ‰å¯„å­˜è¿‡è¿™æ ·ä¸œè¥¿!\n");
    box=treasure_box->query("goods/"+arg+"/box");
    if (!box=present(box,treasure_box)) 
-       return notify_fail("Äã¼Ä´æµÄ¶«Î÷ÒÑ¾­³¬¹ıÆÚÏŞ,±»¹«¿ª³öÊÛµôÁË!\n");   
+       return notify_fail("ä½ å¯„å­˜çš„ä¸œè¥¿å·²ç»è¶…è¿‡æœŸé™,è¢«å…¬å¼€å‡ºå”®æ‰äº†!\n");   
    box->move(who);
-   message_vision("$NÈ¡³öÒ»¸öÌúºĞ¡£\n",who);
+   message_vision("$Nå–å‡ºä¸€ä¸ªé“ç›’ã€‚\n",who);
    who->add_temp("jicun_limit",-1);
    treasure_box->delete("goods/"+arg);
    treasure_box->add("goods/number",-1);    
@@ -143,19 +143,19 @@ int do_pick(string arg)
    if (!arg ||arg!="box") return 0;
    treasure_box=findbox();
    if (!treasure_box)
-     return notify_fail("¶Ô²»Æğ,±¾Ç®×¯ÔİÍ£´ËÖÖÓªÒµ!\n");
-   if (!treasure_box->query("goods/number")) return notify_fail("±¾Ç®×¯ÔİÊ±»¹Ã»ÓĞ¿ÉÒÔ¹«¿ª³öÊÛµÄÎïÆ·¡£\n");
+     return notify_fail("å¯¹ä¸èµ·,æœ¬é’±åº„æš‚åœæ­¤ç§è¥ä¸š!\n");
+   if (!treasure_box->query("goods/number")) return notify_fail("æœ¬é’±åº„æš‚æ—¶è¿˜æ²¡æœ‰å¯ä»¥å…¬å¼€å‡ºå”®çš„ç‰©å“ã€‚\n");
    goods_keys=keys(treasure_box->query("goods"));
    goods_number=sizeof(goods_keys);
    value=2000;
    if( !(afford=who->can_afford(value)) )  
       {
-        write("ÄãÃ»ÓĞ×ã¹»µÄÇ®¡£\n");
+        write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„é’±ã€‚\n");
         return 1; 
       }   
    else if( afford == 2 )  
       {
-        write("ÄãÃ»ÓĞ×ã¹»µÄÁãÇ®£¬¶øÒøÆ±ÓÖÃ»ÈËÕÒµÃ¿ª¡£\n");
+        write("ä½ æ²¡æœ‰è¶³å¤Ÿçš„é›¶é’±ï¼Œè€Œé“¶ç¥¨åˆæ²¡äººæ‰¾å¾—å¼€ã€‚\n");
         return 1;
       }  
    for (i=0;i<goods_number;i++)
@@ -167,7 +167,7 @@ int do_pick(string arg)
           box=treasure_box->query("goods/"+str+"/box");
           if (str!="number" && box=present(box,treasure_box))
           {
-            message_vision("$NÂòÏÂÒ»Ö»³¬¹ı¼Ä´æÆÚÏŞµÄÌúºĞ!\n",who);
+            message_vision("$Nä¹°ä¸‹ä¸€åªè¶…è¿‡å¯„å­˜æœŸé™çš„é“ç›’!\n",who);
             box->move(who);
             treasure_box->delete("goods/"+str);
             treasure_box->add("goods/number",-1);
@@ -176,7 +176,7 @@ int do_pick(string arg)
           } 
         }   
     }      
-   message_vision("±¾Ç®×¯ÔİÊ±»¹Ã»ÓĞ¿ÉÒÔ¹«¿ª³öÊÛµÄÎïÆ·¡£\n",who);   
+   message_vision("æœ¬é’±åº„æš‚æ—¶è¿˜æ²¡æœ‰å¯ä»¥å…¬å¼€å‡ºå”®çš„ç‰©å“ã€‚\n",who);   
    return 1;  
 }  
   

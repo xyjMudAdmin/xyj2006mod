@@ -4,12 +4,12 @@ inherit CLOTH;
 
 void create()
 {
-  set_name("ϬţƤ��", ({"xiniu piyi", "piyi", "yi"}));
+  set_name("犀牛皮衣", ({"xiniu piyi", "piyi", "yi"}));
   set_weight(4000);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "��");
+    set("unit", "件");
     set("value", 5000);
     set("material", "leather");
     set("armor_prop/armor", 25);

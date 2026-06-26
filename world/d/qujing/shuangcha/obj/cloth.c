@@ -6,12 +6,12 @@ inherit CLOTH;
 
 void create()
 {
-    set_name(HIR"ÂúÊÇÀáºÛµÄĞ¢·ş"NOR,({"cloth"}));
+    set_name(HIR"æ»¡æ˜¯æ³ªç—•çš„å­æœ"NOR,({"cloth"}));
    set_weight(3000);
    if( clonep() )
      set_default_object(__FILE__);
    else {
-     set("unit", "¼ş");
+     set("unit", "ä»¶");
      set("material", "cloth");
      set("armor_prop/armor", 5);
    }

@@ -9,14 +9,14 @@ int main(object me, string arg)
 	seteuid(getuid());
 
 	if( !objectp(link_ob = me->query_temp("link_ob")) )
-		return notify_fail("Äã²»ÊÇ¾­ÓÉÕı³£Á¬Ïß½øÈë£¬²»ÄÜ´¢´æ¡£\n");
+		return notify_fail("ä½ ä¸æ˜¯ç»ç”±æ­£å¸¸è¿çº¿è¿›å…¥ï¼Œä¸èƒ½å‚¨å­˜ã€‚\n");
 		
  if( (time()-me->query("last_backup")) < 60
 ||time()-me->query("last_save")<60 )        
-		return notify_fail("Äã³Ùµã²Å¿ÉÒÔ´¢´æ¡£\n");
+		return notify_fail("ä½ è¿Ÿç‚¹æ‰å¯ä»¥å‚¨å­˜ã€‚\n");
     write(
-		"ÒòÎªµµ°¸±¸·İ¹ØÓÚµ½ÄúµÄÊı¾İ°²È«ÎÊÌâ£¬ËùÒÔĞèÒªÈ·ÈÏÄãµÄ¹ÜÀíÃÜÂë¡£\n"
-		"ÇëÊäÈëÄúµÄ¹ÜÀíÃÜÂë£º");
+		"å› ä¸ºæ¡£æ¡ˆå¤‡ä»½å…³äºåˆ°æ‚¨çš„æ•°æ®å®‰å…¨é—®é¢˜ï¼Œæ‰€ä»¥éœ€è¦ç¡®è®¤ä½ çš„ç®¡ç†å¯†ç ã€‚\n"
+		"è¯·è¾“å…¥æ‚¨çš„ç®¡ç†å¯†ç ï¼š");
 	input_to("check_password", 1, me);
 	return 1;
 	}
@@ -30,7 +30,7 @@ private mixed check_password(string passwd, object me)
 	link_ob = me->query_temp("link_ob");
 	old_pass = link_ob->query("super_password");
 	if( crypt(passwd, old_pass)!=old_pass ) {
-		write("¹ÜÀíÃÜÂë´íÎó£¡\n");
+		write("ç®¡ç†å¯†ç é”™è¯¯ï¼\n");
 		return;
 	}
 else 
@@ -45,19 +45,19 @@ else
 		   inv[i]->query("series_no") )   {
 			   inv[i]->unequip();
 			   if( !(int)inv[i]->backup() )   {
-		           write("\n´¢´æÊ§°Ü¡£\n");
-                   write("\n±¸·İÊ§°Ü¡£\n");
+		           write("\nå‚¨å­˜å¤±è´¥ã€‚\n");
+                   write("\nå¤‡ä»½å¤±è´¥ã€‚\n");
 		           return 0;
 			   }
 		   }
 		}
 
-        write("\n¹§Ï²£¡µµ°¸´¢´æÍê±Ï¡£\n");
-        write("¹§Ï²£¡±¸·İÍê±Ï¡£\n");
+        write("\næ­å–œï¼æ¡£æ¡ˆå‚¨å­˜å®Œæ¯•ã€‚\n");
+        write("æ­å–œï¼å¤‡ä»½å®Œæ¯•ã€‚\n");
 		return 1;
 	} else {
-		write("\n´¢´æÊ§°Ü¡£\n");
-        write("\n±¸·İÊ§°Ü¡£\n");
+		write("\nå‚¨å­˜å¤±è´¥ã€‚\n");
+        write("\nå¤‡ä»½å¤±è´¥ã€‚\n");
 		return 0;
 	}
 }
@@ -65,9 +65,9 @@ else
 int help(object me)
 {
 	write(@HELP
-Ö¸Áî¸ñÊ½£ºbackup
+æŒ‡ä»¤æ ¼å¼ï¼šbackup
 
-±¸·İµµ°¸¡£ÔÚÄãµÄµµ°¸ÔâÊÜÄªÃûÆäÃîµÄÉËº¦ºó£¬¿ÉÒªÇóÎ×Ê¦»Ö¸´¡£
+å¤‡ä»½æ¡£æ¡ˆã€‚åœ¨ä½ çš„æ¡£æ¡ˆé­å—è«åå…¶å¦™çš„ä¼¤å®³åï¼Œå¯è¦æ±‚å·«å¸ˆæ¢å¤ã€‚
 HELP
 	);
 	return 1;

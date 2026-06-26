@@ -1,5 +1,5 @@
 //  Cracked by Roath
-//  ÑýÉñÖ®Õù £±¡££°
+//  å¦–ç¥žä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/road3.c
 //  modified by vikee for xlqy
@@ -9,11 +9,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "¶´¿Ú");
+  set ("short", "æ´žå£");
   set ("long", @LONG
 
-ÔÙÏòÇ°½ø¾ÍÊÇÑý¶´ÁË£¬µ«ÊÇÊ¯ÃÅ½ô±Õ£¬ÕâÒ»´¦µÄ·ç¾°µ¹ÊÇÒËÈËµÄ
-ºÜ£¬¾Ó×¡ÓÚ´ËÒ²¿ÉÒÔ³Æ×÷ÑýÏÉÁË¡£
+å†å‘å‰è¿›å°±æ˜¯å¦–æ´žäº†ï¼Œä½†æ˜¯çŸ³é—¨ç´§é—­ï¼Œè¿™ä¸€å¤„çš„é£Žæ™¯å€’æ˜¯å®œäººçš„
+å¾ˆï¼Œå±…ä½äºŽæ­¤ä¹Ÿå¯ä»¥ç§°ä½œå¦–ä»™äº†ã€‚
 LONG);
 
   set("exits", ([
@@ -32,20 +32,20 @@ int do_break(string arg)
         object ob = this_player();
 
         if( ! arg || arg != "door" )
-                return notify_fail("ÄãÒªÔÒ¿ªÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦ç ¸å¼€ä»€ä¹ˆï¼Ÿ\n");
 
         if( ob->query("force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 
         if( !ob->query_temp("fired") )
         {         
-         write("ÄãÒ»ÓÃ¾¢£¬½á¹ûÔÔÁË¸ö´ó¸úÍ·¡£\n");
+         write("ä½ ä¸€ç”¨åŠ²ï¼Œç»“æžœæ ½äº†ä¸ªå¤§è·Ÿå¤´ã€‚\n");
          ob->unconcious();
          return 1;
         }
 
-        message_vision("\nÖ»¼û$NË«ÊÖ·¢Á¦£¬´óº°Ò»Éù£º¡°¿ª¡±\n",ob);
-        message_vision("¾Í¼ûÊ¯ÃÅ±»$N»÷¸ö·ÛËé¡£\n",ob);
+        message_vision("\nåªè§$NåŒæ‰‹å‘åŠ›ï¼Œå¤§å–Šä¸€å£°ï¼šâ€œå¼€â€\n",ob);
+        message_vision("å°±è§çŸ³é—¨è¢«$Nå‡»ä¸ªç²‰ç¢Žã€‚\n",ob);
         set("exits/enter",__DIR__"in1");
         ob->set("force",0);
         return 1;

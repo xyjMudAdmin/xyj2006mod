@@ -4,26 +4,26 @@ inherit SWORD;
 
 void create()
 {
-        set_name("·ç»ØÑ©Îè½£", ({ "snowsword", "xue jian", "sword" }) );
+        set_name("é£å›é›ªèˆå‰‘", ({ "snowsword", "xue jian", "sword" }) );
         set_weight(400);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("value", 700);
                 set("material", "steel");
-                set("long", "ÕâÊÇÒ»°ÑÓÃÀ´Á·ÎèµÄ½££¬½£ÉíÏ¸³¤£¬ÇáÇÉÓÈ·æÀû¡£Èç¹ûÄãÕÒµ½ÏÂÃæ£·Ñù¶«Î÷£º
-    1¡¢ÉñÇ¹
-    2¡¢´ó¸«
-    3¡¢Ô§Ñì¹÷
-    4¡¢·ïÎ²±Ş
-    5¡¢ÑãÔÆµ¶
-    6¡¢°Ë°êÃ·»¨´¸
-    7¡¢Â«»¨²İ
-È»ºó¾Í¿ÉÒÔÒÀÑùÌÜĞ´(tengxie)³öÒ»ÕÅÌìÏÂÃûÆ÷²ĞÆ×¡£Óñ»ªÀÏÍõÒ¯Õı
-Ç§·½°Ù¼ÆÏë¸ãµ½ÊÖ¡£\n");
-                set("wield_msg", "$N³é³öÒ»°Ñ½£ÉíÏ¸³¤µÄ½££¬ÎÕÔÚÊÖÖĞ¡£\n");
-                set("unequip_msg", "$N·ÅÏÂÊÖÖĞµÄ$n¡£\n");
+                set("long", "è¿™æ˜¯ä¸€æŠŠç”¨æ¥ç»ƒèˆçš„å‰‘ï¼Œå‰‘èº«ç»†é•¿ï¼Œè½»å·§å°¤é”‹åˆ©ã€‚å¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼—æ ·ä¸œè¥¿ï¼š
+    1ã€ç¥æª
+    2ã€å¤§æ–§
+    3ã€é¸³é¸¯æ£
+    4ã€å‡¤å°¾é­
+    5ã€é›äº‘åˆ€
+    6ã€å…«ç“£æ¢…èŠ±é”¤
+    7ã€èŠ¦èŠ±è‰
+ç„¶åå°±å¯ä»¥ä¾æ ·èªŠå†™(tengxie)å‡ºä¸€å¼ å¤©ä¸‹åå™¨æ®‹è°±ã€‚ç‰åè€ç‹çˆ·æ­£
+åƒæ–¹ç™¾è®¡æƒ³æåˆ°æ‰‹ã€‚\n");
+                set("wield_msg", "$NæŠ½å‡ºä¸€æŠŠå‰‘èº«ç»†é•¿çš„å‰‘ï¼Œæ¡åœ¨æ‰‹ä¸­ã€‚\n");
+                set("unequip_msg", "$Næ”¾ä¸‹æ‰‹ä¸­çš„$nã€‚\n");
                 set("weapon_prop/courage", 4);
         }
         init_sword(40);
@@ -46,13 +46,13 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == "ÉñÇ¹") {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == "´ó¸«") {jiding = 1; jiding1 = inv[i];}
-                        if(inv[i]->query("name") == "Ô§Ñì¹÷") {dusi = 1; dusi1 = inv[i];}
-                        if(inv[i]->query("name") == "ÑãÔÆµ¶") {zhugan = 1;  zhugan1 = inv[i];}
-                        if(inv[i]->query("name") == "·ïÎ²±Ş") {dongsun = 1; dongsun1 = inv[i];}
-                        if(inv[i]->query("name") == "°Ë°êÃ·»¨´¸") {shucai = 1; shucai1 = inv[i];}
-                        if(inv[i]->query("name") == "Â«»¨²İ") {caomei = 1; caomei1 = inv[i];}
+                        if(inv[i]->query("name") == "ç¥æª") {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == "å¤§æ–§") {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "é¸³é¸¯æ£") {dusi = 1; dusi1 = inv[i];}
+                        if(inv[i]->query("name") == "é›äº‘åˆ€") {zhugan = 1;  zhugan1 = inv[i];}
+                        if(inv[i]->query("name") == "å‡¤å°¾é­") {dongsun = 1; dongsun1 = inv[i];}
+                        if(inv[i]->query("name") == "å…«ç“£æ¢…èŠ±é”¤") {shucai = 1; shucai1 = inv[i];}
+                        if(inv[i]->query("name") == "èŠ¦èŠ±è‰") {caomei = 1; caomei1 = inv[i];}
                         
                         
                 }
@@ -68,13 +68,13 @@ if( geng && jiding && dusi && zhugan && dongsun && shucai && caomei)
         
         canpu = new("/d/city/obj/canpu");
         canpu->move(me);
-message_vision("$NÄÃÆğĞ¡ÀÇºÁ£¬Ò»Ë¿²»¹¶µØ°ÑÕâĞ©Éñ±ø»­ÏÂÀ´£¬Î±ÖÆÁËÒ»ÕÅÌìÏÂÃûÆ÷²ĞÆ×£¡\n",this_player());
+message_vision("$Næ‹¿èµ·å°ç‹¼æ¯«ï¼Œä¸€ä¸ä¸è‹Ÿåœ°æŠŠè¿™äº›ç¥å…µç”»ä¸‹æ¥ï¼Œä¼ªåˆ¶äº†ä¸€å¼ å¤©ä¸‹åå™¨æ®‹è°±ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$NÊÕ»ñÁËÕâĞ©ÀûÆ÷£¬¸ßĞËµØµÃÒâÍüĞÎ¡£\n",this_player());
+message_vision("$Næ”¶è·äº†è¿™äº›åˆ©å™¨ï¼Œé«˜å…´åœ°å¾—æ„å¿˜å½¢ã€‚\n",this_player());
 
 return 1;
 }

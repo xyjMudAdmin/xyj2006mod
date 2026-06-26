@@ -8,7 +8,7 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
         int exp;
-        me->set("title",HIR"ÉñÓÂ½«¾ü"NOR);
+        me->set("title",HIR"ç¥žå‹‡å°†å†›"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -31,7 +31,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "baguazhou");
         me->map_skill("dodge", "yanxing-steps");
         me->map_skill("unarmed", "changquan");
-        create_family("½«¾ü¸®", 3, "À¶");
+        create_family("å°†å†›åºœ", 3, "è“");
             exp=query("combat_exp");
     if(exp>1000000){
 	set("chat_chance_combat", cast_chance(level));

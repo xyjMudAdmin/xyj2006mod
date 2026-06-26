@@ -5,10 +5,10 @@ inherit F_MASTER;
 
 void create()
 {
-       set_name("Ì©É½Íõ", ({"taishan wang", "wang", "taishan"}));
-       set("title", "Òõ¼äÊ®ÍõÖ®");
+       set_name("æ³°å±±çŽ‹", ({"taishan wang", "wang", "taishan"}));
+       set("title", "é˜´é—´åçŽ‹ä¹‹");
 	set("class", "youling");
-       set("gender", "ÄÐÐÔ");
+       set("gender", "ç”·æ€§");
        set("age", 100);
        set("attitude", "friendly");
        set("shen_type", 1);
@@ -37,7 +37,7 @@ void create()
 	map_skill("force", "tonsillit");
 	map_skill("spells", "gouhunshu");
 
-create_family("ÑÖÂÞµØ¸®", 1, "ÄãºÃ");
+create_family("é˜Žç½—åœ°åºœ", 1, "ä½ å¥½");
 setup();
 
         carry_object("/d/obj/cloth/mangpao")->wear();
@@ -45,4 +45,4 @@ setup();
 //        carry_object("/d/lingtai/obj/putibang")->wield();
 }
 
-ÿ
+ï¿½

@@ -25,14 +25,14 @@ int main(object me, string arg)
 		ob = present(arg, environment(me));
 		if (!ob) ob = find_player(arg);
 		if (!ob) ob = find_living(arg);
-        if (!ob) return notify_fail("ÄãÒª²ì¿´Ë­µÄ×´Ì¬£¿\n");
+        if (!ob) return notify_fail("ä½ è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n");
 	} else
-		return notify_fail("Ö»ÓĞÎ×Ê¦ÄÜ²ì¿´±ğÈËµÄ×´Ì¬¡£\n");
+		return notify_fail("åªæœ‰å·«å¸ˆèƒ½å¯Ÿçœ‹åˆ«äººçš„çŠ¶æ€ã€‚\n");
  
 	my = ob->query_entire_dbase();
  
-	printf(HIR"|"+HIC" ÆøÑª£º %s%4d/ %4d %s(%3d%%)    " +HIR"|"+HIC 
-		" ÄÚÁ¦£º %s%4d / %4d (%3d%%) (+%d)\n" NOR,
+	printf(HIR"|"+HIC" æ°”è¡€ï¼š %s%4d/ %4d %s(%3d%%)    " +HIR"|"+HIC 
+		" å†…åŠ›ï¼š %s%4d / %4d (%3d%%) (+%d)\n" NOR,
 		status_color(my["kee"], my["eff_kee"]),my["kee"],my["eff_kee"],
 		status_color(my["eff_kee"], my["max_kee"]),	
 		my["eff_kee"] * 100 / my["max_kee"],
@@ -42,8 +42,8 @@ int main(object me, string arg)
 		  my["max_force"] * 100 / my["maximum_force"] : 100,
 		my["force_factor"] );
 
-	printf(HIR"|"+HIC" ¾«Éñ£º %s%4d/ %4d %s(%3d%%)    "   +HIR"|"+HIC 
-		" ·¨Á¦£º %s%4d / %4d (%3d%%) (+%d)\n" NOR,
+	printf(HIR"|"+HIC" ç²¾ç¥ï¼š %s%4d/ %4d %s(%3d%%)    "   +HIR"|"+HIC 
+		" æ³•åŠ›ï¼š %s%4d / %4d (%3d%%) (+%d)\n" NOR,
 		status_color(my["sen"], my["eff_sen"]),my["sen"],my["eff_sen"],
 		status_color(my["eff_sen"], my["max_sen"]),	
 		my["eff_sen"] * 100 / my["max_sen"],
@@ -53,7 +53,7 @@ int main(object me, string arg)
 		  my["max_mana"] * 100 / my["maximum_mana"] : 100,
 		my["mana_factor"] );
     
-	printf(HIR"|"+HIW" Ê³Îï£º %s%4d/ %4d           " +HIR"|"+HIW" ÎäÑ§£º %s%d\n" NOR,
+	printf(HIR"|"+HIW" é£Ÿç‰©ï¼š %s%4d/ %4d           " +HIR"|"+HIW" æ­¦å­¦ï¼š %s%d\n" NOR,
 		status_color(my["food"], ob->max_food_capacity()),
 		my["food"], ob->max_food_capacity(),
 		HIB,
@@ -63,17 +63,17 @@ int main(object me, string arg)
 	day = (my["daoxing"] - year * 1000) / 4;
 	hour = (my["daoxing"] - year * 1000 - day * 4) * 3; 
     
-	printf(HIR"|"+HIW" ÒûË®£º %s%4d/ %4d           "  +HIR"|"+HIW" µÀĞĞ£º %s",
+	printf(HIR"|"+HIW" é¥®æ°´ï¼š %s%4d/ %4d           "  +HIR"|"+HIW" é“è¡Œï¼š %s",
 		status_color(my["water"], ob->max_water_capacity()),
 		my["water"], ob->max_water_capacity(), HIM );
     
-	if(year) printf("%sÄê", chinese_number(year));
-	if(day) printf("%sÌì", chinese_number(day));
-	if(hour) printf("%sÊ±³½", chinese_number(hour));
-	if(!year && !day && !hour)  printf("Ã»ÓĞµÀĞĞ");
+	if(year) printf("%så¹´", chinese_number(year));
+	if(day) printf("%så¤©", chinese_number(day));
+	if(hour) printf("%sæ—¶è¾°", chinese_number(hour));
+	if(!year && !day && !hour)  printf("æ²¡æœ‰é“è¡Œ");
 	printf("\n"NOR);
 
-	printf(HIR"|"NOR+CYN" Ç±ÄÜ£º  %s%6d              "  +HIR"|"NOR+CYN" É±Æø£º"+HIR" %s%4d\n"NOR,
+	printf(HIR"|"NOR+CYN" æ½œèƒ½ï¼š  %s%6d              "  +HIR"|"NOR+CYN" æ€æ°”ï¼š"+HIR" %s%4d\n"NOR,
               YEL,
 		(int)ob->query("potential") - (int)ob->query("learned_points"),
 		HIR,
@@ -88,7 +88,7 @@ int main(object me, string arg)
         parry_points = COMBAT_D->skill_power(ob, skill_type,SKILL_USAGE_DEFENSE);
         dodge_points = COMBAT_D->skill_power(ob, "dodge",SKILL_USAGE_DEFENSE);
 
-       printf(HIR"|"NOR+CYN" ±øÆ÷£º  "WHT"%4d                "  +HIR"|"NOR+CYN" ¿ø¼×£º"WHT" %4d\n"NOR,
+       printf(HIR"|"NOR+CYN" å…µå™¨ï¼š  "WHT"%4d                "  +HIR"|"NOR+CYN" ç›”ç”²ï¼š"WHT" %4d\n"NOR,
 		ob->query_temp("apply/damage"),ob->query_temp("apply/armor"));
 
 	return 1;
@@ -111,10 +111,10 @@ string status_color(int current, int max)
 int help(object me)
 {
 	write(@HELP
-Ö¸Áî¸ñÊ½ : hp
-           hp <¶ÔÏóÃû³Æ>                   (Î×Ê¦×¨ÓÃ)
+æŒ‡ä»¤æ ¼å¼ : hp
+           hp <å¯¹è±¡åç§°>                   (å·«å¸ˆä¸“ç”¨)
  
-Õâ¸öÖ¸Áî¿ÉÒÔÏÔÊ¾Äã»òÖ¸¶¨¶ÔÏó(º¬¹ÖÎï)µÄ¾«, Æø, ÉñÊıÖµ¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥æ˜¾ç¤ºä½ æˆ–æŒ‡å®šå¯¹è±¡(å«æ€ªç‰©)çš„ç²¾, æ°”, ç¥æ•°å€¼ã€‚
  
 see also : score
 HELP

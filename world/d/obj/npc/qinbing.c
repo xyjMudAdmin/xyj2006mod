@@ -3,8 +3,8 @@
 inherit NPC;
 void create()
 {
-   set_name("¾ÅÌìÉñ½«", ({ "qinbing" }) );
-   set("long","¾ßÓĞ¼«¸ß·¨Á¦µÄ»¤·¨ÌìÉñ.\n");
+   set_name("ä¹å¤©ç¥å°†", ({ "qinbing" }) );
+   set("long","å…·æœ‰æé«˜æ³•åŠ›çš„æŠ¤æ³•å¤©ç¥.\n");
    set("attitude", "friendly");
    set("class", "fighter");
 
@@ -50,14 +50,14 @@ void create()
 
 void leave()
 {
-   message("vision", name() + "ËÄÖÜÕÅÍûÁËÒ»ÏÂ£¬Ò»ÁïÑÌµØÅÜÁË¡£\n", environment(),
+   message("vision", name() + "å››å‘¨å¼ æœ›äº†ä¸€ä¸‹ï¼Œä¸€æºœçƒŸåœ°è·‘äº†ã€‚\n", environment(),
  this_object() );
    destruct(this_object());
 }
 
 void show(object who)
 {
-   string *cname = ({"ĞŞÂŞÍõ","ÁúÍõ","Ù¤ÙÍÂŞÍõ","Ò¹²æÍõ"});
+   string *cname = ({"ä¿®ç½—ç‹","é¾™ç‹","ä¼½å»ç½—ç‹","å¤œå‰ç‹"});
    string *ename = ({"-jia", "-yi", "-bing", "-ding"});
 
    int current = 0;
@@ -72,7 +72,7 @@ void show(object who)
 
    this_object()->set_name(cname[current-1], ({ (string)who->query("id")+ename[current-1] }) );
 
-   message_vision(HIY"Ìì¿Õ½µÏÂÒ»µÀ½ğ¹â,Ò»¸ö³¤ÏàÆæÌØµÄ»¤·¨´Ó½ğ¹âÖĞ×ß³ö.\n"NOR, who);
+   message_vision(HIY"å¤©ç©ºé™ä¸‹ä¸€é“é‡‘å…‰,ä¸€ä¸ªé•¿ç›¸å¥‡ç‰¹çš„æŠ¤æ³•ä»é‡‘å…‰ä¸­èµ°å‡º.\n"NOR, who);
 
     //set the leader of this bing.
    set("owner_id", (string)who->query("id"));
@@ -85,7 +85,7 @@ void relay_whisper(object me, string msg)
    {
 
      message_vision((string)this_object()->query("name")
-        + "¶Ô×Å$NÀäºßÁËÒ»Éù¡£\n", me);
+        + "å¯¹ç€$Nå†·å“¼äº†ä¸€å£°ã€‚\n", me);
      return;
    }
 
@@ -97,7 +97,7 @@ void relay_whisper(object me, string msg)
        strsrch(msg, "recruit") != -1 )
      return;
 
-   message_vision((string)this_object()->query("name") + "¶Ô×Å$NµãÁËµãÍ·¡£\n", me);
+   message_vision((string)this_object()->query("name") + "å¯¹ç€$Nç‚¹äº†ç‚¹å¤´ã€‚\n", me);
    if (msg)
    {
      remove_call_out ("relaying");

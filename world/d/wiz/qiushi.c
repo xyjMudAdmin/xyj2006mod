@@ -1,4 +1,4 @@
-// qiushi.c ÕâÊÇÓÃÀ´³Í·£Íæ¼ÒÆÆ»µ¼ÍÂÉµÄ
+// qiushi.c è¿™æ˜¯ç”¨æ¥æƒ©ç½šç©å®¶ç ´åçºªå¾‹çš„
 //player prison
 //idea@yqyl
 
@@ -11,12 +11,12 @@ void wizchannel(string result);
 
 void create()
 {
-        set("short",HIW"ÇôÊÒ"NOR);
+        set("short",HIW"å›šå®¤"NOR);
         set("long", @LONG
 
-ÕâÀïÊÇ×¨ÃÅÓÃÀ´¹ØÑºÇô½ûÁ÷Ã¥µÄµØ·½£¬½øÁËÕâÀï¾ÍÖ»ÄÜÀÏÀÏÊµÊµ
-µÄ´ô×Å¡£ËÄÖÜºÚÆáÆáµÄÒ»Æ¬¡£¾ÙÄ¿Ô¶Ì÷ÈÔ¿´²»µ½ÈÎºÎÊÂÎï¡£Â£¶ú
-ÇãÌıÈ´Ìı²»µ½ÈÎºÎÉùÏì¡£
+è¿™é‡Œæ˜¯ä¸“é—¨ç”¨æ¥å…³æŠ¼å›šç¦æµæ°“çš„åœ°æ–¹ï¼Œè¿›äº†è¿™é‡Œå°±åªèƒ½è€è€å®å®
+çš„å‘†ç€ã€‚å››å‘¨é»‘æ¼†æ¼†çš„ä¸€ç‰‡ã€‚ä¸¾ç›®è¿œçœºä»çœ‹ä¸åˆ°ä»»ä½•äº‹ç‰©ã€‚æ‹¢è€³
+å€¾å¬å´å¬ä¸åˆ°ä»»ä½•å£°å“ã€‚
 
 LONG );
 	set("objects", ([
@@ -28,7 +28,7 @@ LONG );
 
         set("valid_startroom", 1);
         set("alternative_unc",1);
-        set("channel_id", "ÇôÊÒ");
+        set("channel_id", "å›šå®¤");
         setup();
 
 //  call_other("/obj/board/heiban_b", "???");
@@ -60,7 +60,7 @@ void init()
         	me->delete("qiushi/temp");
         	if (temp) {
         	me->set("qiushi/note",ttime+"  "+temp);}
-        	else { me->set("qiushi/note",sprintf("%s  %s(%s)½øÈëÇôÊÒ£¬Ô­Òò²»Ïê¡£\n",
+        	else { me->set("qiushi/note",sprintf("%s  %s(%s)è¿›å…¥å›šå®¤ï¼ŒåŸå› ä¸è¯¦ã€‚\n",
         		ttime,me->query("name"),me->query("id")));
         		}
         	
@@ -72,9 +72,9 @@ void init()
 		add_action("block_cmd","",1);  
 
         	message("vision",
-        	HIY "Ö»ÌıÌúÃÅ¿ïµØÒ»Ïì£¬Ò»¸ö¼Ò»ï±»ÈÓÁË½øÀ´£¡\n\n" NOR, environment(me), me);
-        	tell_object( me, HIR "ÒòÎªÄãµÄËù×öËùÎª¶Ô±¾MUDÔì³ÉÁË²»Á¼Ó°Ïì£¬"
-        		+"ËùÒÔ¹ØÄãÀ´ÕâÀï£¬ÈÃÄãºÃºÃ·´Ê¡·´Ê¡£¡\n\n" NOR);
+        	HIY "åªå¬é“é—¨åŒ¡åœ°ä¸€å“ï¼Œä¸€ä¸ªå®¶ä¼™è¢«æ‰”äº†è¿›æ¥ï¼\n\n" NOR, environment(me), me);
+        	tell_object( me, HIR "å› ä¸ºä½ çš„æ‰€åšæ‰€ä¸ºå¯¹æœ¬MUDé€ æˆäº†ä¸è‰¯å½±å“ï¼Œ"
+        		+"æ‰€ä»¥å…³ä½ æ¥è¿™é‡Œï¼Œè®©ä½ å¥½å¥½åçœåçœï¼\n\n" NOR);
         }
         
 }
@@ -83,7 +83,7 @@ int block_cmd1()
 {
 	string verb = query_verb();
 	if (verb=="quit") return 0;
-	tell_object( this_player(),"\n\n¶Ô²»Æğ£¬ÄãÊÜµ½ÁË×îÑÏÀ÷µÄÇô½û£¬ÄãÏÖÔÚÖ»ÄÜÂıÂı×øÀÎ£¬»òÕßÍË³ö" NOR);
+	tell_object( this_player(),"\n\nå¯¹ä¸èµ·ï¼Œä½ å—åˆ°äº†æœ€ä¸¥å‰çš„å›šç¦ï¼Œä½ ç°åœ¨åªèƒ½æ…¢æ…¢åç‰¢ï¼Œæˆ–è€…é€€å‡º" NOR);
 	return 1;
 }
 
@@ -98,7 +98,7 @@ int block_cmd()
   	if (verb=="skills") return 0;
   	if (verb=="score") return 0;
   	if (verb=="hp") return 0;
-  	tell_object( this_player(),"È°Äã»¹ÊÇ¾²Ë¼¹ı´í°É£¬²»ÒªÔÙ¶¯Ê²Ã´»µÖ÷ÒâÁË£¬ÔÚÕâÀïÊÇÊ²Ã´¶¼×ö²»ÁË£¡\n\n" NOR);
+  	tell_object( this_player(),"åŠä½ è¿˜æ˜¯é™æ€è¿‡é”™å§ï¼Œä¸è¦å†åŠ¨ä»€ä¹ˆåä¸»æ„äº†ï¼Œåœ¨è¿™é‡Œæ˜¯ä»€ä¹ˆéƒ½åšä¸äº†ï¼\n\n" NOR);
   	return 1;
 }
 
@@ -116,8 +116,8 @@ void check_in()
 		{	
 			if (criminal[i]->query("food")<50 || criminal[i]->query("water")<50)
 			{
-				tell_object(criminal[i],"×ÜËã¿ÉÒÔ³Ô·¹ÁË£¬Óü×äÈÓÀ´Ò»ÍëÊ£·¹£¬"+
-					"±»ÄãÀÇÍÌ»¢ÑÊµÄ¸É¹ØÁË¡£\n");
+				tell_object(criminal[i],"æ€»ç®—å¯ä»¥åƒé¥­äº†ï¼Œç‹±å’æ‰”æ¥ä¸€ç¢—å‰©é¥­ï¼Œ"+
+					"è¢«ä½ ç‹¼åè™å’½çš„å¹²å…³äº†ã€‚\n");
 				criminal[i]->set("food",150);
 				criminal[i]->set("water",150);
 			}
@@ -134,7 +134,7 @@ void check_in()
 					
 					cname = criminal[i]->query("name") + "("+criminal[i]->query("id")+")";
 					
-					result = sprintf("%s  %s·şĞÌÆÚÂú(%d·ÖÖÓ)£¬×Ô¶¯ÊÍ·Å¡£\n",
+					result = sprintf("%s  %sæœåˆ‘æœŸæ»¡(%dåˆ†é’Ÿ)ï¼Œè‡ªåŠ¨é‡Šæ”¾ã€‚\n",
 							ttime,cname,howlong);
 							
 					old=criminal[i]->query("qiushi/note")+result;
@@ -156,8 +156,8 @@ void takeout(object who)
 	who->move("/d/city/kezhan");
 	who->set("startroom", "/d/city/kezhan");
 	who->save();
-	message_vision("$N±»´ÓÀÎ·¿ÀïÃæ·ÅÁË³öÀ´¡£\n",who);
-	message("system","\n\n   [1;32m "+who->name(1)+"³öÓüÁË, Ï£ÍûËûÄÜ¸Ä¹ı×ÔĞÂ, ÏÂ´Î²»ÒªÔÙ·¸·¨ÁË¡£ [0m\n\n",users());
+	message_vision("$Nè¢«ä»ç‰¢æˆ¿é‡Œé¢æ”¾äº†å‡ºæ¥ã€‚\n",who);
+	message("system","\n\n   [1;32m "+who->name(1)+"å‡ºç‹±äº†, å¸Œæœ›ä»–èƒ½æ”¹è¿‡è‡ªæ–°, ä¸‹æ¬¡ä¸è¦å†çŠ¯æ³•äº†ã€‚ [0m\n\n",users());
 
 }
 

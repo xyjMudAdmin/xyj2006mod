@@ -1,4 +1,4 @@
-// ¿ªÌì±ÙµØ
+// å¼€å¤©è¾Ÿåœ°
 // lestat 2001
 #include <ansi.h>
 
@@ -12,19 +12,19 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕĞ"+HIM"¡¸¿ªÌì±ÙµØ¡¹"+NOR"£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›"+HIM"ã€Œå¼€å¤©è¾Ÿåœ°ã€"+NOR"ï¼Ÿ\n");
 
         if((int)me->query("force") < 150+(int)me->query("force_factor") )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("kee") < 100 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("sanban-axe", 1) <60)
-                return notify_fail("ÄãµÄĞû»¨¸«¼¶±ğ»¹²»¹»£¡\n");
+                return notify_fail("ä½ çš„å®£èŠ±æ–§çº§åˆ«è¿˜ä¸å¤Ÿï¼\n");
         
-        if(me->query("family/family_name") != "½«¾ü¸®")
-                return notify_fail(HIR"¡¸¿ªÌì±ÙµØ¡¹"+NOR"ÊÇ½«¾ü¸®²»´«Ö®ÃÜ£¡\n");
+        if(me->query("family/family_name") != "å°†å†›åºœ")
+                return notify_fail(HIR"ã€Œå¼€å¤©è¾Ÿåœ°ã€"+NOR"æ˜¯å°†å†›åºœä¸ä¼ ä¹‹å¯†ï¼\n");
 
 
 
@@ -46,16 +46,16 @@ int perform(object me, object target)
                         //damage adjustment
                 "both", 
                         //damage type: could be "qi"/"kee", "shen"/"sen", ...default "both"
-                HIC "$NÍ»È»±©ºÈÒ»Éù£¬½«ÊÖÖĞ¾Ş¸«Ğ±ÏòÉÏ¾ÙÆğ£¬È»ºóÔÚ°ë¿ÕÖĞ»®³öÒ»
-µÀÔ²»¡£¬Ëæ¼´¾¶Ö±Ğ±ÏÂÕ¶Ïò$n£¡ÕâÒ»Ë²¼ä£¬$nÖ»¾õµÃºôÎü¶¼Í£Ö¹ÁË£¡\n" NOR,
+                HIC "$Nçªç„¶æš´å–ä¸€å£°ï¼Œå°†æ‰‹ä¸­å·¨æ–§æ–œå‘ä¸Šä¸¾èµ·ï¼Œç„¶ååœ¨åŠç©ºä¸­åˆ’å‡ºä¸€
+é“åœ†å¼§ï¼Œéšå³å¾„ç›´æ–œä¸‹æ–©å‘$nï¼è¿™ä¸€ç¬é—´ï¼Œ$nåªè§‰å¾—å‘¼å¸éƒ½åœæ­¢äº†ï¼\n" NOR,
                         //initial message
-                HIW "½á¹ûÒ»µÀº®¹â´Ó$nµ±Í·Åü¹ı,´ø³öÒ»µØÏÊÑª£¡\n" NOR, 
+                HIW "ç»“æœä¸€é“å¯’å…‰ä»$nå½“å¤´åŠˆè¿‡,å¸¦å‡ºä¸€åœ°é²œè¡€ï¼\n" NOR, 
                         //success message
-                CYN "$n¼±Ã¦·ÉÉíÏòºóÔ¾³öÊıÕÉ£¬²ÅÃãÇ¿¶ãÉÁ¹ıÕâÖÂÃüÒ»»÷£¡\n" NOR, 
+                CYN "$næ€¥å¿™é£èº«å‘åè·ƒå‡ºæ•°ä¸ˆï¼Œæ‰å‹‰å¼ºèº²é—ªè¿‡è¿™è‡´å‘½ä¸€å‡»ï¼\n" NOR, 
                         //fail message
-                HIB "µ«ÊÇ±»$nÒÔÄÚÁ¦Ò»Õğ£¬º®¹âÒ»ÉÁ,·´Ïò$NÅüÁËÏÂÀ´£¡\n" NOR, 
+                HIB "ä½†æ˜¯è¢«$nä»¥å†…åŠ›ä¸€éœ‡ï¼Œå¯’å…‰ä¸€é—ª,åå‘$NåŠˆäº†ä¸‹æ¥ï¼\n" NOR, 
                         //backfire initial message
-                HIB "½á¹ûº®¹â$nÉíÉÏÒ»ÂÓ¶ø¹ı¡£\n" NOR
+                HIB "ç»“æœå¯’å…‰$nèº«ä¸Šä¸€æ è€Œè¿‡ã€‚\n" NOR
                         //backfire hit message. note here $N and $n!!!
         );
 

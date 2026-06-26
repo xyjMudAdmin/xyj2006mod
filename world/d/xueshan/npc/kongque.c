@@ -5,19 +5,19 @@ inherit F_MASTER;
 
 void create()
 {
-	set_name("¿×È¸´óÃ÷Íõ", ({"kongque mingwang", "kongque", "mingwang", "wang"}));
-	set("title",  HIG"·ğÄ¸¿×È¸´óÃ÷ÍõÆĞÈø"NOR);
-	set("gender", "ÄĞĞÔ" );
+	set_name("å­”é›€å¤§æ˜ç‹", ({"kongque mingwang", "kongque", "mingwang", "wang"}));
+	set("title",  HIG"ä½›æ¯å­”é›€å¤§æ˜ç‹è©è¨"NOR);
+	set("gender", "ç”·æ€§" );
 	set("age", 45);
 	set("per", 30);
 	set("str", 30);
-	set("long", "·ï»ËÖ®³¤×Ó£¬ÓÚÑ©É½ÎªÈçÀ´ËùÇÜ£¬À§ÓÚÁéÉ½£¬Îä¹¦¾¡Ê§¡£");
+	set("long", "å‡¤å‡°ä¹‹é•¿å­ï¼Œäºé›ªå±±ä¸ºå¦‚æ¥æ‰€æ“’ï¼Œå›°äºçµå±±ï¼Œæ­¦åŠŸå°½å¤±ã€‚");
 	set("class", "yaomo");
 	set("combat_exp", 5200000);
 
 	set("attitude", "peaceful");
-	create_family("´óÑ©É½", 1, "×æÊ¦");
-//	set("rank_info/respect", "·ğÄ¸");
+	create_family("å¤§é›ªå±±", 1, "ç¥–å¸ˆ");
+//	set("rank_info/respect", "ä½›æ¯");
 	set_skill("unarmed", 250);
 	set_skill("cuixin-zhang", 250);
         set_skill("dodge", 300);
@@ -57,37 +57,37 @@ void create()
 
 void attempt_apprentice(object ob)
 {
-	if( (string)ob->query("class")=="bonze" && (string)ob->query("gender")=="ÄĞĞÔ"  )
+	if( (string)ob->query("class")=="bonze" && (string)ob->query("gender")=="ç”·æ€§"  )
 	{
 		command("kick " + ob->query("id"));
-		command("say ¿ì×ß£¬¿ì×ß£¡ÎÒÒ»¿´µ½ºÍÉĞ¾ÍÓĞÆø¡£\n");
+		command("say å¿«èµ°ï¼Œå¿«èµ°ï¼æˆ‘ä¸€çœ‹åˆ°å’Œå°šå°±æœ‰æ°”ã€‚\n");
 		return;
 	}
 
        if (ob->query("obstacle/number") < 26) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "°İÎÒÎªÊ¦£¬ÒªÏÈÏÈÀú¾¡È¡¾­½ÙÄÑ£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "æ‹œæˆ‘ä¸ºå¸ˆï¼Œè¦å…ˆå…ˆå†å°½å–ç»åŠ«éš¾ï¼\n");
 	command("sigh");
 	return;
 	}
-	if( (string)ob->query("family/family_name")=="´óÑ©É½" ){
+	if( (string)ob->query("family/family_name")=="å¤§é›ªå±±" ){
 		if( (int)ob->query("family/generation") > 2   ){
-			command("say Äã²»ÊÇÎÒµÜµÜµÄÍ½µÜ£¬±¾Íõ²»ÊÕ¡£\n");
+			command("say ä½ ä¸æ˜¯æˆ‘å¼Ÿå¼Ÿçš„å¾’å¼Ÿï¼Œæœ¬ç‹ä¸æ”¶ã€‚\n");
 		}
 		else {
 			if( (int)ob->query("daoxing")+(int)ob->query("combat_exp") >= 1000000 ){
 				command("nod ");
-				command("say ºÃ£¬" + RANK_D->query_respect(ob) + "ºÃºÃ¸úÎÒ¸É£¬½«À´´óÓĞ¿ÉÎª£¡\n");
+				command("say å¥½ï¼Œ" + RANK_D->query_respect(ob) + "å¥½å¥½è·Ÿæˆ‘å¹²ï¼Œå°†æ¥å¤§æœ‰å¯ä¸ºï¼\n");
 				command("recruit " + ob->query("id") );
 			}
 			else {
-				command("say Äã»¹ÊÇÕÒµ½ÎÒµÜµÜ°É¡£\n");
+				command("say ä½ è¿˜æ˜¯æ‰¾åˆ°æˆ‘å¼Ÿå¼Ÿå§ã€‚\n");
 			}
 		}
 	}
 
 	else{
 		command("hmm");
-		command("say ÕâÎ»" + RANK_D->query_respect(ob) + "£¬ÔÚ±¾ÃÅ¿ÉÃ»ÓĞÒ»²½µÇÌìµÄÊÂ¡£\n");
+		command("say è¿™ä½" + RANK_D->query_respect(ob) + "ï¼Œåœ¨æœ¬é—¨å¯æ²¡æœ‰ä¸€æ­¥ç™»å¤©çš„äº‹ã€‚\n");
 	}
 
 	return;
@@ -97,7 +97,7 @@ int recruit_apprentice(object ob)
 {
 	if( ::recruit_apprentice(ob) )
 		ob->set("class", "yaomo");
-    ob->set("title", HBWHT"¿×È¸Ã÷Íõ×ùÏÂº®±ùÊ¹"NOR);
+    ob->set("title", HBWHT"å­”é›€æ˜ç‹åº§ä¸‹å¯’å†°ä½¿"NOR);
 }
 
 void init()
@@ -105,7 +105,7 @@ void init()
 	object ob=this_player();
 
 	::init();
-	if ( ((string)ob->query("gender")=="ÄĞĞÔ") && ((string)ob->query("class")=="bonze") && (random(3) > 1) )
+	if ( ((string)ob->query("gender")=="ç”·æ€§") && ((string)ob->query("class")=="bonze") && (random(3) > 1) )
 	{
 		remove_call_out("greeting");
 		call_out("greeting", 1, ob);
@@ -118,7 +118,7 @@ void greeting(object ob)
 	switch( random(1) ) {
 		case 0:
 			command("kick " + ob->query("id"));
-			command("say ËÀÔôÍº£¡");
+			command("say æ­»è´¼ç§ƒï¼");
 			break;
 	}
 }

@@ -4,10 +4,10 @@ inherit ITEM;
 
 void create()
 {
-	set_name(YEL"¹«ÎÄ"NOR, ({ "gong wen", "wen" }) );
-	set("long", "ÕâÊÇÒ»ÕÅ³¤°²¸®µÄ¹«ÎÄ¡£\n");
+	set_name(YEL"å…¬æ–‡"NOR, ({ "gong wen", "wen" }) );
+	set("long", "è¿™æ˜¯ä¸€å¼ é•¿å®‰åºœçš„å…¬æ–‡ã€‚\n");
 	set_weight(3000);
-	set("unit", "ÕÅ");
+	set("unit", "å¼ ");
 	setup();
 }
 
@@ -16,10 +16,10 @@ string long()
 	object target;
 	
 	if(this_player()!=query("master"))
-		return "ÕâÊÇÒ»ÕÅ³¤°²¸®µÄ¹«ÎÄ¡£\n";
+		return "è¿™æ˜¯ä¸€å¼ é•¿å®‰åºœçš„å…¬æ–‡ã€‚\n";
 	if(objectp(target=query("target")))
-		return sprintf("ÕâÊÇÒ»ÕÅ»§²¿ÉĞÊé½ĞÄãËÍ¸ø%s(%s)µÄ¹«ÎÄ¡£\n"
+		return sprintf("è¿™æ˜¯ä¸€å¼ æˆ·éƒ¨å°šä¹¦å«ä½ é€ç»™%s(%s)çš„å…¬æ–‡ã€‚\n"
 			, YEL+target->name(1)+NOR, 
 			capitalize(target->query("id")));
-	return "ÕâÊÇÒ»ÕÅ³¤°²¸®µÄ¹«ÎÄ¡£\n";
+	return "è¿™æ˜¯ä¸€å¼ é•¿å®‰åºœçš„å…¬æ–‡ã€‚\n";
 }

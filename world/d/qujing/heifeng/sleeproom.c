@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/shandao.c
 
@@ -8,10 +8,10 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ìø·¿");
+  set ("short", "ç¦…æˆ¿");
   set ("long", @LONG
 
-ÕâÀï¾²ÇÄÇÄµÄ£¬ÖĞ¼ä·Å×ÅÒ»¸ö×øµæ£¬ÓÃÀ´×øìø¡£
+è¿™é‡Œé™æ‚„æ‚„çš„ï¼Œä¸­é—´æ”¾ç€ä¸€ä¸ªåå«ï¼Œç”¨æ¥åç¦…ã€‚
 
 LONG);
 
@@ -29,12 +29,12 @@ int do_xiuxi(string arg)
 {
   object me=this_player();
 if( me->query("obstacle/yj") !="done")
-   return notify_fail("Ê²Ã´£¿\n");
+   return notify_fail("ä»€ä¹ˆï¼Ÿ\n");
 if( me->query_temp("jiasha_given"))
 {
-message_vision(HIR"Äã¸ÕÌÉÏÂ×¼±¸ĞİÏ¢£¬\n"NOR,me);
-message_vision(HIR"Í»È»ºöÈ»Ò»Õó»ğÆğ£¬\n"NOR,me);
-message_vision(HIR"ÄãÂíÉÏÆğÉíÈ¥¿´³öÁËÊ²Ã´ÊÂ¡£\n"NOR,me);
+message_vision(HIR"ä½ åˆšèººä¸‹å‡†å¤‡ä¼‘æ¯ï¼Œ\n"NOR,me);
+message_vision(HIR"çªç„¶å¿½ç„¶ä¸€é˜µç«èµ·ï¼Œ\n"NOR,me);
+message_vision(HIR"ä½ é©¬ä¸Šèµ·èº«å»çœ‹å‡ºäº†ä»€ä¹ˆäº‹ã€‚\n"NOR,me);
 me->set_temp("fired",1);
 }
 return 1;

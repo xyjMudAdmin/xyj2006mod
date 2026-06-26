@@ -5,11 +5,11 @@ string type() { return "knowledge"; }
 
 int valid_learn(object me) 
 {
-return notify_fail("发呆大法只能在实际中亲身体会。\n");
+return notify_fail("鍙戝憜澶ф硶鍙兘鍦ㄥ疄闄呬腑浜茶韩浣撲細銆俓n");
         return 1;
 }
 
 int practice_skill(object me)
 {       
-return notify_fail("发呆大法只能在实际中亲身体会。\n");
+return notify_fail("鍙戝憜澶ф硶鍙兘鍦ㄥ疄闄呬腑浜茶韩浣撲細銆俓n");
 }

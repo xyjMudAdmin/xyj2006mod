@@ -6,11 +6,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("Ì«ÉÏÀÏ¾ı", ({"taishang laojun", "laojun"}));
-  set("gender", "ÄĞĞÔ");
+  set_name("å¤ªä¸Šè€å›", ({"taishang laojun", "laojun"}));
+  set("gender", "ç”·æ€§");
   set("age", 50);
   set("per", 25);
-  set("long", "¶µÂÊ¹¬Àï¿´ÊØ°ËØÔÂ¯µÄµÀÊ¿¡£\n");
+  set("long", "å…œç‡å®«é‡Œçœ‹å®ˆå…«å¦ç‚‰çš„é“å£«ã€‚\n");
   set("attitude", "friendly");
   set("max_kee", 200);
   set("max_gin", 200);

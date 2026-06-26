@@ -1,7 +1,7 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
-// pudu.c ÆÕ¶É´Èº½
+// pudu.c æ™®æ¸¡æ…ˆèˆª
 // by New moon 
 // 2000-09-20
 
@@ -38,36 +38,36 @@ int cast(object me, object target)
    if( !target ) target = offensive_target(me);
 
    if((int)me->query_skill("spells") < 100 || (int)me->query_skill("buddhism",1) < 100)
-     return notify_fail("Äã»¹Ã»Ñ§»á[ÆÕ¶É´Èº½]¡£¡£¡£\n");
+     return notify_fail("ä½ è¿˜æ²¡å­¦ä¼š[æ™®æ¸¡æ…ˆèˆª]ã€‚ã€‚ã€‚\n");
 
    if (me->query("env/invisibility")) 
-     return notify_fail("Äã²»ÏÖ·¨Éí£¬ÈçºÎµã»¯ÊÀÈË£¿\n");
+     return notify_fail("ä½ ä¸ç°æ³•èº«ï¼Œå¦‚ä½•ç‚¹åŒ–ä¸–äººï¼Ÿ\n");
    
    if( !target
    ||      !target->is_character()
    ||      target->is_corpse()
    ||      target==me)
-     return notify_fail("ÄãÏëµã»¯Ë­£¿\n");  
+     return notify_fail("ä½ æƒ³ç‚¹åŒ–è°ï¼Ÿ\n");  
    
    if (!me->is_fighting() && (userp(target)))
-      return notify_fail("ÌìÏÂ±¾ÎŞÊÂ£¬ºÎ±Ø×ÔÈÅÖ®£¿\n");
+      return notify_fail("å¤©ä¸‹æœ¬æ— äº‹ï¼Œä½•å¿…è‡ªæ‰°ä¹‹ï¼Ÿ\n");
    
     if((int)me->query("mana") < 500 )
-     return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+     return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
 
    if((int)me->query("sen") < 200 )
-     return notify_fail("ÄãÎŞ·¨¼¯ÖĞ¾«Á¦£¡\n");
+     return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
 
    me->add("mana", -500);
    me->receive_damage("sen",200);
 
  
 
-        if (!wizardp(me)&&me->query("family/family_name") != "ÄÏº£ÆÕÍÓÉ½")
-         return notify_fail("Äã·Ç·ğÃÅµÜ×Ó£¬ÎŞ·¨µã»¯ÊÀÈË\n");
+        if (!wizardp(me)&&me->query("family/family_name") != "å—æµ·æ™®é™€å±±")
+         return notify_fail("ä½ éä½›é—¨å¼Ÿå­ï¼Œæ— æ³•ç‚¹åŒ–ä¸–äºº\n");
         
          if ( me->query_skill("buddhism",1)< 100) 
-             return notify_fail("Äã»¹Ã»ÓĞÑ§»á[ÆÕ¶É´Èº½]......\n");  
+             return notify_fail("ä½ è¿˜æ²¡æœ‰å­¦ä¼š[æ™®æ¸¡æ…ˆèˆª]......\n");  
         spells_skill = target->query_skill_mapped("spells");
         ap = me->query_skill("spells") + me->query("cor");
         dp = target->query_skill("spells",1) + target->query("cps");
@@ -84,7 +84,7 @@ int cast(object me, object target)
         {  
         name = (string)(inv[i])->query("name");
         name = remove_ansi(name);
-        if ( name == "½õÀ½ôÂôÄ" )
+        if ( name == "é”¦æ¾œè¢ˆè£Ÿ" )
                     me->set_temp("condition/carrying_ok", 1);
             
          }      
@@ -93,31 +93,31 @@ int cast(object me, object target)
           pp = pp /2;
           
      if( !present(target, environment(me)) )
-        return notify_fail("Õâ´Î»¹ÊÇµÃÈÄÈË´¦ÇÒÈÄÈË°É¡£\n");
+        return notify_fail("è¿™æ¬¡è¿˜æ˜¯å¾—é¥¶äººå¤„ä¸”é¥¶äººå§ã€‚\n");
             
    if( random(ap+dp) > dp)
    {
     if((string)me->query("family/master_id") == "guanyin pusa" && random(ap1)>random(dp1) ) 
     { 
-      msg = HIC"$NË«ÊÖºÏÊ®£¬Á½ÑÛÎ¢±Õ£¬¿ÚÖĞÇáËĞ£¬È«Éí¶¼Â£ÕÖÔÚÒ»Æ¬Ï¼¹âÖ®ÖĞ¡£µ«Ìı$NÄîµÀ£º\n"NOR;          
+      msg = HIC"$NåŒæ‰‹åˆåï¼Œä¸¤çœ¼å¾®é—­ï¼Œå£ä¸­è½»è¯µï¼Œå…¨èº«éƒ½æ‹¢ç½©åœ¨ä¸€ç‰‡éœå…‰ä¹‹ä¸­ã€‚ä½†å¬$Nå¿µé“ï¼š\n"NOR;          
       switch (random(3))
     {
      case 0:
       { msg += HIC"
-    Èô¶ñÊŞÎ§ÈÆ£¬ÀûÑÀ×¦¿É²À£¬Äî±Ë¹ÛÒôÁ¦£¬¼²×ßÎŞ±ß·½¡£\n
-    òşÉß¼°ÃøĞ«£¬Æø¶¾ÑÌ»ğÈ»£¬Äî±Ë¹ÛÒôÁ¦£¬Ñ°Éù×Ô»ØÈ¥¡£\n
-    ÔÆÀ×¹Ä³¸µç£¬½µ±¢äø´óÓê£¬Äî±Ë¹ÛÒôÁ¦£¬Ó¦Ê±µÃÏûÉ¢......\n"NOR; break;}
+    è‹¥æ¶å…½å›´ç»•ï¼Œåˆ©ç‰™çˆªå¯æ€–ï¼Œå¿µå½¼è§‚éŸ³åŠ›ï¼Œç–¾èµ°æ— è¾¹æ–¹ã€‚\n
+    èŸ’è›‡åŠèŸèï¼Œæ°”æ¯’çƒŸç«ç„¶ï¼Œå¿µå½¼è§‚éŸ³åŠ›ï¼Œå¯»å£°è‡ªå›å»ã€‚\n
+    äº‘é›·é¼“æ£ç”µï¼Œé™é›¹æ¾å¤§é›¨ï¼Œå¿µå½¼è§‚éŸ³åŠ›ï¼Œåº”æ—¶å¾—æ¶ˆæ•£......\n"NOR; break;}
       
     case 1:
       { msg += HIC"
-    ÖÚÉú±»À§¶ò£¬ÎŞÁ¿¿à±éÉí£¬
-    ¹ÛÒôÃîÖÇÁ¦£¬ÄÜ¾ÈÊÀ¼ä¿à......\n"NOR; break; }
+    ä¼—ç”Ÿè¢«å›°å„ï¼Œæ— é‡è‹¦éèº«ï¼Œ
+    è§‚éŸ³å¦™æ™ºåŠ›ï¼Œèƒ½æ•‘ä¸–é—´è‹¦......\n"NOR; break; }
     case 2:
       { msg += HIC"
-    ÈôÓĞÎŞÁ¿°ÙÇ§ÍòÒÚÖÚÉú£¬ÊÜÖî¿àÄÕ£¬
-    ÎÅÊÇ¹ÛÊÀÒôÆĞÈø£¬Ò»ĞÄ³ÆÃû£¬¹ÛÊÀÒôÆĞÈø¼´Ê±¹ÛÆäÒôÉù£¬½ÔµÃ½âÍÑ¡£
-    ÈôÓĞ³ÖÊÇ¹ÛÊÀÒôÆĞÈøÃûÕß¡£ÉèÈë´ó»ğ£¬»ğ²»ÄÜÉÕ£¬ÓÉÊÇÆĞÈøÍşÉñÁ¦¹Ê¡£
-    ÈôÎª´óË®ËùÆ¯£¬³ÆÆäÃûºÅ£¬¼´µÃÇ³´¦......\n"NOR; break; }
+    è‹¥æœ‰æ— é‡ç™¾åƒä¸‡äº¿ä¼—ç”Ÿï¼Œå—è¯¸è‹¦æ¼ï¼Œ
+    é—»æ˜¯è§‚ä¸–éŸ³è©è¨ï¼Œä¸€å¿ƒç§°åï¼Œè§‚ä¸–éŸ³è©è¨å³æ—¶è§‚å…¶éŸ³å£°ï¼Œçš†å¾—è§£è„±ã€‚
+    è‹¥æœ‰æŒæ˜¯è§‚ä¸–éŸ³è©è¨åè€…ã€‚è®¾å…¥å¤§ç«ï¼Œç«ä¸èƒ½çƒ§ï¼Œç”±æ˜¯è©è¨å¨ç¥åŠ›æ•…ã€‚
+    è‹¥ä¸ºå¤§æ°´æ‰€æ¼‚ï¼Œç§°å…¶åå·ï¼Œå³å¾—æµ…å¤„......\n"NOR; break; }
     
       }
           
@@ -139,13 +139,13 @@ int cast(object me, object target)
                              if (target->query("mana")<0) target->set("mana",0);
                 }
                       
-       msg += HIR"²»Öª²»¾õÖĞ$n¾¹È»ÒÑÀáÁ÷ÂúÃæ£¬à«à«µØÄîµ½£º°ÕÁË£¬°ÕÁË......\n"NOR;
+       msg += HIR"ä¸çŸ¥ä¸è§‰ä¸­$nç«Ÿç„¶å·²æ³ªæµæ»¡é¢ï¼Œå–ƒå–ƒåœ°å¿µåˆ°ï¼šç½¢äº†ï¼Œç½¢äº†......\n"NOR;
                
        if(objectp(weapon) && ( me->query_temp("condition/carrying_ok") || random(10)>7 ) )
           {
             weapon->unequip();
             weapon->move(environment(target));  
-            msg+="$n¶ªÏÂÊÖÖĞµÄ"+weapon->query("name")+"£¬Ì¾µÀ£º¡°"+RANK_D->query_self(me)+"½ñÈÕÊ¼ÎÅ´óµÀ£¬Ô¸ÒâÒÀ¹éÎÒ·ğ£¡\n"NOR;
+            msg+="$nä¸¢ä¸‹æ‰‹ä¸­çš„"+weapon->query("name")+"ï¼Œå¹é“ï¼šâ€œ"+RANK_D->query_self(me)+"ä»Šæ—¥å§‹é—»å¤§é“ï¼Œæ„¿æ„ä¾å½’æˆ‘ä½›ï¼\n"NOR;
           }
              message_vision(msg,me,target);         
              COMBAT_D->report_sen_status(target);
@@ -153,10 +153,10 @@ int cast(object me, object target)
     
                         else
                          {
-                           msg = HIW"$NÀ÷ÉùºÈµÀ£º·ÅÏÂÍÀµ¶£¬Á¢µØ³É·ğ£¡·ÅÏÂÍÀµ¶£¬Á¢µØ³É·ğ£¡£¡·ÅÏÂÍÀµ¶£¬Á¢µØ³É·ğ£¡£¡£¡\n"NOR;
+                           msg = HIW"$Nå‰å£°å–é“ï¼šæ”¾ä¸‹å± åˆ€ï¼Œç«‹åœ°æˆä½›ï¼æ”¾ä¸‹å± åˆ€ï¼Œç«‹åœ°æˆä½›ï¼ï¼æ”¾ä¸‹å± åˆ€ï¼Œç«‹åœ°æˆä½›ï¼ï¼ï¼\n"NOR;
                            if (random(ap1+ap1)>random(dp1)) 
                              {
-                               msg += HIW"Ö»¼û$n¾«Éñ»Ğã±£¬ÉíÌåÒ¡Ò¡Óû×¹£¡\n"NOR;
+                               msg += HIW"åªè§$nç²¾ç¥ææƒšï¼Œèº«ä½“æ‘‡æ‘‡æ¬²å ï¼\n"NOR;
                                message_vision(msg,me,target);         
                                COMBAT_D->report_sen_status(target);
                                target->receive_damage("sen", pp);  
@@ -168,7 +168,7 @@ int cast(object me, object target)
    
                               else {
                     if (spells_skill) {
-       msg += HIW"$nÄ¬ÔË"+CHINESE_D->chinese(spells_skill)+HIW"£¬Ò»Éù´óºÈ£ººÎÈËÔÚ´Ë×°ÉñÅª¹í£¡\n"NOR;                             
+       msg += HIW"$né»˜è¿"+CHINESE_D->chinese(spells_skill)+HIW"ï¼Œä¸€å£°å¤§å–ï¼šä½•äººåœ¨æ­¤è£…ç¥å¼„é¬¼ï¼\n"NOR;                             
        message_vision(msg,me,target);         
                  
        if ( !me->query_temp("condition/carrying_ok") )
@@ -192,7 +192,7 @@ int cast(object me, object target)
                  return 3+random(4);
         }
    
-         message_vision(HIR"$n¹ş¹ş´óĞ¦£º¡°ÎÒÃüÓÉÎÒ²»ÓÉÈË£¬ÒªÄãÕâ"+RANK_D->query_rude(me)+"À´ßëß¶Ğ©Ê²Ã´!\n"NOR,me,target);     
+         message_vision(HIR"$nå“ˆå“ˆå¤§ç¬‘ï¼šâ€œæˆ‘å‘½ç”±æˆ‘ä¸ç”±äººï¼Œè¦ä½ è¿™"+RANK_D->query_rude(me)+"æ¥å” å¨äº›ä»€ä¹ˆ!\n"NOR,me,target);     
          
          return 3+random(4);     
 }

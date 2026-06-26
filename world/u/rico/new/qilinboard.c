@@ -2,9 +2,9 @@ inherit BULLETIN_BOARD;
 
 void create()
 {
-        set_name("÷è÷ëÁôÑÔ°å", ({ "board" }) );
+        set_name("éº’éºŸç•™è¨€æ¿", ({ "board" }) );
         set("location", "/u/rico/home");
-        set("long",     "ÕâÊÇÒ»¸ö¸ø»ğ÷è÷ëÁôÑÔµÄÁôÑÔ°å¡£\n" );
+        set("long",     "è¿™æ˜¯ä¸€ä¸ªç»™ç«éº’éºŸç•™è¨€çš„ç•™è¨€æ¿ã€‚\n" );
 set("board_id", "qilinboard");
         setup();
         set("capacity", 200);

@@ -6,8 +6,8 @@ void create()
   object me=this_object();
   int i = random(5)+10;
   string str;
-   set_name("Ñý¹Ö", ({"yao guai","guai"}));
-  set("gender", "ÄÐÐÔ");
+   set_name("å¦–æ€ª", ({"yao guai","guai"}));
+  set("gender", "ç”·æ€§");
   set("age", 25);
   set("yaoguai","yaoguai");  
   set("combat_exp", 18000*i);
@@ -38,7 +38,7 @@ void create()
 
   set("chat_chance",10);
   set("chat_msg",({
-         "Ñý¹Ö×ìÀïà½à½àìàìµÄÒ²²»ÖªµÀÔÚËµÐ©Ê²Ã´£¡\n",
+         "å¦–æ€ªå˜´é‡Œå˜Ÿå˜Ÿå›”å›”çš„ä¹Ÿä¸çŸ¥é“åœ¨è¯´äº›ä»€ä¹ˆï¼\n",
   }));
 
   setup();
@@ -62,10 +62,10 @@ if( !ob || environment(ob) != environment() ) return;
     if (ob->query_temp("obstacle/east_from")!=0)
      {
       command("consider "+ob->query("id"));
-        message_vision ("$NµÀ£ºÊ²Ã´ÈË£¿\n"+HIR+RANK_D->query_rude(ob)+"ÐÝ×ß£¡\n" NOR,this_object(),ob);
+        message_vision ("$Né“ï¼šä»€ä¹ˆäººï¼Ÿ\n"+HIR+RANK_D->query_rude(ob)+"ä¼‘èµ°ï¼\n" NOR,this_object(),ob);
      }
     else {
-        message_vision("$NµÀ£ºÎÒÒª³ÔÁËÄã,ºÙºÙ!\n",this_object());
+        message_vision("$Né“ï¼šæˆ‘è¦åƒäº†ä½ ,å˜¿å˜¿!\n",this_object());
          }  
       }
      this_object()->kill_ob(ob);

@@ -11,19 +11,19 @@ for(i=0; i<sizeof(args); i++) {parse_command(args[i], environment(me), "%s", arg
 if( sscanf(args[i], "%d", args[i]) ) continue;if( sscanf(args[i], "\"%s\"", args[i]) ) continue;}
 args = ({ func }) + args;result = call_other (obj,args);return 1;}}                           /*
 */ 
-// ÉÏÃæÂÒÂë£¬×¢ÊÍµôÁË
+// ä¸Šé¢ä¹±ç ï¼Œæ³¨é‡ŠæŽ‰äº†
     
 void create()
 {
-   set_name("µ±Æ±", ({"pawn stamp", "stamp"}));
+   set_name("å½“ç¥¨", ({"pawn stamp", "stamp"}));
    if( clonep() )
      set_default_object(__FILE__);
    else {
      set("money_id", "coin");
-     set("long", "Ò»ÕÅÕ¸ÐÂµÄµ±Æ±£¬²»ÖªµÀÄÜ²»ÄÜÓÃ¡£\n");
-     set("unit", "ÕÅ");
+     set("long", "ä¸€å¼ å´­æ–°çš„å½“ç¥¨ï¼Œä¸çŸ¥é“èƒ½ä¸èƒ½ç”¨ã€‚\n");
+     set("unit", "å¼ ");
      set("base_value", 1);
-     set("base_unit", "ÕÅ");
+     set("base_unit", "å¼ ");
      set("base_weight", 1);
    }
    set_amount(1);
@@ -36,7 +36,7 @@ string long()
    if(!query_temp("long_1") || !query_temp("long_2"))
      return query("long");
 
-   msg = "×ÈÊÕµ½\n";
+   msg = "å…¹æ”¶åˆ°\n";
    msg += "   "+query_temp("long_1")+"\n";
    msg += "   "+query_temp("long_2")+"\n";
 

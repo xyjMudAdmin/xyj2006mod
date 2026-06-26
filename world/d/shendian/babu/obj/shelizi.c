@@ -6,13 +6,13 @@ inherit F_UNIQUE;
 
 void create()
 {
-  set_name(HIR"ÉáÀû×Ó"NOR, ({"sheli zi"}));
+  set_name(HIR"èˆåˆ©å­"NOR, ({"sheli zi"}));
   set_weight(800);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("long", "ÌìÉñµÛÊÍ×ø»¯ËùĞÎ³ÉµÄÉáÀû×Ó¡£\n");
-     set("unit", "¸ö");
+    set("long", "å¤©ç¥å¸é‡ŠååŒ–æ‰€å½¢æˆçš„èˆåˆ©å­ã€‚\n");
+     set("unit", "ä¸ª");
     set("material", "bone");
   }
  set("no_sell", 1);
@@ -35,86 +35,86 @@ int do_mo(string arg)
         object ob;
 
         if(who->is_fighting())
-           return notify_fail("´òÍêÁËÔÙËµ¡£\n");
+           return notify_fail("æ‰“å®Œäº†å†è¯´ã€‚\n");
         if(who->is_busy())
-           return notify_fail("ÄãÕıÃ¦×ÅÄØ!\n");
+           return notify_fail("ä½ æ­£å¿™ç€å‘¢!\n");
     if (!arg)
- return notify_fail("ÄãÏëÈÃÉáÀû×Ó±ä³ÉÊ²Ã´±øÆ÷£¿(sword blade stick hammer fork axe spear staff whip mace)\n");
+ return notify_fail("ä½ æƒ³è®©èˆåˆ©å­å˜æˆä»€ä¹ˆå…µå™¨ï¼Ÿ(sword blade stick hammer fork axe spear staff whip mace)\n");
         else 
         {
                 sscanf(arg,"%s",type);
                         switch(type)
                         {
                         case "sword":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" Õ¿Â¬"NOR+HIW"½£ \n"NOR,who);
- message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" Õ¿Â¬"+HIW"½£ "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" æ¹›å¢"NOR+HIW"å‰‘ \n"NOR,who);
+ message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" æ¹›å¢"+HIW"å‰‘ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
 
         ob = new("/d/shendian/babu/obj/gujian");
          ob->move(who);
         destruct(this_object());
                                 break;
                          case "blade":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" ³ÁÓã"NOR+HIW"µ¶ \n"NOR,who);
-  message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" ³ÁÓã"+HIW"µ¶ "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" æ²‰é±¼"NOR+HIW"åˆ€ \n"NOR,who);
+  message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" æ²‰é±¼"+HIW"åˆ€ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
          ob = new("/d/shendian/babu/obj/gudao");
           ob->move(who);
          destruct(this_object());
                                  break;
                         case "stick":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" ÖØÔÆ"NOR+HIW"¹÷ \n"NOR,who);
-   message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" ÖØÔÆ"+HIW"¹÷ "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" é‡äº‘"NOR+HIW"æ£ \n"NOR,who);
+   message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" é‡äº‘"+HIW"æ£ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/gustick");
          ob->move(who);
         destruct(this_object());
                                 break;
                         case "hammer":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" Ò÷Áú"NOR+HIW"´¸ \n"NOR,who);
- message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" Ò÷Áú"+HIW"´¸ "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" åŸé¾™"NOR+HIW"é”¤ \n"NOR,who);
+ message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" åŸé¾™"+HIW"é”¤ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/guhammer");
          ob->move(who);
         destruct(this_object());
                                 break;
                         case "fork":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" ¹Â·ï"NOR+HIW"²æ \n"NOR,who);
-  message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" ¹Â·ï"+HIW"²æ "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" å­¤å‡¤"NOR+HIW"å‰ \n"NOR,who);
+  message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" å­¤å‡¤"+HIW"å‰ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/gufork");
          ob->move(who);
         destruct(this_object());
                                 break;
                         case "axe":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" ±ÅÈª"NOR+HIW"¸« \n"NOR,who);
- message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" ±ÅÈª"+HIW"¸« "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" è¿¸æ³‰"NOR+HIW"æ–§ \n"NOR,who);
+ message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" è¿¸æ³‰"+HIW"æ–§ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/guaxe");
          ob->move(who);
         destruct(this_object());
                                 break;
                         case "spear":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" ÌáÂ¯"NOR+HIW"Ç¹ \n"NOR,who);
- message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR"ÌáÂ¯"+HIW"Ç¹"NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" æç‚‰"NOR+HIW"æª \n"NOR,who);
+ message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR"æç‚‰"+HIW"æª"NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/guqiang");
          ob->move(who);
         destruct(this_object());
                                 break;
                         case "staff":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" ½µÁú"NOR+HIW"ÕÈ \n"NOR,who);
-message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR"½µÁú"+HIW"ÕÈ"NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" é™é¾™"NOR+HIW"æ– \n"NOR,who);
+message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR"é™é¾™"+HIW"æ–"NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/gustaff");
          ob->move(who);
         destruct(this_object());
                                 break;
                        case "whip":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" Äı¾ø"NOR+HIW"±Ş \n"NOR,who);
-message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½"+HIR" Äı¾ø"+HIW"±Ş "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" å‡ç»"NOR+HIW"é­ \n"NOR,who);
+message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°"+HIR" å‡ç»"+HIW"é­ "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
         ob = new("/d/shendian/babu/obj/guwhip");
          ob->move(who);
         destruct(this_object());
                                 break;
                 case "mace":
-message_vision(WHT"\n$NÇáÇáµÄÃşÁËÒ»ÏÂ"NOR+HIR"ÉáÀû×Ó"NOR+WHT"£¬Ö»¼û°×¹âÒ»ÉÁ£¬"+
-HIR" ÉáÀû×Ó "NOR+WHT"²»ÓÉ×ÔÖ÷µÄÉ¢¿ª£¬ĞÎ³ÉÒ»°Ñ"NOR+HIR" µ¤·ï"NOR+HIW"ïµ \n"NOR,who);
+message_vision(WHT"\n$Nè½»è½»çš„æ‘¸äº†ä¸€ä¸‹"NOR+HIR"èˆåˆ©å­"NOR+WHT"ï¼Œåªè§ç™½å…‰ä¸€é—ªï¼Œ"+
+HIR" èˆåˆ©å­ "NOR+WHT"ä¸ç”±è‡ªä¸»çš„æ•£å¼€ï¼Œå½¢æˆä¸€æŠŠ"NOR+HIR" ä¸¹å‡¤"NOR+HIW"é” \n"NOR,who);
 
- message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+who->query
-("name")+"ÄÃµ½"+HIR" µ¤·ï"+HIW"ïµ "NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+ message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+who->query
+("name")+"æ‹¿åˆ°"+HIR" ä¸¹å‡¤"+HIW"é” "NOR+YEL"äº†ï¼\n\n"+NOR,users() );
 
 
         ob = new("/d/shendian/babu/obj/gumace");

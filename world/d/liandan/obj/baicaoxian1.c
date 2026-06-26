@@ -1,17 +1,17 @@
 #include <ansi.h>
 inherit NPC;
 
-string *list=({"Ãµ¹åÏÉ×Ó","ÜÔÀòÏÉ×Ó","ÔÂ¼¾ÏÉ×Ó","Ü½ÈØÏÉ×Ó", });
+string *list=({"çŽ«ç‘°ä»™å­","èŒ‰èŽ‰ä»™å­","æœˆå­£ä»™å­","èŠ™è“‰ä»™å­", });
         
 void create()
 {
         set_name(list[random(sizeof(list))],({ "baicao xian", "baicao xianzi" }));
-        set("title",MAG"°Ù»¨ÏÉ×Ó"NOR);
+        set("title",MAG"ç™¾èŠ±ä»™å­"NOR);
         set("per",random(5)+35);
-        set("rank_info/respect", "°Ù»¨ÏÉ×Ó");
-        set("long", "ÃÀÀöµÄ»¨ÏÉ×Ó¡£\n");
-        set("gender", "Å®ÐÔ");
-       set("family/family_name","ÔÂ¹¬");
+        set("rank_info/respect", "ç™¾èŠ±ä»™å­");
+        set("long", "ç¾Žä¸½çš„èŠ±ä»™å­ã€‚\n");
+        set("gender", "å¥³æ€§");
+       set("family/family_name","æœˆå®«");
         set("chat_chance_combat", 60);
        set("chat_msg_combat", ({
         (: cast_spell, "arrow" :),
@@ -31,8 +31,8 @@ void init()
 void leave()
 {
         message("vision",
-		 name() + "à«à«µØËµµÀ:µÃÈÄÈË´¦ÇÒÈÄÈË,ÎÒÏÈ×ßÁË£¡\n\n"
-		+ name() + "¹îÒìµØ¶ÔÄãÒ»»ÓÒÂÐä,ÏûÊ§ÔÚÒ»Õó¿ñ·çµ±ÖÐ¡£\n" , environment(),this_object() );
+		 name() + "å–ƒå–ƒåœ°è¯´é“:å¾—é¥¶äººå¤„ä¸”é¥¶äºº,æˆ‘å…ˆèµ°äº†ï¼\n\n"
+		+ name() + "è¯¡å¼‚åœ°å¯¹ä½ ä¸€æŒ¥è¡£è¢–,æ¶ˆå¤±åœ¨ä¸€é˜µç‹‚é£Žå½“ä¸­ã€‚\n" , environment(),this_object() );
 	        destruct(this_object());
 }
 
@@ -58,7 +58,7 @@ void copyskill(object ob,object me)
 {      
         int i, eff_dx, ski;
         ski=me->query_skill("spells",1)*1.2;
-        // È¡spells×î¸ßµÈ¼¶,È¡ÇÉËã·¨¡¡¾øÃÜ¡¡²»ÄÜ¹«²¼Å¶
+        // å–spellsæœ€é«˜ç­‰çº§,å–å·§ç®—æ³•ã€€ç»å¯†ã€€ä¸èƒ½å…¬å¸ƒå“¦
         ob->set("str",me->query("str"));
         ob->set("int",me->query("int"));
         ob->set("con",me->query("con"));

@@ -5,11 +5,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("Å®×Ó", ({"nu zi", "nu", "zi"}));
-  set("gender", "Å®ÐÔ");
+  set_name("å¥³å­", ({"nu zi", "nu", "zi"}));
+  set("gender", "å¥³æ€§");
     set("long",@LONG
-±ù¼¡²ØÓñ¹Ç£¬ÉÀÁìÂ¶ËÖÐØ¡£ÁøÃ¼»ý´ä÷ì£¬ÐÓÑÛÉÁÒøÐÇ¡£
-ÔÂÏéÈÝÒÇÇÎ£¬ÌìÈ»ÐÔ¸ñÇå¡£ÌåËÆÑà²ØÁø£¬ÉùÈçÝºßùÁÖ¡£
+å†°è‚Œè—çŽ‰éª¨ï¼Œè¡«é¢†éœ²é…¥èƒ¸ã€‚æŸ³çœ‰ç§¯ç¿ é»›ï¼Œæçœ¼é—ªé“¶æ˜Ÿã€‚
+æœˆç¥¥å®¹ä»ªä¿ï¼Œå¤©ç„¶æ€§æ ¼æ¸…ã€‚ä½“ä¼¼ç‡•è—æŸ³ï¼Œå£°å¦‚èŽºå•­æž—ã€‚
 LONG);
   set("age", 18);
   set("con", 20);
@@ -57,7 +57,7 @@ void init()
       present("fu ren",where) ||
       present("gong gong",where))
   {
-    if (where->query("short") == "É½Ê¯ÆÂ")
+    if (where->query("short") == "å±±çŸ³å¡")
     {
       load_object("/obj/empty");
       me->move("/obj/empty");
@@ -84,7 +84,7 @@ void greeting (object me, object who)
 
   if (who && interactive(who))
   {
-     message_vision ("$N¶Ô$n½¿ÉùµÀ£º¡°$p£¬Ò»Â·ÐÁ¿àÁË£¬³ÔµãÅ«¼Ò×öµÄÃ×·¹°É!\n",me,who);
+     message_vision ("$Nå¯¹$nå¨‡å£°é“ï¼šâ€œ$pï¼Œä¸€è·¯è¾›è‹¦äº†ï¼Œåƒç‚¹å¥´å®¶åšçš„ç±³é¥­å§!\n",me,who);
   }
 }
 
@@ -102,7 +102,7 @@ void die()
 
   if (ob)
     ob->set_temp("obstacle/baigudong_nuzi_killed",1);
-  message_vision ("\n$NÒ»Éù²Ò½Ð£¬ÆË·­ÔÚµØËÀÁË¡£\n",me);
+  message_vision ("\n$Nä¸€å£°æƒ¨å«ï¼Œæ‰‘ç¿»åœ¨åœ°æ­»äº†ã€‚\n",me);
   command ("drop mi fan");
   command ("drop mian jin");
   corpse = CHAR_D->make_corpse(me,ob);

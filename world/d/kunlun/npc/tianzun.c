@@ -3,15 +3,15 @@ inherit F_MASTER;
 #include <ansi.h>
 void create()
 {
-       set_name(HIW"ÔªÊ¼Ìì×ğ"NOR, ({"yuanshi tianzun","tianzun", "master"}));
-       set("long", "À¥ÂØÓñĞé¶´×æÊ¦Ò¯£¬ÂúÍ·°×·¢µÄÀÏÈË£¬Á½ÑÛ¾¼¾¼ÓĞÉñ¡£\n");
-       set("title", HIW"µÀ·¨"NOR);
-       set("gender", "ÄĞĞÔ");
+       set_name(HIW"å…ƒå§‹å¤©å°Š"NOR, ({"yuanshi tianzun","tianzun", "master"}));
+       set("long", "æ˜†ä»‘ç‰è™šæ´ç¥–å¸ˆçˆ·ï¼Œæ»¡å¤´ç™½å‘çš„è€äººï¼Œä¸¤çœ¼ç‚¯ç‚¯æœ‰ç¥ã€‚\n");
+       set("title", HIW"é“æ³•"NOR);
+       set("gender", "ç”·æ€§");
        set("age", 100);
         set("class", "shen");
        set("attitude", "friendly");
        set("shen_type", 1);
-       set("rank_info/respect", "ÀÏÊ¦×æ");
+       set("rank_info/respect", "è€å¸ˆç¥–");
        set("per", 40);
        set("int", 30);
        set("max_kee", 5000);
@@ -49,7 +49,7 @@ void create()
         map_skill("sword", "wugou-jian");
         map_skill("unarmed", "kaitian-zhang");
         
-create_family("À¥ÂØÉ½ÓñĞé¶´", 1, "À¶");
+create_family("æ˜†ä»‘å±±ç‰è™šæ´", 1, "è“");
 setup();
 
         carry_object("/d/lingtai/obj/shoe")->wear();
@@ -58,38 +58,38 @@ setup();
 
 void attempt_apprentice(object ob)
 {       ob=this_player();
-        if( (string)ob->query("family/family_name")=="À¥ÂØÉ½ÓñĞé¶´") {
+        if( (string)ob->query("family/family_name")=="æ˜†ä»‘å±±ç‰è™šæ´") {
         if ((int)ob->query("daoxing") < 500000 ) {
-        command("say ÓûÏë³ÉÏÉ£¬µÀĞÖµÄµÀĞĞÊÇ²»ÊÇ²îÁËµã£¿£¬" + RANK_D->query_respect(ob) + "»¹Ğè¶à¼ÓÅ¬Á¦²ÅÄÜÔçÎò´óµÀ¡£\n");
+        command("say æ¬²æƒ³æˆä»™ï¼Œé“å…„çš„é“è¡Œæ˜¯ä¸æ˜¯å·®äº†ç‚¹ï¼Ÿï¼Œ" + RANK_D->query_respect(ob) + "è¿˜éœ€å¤šåŠ åŠªåŠ›æ‰èƒ½æ—©æ‚Ÿå¤§é“ã€‚\n");
         return;
         }
 /*
         if( (int)ob->query("pending/kick_out")) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "·´¸´ÎŞ³££¬ÀÏ·ò²»Ô­ÔÙÊÕÄãÎªÍ½ÁË£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "åå¤æ— å¸¸ï¼Œè€å¤«ä¸åŸå†æ”¶ä½ ä¸ºå¾’äº†ï¼\n");
         command("sigh");
         return;
         }
 */
         if ((int)ob->query_int() < 35) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÎòĞÔÌ«µÍ£¬¿ÖÅÂÊÕÁËÄãÒ²ÄÑÓĞ×÷Îª£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "æ‚Ÿæ€§å¤ªä½ï¼Œææ€•æ”¶äº†ä½ ä¹Ÿéš¾æœ‰ä½œä¸ºï¼\n");
         command("sigh");
         return;
         }
         if( (int)ob->query_skill("yuxu-spells", 1) < 150 ) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "¶ÔÎÒÓñĞéÏÉ·¨Áì»á»¹²»¹»Éî£¬ÏÖÔÚÊÕÄãÄãÒ²ºÜÄÑÁìÎòÎÒµÄ½²½â£¬²»Èç×÷°Õ£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "å¯¹æˆ‘ç‰è™šä»™æ³•é¢†ä¼šè¿˜ä¸å¤Ÿæ·±ï¼Œç°åœ¨æ”¶ä½ ä½ ä¹Ÿå¾ˆéš¾é¢†æ‚Ÿæˆ‘çš„è®²è§£ï¼Œä¸å¦‚ä½œç½¢ï¼\n");
         command("sigh");
         return;
         }
         command("smile");
-        command("say ºÜºÃ£¬" + RANK_D->query_respect(ob) + "¶à¼ÓÅ¬Á¦£¬ËûÈÕ±Ø¶¨ÓĞ³É¡£");
+        command("say å¾ˆå¥½ï¼Œ" + RANK_D->query_respect(ob) + "å¤šåŠ åŠªåŠ›ï¼Œä»–æ—¥å¿…å®šæœ‰æˆã€‚");
        command("recruit " + ob->query("id") );
-       ob->set("title", "ÔªÊ¼Ìì×ğµÕ´«µÜ×Ó"); 
-    message("system", HIY"À¥ÂØÉ½ÓñĞé¶´ÓÖ¶àÁËÒ»¸öµÜ×Ó  "+this_player()->name()+HIW"
-                     À¥ÂØÉ½ÓñĞé¶´µÄÊÆÁ¦¼ÓÇ¿ÁË¡£\n"NOR,users());
+       ob->set("title", "å…ƒå§‹å¤©å°Šå«¡ä¼ å¼Ÿå­"); 
+    message("system", HIY"æ˜†ä»‘å±±ç‰è™šæ´åˆå¤šäº†ä¸€ä¸ªå¼Ÿå­  "+this_player()->name()+HIW"
+                     æ˜†ä»‘å±±ç‰è™šæ´çš„åŠ¿åŠ›åŠ å¼ºäº†ã€‚\n"NOR,users());
         return;
         }
         command("shake");
-        command("say ÀÏ·ò²»ÊÕÍâÃÅµÜ×Ó£¬" + RANK_D->query_respect(ob) + "»¹ÊÇÁíÑ°ËûÈË°É£¡\n");
+        command("say è€å¤«ä¸æ”¶å¤–é—¨å¼Ÿå­ï¼Œ" + RANK_D->query_respect(ob) + "è¿˜æ˜¯å¦å¯»ä»–äººå§ï¼\n");
         return;
 }
 int recruit_apprentice(object ob)
@@ -100,16 +100,16 @@ int recruit_apprentice(object ob)
 
 int accept_fight(object me, object ob)
 {       ob=this_player();
-        command("say " + RANK_D->query_rude(ob) + "É±ĞÄÌ«ÖØ£¬¿Ö»ö²»¾ÃÒÑ£¡\n");
+        command("say " + RANK_D->query_rude(ob) + "æ€å¿ƒå¤ªé‡ï¼Œæç¥¸ä¸ä¹…å·²ï¼\n");
         return 0;
 }
 void die()
 {
 
         if( environment() ) {
-        message("sound", "\n\nÔªÊ¼Ìì×ğÎ¢ÖåÃ¼Í·£¬µÀ£ºÕâ¼Ò»ïÕâÃ´À÷º¦£¬Ò²°Õ£¡£¡£¡\n\n", environment());
+        message("sound", "\n\nå…ƒå§‹å¤©å°Šå¾®çš±çœ‰å¤´ï¼Œé“ï¼šè¿™å®¶ä¼™è¿™ä¹ˆå‰å®³ï¼Œä¹Ÿç½¢ï¼ï¼ï¼\n\n", environment());
         command("sigh");
-        message("sound", "\nÔªÊ¼Ìì×ğÉíĞÎÒ»×ª£¬¼ÜÆğÒ»¶äÁ«»¨·ÉÉÏÌì¿Õ¡£¡£¡£\n\n", environment());
+        message("sound", "\nå…ƒå§‹å¤©å°Šèº«å½¢ä¸€è½¬ï¼Œæ¶èµ·ä¸€æœµè²èŠ±é£ä¸Šå¤©ç©ºã€‚ã€‚ã€‚\n\n", environment());
         }
 
         destruct(this_object());

@@ -6,9 +6,9 @@ int my_randommove();
 void create()
 {
   set("bad",1);
-   set_name("Ò°Öí¹Ö", ({"yezhu guai"}) );
-   if(random(2)) set("gender", "ÄĞĞÔ" );
-   else set("gender","Å®ĞÔ" );
+   set_name("é‡çŒªæ€ª", ({"yezhu guai"}) );
+   if(random(2)) set("gender", "ç”·æ€§" );
+   else set("gender","å¥³æ€§" );
    
    set("age", 30);
    set("long", "\n");
@@ -300,7 +300,7 @@ if (max_mana<30*skillmax/2) max_mana=25*skillmax/2;
 void leave()
 {
     object me=query("pre_killer");
-    tell_room(environment(),query("name")+"ÌÓÅÜÀ­£¡\n");
+    tell_room(environment(),query("name")+"é€ƒè·‘æ‹‰ï¼\n");
     destruct(this_object());
 }
 

@@ -7,19 +7,19 @@ inherit FORK;
 
 void create()
 {
-        set_name(HIG"ÉñË®²æ"NOR, ({ "shenshui cha","cha","fork" }) );
+        set_name(HIG"ç¥æ°´å‰"NOR, ({ "shenshui cha","cha","fork" }) );
         set_weight(6000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "±ú");
+                set("unit", "æŸ„");
                 set("value", 0);
                 set("no_put",1);
                 set("no_zm",1);
                 set("no_give",1);
                 set("material", "iron");
-                set("long", WHT"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÉñË®²æ¡£\n"NOR);
-                set("wield_msg", "$N³­ÆğÒ»±ú$n£¬»¹ÄÃÒÂ·ş²ÁÁË²Á²æ¼â¡£\n");
+                set("long", WHT"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šç¥æ°´å‰ã€‚\n"NOR);
+                set("wield_msg", "$NæŠ„èµ·ä¸€æŸ„$nï¼Œè¿˜æ‹¿è¡£æœæ“¦äº†æ“¦å‰å°–ã€‚\n");
         }
         init_fork(100+random(100));
         setup();

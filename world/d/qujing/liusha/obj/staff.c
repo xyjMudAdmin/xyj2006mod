@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 
@@ -10,17 +10,17 @@ inherit STAFF;
 
 void create()
 {
-        set_name(HIY"½µÄ§ÕÈ"NOR, ({"xiangmo zhang", "zhang", "staff"}));
+        set_name(HIY"é™é­”æ–"NOR, ({"xiangmo zhang", "zhang", "staff"}));
         set_weight(6000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("value", 300);
                 set("material", "steel");
-                set("long", "ÕâÊÇ¾íÁ±´ó½«ÌØÖÆµÄ±øÆ÷£®\n");
-                set("wield_msg", "$N³é³öÒ»°Ñ$nÎÕÔÚÊÖÖĞ¡£\n");
-                set("unequip_msg", "$N½«ÊÖÖĞµÄ$n²åÈëÑüºó£®\n");
+                set("long", "è¿™æ˜¯å·å¸˜å¤§å°†ç‰¹åˆ¶çš„å…µå™¨ï¼\n");
+                set("wield_msg", "$NæŠ½å‡ºä¸€æŠŠ$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+                set("unequip_msg", "$Nå°†æ‰‹ä¸­çš„$næ’å…¥è…°åï¼\n");
         }
         init_staff(55);
         setup();

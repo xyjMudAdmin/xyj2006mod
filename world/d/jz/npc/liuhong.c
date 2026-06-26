@@ -4,11 +4,11 @@ inherit NPC;
 #include <ansi.h>
 void create()
 {
-        set_name("Áõºé", ({"liu hong","liuhong","liu"}));
-        set("gender", "ÄÐÐÔ");
+        set_name("åˆ˜æ´ª", ({"liu hong","liuhong","liu"}));
+        set("gender", "ç”·æ€§");
         set("age", 38);
-        set("title","½­ÖÝÖª¸®");
-        set("long","Ò»¸ö¿´ÆðÀ´ÈÃÈËºÜ²»Êæ·þµÄÖª¸®¡£");
+        set("title","æ±Ÿå·žçŸ¥åºœ");
+        set("long","ä¸€ä¸ªçœ‹èµ·æ¥è®©äººå¾ˆä¸èˆ’æœçš„çŸ¥åºœã€‚");
         set("per", 10);
         set("str", 40);
         set("combat_exp",50000);
@@ -29,8 +29,8 @@ void create()
         seteuid(getuid());        
 
         set("inquiry", ([
-                "³Â¹âÈï": (: kill_ob(this_player()) :),
-                "ÒóÎÂ½¿": "ËýÊÇÎÒµÄ½á·¢ÆÞ×Ó",
+                "é™ˆå…‰è•Š": (: kill_ob(this_player()) :),
+                "æ®·æ¸©å¨‡": "å¥¹æ˜¯æˆ‘çš„ç»“å‘å¦»å­",
                 ])),
         setup();
 
@@ -53,7 +53,7 @@ void die ()
     ob->set_temp("obstacle/jz_liuhong_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("ÁõºéËÀÁË¡£\n",me);
+  message_vision ("åˆ˜æ´ªæ­»äº†ã€‚\n",me);
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(environment(me));
   load_object("/obj/empty");

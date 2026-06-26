@@ -5,15 +5,15 @@ inherit ROOM;
 
 void create()
 {
-  set ("short", "ÑÅÊÒ");
+  set ("short", "é›…å®¤");
   set ("long", @LONG
 
-¸ßĞ¡½ãµÄÎÔ·¿±ãÊÇÕâÀï£®ÎÔ·¿Âğ£®£®´°Ç°Õ¾×ÅÒ»Î»Å®×Ó£¬Õı´ô
-´ôµÄÍû×Å´°Íâ³öÉñ£¬¿¿ÄÚÓĞÒ»ÕÅËØ¾»µÄ´²ÆÌ(bed)£¬µ«¿Õµ´µ´
-µØ²»¼ûÒ»¸öÈËÓ°£®£®£®
+é«˜å°å§çš„å§æˆ¿ä¾¿æ˜¯è¿™é‡Œï¼å§æˆ¿å—ï¼ï¼çª—å‰ç«™ç€ä¸€ä½å¥³å­ï¼Œæ­£å‘†
+å‘†çš„æœ›ç€çª—å¤–å‡ºç¥ï¼Œé å†…æœ‰ä¸€å¼ ç´ å‡€çš„åºŠé“º(bed)ï¼Œä½†ç©ºè¡è¡
+åœ°ä¸è§ä¸€ä¸ªäººå½±ï¼ï¼ï¼
 LONG);
 
-set("item_desc",(["bed":"Ë¯¾õÓÃµÄ´²ÆÌ(gosleep,gobed,bed)¡£ \n", ]));
+set("item_desc",(["bed":"ç¡è§‰ç”¨çš„åºŠé“º(gosleep,gobed,bed)ã€‚ \n", ]));
 set("exits", ([ /* sizeof() == 4 */
 "down" : __DIR__"guige",
 ]));
@@ -22,7 +22,7 @@ set("objects", ([ /* sizeof() == 1 */
 "/d/gao/npc/gaoxiaojie" : 1,
 ]));
 
-create_door("down", "µñ»¨ÖñÃÅ", "up", DOOR_CLOSED);
+create_door("down", "é›•èŠ±ç«¹é—¨", "up", DOOR_CLOSED);
         set("no_clean_up", 0);
         setup();
 //        replace_program(ROOM);
@@ -39,9 +39,9 @@ void init()
 int do_bed()
 {       object me;
         me=this_player();
-      	message_vision(HIY "$NÏÆ¿ªÉ´ÕÊ£¬×¼±¸ÉÏ´²ÁË¡£\n\n" NOR, me);
+      	message_vision(HIY "$Næ€å¼€çº±å¸ï¼Œå‡†å¤‡ä¸ŠåºŠäº†ã€‚\n\n" NOR, me);
   	me->move("/d/gao/bed_yashi");
-            message_vision(HIY "\nÉ³ÕÊÇáÇáÒ»¶¯£¬$N×êÁË½øÀ´¡£\n" NOR, me);
+            message_vision(HIY "\næ²™å¸è½»è½»ä¸€åŠ¨ï¼Œ$Né’»äº†è¿›æ¥ã€‚\n" NOR, me);
          	return 1;
 }
 
@@ -52,9 +52,9 @@ int do_zuoyao()
 	if (me->query_temp("obstacle/zhutou")==1)
         return 1;
 
-	if (me && (me->query_temp("obstacle/gao_asked")==1) && (me->query_temp("apply/name")[0] == "¸ßĞ¡½ã"))
+	if (me && (me->query_temp("obstacle/gao_asked")==1) && (me->query_temp("apply/name")[0] == "é«˜å°å§"))
 	{
-		message_vision("$N¿´µ½£º´°¿Ú¹ÎÆğÒ»ÍÅºÚ·ç£¬Ò»¸öºÚÓ°´Ó´°¿Ú×êÁË½øÀ´\n",me);
+		message_vision("$Nçœ‹åˆ°ï¼šçª—å£åˆ®èµ·ä¸€å›¢é»‘é£ï¼Œä¸€ä¸ªé»‘å½±ä»çª—å£é’»äº†è¿›æ¥\n",me);
 		ob=new("/d/gao/npc/zhu");
 		ob->move("/d/gao/yashi");
 		 me->start_busy(1+random(2));
@@ -63,7 +63,7 @@ int do_zuoyao()
 	}
 	else
 	{
-		message_vision("$NÔÚ´°¿ÚÍûÁË°ëÌìÊ²Ã´Ò²Ã»·¢Éú¡£\n",me);
+		message_vision("$Nåœ¨çª—å£æœ›äº†åŠå¤©ä»€ä¹ˆä¹Ÿæ²¡å‘ç”Ÿã€‚\n",me);
 	}
 	return 1;
 }

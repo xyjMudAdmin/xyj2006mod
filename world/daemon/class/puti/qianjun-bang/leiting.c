@@ -2,7 +2,7 @@ void remove_broken_weapon(object ob)
 {
   if(ob && environment(ob)) {
     tell_object(environment(ob),
-      "Ò»ÕóÎ¢·ç´µ¹ý£¬"+ob->name()+"»¯ÎªÆ¬Æ¬³¾ÍÁ£¬ÏûÊ§²»¼ûÁË¡£\n");
+      "ä¸€é˜µå¾®é£Žå¹è¿‡ï¼Œ"+ob->name()+"åŒ–ä¸ºç‰‡ç‰‡å°˜åœŸï¼Œæ¶ˆå¤±ä¸è§äº†ã€‚\n");
     destruct(ob);
   }
 }
@@ -16,20 +16,20 @@ int perform(object me, object target)
         object weapon;
 
         if( !target ) target = offensive_target(me);
-		if(me->query("family/family_name") != "·½´çÉ½ÈýÐÇ¶´" )
-                return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¬Ò²ÏëÓÃ¡¸À×öªÒ»»÷¡¹?\n");
+		if(me->query("family/family_name") != "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž" )
+                return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼Œä¹Ÿæƒ³ç”¨ã€Œé›·éœ†ä¸€å‡»ã€?\n");
 
         weapon = me->query_temp("weapon");
         if (!weapon || weapon->query("skill_type") != "stick"  )
-                return notify_fail("Äã±ØÐëÔÚÊ¹ÓÃ±øÆ÷Ê±²ÅÄÜÊ¹[À×öªÒ»»÷¡¹£¡\n");
+                return notify_fail("ä½ å¿…é¡»åœ¨ä½¿ç”¨å…µå™¨æ—¶æ‰èƒ½ä½¿[é›·éœ†ä¸€å‡»ã€ï¼\n");
         if( me->query_skill("qianjun-bang",1) < 80 )
-                return notify_fail("ÄãµÄÇ§¾û°ô¼¶±ð²»¹»Ê¹ÓÃ£ÛÀ×öªÒ»»÷£Ý\n");
+                return notify_fail("ä½ çš„åƒé’§æ£’çº§åˆ«ä¸å¤Ÿä½¿ç”¨ï¼»é›·éœ†ä¸€å‡»ï¼½\n");
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("£ÛÀ×öªÒ»»÷£ÝÖ»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ï¼»é›·éœ†ä¸€å‡»ï¼½åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
         weapon = target->query_temp("weapon");
-        if(!objectp(weapon)) return notify_fail("ÄãµÄ¶ÔÊÖÃ»ÓÐÓÃ±øÆ÷£¡\n");
+        if(!objectp(weapon)) return notify_fail("ä½ çš„å¯¹æ‰‹æ²¡æœ‰ç”¨å…µå™¨ï¼\n");
         myexp = (int) me->query("combat_exp")/1000;
         mystr = (int) me->query("str");
         yourexp = (int) target->query("combat_exp")/1000;
@@ -37,7 +37,7 @@ int perform(object me, object target)
 
         lv  = (int) me->query_skill("stick") ;
         lvl = (int) target->query_skill("dodge")+1;
-   msg = YEL "$NË«ÊÖÂÕÆð¹÷×ÓÍùÏÂÒ»ÔÒ£¬$nµÄ±øÆ÷¶Ï³ÉÁ½½ØÂäÔÚÁËµØÏÂ£¡ \n" NOR;
+   msg = YEL "$NåŒæ‰‹æŠ¡èµ·æ£å­å¾€ä¸‹ä¸€ç ¸ï¼Œ$nçš„å…µå™¨æ–­æˆä¸¤æˆªè½åœ¨äº†åœ°ä¸‹ï¼ \n" NOR;
 if(objectp(weapon) )
 {
         if( random(myexp * lv * mystr) > (yourexp * yourstr *lvl)/3)
@@ -45,16 +45,16 @@ if(objectp(weapon) )
         {
                 weapon->unequip();
                 weapon->move(environment(target));
-                weapon->set("name","¶Ï³ÉÁ½½ØµÄ"+weapon->query("name"));
+                weapon->set("name","æ–­æˆä¸¤æˆªçš„"+weapon->query("name"));
                 weapon->set("no_get",1);
-                weapon->set("long","Ò»¼þ¶Ï³ÉÁ½½ØµÄ"+weapon->query("name"));
+                weapon->set("long","ä¸€ä»¶æ–­æˆä¸¤æˆªçš„"+weapon->query("name"));
 	call_out("remove_broken_weapon", random(30)+60,weapon);
                 message_vision(msg, me, target);
                 target->start_busy(2);
         }
         else
         {
-     msg=YEL"½á¹û$n¿´ÆÆÁË$NµÄÆóÍ¼ÇáÇÉµØ¶ã¹ý£¬¶ø$NÓÃÁ¦¹ý¶È£¬ÄÖÁË¸öÊÖÃ¦½ÅÂÒ¡£\n"NOR;
+     msg=YEL"ç»“æžœ$nçœ‹ç ´äº†$Nçš„ä¼å›¾è½»å·§åœ°èº²è¿‡ï¼Œè€Œ$Nç”¨åŠ›è¿‡åº¦ï¼Œé—¹äº†ä¸ªæ‰‹å¿™è„šä¹±ã€‚\n"NOR;
                 message_vision(msg, me, target);
                 COMBAT_D->do_attack(target,me, weapon, TYPE_REGULAR);
         }

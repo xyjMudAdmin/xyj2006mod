@@ -1,6 +1,6 @@
 // xgrep.c 
 // write by JackyBoy@CuteRabbit Studio for SDXL & CCTX 1999/6/1
-// ÎªÁË±ÜÃâµİ¹éÌ«Éî£¬Çë²»ÒªÉèÖÃ½øÈë¼¶±ğ³¬¹ı16¼¶. JackyBoy
+// ä¸ºäº†é¿å…é€’å½’å¤ªæ·±ï¼Œè¯·ä¸è¦è®¾ç½®è¿›å…¥çº§åˆ«è¶…è¿‡16çº§. JackyBoy
 inherit F_CLEAN_UP;
 int help();
 
@@ -16,8 +16,8 @@ int main(object me, string arg)
 	for (i=0;i<sizeof(file);i++)
 	  str+=file[i]+",\n";
 	if (!write_file("/data/chinese.new",str,1))
-	  return notify_fail("Ê§°Ü!\n");
-	write("³É¹¦!\n");
+	  return notify_fail("å¤±è´¥!\n");
+	write("æˆåŠŸ!\n");
 	seteuid(geteuid(me));
 	return 1;
 }
@@ -33,17 +33,17 @@ int help()
 {
   write(@HELP
 
-X grep ÃüÁî v0.1  Write By JackyBoy@CuteRabbit for CCTX & SDXL 1999/6/1
-Ö÷Ò³£ºhttp://mud.yn.cninfo.net/jackyboy
-ÓÊ¼ş£ºjackyboy@126.com
+X grep å‘½ä»¤ v0.1  Write By JackyBoy@CuteRabbit for CCTX & SDXL 1999/6/1
+ä¸»é¡µï¼šhttp://mud.yn.cninfo.net/jackyboy
+é‚®ä»¶ï¼šjackyboy@126.com
 
 
-Ö¸Áî¸ñÊ½ : xgrep [-d[0-15]] Â·¾¶ ÏëÒªËÑË÷µÄ×Ö·û´®
-´ËÖ¸Áî¿ÉÈÃÄãÔÚÖ¸¶¨(³ıÁËÄ¿Â¼£¬¿ÉÒÔÓÃÍ¨Åä·ûÀ´Ö¸¶¨)µµ°¸»òÄ¿Â¼ÀïÑ°ÕÒº¬ÓĞÒª
-ËÑË÷µÄ×Ö·û´®µÄÎÄ¼ş£¬²¢½«ÆäÎ»ÖÃÏÔÊ¾³öÀ´¡£
-×¢Òâ£¬Ä¬ÈÏ½öËÑË÷µ±Ç°Ä¿Â¼£¡
-ÒÑÖªBUG£º
-¶Ô¶ş½øÖÆÎÄ¼ş½øĞĞËÑË÷½«»á³ö´í£¬ÒòÎª½ûÖ¹½«'\0'ÉèÖÃµ½Ò»¸östringÀï£¡
+æŒ‡ä»¤æ ¼å¼ : xgrep [-d[0-15]] è·¯å¾„ æƒ³è¦æœç´¢çš„å­—ç¬¦ä¸²
+æ­¤æŒ‡ä»¤å¯è®©ä½ åœ¨æŒ‡å®š(é™¤äº†ç›®å½•ï¼Œå¯ä»¥ç”¨é€šé…ç¬¦æ¥æŒ‡å®š)æ¡£æ¡ˆæˆ–ç›®å½•é‡Œå¯»æ‰¾å«æœ‰è¦
+æœç´¢çš„å­—ç¬¦ä¸²çš„æ–‡ä»¶ï¼Œå¹¶å°†å…¶ä½ç½®æ˜¾ç¤ºå‡ºæ¥ã€‚
+æ³¨æ„ï¼Œé»˜è®¤ä»…æœç´¢å½“å‰ç›®å½•ï¼
+å·²çŸ¥BUGï¼š
+å¯¹äºŒè¿›åˆ¶æ–‡ä»¶è¿›è¡Œæœç´¢å°†ä¼šå‡ºé”™ï¼Œå› ä¸ºç¦æ­¢å°†'\0'è®¾ç½®åˆ°ä¸€ä¸ªstringé‡Œï¼
 HELP
     );
     return 1;

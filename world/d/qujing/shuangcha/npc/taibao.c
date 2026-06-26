@@ -7,11 +7,11 @@ int do_ok(string arg);
 
 void create()
 {
-        set_name("Áõ²®ÇÕ", ({"liu boqin","liu"}));
-        set("gender","ÄÐÐÔ");
+        set_name("åˆ˜ä¼¯é’¦", ({"liu boqin","liu"}));
+        set("gender","ç”·æ€§");
         set("age",30);
-        set("title",HIY"ÕòÉ½Ì«±£"NOR);
-        set("long","É½ÖÐµÄÒ»¸öÁÔ»§£¬Ê®·ÖµÄ´Ö×³¡£");
+        set("title",HIY"é•‡å±±å¤ªä¿"NOR);
+        set("long","å±±ä¸­çš„ä¸€ä¸ªçŒŽæˆ·ï¼Œååˆ†çš„ç²—å£®ã€‚");
         set("per", 20);
         set("str", 50);
         set("attitude","friendly");
@@ -28,8 +28,8 @@ void create()
         set_skill("fork",100);
 
         set("inquiry",([
-                "ÕòÉ½Ì«±£" : "ÕòÉ½Ì«±£¾ÍÊÇÎÒ°¡¡£",
-                "here": "Õâ¸öµØ·½½Ð×öË«²æÁë",
+                "é•‡å±±å¤ªä¿" : "é•‡å±±å¤ªä¿å°±æ˜¯æˆ‘å•Šã€‚",
+                "here": "è¿™ä¸ªåœ°æ–¹å«åšåŒå‰å²­",
                 ]));
         setup();
 
@@ -47,10 +47,10 @@ void init()
 void check(object ob)
 {
         if( this_object()->query("said") ) return ;
-        if( environment()->query("short") == "É½ÆÂ" && ob->query_temp("tiger_kill")=="yes")
+        if( environment()->query("short") == "å±±å¡" && ob->query_temp("tiger_kill")=="yes")
         {
-        command("say ÕâÎ»....ÕæÊÇÀ÷º¦£¬ÏëÎÒÕòÉ½Ì«±£Ò²²»Èç°¡¡£");
-        command("say Èç²»ÏÓÆú£¬µ½ÎÒ¼ÒÒ»ÐðÈçºÎ(yes)£¿ ");
+        command("say è¿™ä½....çœŸæ˜¯åŽ‰å®³ï¼Œæƒ³æˆ‘é•‡å±±å¤ªä¿ä¹Ÿä¸å¦‚å•Šã€‚");
+        command("say å¦‚ä¸å«Œå¼ƒï¼Œåˆ°æˆ‘å®¶ä¸€å™å¦‚ä½•(yes)ï¼Ÿ ");
         this_object()->set("said",1);
         }
         return ;
@@ -64,38 +64,38 @@ int do_ok(string arg)
 	return 0;
    if( me->query("obstacle/sc") == "done"||me->query("obstacle/jz") != "done")
         {
-        command("say ÎÒ»¹ÓÐµãÊÂÇé¡£\n");
+        command("say æˆ‘è¿˜æœ‰ç‚¹äº‹æƒ…ã€‚\n");
         command("hehe");
         call_out("des",1,ob);
           return 0;
         }
          if( me->query("obstacle/jz") == "done")
         {
-        command("say ºÃ°É£¬ÄÇÎÒÃÇ×ß°É¡£");
+        command("say å¥½å§ï¼Œé‚£æˆ‘ä»¬èµ°å§ã€‚");
         me->set_temp("sc/taibao_seen",1);
         
         me->move("/d/qujing/shuangcha/shanlu4");
         ob->move("/d/qujing/shuangcha/shanlu4");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏòÉ½ÆÂ×ßÁË¹ýÀ´¡£"NOR,me);
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘å±±å¡èµ°äº†è¿‡æ¥ã€‚"NOR,me);
         me->move("/d/qujing/shuangcha/shanlu5");
         ob->move("/d/qujing/shuangcha/shanlu5");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏòÉ½½Å×ßÁË¹ýÀ´¡£"NOR,me);
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘å±±è„šèµ°äº†è¿‡æ¥ã€‚"NOR,me);
         me->move("/d/qujing/shuangcha/enter");
         ob->move("/d/qujing/shuangcha/enter");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏò´åÇ°×ßÁË¹ýÀ´¡£"NOR,me);  
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘æ‘å‰èµ°äº†è¿‡æ¥ã€‚"NOR,me);  
         me->move("/d/qujing/shuangcha/gate");
         ob->move("/d/qujing/shuangcha/gate");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏò´óÃÅ×ßÁË¹ýÀ´¡£"NOR,me);  
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘å¤§é—¨èµ°äº†è¿‡æ¥ã€‚"NOR,me);  
         me->move("/d/qujing/shuangcha/yard");
         ob->move("/d/qujing/shuangcha/yard");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏòÍ¥Ôº×ßÁË¹ýÀ´¡£"NOR,me);
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘åº­é™¢èµ°äº†è¿‡æ¥ã€‚"NOR,me);
         me->move("/d/qujing/shuangcha/yard");
         ob->move("/d/qujing/shuangcha/yard");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏòÍ¥Ôº×ßÁË¹ýÀ´¡£"NOR,me);
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘åº­é™¢èµ°äº†è¿‡æ¥ã€‚"NOR,me);
         me->move("/d/qujing/shuangcha/zhengting");
         ob->move("/d/qujing/shuangcha/zhengting");
-        message_vision(HIR "$NºÍÁõ²®ÇÕÏò¿ÍÌü×ßÁË¹ýÀ´¡£\n"NOR,me);
-        command("say ÉÔµÈ£¬´ýÎÒ³öÈ¥Ò»»á¡£");
+        message_vision(HIR "$Nå’Œåˆ˜ä¼¯é’¦å‘å®¢åŽ…èµ°äº†è¿‡æ¥ã€‚\n"NOR,me);
+        command("say ç¨ç­‰ï¼Œå¾…æˆ‘å‡ºåŽ»ä¸€ä¼šã€‚");
         destruct(ob);
         me->set_temp("home",1);        
 	me->delete_temp("tiger_kill");

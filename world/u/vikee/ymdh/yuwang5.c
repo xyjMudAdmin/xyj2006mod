@@ -22,12 +22,12 @@ void dest(mapping rooms);
 
 void create ()
 {
-  set ("short", "ÓíÍõÁÖ");
+  set ("short", "ç¦¹çŽ‹æž—");
   set ("long", @LONG
 
-ÓíÍõÁÖÅ¨ÃÜºÆå«Èçº££¬Ô¶·ç´µ¹ý£¬ÁÖÌÎÕóÕó¡£Îí´Ó½ÅÏÂÉú£¬ÓÐÈçÒ»Íû
-ÎÞ¼ÊÍòÀïµÄÉ´ÕÊÆ®ÃìËÆÑÌ²¨º£ÉÏ¡£½ü´¦ÓÐÒ»¾Þ´óµÄÇàÍ­µñ»¨Æì¸Ë£¬ÓÐ
-Ò»ÆìÖÄÆ®Ñï£¬ÉÏÊé¡°ÌìÓùÓñÖ´ÓíÍõÒ¯ÍòÄêÑýÄ§´ó»á¡±¡£
+ç¦¹çŽ‹æž—æµ“å¯†æµ©ç€šå¦‚æµ·ï¼Œè¿œé£Žå¹è¿‡ï¼Œæž—æ¶›é˜µé˜µã€‚é›¾ä»Žè„šä¸‹ç”Ÿï¼Œæœ‰å¦‚ä¸€æœ›
+æ— é™…ä¸‡é‡Œçš„çº±å¸é£˜æ¸ºä¼¼çƒŸæ³¢æµ·ä¸Šã€‚è¿‘å¤„æœ‰ä¸€å·¨å¤§çš„é’é“œé›•èŠ±æ——æ†ï¼Œæœ‰
+ä¸€æ——å¸œé£˜æ‰¬ï¼Œä¸Šä¹¦â€œå¤©å¾¡çŽ‰æ‰§ç¦¹çŽ‹çˆ·ä¸‡å¹´å¦–é­”å¤§ä¼šâ€ã€‚
 
 LONG);
 
@@ -54,7 +54,7 @@ LONG);
 int valid_leave(object me, string dir)
 {
     if ( !wizardp(me) && dir == "east" )
-	return notify_fail("ÓíÍõ×äÒ»°ÑÀ¹×¡ÁËÄã¡£\n");
+	return notify_fail("ç¦¹çŽ‹å’ä¸€æŠŠæ‹¦ä½äº†ä½ ã€‚\n");
     return ::valid_leave(me, dir);
 }
 
@@ -95,32 +95,32 @@ kill_bonus=3500;
 //  if (! str) {
     killer = who->query_temp("last_damage_from");
     if (killer) {
-      str = "±»"+killer->query("name")+"É±ËÀÁË";
+      str = "è¢«"+killer->query("name")+"æ€æ­»äº†";
     
     // mon
     if(userp(killer) && member_array(killer, obj)>-1) { // killed by attendee.
-	str+="£¬"+killer->query("name")+"µÃµ½"+
-	    chinese_number(kill_bonus)+"µãÇ±ÄÜ£¡\n";
+	str+="ï¼Œ"+killer->query("name")+"å¾—åˆ°"+
+	    chinese_number(kill_bonus)+"ç‚¹æ½œèƒ½ï¼\n";
 	killer->add("potential",kill_bonus);
 	log_file("ymdh",ctime(time())+" "+
 		killer->query("id")+" got "+kill_bonus+" pot.\n");
     } else {
-	str+="¡£\n";
+	str+="ã€‚\n";
     }
     } else {
         str = who->query_temp("death_msg");
         if (! str)
-          str = "±»É±ËÀÁË¡£\n";
+          str = "è¢«æ€æ­»äº†ã€‚\n";
     }
 
 //  }
-  str = "ÑýÄ§´ó»á£º"+name+str;
+  str = "å¦–é­”å¤§ä¼šï¼š"+name+str;
   ye->announce(str);
   who->move(this_object());
-  message_vision ("Ö»¼û$NÃæÈçËÀ»Ò±»¼¸Î»ÓíÍõ×äÆßÊÖ°Ë½ÅµØ´ÓÁÖÖÐÌ§ÁË³öÀ´£¬"+
-	  "´ÓÖÚÈËÇ°Í¨¹ý¡£\n",who);
+  message_vision ("åªè§$Né¢å¦‚æ­»ç°è¢«å‡ ä½ç¦¹çŽ‹å’ä¸ƒæ‰‹å…«è„šåœ°ä»Žæž—ä¸­æŠ¬äº†å‡ºæ¥ï¼Œ"+
+	  "ä»Žä¼—äººå‰é€šè¿‡ã€‚\n",who);
   who->move(__DIR__"yuwang6");
-  message_vision ("$NÃæÈçËÀ»Ò±»¼¸Î»ÓíÍõ×äÆßÊÖ°Ë½ÅµØÌ§ÁË¹ýÀ´¡£\n",who);
+  message_vision ("$Né¢å¦‚æ­»ç°è¢«å‡ ä½ç¦¹çŽ‹å’ä¸ƒæ‰‹å…«è„šåœ°æŠ¬äº†è¿‡æ¥ã€‚\n",who);
 //  who->unconcious();
   who->clear_condition();
   who->set_temp("ymdh/entered",0);
@@ -143,7 +143,7 @@ void escaped(string nameid)
     ye->move(this_object());
   }
   
-  str = "ÑýÄ§´ó»á£º"+nameid+"ÁÙÕóÌÓÍÑÁË¡£\n";
+  str = "å¦–é­”å¤§ä¼šï¼š"+nameid+"ä¸´é˜µé€ƒè„±äº†ã€‚\n";
   ye->announce(str);
   delete("players/"+nameid);
 }
@@ -285,7 +285,7 @@ void dest(mapping rooms)
 	    while(j--) {
 		if(userp(inv[j])) {
 		    tell_object(inv[j],
-			    "\nÄãÔÎÔÎºõºõµØÀ´µ½ÁËÒ»¸öÐÂµÄµØ·½£®£®£®\n\n");
+			    "\nä½ æ™•æ™•ä¹Žä¹Žåœ°æ¥åˆ°äº†ä¸€ä¸ªæ–°çš„åœ°æ–¹ï¼Žï¼Žï¼Ž\n\n");
 		    inv[j]->move(__DIR__"yuwang6",1);
 		}
 	    }
@@ -346,7 +346,7 @@ void checks  ()
     
     // mon
     if(i<=(max_i-2)*(max_j-2)) { // reset room size.
-        str1 = "ÑýÄ§´ó»á½øÈëÐÂÒ»ÂÖ½ÏÁ¿£¡\n";
+        str1 = "å¦–é­”å¤§ä¼šè¿›å…¥æ–°ä¸€è½®è¾ƒé‡ï¼\n";
         ye->announce(str1);
 
 	start(current_year, 1);

@@ -1,20 +1,20 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 
 inherit ITEM;
 #include <task.h>
 void create()
 {
-    set_name("¼ÙÑÀ¹¿", ({ "jiaya gu" }) );
+    set_name("å‡ç‰™ç®", ({ "jiaya gu" }) );
     set_weight(1);
     if( clonep() )
             set_default_object(__FILE__);
     else {
-            set("unit", "¸ö");
+            set("unit", "ä¸ª");
             set("material", "gold");
-            set("long", "Ò»¸ö·¢»ÆµÄ¼ÙÑÀ¹¿\n");
-            set("owner_name", "´ó¶ÇÏºÆÅ");
+            set("long", "ä¸€ä¸ªå‘é»„çš„å‡ç‰™ç®\n");
+            set("owner_name", "å¤§è‚šè™¾å©†");
           set("owner_id", "xia po");
           }
 

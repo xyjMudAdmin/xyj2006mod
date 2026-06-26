@@ -3,9 +3,9 @@
 inherit BULLETIN_BOARD;
 void create()
 {
-        set_name(" ½â½£³Ø ", ({ "swordchi" }) );
+        set_name(" è§£å‰‘æ±  ", ({ "swordchi" }) );
         set("location", "/d/shushan/paifang.c");
-       set("long",     "Ö»¼û½£³ØÊ¯±ÚÉÏÊé: ·ÉÌìÓù½£Á÷ ¡£\n" );
+       set("long",     "åªè§å‰‘æ± çŸ³å£ä¸Šä¹¦: é£å¤©å¾¡å‰‘æµ ã€‚\n" );
         setup();
         set("capacity", 80);
         replace_program(BULLETIN_BOARD);

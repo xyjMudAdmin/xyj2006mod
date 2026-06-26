@@ -6,22 +6,22 @@ inherit STAFF;
 
 void create()
 {
-	set_name( HIR "Ê¤ÀûÅ®Éñ" NOR, ({ "shengli nvshen", "staff" }) );
+	set_name( HIR "èƒœåˆ©å¥³ç¥" NOR, ({ "shengli nvshen", "staff" }) );
     set_weight(10000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "Ìõ");
+		set("unit", "æ¡");
 		set("no_sell",1);
                 set("no_drop", 1);
                 set("no_get", 1);
 				set("no_give", 1);
                 set("no_put", 1);
-		set("long", HIY "´ËÄËÊ¤ÀûÅ®ÉñËù»¯³ÉµÄ¡£\n" NOR);
+		set("long", HIY "æ­¤ä¹ƒèƒœåˆ©å¥³ç¥æ‰€åŒ–æˆçš„ã€‚\n" NOR);
 		set("value", 1000);
 		set("material", "brass");
-		set("wield_msg", HIY "\n$NÄÃ³öÊ¤ÀûÅ®ÉñÎÕÔÚÊÖÖĞ£¬Õû¸öÊ¥Óò¶¼´«À´ÁË»Æ½ğÊ¥ÒÂµÄ¹²ÃùÉù.\n\n" NOR);
-		set("unwield_msg", HIY "\n$N·ÅÏÂÊÖÖĞµÄÊ¤ÀûÅ®Éñ£¬»Æ½ğÊ¥ÒÂÒ²Ëæ¼´Í£Ö¹ÁË¹²Ãù.\n\n" NOR);
+		set("wield_msg", HIY "\n$Næ‹¿å‡ºèƒœåˆ©å¥³ç¥æ¡åœ¨æ‰‹ä¸­ï¼Œæ•´ä¸ªåœ£åŸŸéƒ½ä¼ æ¥äº†é»„é‡‘åœ£è¡£çš„å…±é¸£å£°.\n\n" NOR);
+		set("unwield_msg", HIY "\n$Næ”¾ä¸‹æ‰‹ä¸­çš„èƒœåˆ©å¥³ç¥ï¼Œé»„é‡‘åœ£è¡£ä¹Ÿéšå³åœæ­¢äº†å…±é¸£.\n\n" NOR);
 	}
 
     init_staff(200);

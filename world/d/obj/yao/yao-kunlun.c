@@ -1,5 +1,5 @@
 
-// À¥ÂØÑý¹Ö
+// æ˜†ä»‘å¦–æ€ª
 //lestat 2001
 inherit __DIR__"yaoguai.c";
 #include "/d/obj/yao/yao-yao.h"
@@ -11,9 +11,9 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
         int exp;
-	set("title",HIW"ÓñÐéÃÅÏÂ"NOR);
-	set("gender", "ÄÐÐÔ");
-//	set("gender","´ÆÐÔ");
+	set("title",HIW"çŽ‰è™šé—¨ä¸‹"NOR);
+	set("gender", "ç”·æ€§");
+//	set("gender","é›Œæ€§");
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -36,7 +36,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "yuxu-spells");
         me->map_skill("dodge", "lingyunbu");
         me->map_skill("unarmed", "kaitian-zhang");
-        create_family("À¥ÂØÉ½ÓñÐé¶´",3 , "µÜ×Ó");
+        create_family("æ˜†ä»‘å±±çŽ‰è™šæ´ž",3 , "å¼Ÿå­");
                     exp=query("combat_exp");
     if(exp>1000000){
 	set("chat_chance_combat", cast_chance(level));

@@ -1,7 +1,7 @@
 // zhongkui.c
 // by fjz
-// tomcat ÐÞ¸Ä
-// ¸øÐÂÊÖÓÃµÄ
+// tomcat ä¿®æ”¹
+// ç»™æ–°æ‰‹ç”¨çš„
 #include <ansi.h>
 
 inherit NPC;
@@ -9,13 +9,13 @@ int give_quest();
 
 void create()
 {
-        set_name("ÖÓØ¸", ({"zhong kui", "zhongkui", "kui"}));
-        set("title", WHT"¹í¼û³î"NOR);
-        set("gender", "ÄÐÐÔ" );
+        set_name("é’Ÿé¦—", ({"zhong kui", "zhongkui", "kui"}));
+        set("title", WHT"é¬¼è§æ„"NOR);
+        set("gender", "ç”·æ€§" );
         set("age", 30);
         set("per", 112);//no rongmao description.
 
-        set("long", "ÎÞÈË²»ÖªµÄ×¥¹í´óÏÉ¡£\n");
+        set("long", "æ— äººä¸çŸ¥çš„æŠ“é¬¼å¤§ä»™ã€‚\n");
         set("class", "taoist");
         set("combat_exp", 3000000);
         set("attitude", "peaceful");
@@ -35,7 +35,7 @@ void create()
         set("force_factor", 120);
         set("mana_factor", 150);
         set("inquiry", ([
-		"×¥¹í"	:	(: give_quest :),
+		"æŠ“é¬¼"	:	(: give_quest :),
 	]));        
         setup();
         carry_object("/d/lingtai/obj/xiangpao")->wear();
@@ -53,13 +53,13 @@ int give_quest()
   if ((int)who->query("combat_exp") > 1500000)
       {
            string myname=RANK_D->query_respect(who);
-           command("say ÕâÎ»"+myname+"ÕâµãÐ¡ÊÂ²»¸ÒÀÍÄú´ó¼Ý£¡");
+           command("say è¿™ä½"+myname+"è¿™ç‚¹å°äº‹ä¸æ•¢åŠ³æ‚¨å¤§é©¾ï¼");
            return 1;
       }
 
 	if((time()-who->query("catch_ghost/last_time"))<300)
 	{
-		command("say ÏÖÔÚ»¹Ëã±È½ÏÌ«Æ½£¬ÄãÏÈÈ¥ÐªÁË°É¡£");
+		command("say çŽ°åœ¨è¿˜ç®—æ¯”è¾ƒå¤ªå¹³ï¼Œä½ å…ˆåŽ»æ­‡äº†å§ã€‚");
 		return 1;
 	}
 	seal=new("/d/city/obj/seal");
@@ -70,7 +70,7 @@ int give_quest()
 	seal->move(who);
 	who->set("catch_ghost/last_time", time());
 	command("nod");
-	message_vision("$N¶Ô$nËµµÀ£ºÕâÕÅ·û¸øÄã£¬Äã¿´¿´·ûÉÏÐ´µÄ·ûºÅÈ¥×¥¹í°É¡£\n", 
+	message_vision("$Nå¯¹$nè¯´é“ï¼šè¿™å¼ ç¬¦ç»™ä½ ï¼Œä½ çœ‹çœ‹ç¬¦ä¸Šå†™çš„ç¬¦å·åŽ»æŠ“é¬¼å§ã€‚\n", 
 	this_object(), who);
         who->start_busy(2);
 	return 1;
@@ -85,32 +85,32 @@ int accept_object(object who, object ob)
 		who!=ob->query("master"))
 		return 0;
 	command("nod");
-	message_vision("$N¶Ô$nËµµÀ£ººÜºÃ£¡\n", this_object(), who);
+	message_vision("$Nå¯¹$nè¯´é“ï¼šå¾ˆå¥½ï¼\n", this_object(), who);
 	times=who->query_temp("catch_ghost");
-	msg="±»½±ÀøÁË";
+	msg="è¢«å¥–åŠ±äº†";
         reward=600+who->query_kar()*10+random(who->query_kar()*10);
 	switch(random(3))
 	{
 		case 0:
 			who->add("combat_exp", reward);
 			who->add("catch_ghost/cache/wuxue", reward);
-			msg+=chinese_number(reward)+"µãÎäÑ§¡£\n";
+			msg+=chinese_number(reward)+"ç‚¹æ­¦å­¦ã€‚\n";
 			break;
 		case 1:
 			who->add("daoxing", reward);
 			who->add("catch_ghost/cache/dx", reward);
-			msg+=COMBAT_D->chinese_daoxing(reward)+"µÀÐÐ¡£\n";
+			msg+=COMBAT_D->chinese_daoxing(reward)+"é“è¡Œã€‚\n";
 			break;
 		default:
 			who->add("potential", reward/4);
 			who->add("catch_ghost/cache/pot", reward/4);
-			msg+=chinese_number(reward/4)+"µãÇ±ÄÜ¡£\n";
+			msg+=chinese_number(reward/4)+"ç‚¹æ½œèƒ½ã€‚\n";
 	}
 	who->add_temp("catch_ghost", 1);
 	if(who->query_temp("catch_ghost")>9)
 		who->set_temp("catch_ghost", 0);
-        MONITOR_D->report_system_object_msg(who, "[×¥¹í]"+msg);
-        tell_object(who, "Äã"+msg);
+        MONITOR_D->report_system_object_msg(who, "[æŠ“é¬¼]"+msg);
+        tell_object(who, "ä½ "+msg);
         return 1;
 }
 

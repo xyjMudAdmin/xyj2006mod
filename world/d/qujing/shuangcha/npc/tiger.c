@@ -5,16 +5,16 @@ inherit NPC;
 
 void create()
 {
-   set_name("°ßìµ»¢", ({ "lao hu","tiger","hu" }) );
-   set("race", "Ò°ÊÞ");
+   set_name("æ–‘æ–“è™Ž", ({ "lao hu","tiger","hu" }) );
+   set("race", "é‡Žå…½");
    set("age", 3);
-   set("long", "Ò»Ö»Ñù×ÓºÜÐ×ºÝµÄÀÏ»¢¡£\n");
+   set("long", "ä¸€åªæ ·å­å¾ˆå‡¶ç‹ çš„è€è™Žã€‚\n");
    
    set("str", 32);
    set("max_kee",400);
    set("kee",400);
 
-   set("limbs", ({ "Í·²¿", "ÉíÌå", "Ç°½Å", "ºó½Å", "Î²°Í" }) );
+   set("limbs", ({ "å¤´éƒ¨", "èº«ä½“", "å‰è„š", "åŽè„š", "å°¾å·´" }) );
    set("verbs", ({ "bite"})); 
    set_skill("unarmed",50);
    set_skill("parry",50);
@@ -42,7 +42,7 @@ void die()
         if(ob) {
         ob->set_temp("tiger_kill","yes");
         }
-        message_vision ("$N²Ò½ÐÒ»Éù£¬µ¹ÔÚÑª²´ÖÐ¡£\n",me);
+        message_vision ("$Næƒ¨å«ä¸€å£°ï¼Œå€’åœ¨è¡€æ³Šä¸­ã€‚\n",me);
         corpse = CHAR_D->make_corpse(me,ob);
         corpse->move(environment(me));
         load_object("/obj/empty");

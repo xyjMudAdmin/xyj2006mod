@@ -5,13 +5,13 @@ inherit ITEM;
 
 void create()
 {
-	set_name(HIR"»ğÁé·û"NOR, ({"huo lingfu","fu"}));
-	set("unit", "ÕÅ" );
+	set_name(HIR"ç«çµç¬¦"NOR, ({"huo lingfu","fu"}));
+	set("unit", "å¼ " );
 	set_weight(10);
         set("long",@long
-ÕâÊÇ·Å»ğ×¨ÓÃµÄ»ğÁé·û£¬Ëü¿ÉÒÔ·ÅÖÃÔÚÈÎºÎµØ·½£¬Ö¸Áî(fire),Èç¹ûÖĞÍ¾ÏëÖĞ¶Ï¿ÉÓÃ(halt) .
+è¿™æ˜¯æ”¾ç«ä¸“ç”¨çš„ç«çµç¬¦ï¼Œå®ƒå¯ä»¥æ”¾ç½®åœ¨ä»»ä½•åœ°æ–¹ï¼ŒæŒ‡ä»¤(fire),å¦‚æœä¸­é€”æƒ³ä¸­æ–­å¯ç”¨(halt) .
 long );
-	set("no_sell","ÕÆ¹ñµÄÒ¡Ò¡Í·Ëµ£ºÕâ±¦±´Ğ¡µê²»¸ÒÊÕ¡£\n");
+	set("no_sell","æŒæŸœçš„æ‘‡æ‘‡å¤´è¯´ï¼šè¿™å®è´å°åº—ä¸æ•¢æ”¶ã€‚\n");
 	set("no_put",1);
 	set("bomb",1);
 	setup();
@@ -33,16 +33,16 @@ int do_fire()
 	room = environment(me);
 	answer = MISC_D->find_place(room);
    	if(!answer || sizeof(answer)<2)
-   	return notify_fail("ÕâÀï²»ÄÜ·ÅÖÃ»ğÁé·û£¬Äã»¹ÊÇ»»¸öµØ·½°É£¡\n");
-   	if ( (answer == "°ÁÀ´¹ú") || (answer == "Òõ²ÜµØ¸®") || (answer == "ºìÂ¥Ò»ÃÎ") || (answer == "´´ÊÀ»Ê¹¬") )
-   	return notify_fail("ÕâÀï²»ÄÜ·ÅÖÃ»ğÁé·û£¬Äã»¹ÊÇ»»¸öµØ·½°É£¡\n");
+   	return notify_fail("è¿™é‡Œä¸èƒ½æ”¾ç½®ç«çµç¬¦ï¼Œä½ è¿˜æ˜¯æ¢ä¸ªåœ°æ–¹å§ï¼\n");
+   	if ( (answer == "å‚²æ¥å›½") || (answer == "é˜´æ›¹åœ°åºœ") || (answer == "çº¢æ¥¼ä¸€æ¢¦") || (answer == "åˆ›ä¸–çš‡å®«") )
+   	return notify_fail("è¿™é‡Œä¸èƒ½æ”¾ç½®ç«çµç¬¦ï¼Œä½ è¿˜æ˜¯æ¢ä¸ªåœ°æ–¹å§ï¼\n");
 	if (room->query("no_fight") || room->query("no_magic"))
-	return notify_fail("ÕâÀï²»ÄÜ·ÅÖÃ»ğÁé·û£¬Äã»¹ÊÇ»»¸öµØ·½°É£¡\n");
+	return notify_fail("è¿™é‡Œä¸èƒ½æ”¾ç½®ç«çµç¬¦ï¼Œä½ è¿˜æ˜¯æ¢ä¸ªåœ°æ–¹å§ï¼\n");
 	if (me->is_busy())
-	return notify_fail("Äã»¹ÊÇµÈÓĞ¿ÕµÄÊ±ºòÔÙÀ´·Å»ğ°É¡£\n");
+	return notify_fail("ä½ è¿˜æ˜¯ç­‰æœ‰ç©ºçš„æ—¶å€™å†æ¥æ”¾ç«å§ã€‚\n");
 	if (me->query_temp("firewait"))
-	return notify_fail("Äã²»ÊÇÕıÔÚ·Å»ğÂğ£¿\n");
-	message_vision (HIR"\n$NĞ¡ĞÄÒíÒíµÄ½«Ò»µÀ»ğÁé·û·ÅÔÚµØÉÏ£¬ËæºóÄ¬Ä¬Äî¶¯ÖäÓï¡£¡£¡£¡£¡£¡£\n"NOR, me );
+	return notify_fail("ä½ ä¸æ˜¯æ­£åœ¨æ”¾ç«å—ï¼Ÿ\n");
+	message_vision (HIR"\n$Nå°å¿ƒç¿¼ç¿¼çš„å°†ä¸€é“ç«çµç¬¦æ”¾åœ¨åœ°ä¸Šï¼Œéšåé»˜é»˜å¿µåŠ¨å’’è¯­ã€‚ã€‚ã€‚ã€‚ã€‚ã€‚\n"NOR, me );
 	me->set_temp("firewait",1);
 	me->start_busy(9);
         call_out("wait_fire",10,me,ob,room,answer);
@@ -57,7 +57,7 @@ int do_halt()
 	remove_call_out("wait_fire");
 	me->start_busy(1);
 	me->delete_temp("firewait");
-    	message_vision (HIW"\n$NÍ»È»ÊÕÆğ»ğÁé·û£¬»Ö¸´ÁËÕ½¶·×´Ì¬¡£\n"NOR, me );
+    	message_vision (HIW"\n$Nçªç„¶æ”¶èµ·ç«çµç¬¦ï¼Œæ¢å¤äº†æˆ˜æ–—çŠ¶æ€ã€‚\n"NOR, me );
     	return 1;
 }
 
@@ -65,11 +65,11 @@ void wait_fire(object me,object ob,object room,string answer)
 {
    	object fire ;
    	if (!me || !room) return;
-          message( "chat", HIY"\n\n¡¾Ì«Æ½Ê¢ÊÀ¡¿Ç§ÀïÑÛ(Qianli yan)£º"+answer+HIY"·½ÏòÒşÒş·ºÆğÒ»Æ¬»ğ¹âÖĞ´ø×ÅÑıÆø£¬Ö»ÅÂÓĞµãÎÊÌâ¡£\n\n"NOR, users() );
+          message( "chat", HIY"\n\nã€å¤ªå¹³ç››ä¸–ã€‘åƒé‡Œçœ¼(Qianli yan)ï¼š"+answer+HIY"æ–¹å‘éšéšæ³›èµ·ä¸€ç‰‡ç«å…‰ä¸­å¸¦ç€å¦–æ°”ï¼Œåªæ€•æœ‰ç‚¹é—®é¢˜ã€‚\n\n"NOR, users() );
         fire = new("/d/dntg/sky/obj/fire");
         fire -> set_temp("fire_id",me);
         fire->move(room);
      	me->delete_temp("firewait");
-     	message_vision (HIR"\n»ğÁé·û±»ÖäÓï´ß¶¯£¬´ø×Å$NµÄÄÚĞÄÉî´¦µÄºÚ°µĞÜĞÜÈ¼ÉÕÆğÀ´£¡\n"NOR, me );
+     	message_vision (HIR"\nç«çµç¬¦è¢«å’’è¯­å‚¬åŠ¨ï¼Œå¸¦ç€$Nçš„å†…å¿ƒæ·±å¤„çš„é»‘æš—ç†Šç†Šç‡ƒçƒ§èµ·æ¥ï¼\n"NOR, me );
         destruct (ob);
 }

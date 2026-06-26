@@ -1,4 +1,4 @@
-//¸ºÔğ´æ·Å¸÷ÃÅÅÉÖ®¼äµÄ¡°ÓÑºÃ¶È¡±¡£
+//è´Ÿè´£å­˜æ”¾å„é—¨æ´¾ä¹‹é—´çš„â€œå‹å¥½åº¦â€ã€‚
 //Qyz
 #include <ansi.h>
 
@@ -7,35 +7,35 @@ inherit F_SAVE;
 #define FAMILY_ENEMY    2
 #define FAMILY_FRIEND   1
 
-mapping ALL_FAMILYS=(["·½´çÉ½ÈıĞÇ¶´":1,
-                 "ÄÏº£ÆÕÍÓÉ½":1,
-               "ÎäÊ¥ÃÅ":1,
-                 "½«¾ü¸®":1,
-                 "Îå×¯¹Û":1,
-                 "ÑÖÂŞµØ¸®":0,
-                 "ÔÂ¹¬":0,
-                 "¶«º£Áú¹¬":0,
-		         "Áú¹¬":0,
-		         "ÊñÉ½ÅÉ":1,
-        		 "ÅÌË¿¶´":0,
-                 "´óÑ©É½":-1,
-                "Ïİ¿ÕÉ½ÎŞµ×¶´":-1,
-				"»ğÔÆ¶´":-1,
+mapping ALL_FAMILYS=(["æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´":1,
+                 "å—æµ·æ™®é™€å±±":1,
+               "æ­¦åœ£é—¨":1,
+                 "å°†å†›åºœ":1,
+                 "äº”åº„è§‚":1,
+                 "é˜ç½—åœ°åºœ":0,
+                 "æœˆå®«":0,
+                 "ä¸œæµ·é¾™å®«":0,
+		         "é¾™å®«":0,
+		         "èœ€å±±æ´¾":1,
+        		 "ç›˜ä¸æ´":0,
+                 "å¤§é›ªå±±":-1,
+                "é™·ç©ºå±±æ— åº•æ´":-1,
+				"ç«äº‘æ´":-1,
 ]);
 
-mapping MASTERS=(["·½´çÉ½ÈıĞÇ¶´":"ÆĞÌáÀÏ×æ",
-                 "ÄÏº£ÆÕÍÓÉ½":"¹ÛÒôÆĞÈø",
-                 "½«¾ü¸®":"ÇØÇí",
-                 "Îå×¯¹Û":"ÕòÔª´óÏÉ",
-                 "ÑÖÂŞµØ¸®":"ÑÖÂŞÍõ",
-                 "ÔÂ¹¬":"æÏ¶ğ",
-                 "¶«º£Áú¹¬":"°Á¹ã",
-                 "´óÑ©É½":"´óÅôÃ÷Íõ",
-                 "Ïİ¿ÕÉ½ÎŞµ×¶´":"ÓñÊó¾«",
-                 "ÎäÊ¥ÃÅ":"¿×Îä´óµÛ",
-                 "ÅÌË¿¶´":"ÇàÏ¼ÏÉ×Ó",
-				 "»ğÔÆ¶´":"Å£Ä§Íõ",
-				 "ÊñÉ½ÅÉ":"ÀîåĞÒ£",
+mapping MASTERS=(["æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´":"è©æè€ç¥–",
+                 "å—æµ·æ™®é™€å±±":"è§‚éŸ³è©è¨",
+                 "å°†å†›åºœ":"ç§¦ç¼",
+                 "äº”åº„è§‚":"é•‡å…ƒå¤§ä»™",
+                 "é˜ç½—åœ°åºœ":"é˜ç½—ç‹",
+                 "æœˆå®«":"å«¦å¨¥",
+                 "ä¸œæµ·é¾™å®«":"å‚²å¹¿",
+                 "å¤§é›ªå±±":"å¤§é¹æ˜ç‹",
+                 "é™·ç©ºå±±æ— åº•æ´":"ç‰é¼ ç²¾",
+                 "æ­¦åœ£é—¨":"å­”æ­¦å¤§å¸",
+                 "ç›˜ä¸æ´":"é’éœä»™å­",
+				 "ç«äº‘æ´":"ç‰›é­”ç‹",
+				 "èœ€å±±æ´¾":"æé€é¥",
 ]);
 
 mapping family;
@@ -135,7 +135,7 @@ int deal_family_relation( object victim, object killer )
         {
             killer->add("faith" , family[your_fam][my_id]/100 );
             {
-                declare = sprintf("%sÉ±ËÀ±¾ÃÅ³ğµĞ%s£¬ÕæÄË´ó¿ìÈËĞÄ¡£\n",
+                declare = sprintf("%sæ€æ­»æœ¬é—¨ä»‡æ•Œ%sï¼ŒçœŸä¹ƒå¤§å¿«äººå¿ƒã€‚\n",
                                 killer->name(1), victim->name(1) );
                 message("channel:chat",GRN+MASTERS[your_fam]+declare+NOR,users());
             }
@@ -152,7 +152,7 @@ int deal_family_relation( object victim, object killer )
                 killer->add("faith", -( c_score/100 + 1 ) );
                 if(c_score > 30 )  
                 {
-                    declare = sprintf("%s²»¿ÉÔÙÍÀÂ¾±¾ÃÅÊ¦ĞÖµÜ£¬ÇĞ²»¿ÉÎÑÀï·´£¡¡£\n", killer->name(1) );
+                    declare = sprintf("%sä¸å¯å†å± æˆ®æœ¬é—¨å¸ˆå…„å¼Ÿï¼Œåˆ‡ä¸å¯çªé‡Œåï¼ã€‚\n", killer->name(1) );
                     message("channel:chat",GRN+MASTERS[your_fam]+declare+NOR,users());                    
                 }     
                 return 1;                                             
@@ -170,7 +170,7 @@ int deal_family_relation( object victim, object killer )
                         sname=keys(ALL_FAMILYS);
                         if(c_score > 30 )
                         {
-                            declare = sprintf("%sÉ±ËÀÁË±¾ÃÅ¶ÔÍ·%sµÄ%s£¬¹¦µÂÎŞÁ¿Ò²£¡\n",
+                            declare = sprintf("%sæ€æ­»äº†æœ¬é—¨å¯¹å¤´%sçš„%sï¼ŒåŠŸå¾·æ— é‡ä¹Ÿï¼\n",
                                     killer->name(1), my_fam, victim->name(1) );
                             message("channel:chat",GRN+MASTERS[your_fam]+declare+NOR,users());                            
                         }
@@ -181,7 +181,7 @@ int deal_family_relation( object victim, object killer )
                         killer->add("relation/"+my_fam,-c_score/100);       
                         if(c_score > 30 )
                         {
-                            declare = sprintf("±¾ÃÅµÜ×ÓÓ¦¸ÃÓë%sµÄµÜ×ÓºÍÄÀÏà´¦£¬²»Ó¦»¥ÏàÉ±Â¾¡£\n",
+                            declare = sprintf("æœ¬é—¨å¼Ÿå­åº”è¯¥ä¸%sçš„å¼Ÿå­å’Œç¦ç›¸å¤„ï¼Œä¸åº”äº’ç›¸æ€æˆ®ã€‚\n",
                                         my_fam );
                             message("channel:chat",GRN+MASTERS[your_fam]+declare+NOR,users());
                         }
@@ -190,10 +190,10 @@ int deal_family_relation( object victim, object killer )
                 if( m_relation = family_relation( my_fam, your_fam ))
                 {
                     if( m_relation == FAMILY_ENEMY )
-                    declare = sprintf("±¾ÃÅÓë%sÊÆ²»Á½Á¢£¬µÜ×ÓÃÇÒªÇĞ¼Ç³ğºŞ°¡£¡\n",
+                    declare = sprintf("æœ¬é—¨ä¸%såŠ¿ä¸ä¸¤ç«‹ï¼Œå¼Ÿå­ä»¬è¦åˆ‡è®°ä»‡æ¨å•Šï¼\n",
                                         your_fam );
                     else
-                    declare = sprintf("±¾ÃÅ%s±»%sµÄ%sÉ±ËÀÁË£¬Í¬ÃÅµÜ×Ó½ÔÓ¦ÒÔ±¨³ğÎª¼ºÈÎ£¡\n",
+                    declare = sprintf("æœ¬é—¨%sè¢«%sçš„%sæ€æ­»äº†ï¼ŒåŒé—¨å¼Ÿå­çš†åº”ä»¥æŠ¥ä»‡ä¸ºå·±ä»»ï¼\n",
                                     victim->name(1), your_fam, killer->name(1) );
            
                     message("channel:chat",GRN+MASTERS[my_fam]+declare+NOR,users());
@@ -211,7 +211,7 @@ int deal_family_relation( object victim, object killer )
             add_family_enemy( my_fam, your_id, c_score );
        killer->add("relation/"+my_fam,c_score/100);
         {
-            declare = sprintf("±¾ÃÅµÜ×Ó±»%sÉ±ËÀÁË¡£\n", killer->name(1) );
+            declare = sprintf("æœ¬é—¨å¼Ÿå­è¢«%sæ€æ­»äº†ã€‚\n", killer->name(1) );
             message("channel:chat",GRN+MASTERS[my_fam]+declare+NOR,users());
         }
         return 1;

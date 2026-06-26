@@ -12,23 +12,23 @@ int perform(object me)
 
         skill = me->query_skill("kusang-bang",1);
 
- if(me->query("family/family_name") != "ÑÖÂŞµØ¸®")
-return notify_fail(HIG"¡¸ÇàÃæâ²ÑÀ¡¹"+NOR"ÊÇÚ¤½ç²»´«Ö®ÃÜ£¡\n");
+ if(me->query("family/family_name") != "é˜ç½—åœ°åºœ")
+return notify_fail(HIG"ã€Œé’é¢ç ç‰™ã€"+NOR"æ˜¯å†¥ç•Œä¸ä¼ ä¹‹å¯†ï¼\n");
         if( !(me->is_fighting() ))
-                return notify_fail("¡¸ÇàÃæâ²ÑÀ¡¹Ö»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œé’é¢ç ç‰™ã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
         if (!objectp(weapon = me->query_temp("weapon"))
         || (string)weapon->query("skill_type") != "stick")             
-        return notify_fail("Ê¹ÓÃ¡¸ÇàÃæâ²ÑÀ¡¹Ê±ÊÖÀï±ØĞëÄÃ×Å¸ù¹÷¡£\n");
+        return notify_fail("ä½¿ç”¨ã€Œé’é¢ç ç‰™ã€æ—¶æ‰‹é‡Œå¿…é¡»æ‹¿ç€æ ¹æ£ã€‚\n");
 
         if( skill < 100)
-                return notify_fail("ÄãµÄ¡¸¾ª»êÕÆ¡¹µÈ¼¶²»¹», ²»ÄÜÊ¹ÓÃ¡¸ÇàÃæâ²ÑÀ
-¡¹£¡\n");
+                return notify_fail("ä½ çš„ã€ŒæƒŠé­‚æŒã€ç­‰çº§ä¸å¤Ÿ, ä¸èƒ½ä½¿ç”¨ã€Œé’é¢ç ç‰™
+ã€ï¼\n");
 
         if( me->query_skill("dodge",1) < 120 )
-                return notify_fail("ÄãµÄÇá¹¦²»¹»£¬ÎŞ·¨ÔËÓÃ¡¸ÇàÃæâ²ÑÀ¡¹£¡\n");
+                return notify_fail("ä½ çš„è½»åŠŸä¸å¤Ÿï¼Œæ— æ³•è¿ç”¨ã€Œé’é¢ç ç‰™ã€ï¼\n");
 
-        msg = HIC "$NÍ»È»ÈçÍ¬¡¸ÇàÃæâ²ÑÀ¡¹£¬ÆÛ½ü$nµÄÉíÇ°£¬ÕÅ×ì±ãÏò$nµÄÑÊºíÒ§È¥¡£\
+        msg = HIC "$Nçªç„¶å¦‚åŒã€Œé’é¢ç ç‰™ã€ï¼Œæ¬ºè¿‘$nçš„èº«å‰ï¼Œå¼ å˜´ä¾¿å‘$nçš„å’½å–‰å’¬å»ã€‚\
 \n"NOR;
         message_vision(msg, me, target);
 
@@ -39,7 +39,7 @@ return notify_fail(HIG"¡¸ÇàÃæâ²ÑÀ¡¹"+NOR"ÊÇÚ¤½ç²»´«Ö®ÃÜ£¡\n");
                 if(userp(me))
                         me->add("force",-100);
 
-                msg = HIG "$nÖ»¾õµÃÑÊºíÒ»Õó¾çÍ´£¬$NÕıÔÚ¿ñÎü$nµÄÏÊÑª£¡\n"NOR;
+                msg = HIG "$nåªè§‰å¾—å’½å–‰ä¸€é˜µå‰§ç—›ï¼Œ$Næ­£åœ¨ç‹‚å¸$nçš„é²œè¡€ï¼\n"NOR;
                 force_wound = skill*2 + random(skill);
                 target->add("force", -force_wound);
                 target->add("kee", -force_wound);
@@ -49,7 +49,7 @@ return notify_fail(HIG"¡¸ÇàÃæâ²ÑÀ¡¹"+NOR"ÊÇÚ¤½ç²»´«Ö®ÃÜ£¡\n");
         }
         else
         {
-                msg = HIG "Ö»¼û$n²»»Å²»Ã¦£¬ÇáÇáÒ»ÉÁ£¬¶ã¹ıÁË$NµÄÀû³İ£¡\n"NOR;
+                msg = HIG "åªè§$nä¸æ…Œä¸å¿™ï¼Œè½»è½»ä¸€é—ªï¼Œèº²è¿‡äº†$Nçš„åˆ©é½¿ï¼\n"NOR;
                 if(userp(me))
                         me->add("force",-100);
                 me->start_busy(2);

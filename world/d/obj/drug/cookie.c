@@ -9,10 +9,10 @@ void init();
 void init()
 {
   if (!wizardp(this_player())) {
-    set("no_get","ÄãÊÖÀïÒ»ËÉ£¬ÔÂ±ı´ÓÖ¸¼ä»¬Âä£¡\n");
-    set("no_give","ÕâÃ´Õä¹óµÄÔÂ±ı£¬ÄÄÄÜËæ±ã¸øÈË£¿\n");
-    set("no_drop","ÕâÃ´±¦¹óµÄÔÂ±ı£¬ÈÓÁË¶à¿ÉÏ§Ñ½£¡\n");
-    set("no_sell","·²ÈËÄÄÀïÖªµÀ"+this_object()->query("name")+"µÄ¼ÛÖµ£¿»¹ÊÇ×Ô¼ºÁô×Å°É¡£\n");
+    set("no_get","ä½ æ‰‹é‡Œä¸€æ¾ï¼Œæœˆé¥¼ä»æŒ‡é—´æ»‘è½ï¼\n");
+    set("no_give","è¿™ä¹ˆçè´µçš„æœˆé¥¼ï¼Œå“ªèƒ½éšä¾¿ç»™äººï¼Ÿ\n");
+    set("no_drop","è¿™ä¹ˆå®è´µçš„æœˆé¥¼ï¼Œæ‰”äº†å¤šå¯æƒœå‘€ï¼\n");
+    set("no_sell","å‡¡äººå“ªé‡ŒçŸ¥é“"+this_object()->query("name")+"çš„ä»·å€¼ï¼Ÿè¿˜æ˜¯è‡ªå·±ç•™ç€å§ã€‚\n");
   }
     if(this_player()==environment())
   add_action("do_eat", "eat");
@@ -22,28 +22,28 @@ void create()
 {
   switch (random(5)) {
     case 0:
-      set_name( HIW "Á«ÈØÔÂ±ı" NOR , ({"yue bing", "cookie"}));
+      set_name( HIW "è²è“‰æœˆé¥¼" NOR , ({"yue bing", "cookie"}));
       break;
     case 1:
-      set_name( HIW "µ°»ÆÔÂ±ı" NOR , ({"yue bing", "cookie"}));
+      set_name( HIW "è›‹é»„æœˆé¥¼" NOR , ({"yue bing", "cookie"}));
       break;
     case 2:
-      set_name( HIW "ÎåÈÊÔÂ±ı" NOR , ({"yue bing", "cookie"}));
+      set_name( HIW "äº”ä»æœˆé¥¼" NOR , ({"yue bing", "cookie"}));
       break;
     case 3:
-      set_name( HIW "»ğÍÈÔÂ±ı" NOR , ({"yue bing", "cookie"}));
+      set_name( HIW "ç«è…¿æœˆé¥¼" NOR , ({"yue bing", "cookie"}));
       break;
     case 4:
-      set_name( HIW "Ğ·»ÆÔÂ±ı" NOR , ({"yue bing", "cookie"}));
+      set_name( HIW "èŸ¹é»„æœˆé¥¼" NOR , ({"yue bing", "cookie"}));
   }
   set_weight(90);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "¿Å");
-    set("long", "Ò»¸öĞ¡ÇÉÁáççµÄÔÂ±ı£¬ÁîÈË´¹ÏÑÓûµÎ¡£\n");
+    set("unit", "é¢—");
+    set("long", "ä¸€ä¸ªå°å·§ç²ç‘çš„æœˆé¥¼ï¼Œä»¤äººå‚æ¶æ¬²æ»´ã€‚\n");
     set("value", 0);
-    set("drug_type", "²¹Æ·");
+    set("drug_type", "è¡¥å“");
   }
   set("is_monitored",1);
   setup();
@@ -70,12 +70,12 @@ int do_eat(string arg)
   me->add("combat_exp",1000);
   me->save();
   log_file("static/COOKIEGIFT","["+ctime(time())+"] "+
-  sprintf("%s(%s)³ÔÁËÒ»¸ö%O\n",
+  sprintf("%s(%s)åƒäº†ä¸€ä¸ª%O\n",
   this_player()->query("name"),this_player()->query("id"),
   this_object()));
 
  }
-  message_vision(HIG "$NÇáÇáÄÃÆğÒ»¸öÔÂ±ıÒ§ÁËÒ»¿Ú£¬ĞÄÖĞ²»Ãâ·ºÆğÒ»¹ÉË¼ÏçÖ®Òâ¡£
+  message_vision(HIG "$Nè½»è½»æ‹¿èµ·ä¸€ä¸ªæœˆé¥¼å’¬äº†ä¸€å£ï¼Œå¿ƒä¸­ä¸å…æ³›èµ·ä¸€è‚¡æ€ä¹¡ä¹‹æ„ã€‚
 \n" NOR, me);
   destruct(this_object());
   return 1;

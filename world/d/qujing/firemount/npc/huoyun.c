@@ -8,10 +8,10 @@ inherit F_MASTER;
 
 void create()
 {
-  set_name("×£ÈÚÊÏ", ({"zhurong shi", "zhurong", "shi"}));
+  set_name("ç¥èæ°", ({"zhurong shi", "zhurong", "shi"}));
    
-  set("title", HIR"»ğÄ§"NOR);
-  set("gender", "ÄĞĞÔ");
+  set("title", HIR"ç«é­”"NOR);
+  set("gender", "ç”·æ€§");
   set("age", 43);
   set("str", 45);
   set("per", 35);
@@ -56,7 +56,7 @@ set("force_mana", 100);
 		(: perform_action, "spear", "ji" :),
   }) );
  
-  create_family("»ğÔÆ¶´", 1, "À¶");
+  create_family("ç«äº‘æ´", 1, "è“");
   setup();
  
   carry_object("d/obj/weapon/spear/huomoqiang")->wield();
@@ -68,25 +68,25 @@ void attempt_apprentice(object ob)
     
     ob=this_player();
    
-   if( (string)ob->query("family/family_name")!="»ğÔÆ¶´") {
-        command("say  ÎÒ²»ÈÏÊ¶Äã¡£\n");
+   if( (string)ob->query("family/family_name")!="ç«äº‘æ´") {
+        command("say  æˆ‘ä¸è®¤è¯†ä½ ã€‚\n");
        return;
       }
     
       if ((int)ob->query("daoxing") < 1000000 ) {
-       command("say ÄãµÀĞĞÌ«µÍÁË¡£\n");
+       command("say ä½ é“è¡Œå¤ªä½äº†ã€‚\n");
        return;
       }
 
   if (ob->query("obstacle/number") < 25) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "°İÎÒÎªÊ¦£¬ÒªÏÈÏÈÀú¾¡È¡
-¾­½ÙÄÑ£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "æ‹œæˆ‘ä¸ºå¸ˆï¼Œè¦å…ˆå…ˆå†å°½å–
+ç»åŠ«éš¾ï¼\n");
         command("sigh");
         return;
         }
 
         if( (int)ob->query_skill("huomoforce", 1) < 180 ) {
-        command("say ÕâÎ»" + RANK_D->query_respect(ob) + "Ïë×öÎÒ»ğÄ§µÄ´«ÈË£¬ÄãµÄ»ğÄ§ĞÄ·¨»¹²»¹»£¡\n");
+        command("say è¿™ä½" + RANK_D->query_respect(ob) + "æƒ³åšæˆ‘ç«é­”çš„ä¼ äººï¼Œä½ çš„ç«é­”å¿ƒæ³•è¿˜ä¸å¤Ÿï¼\n");
         command("sigh");
         return;
         }
@@ -98,5 +98,5 @@ int recruit_apprentice(object ob)
 {
   if( ::recruit_apprentice(ob) )
     ob->set("class", "yaomo");
-    ob->set("title",HBRED"»ğÔÆĞ°Éñ"NOR);
+    ob->set("title",HBRED"ç«äº‘é‚ªç¥"NOR);
 }

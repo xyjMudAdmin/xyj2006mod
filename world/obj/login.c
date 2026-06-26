@@ -27,7 +27,7 @@ void time_out()
 	int i;
 	if( objectp(query_temp("body_ob")) ) return;
 	if( interactive(this_object()) )
-		write("您花在连线进入手续的时间太久了，下次想好再来吧。\n");
+		write("鎮ㄨ姳鍦ㄨ繛绾胯繘鍏ユ墜缁殑鏃堕棿澶箙浜嗭紝涓嬫鎯冲ソ鍐嶆潵鍚с�俓n");
 //added by mon 3/12/97
         body=children(USER_OB);
 	name=getuid(this_object());

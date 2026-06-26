@@ -3,11 +3,11 @@ inherit NPC;
 int big_blowing();
 void create()
 {
- set_name("Ç§ÄêÊ÷Ñı", ({ "shu yao", "yao" }) );
- set("gender", "ĞÛĞÔ");
+ set_name("åƒå¹´æ ‘å¦–", ({ "shu yao", "yao" }) );
+ set("gender", "é›„æ€§");
  set("age", 1500);
  set("long",
-"ÕâÊÇÒ»¸ö³ÉÁË¾«µÄÀÏéÅÊ÷£¬³£Äê²Í·çÒûÂ¶£¡\n");
+"è¿™æ˜¯ä¸€ä¸ªæˆäº†ç²¾çš„è€æ¦•æ ‘ï¼Œå¸¸å¹´é¤é£é¥®éœ²ï¼\n");
  set("str", 48);
  set("cor", 52);
  set("cps", 22);
@@ -45,8 +45,8 @@ void die()
                 if (inv[i]->query("id")=="fengzhu" || inv[i]->query("id")=="feng lingzhu")
                 {
                    inv[i]->move(me);
-                   message_vision("$NÍ·¶¥Ã°³öÒ»¿ÅÂÌÉ«µÄÖé×Ó£¬$n¸ÏÃ¦Ò»°Ñ×¥µ½»³Àï¡£\n",this_object(),me);
-            message("channel:rumor",RED+"¡¾Ò¥ÑÔ¡¿Ä³ÈË£º"+me->query("name")+"ÄÃµ½·çÁéÖéÁË£¡\n"+NOR,users());
+                   message_vision("$Nå¤´é¡¶å†’å‡ºä¸€é¢—ç»¿è‰²çš„ç å­ï¼Œ$nèµ¶å¿™ä¸€æŠŠæŠ“åˆ°æ€€é‡Œã€‚\n",this_object(),me);
+            message("channel:rumor",RED+"ã€è°£è¨€ã€‘æŸäººï¼š"+me->query("name")+"æ‹¿åˆ°é£çµç äº†ï¼\n"+NOR,users());
          }
         }
   }

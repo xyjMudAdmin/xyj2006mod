@@ -3,10 +3,10 @@ inherit ROOM;
 inherit "/d/wiz/no_get.c";
 void create()
 {
-        set("short", "�͵�˯��");
+        set("short", "客店睡房");
         set("long", @LONG
 
-��ջ��һ��˯��������ɸɾ�����һ�Ŵ󴲣�����������Ϣ˯����
+客栈的一间睡房，房间干干净净，一排大床，供客人们休息睡觉。
 LONG
         );
 

@@ -8,39 +8,39 @@ int main(object me, string arg)
 	string name,id;
 	string banghui;
 
-	if(! arg)	return notify_fail("Ö¸Áî¸ñÊ½£ºrenming <Ä³ÈË> <Ö°Îñ>\n");
+	if(! arg)	return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šrenming <æŸäºº> <èŒåŠ¡>\n");
 	if(! stringp(banghui=me->query("banghui")))
-			return notify_fail("Ö»ÓĞ°ïÖ÷²ÅÄÜÊ¹ÓÃ±¾ÃüÁî¡£\n");
+			return notify_fail("åªæœ‰å¸®ä¸»æ‰èƒ½ä½¿ç”¨æœ¬å‘½ä»¤ã€‚\n");
 	lp=new("/obj/lingpai");
 	lp->create(banghui);
 	if(lp->query("no_use"))	{
 		destruct(lp);
-		return notify_fail("ÄãµÄ°ï»áÎÄ¼şÓĞÎÊÌâ£¬ÇëÓëÎ×Ê¦ÁªÏµ¡£\n");
+		return notify_fail("ä½ çš„å¸®ä¼šæ–‡ä»¶æœ‰é—®é¢˜ï¼Œè¯·ä¸å·«å¸ˆè”ç³»ã€‚\n");
 	}
 	if(lp->query("bangzhu_id")!=me->query("id"))	{
 		destruct(lp);
-		return notify_fail("Ö»ÓĞ°ïÖ÷²ÅÄÜÊ¹ÓÃ±¾Ö¸Áî¡£\n");
+		return notify_fail("åªæœ‰å¸®ä¸»æ‰èƒ½ä½¿ç”¨æœ¬æŒ‡ä»¤ã€‚\n");
 	}
 	destruct(lp);
 	if(sscanf(arg,"%s %s",id,name)==2)	{
 		ob=present(id,environment(me));
-		if(! ob)	return notify_fail("Õâ¶ùÃ»ÓĞÕâÃ´¸öÈË¡£\n");
+		if(! ob)	return notify_fail("è¿™å„¿æ²¡æœ‰è¿™ä¹ˆä¸ªäººã€‚\n");
 		if(! ob->is_character())
-				return notify_fail("¿´Çå³ş£¬ÄÇ²¢²»ÊÇÈË£¡\n");
-		if(!userp(ob))	return notify_fail("ÄãÖ»¶Ô±¾°ï»áµÄÍæ¼ÒÊ¹ÓÃÕâÌõÃüÁî£¡\n");
+				return notify_fail("çœ‹æ¸…æ¥šï¼Œé‚£å¹¶ä¸æ˜¯äººï¼\n");
+		if(!userp(ob))	return notify_fail("ä½ åªå¯¹æœ¬å¸®ä¼šçš„ç©å®¶ä½¿ç”¨è¿™æ¡å‘½ä»¤ï¼\n");
 		if(banghui!=(string)ob->query("banghui"))
-				return notify_fail("ÄãÖ»¶Ô±¾°ï»áµÄÍæ¼ÒÊ¹ÓÃÕâÌõÃüÁî£¡\n");
+				return notify_fail("ä½ åªå¯¹æœ¬å¸®ä¼šçš„ç©å®¶ä½¿ç”¨è¿™æ¡å‘½ä»¤ï¼\n");
 		if(me->is_busy()||me->is_fighting())
-				return notify_fail("ÄãÕıÃ¦×ÅÄØ£¡\n");
+				return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼\n");
 		if(ob->is_busy()||ob->is_fighting())
-				return notify_fail("¶Ô·½ÕıÃ¦×ÅÄØ£¡\n");
+				return notify_fail("å¯¹æ–¹æ­£å¿™ç€å‘¢ï¼\n");
 		if(! check_name(name))
-				return notify_fail("ÄúÈÎÃüµÄÖ°Îñ±ØĞëÊÇÖĞÎÄ£¬ÇÒÎª¶şµ½°Ë×Ö£¡\n");
+				return notify_fail("æ‚¨ä»»å‘½çš„èŒåŠ¡å¿…é¡»æ˜¯ä¸­æ–‡ï¼Œä¸”ä¸ºäºŒåˆ°å…«å­—ï¼\n");
 		ob->set("bh_rank",name);
-		message_vision("$NÈÎÃü$nÎª¡¸"+banghui+"¡¹"+name+"£¡\n",me,ob);
+		message_vision("$Nä»»å‘½$nä¸ºã€Œ"+banghui+"ã€"+name+"ï¼\n",me,ob);
 		return 1;
 	}
-	else	return notify_fail("Ö¸Áî¸ñÊ½£ºrenming <Ä³ÈË> <Ö°Îñ>\n");
+	else	return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šrenming <æŸäºº> <èŒåŠ¡>\n");
 }
 // by gslxz@mhsj 1/7/2001
 
@@ -68,13 +68,13 @@ int help(object me)
 {
         write(@HELP
 
-Ö¸Áî¸ñÊ½£ºrenming <player's id> <Ö°ÎñÃû³Æ>
+æŒ‡ä»¤æ ¼å¼ï¼šrenming <player's id> <èŒåŠ¡åç§°>
 
-ÕâÌõÖ¸ÁîÊÇÍæ¼Ò°ï»áµÄ°ïÖ÷×¨ÓÃÃüÁî£¬¿ÉÒÔÎª±¾°ï»á
-µÄÍæ¼Ò°ïÖÚ·ÖÅä°ï»áÖ°Îñ¡£ÈçÌ³Ö÷¡¢ÌÃÖ÷¡¢»¤·¨¡¢Ê¹
-ÕßµÈ³ÆÎ½¡£
-×¢Òâ£º·²ÊÇÈÎÃüÎª¸±°ïÖ÷µÄÍæ¼Ò£¬¿ÉÒÔ´úÌæ°ïÖ÷ĞĞÊ¹
-ÑûÇë(yaoqing)µÄÈ¨Á¦¡£
+è¿™æ¡æŒ‡ä»¤æ˜¯ç©å®¶å¸®ä¼šçš„å¸®ä¸»ä¸“ç”¨å‘½ä»¤ï¼Œå¯ä»¥ä¸ºæœ¬å¸®ä¼š
+çš„ç©å®¶å¸®ä¼—åˆ†é…å¸®ä¼šèŒåŠ¡ã€‚å¦‚å›ä¸»ã€å ‚ä¸»ã€æŠ¤æ³•ã€ä½¿
+è€…ç­‰ç§°è°“ã€‚
+æ³¨æ„ï¼šå‡¡æ˜¯ä»»å‘½ä¸ºå‰¯å¸®ä¸»çš„ç©å®¶ï¼Œå¯ä»¥ä»£æ›¿å¸®ä¸»è¡Œä½¿
+é‚€è¯·(yaoqing)çš„æƒåŠ›ã€‚
 HELP
         );
         return 1;

@@ -2,9 +2,9 @@ inherit NPC;
 
 void create()
 {
-        set_name("¹ÖÎï", ({ "Test guai",}));
-        set("gender", "ÄÐÐÔ");
-        set("long", "¹Ö¡£¡£¡£¡£\n");
+        set_name("æ€ªç‰©", ({ "Test guai",}));
+        set("gender", "ç”·æ€§");
+        set("long", "æ€ªã€‚ã€‚ã€‚ã€‚\n");
         set("age", 29);
         set("str", 30);
         set("con", 30);

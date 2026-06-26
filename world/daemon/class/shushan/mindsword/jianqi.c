@@ -7,8 +7,8 @@ int perform(object me, object target)
         int damage, sword;
         string msg;
 
-if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
-                return notify_fail("¡¸½£Æø¡¹ÄËÊñÉ½ÅÉ²»´«Ö®ÃÜÒ²£¡\n");
+if(me->query("family/family_name")!="èœ€å±±æ´¾")
+                return notify_fail("ã€Œå‰‘æ°”ã€ä¹ƒèœ€å±±æ´¾ä¸ä¼ ä¹‹å¯†ä¹Ÿï¼\n");
 
 
         if( !target && me->is_fighting() ) target = offensive_target(me);
@@ -16,43 +16,43 @@ if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
         if( !target
         ||  !target->is_character()
         ||  !me->is_fighting(target) )
-                return notify_fail("¡¸½£Æø¡¹Ö»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œå‰‘æ°”ã€åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
         if( !objectp(weapon = me->query_temp("weapon")) 
            || weapon->query("skill_type") != "sword" )
-                return notify_fail("ÄãÊÖÖÐÎÞ½££¬ÔõÄÜÔËÓÃ¡¸½£Æø¡¹£¿£¡\n");
+                return notify_fail("ä½ æ‰‹ä¸­æ— å‰‘ï¼Œæ€Žèƒ½è¿ç”¨ã€Œå‰‘æ°”ã€ï¼Ÿï¼\n");
 
 //        if (weapon->query("unique"))
-//                return notify_fail("ÄãÊÖÖÐÖ®½£ÒÑÊÇ·æÀûÖ®¼«£¬Ê¹ÓÃ¡¸½£Æø¡¹Ã»ÓÐÊ²Ã´×÷ÓÃ£¡\n");
+//                return notify_fail("ä½ æ‰‹ä¸­ä¹‹å‰‘å·²æ˜¯é”‹åˆ©ä¹‹æžï¼Œä½¿ç”¨ã€Œå‰‘æ°”ã€æ²¡æœ‰ä»€ä¹ˆä½œç”¨ï¼\n");
 
         if (uptime() - me->query_temp("last_pf_time") < 5 ) 
-                return notify_fail("Äã¸ÕÊ¹Íê¡¸½£Æø¡¹£¬Ä¿Ç°ÆøÑª·­Ó¿£¬ÎÞ·¨ÔÙ´ÎÔËÓÃ£¡\n");
+                return notify_fail("ä½ åˆšä½¿å®Œã€Œå‰‘æ°”ã€ï¼Œç›®å‰æ°”è¡€ç¿»æ¶Œï¼Œæ— æ³•å†æ¬¡è¿ç”¨ï¼\n");
         
  if( (int)me->query_skill("mindsword", 1) < 100 ||
 //    if( (int)me->query_skill("mindsword", 1) < 900 ||
 
            (int)me->query_skill("sword", 1) < 100 ||
             (int)me->query_str() <=25 )
-  return notify_fail("ÄãÐÞÎª»¹²»¹»£¬»¹Î´ÄÜÁìÎò¡¸½£Æø¡¹£¡\n");
-// return notify_fail("½£Æø¹Ø±Õ,µÈ´ýµ÷Õû£¡\n");
+  return notify_fail("ä½ ä¿®ä¸ºè¿˜ä¸å¤Ÿï¼Œè¿˜æœªèƒ½é¢†æ‚Ÿã€Œå‰‘æ°”ã€ï¼\n");
+// return notify_fail("å‰‘æ°”å…³é—­,ç­‰å¾…è°ƒæ•´ï¼\n");
 
         if( me->query_skill("zixia-shengong", 1) < 100 )
-                return notify_fail("ÄãµÄÄÚ¹¦ÐÞÎª»ðºòÎ´µ½£¬Ê©Õ¹Ö»»áÉË¼°×ÔÉí£¡\n");
+                return notify_fail("ä½ çš„å†…åŠŸä¿®ä¸ºç«å€™æœªåˆ°ï¼Œæ–½å±•åªä¼šä¼¤åŠè‡ªèº«ï¼\n");
 
         if( me->query_skill_mapped("force") != "zixia-shengong")
-                return notify_fail("ÄãËùÓÃµÄÄÚ¹¦Óë¡¸½£Æø¡¹ÐÄ·¨Ïàã££¡\n");
+                return notify_fail("ä½ æ‰€ç”¨çš„å†…åŠŸä¸Žã€Œå‰‘æ°”ã€å¿ƒæ³•ç›¸æ‚–ï¼\n");
         if (me->query_skill_mapped("sword") != "mindsword" ||
             me->query_skill_mapped("parry") != "mindsword")
-                return notify_fail("¡¸½£Æø¡¹ÄËÊÇÌÒ»¨½£·¨ÖÐµÄ¾øÕÐ¡£\n");                                                                                 
+                return notify_fail("ã€Œå‰‘æ°”ã€ä¹ƒæ˜¯æ¡ƒèŠ±å‰‘æ³•ä¸­çš„ç»æ‹›ã€‚\n");                                                                                 
       
         if( me->query("max_force") <= 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦ÐÞÎª²»×ã£¬¾¢Á¦²»×ãÒÔÊ©Õ¹¡¸½£Æø¡¹£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¿®ä¸ºä¸è¶³ï¼ŒåŠ²åŠ›ä¸è¶³ä»¥æ–½å±•ã€Œå‰‘æ°”ã€ï¼\n");
 
         if( me->query("force") <= 300 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬¾¢Á¦²»×ãÒÔÊ©Õ¹¡¸½£Æø¡¹£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼ŒåŠ²åŠ›ä¸è¶³ä»¥æ–½å±•ã€Œå‰‘æ°”ã€ï¼\n");
 
         
-        message_vision(HIM"\nÍ»È»$NÁ³ÉÏ×ÏÆøÒþÏÖ£¬Ç±ÔËÄÚÁ¦½«"+weapon->name()+HIM"Ò»¶¶¡£ÕâÒ»ÏÂÊ¹µÃ½£Æø×Ýºá£¬¾¹È»ÉùÕðÉ½¹È¡£²»Ã÷ÆäÀíÖ®ÈË£¬ÎÞ²»º§Òì£¡\n\n" NOR, me);
+        message_vision(HIM"\nçªç„¶$Nè„¸ä¸Šç´«æ°”éšçŽ°ï¼Œæ½œè¿å†…åŠ›å°†"+weapon->name()+HIM"ä¸€æŠ–ã€‚è¿™ä¸€ä¸‹ä½¿å¾—å‰‘æ°”çºµæ¨ªï¼Œç«Ÿç„¶å£°éœ‡å±±è°·ã€‚ä¸æ˜Žå…¶ç†ä¹‹äººï¼Œæ— ä¸éª‡å¼‚ï¼\n\n" NOR, me);
         
         if (random(me->query("combat_exp")) > target->query("combat_exp")/3 )
         {
@@ -63,12 +63,12 @@ if(me->query("family/family_name")!="ÊñÉ½ÅÉ")
                 target->receive_damage("kee", damage);
                 target->start_busy(2+random(3));
                 me->add("force", -100);
-                msg = HIR"$n¿´µ½$NÕâÆø°ÎÇ§¾ûµÄ½£Æø£¬¾¹²»ÖªÈçºÎÕÐ¼Ü£¡\n"NOR;
+                msg = HIR"$nçœ‹åˆ°$Nè¿™æ°”æ‹”åƒé’§çš„å‰‘æ°”ï¼Œç«Ÿä¸çŸ¥å¦‚ä½•æ‹›æž¶ï¼\n"NOR;
         }
         else
         {
                 me->start_busy(random(3));
-                msg = HIR"$n²»ÒÔÎª¶¯¿ñÐ¦µÀ:Ã×Á£Ö®¹â,Ò²¸ÒÓëÈÕÔÂÕù»Ô£¡\n"NOR;
+                msg = HIR"$nä¸ä»¥ä¸ºåŠ¨ç‹‚ç¬‘é“:ç±³ç²’ä¹‹å…‰,ä¹Ÿæ•¢ä¸Žæ—¥æœˆäº‰è¾‰ï¼\n"NOR;
         }
         message_vision(msg, me, target);
         me->set_temp("last_pf_time",uptime());

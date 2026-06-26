@@ -4,12 +4,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "´óĞÛ±¦µî");
+  set ("short", "å¤§é›„å®æ®¿");
   set ("long", @LONG
 
-´óĞÛ±¦µîÀï½ğ±Ì»Ô»Í×ÏÆøÈğÈğ£¬¸ù¸ùÓñÖùµñ÷è÷ë£¬µî´°ÊÇ½ğ¶¤
-ÒøéÜ£¬µî¶¥ÒàÉÏÊÇ½ğÒøÔ§ÑìË«Ë«¶Ô¶Ô£¬ÕıÖĞÓĞÒ»°×ÓñÂêè§Á«»¨
-Ì¨¡£ÄÏ±ßÓĞÒ»µîÃÅÍ¨Íùºóµî£¬¶«Î÷±ß¸÷ÓĞÒ»Æ«ÃÅ¡£
+å¤§é›„å®æ®¿é‡Œé‡‘ç¢§è¾‰ç…Œç´«æ°”ç‘ç‘ï¼Œæ ¹æ ¹ç‰æŸ±é›•éº’éºŸï¼Œæ®¿çª—æ˜¯é‡‘é’‰
+é“¶æªï¼Œæ®¿é¡¶äº¦ä¸Šæ˜¯é‡‘é“¶é¸³é¸¯åŒåŒå¯¹å¯¹ï¼Œæ­£ä¸­æœ‰ä¸€ç™½ç‰ç›ç‘™è²èŠ±
+å°ã€‚å—è¾¹æœ‰ä¸€æ®¿é—¨é€šå¾€åæ®¿ï¼Œä¸œè¥¿è¾¹å„æœ‰ä¸€åé—¨ã€‚
 
 LONG);
   
@@ -38,27 +38,27 @@ int do_drop(string arg)
    if( !arg ) return 0;
       
    if( !objectp(obj = present(arg, me)) )
-          {  tell_object(me,"ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+          {  tell_object(me,"ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
              return 1;
           }
   
-   if ( me->query("canoetask/kind") != "ÇÜ")
-          {  tell_object(me,"ÖÓØ¸¶ÔÄãËµµÀ£º¡°²»ÒªÔÚÕâÃ´ÂÒ¶ªÀ¬»ø¡£¡±\n");
+   if ( me->query("canoetask/kind") != "æ“’")
+          {  tell_object(me,"é’Ÿé¦—å¯¹ä½ è¯´é“ï¼šâ€œä¸è¦åœ¨è¿™ä¹ˆä¹±ä¸¢åƒåœ¾ã€‚â€\n");
              return 1;
           }
           
     if( !obj->is_character() )
-           {  tell_object(me,"ÖÓØ¸¶ÔÄãËµµÀ£º¡°²»ÒªÔÚÕâÃ´ÂÒ¶ªÀ¬»ø¡£¡±\n");
+           {  tell_object(me,"é’Ÿé¦—å¯¹ä½ è¯´é“ï¼šâ€œä¸è¦åœ¨è¿™ä¹ˆä¹±ä¸¢åƒåœ¾ã€‚â€\n");
              return 1;
           }
                
     else {    if( obj->is_corpse() )
-                   {  tell_object(me,"ÖÓØ¸¶ÔÄãËµµÀ£º¡°²»ÒªÔÚÕâÃ´ÂÒ¶ªÀ¬»ø¡£¡±\n");
+                   {  tell_object(me,"é’Ÿé¦—å¯¹ä½ è¯´é“ï¼šâ€œä¸è¦åœ¨è¿™ä¹ˆä¹±ä¸¢åƒåœ¾ã€‚â€\n");
                       return 1;
                    }
                    
     	      if( obj != me->query("canoetask/guai") )
-                   {   tell_object(me,"ÖÓØ¸¶ÔÄãËµµÀ£º¡°ÎÒÃ»ÓĞ½ĞÄãÇÜ´Ë¹Ö»ØÀ´¡£¡±\n");
+                   {   tell_object(me,"é’Ÿé¦—å¯¹ä½ è¯´é“ï¼šâ€œæˆ‘æ²¡æœ‰å«ä½ æ“’æ­¤æ€ªå›æ¥ã€‚â€\n");
                        return 1;
                    }
           
@@ -70,7 +70,7 @@ int do_drop(string arg)
 void accomplish(object me, object obj)
 {
       if(!living(obj))
-	{tell_room(this_object(),"¼¸¸ö½ğ¸Õ°Ñ"+obj->name()+"ÑºÁËÏÂÈ¥¡£\n\n");
+	{tell_room(this_object(),"å‡ ä¸ªé‡‘åˆšæŠŠ"+obj->name()+"æŠ¼äº†ä¸‹å»ã€‚\n\n");
 	 destruct (obj);
 	 me->set("canoetask/accomplish",1);
 	 me->set("canoetask/end_time",time());
@@ -94,7 +94,7 @@ int do_get(string arg)
 		if(!env) env = present(from, environment(me));
 		if(!env) return 0;
 		if(env->is_character() && !living(env))
-		      {  tell_object(me,"ÖÓØ¸¶ÔÄãÒ¡ÁËÒ¡Í·¡£\n");
+		      {  tell_object(me,"é’Ÿé¦—å¯¹ä½ æ‘‡äº†æ‘‡å¤´ã€‚\n");
                          return 1;
                       }
             }
@@ -102,7 +102,7 @@ int do_get(string arg)
 	else {
 		env = present(arg, environment(me));
 		if(env->is_character() && !living(env))
-	              {  tell_object(me,"ÖÓØ¸¶ÔÄãÒ¡ÁËÒ¡Í·¡£\n");
+	              {  tell_object(me,"é’Ÿé¦—å¯¹ä½ æ‘‡äº†æ‘‡å¤´ã€‚\n");
                          return 1;
                       }
 	     }

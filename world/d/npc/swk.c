@@ -6,12 +6,12 @@ inherit NPC;
 
 void create()
 {
-	set_name( HIW "ËïÎò¿Õ" NOR, ({ "sun xingzhe","swk","sun","xinzhe" }) );
+	set_name( HIW "å­™æ‚Ÿç©º" NOR, ({ "sun xingzhe","swk","sun","xinzhe" }) );
 	set("long",
-		"Ò»¸öÉí²»×ãÎå³ß£¬ÊİÊİ¸É¸É£¬ÂúÉí»ÆÃ«µÄâ©áø¡£\n");
+		"ä¸€ä¸ªèº«ä¸è¶³äº”å°ºï¼Œç˜¦ç˜¦å¹²å¹²ï¼Œæ»¡èº«é»„æ¯›çš„çŒ¢ç‹²ã€‚\n");
 
 	set("age", 30);
-        set("title", HIY"´óÍ½µÜ"NOR);
+        set("title", HIY"å¤§å¾’å¼Ÿ"NOR);
 	set("max_gin", 3000);
 	set("max_kee", 3000);
 	set("max_sen", 3000);
@@ -113,16 +113,16 @@ void leave()
       
       if (!ts2)
        {   
-        command("say Ê¦¸µ¶¼Ã»ÁË£¬ÎÒ»¹ÊÇ»Ø»¨¹ûÉ½È¥ÁË¡£¡£¡£");
-        message("vision",HIB + name() + "Ò»ÁïÑÌµÄÅÜÁË¡£\n" NOR,environment());
+        command("say å¸ˆå‚…éƒ½æ²¡äº†ï¼Œæˆ‘è¿˜æ˜¯å›èŠ±æœå±±å»äº†ã€‚ã€‚ã€‚");
+        message("vision",HIB + name() + "ä¸€æºœçƒŸçš„è·‘äº†ã€‚\n" NOR,environment());
         remove_call_out("leave");
         destruct(this_object());
         return ;
        }else{
        
         if(!ts) 
-         {  command("say ÎÒµÃÕÒÎÒÊ¦¸µÈ¥ÁË¡£¡£¡£");
-            message("vision",HIB + name() + "Ò»ÁïÑÌµÄÅÜÁË¡£\n" NOR,environment());
+         {  command("say æˆ‘å¾—æ‰¾æˆ‘å¸ˆå‚…å»äº†ã€‚ã€‚ã€‚");
+            message("vision",HIB + name() + "ä¸€æºœçƒŸçš„è·‘äº†ã€‚\n" NOR,environment());
             if (environment(ts2))
                { 
                	   me->move(environment(ts2));
@@ -148,7 +148,7 @@ int do_no(string arg)
 
   if (arg!="tang sanzhang"&&who->query_temp("qujing_kill")!=1)
   {
-      message_vision("$N¹í¹íËìËì²»ÖªÏë¸ÉÊ²Ã´£¬$n¾¯ÌèµÄ¶¢×Å$N¡£\n",who,me);
+      message_vision("$Né¬¼é¬¼é‚é‚ä¸çŸ¥æƒ³å¹²ä»€ä¹ˆï¼Œ$nè­¦æƒ•çš„ç›¯ç€$Nã€‚\n",who,me);
      return 1;
  
   }
@@ -158,7 +158,7 @@ int do_no(string arg)
 void die ()
 {
         object me = this_object();
-        message_vision ("\n$NµôÍ·¾Í×ß,±ßÅÜ±ßº°:  ÎÒÏÈ»Ø»¨¹ûÉ½È¥ÁË......\n",me);
+        message_vision ("\n$Næ‰å¤´å°±èµ°,è¾¹è·‘è¾¹å–Š:  æˆ‘å…ˆå›èŠ±æœå±±å»äº†......\n",me);
         load_object("/obj/empty");
         me->move("/obj/empty");
         call_out ("destruct_me",3,me);
@@ -199,13 +199,13 @@ int do_block(string arg)
    
     if (t==1) {
         
-        message_vision("$n³Ë$NÒ»¸ö²»×¢Òâ£¬¼±Ã¦ÁïÁË¹ıÈ¥¡£\n",me,who);
+        message_vision("$nä¹˜$Nä¸€ä¸ªä¸æ³¨æ„ï¼Œæ€¥å¿™æºœäº†è¿‡å»ã€‚\n",me,who);
         return 0;
     }
    
-        message_vision("$N½ğ¹¿°ôÒ»ÉìÀ¹ÔÚ$nÃæÇ°£¬¸ßÉù½ĞµÀ£º\n"+
-                " ËÀÑı¹Ö£¬ÏÖÔÚÏëÅÜÀ´²»¼±ÁË,ÄÃÃüÀ´°É£¡\n\n",me,who);
-        tell_object(who,me->name()+"Ò»°ÑÀ¹×¡ÁËÄã£¡\n");
+        message_vision("$Né‡‘ç®æ£’ä¸€ä¼¸æ‹¦åœ¨$né¢å‰ï¼Œé«˜å£°å«é“ï¼š\n"+
+                " æ­»å¦–æ€ªï¼Œç°åœ¨æƒ³è·‘æ¥ä¸æ€¥äº†,æ‹¿å‘½æ¥å§ï¼\n\n",me,who);
+        tell_object(who,me->name()+"ä¸€æŠŠæ‹¦ä½äº†ä½ ï¼\n");
          return 1;
 }
 

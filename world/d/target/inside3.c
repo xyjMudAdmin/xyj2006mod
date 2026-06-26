@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // inside3.c
@@ -11,12 +11,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "Áú¹¬Õıµî");
+  set ("short", "é¾™å®«æ­£æ®¿");
   set ("long", @LONG
 
-ÕıµîÖ®ÉÏĞüÒ»Ã÷Öé£¬°ÑÅµ´óÒ»µîÕÕµÃÍ¨ÁÁ¡£Á½ÅÔ×ÀÒÎÓñÊ¯´òÔì¶ø³É£¬¡¡¡¡
-µ±ÖĞ»¹Ç¶×ÅÎŞÊıÖé±¦¡£Á½±ßÇ½ÉÏ¹ÒÁËÁ½·ù»­£¬¿´ÆğÀ´Ïàµ±µÄ³Â¾É¡£¡¡¡¡¡¡
-ÄÏ±±ÊÇÁ½×ùÆ«µî¡£Èç¹ûÁúÍõÀÛÁË£¬Äã»¹¿ÉÒÔ¸øËû·şÎñÒ»ÏÂ¡£(serve)
+æ­£æ®¿ä¹‹ä¸Šæ‚¬ä¸€æ˜ç ï¼ŒæŠŠè¯ºå¤§ä¸€æ®¿ç…§å¾—é€šäº®ã€‚ä¸¤æ—æ¡Œæ¤…ç‰çŸ³æ‰“é€ è€Œæˆï¼Œã€€ã€€
+å½“ä¸­è¿˜åµŒç€æ— æ•°ç å®ã€‚ä¸¤è¾¹å¢™ä¸ŠæŒ‚äº†ä¸¤å¹…ç”»ï¼Œçœ‹èµ·æ¥ç›¸å½“çš„é™ˆæ—§ã€‚ã€€ã€€ã€€
+å—åŒ—æ˜¯ä¸¤åº§åæ®¿ã€‚å¦‚æœé¾™ç‹ç´¯äº†ï¼Œä½ è¿˜å¯ä»¥ç»™ä»–æœåŠ¡ä¸€ä¸‹ã€‚(serve)
 
 LONG);
 
@@ -53,26 +53,26 @@ if((phase==2)&&query("hungry")) feel_full(where);
 
 void feel_hungry(object where)
 {
-message("channel:es",HIG+"¡¾¶«º£Áú¹¬¡¿°½¹ã(Ao guang)£ºëŞÀÛÁË£¬ÓĞÈËÀ´·şÎñÂğ£¿\n"+NOR,users());
+message("channel:es",HIG+"ã€ä¸œæµ·é¾™å®«ã€‘æ•–å¹¿(Ao guang)ï¼šæœ•ç´¯äº†ï¼Œæœ‰äººæ¥æœåŠ¡å—ï¼Ÿ\n"+NOR,users());
    set("hungry",1);
 }
 void feel_full(object where)
 {
-tell_object(where,"¶«º£ÁúÍõĞ¦µÀ£ººÜºÃ£¬ºÜºÃ¡£\n");
+tell_object(where,"ä¸œæµ·é¾™ç‹ç¬‘é“ï¼šå¾ˆå¥½ï¼Œå¾ˆå¥½ã€‚\n");
   set("hungry",0);
 }
 int do_serve()
 {
    object me=this_player();
    if(me->is_busy())
-      return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+      return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
    if(!query("hungry"))
-      return notify_fail("¶«º£ÁúÍõµÀ£ºÎÒÏÖÔÚ²»ÀÛ£¡\n");
-   if((string)me->query("family/family_name")!="¶«º£Áú¹¬")
-      return notify_fail("¶«º£ÁúÍõµÀ£º²»¸ÒÀÍÄú´ó¼İ£¡\n");
+      return notify_fail("ä¸œæµ·é¾™ç‹é“ï¼šæˆ‘ç°åœ¨ä¸ç´¯ï¼\n");
+   if((string)me->query("family/family_name")!="ä¸œæµ·é¾™å®«")
+      return notify_fail("ä¸œæµ·é¾™ç‹é“ï¼šä¸æ•¢åŠ³æ‚¨å¤§é©¾ï¼\n");
    if(me->query("faith")>5000||me->query("combat_exp")>10000000)
-      return notify_fail("ÄúÊÇÎÒÃÇÁú¹¬ÓĞÉí·İµÄÈË£¬ÕâÑùµÄÊÂ¾ÍÈÃĞ¡±²ÃÇ×ö°É¡£\n");
-   tell_object(me,"ÄãÔËÆğ±Ìº£ÉñÍ¨£¬º£Ë®²»¶ÏÔÚÁúÍõÖÜÉí»ØĞı°´Ä¦£¡\n");
+      return notify_fail("æ‚¨æ˜¯æˆ‘ä»¬é¾™å®«æœ‰èº«ä»½çš„äººï¼Œè¿™æ ·çš„äº‹å°±è®©å°è¾ˆä»¬åšå§ã€‚\n");
+   tell_object(me,"ä½ è¿èµ·ç¢§æµ·ç¥é€šï¼Œæµ·æ°´ä¸æ–­åœ¨é¾™ç‹å‘¨èº«å›æ—‹æŒ‰æ‘©ï¼\n");
    me->start_busy(5);
       me->add("faith",1);
 	  me->improve_skill("seashentong",random((int)(me->query("spi")+me->query("int"))/2),1);
@@ -80,7 +80,7 @@ int do_serve()
    me->add("potential",3);
    me->receive_damage("kee",40);
    me->receive_damage("sen",40);
-   tell_object(me,"Äã¾õµÃ±Ìº£ÉñÍ¨½ø²½ÁË£¡\n");
+   tell_object(me,"ä½ è§‰å¾—ç¢§æµ·ç¥é€šè¿›æ­¥äº†ï¼\n");
    return 1;
 }
 int valid_leave()
@@ -91,6 +91,6 @@ int valid_leave()
        || (present("mei hua chui", this_player()))
        || (present("hua gan ji", this_player()))
       )
-        return notify_fail("Áú¹¬ÖÁ±¦²»ÄÜËæ±ã´ø×ß£¡\n");
+        return notify_fail("é¾™å®«è‡³å®ä¸èƒ½éšä¾¿å¸¦èµ°ï¼\n");
     return ::valid_leave();
 }

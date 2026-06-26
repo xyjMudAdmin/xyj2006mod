@@ -4,11 +4,11 @@ void begin(object obj);
 
 void create()
 {
-  set_name("ÌÆÌ«×Ú", ({"tang taizong", "tang", "tai zong", "zong", "king", "emperor"}));
-  set("long", "´óÌÆ¹úÖ®»ÊµÛÌÆÌ«×Ú¡£\n");
-  set("title", "´óÌÆ¹ú");
-  set("gender", "ÄÐÐÔ");
-  set("rank_info/respect", "±ÝÏÂ");
+  set_name("å”å¤ªå®—", ({"tang taizong", "tang", "tai zong", "zong", "king", "emperor"}));
+  set("long", "å¤§å”å›½ä¹‹çš‡å¸å”å¤ªå®—ã€‚\n");
+  set("title", "å¤§å”å›½");
+  set("gender", "ç”·æ€§");
+  set("rank_info/respect", "é™›ä¸‹");
   set("age", 80);
   set("attitude", "peaceful");
   set("shen_type", 1);
@@ -59,10 +59,10 @@ void init ()
 }
 
 string *strs = ({
-  "$N¶Ô$n¾ªÌ¾µÀ£º",
-  "$N¶Ô$nÔÞÉÍµÀ£º",
-  "$NÎ¢Ð¦×Å¶Ô$nËµµÀ£º",
-  "$NÔÞÐíµØ¶Ô$nËµµÀ£º",
+  "$Nå¯¹$næƒŠå¹é“ï¼š",
+  "$Nå¯¹$nèµžèµé“ï¼š",
+  "$Nå¾®ç¬‘ç€å¯¹$nè¯´é“ï¼š",
+  "$Nèµžè®¸åœ°å¯¹$nè¯´é“ï¼š",
 });
 
 void test_player (object who)
@@ -102,9 +102,9 @@ void test_player (object who)
   who->set_temp("quest/reward_point",
 	  (int)who->query("quest/reward")*reward/6);
 
-  message_vision ("\nÒ»½ø´óµî£¬$NÉíÉÏÓ¿Æðµ­µ­µÄ"+
-	  (color>2?chinese_number(color)+"²Ê":"")+
-	  "ÏéÔÆ¡£\n",who);
+  message_vision ("\nä¸€è¿›å¤§æ®¿ï¼Œ$Nèº«ä¸Šæ¶Œèµ·æ·¡æ·¡çš„"+
+	  (color>2?chinese_number(color)+"å½©":"")+
+	  "ç¥¥äº‘ã€‚\n",who);
   
   if(color==1) { // no dx & pot rewards.
       rand=random(6);
@@ -135,13 +135,13 @@ void test_player (object who)
   if (! dachen ||
       !living(dachen))
   {
-    message_vision ("$N¶Ô$nËµµÀ£º´ó³¼ÃÇ²»ÔÚ£¬"+RANK_D->query_respect(who)+
-                    "ÉÔºòÒ²¡£\n",me,who);
+    message_vision ("$Nå¯¹$nè¯´é“ï¼šå¤§è‡£ä»¬ä¸åœ¨ï¼Œ"+RANK_D->query_respect(who)+
+                    "ç¨å€™ä¹Ÿã€‚\n",me,who);
     return;
   }
   message_vision (strs[random(sizeof(strs))]+RANK_D->query_respect(who)+
-                  "ÏéÔÆçÔÈÆ£¬ÃæÉúÈðÆø£¬ëÞ¹ûÈ»ÓÐÉÍÓù´ÍÓëÄã£¡\n",me,who);
-  message_vision ("\n$N×ßÉÏÇ°£¬¸Ï½ôÔÚ$nµÄµîÇ°¸©Éí¹òÏÂ¡£\n",who,me);
+                  "ç¥¥äº‘ç¼­ç»•ï¼Œé¢ç”Ÿç‘žæ°”ï¼Œæœ•æžœç„¶æœ‰èµå¾¡èµä¸Žä½ ï¼\n",me,who);
+  message_vision ("\n$Nèµ°ä¸Šå‰ï¼Œèµ¶ç´§åœ¨$nçš„æ®¿å‰ä¿¯èº«è·ªä¸‹ã€‚\n",who,me);
   who->start_busy (3,3);
   call_out ("reward_player",2,me,who,dachen);
 }
@@ -154,9 +154,9 @@ void reward_player (object me, object who, object dachen)
   if ((int)who->query("quest/reward") < 1)
     return;
 
-  message_vision ("\nÅÔ±ßÉÁ¹ý´ó³¼$NµÍÉùÏò$nËµÁË¼¸¾ä£¬$nµãÁËµãÍ·¡£\n",dachen,me);
+  message_vision ("\næ—è¾¹é—ªè¿‡å¤§è‡£$Nä½Žå£°å‘$nè¯´äº†å‡ å¥ï¼Œ$nç‚¹äº†ç‚¹å¤´ã€‚\n",dachen,me);
   dachen->reward(who);
-  message_vision ("\n$NÁ¬Ã¦¸©ÉíÒ»°Ý£¬Ð¡ÐÄÒíÒíµØÕ¾ÆðÀ´¡£\n",who,me);
+  message_vision ("\n$Nè¿žå¿™ä¿¯èº«ä¸€æ‹œï¼Œå°å¿ƒç¿¼ç¿¼åœ°ç«™èµ·æ¥ã€‚\n",who,me);
   who->delete("quest/reward");
   who->interrupt_me();
 }
@@ -171,25 +171,25 @@ int do_tiaozhan(string arg)
 	tiaozhan_menpai = obj->query("family/family_name");
 	
 	if(!obj->query("zhangmen"))
-	    return notify_fail("Äã²»ÊÇÕÆÃÅ£¬²»ÄÜ·¢ÆðÌôÕ½¡£\n");
+	    return notify_fail("ä½ ä¸æ˜¯æŽŒé—¨ï¼Œä¸èƒ½å‘èµ·æŒ‘æˆ˜ã€‚\n");
 	    
 	if(arg == tiaozhan_menpai)
-	        return notify_fail("ÄãÉµÁË£¬ÒªÌôÕ½×Ô¼ºµÄÃÅÅÉ£¿\n");
+	        return notify_fail("ä½ å‚»äº†ï¼Œè¦æŒ‘æˆ˜è‡ªå·±çš„é—¨æ´¾ï¼Ÿ\n");
 	
-	if(arg != "·½´çÉ½ÈýÐÇ¶´" && arg != "ÄÏº£ÆÕÍÓÉ½"
-	   && arg!="½«¾ü¸®" && arg!="Îå×¯¹Û"
-	   && arg!="ÑÖÂÞµØ¸®" && arg!="ÔÂ¹¬"
-	   && arg!="¶«º£Áú¹¬" && arg!="´óÑ©É½"
-	   && arg!="ÏÝ¿ÕÉ½ÎÞµ×¶´" && arg!="»ðÔÆ¶´"
-	   && arg!="ÅÌË¿¶´" && arg!="À¥ÂØÉ½ÓñÐé¶´"
-	   && arg!="ÊñÉ½ÅÉ" && arg!="Èý½çÉ¢ÏÉ")
-	 return notify_fail("ÄãÒªÌôÕ½ÄÄ¸öÃÅÅÉ¡£\n");
+	if(arg != "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž" && arg != "å—æµ·æ™®é™€å±±"
+	   && arg!="å°†å†›åºœ" && arg!="äº”åº„è§‚"
+	   && arg!="é˜Žç½—åœ°åºœ" && arg!="æœˆå®«"
+	   && arg!="ä¸œæµ·é¾™å®«" && arg!="å¤§é›ªå±±"
+	   && arg!="é™·ç©ºå±±æ— åº•æ´ž" && arg!="ç«äº‘æ´ž"
+	   && arg!="ç›˜ä¸æ´ž" && arg!="æ˜†ä»‘å±±çŽ‰è™šæ´ž"
+	   && arg!="èœ€å±±æ´¾" && arg!="ä¸‰ç•Œæ•£ä»™")
+	 return notify_fail("ä½ è¦æŒ‘æˆ˜å“ªä¸ªé—¨æ´¾ã€‚\n");
 	 
 	if(me->query_temp("tiaozhan"))
-	  return notify_fail("ÒÑ¾­ÓÐÈË·¢ÆðÌôÕ½ÁË¡£\n"); 
+	  return notify_fail("å·²ç»æœ‰äººå‘èµ·æŒ‘æˆ˜äº†ã€‚\n"); 
 	 me->set_temp("tiaozhan",tiaozhan_menpai);
 	 me->set_temp("beitiaozhan",arg);
-	 command("chat "+tiaozhan_menpai+"ÕÆÃÅÇ°À´ÌôÕ½"+arg+"£¬"+arg+"ÕÆÃÅËÙµ½´óµîÓ¦Õ½¡£");
+	 command("chat "+tiaozhan_menpai+"æŽŒé—¨å‰æ¥æŒ‘æˆ˜"+arg+"ï¼Œ"+arg+"æŽŒé—¨é€Ÿåˆ°å¤§æ®¿åº”æˆ˜ã€‚");
 	 call_out ("not_yingzhan",300,arg);
 	 return 1;
 	 
@@ -198,7 +198,7 @@ int do_tiaozhan(string arg)
 void not_yingzhan(string arg)
 {
 	object me=this_object();
-	command("chat "+arg+"ÕÆÃÅµ¨Ð¡ÅÂÊÂ£¬²»¸ÒÇ°À´Ó¦Õ½¡£");
+	command("chat "+arg+"æŽŒé—¨èƒ†å°æ€•äº‹ï¼Œä¸æ•¢å‰æ¥åº”æˆ˜ã€‚");
 	me->delete_temp("tiaozhan");
 	me->delete_temp("beitiaozhan");
 }
@@ -213,17 +213,17 @@ int do_jieshou()
 	yingzhan_menpai = me->query_temp("beitiaozhan");
 	
 	if(! yingzhan_menpai)
-	  return notify_fail("Ã»ÓÐÈË·¢Æð¹ýÌôÕ½¡£\n"); 
+	  return notify_fail("æ²¡æœ‰äººå‘èµ·è¿‡æŒ‘æˆ˜ã€‚\n"); 
 	if(!obj->query("zhangmen"))
-	    return notify_fail("Äã²»ÊÇÕÆÃÅ£¬²»ÄÜÓ¦Õ½¡£\n");
+	    return notify_fail("ä½ ä¸æ˜¯æŽŒé—¨ï¼Œä¸èƒ½åº”æˆ˜ã€‚\n");
 	if ( yingzhan_menpai != obj->query("family/family_name") )
-	   return notify_fail("Ã»ÓÐÈË¶ÔÄãÅÉ·¢Æð¹ýÌôÕ½¡£\n"); 
+	   return notify_fail("æ²¡æœ‰äººå¯¹ä½ æ´¾å‘èµ·è¿‡æŒ‘æˆ˜ã€‚\n"); 
 	if(me->query_temp("yingzhan"))
-	  return notify_fail("ÒÑ¾­ÓÐÈËÓ¦Õ½ÁË¡£\n");    
+	  return notify_fail("å·²ç»æœ‰äººåº”æˆ˜äº†ã€‚\n");    
 	
 	remove_call_out("not_yingzhan");
 	me->set_temp("yingzhan",yingzhan_menpai);
-        command("chat "+yingzhan_menpai+"ÕÆÃÅ½ÓÊÜ"+me->query_temp("tiaozhan")+"µÄÌôÕ½£¬Á½ÅÉµÜ×ÓÔÚÎå·ÖÖÓÄÚÇ°À´´óµî±¨µ½½øÈëÕ½³¡¡£");
+        command("chat "+yingzhan_menpai+"æŽŒé—¨æŽ¥å—"+me->query_temp("tiaozhan")+"çš„æŒ‘æˆ˜ï¼Œä¸¤æ´¾å¼Ÿå­åœ¨äº”åˆ†é’Ÿå†…å‰æ¥å¤§æ®¿æŠ¥åˆ°è¿›å…¥æˆ˜åœºã€‚");
         call_out("cui_baodao",60,4);
         return 1;
 }	
@@ -237,7 +237,7 @@ void cui_baodao(int time)
 	tiaozhan = me->query_temp("tiaozhan");
 	yingzhan = me->query_temp("yingzhan");
 	
-	command("chat "+tiaozhan+"ºÍ"+yingzhan+"Á½ÅÉµÜ×ÓÔÚ"+chinese_number(time)+"·ÖÖÓÄÚÇ°À´´óµî±¨µ½½øÈëÕ½³¡¡£");
+	command("chat "+tiaozhan+"å’Œ"+yingzhan+"ä¸¤æ´¾å¼Ÿå­åœ¨"+chinese_number(time)+"åˆ†é’Ÿå†…å‰æ¥å¤§æ®¿æŠ¥åˆ°è¿›å…¥æˆ˜åœºã€‚");
         call_out("cui_baodao",60,time-1);
 }	
 	
@@ -254,24 +254,24 @@ int do_baodao()
 	me_menpai = obj->query("family/family_name");
 	
 	if (!yingzhan_menpai || !tiaozhan_menpai)
-	     return notify_fail("ÏÖÔÚ»¹²»ÄÜ½øÈëÕ½³¡¡£\n");
+	     return notify_fail("çŽ°åœ¨è¿˜ä¸èƒ½è¿›å…¥æˆ˜åœºã€‚\n");
 	if (me_menpai != yingzhan_menpai && me_menpai != tiaozhan_menpai)
-	     return notify_fail("ÄãÅÉÕÆÃÅÃ»ÓÐÀ´·¢³öÌôÕ½»ò»¹Ã»À´Ó¦Õ½¡£\n");
+	     return notify_fail("ä½ æ´¾æŽŒé—¨æ²¡æœ‰æ¥å‘å‡ºæŒ‘æˆ˜æˆ–è¿˜æ²¡æ¥åº”æˆ˜ã€‚\n");
 	if(me->query_temp("mpwarbegin"))
-	     return notify_fail("Õ½¶·ÒÑ¾­¿ªÊ¼£¬ÏÖÔÚ²»ÄÜ½øÈëÕ½³¡ÁË¡£\n");      
+	     return notify_fail("æˆ˜æ–—å·²ç»å¼€å§‹ï¼ŒçŽ°åœ¨ä¸èƒ½è¿›å…¥æˆ˜åœºäº†ã€‚\n");      
 	if(present("dieda wan",obj) || present("hunyuan dan",obj)
 	   || present("jishen wan",obj) || present("jinchuang yao",obj)
 	   || present("jingu fen",obj))
-	       return notify_fail("²»ÄÜ´øÒ©Îï½øÈëÕ½³¡¡£\n");
+	       return notify_fail("ä¸èƒ½å¸¦è¯ç‰©è¿›å…¥æˆ˜åœºã€‚\n");
 	if(present("huicheng seal",obj))
-	       return notify_fail("²»ÄÜ´ø»Ø³Ç·û½øÈëÕ½³¡¡£\n");       
+	       return notify_fail("ä¸èƒ½å¸¦å›žåŸŽç¬¦è¿›å…¥æˆ˜åœºã€‚\n");       
 	
 	obj->remove_ride();
 	obj->set_temp("mpwar_chance",5);
         obj->set_temp("mpwar_join",1);
 	if(random(2)) obj->move("/d/zhanchang/zhanchang1");
 	        else  obj->move("/d/zhanchang/zhanchang2");
-	message_vision("$N½øÈëÁËÕ½³¡¡£\n",obj);
+	message_vision("$Nè¿›å…¥äº†æˆ˜åœºã€‚\n",obj);
 	
 	
 	return 1;
@@ -284,8 +284,8 @@ void begin(object me)
 	yingzhan_menpai = me->query_temp("yingzhan");
 	tiaozhan_menpai = me->query_temp("tiaozhan");
 		
-	command("chat ëÞÐû²¼£º"+tiaozhan_menpai+"ºÍ"+yingzhan_menpai+
-	        "Á½ÅÉµÄ´óÕ½ÕýÊ½¿ªÊ¼£¬Á½ÅÉµÜ×Ó¶¼ÒªÎª±¾ÃÅÕù¹â¡£");
+	command("chat æœ•å®£å¸ƒï¼š"+tiaozhan_menpai+"å’Œ"+yingzhan_menpai+
+	        "ä¸¤æ´¾çš„å¤§æˆ˜æ­£å¼å¼€å§‹ï¼Œä¸¤æ´¾å¼Ÿå­éƒ½è¦ä¸ºæœ¬é—¨äº‰å…‰ã€‚");
 	me->set_temp("mpwarbegin",1);
 	call_out("check_fight",1);
 	call_out("check_people",180);
@@ -309,7 +309,7 @@ void check_fight()
                 else all[i]->delete_temp("no_fight_time");     
                 
            if (all[i]->query_temp("no_fight_time")==220 )
-             tell_object(all[i],HIR"Äã»¹ÓÐ20ÃëÈ¥Ñ°ÕÒ¶ÔÊÖ¡£\n"NOR);
+             tell_object(all[i],HIR"ä½ è¿˜æœ‰20ç§’åŽ»å¯»æ‰¾å¯¹æ‰‹ã€‚\n"NOR);
               
            if(all[i]->query_temp("no_fight_time")>240)
                {all[i]->delete_temp("last_damage_from");
@@ -347,17 +347,17 @@ void check_people()
           }     
            
            if(tiao_number && ying_number)
-              {command("chat ÏÖÔÚÕ½³¡ÄÚ»¹ÓÐ"+chinese_number(tiao_number)+
-               "Ãû"+tiaozhan+"µÜ×ÓºÍ"+chinese_number(ying_number)+
-               "Ãû"+yingzhan+"µÜ×Ó¡£");
+              {command("chat çŽ°åœ¨æˆ˜åœºå†…è¿˜æœ‰"+chinese_number(tiao_number)+
+               "å"+tiaozhan+"å¼Ÿå­å’Œ"+chinese_number(ying_number)+
+               "å"+yingzhan+"å¼Ÿå­ã€‚");
                call_out("check_people",180);
                return;
                } 
              if(tiao_number)
-              {command("chat "+tiaozhan+"´ó»ñÈ«Ê¤£¬È«¼ßµÐÈË£¬Õ½¶·½áÊø¡£"); 
+              {command("chat "+tiaozhan+"å¤§èŽ·å…¨èƒœï¼Œå…¨æ­¼æ•Œäººï¼Œæˆ˜æ–—ç»“æŸã€‚"); 
                win=tiaozhan;
               } 
-             else {command("chat "+yingzhan+"´ó»ñÈ«Ê¤£¬È«¼ßµÐÈË£¬Õ½¶·½áÊø¡£"); 
+             else {command("chat "+yingzhan+"å¤§èŽ·å…¨èƒœï¼Œå…¨æ­¼æ•Œäººï¼Œæˆ˜æ–—ç»“æŸã€‚"); 
                    win=yingzhan;
                   } 
              
@@ -394,16 +394,16 @@ int do_lingjiang()
 	
 	
 	if (!me->query_temp("mpwar_join"))
-	  return notify_fail("ÄãÃ»½±Àø¿ÉÄÃ¡£\n");
+	  return notify_fail("ä½ æ²¡å¥–åŠ±å¯æ‹¿ã€‚\n");
 	
 	if (obj->query_temp("mpwarbegin"))
-	  return notify_fail("Õ½¶·»¹Ã»½áÊø£¬ÄãÔõÃ´ÖªµÀË­»áÓ®¡£\n");
+	  return notify_fail("æˆ˜æ–—è¿˜æ²¡ç»“æŸï¼Œä½ æ€Žä¹ˆçŸ¥é“è°ä¼šèµ¢ã€‚\n");
 	  
 	 reward_qn = 1000+me->query_temp("mpwar_chance")*500;
          reward_dx = 5000+me->query_temp("mpwar_chance")*1000;
          
-         message_vision(CYN"ÌÆÌ«×ÚËµµÀ£º½±Àø$N"+reward_qn+"Ç±ÄÜ£¬"+
-              reward_dx +"ÎäÑ§¾­ÑéºÍ"+COMBAT_D->chinese_daoxing(reward_dx)+"µÀÐÐ¡£\n"NOR,me);
+         message_vision(CYN"å”å¤ªå®—è¯´é“ï¼šå¥–åŠ±$N"+reward_qn+"æ½œèƒ½ï¼Œ"+
+              reward_dx +"æ­¦å­¦ç»éªŒå’Œ"+COMBAT_D->chinese_daoxing(reward_dx)+"é“è¡Œã€‚\n"NOR,me);
          
          me->add("potential",reward_qn);
          me->add("combat_exp",reward_dx);

@@ -4,7 +4,7 @@ void copy_status(object me, object ob);
 void copy_weapon(object me, object ob);
 void create()
 {
-   set_name(HIW"°Ë²¿"+HIR"Éñ½«"NOR, ({"shen jiang","jiang"}));
+   set_name(HIW"å…«éƒ¨"+HIR"ç¥žå°†"NOR, ({"shen jiang","jiang"}));
         setup();
         carry_object("/d/obj/weapon/hammer/bahammer")->wield();
         carry_object("/d/obj/armor/jinjia")->wear();
@@ -50,10 +50,10 @@ void reset_me (object me)
    {
      destruct (inv[i]);
    }
-    set_name(HIW"°Ë²¿"+HIR"Éñ½«"NOR, ({"shen jiang","jiang"}));
-        me->set("title", HIB"°Ë²¿ÌìÁú"NOR);
-        me->set("long", "Ëû¾ÍÊÇ°Ë²¿Éñ½«¡£\n");
-        me->set("gender", "ÄÐÐÔ");
+    set_name(HIW"å…«éƒ¨"+HIR"ç¥žå°†"NOR, ({"shen jiang","jiang"}));
+        me->set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
+        me->set("long", "ä»–å°±æ˜¯å…«éƒ¨ç¥žå°†ã€‚\n");
+        me->set("gender", "ç”·æ€§");
         me->set("age",31);
         me->set("attitude", "heroism");
         me->set("str", 28);
@@ -116,7 +116,7 @@ void copy_status(object me, object ob)
         (: cast_spell, "gouhun" :),
         (: cast_spell, "escape" :),
         (: cast_spell, "jieti" :),
-        }) );//Ôö¼ÓÄÑ¶È
+        }) );//å¢žåŠ éš¾åº¦
    me->set("max_gin",     hp_status["max_gin"]);
   me->set("max_kee",     hp_status["max_kee"]*2);
    me->set("max_sen",     hp_status["max_sen"]);
@@ -159,7 +159,7 @@ void copy_status(object me, object ob)
      for(i=0; i<sizeof(map_status); i++) {
      me->map_skill(mname[i], map_status[mname[i]]);
    }}
-   copy_weapon(me,ob);//¸´ÖÆ×°±¸
+   copy_weapon(me,ob);//å¤åˆ¶è£…å¤‡
 //   me->setup();
    me->save();
    reset_eval_cost(); //   return 1;
@@ -215,7 +215,7 @@ void kill_ob (object ob)
 {
         object me = this_object();
         object who = this_player();
-        message_vision (CYN"$NºÙºÙÒ»Ð¦£º·ÅÂí¹ýÀ´£¡\n\n"NOR,me);
+        message_vision (CYN"$Nå˜¿å˜¿ä¸€ç¬‘ï¼šæ”¾é©¬è¿‡æ¥ï¼\n\n"NOR,me);
   //      me->reset_me(me);
   //   copy_status(me,ob);
         copy_weapon(me,ob);
@@ -228,7 +228,7 @@ void unconcious()
         object me = this_object();
         object ob = query_temp("my_killer");
         if( environment() ) {
-                message("sound", HIY"\n"+me->query("name")+"»¯³ÉÒ»¹ÉÇåÑÌ³åÉÏÌìÈ¥¡£¡£¡£\n\n"NOR, environment());
+                message("sound", HIY"\n"+me->query("name")+"åŒ–æˆä¸€è‚¡æ¸…çƒŸå†²ä¸Šå¤©åŽ»ã€‚ã€‚ã€‚\n\n"NOR, environment());
         }
      if(ob)
       ob->add_temp("shendian/tumigong_kill",1);

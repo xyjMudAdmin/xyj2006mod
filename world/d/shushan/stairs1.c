@@ -1,12 +1,12 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit ROOM;                                                        
                                                                      
 void create ()                                                       
 {                                                                    
-  set ("short", "µÚÒ»²ãÃÔ¹¬");                                   
+  set ("short", "ç¬¬ä¸€å±‚è¿·å®«");                                   
   set ("long", @LONG                                                 
-ËÄÖÜÊÇÊ¯±ÚµÄÃÔ¹¬£¬Ö»¼ûÉÏ·½ÓĞ¸ö¶´£¬Ó¦¸ÃÊÇÍ¨ÏòµÚ¶ş²ãµÄ¡£                                           
+å››å‘¨æ˜¯çŸ³å£çš„è¿·å®«ï¼Œåªè§ä¸Šæ–¹æœ‰ä¸ªæ´ï¼Œåº”è¯¥æ˜¯é€šå‘ç¬¬äºŒå±‚çš„ã€‚                                           
 LONG);                                                          
                                                                      
     set("exits", ([ /* sizeof() == 1 */                              
@@ -25,7 +25,7 @@ int valid_leave(object me, string dir)
 
    if (dir == "up" ) {
         if (objectp(present("yuan hun", environment(me))))
-   return notify_fail("Ô©»êÀ¹×¡Â·²»ÈÃÄã¹ı£¡¡±\n");
+   return notify_fail("å†¤é­‚æ‹¦ä½è·¯ä¸è®©ä½ è¿‡ï¼â€\n");
         }   
         return ::valid_leave(me, dir);
 }

@@ -2,10 +2,10 @@ inherit ROOM;
 #include <ansi.h>
 void create()
 {
-        set("short","Ğ¡Îİ");
+        set("short","å°å±‹");
         set("long", @LONG
 
-Ò»¼äĞ¡Îİ£¬¶Ñ·ÅÁËĞ©²ñÄ¾ºÍÏ¸²İ£¬ÔÚÕâÀïÃãÇ¿¿ÉÒÔ´ò¸öíï¡£
+ä¸€é—´å°å±‹ï¼Œå †æ”¾äº†äº›æŸ´æœ¨å’Œç»†è‰ï¼Œåœ¨è¿™é‡Œå‹‰å¼ºå¯ä»¥æ‰“ä¸ªç›¹ã€‚
 LONG
         );
 
@@ -46,16 +46,16 @@ kar = this_player()->query("kar");
 
 if(random(kar+20) < kar && query("research")) {
 
-message_vision("ÔÚ²ñÄ¾ºÍÏ¸²İÖĞ$NÏ¸Ï¸ÃşË÷£¬Í»È»$N´¥µ½ÁËÒ»¿éÊ²Ã´¶«Î÷¡£\n", this_player());
+message_vision("åœ¨æŸ´æœ¨å’Œç»†è‰ä¸­$Nç»†ç»†æ‘¸ç´¢ï¼Œçªç„¶$Nè§¦åˆ°äº†ä¸€å—ä»€ä¹ˆä¸œè¥¿ã€‚\n", this_player());
 
-message_vision("$NÁ¢¿ÌÄÃÆğÄÉÈë»³ÖĞ¡£\n", this_player());
+message_vision("$Nç«‹åˆ»æ‹¿èµ·çº³å…¥æ€€ä¸­ã€‚\n", this_player());
 
 book = new(__DIR__"jiandao_book");
 
 book->move(this_player());
-if(!this_player()->query("m_success/½£µÀÒÅÆª"))
+if(!this_player()->query("m_success/å‰‘é“é—ç¯‡"))
         {
-                this_player()->set("m_success/½£µÀÒÅÆª",1);
+                this_player()->set("m_success/å‰‘é“é—ç¯‡",1);
                 this_player()->add("potential",200+random(200));
         }
 
@@ -68,7 +68,7 @@ return 1;
 
 }
 
-return notify_fail("ÄãÔÚ²ñÄ¾ºÍÏ¸²İÖĞÏ¸Ï¸ÃşË÷£¬È´Éõ÷á¶¼Ã»·¢ÏÖ¡£\n");
+return notify_fail("ä½ åœ¨æŸ´æœ¨å’Œç»†è‰ä¸­ç»†ç»†æ‘¸ç´¢ï¼Œå´ç”šéº½éƒ½æ²¡å‘ç°ã€‚\n");
 
 }
 

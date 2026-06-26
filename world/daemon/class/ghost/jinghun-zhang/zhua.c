@@ -9,26 +9,26 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê¹ÓÃÎÞ³£×¦£¿\n");
-		if(me->query("family/family_name") != "ÑÖÂÞµØ¸®")
-                return notify_fail(HIG"¡¸ÎÞ³£×¦¡¹"+NOR"ÊÇÚ¤½ç²»´«Ö®ÃÜ£¡\n");
+                return notify_fail("ä½ è¦å¯¹è°ä½¿ç”¨æ— å¸¸çˆªï¼Ÿ\n");
+		if(me->query("family/family_name") != "é˜Žç½—åœ°åºœ")
+                return notify_fail(HIG"ã€Œæ— å¸¸çˆªã€"+NOR"æ˜¯å†¥ç•Œä¸ä¼ ä¹‹å¯†ï¼\n");
         if(!me->is_fighting())
-                return notify_fail("ÄãÃÇÃ»ÓÐÔÚ´ò¼Ü£¡\n");
+                return notify_fail("ä½ ä»¬æ²¡æœ‰åœ¨æ‰“æž¶ï¼\n");
         if((int)me->query("max_force") < 200 )
-                return notify_fail("ÄãµÄÄÚ¹¦Ì«²î¡£\n");
+                return notify_fail("ä½ çš„å†…åŠŸå¤ªå·®ã€‚\n");
         if((int)me->query("force") < 100 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
         if((int)me->query("sen") < 100 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 	if((int)me->query_skill("jinghun-zhang", 1) < 50)
-        	return notify_fail("ÄãµÄ¾ª»êÕÆµÈ¼¶²»¹»£¬²»ÄÜÊ¹ÓÃÕâÒ»ÕÐ£¡\n");
+        	return notify_fail("ä½ çš„æƒŠé­‚æŽŒç­‰çº§ä¸å¤Ÿï¼Œä¸èƒ½ä½¿ç”¨è¿™ä¸€æ‹›ï¼\n");
 	i=(int)me->query("combat_exp");
        j=(int)target->query("combat_exp");
              k=(int)me->query_skill("jinghun-zhang");
         me->delete("env/brief_message");
 	target->delete("env/brief_message");
-message_vision(HIB"\n$N¿ÚÖÐÄ¬Äî¼¸Éù£ºÊÀÊÂÎÞ³££¬ËÀÉúÎÞ³£¡­¡­Æ«Æ«½ñÌìÄã×²µ½ÎÒÏ²Å­ÎÞ³££¬ÄãÈÎÃü°É£¡¿´×¦¡£"NOR,me,target);
-message_vision(HIB"\nÒ»×¦×¥Ïò$n\n"NOR,me,target);
+message_vision(HIB"\n$Nå£ä¸­é»˜å¿µå‡ å£°ï¼šä¸–äº‹æ— å¸¸ï¼Œæ­»ç”Ÿæ— å¸¸â€¦â€¦ååä»Šå¤©ä½ æ’žåˆ°æˆ‘å–œæ€’æ— å¸¸ï¼Œä½ ä»»å‘½å§ï¼çœ‹çˆªã€‚"NOR,me,target);
+message_vision(HIB"\nä¸€çˆªæŠ“å‘$n\n"NOR,me,target);
         if (random(i+j)>j/2) {
             damage=k+random(k);
 target->receive_damage("kee",damage);
@@ -38,9 +38,9 @@ target->start_busy(5);
 target->apply_condition("hell_zhua",
 (int)target->query_condition("hell_zhua")+2+k/20);
                 COMBAT_D->report_status(target);
-message_vision(HIG"\n$nÉí×ÓÒ»»Î£¬±³ÉÏÁôÏÂÁËÒ»¸ö²ÒÂÌÉ«µÄ×¦ºÛ£¡\n"NOR,me,target);
+message_vision(HIG"\n$nèº«å­ä¸€æ™ƒï¼ŒèƒŒä¸Šç•™ä¸‹äº†ä¸€ä¸ªæƒ¨ç»¿è‰²çš„çˆªç—•ï¼\n"NOR,me,target);
 }
-else message_vision(HIY"\n$nÉí×ÓÒ»ÉÁ£¬¶ã¿ªÁËÕâÒ»×¥£¡\n"NOR,me,target);
+else message_vision(HIY"\n$nèº«å­ä¸€é—ªï¼Œèº²å¼€äº†è¿™ä¸€æŠ“ï¼\n"NOR,me,target);
 me->receive_damage("sen", 30);
         me->add("force", -100);
 	me->receive_damage("kee", 30);

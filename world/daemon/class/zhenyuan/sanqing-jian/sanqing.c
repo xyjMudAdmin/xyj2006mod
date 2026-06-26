@@ -1,4 +1,4 @@
-// sanqing.c Ò»½£»¯ÈýÇå
+// sanqing.c ä¸€å‰‘åŒ–ä¸‰æ¸…
 
 #include <ansi.h>
 #include <skill.h>
@@ -14,31 +14,31 @@ int perform(object me, object target)
  	if( !target ) target = offensive_target(me);
 
         if( !me->is_fighting() )
-                return notify_fail("¡¸Ò»½£»¯ÈýÇå¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œä¸€å‰‘åŒ–ä¸‰æ¸…ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
  
         if (!objectp(weapon = me->query_temp("weapon"))
         || (string)weapon->query("skill_type") != "sword")
-                return notify_fail("¡¸Ò»½£»¯ÈýÇå¡¹¿ªÊ¼Ê±±ØÐëÄÃ×ÅÒ»°Ñ½££¡\n");
+                return notify_fail("ã€Œä¸€å‰‘åŒ–ä¸‰æ¸…ã€å¼€å§‹æ—¶å¿…é¡»æ‹¿ç€ä¸€æŠŠå‰‘ï¼\n");
 
         if (me->query_temp("jianmang"))
-           return notify_fail("ÄãÕýÔÚÊ©ÓÃ½£Ã¢£¬Ã»ÓÐÓàÁ¦³ö¡¸Ò»½£»¯ÈýÇå¡¹£¡\n");
+           return notify_fail("ä½ æ­£åœ¨æ–½ç”¨å‰‘èŠ’ï¼Œæ²¡æœ‰ä½™åŠ›å‡ºã€Œä¸€å‰‘åŒ–ä¸‰æ¸…ã€ï¼\n");
         
         if( (int)me->query("force") < 300 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if( (int)me->query_skill("sanqing-jian",1) < 60 )
-                return notify_fail("ÄãµÄÈýÇå½£·¨»¹²»µ½¼Ò£¬ÎÞ·¨Ê¹ÓÃ¡¸Ò»½£»¯ÈýÇå¡¹£¡\n");
+                return notify_fail("ä½ çš„ä¸‰æ¸…å‰‘æ³•è¿˜ä¸åˆ°å®¶ï¼Œæ— æ³•ä½¿ç”¨ã€Œä¸€å‰‘åŒ–ä¸‰æ¸…ã€ï¼\n");
 
-        msg = YEL "$NÊ¹³öÈýÇå½£·¨µÄ¾ø¼¼¡¸Ò»½£»¯ÈýÇå¡¹£¬Ò»ÕÐÁ¬»·Èý½££¬ÊÖÖÐµÄ"+ weapon->name()+  "ÉÁµç°ã¹¥³öµÚÒ»½££¡" NOR;
+        msg = YEL "$Nä½¿å‡ºä¸‰æ¸…å‰‘æ³•çš„ç»æŠ€ã€Œä¸€å‰‘åŒ–ä¸‰æ¸…ã€ï¼Œä¸€æ‹›è¿žçŽ¯ä¸‰å‰‘ï¼Œæ‰‹ä¸­çš„"+ weapon->name()+  "é—ªç”µèˆ¬æ”»å‡ºç¬¬ä¸€å‰‘ï¼" NOR;
         message_vision(msg, me);
         me->add_temp("apply/attack", (int)me->query_skill("sanqin-jiang",1)/2);
-        msg = HIY "Ö»¼û$NÓÒÊÖÒ»¶¶£¬"+ weapon->name()+ HIY"»®Ïò$nµÄ×ó¼ç£¡" NOR;
+        msg = HIY "åªè§$Nå³æ‰‹ä¸€æŠ–ï¼Œ"+ weapon->name()+ HIY"åˆ’å‘$nçš„å·¦è‚©ï¼" NOR;
                COMBAT_D->do_attack(me,target, me->query_temp("weapon"),TYPE_REGULAR);
         message_vision(msg, me,target);
-        msg =  HIW "$NÁè¿ÕÊ¹³öµÚ¶þ½£,"+ weapon->name()+ HIB"Ï÷Ïò$nµÄÓÒ¼ç£¡" NOR;
+        msg =  HIW "$Nå‡Œç©ºä½¿å‡ºç¬¬äºŒå‰‘,"+ weapon->name()+ HIB"å‰Šå‘$nçš„å³è‚©ï¼" NOR;
        	COMBAT_D->do_attack(me,target, me->query_temp("weapon"),TYPE_REGULAR);
         message_vision(msg, me,target);
-        msg = HIC "$NÇåÐ¥Ò»Éù£¬¾ÛÆøÓÚ½££¬³¯$nµÄÐØÇ°¹¥³öµÚÈý½££¡" NOR;
+        msg = HIC "$Næ¸…å•¸ä¸€å£°ï¼Œèšæ°”äºŽå‰‘ï¼Œæœ$nçš„èƒ¸å‰æ”»å‡ºç¬¬ä¸‰å‰‘ï¼" NOR;
           COMBAT_D->do_attack(me,target, me->query_temp("weapon"),TYPE_REGULAR);
         message_vision(msg, me,target);
         me->add("force", - 100);

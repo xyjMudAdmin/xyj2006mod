@@ -1,4 +1,4 @@
-// jiandao_book½£µÀÒÅÆª
+// jiandao_bookå‰‘é“é—ç¯‡
 // writted by mind
 
 #include <ansi.h>
@@ -8,9 +8,9 @@ inherit ITEM;
 
 void create()
 {
-        set_name("½£µÀÒÅÆª",({"jiandao yipian","yipian","book"}));
-        set("unit","¾í");
-        set("long","Ò»¾í¼ÇÔØ×Å¡¸½£µÀ¡¹ÖĞÉ½·ò×Ó¹ØÓÚĞŞÁ¶½£µÀµÄ²ĞÈ±Öñ±à¡£\n");
+        set_name("å‰‘é“é—ç¯‡",({"jiandao yipian","yipian","book"}));
+        set("unit","å·");
+        set("long","ä¸€å·è®°è½½ç€ã€Œå‰‘é“ã€ä¸­å±±å¤«å­å…³äºä¿®ç‚¼å‰‘é“çš„æ®‹ç¼ºç«¹ç¼–ã€‚\n");
         set("no_give",1);
         setup();
 }
@@ -31,30 +31,30 @@ int do_study(string arg)
         return 0;
         if(me->query_skill("spysword",1)<50||!me->query_skill("spysword",1))
         {
-        tell_object(me,"ÄãµÄ¡¸´Ì¿Í½£·¨¡¹¹¦Á¦²»¹»£¬»¹Ã»ÓĞÁìÎò¡¸½£µÀ¡¹ÄØ¡£\n");
+        tell_object(me,"ä½ çš„ã€Œåˆºå®¢å‰‘æ³•ã€åŠŸåŠ›ä¸å¤Ÿï¼Œè¿˜æ²¡æœ‰é¢†æ‚Ÿã€Œå‰‘é“ã€å‘¢ã€‚\n");
         return 1;
         }
         k=me->query("old_flag/jiandao");
         if(!k||k==0)    k=3;
         if(k==10)       
         {
-        tell_object(me,"´ÓÈç´Ë²ĞÆÆµÄÖñ±àÉÏ£¬ÄãÁìÎòµÄ¡¸½£µÀ¡¹ÒÑ´ïµ½×î¸ß¾³½çÁË£¬ÔÙÑĞ¾¿ËüÒ²Ã»ÓÃÀ²¡£\n");
+        tell_object(me,"ä»å¦‚æ­¤æ®‹ç ´çš„ç«¹ç¼–ä¸Šï¼Œä½ é¢†æ‚Ÿçš„ã€Œå‰‘é“ã€å·²è¾¾åˆ°æœ€é«˜å¢ƒç•Œäº†ï¼Œå†ç ”ç©¶å®ƒä¹Ÿæ²¡ç”¨å•¦ã€‚\n");
                 return 1;
         }
-        message_vision("$NÕı×ĞÏ¸µØÔÄ¶Á£¬×¨ÑĞ¡¸½£µÀ¡¹µÄ¾«ËèÒªÖ¼¡£\n",me);
+        message_vision("$Næ­£ä»”ç»†åœ°é˜…è¯»ï¼Œä¸“ç ”ã€Œå‰‘é“ã€çš„ç²¾é«“è¦æ—¨ã€‚\n",me);
         if((me->query_skill("literate",1)/2)<50+(k-2)*5)
         {
-        tell_object(me,"ÒÔÄãµ±Ç°µÄÁìÎòÁ¦»¹ÄÑÒÔÀí½â¸üÉîµÄ¡¸½£µÀ¡¹¡£\n");
+        tell_object(me,"ä»¥ä½ å½“å‰çš„é¢†æ‚ŸåŠ›è¿˜éš¾ä»¥ç†è§£æ›´æ·±çš„ã€Œå‰‘é“ã€ã€‚\n");
                 return 1;
         }
         if(random(me->query_kar())<25)
         {
-        tell_object(me,"ÄãºÃÏó¶Ô¡¸½£µÀ¡¹ÓĞËùÀí½â£¬µ«ÓÖ²»¸Ò¿Ï¶¨¡£\n");
+        tell_object(me,"ä½ å¥½è±¡å¯¹ã€Œå‰‘é“ã€æœ‰æ‰€ç†è§£ï¼Œä½†åˆä¸æ•¢è‚¯å®šã€‚\n");
                 return 1;
         }
-        tell_object(me,HIW"Äã¶Ô¡¸½£µÀ¡¹µÄÀí½âÒÑ¾­½øÈëµÚ"+chinese_number(k)+"²ã¾³½ç£¡\n"NOR);
-        str=me->name()+"¶Ô¡¸½£µÀ¡¹µÄÀí½âÒÑ¾­½øÈëµÚ"+chinese_number(k)+"²ã¾³½ç£¡";
-        message("channel:rumor",HIM"¡¾¾ªÌìÒ¥´«¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+        tell_object(me,HIW"ä½ å¯¹ã€Œå‰‘é“ã€çš„ç†è§£å·²ç»è¿›å…¥ç¬¬"+chinese_number(k)+"å±‚å¢ƒç•Œï¼\n"NOR);
+        str=me->name()+"å¯¹ã€Œå‰‘é“ã€çš„ç†è§£å·²ç»è¿›å…¥ç¬¬"+chinese_number(k)+"å±‚å¢ƒç•Œï¼";
+        message("channel:rumor",HIM"ã€æƒŠå¤©è°£ä¼ ã€‘æŸäººï¼š"+str+"\n"NOR,users());
         k=k+1;
          me->set("old_flag/jiandao",k);
         return 1;

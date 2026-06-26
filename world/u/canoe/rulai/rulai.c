@@ -20,14 +20,14 @@ int recover_death ();
 
 void create()
 {
-  set_name("ÈçÀ´·ğ", ({ "rulai fo", "rulai", "fo" }));
-  set("title", "·ğ×æ¶àÍÓ°¢Ù¤ÍÓ");
-  set("long", "´ó´È´ó±¯ÁéÉ½À×Òô¹ÅÉ²·ğ×æ¶àÍÓ°¢Ù¤ÍÓÈçÀ´·ğÒ¯¡£\n");
-  set("gender", "ÄĞĞÔ");
+  set_name("å¦‚æ¥ä½›", ({ "rulai fo", "rulai", "fo" }));
+  set("title", "ä½›ç¥–å¤šé™€é˜¿ä¼½é™€");
+  set("long", "å¤§æ…ˆå¤§æ‚²çµå±±é›·éŸ³å¤åˆ¹ä½›ç¥–å¤šé™€é˜¿ä¼½é™€å¦‚æ¥ä½›çˆ·ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 10000);
   set("attitude", "peaceful");
-  set("rank_info/self", "Æ¶É®");
-  set("rank_info/respect", "·ğ×æÒ¯Ò¯");
+  set("rank_info/self", "è´«åƒ§");
+  set("rank_info/respect", "ä½›ç¥–çˆ·çˆ·");
   //set("class", "bonze");
   set("str",100);
   set("per",100);
@@ -69,15 +69,15 @@ void create()
     "die" : (: recover_death :),
     "death" : (: recover_death :),
     "recover" : (: recover_death :),
-    "ÆğËÀ»ØÉú" : (: recover_death :),
-    "¸´Éú" : (: recover_death :),
-    "ËÀ" : (: recover_death :),
-    "Éú" : (: recover_death :),
+    "èµ·æ­»å›ç”Ÿ" : (: recover_death :),
+    "å¤ç”Ÿ" : (: recover_death :),
+    "æ­»" : (: recover_death :),
+    "ç”Ÿ" : (: recover_death :),
     "qujing" : (: reward_player :),
     "obstacle" : (: reward_player :),
     "obstacles" : (: reward_player :),
-    "È¡¾­" : (: reward_player :),
-    "¾­" : (: reward_player :),
+    "å–ç»" : (: reward_player :),
+    "ç»" : (: reward_player :),
   ]) );
 
   set("my_level",LEVEL_NONE);
@@ -98,7 +98,7 @@ void announce (object me, string str)
   { 
     object snowcat = find_player ("snowcat");
     if (snowcat && wizardp(snowcat))
-      tell_object (snowcat,"¡ô "+str+"\n");
+      tell_object (snowcat,"â—† "+str+"\n");
   }
   else
   {
@@ -113,49 +113,49 @@ int recover_death()
 
   if (who->query("obstacle/mud_age") > who->query("death/mud_age"))
   {
-    message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·£ºÀÏ·òÎ´ÎÅËÀÑ¸Ò²¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ï¼šè€å¤«æœªé—»æ­»è¿…ä¹Ÿã€‚\n",me,who);
     return 1;
   }
   if (!who->query("death"))
   {
-    message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·£ºÀÏ·òÎ´ÎÅËÀÑ¸Ò²¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ï¼šè€å¤«æœªé—»æ­»è¿…ä¹Ÿã€‚\n",me,who);
     return 1;
   }
 
   if (! who->query("obstacle/reward"))
   {
-    message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·£ºÄãÏÈÈ¥Î÷Óò¹ı¹Ø°É¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ï¼šä½ å…ˆå»è¥¿åŸŸè¿‡å…³å§ã€‚\n",me,who);
     return 1;
   }
   if (who->query("obstacle/rebirth") >= 3)
   {
-    message_vision ("$N¶Ô$nÒ¡ÁËÒ¡Í·£ºÄãÈı¸ù¾ÈÃüºÁÃ«ÒÑÓÃ¾¡Ò²¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡äº†æ‘‡å¤´ï¼šä½ ä¸‰æ ¹æ•‘å‘½æ¯«æ¯›å·²ç”¨å°½ä¹Ÿã€‚\n",me,who);
     return 1;
   }
   who->add("obstacle/rebirth",1);
-  message_vision ("\n$N°Î³öÒ»¸ù¾ÈÃüºÁÃ«£¬·ğÊÖÒ»Ñï¡­¡­¡£\n",me);
-  message_vision ("\n$N¶Ù¾õÌìĞüµØ×ªÇ¬À¤µ¹ÖÃ£¬É²ÄÇ¼ä½û²»×¡»ëÉí²ü¶¶£¡\n",who);
+  message_vision ("\n$Næ‹”å‡ºä¸€æ ¹æ•‘å‘½æ¯«æ¯›ï¼Œä½›æ‰‹ä¸€æ‰¬â€¦â€¦ã€‚\n",me);
+  message_vision ("\n$Né¡¿è§‰å¤©æ‚¬åœ°è½¬ä¹¾å¤å€’ç½®ï¼Œåˆ¹é‚£é—´ç¦ä¸ä½æµ‘èº«é¢¤æŠ–ï¼\n",who);
   if (who->query("death/combat_exp_loss"))
   {
-    tell_object (who,"ÄãÍ»È»·¢ÏÖÄãµÄÎäÑ§È«²¿»Ö¸´ÁË£¡\n");
+    tell_object (who,"ä½ çªç„¶å‘ç°ä½ çš„æ­¦å­¦å…¨éƒ¨æ¢å¤äº†ï¼\n");
     who->add("combat_exp", (int)who->query("death/combat_exp_loss"));
   }
   if (who->query("death/dx_loss"))
   {
-    tell_object (who,"ÄãÍ»È»·¢ÏÖÄãµÄµÀĞĞÈ«²¿»Ö¸´ÁË£¡\n");
+    tell_object (who,"ä½ çªç„¶å‘ç°ä½ çš„é“è¡Œå…¨éƒ¨æ¢å¤äº†ï¼\n");
     who->add("daoxing", (int)who->query("death/dx_loss"));
   }
 // if (who->query("death/mud_age"))
 //{
-// tell_object (who,"ÄãÍ»È»·¢ÏÖÄãµÄÇ±ÄÜÈ«²¿»Ö¸´ÁË£¡\n");
+// tell_object (who,"ä½ çªç„¶å‘ç°ä½ çš„æ½œèƒ½å…¨éƒ¨æ¢å¤äº†ï¼\n");
 // who->add("potential", (int)who->query("potential")-who->query("learned_points"));
 //}
   if (who->query("death/skill_loss"))
   {
-    tell_object (who,"ÄãÍ»È»·¢ÏÖÄãµÄÎä¹¦È«²¿»Ö¸´ÁË£¡\n");
+    tell_object (who,"ä½ çªç„¶å‘ç°ä½ çš„æ­¦åŠŸå…¨éƒ¨æ¢å¤äº†ï¼\n");
     who->skill_death_recover();
   }
-log_file("RECOVER","["+ctime(time())+"] "+sprintf("%s(%s)Ê¹ÓÃÁË¾ÈÃüºÁÃ«.\n"
+log_file("RECOVER","["+ctime(time())+"] "+sprintf("%s(%s)ä½¿ç”¨äº†æ•‘å‘½æ¯«æ¯›.\n"
 , who->query("name"),who->query("id")));
   who->delete("death");
   who->save();
@@ -186,10 +186,10 @@ void do_reward (object who)
 
   size2 = sizeof(skills);
 
-  message_vision ("±¦µîÀï×ÏÏ¼çÔÈÆ½ğ¹âÍòµÀ£¬$N¼ûµ½ÈçÀ´ÕæÉí»ëÉíÒ»Èí°İµ¹ÔÚµØ£¡\n",
+  message_vision ("å®æ®¿é‡Œç´«éœç¼­ç»•é‡‘å…‰ä¸‡é“ï¼Œ$Nè§åˆ°å¦‚æ¥çœŸèº«æµ‘èº«ä¸€è½¯æ‹œå€’åœ¨åœ°ï¼\n",
                   who);
-  message_vision ("\n$N¶Ô$nËµ£º"+RANK_D->query_respect(who)+
-                  "Ò»Â·ÉÏÀú¾­ÔÖí©»¼ÄÑ£¬ÍòÀïÌöÌö¿à¾¡¹¦³ÉÒ²¡£\n",me,who);
+  message_vision ("\n$Nå¯¹$nè¯´ï¼š"+RANK_D->query_respect(who)+
+                  "ä¸€è·¯ä¸Šå†ç»ç¾æ„†æ‚£éš¾ï¼Œä¸‡é‡Œè¿¢è¿¢è‹¦å°½åŠŸæˆä¹Ÿã€‚\n",me,who);
   i = (size1+size2+2)*3;
   who->start_busy(i,i);
   who->set_temp("no_move",1);
@@ -214,9 +214,9 @@ void rewarding1 (object me, object who, string str)
 
   who->add("obstacle/reward",i);
   who->add("potential",i);
-  message_vision ("\n$NËµµÀ£º"+str+"Ò»¹Ø£¬½±$n"+chinese_number(i)+
-                  "µãÇ±ÄÜ£¡\n",me,who);
-  tell_object(who,"ÄãµÄÇ±ÄÜÔö¼ÓÁË"+chinese_number(i)+"µã£¡\n");
+  message_vision ("\n$Nè¯´é“ï¼š"+str+"ä¸€å…³ï¼Œå¥–$n"+chinese_number(i)+
+                  "ç‚¹æ½œèƒ½ï¼\n",me,who);
+  tell_object(who,"ä½ çš„æ½œèƒ½å¢åŠ äº†"+chinese_number(i)+"ç‚¹ï¼\n");
 }
 
 void rewarded1 (object me, object who)
@@ -224,9 +224,9 @@ void rewarded1 (object me, object who)
   int i = who->query("obstacle/reward");
 
   remove_call_out("rewarding1");
-  message_vision ("\n$NÒ»µãÍ·£º¹²¼Æ"+chinese_number(i)+"µãÇ±ÄÜ£¡\n",me);
-  announce (me,who->query("name")+"Î÷ÌìÈ¡¾­Àú¾­ÔÖí©£¬½±Àø"+
-            chinese_number(i)+"µãÇ±ÄÜ£¡\n");
+  message_vision ("\n$Nä¸€ç‚¹å¤´ï¼šå…±è®¡"+chinese_number(i)+"ç‚¹æ½œèƒ½ï¼\n",me);
+  announce (me,who->query("name")+"è¥¿å¤©å–ç»å†ç»ç¾æ„†ï¼Œå¥–åŠ±"+
+            chinese_number(i)+"ç‚¹æ½œèƒ½ï¼\n");
 }
 
 void rewarding2 (object me, object who, string str)
@@ -235,16 +235,16 @@ void rewarding2 (object me, object who, string str)
   string name = to_chinese(str);
 
   who->set_skill(str,i+1);
-  message_vision ("\n$NËµµÀ£º½±ÀøÒ»¼¶"+name+"£¡\n",me,who);
-  tell_object(who,"ÄãµÄ"+name+"Ôö¼ÓÁËÒ»¼¶£¡\n");
+  message_vision ("\n$Nè¯´é“ï¼šå¥–åŠ±ä¸€çº§"+name+"ï¼\n",me,who);
+  tell_object(who,"ä½ çš„"+name+"å¢åŠ äº†ä¸€çº§ï¼\n");
 }
 
 void rewarded2 (int size, object me, object who)
 {
   remove_call_out("rewarding2");
-  message_vision ("\n$NÒ»µãÍ·£º¹²¼Æ"+chinese_number(size)+"¼¶¼¼ÄÜ£¡\n",me);
-  announce (me,who->query("name")+"Î÷ÌìÈ¡¾­¹¦µÂÎŞÁ¿£¬½±Àø"+
-            chinese_number(size)+"¼¶¼¼ÄÜ£¡\n");
+  message_vision ("\n$Nä¸€ç‚¹å¤´ï¼šå…±è®¡"+chinese_number(size)+"çº§æŠ€èƒ½ï¼\n",me);
+  announce (me,who->query("name")+"è¥¿å¤©å–ç»åŠŸå¾·æ— é‡ï¼Œå¥–åŠ±"+
+            chinese_number(size)+"çº§æŠ€èƒ½ï¼\n");
   call_out("informing",1,me,who);
 }
 
@@ -255,8 +255,8 @@ void informing (object me, object who)
   who->save();
   me->set("my_level",LEVEL_NONE);
   me->delete_temp("invite");
-  message_vision ("\n$N¶Ô$nËµ£ºÆğÉí£¬¿ÉÈ¥±¦¸óÈ¡Õæ¾­Ò»±¾¡£\n",me,who);
-  message_vision ("\n$NÓÖ²¹³äµÀ£ºÈÕºóÈôÓĞ²»²â£¬¿ÉÀ´´óĞÛ±¦µîÆğËÀ»ØÉúÈı´Î¡£\n",
+  message_vision ("\n$Nå¯¹$nè¯´ï¼šèµ·èº«ï¼Œå¯å»å®é˜å–çœŸç»ä¸€æœ¬ã€‚\n",me,who);
+  message_vision ("\n$Nåˆè¡¥å……é“ï¼šæ—¥åè‹¥æœ‰ä¸æµ‹ï¼Œå¯æ¥å¤§é›„å®æ®¿èµ·æ­»å›ç”Ÿä¸‰æ¬¡ã€‚\n",
                   me);
 }
 
@@ -270,25 +270,25 @@ int reward_player ()
 
   if (me->query("my_level") == LEVEL_ASKED)
   {
-    message_vision ("$N¶Ô$nÒ¡Í·ËµµÀ£ºÀÏ·òÕıÃ¦¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡å¤´è¯´é“ï¼šè€å¤«æ­£å¿™ã€‚\n",me,who);
     return 1;
   }
 
   if (who->query("obstacle/reward"))
   {
-    message_vision ("$N¶Ô$nËµµÀ£ºÄã²»ÊÇÒÑ¾­À´¹ıÁËÂğ£¿\n",me,who);
+    message_vision ("$Nå¯¹$nè¯´é“ï¼šä½ ä¸æ˜¯å·²ç»æ¥è¿‡äº†å—ï¼Ÿ\n",me,who);
     return 1;
   }
 
   if (who->query_temp("no_move"))
   {
-    message_vision ("$N¶Ô$nÒ¡Ò¡Í·¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡æ‘‡å¤´ã€‚\n",me,who);
     return 1;
   }
 
   if (who->query("obstacle/number") < size1)
   {
-    message_vision ("$N¶Ô$nÒ¡Í·ËµµÀ£ºÄãÉĞÎ´Àú¾¡ÄÑ¹Ø¡£\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡å¤´è¯´é“ï¼šä½ å°šæœªå†å°½éš¾å…³ã€‚\n",me,who);
     return 1;
   }
 
@@ -296,8 +296,8 @@ int reward_player ()
   {
     me->set("last_player",who);
     me->set_temp("invite","public");
-    announce (me,who->query("name")+"²»Ô¶ÍòÀïÇ°À´È¡Õæ¾­£¡");
-    announce (me,"ÖîÎ»ÏÉÏÍÈçÔ¸¹ÛÀñ£¬Ê¹accept rulai fo±ã¿É£¡\n");
+    announce (me,who->query("name")+"ä¸è¿œä¸‡é‡Œå‰æ¥å–çœŸç»ï¼");
+    announce (me,"è¯¸ä½ä»™è´¤å¦‚æ„¿è§‚ç¤¼ï¼Œä½¿accept rulai foä¾¿å¯ï¼\n");
     remove_call_out ("inviting");
     call_out ("inviting",1,me);
     return 1;
@@ -311,13 +311,13 @@ int reward_player ()
   if(i>12) i =12;
   if ((i/4-j) > 0)
   {
-    message_vision ("$N¶Ô$nÒ¡Ò¡Í·£ºÎ÷ÓÎ¼Ç2006ÏÖÓĞ¶àÎ»Íæ¼Ò£¬"
-                    "´Ë´¦½öÓĞÊıÎ»ÏÉÏÍÔÚÑû£¬¿É·ñÔÙÑû"+chinese_number(i/4-j)+
-                    "Î»ÏÉÏÍÇ°À´¹ÛÀñ£¿\n",me,who);
+    message_vision ("$Nå¯¹$næ‘‡æ‘‡å¤´ï¼šè¥¿æ¸¸è®°2006ç°æœ‰å¤šä½ç©å®¶ï¼Œ"
+                    "æ­¤å¤„ä»…æœ‰æ•°ä½ä»™è´¤åœ¨é‚€ï¼Œå¯å¦å†é‚€"+chinese_number(i/4-j)+
+                    "ä½ä»™è´¤å‰æ¥è§‚ç¤¼ï¼Ÿ\n",me,who);
     if (! DEBUG)                 
       return 1;
   }
-  announce (me,"Î÷ÓÎ¼ÇÎ÷ÌìÈ¡Õæ¾­¹ÛÀñ£º"+who->query("name")+"´óĞÛ±¦µî°İÀñ£¡\n");
+  announce (me,"è¥¿æ¸¸è®°è¥¿å¤©å–çœŸç»è§‚ç¤¼ï¼š"+who->query("name")+"å¤§é›„å®æ®¿æ‹œç¤¼ï¼\n");
 
   me->set("my_level",LEVEL_ASKED);
   do_reward (who);
@@ -365,12 +365,12 @@ void inviting (object me)
     if (here == there)
       continue;
 
-    message_vision("$NÈôÓĞËùË¼µØÏòÔ¶·½Éì³öÊÖ¡­¡­\n",me);
+    message_vision("$Nè‹¥æœ‰æ‰€æ€åœ°å‘è¿œæ–¹ä¼¸å‡ºæ‰‹â€¦â€¦\n",me);
     list[i]->set_temp("accept",0);
     list[i]->set_temp("lingshan/from",there);
-    message_vision("Ò»ÍÅÏéÔÆÆ®À´£¬ÔÆÖĞÉì³öÒ»Ö»¾Ş´óµÄ·ğÊÖ½«$NÇáÇáÍĞÆğ£¬ÏûÊ§ÔÚÌì¿Õ¡£\n",list[i]);
+    message_vision("ä¸€å›¢ç¥¥äº‘é£˜æ¥ï¼Œäº‘ä¸­ä¼¸å‡ºä¸€åªå·¨å¤§çš„ä½›æ‰‹å°†$Nè½»è½»æ‰˜èµ·ï¼Œæ¶ˆå¤±åœ¨å¤©ç©ºã€‚\n",list[i]);
     list[i]->move(here);
-    message_vision("¡­¡­$NÇáÇáÒ»·­ÕÆ£¬$nÎÈÎÈµØÌøÏÂÀ´ÂäÔÚµØÉÏ¡£\n",me,list[i]);
+    message_vision("â€¦â€¦$Nè½»è½»ä¸€ç¿»æŒï¼Œ$nç¨³ç¨³åœ°è·³ä¸‹æ¥è½åœ¨åœ°ä¸Šã€‚\n",me,list[i]);
     break;
   }
 }
@@ -382,15 +382,15 @@ int do_back(string arg)
   string here = (string)environment(me);
   string there = who->query_temp("lingshan/from");
 
-  message_vision("$NÇëÇó$nËÍ$N»Ø·µ¡£\n",who,me);
+  message_vision("$Nè¯·æ±‚$né€$Nå›è¿”ã€‚\n",who,me);
   //if (!there)
   //  there = "/d/city/kezhan";
   there = "/d/city/kezhan";
 
   who->set_temp("accept",0);
-  message_vision("$NµÄÊÖÕÆÇáÇáÍĞÆğ$nÏòÔ¶·½ÉìÈ¥¡­¡­\n",me,who);
+  message_vision("$Nçš„æ‰‹æŒè½»è½»æ‰˜èµ·$nå‘è¿œæ–¹ä¼¸å»â€¦â€¦\n",me,who);
   who->move(there);
-  message_vision("¡­¡­ÔÆÖĞÉì³öÒ»Ö»¾Ş´óµÄ·ğÊÖÇáÇáÒ»·­£¬Ö»¼û$N´ÓÀïÃæÌø³öÀ´¡£\n",who);
+  message_vision("â€¦â€¦äº‘ä¸­ä¼¸å‡ºä¸€åªå·¨å¤§çš„ä½›æ‰‹è½»è½»ä¸€ç¿»ï¼Œåªè§$Nä»é‡Œé¢è·³å‡ºæ¥ã€‚\n",who);
   
   return 1;
 }
@@ -398,7 +398,7 @@ int do_back(string arg)
 void die()
 {
   if (environment())
-    message("sound", "\n\nÈçÀ´»º»ºÒ»µãÍ·£º·ğ·¨ÎŞ±ß£¡\n\n", environment());
+    message("sound", "\n\nå¦‚æ¥ç¼“ç¼“ä¸€ç‚¹å¤´ï¼šä½›æ³•æ— è¾¹ï¼\n\n", environment());
 
   set("eff_kee", 10000);
   set("eff_gin", 10000);
@@ -427,46 +427,46 @@ int do_task()
         time = time();
         lt = localtime( time );
         
-        me->command("say ¸ÒÎÊ·ğ×æ£¬×î½ü¿ÉÓĞÑı¹ÖÎªº¦£¿");
+        me->command("say æ•¢é—®ä½›ç¥–ï¼Œæœ€è¿‘å¯æœ‰å¦–æ€ªä¸ºå®³ï¼Ÿ");
         
         if (me->query("obstacle/number") < size1 && !wizardp(me))
-             {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÄãÉĞÎ´È¡µÃÕæ¾­£¬µÃ³ÉÕı¹û£¬ÈçºÎÄÜ½µÄ§³ı¹Ö¡£\n"NOR,me);
+             {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šä½ å°šæœªå–å¾—çœŸç»ï¼Œå¾—æˆæ­£æœï¼Œå¦‚ä½•èƒ½é™é­”é™¤æ€ªã€‚\n"NOR,me);
               return 1;
              }
         if( me->query("rulaitask/get") )
-             {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÎÒ²»ÊÇÒÑ¾­¸øÁËÈÎÎñÄãÂğ£¬¿ì¿ìÆğ³Ì¡£\n"NOR,me);
+             {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šæˆ‘ä¸æ˜¯å·²ç»ç»™äº†ä»»åŠ¡ä½ å—ï¼Œå¿«å¿«èµ·ç¨‹ã€‚\n"NOR,me);
               return 1;
              }
         
         if( me->query("rulaitask/fail") )
-             {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÄãÏÈµ½ìø·¿²ÎÎò£¬ÒÔÌá¸ß×ÔÉíµÄĞŞĞĞ£¬ÔÙÀ´ÄÃÈÎÎñ°É¡£\n"NOR,me);
+             {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šä½ å…ˆåˆ°ç¦…æˆ¿å‚æ‚Ÿï¼Œä»¥æé«˜è‡ªèº«çš„ä¿®è¡Œï¼Œå†æ¥æ‹¿ä»»åŠ¡å§ã€‚\n"NOR,me);
               return 1;
              }
         
         if( me->query("rulaitask/accomplish") )
-             {message_vision(CYN"\nÈçÀ´·ğËµµÀ£º½µÑı³ıÄ§¹ÌÈ»ÖØÒª£¬Ò²Ç§Íò²»ÒªºöÂÔ×ÔÉíµÄĞŞĞĞ£¬·ñÔò
-ºÜÈİÒ×»áÁî×ÔÉí¶éÈëÄ§µÀµÄ£¬ÄãÕâ¾ÍÈ¥ìø·¿ºÃºÃ²ÎÎò¸Õ²ÅµÄÕ½¶·È¥°É¡£\n"NOR,me);
+             {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šé™å¦–é™¤é­”å›ºç„¶é‡è¦ï¼Œä¹Ÿåƒä¸‡ä¸è¦å¿½ç•¥è‡ªèº«çš„ä¿®è¡Œï¼Œå¦åˆ™
+å¾ˆå®¹æ˜“ä¼šä»¤è‡ªèº«å •å…¥é­”é“çš„ï¼Œä½ è¿™å°±å»ç¦…æˆ¿å¥½å¥½å‚æ‚Ÿåˆšæ‰çš„æˆ˜æ–—å»å§ã€‚\n"NOR,me);
               return 1;
              }
              
         if( me->query("rulaitask/oneday") >59 
             && lt[LT_MDAY]==me->query("rulaitask/whichdate") )
-             {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÄã½ñÌìĞÁ¿àÁË£¬È¥ĞİÏ¢°É¡£\n"NOR,me);
+             {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šä½ ä»Šå¤©è¾›è‹¦äº†ï¼Œå»ä¼‘æ¯å§ã€‚\n"NOR,me);
               return 1;
              }
         
-        //È·¶¨ÈÎÎñµÈ¼¶
+        //ç¡®å®šä»»åŠ¡ç­‰çº§
         level = random(10);
         if (level<5) level=1;
         else if (level<8) level=2;
         else level=3;
         
-        //È·¶¨ÈÎÎñÖÖÀà
+        //ç¡®å®šä»»åŠ¡ç§ç±»
         i = random(4);
-        if (i==0) kind="É±";
-        else if (i==1) kind="ÇÜ";
-        else if (i==2) kind="½µ";
-        else kind="È°";
+        if (i==0) kind="æ€";
+        else if (i==1) kind="æ“’";
+        else if (i==2) kind="é™";
+        else kind="åŠ";
         
         if(lt[LT_MDAY]!=me->query("rulaitask/whichdate"))
            {me->set("rulaitask/whichdate",lt[LT_MDAY]);
@@ -481,19 +481,19 @@ int do_task()
         where=guai->invocation(me, level);
         switch (kind)
           {
-          	case "É±": {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÏÖÔÚÓĞÒ»¸ö"+where+"¸½½ü³öÃ»£¬´Ë¹Ö
-ÒÑ¾­²ĞÉ±ÁË²»ÉÙÎŞ¹¼£¬¶ñ¹áÂúÓ¯ÁË£¬ÄãÕâ¾ÍÈ¥°ÑËü³ıµô°É¡£\n"NOR,me); break;}
-          	case "ÇÜ": {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÏÖÔÚÓĞÒ»¸ö"+where+"¸½½ü³öÃ»£¬´Ë¹ÖÉĞÎ´¶ñ
-¹áÂúÓ¯£¬µ«¼«ÄÑµã»¯£¬ÄãÕâ¾ÍÈ¥°ÑËüÉúÇÜ»ØÀ´£¬ÈÃÎÒÇ××Ôµã»¯Ëü¡£\n"NOR,me); break;}
-          	case "½µ": {message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÏÖÔÚÓĞÒ»¸ö"+where+"¸½½ü³öÃ»£¬´Ë¹Ö¸Õ¸ÕµÀÂú³öÉ½
-ÉĞÎ´Îª¶ñ£¬µ«·Ç³£ºÃÓÂ¶·ºİ£¬ÄãÖ»Ğèºİºİ½ÌÑµËüÒ»»Ø£¬Ëü¾Í²»¸ÒÎª¶ñÁË¡£\n"NOR,me); break;}
-		case "È°": message_vision(CYN"\nÈçÀ´·ğËµµÀ£ºÏÖÔÚÓĞÒ»¸ö"+where+"¸½½ü³öÃ»£¬´Ë
-¹Ö±¾ĞÔ²»»µ£¬Ö»ÊÇÎ´ÄÜ³åÆÆÃÔ½ò£¬ÄãÕâ¾ÍÈ¥µã»¯Ëü°É¡£\n"NOR,me);
+          	case "æ€": {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šç°åœ¨æœ‰ä¸€ä¸ª"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ª
+å·²ç»æ®‹æ€äº†ä¸å°‘æ— è¾œï¼Œæ¶è´¯æ»¡ç›ˆäº†ï¼Œä½ è¿™å°±å»æŠŠå®ƒé™¤æ‰å§ã€‚\n"NOR,me); break;}
+          	case "æ“’": {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šç°åœ¨æœ‰ä¸€ä¸ª"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ªå°šæœªæ¶
+è´¯æ»¡ç›ˆï¼Œä½†æéš¾ç‚¹åŒ–ï¼Œä½ è¿™å°±å»æŠŠå®ƒç”Ÿæ“’å›æ¥ï¼Œè®©æˆ‘äº²è‡ªç‚¹åŒ–å®ƒã€‚\n"NOR,me); break;}
+          	case "é™": {message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šç°åœ¨æœ‰ä¸€ä¸ª"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤æ€ªåˆšåˆšé“æ»¡å‡ºå±±
+å°šæœªä¸ºæ¶ï¼Œä½†éå¸¸å¥½å‹‡æ–—ç‹ ï¼Œä½ åªéœ€ç‹ ç‹ æ•™è®­å®ƒä¸€å›ï¼Œå®ƒå°±ä¸æ•¢ä¸ºæ¶äº†ã€‚\n"NOR,me); break;}
+		case "åŠ": message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šç°åœ¨æœ‰ä¸€ä¸ª"+where+"é™„è¿‘å‡ºæ²¡ï¼Œæ­¤
+æ€ªæœ¬æ€§ä¸åï¼Œåªæ˜¯æœªèƒ½å†²ç ´è¿·æ´¥ï¼Œä½ è¿™å°±å»ç‚¹åŒ–å®ƒå§ã€‚\n"NOR,me);
           }
         me->set("rulaitask/guai",guai);
         me->set("rulaitask/where",where);
         me->set("rulaitask/start_time",time());
-        msg = me->name()+"½Óµ½Ò»¸öÄÑ¶È"+chinese_number(level)+"µÄ"+kind+"ÑıÈÎÎñ¡£";
+        msg = me->name()+"æ¥åˆ°ä¸€ä¸ªéš¾åº¦"+chinese_number(level)+"çš„"+kind+"å¦–ä»»åŠ¡ã€‚";
         MONITOR_D->report_system_msg (msg);
         return 1;
 }        
@@ -504,10 +504,10 @@ int do_cancel()
 	object me = this_player();
 	
 	if (!me->query("rulaitask/get"))
-	     {tell_object(me,"ÄãÃ»ÓĞÈÎÎñÔÚÉí¡£\n"); return 1;}
+	     {tell_object(me,"ä½ æ²¡æœ‰ä»»åŠ¡åœ¨èº«ã€‚\n"); return 1;}
 	    
-	me->command("say Õâ¸öÈÎÎñµÜ×Ó¿ÖÅÂÎŞÄÜÎªÁ¦¡£");
-	message_vision(CYN"\nÈçÀ´·ğËµµÀ£ººÃ°É£¬ÄÇÎÒÇ××ÔÈ¥ÊÕ·ş´Ë¹Ö£¬Äãµ½ìø·¿ºÃºÃ²ÎÎòÈ¥°É¡£\n"NOR,me);
+	me->command("say è¿™ä¸ªä»»åŠ¡å¼Ÿå­ææ€•æ— èƒ½ä¸ºåŠ›ã€‚");
+	message_vision(CYN"\nå¦‚æ¥ä½›è¯´é“ï¼šå¥½å§ï¼Œé‚£æˆ‘äº²è‡ªå»æ”¶æœæ­¤æ€ªï¼Œä½ åˆ°ç¦…æˆ¿å¥½å¥½å‚æ‚Ÿå»å§ã€‚\n"NOR,me);
 	me->set("rulaitask/fail",1);
 	me->delete("rulaitask/get");
 	return 1;

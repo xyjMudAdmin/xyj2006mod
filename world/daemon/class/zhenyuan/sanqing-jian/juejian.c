@@ -12,32 +12,32 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕÐ¡¸ÈýÇå¾ø½£¡¹£¿\n");
-         if(me->query("family/family_name") != "Îå×¯¹Û")
-                return notify_fail("[ÈýÇå¾ø½£]ÊÇÎå×¯¹Û²»´«Ö®ÃÜ£¡\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›ã€Œä¸‰æ¸…ç»å‰‘ã€ï¼Ÿ\n");
+         if(me->query("family/family_name") != "äº”åº„è§‚")
+                return notify_fail("[ä¸‰æ¸…ç»å‰‘]æ˜¯äº”åº„è§‚ä¸ä¼ ä¹‹å¯†ï¼\n");
 
         if(!me->is_fighting())
-                return notify_fail("¡¸ÈýÇå¾ø½£¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œä¸‰æ¸…ç»å‰‘ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
 
         if((int)me->query("max_force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
             if((int)me->query("force") < 500 )
-                        return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                        return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") < 100 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("sanqing-jian", 1) < 120)
-                return notify_fail("ÄãµÄÈýÇå½£·¨¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„ä¸‰æ¸…å‰‘æ³•çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
                
                if (me->query_skill_mapped("force")!="zhenyuan-force")
-                return notify_fail("ÈýÇå¾ø½£±ØÐëÅäºÏÕòÔªÉñ¹¦²ÅÄÜÊ¹ÓÃ¡£\n");
+                return notify_fail("ä¸‰æ¸…ç»å‰‘å¿…é¡»é…åˆé•‡å…ƒç¥žåŠŸæ‰èƒ½ä½¿ç”¨ã€‚\n");
           
               me->delete("env/brief_message");
             target->delete("env/brief_message");
 
-message_vision(HIC"\n$NÉîÉîÎüÁËÒ»¿ÚÕæÆø£¬×ã¼âÇáÇáµãµØ£¬ÉíÐÎÌÚ¿Õ¶øÆð£¬Áè¿ÕÏò$nÊ¹³öÁË£ÛÈýÇå¾ø½££Ý£¡\n"NOR,me,target);
+message_vision(HIC"\n$Næ·±æ·±å¸äº†ä¸€å£çœŸæ°”ï¼Œè¶³å°–è½»è½»ç‚¹åœ°ï¼Œèº«å½¢è…¾ç©ºè€Œèµ·ï¼Œå‡Œç©ºå‘$nä½¿å‡ºäº†ï¼»ä¸‰æ¸…ç»å‰‘ï¼½ï¼\n"NOR,me,target);
 
         me->set_temp("SQJ_perform", 4);
         COMBAT_D->do_attack(me, target, me->query_temp("weapon"));

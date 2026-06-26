@@ -4,14 +4,14 @@ inherit ROOM;
 
 void create ()
 {
-   set ("short", RED" ÖÚÉñÖ®µî "NOR);
+   set ("short", RED" ä¼—ç¥ä¹‹æ®¿ "NOR);
   set ("long", @LONG
 
-ÕâÀïÊÇÉñµîµÄ´óÌü¡£ÕâÀïÒ»ÇĞ¶¼ÊÇÄÇÃ´µÄÏéºÍ£¬ÉñµîÖĞĞÄÓĞÒ»¸ö
-¼ÀÌ¨¡£Äã×ß¹ıÈ¥Ò»¿´£¬Ô­À´ÊÇÒ»¿éÉñÌúÖı³ÉµÄÍ¼»­¡£ÉÏÃæ»­ÁËÎå
-Ñù¶«Î÷£¬Ìú¹ø¡¢»ğÉ½¡¢Å©Ìï¡¢ºÓÁ÷ºÍÉ­ÁÖ¡£ÆäÉÏÎå¸ö¼ıÍ··Ö±ğÖ¸
-ÏòÅÔ±ßµÄÎå¸ö·¿¼ä¡£
-ÔÚÉñµîµÄÖĞ¼äÓĞ¸öÉñíè£¬ËÆºõ¿ÉÒÔ·Å½øÊ²Ã´¶«Î÷¡£
+è¿™é‡Œæ˜¯ç¥æ®¿çš„å¤§å…ã€‚è¿™é‡Œä¸€åˆ‡éƒ½æ˜¯é‚£ä¹ˆçš„ç¥¥å’Œï¼Œç¥æ®¿ä¸­å¿ƒæœ‰ä¸€ä¸ª
+ç¥­å°ã€‚ä½ èµ°è¿‡å»ä¸€çœ‹ï¼ŒåŸæ¥æ˜¯ä¸€å—ç¥é“é“¸æˆçš„å›¾ç”»ã€‚ä¸Šé¢ç”»äº†äº”
+æ ·ä¸œè¥¿ï¼Œé“é”…ã€ç«å±±ã€å†œç”°ã€æ²³æµå’Œæ£®æ—ã€‚å…¶ä¸Šäº”ä¸ªç®­å¤´åˆ†åˆ«æŒ‡
+å‘æ—è¾¹çš„äº”ä¸ªæˆ¿é—´ã€‚
+åœ¨ç¥æ®¿çš„ä¸­é—´æœ‰ä¸ªç¥é¾›ï¼Œä¼¼ä¹å¯ä»¥æ”¾è¿›ä»€ä¹ˆä¸œè¥¿ã€‚
 
 LONG);
   set("exits", ([ /* sizeof() == 1 */
@@ -46,7 +46,7 @@ void init()
         for(i=0; i<sizeof(inv); i++) 
         {
                 if( inv[i]->query_unique() ) {
-message_vision(HIW"Í»È»¼ä£¬$n»¯Ò»µÀ°×¹â·ÉÈ¥£¬ÎŞÓ°ÎŞ×Ù£¡\n"NOR,me,inv[i]);
+message_vision(HIW"çªç„¶é—´ï¼Œ$nåŒ–ä¸€é“ç™½å…‰é£å»ï¼Œæ— å½±æ— è¸ªï¼\n"NOR,me,inv[i]);
                         destruct(inv[i]);
                 }
         }
@@ -55,14 +55,14 @@ message_vision(HIW"Í»È»¼ä£¬$n»¯Ò»µÀ°×¹â·ÉÈ¥£¬ÎŞÓ°ÎŞ×Ù£¡\n"NOR,me,inv[i]);
 }
 void shendian_stage(object ob, int stage)
 {
-      message_vision(HIR"\n½ğ Ä¾ Ë® »ğ ÍÁ£¬ÎåĞĞÔÙÏÖÉúÍòÎï£¡\n\n"NOR,ob);
-         message_vision(HIR"°Ë²¿ÌìÁú£¬ÒÔÌìÎªÊ×£¬¼È¹ı´Ë½ç£¬·Ç¿İ·ÇÈÙ¡£\n\n"NOR,ob);
-         message_vision(HIR"ÎŞÓûÎŞÇó£¬ÍòÎï½Ô¿Õ£¬ÔçµÇ´ó³Ë¡£\n\n"NOR,ob);
-        message_vision(HIR"ÖÚÉñÔ»£ºÏÖ·â$NÎª°Ë²¿ÌìÁúÖ®ÌìÉñ¡£\n\n"NOR,ob);
-        message_vision(HIR"Ò»µÀ²ÊºçÍ»È»³öÏÖ£¬ºÜ¿ì°üÎ§ÁË$N¡£\n\n"NOR,ob);
-        message_vision(HIW"$N²»¼ûÁË¡£\n\n"NOR,ob);
-    ob->set("title",HIR"°Ë²¿ÌìÁúÖ®ÌìÉñ"NOR);
-message("channel:rumor",HIY+"\n¡¾"+HIR" ÖÚÉñÖ®µî "NOR+HIY"¡¿ÖÚÉñÔ»£º"+HIR""+ob->query("name")+""NOR+HIY" ÆÆ½âÍòÎïÖ®ÃÜ£¬±»·âÎª"NOR+HIR" °Ë²¿ÌìÁúÖ®ÌìÉñ "NOR+HIY"\n\n"+NOR,users() );
+      message_vision(HIR"\né‡‘ æœ¨ æ°´ ç« åœŸï¼Œäº”è¡Œå†ç°ç”Ÿä¸‡ç‰©ï¼\n\n"NOR,ob);
+         message_vision(HIR"å…«éƒ¨å¤©é¾™ï¼Œä»¥å¤©ä¸ºé¦–ï¼Œæ—¢è¿‡æ­¤ç•Œï¼Œéæ¯éè£ã€‚\n\n"NOR,ob);
+         message_vision(HIR"æ— æ¬²æ— æ±‚ï¼Œä¸‡ç‰©çš†ç©ºï¼Œæ—©ç™»å¤§ä¹˜ã€‚\n\n"NOR,ob);
+        message_vision(HIR"ä¼—ç¥æ›°ï¼šç°å°$Nä¸ºå…«éƒ¨å¤©é¾™ä¹‹å¤©ç¥ã€‚\n\n"NOR,ob);
+        message_vision(HIR"ä¸€é“å½©è™¹çªç„¶å‡ºç°ï¼Œå¾ˆå¿«åŒ…å›´äº†$Nã€‚\n\n"NOR,ob);
+        message_vision(HIW"$Nä¸è§äº†ã€‚\n\n"NOR,ob);
+    ob->set("title",HIR"å…«éƒ¨å¤©é¾™ä¹‹å¤©ç¥"NOR);
+message("channel:rumor",HIY+"\nã€"+HIR" ä¼—ç¥ä¹‹æ®¿ "NOR+HIY"ã€‘ä¼—ç¥æ›°ï¼š"+HIR""+ob->query("name")+""NOR+HIY" ç ´è§£ä¸‡ç‰©ä¹‹å¯†ï¼Œè¢«å°ä¸º"NOR+HIR" å…«éƒ¨å¤©é¾™ä¹‹å¤©ç¥ "NOR+HIY"\n\n"+NOR,users() );
     ob->move("/d/shendian/tianshentai");
     ob->set("babu/shendian","done");
     ob->delete_temp("babu/tianshen");
@@ -83,12 +83,12 @@ int do_put(string arg)
         me=this_player();
 
         if( !arg)
-                return notify_fail("ÄãÒª·ÅÊ²Ã´¶«Î÷£¿\n");
+                return notify_fail("ä½ è¦æ”¾ä»€ä¹ˆä¸œè¥¿ï¼Ÿ\n");
 
 if( !arg || arg!="niepan" || !(ob=present(arg, me)))
-                return notify_fail("ËÆºõÉñÌ¨ÉÏ·Å²»ÏÂÕâ¸ö¶«Î÷¡£\n");
+                return notify_fail("ä¼¼ä¹ç¥å°ä¸Šæ”¾ä¸ä¸‹è¿™ä¸ªä¸œè¥¿ã€‚\n");
 
-    message_vision(HIY"$N½«$n·ÅÔÚÉñÌ¨ÉÏ£¬Ò»µÀÎå²Ê¹âÃ¢È÷ÁËÏÂÀ´¡£\n"NOR, me, ob);
+    message_vision(HIY"$Nå°†$næ”¾åœ¨ç¥å°ä¸Šï¼Œä¸€é“äº”å½©å…‰èŠ’æ´’äº†ä¸‹æ¥ã€‚\n"NOR, me, ob);
                 destruct(ob);
       call_out( "shendian_stage", 3, me, 0 );
     return 1;

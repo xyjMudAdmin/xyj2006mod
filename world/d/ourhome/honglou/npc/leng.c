@@ -2,9 +2,9 @@
 inherit F_VENDOR_SALE;
 void create()
 {
-  set_name("Àä×ÓĞË", ({"leng zixing","leng","zixing"}));
-  set("title", "¹Å¶­ÉÌ");
-  set("gender", "ÄĞĞÔ");
+  set_name("å†·å­å…´", ({"leng zixing","leng","zixing"}));
+  set("title", "å¤è‘£å•†");
+  set("gender", "ç”·æ€§");
   set("combat_exp", 10000);
   set("age", 46);
   set("attitude", "friendly");

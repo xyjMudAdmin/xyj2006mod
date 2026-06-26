@@ -6,13 +6,13 @@ inherit HEAD;
 
 void create()
 {
-        set_name(HIY"»Æ½ğÕ½¿ø"NOR, ({ "golden bonnet", "bonnet" }) );
+        set_name(HIY"é»„é‡‘æˆ˜ç›”"NOR, ({ "golden bonnet", "bonnet" }) );
         set_weight(3000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¶¥");
-		set("long", "Ò»¶¥»Æ½ğ´òÖÆ¶ø³ÉµÄÍ·¿ø£¬ÉÁÉÁ·¢¹â¡£\n");
+                set("unit", "é¡¶");
+		set("long", "ä¸€é¡¶é»„é‡‘æ‰“åˆ¶è€Œæˆçš„å¤´ç›”ï¼Œé—ªé—ªå‘å…‰ã€‚\n");
                 set("material", "gold");
                 set("value", 10000);
                 set("armor_prop/armor", 20);

@@ -16,24 +16,24 @@ void create()
 {
   switch (random(4)) {
     case 0:
-      set_name( HIW "Ö¥ÂéËÖÌÇ" NOR , ({"xi tang", "tang"}));
+      set_name( HIW "èŠéº»é…¥ç³–" NOR , ({"xi tang", "tang"}));
     case 2:
-      set_name( HIW "Ì«åúÌÇ" NOR , ({"xi tang", "tang"}));
+      set_name( HIW "å¤ªå¦ƒç³–" NOR , ({"xi tang", "tang"}));
       break;
     case 3:
-      set_name( HIW "¿§·ÈÌÇ" NOR , ({"xi tang", "tang"}));
+      set_name( HIW "å’–å•¡ç³–" NOR , ({"xi tang", "tang"}));
       break;
     case 4:
-      set_name( HIW "´ó°×ÍÃÌÇ" NOR , ({"xi tang", "tang"}));
+      set_name( HIW "å¤§ç™½å…”ç³–" NOR , ({"xi tang", "tang"}));
   }
   set_weight(90);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "°ü");
-    set("long", "Ò»°üÖÁ×ğ±¦µÄÏ²ÌÇ.\n");
+    set("unit", "åŒ…");
+    set("long", "ä¸€åŒ…è‡³å°Šå®çš„å–œç³–.\n");
     set("value", 0);
-    set("drug_type", "²¹Æ·");
+    set("drug_type", "è¡¥å“");
   }
   set("is_monitored",1);
   setup();
@@ -60,12 +60,12 @@ int do_eat(string arg)
   me->add("combat_exp",200);
   me->save();
   log_file("static/TANGGIFT","["+ctime(time())+"] "+
-  sprintf("%s(%s)³ÔÁËÒ»¿Å%O\n",
+  sprintf("%s(%s)åƒäº†ä¸€é¢—%O\n",
   this_player()->query("name"),this_player()->query("id"),
   this_object()));
 
  }
-  message_vision(HIG "$N³ÔÏÂÒ»¿ÅÏ²ÌÇ.
+  message_vision(HIG "$Nåƒä¸‹ä¸€é¢—å–œç³–.
 \n" ,me);
   destruct(this_object());
   return 1;

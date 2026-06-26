@@ -10,49 +10,49 @@ int cast(object me, object target)
   object env=environment(me);
   object bagua=present("bagua fu",me);
   seteuid(getuid());
-   if(me->query("family/family_name") != "Îå×¯¹Û")
-                return notify_fail("[°ËØÔ·û]ÊÇÎå×¯¹Û²»´«Ö®ÃÜ£¡\n");
-   if(me->query_temp("pkgame")) return notify_fail("ÔÚ±ÈÈüÖĞ»¹ÊÇ²»ÒªÓÃÆæÃÅ¶İ¼×Õó°É¡£\n");
+   if(me->query("family/family_name") != "äº”åº„è§‚")
+                return notify_fail("[å…«å¦ç¬¦]æ˜¯äº”åº„è§‚ä¸ä¼ ä¹‹å¯†ï¼\n");
+   if(me->query_temp("pkgame")) return notify_fail("åœ¨æ¯”èµ›ä¸­è¿˜æ˜¯ä¸è¦ç”¨å¥‡é—¨éç”²é˜µå§ã€‚\n");
 
   if (me->query_skill("taiyi",1)<60)
-     return notify_fail("ÄãµÄÌ«ÒÒÏÉ·¨»¹²»¹»´¿Êì¡£\n");
+     return notify_fail("ä½ çš„å¤ªä¹™ä»™æ³•è¿˜ä¸å¤Ÿçº¯ç†Ÿã€‚\n");
 if ((int)me->query("faith") < 500 )
-     return notify_fail("ÄãµÄÃÅÖÒÌ«µÍ,»¹Î´Ñ§»áÆæÃÅ¶İ¼×Õó¡£\n");
+     return notify_fail("ä½ çš„é—¨å¿ å¤ªä½,è¿˜æœªå­¦ä¼šå¥‡é—¨éç”²é˜µã€‚\n");
   if (!bagua) 
-    return notify_fail("ÄãÉíÉÏÃ»ÓĞ°ËØÔ·û£¬²»ÄÜÊ©Õ¹ÆæÃÅ¶İ¼×¡£\n");
+    return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰å…«å¦ç¬¦ï¼Œä¸èƒ½æ–½å±•å¥‡é—¨éç”²ã€‚\n");
   dir=bagua->query("dir");
-  if (!dir) return notify_fail("Äã±ØĞëÏÈÔÚ°ËØÔ·ûÉÏÖ¸¶¨<direct>Ê©·¨µÄ·½Ïò¡£\n");
+  if (!dir) return notify_fail("ä½ å¿…é¡»å…ˆåœ¨å…«å¦ç¬¦ä¸ŠæŒ‡å®š<direct>æ–½æ³•çš„æ–¹å‘ã€‚\n");
   dest = environment(me)->query("exits/"+dir);
-  if(!dest) return notify_fail("Õâ¸ö·½ÏòÃ»ÓĞÂ·¾¶¡£\n");
+  if(!dest) return notify_fail("è¿™ä¸ªæ–¹å‘æ²¡æœ‰è·¯å¾„ã€‚\n");
   if (!env->valid_leave(me,dir))
-     return notify_fail("Äã²»ÄÜ³¯Õâ¸ö·½ÏòÊ©Õ¹ÆæÃÅ¶İ¼×¡£\n");
+     return notify_fail("ä½ ä¸èƒ½æœè¿™ä¸ªæ–¹å‘æ–½å±•å¥‡é—¨éç”²ã€‚\n");
   sleeveroom=load_object("/d/wiz/sleeveroom");
-  if(!sleeveroom) return notify_fail("ÄãÊ§°ÜÁË¡£\n");
+  if(!sleeveroom) return notify_fail("ä½ å¤±è´¥äº†ã€‚\n");
   sname=me->query("id")+"'s qimen";
   if (me->query_temp("cast_qimen") || present(sname,sleeveroom))
-    return notify_fail("ÄãÒÑ¾­ÔÚÊ©Õ¹ÆæÃÅ¶İ¼×ÊõÁË¡£\n");
+    return notify_fail("ä½ å·²ç»åœ¨æ–½å±•å¥‡é—¨éç”²æœ¯äº†ã€‚\n");
   if( (int)me->query("mana") < 400 )
-          return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË£¡\n");
+          return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ï¼\n");
   if( (int)me->query("sen") < (int)me->query("max_sen")/2 )
-      return notify_fail("ÄãÏÖÔÚÍ·ÄÔ²»ÇåĞÑ£¬ÄÄÀïÊ¹µÃ³öÆæÃÅ¶İ¼×£¡\n");
+      return notify_fail("ä½ ç°åœ¨å¤´è„‘ä¸æ¸…é†’ï¼Œå“ªé‡Œä½¿å¾—å‡ºå¥‡é—¨éç”²ï¼\n");
   if( random(me->query("max_mana")) < 50 ) {
-       write("ÄãÊ§°ÜÁË£¡\n");
+       write("ä½ å¤±è´¥äº†ï¼\n");
        return 1;
   }
   if (me->is_busy())
-    return notify_fail("ÄãÉÏÒ»¸ö¶¯×÷»¹Ã»ÓĞÍê³É¡£\n");
+    return notify_fail("ä½ ä¸Šä¸€ä¸ªåŠ¨ä½œè¿˜æ²¡æœ‰å®Œæˆã€‚\n");
   if(me->is_fighting())
-    return notify_fail("ÄãÕıÃ¦×Å´ò¼Ü£¬Ã»¿ÕÍæÆæÃÅ¶İ¼×¡£\n");
-   msg =  HIR "$Nß´Á¨¹¾ààµØÄîÁË¼¸¾äÖäÓï£¬Í»È»¼ä×ÙÓ°²»¼û£¡\n" NOR;
+    return notify_fail("ä½ æ­£å¿™ç€æ‰“æ¶ï¼Œæ²¡ç©ºç©å¥‡é—¨éç”²ã€‚\n");
+   msg =  HIR "$Nå½å“©å’•å™œåœ°å¿µäº†å‡ å¥å’’è¯­ï¼Œçªç„¶é—´è¸ªå½±ä¸è§ï¼\n" NOR;
    message_vision(msg, me);
    me->add("mana", -400);
    qimen=new("/d/obj/fabao/qimennei");
-   if(!qimen) return notify_fail("£Ï£Ï£Ğ£Ó£¬ÏÂ°ë½ØÖäÓïÄî´íÁË¡£\n");
-   qimen->set_name(me->query("name")+"µÄÆæÃÅ¶İ¼×Õó",({sname,"qimen"}));
+   if(!qimen) return notify_fail("ï¼¯ï¼¯ï¼°ï¼³ï¼Œä¸‹åŠæˆªå’’è¯­å¿µé”™äº†ã€‚\n");
+   qimen->set_name(me->query("name")+"çš„å¥‡é—¨éç”²é˜µ",({sname,"qimen"}));
    if(!qimen->move(sleeveroom)) 
-      return notify_fail("£Ï£Ï£Ğ£Ó£¬ÏÂ°ë½ØÖäÓïÄî´íÁË£¡\n");
+      return notify_fail("ï¼¯ï¼¯ï¼°ï¼³ï¼Œä¸‹åŠæˆªå’’è¯­å¿µé”™äº†ï¼\n");
      me->receive_damage("sen", 100);
-   if (!env) return notify_fail("£Ï£Ï£Ğ£Ó£¬ÏÂ°ë½ØÖäÓïÄî´íÁË¡£:(\n");
+   if (!env) return notify_fail("ï¼¯ï¼¯ï¼°ï¼³ï¼Œä¸‹åŠæˆªå’’è¯­å¿µé”™äº†ã€‚:(\n");
    env->set("altered_dir",dir);
    env->set("old_room",dest);
    env->set("exits/"+dir,qimen);

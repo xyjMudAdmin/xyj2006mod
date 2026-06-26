@@ -28,15 +28,15 @@ int main(object me, string arg)
                 ob = present(arg, environment(me));
                 if (!ob) ob = find_player(arg);
                 if (!ob) ob = find_living(arg);
-                if (!ob) return notify_fail("ÄãÒª²ì¿´Ë­µÄ×´Ì¬£¿\n");
+                if (!ob) return notify_fail("ä½ è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n");
         } else
-                return notify_fail("Ö»ÓĞÎ×Ê¦ÄÜ²ì¿´±ğÈËµÄ×´Ì¬¡£\n");
+                return notify_fail("åªæœ‰å·«å¸ˆèƒ½å¯Ÿçœ‹åˆ«äººçš„çŠ¶æ€ã€‚\n");
 
         my = ob->query_entire_dbase();
-        write(NOR YEL"¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô"HIG"¸ö"NOR YEL"¡Ô¡Ô"HIG"ÈË"NOR YEL"¡Ô¡Ô"HIG"µµ"NOR YEL"¡Ô¡Ô"HIG"°¸"NOR YEL"¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô\n"NOR);
-        write("ÄãÏÖÔÚµÄÏÉÏÎ : "+RANK_D->query_rank(ob)+"\n");
-        write("ÄãÏÖÔÚµÄÖ°³Æ : "+ob->short(1)+"\n");
-        line = NOR YEL"¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô\n"NOR;
+        write(NOR YEL"â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡"HIG"ä¸ª"NOR YEL"â‰¡â‰¡"HIG"äºº"NOR YEL"â‰¡â‰¡"HIG"æ¡£"NOR YEL"â‰¡â‰¡"HIG"æ¡ˆ"NOR YEL"â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡\n"NOR);
+        write("ä½ ç°åœ¨çš„ä»™è¡” : "+RANK_D->query_rank(ob)+"\n");
+        write("ä½ ç°åœ¨çš„èŒç§° : "+ob->short(1)+"\n");
+        line = NOR YEL"â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡\n"NOR;
         str = "";
         if( mapp(my["family"]) ) {
                 if( my["family"]["master_name"] ) str =my["family"]["family_name"]+HIC+my["family"]["master_name"];
@@ -44,23 +44,23 @@ int main(object me, string arg)
         if( mapp(my["marks"]) ) {
                 marks = keys( my["marks"] );
                 for( i = 0; i < sizeof(marks); i ++ ) {
-                        if( str != "" ) str += "¡¢";
+                        if( str != "" ) str += "ã€";
                         str += marks[i];
                 }
         }
 
-        line += sprintf( " ÄêÁä£º[%s%-4s%s]         ÉúÈÕ£º[%s%-24s%s]\n",
+        line += sprintf( " å¹´é¾„ï¼š[%s%-4s%s]         ç”Ÿæ—¥ï¼š[%s%-24s%s]\n",
                  HIC, chinese_number(ob->query("age")), NOR,
                  HIC, CHINESE_D->chinese_date(((int)ob->query("birthday") -14*365*24*60) * 60), NOR );
 
-        line += sprintf( " ĞÔ±ğ£º[%s%-4s%s]         ÌåÖØ£º[%s%-4s¹«½ï%s]  ÃÅÅÉ£º[%s%-6s%s]\n\n",
+        line += sprintf( " æ€§åˆ«ï¼š[%s%-4s%s]         ä½“é‡ï¼š[%s%-4så…¬æ–¤%s]  é—¨æ´¾ï¼š[%s%-6s%s]\n\n",
                  HIC, ob->query("gender"), NOR,
                  HIC, chinese_number((int)ob->query_weight()/1000), NOR,
-                 HIC, ob->query("family/family_name")?ob->query("family/family_name"):"ÆÕÍ¨°ÙĞÕ", NOR );
-if (ob->query("couple/name") != 0) line += sprintf(" »éÒö×´¿ö£º" HIG"°éÂÂ£º%-11s"NOR,ob->query("couple/name"));
-	else line += sprintf(" »éÒö×´¿ö£º" MAG"Î´»é\t\t\t"NOR);
-        if( str != "" ) line += sprintf( " Ê¦³Ğ£º[%-20s%s]\n\n",str, NOR );
-        else line+="["CYN"»¹Î´ÔøÇóÏÉ·ÃµÀ"NOR"]\n";	
+                 HIC, ob->query("family/family_name")?ob->query("family/family_name"):"æ™®é€šç™¾å§“", NOR );
+if (ob->query("couple/name") != 0) line += sprintf(" å©šå§»çŠ¶å†µï¼š" HIG"ä¼´ä¾£ï¼š%-11s"NOR,ob->query("couple/name"));
+	else line += sprintf(" å©šå§»çŠ¶å†µï¼š" MAG"æœªå©š\t\t\t"NOR);
+        if( str != "" ) line += sprintf( " å¸ˆæ‰¿ï¼š[%-20s%s]\n\n",str, NOR );
+        else line+="["CYN"è¿˜æœªæ›¾æ±‚ä»™è®¿é“"NOR"]\n";	
         
         if( objectp(weapon = ob->query_temp("weapon")) )
                 skill_type = weapon->query("skill_type");
@@ -71,93 +71,93 @@ if (ob->query("couple/name") != 0) line += sprintf(" »éÒö×´¿ö£º" HIG"°éÂÂ£º%-11s
 	parry_points = COMBAT_D->skill_power(ob, skill_type, SKILL_USAGE_DEFENSE);
 	dodge_points = COMBAT_D->skill_power(ob, "dodge", SKILL_USAGE_DEFENSE);
 
-       line += sprintf( " Ìå¸ñ£º[%s %4s %s]  ",
+       line += sprintf( " ä½“æ ¼ï¼š[%s %4s %s]  ",
                  NOR, display_attr(my["str"], ob->query_str()), NOR );
-        if( my["eff_gin"] <my["max_gin"] ) str = HIR+"Éú²¡";
-        else if( my["gin"]*100 / my["max_gin"]>=70 ) str = HIG + "±¥Âú";
-        else if( my["gin"]*100 / my["max_gin"]>=40 ) str = HIR + "Æ£¾ë";
-        else str = HIB + "ºÜÀÛ";
-        line += "¡¼"HIR"¾«Éñ"NOR"¡½  " + tribar_graph(my["gin"], my["eff_gin"], my["max_gin"], NOR, HIR ,HIW)
+        if( my["eff_gin"] <my["max_gin"] ) str = HIR+"ç”Ÿç—…";
+        else if( my["gin"]*100 / my["max_gin"]>=70 ) str = HIG + "é¥±æ»¡";
+        else if( my["gin"]*100 / my["max_gin"]>=40 ) str = HIR + "ç–²å€¦";
+        else str = HIB + "å¾ˆç´¯";
+        line += "ã€–"HIR"ç²¾ç¥"NOR"ã€—  " + tribar_graph(my["gin"], my["eff_gin"], my["max_gin"], NOR, HIR ,HIW)
                 + sprintf( "  [%4s%s]\n", str,NOR);
-        line += sprintf( " ¸ù¹Ç£º[%s %4s %s]  ",
+        line += sprintf( " æ ¹éª¨ï¼š[%s %4s %s]  ",
                 NOR, display_attr(my["con"], ob->query_con()), NOR );
-        if( my["eff_kee"] <my["max_kee"] ) str = HIR+"ÉË²Ğ";
-        else if( my["kee"]*100 / my["max_kee"]>=70 ) str = HIG + "³äÅæ";
-        else if( my["kee"]*100 / my["max_kee"]>=40 ) str = HIR + "ÊÜÉË";
-        else str = HIB + "ÖØÉË";
-        line += "¡¼"HIR"ÆøÑª"NOR"¡½  " + tribar_graph(my["kee"], my["eff_kee"], my["max_kee"], NOR, HIR ,HIW)
+        if( my["eff_kee"] <my["max_kee"] ) str = HIR+"ä¼¤æ®‹";
+        else if( my["kee"]*100 / my["max_kee"]>=70 ) str = HIG + "å……æ²›";
+        else if( my["kee"]*100 / my["max_kee"]>=40 ) str = HIR + "å—ä¼¤";
+        else str = HIB + "é‡ä¼¤";
+        line += "ã€–"HIR"æ°”è¡€"NOR"ã€—  " + tribar_graph(my["kee"], my["eff_kee"], my["max_kee"], NOR, HIR ,HIW)
                 + sprintf( "  [%4s%s]\n",str,NOR);
         
         
         
         
 
-        if( my["food"] * 100 / ob->max_food_capacity() >= 80 ) str = HIG+"ºÜ±¥";
-        else if( my["food"] * 100 / ob->max_food_capacity() >= 50 ) str = HIC+"Õı³£";
-        else if( my["food"] * 100 / ob->max_food_capacity() >= 20 ) str = HIR+"È±Ê³";
-        else str = HIB + "¼¢¶ö";
+        if( my["food"] * 100 / ob->max_food_capacity() >= 80 ) str = HIG+"å¾ˆé¥±";
+        else if( my["food"] * 100 / ob->max_food_capacity() >= 50 ) str = HIC+"æ­£å¸¸";
+        else if( my["food"] * 100 / ob->max_food_capacity() >= 20 ) str = HIR+"ç¼ºé£Ÿ";
+        else str = HIB + "é¥¥é¥¿";
         
         
 
-        if( my["water"] * 100 / ob->max_water_capacity() > 60 ) str = HIG + "Õı³£";
-        else if( my["water"] * 100 / ob->max_water_capacity() > 30 ) str = HIR + "È±Ë®";
-        else str = HIB + "¼¢¿Ê";
-        line += sprintf( " ÎòĞÔ£º[%s %4s %s]  ",
+        if( my["water"] * 100 / ob->max_water_capacity() > 60 ) str = HIG + "æ­£å¸¸";
+        else if( my["water"] * 100 / ob->max_water_capacity() > 30 ) str = HIR + "ç¼ºæ°´";
+        else str = HIB + "é¥¥æ¸´";
+        line += sprintf( " æ‚Ÿæ€§ï¼š[%s %4s %s]  ",
                 NOR, display_attr(my["int"], ob->query_int()), NOR );
-        line += "¡¼"HIC"Ê³Îï"NOR"¡½£º" + tribar_graph(my["food"], ob->max_food_capacity(),
+        line += "ã€–"HIC"é£Ÿç‰©"NOR"ã€—ï¼š" + tribar_graph(my["food"], ob->max_food_capacity(),
                 ob->max_food_capacity(), NOR, HIC ,HIR)
                 + sprintf( "  [%4s%s]\n", str, NOR );        
-        line += sprintf( " ÁéĞÔ£º[%s %4s %s]  ",
+        line += sprintf( " çµæ€§ï¼š[%s %4s %s]  ",
                 NOR, display_attr(my["spi"], ob->query_spi()), NOR );
-        line += "¡¼"HIC"ÒûË®"NOR"¡½£º" + tribar_graph(my["water"], ob->max_water_capacity(),
+        line += "ã€–"HIC"é¥®æ°´"NOR"ã€—ï¼š" + tribar_graph(my["water"], ob->max_water_capacity(),
                 ob->max_water_capacity(), NOR, HIC ,HIR)
                 + sprintf( "  [%4s%s]\n",  str, NOR );
-        line += sprintf( " ÈİÃ²£º[%s %4s %s]  ",
-                NOR, wizardp(ob)?display_attr(my["per"], ob->query_per()):"Òş²Ø", NOR );
+        line += sprintf( " å®¹è²Œï¼š[%s %4s %s]  ",
+                NOR, wizardp(ob)?display_attr(my["per"], ob->query_per()):"éšè—", NOR );
         
-        line += "¡¼"HIW"ËÀÍö"NOR"¡½£º" 
-                + sprintf( "É±º¦Íæ¼Ò£º%s%d%s Î»,É±ËÀµĞÈË£º%s%d%s Ãû\n",  HIR, my["PKS"], NOR,
+        line += "ã€–"HIW"æ­»äº¡"NOR"ã€—ï¼š" 
+                + sprintf( "æ€å®³ç©å®¶ï¼š%s%d%s ä½,æ€æ­»æ•Œäººï¼š%s%d%s å\n",  HIR, my["PKS"], NOR,
                 HIW, my["MKS"], NOR);
 	
         
   
 
-        line += sprintf( " ¸£Ôµ£º[%s %4s %s]  ",
-                NOR, wizardp(ob)?display_attr(my["kar"], ob->query_kar()):"Òş²Ø", NOR );
+        line += sprintf( " ç¦ç¼˜ï¼š[%s %4s %s]  ",
+                NOR, wizardp(ob)?display_attr(my["kar"], ob->query_kar()):"éšè—", NOR );
         if((int)ob->query("balance"))
-        line+= "¡¼"HIY"´æ¿î"NOR"¡½£º"+"/adm/daemons/moneyd.c"->money_str((int)ob->query("balance"))+"\n\n";
-        else line+="¡¼"HIY"´æ¿î"NOR"¡½£º"+HIW"Ã»ÓĞÈÎºÎ´æ¿î"NOR+"\n\n";
+        line+= "ã€–"HIY"å­˜æ¬¾"NOR"ã€—ï¼š"+"/adm/daemons/moneyd.c"->money_str((int)ob->query("balance"))+"\n\n";
+        else line+="ã€–"HIY"å­˜æ¬¾"NOR"ã€—ï¼š"+HIW"æ²¡æœ‰ä»»ä½•å­˜æ¬¾"NOR+"\n\n";
       if(wizardp(this_player())) 
-	line += sprintf(" Õ½¶·¹¥»÷Á¦ " HIW "%d (+%d)" NOR "\t\tÕ½¶··ÀÓùÁ¦ " HIW "%d (+%d)\n\n" NOR,
+	line += sprintf(" æˆ˜æ–—æ”»å‡»åŠ› " HIW "%d (+%d)" NOR "\t\tæˆ˜æ–—é˜²å¾¡åŠ› " HIW "%d (+%d)\n\n" NOR,
 	attack_points/100 + 1, ob->query_temp("apply/damage"),
 		(dodge_points + (weapon? parry_points: 
 		(parry_points/10)))/100 + 1, ob->query_temp("apply/armor"));
-	else line+=sprintf(" ±øÆ÷ÉËº¦Á¦£º ["HIR"%d"NOR"]" NOR "\t\t¿ø¼×±£»¤Á¦£º ["HIG"%d"NOR"]\n\n" NOR,
+	else line+=sprintf(" å…µå™¨ä¼¤å®³åŠ›ï¼š ["HIR"%d"NOR"]" NOR "\t\tç›”ç”²ä¿æŠ¤åŠ›ï¼š ["HIG"%d"NOR"]\n\n" NOR,
 	ob->query_temp("apply/damage"),
 	ob->query_temp("apply/armor"));
 obstacles = ob->query("obstacle/number");
         if(obstacles)
-		line += sprintf(RED" Î÷ÌìÈ¡¾­"NOR"£ºÄãÒÑ¾­ÀúÁË"RED"%s"NOR"µÀ½ÙÄÑ¡£\n", chinese_number(obstacles));
-		else line += RED" Î÷ÌìÈ¡¾­"NOR"£ºÄã»¹Î´ÔøÌ¤ÉÏÈ¡¾­Ö®Â·\n";
+		line += sprintf(RED" è¥¿å¤©å–ç»"NOR"ï¼šä½ å·²ç»å†äº†"RED"%s"NOR"é“åŠ«éš¾ã€‚\n", chinese_number(obstacles));
+		else line += RED" è¥¿å¤©å–ç»"NOR"ï¼šä½ è¿˜æœªæ›¾è¸ä¸Šå–ç»ä¹‹è·¯\n";
 	dntg = ob->query("dntg/number");
-	     if (dntg == 0) line += " "RED"´óÄÖÌì¹¬"NOR"£ºÄã»¹Î´Ôø´óÄÖÌì¹¬\n";
-	     else line+= RED" ´óÄÖÌì¹¬"NOR"£ºÄã´óÄÖÌì¹¬ÒÑ¹ı"HIR+chinese_number(dntg)+NOR"¹Ø¡£\n";
+	     if (dntg == 0) line += " "RED"å¤§é—¹å¤©å®«"NOR"ï¼šä½ è¿˜æœªæ›¾å¤§é—¹å¤©å®«\n";
+	     else line+= RED" å¤§é—¹å¤©å®«"NOR"ï¼šä½ å¤§é—¹å¤©å®«å·²è¿‡"HIR+chinese_number(dntg)+NOR"å…³ã€‚\n";
 	if(ob->query("kill/pkgain") ) 
 	{ 
-		line +=sprintf(" £Ğ£ËµÀĞĞÔö¼Ó£º %s  \n", COMBAT_D->chinese_daoxing(ob->query("kill/pkgain")));
+		line +=sprintf(" ï¼°ï¼«é“è¡Œå¢åŠ ï¼š %s  \n", COMBAT_D->chinese_daoxing(ob->query("kill/pkgain")));
 		if(!ob->query("kill/pklose") && !ob->query("kill/nkgain") ) line+="\n";
 	}
 	if(ob->query("kill/nkgain") ) 
 	{
-		line +=sprintf(" £Î£ËµÀĞĞÔö¼Ó£º %s\n", COMBAT_D->chinese_daoxing(ob->query("kill/nkgain")));
+		line +=sprintf(" ï¼®ï¼«é“è¡Œå¢åŠ ï¼š %s\n", COMBAT_D->chinese_daoxing(ob->query("kill/nkgain")));
 	}
 
-        line += sprintf(" µÀĞĞ¾³½ç£º[%s]       ÎäÑ§¾³½ç£º[%s]\n",
+        line += sprintf(" é“è¡Œå¢ƒç•Œï¼š[%s]       æ­¦å­¦å¢ƒç•Œï¼š[%s]\n",
                  RANK_D->describe_dx(ob->query("daoxing")),  RANK_D->describe_exp(ob->query("combat_exp")) );
-        line += sprintf(" ·¨Á¦ĞŞÎª£º[%s]       ÄÚÁ¦ĞŞÎª£º[%s]\n",
+        line += sprintf(" æ³•åŠ›ä¿®ä¸ºï¼š[%s]       å†…åŠ›ä¿®ä¸ºï¼š[%s]\n",
                  RANK_D->describe_fali(ob->query("max_mana")),  RANK_D->describe_neili(ob->query("max_force")) );
-        line += YEL"¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô "GRN"ÏÉÂÂÇéÔµ"HIY"¡¤"HIG"ÖªÇïÕ¾"NOR YEL" ¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô¡Ô\n"NOR;
- line += sprintf(WHT+" ÎªÇóÈ¡Õæ¾­%sÒÑ¾­ÀúÁË"HIR"%s"NOR"µÄËêÔÂ \n\n"+NOR,ob==me?"Äã":ob->name(1),FINGER_D->age_string( (int)ob->query("mud_age")));
+        line += YEL"â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡ "GRN"ä»™ä¾£æƒ…ç¼˜"HIY"Â·"HIG"çŸ¥ç§‹ç«™"NOR YEL" â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡â‰¡\n"NOR;
+ line += sprintf(WHT+" ä¸ºæ±‚å–çœŸç»%så·²ç»å†äº†"HIR"%s"NOR"çš„å²æœˆ \n\n"+NOR,ob==me?"ä½ ":ob->name(1),FINGER_D->age_string( (int)ob->query("mud_age")));
 
         write(line+BBLK);
         return 1;
@@ -202,8 +202,8 @@ string tribar_graph(int val, int eff, int max, string bcolor, string fcolor, str
         ret = NOR  + bcolor + fcolor ;
         for( i = 0 ; i < max_n; i ++ ) {
                 if( i > eff_n ) ret += dcolor;
-                if( i < n )  ret += "©¥";
-                else ret += HIW"©¥"NOR;
+                if( i < n )  ret += "â”";
+                else ret += HIW"â”"NOR;
         }
         ret += fcolor + NOR ;
         return ret;
@@ -211,12 +211,12 @@ string tribar_graph(int val, int eff, int max, string bcolor, string fcolor, str
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½£ºscore
-          score <¶ÔÏóÃû³Æ>      £¨Î×Ê¦×¨ÓÃ£©
+æŒ‡ä»¤æ ¼å¼ï¼šscore
+          score <å¯¹è±¡åç§°>      ï¼ˆå·«å¸ˆä¸“ç”¨ï¼‰
 
-ÏÔÊ¾×Ô¼º»òÕßÖ¸¶¨¶ÔÏó£¨º¬¹ÖÎï£©µÄ»ù±¾×ÊÁÏ¡£´ËÖ¸Áî¿ÉÒÔ¡°sc¡±´úÌæ¡£
+æ˜¾ç¤ºè‡ªå·±æˆ–è€…æŒ‡å®šå¯¹è±¡ï¼ˆå«æ€ªç‰©ï¼‰çš„åŸºæœ¬èµ„æ–™ã€‚æ­¤æŒ‡ä»¤å¯ä»¥â€œscâ€ä»£æ›¿ã€‚
 
-Ïà¹ØÑ¶Ï¢£ºhp
+ç›¸å…³è®¯æ¯ï¼šhp
 HELP
         );
 

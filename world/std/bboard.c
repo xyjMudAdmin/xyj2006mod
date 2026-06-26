@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 
 // modified by bear
@@ -53,7 +53,7 @@ string short()
 
    notes = query("notes");
    if( !pointerp(notes) || !sizeof(notes) )
-     return ::short() + " [ Ã»ÓĞÈÎºÎÁôÑÔ  ±¾°å°åÖ÷£º"+HIY+query_master()+NOR+"]";
+     return ::short() + " [ æ²¡æœ‰ä»»ä½•ç•™è¨€  æœ¬æ¿æ¿ä¸»ï¼š"+HIY+query_master()+NOR+"]";
 
    if( this_player() ) {
      last_read_time = (int)this_player()->query("board_last_read/" + (string)query("board_id"));
@@ -61,9 +61,9 @@ string short()
         if( notes[i]["time"] <= last_read_time ) break;
    }
    if( unread )
-     return sprintf("%s [ [32m%d[m ÕÅÁôÑÔ£¬[1;36m%d[m ÕÅÎ´¶Á  ±¾°å°åÖ÷£º"+HIY+query_master()+NOR+"]", ::short(), sizeof(notes), unread);
+     return sprintf("%s [ [32m%d[m å¼ ç•™è¨€ï¼Œ[1;36m%d[m å¼ æœªè¯»  æœ¬æ¿æ¿ä¸»ï¼š"+HIY+query_master()+NOR+"]", ::short(), sizeof(notes), unread);
    else
-     return sprintf("%s [ [32m%d[m ÕÅÁôÑÔ  ±¾°å°åÖ÷£º"+HIY+query_master()+NOR+"]", ::short(), sizeof(notes));
+     return sprintf("%s [ [32m%d[m å¼ ç•™è¨€  æœ¬æ¿æ¿ä¸»ï¼š"+HIY+query_master()+NOR+"]", ::short(), sizeof(notes));
 }
 
 string query_master()
@@ -71,7 +71,7 @@ string query_master()
         if( query("master") )
                 return query("master");
         else
-                return "áçÇóÖĞ";
+                return "å¾µæ±‚ä¸­";
 }
 
 string long()
@@ -81,7 +81,7 @@ string long()
    string msg, myid;
 
    notes = query("notes");
-   msg=sprintf("[1;44m°æÖ÷£º%-10s              %-20s                        [m\n",
+   msg=sprintf("[1;44mç‰ˆä¸»ï¼š%-10s              %-20s                        [m\n",
                 query_master(),query("name"));
 
    if( !pointerp(notes) || !sizeof(notes) ) return query("long");
@@ -93,7 +93,7 @@ string long()
        i+1, ( notes[i]["time"] > last_time_read ? "N": " "),
        ctime(notes[i]["time"])[4..9],notes[i]["author"], notes[i]["sx"],
 notes[i]["title"]);
-msg+="[1;44m»¶Ó­¹âÁÙÎ÷ÓÎ¼Ç2006                             ±¾Õ¾µØÖ·£º202.103.95.168 6666[m\n";
+msg+="[1;44mæ¬¢è¿å…‰ä¸´è¥¿æ¸¸è®°2006                             æœ¬ç«™åœ°å€ï¼š202.103.95.168 6666[m\n";
 
    return msg;
 }
@@ -137,7 +137,7 @@ void done_post(object me, mapping note, string text)
      notes = notes[BOARD_CAPACITY / 5 .. BOARD_CAPACITY];
 
    set("notes", notes);
-   tell_object(me, "ÁôÑÔÍê±Ï¡£\n");
+   tell_object(me, "ç•™è¨€å®Œæ¯•ã€‚\n");
 
    save();
    return;
@@ -150,14 +150,14 @@ int do_post(string arg)
 
    me = this_player();
    if(!wizardp(me) && environment(me)->query("post_limit"))
-      return notify_fail("Ö»ÓĞÎ×Ê¦²Å¿ÉÒÔÔÚÕâÀïÁôÑÔ¡£\n");
+      return notify_fail("åªæœ‰å·«å¸ˆæ‰å¯ä»¥åœ¨è¿™é‡Œç•™è¨€ã€‚\n");
 
-   if(!arg) return notify_fail("ÁôÑÔÇëÖ¸¶¨Ò»¸ö±êÌâ¡£\n");
-   if(strlen(arg) > 20 ) return notify_fail("±êÌâÌ«³¤£¡\n");
+   if(!arg) return notify_fail("ç•™è¨€è¯·æŒ‡å®šä¸€ä¸ªæ ‡é¢˜ã€‚\n");
+   if(strlen(arg) > 20 ) return notify_fail("æ ‡é¢˜å¤ªé•¿ï¼\n");
    
    note = allocate_mapping(5);
    note["title"] = arg;
-   note["sx"] = "¡ô";
+   note["sx"] = "â—†";
    note["author"] = this_player()->query("name")+
     "("+capitalize(this_player()->query("id"))+")";
    note["time"] = time();
@@ -175,11 +175,11 @@ int do_re(string arg)
 
    me = this_player();
    if(!wizardp(me) && environment(me)->query("post_limit"))
-      return notify_fail("Ö»ÓĞÎ×Ê¦²Å¿ÉÒÔÔÚÕâÀïÁôÑÔ¡£\n");
+      return notify_fail("åªæœ‰å·«å¸ˆæ‰å¯ä»¥åœ¨è¿™é‡Œç•™è¨€ã€‚\n");
 
-   if(!arg) return notify_fail("ÄãÒªReÄÄÆªÎÄÕÂ£¿\n");
-   if(!intp(atoi(arg)) ) return notify_fail("ÄãÖ»ÄÜRe¾ßÌåµÄÄÄÒ»ÆªÎÄÕÂ£¬ÓÃre Êı×Ö±íÊ¾\n");
-   if(atoi(arg) > sizeof(notes) ) return notify_fail("Ã»ÓĞÕâÆªÎÄÕÂ£¡\n");
+   if(!arg) return notify_fail("ä½ è¦Reå“ªç¯‡æ–‡ç« ï¼Ÿ\n");
+   if(!intp(atoi(arg)) ) return notify_fail("ä½ åªèƒ½Reå…·ä½“çš„å“ªä¸€ç¯‡æ–‡ç« ï¼Œç”¨re æ•°å­—è¡¨ç¤º\n");
+   if(atoi(arg) > sizeof(notes) ) return notify_fail("æ²¡æœ‰è¿™ç¯‡æ–‡ç« ï¼\n");
 
    note = allocate_mapping(5);
    note["title"] = notes[atoi(arg)-1]["title"];
@@ -199,19 +199,19 @@ int do_appoint(string arg)
    if( (string)SECURITY_D->get_status(this_player(1)) != "(admin)"
     && (string)SECURITY_D->get_status(this_player(1)) !="(arch)"
     && (string)SECURITY_D->get_status(this_player(1)) !="(wizard)" )
-    return notify_fail("ÄãÃ»ÓĞÈÎÃâ°æÖ÷µÄÈ¨Àû!\n");
+    return notify_fail("ä½ æ²¡æœ‰ä»»å…ç‰ˆä¸»çš„æƒåˆ©!\n");
     
     if( !arg)
-        return notify_fail("ÄãÒªÈÎÃâË­Îª±¾°æ°æÖ÷£¿\n");
+        return notify_fail("ä½ è¦ä»»å…è°ä¸ºæœ¬ç‰ˆç‰ˆä¸»ï¼Ÿ\n");
 
     if( !present(arg,environment(me) ) )
-        return notify_fail("ÄãÒªÈÎÃüµÄÍæ¼Ò²»ÔÚÕâ¸öµØ·½£¡\n");
+        return notify_fail("ä½ è¦ä»»å‘½çš„ç©å®¶ä¸åœ¨è¿™ä¸ªåœ°æ–¹ï¼\n");
 
     if(this_object()->query("master") )
-                return notify_fail("Õâ¸ö°æÒÑ¾­ÓĞ°æÖ÷ÁË£¡\n");
+                return notify_fail("è¿™ä¸ªç‰ˆå·²ç»æœ‰ç‰ˆä¸»äº†ï¼\n");
 
     this_object()->set("master",arg);
-    message("system",HIR"¡¾¹«¸æ¡¿£ºÈÎÃü "+arg+" Îª"+this_object()->name()+"°åÖ÷£¡\n"NOR,users());
+    message("system",HIR"ã€å…¬å‘Šã€‘ï¼šä»»å‘½ "+arg+" ä¸º"+this_object()->name()+"æ¿ä¸»ï¼\n"NOR,users());
     save();      
   return 1;
 }
@@ -223,12 +223,12 @@ int do_demit()
    if( (string)SECURITY_D->get_status(this_player(1)) != "(admin)"
     && (string)SECURITY_D->get_status(this_player(1)) !="(arch)"
     && (string)SECURITY_D->get_status(this_player(1)) !="(wizard)" )
-    return notify_fail("ÄãÃ»ÓĞÈÎÃâ°æÖ÷µÄÈ¨Àû!\n");
+    return notify_fail("ä½ æ²¡æœ‰ä»»å…ç‰ˆä¸»çš„æƒåˆ©!\n");
 
 
     if(!this_object()->query("master") )
-                return notify_fail("Õâ¸ö°æ±¾À´¾ÍÃ»ÓĞ°æÖ÷£¡\n");
-    message("system",HIR"¡¾¹«¸æ¡¿£º°ÕÃâ"+this_object()->name()+"°åÖ÷ "+ this_object()->query("master") +" £¡\n"NOR,users());
+                return notify_fail("è¿™ä¸ªç‰ˆæœ¬æ¥å°±æ²¡æœ‰ç‰ˆä¸»ï¼\n");
+    message("system",HIR"ã€å…¬å‘Šã€‘ï¼šç½¢å…"+this_object()->name()+"æ¿ä¸» "+ this_object()->query("master") +" ï¼\n"NOR,users());
     this_object()->delete("master");
     save();
   return 1;
@@ -245,9 +245,9 @@ int do_read(string arg)
    notes = query("notes");
 
    if( !pointerp(notes) || !sizeof(notes) )
-     return notify_fail("ÁôÑÔ°åÉÏÄ¿Ç°Ã»ÓĞÈÎºÎÁôÑÔ¡£\n");
+     return notify_fail("ç•™è¨€æ¿ä¸Šç›®å‰æ²¡æœ‰ä»»ä½•ç•™è¨€ã€‚\n");
 
-   if( !arg ) return notify_fail("Ö¸Áî¸ñÊ½£ºread <ÁôÑÔ±àºÅ>|new|next\n");
+   if( !arg ) return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šread <ç•™è¨€ç¼–å·>|new|next\n");
    if( arg=="new" || arg=="next" ) {
      if( !mapp(last_read_time) || undefinedp(last_read_time[myid]) )
         num = 1;
@@ -256,20 +256,20 @@ int do_read(string arg)
           if( notes[num-1]["time"] > last_read_time[myid] ) break;
         
    } else if( !sscanf(arg, "%d", num) )
-     return notify_fail("ÄãÒª¶ÁµÚ¼¸ÕÅÁôÑÔ£¿\n");
+     return notify_fail("ä½ è¦è¯»ç¬¬å‡ å¼ ç•™è¨€ï¼Ÿ\n");
 
    if( num < 1 || num > sizeof(notes) )
-     return notify_fail("Ã»ÓĞÕâÕÅÁôÑÔ¡£\n");
+     return notify_fail("æ²¡æœ‰è¿™å¼ ç•™è¨€ã€‚\n");
    num--;
 
 this_player()->start_more( sprintf(
-"[47;34m  ×÷Õß [44;37m %-20s                    [47;34m  ÌÖÂÛÇø  [37;44m%20s
-[47;34m  ±êÌâ [44;37m %-70s
-[47;34m  Ê±¼ä [44;37m %-70s[m  [36m\n------------------------------------------------------------------------------[m\n\n\n",
+"[47;34m  ä½œè€… [44;37m %-20s                    [47;34m  è®¨è®ºåŒº  [37;44m%20s
+[47;34m  æ ‡é¢˜ [44;37m %-70s
+[47;34m  æ—¶é—´ [44;37m %-70s[m  [36m\n------------------------------------------------------------------------------[m\n\n\n",
 notes[num]["author"],name(),notes[num]["title"],ctime(notes[num]["time"]))
 + notes[num]["msg"] +
-sprintf("\n\n\n[1;32m¡ù Origin : [33mÎ÷ÓÎ¼Ç2006×ÜÕ¾ [37m< 202.103.95.168 6666 >
-[31m¡Ñ From : %-70s[m", notes[num]["ip"]));
+sprintf("\n\n\n[1;32mâ€» Origin : [33mè¥¿æ¸¸è®°2006æ€»ç«™ [37m< 202.103.95.168 6666 >
+[31mâŠ™ From : %-70s[m", notes[num]["ip"]));
 
 
    // Keep track which post we were reading last time.
@@ -289,10 +289,10 @@ int do_discard(string arg)
    int num;
 
    if( !arg || sscanf(arg, "%d", num)!=1 )
-     return notify_fail("Ö¸Áî¸ñÊ½£ºdiscard <ÁôÑÔ±àºÅ>\n");
+     return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šdiscard <ç•™è¨€ç¼–å·>\n");
    notes = query("notes");
    if( !arrayp(notes) || num < 1 || num > sizeof(notes) )
-     return notify_fail("Ã»ÓĞÕâÕÅÁôÑÔ¡£\n");
+     return notify_fail("æ²¡æœ‰è¿™å¼ ç•™è¨€ã€‚\n");
    num--;
    if( notes[num]["author"] != 
      (string) this_player(1)->query("name")+
@@ -302,7 +302,7 @@ int do_discard(string arg)
    &&  this_object()->query("master") != this_player(1)->query("id") 
 )
 
-     return notify_fail("ÄãÎŞÈ¨É¾³ıÕâ¸öÁôÑÔ£¡\n");
+     return notify_fail("ä½ æ— æƒåˆ é™¤è¿™ä¸ªç•™è¨€ï¼\n");
 
    if (num >0)
              notes = notes[0..num-1] + notes[num+1..sizeof(notes)-1];
@@ -310,7 +310,7 @@ int do_discard(string arg)
           notes =notes[num+1..sizeof(notes)-1];
    set("notes", notes);
    save();
-   write("É¾³ıµÚ " + (num+1) + " ºÅÁôÑÔ....Ok¡£\n");
+   write("åˆ é™¤ç¬¬ " + (num+1) + " å·ç•™è¨€....Okã€‚\n");
    return 1;
 }
 
@@ -326,7 +326,7 @@ int do_document(string arg)
    if( (string)SECURITY_D->get_status(this_player(1)) != "(admin)"
     && (string)SECURITY_D->get_status(this_player(1)) !="(arch)" 
     && (string)SECURITY_D->get_status(this_player(1)) !="(wizard)" )
-     return notify_fail("ÄãÃ»ÓĞ´æµµµÄÈ¨Á¦£¡\n");
+     return notify_fail("ä½ æ²¡æœ‰å­˜æ¡£çš„æƒåŠ›ï¼\n");
 
 //by mon. 9/6/97
         if(environment(this_player())->query("wiz_board"))
@@ -337,7 +337,7 @@ int do_document(string arg)
    argn=sscanf(arg, "%d %d %d", num, defmon, defyear);
 
         if(!arg || argn >3)
-                return notify_fail("Ö¸Áî¸ñÊ½£ºdocument <ÁôÑÔ±àºÅ>\n");
+                return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šdocument <ç•™è¨€ç¼–å·>\n");
 
    if (argn==3) {
      dirname = dirname + sprintf("%d",defyear)+"/";
@@ -360,7 +360,7 @@ int do_document(string arg)
      mon=ctime(time())[4..6];
      }
    if ( mon=="Null" ) {
-     if (month>12 || month<1) return notify_fail("Òª´æµÄÔÂ·İ²»´æÔÚ£¡\n");
+     if (month>12 || month<1) return notify_fail("è¦å­˜çš„æœˆä»½ä¸å­˜åœ¨ï¼\n");
      mon=strmon[month-1];
      }
    else switch (mon) {
@@ -378,12 +378,12 @@ int do_document(string arg)
                 case "Dec": month=12; break;
      }
 
-   if (month>12 || month<1) return notify_fail("Òª´æµÄÔÂ·İ²»´æÔÚ£¡\n");
+   if (month>12 || month<1) return notify_fail("è¦å­˜çš„æœˆä»½ä¸å­˜åœ¨ï¼\n");
 
 
    notes = query("notes");
    if( !arrayp(notes) || num < 1 || num > sizeof(notes) )
-     return notify_fail("Ã»ÓĞÕâÕÅÁôÑÔ¡£\n");
+     return notify_fail("æ²¡æœ‰è¿™å¼ ç•™è¨€ã€‚\n");
    num--;
 
    cont_num=new("/obj/not.c");
@@ -391,18 +391,18 @@ int do_document(string arg)
         cont_num->restore();
 
    if (!objectp(cont_num) )
-                return notify_fail("ÎÄµµ¶ÁÈ¡Ê§°Ü£¡\n");
+                return notify_fail("æ–‡æ¡£è¯»å–å¤±è´¥ï¼\n");
    nummonth=cont_num->query(mon);
    nummonth++;
    cont_num->set(mon, nummonth);
    if (!cont_num->save())
-     return notify_fail("´æµµÊ§°Ü£¡\n");
+     return notify_fail("å­˜æ¡£å¤±è´¥ï¼\n");
 
    content=new("/obj/not.c");
    content->set("file_name", dirname+"content."+mon);
    content->restore();
    if ( !objectp(content) )
-     return notify_fail("ÎÄµµ¶ÁÈ¡Ê§°Ü£¡\n");
+     return notify_fail("æ–‡æ¡£è¯»å–å¤±è´¥ï¼\n");
    if (content->query("msg")) content->set("msg", content->query("msg")+ 
 sprintf("[%3d] %-40s %12s (%s)\n",
 nummonth, notes[num]["title"], notes[num]["author"], ctime(notes[num]["time"])[0..9])
@@ -410,19 +410,19 @@ nummonth, notes[num]["title"], notes[num]["author"], ctime(notes[num]["time"])[0
    else content->set("msg", sprintf("[%3d] %-40s %12s (%s)\n",nummonth, notes[num]["title"], notes[num]["author"], ctime(notes[num]["time"])[0..9]));
 
    if (!content->save())
-                return notify_fail("´æµµÊ§°Ü£¡\n");
+                return notify_fail("å­˜æ¡£å¤±è´¥ï¼\n");
 
    document=new("/obj/not.c");
    document->set("file_name", dirname+ sprintf("%s/doc%d.%d",mon,month, nummonth) );
    document->restore();
    if ( !objectp(document) )
-     return notify_fail("ÎÄµµ¶ÁÈ¡Ê§°Ü£¡");
+     return notify_fail("æ–‡æ¡£è¯»å–å¤±è´¥ï¼");
    document->set("msg",
 sprintf("[%3d] %-40s %12s (%s)\n--------------------------------------------------------------------------------\n", nummonth, notes[num]["title"], notes[num]["author"], ctime(notes[num]["time"])[0..9])
 + notes[num]["msg"]
 );
    if (!document->save())
-     return notify_fail("´æµµÊ§°Ü£¡\n");
+     return notify_fail("å­˜æ¡£å¤±è´¥ï¼\n");
    write("OK.\n");
    
 /*

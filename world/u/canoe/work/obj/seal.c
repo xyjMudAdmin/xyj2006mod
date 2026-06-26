@@ -9,14 +9,14 @@ string *list=({/*"yg-qiankun","yg-jianmang","yg-jianzhang","yg-zxzx",*/
 
 void create()
 {
-        set_name("×¥¹í·û", ({"ghost seal", "seal", "paper"}));
+        set_name("æŠ“é¬¼ç¬¦", ({"ghost seal", "seal", "paper"}));
 	set_weight(100);
 	if(clonep())
     		set_default_object(__FILE__);
   	else {
 
-        set("long","Ò»ÕÅ»­ÉÏÁË·ûÖäµÄÌÒ·ûÖ½¡£\n");
-        set("unit", "ÕÅ");
+        set("long","ä¸€å¼ ç”»ä¸Šäº†ç¬¦å’’çš„æ¡ƒç¬¦çº¸ã€‚\n");
+        set("unit", "å¼ ");
         set("value", 0);
 	set("no_put",1);
 	set("no_sell",1);
@@ -27,9 +27,9 @@ void create()
 string long()
 {
 	if(stringp(query("desc")))
-		return "Ò»ÕÅ»­ÁËÉñÆæ·ûÖäµÄÌÒ·ûÖ½¡£¿ÉÒÔ(burn)À´×¥¹í¡£\n"+
-		"Ö»¼ûÉÏÃæ»­×Å£º\n"+HIR+query("desc")+NOR+"\nÕâ¸öÑı¹ÖÉÏ´ÎËÆºõÔÚ"+HIY+query("where")
-		+NOR+"³öÏÖ¹ı¡£\nÈÎÎñÀàĞÍ£º"+query("kind")+"Ñı\tÄÑ¶È£º"+query("level")+"¼¶\t»¹ÄÜÓÃ"+query("times")+"´Î\n";
+		return "ä¸€å¼ ç”»äº†ç¥å¥‡ç¬¦å’’çš„æ¡ƒç¬¦çº¸ã€‚å¯ä»¥(burn)æ¥æŠ“é¬¼ã€‚\n"+
+		"åªè§ä¸Šé¢ç”»ç€ï¼š\n"+HIR+query("desc")+NOR+"\nè¿™ä¸ªå¦–æ€ªä¸Šæ¬¡ä¼¼ä¹åœ¨"+HIY+query("where")
+		+NOR+"å‡ºç°è¿‡ã€‚\nä»»åŠ¡ç±»å‹ï¼š"+query("kind")+"å¦–\téš¾åº¦ï¼š"+query("level")+"çº§\tè¿˜èƒ½ç”¨"+query("times")+"æ¬¡\n";
 }
 
 void init()
@@ -45,7 +45,7 @@ if( (int)this_object()->query("created") != 1 )
 }
 void destroy_it()
 {
-	message_vision("Ò»Õó·ç´µÀ´£¬" + (string)this_object()->query("name") + "Æ¬Æ¬ËéÂä£¬Ëæ·ç¶øÈ¥¡£\n", environment(this_object()));
+	message_vision("ä¸€é˜µé£å¹æ¥ï¼Œ" + (string)this_object()->query("name") + "ç‰‡ç‰‡ç¢è½ï¼Œéšé£è€Œå»ã€‚\n", environment(this_object()));
 	destruct(this_object());
 }
 
@@ -55,23 +55,23 @@ int do_burn(string arg)
 	me=this_player();
 	
 	if(!arg||!id(arg))
-		return notify_fail("ÄãÒªÉÕÊ²Ã´£¿\n");
+		return notify_fail("ä½ è¦çƒ§ä»€ä¹ˆï¼Ÿ\n");
 	this_object()->set("times",(int)this_object()->query("times")-1);
 	if(query("times")<1)
 	{
 	destroy_it();
 	}
-	message_vision(RED"$N´óº°Ò»Éù¡°ÑıÄ§¹í¹Ö¿ìÏÖÉí¡±£¬ÊÖÒ»»Ó£¬¼À³öÁËÒ»ÕÅ×¥¹í·û¡£¡£¡£\n\n"NOR, me);
+	message_vision(RED"$Nå¤§å–Šä¸€å£°â€œå¦–é­”é¬¼æ€ªå¿«ç°èº«â€ï¼Œæ‰‹ä¸€æŒ¥ï¼Œç¥­å‡ºäº†ä¸€å¼ æŠ“é¬¼ç¬¦ã€‚ã€‚ã€‚\n\n"NOR, me);
 	if(!query("master")||query("master")!=me)
 	{
-		message_vision("½á¹ûÊ²Ã´¶¼Ã»ÓĞ·¢Éú¡£\n", me);
+		message_vision("ç»“æœä»€ä¹ˆéƒ½æ²¡æœ‰å‘ç”Ÿã€‚\n", me);
 		destroy_it();
 		return 1;
 	}
 	room=environment(me);
 	if(file_name(room)+".c"!=query("file_name"))
 	{
-		message_vision("½á¹ûÊ²Ã´¶¼Ã»ÓĞ·¢Éú¡£\n", me);
+		message_vision("ç»“æœä»€ä¹ˆéƒ½æ²¡æœ‰å‘ç”Ÿã€‚\n", me);
 		return 1;
 	}
 	guai = new(__DIR__+"npc/"+list[random(sizeof(list))]);
@@ -82,10 +82,10 @@ int do_burn(string arg)
 	guai->set("kind",me->query("canoetask/kind"));
 	guai->set("level",(int)this_object()->query("level"));
 	me->set("canoetask/guai",guai);
-       	message_vision(HIB"Ö»¼ûÒ»µÀÁÁ¹âÉÁ¹ı£¬$N±»×¥¹í·û¸øÕÕ³öÔ­ĞÎ¡£\n"NOR,guai,me);
+       	message_vision(HIB"åªè§ä¸€é“äº®å…‰é—ªè¿‡ï¼Œ$Nè¢«æŠ“é¬¼ç¬¦ç»™ç…§å‡ºåŸå½¢ã€‚\n"NOR,guai,me);
 	destruct(this_object());
 	return 1;
 	}
-	else write("Ñı¹Ö¸´ÖÆ²»³É¹¦£¡\n");
+	else write("å¦–æ€ªå¤åˆ¶ä¸æˆåŠŸï¼\n");
 	return 1;
 }

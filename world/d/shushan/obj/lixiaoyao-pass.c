@@ -4,13 +4,13 @@ inherit HEAD;
 inherit F_UNIQUE;
 void create()
 {
-        set_name(BLU"À¶²¼Í·½í"NOR, ({ "lixiaoyao xinwu","xinwu","lanbu toujin","toujin" }) );
+        set_name(BLU"è“å¸ƒå¤´å·¾"NOR, ({ "lixiaoyao xinwu","xinwu","lanbu toujin","toujin" }) );
         set_weight(700);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ìõ");
-		set("long", "Ò»¶¥ÍßÀ¼¶Ğ×ÓÖÆ³ÉµÄË¿´ø£¬ÓÃÀ´Êø·¢¡£\n");
+                set("unit", "æ¡");
+		set("long", "ä¸€é¡¶ç“¦å…°ç¼å­åˆ¶æˆçš„ä¸å¸¦ï¼Œç”¨æ¥æŸå‘ã€‚\n");
                 set("value", 300);
                 set("replace_file", "/d/obj/cloth/wulingjin");
 				set("material", "cloth");

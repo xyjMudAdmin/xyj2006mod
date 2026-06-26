@@ -1,4 +1,4 @@
-//ÄùÅÍ
+//æ¶…ç£
 //requirement: lunhui-zhang >120, being killed by target, 
 //max_qixue under 50%
 
@@ -14,27 +14,27 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-           return notify_fail("ÄãÒªÓëË­»¯µû£¿\n");
+           return notify_fail("ä½ è¦ä¸Žè°åŒ–è¶ï¼Ÿ\n");
         
       if((int)me->query_skill("chixin-jian", 1) <120)
-            return notify_fail("ÄãµÄ³ÕÐÄÇé³¤½£»ðºò»¹²»¹»£¡\n");
+            return notify_fail("ä½ çš„ç—´å¿ƒæƒ…é•¿å‰‘ç«å€™è¿˜ä¸å¤Ÿï¼\n");
 	  if((int)me->query_skill("pansi-dafa", 1) <120)
-            return notify_fail("ÄãµÄÅÌË¿´ó·¨ÐÞÎªÌ«µÍ£¡\n");
+            return notify_fail("ä½ çš„ç›˜ä¸å¤§æ³•ä¿®ä¸ºå¤ªä½Žï¼\n");
       if (me->query_skill_mapped("spells")!="pansi-dafa")
-                return notify_fail("Äã²»ÓÃÅÌË¿´ó·¨ÔõÃ´»¯µû?\n");
+                return notify_fail("ä½ ä¸ç”¨ç›˜ä¸å¤§æ³•æ€Žä¹ˆåŒ–è¶?\n");
      if (me->query_skill("jiuyin-xinjing",1)<120) 
-         return notify_fail("ÄãµÄ¾ÅÒõÐÄ¾­²»¹»´¿Êì¡£\n");
+         return notify_fail("ä½ çš„ä¹é˜´å¿ƒç»ä¸å¤Ÿçº¯ç†Ÿã€‚\n");
      if (!target->is_fighting(me))
-             return notify_fail("ÄãÃÇÃ»ÓÐÔÚ´ò¼Ü£¡\n");
+             return notify_fail("ä½ ä»¬æ²¡æœ‰åœ¨æ‰“æž¶ï¼\n");
       if (!target->is_killing(me->query("id")))
-             return notify_fail("ºÃ¶Ë¶ËµÄ±ÈÎä£¬ºÎ±ØÐÔÃüÏà²«£¿\n");
+             return notify_fail("å¥½ç«¯ç«¯çš„æ¯”æ­¦ï¼Œä½•å¿…æ€§å‘½ç›¸æï¼Ÿ\n");
        eff_qi=me->query("eff_kee");
        max_qi=me->query("max_kee");
        qi_pcg=eff_qi*100/max_qi;
        if (qi_pcg>=50) 
-           return notify_fail("ÄãµÄÐÄÁ¦»¹²»¹»»¯µû¡£\n");
+           return notify_fail("ä½ çš„å¿ƒåŠ›è¿˜ä¸å¤ŸåŒ–è¶ã€‚\n");
        if (me->query("force")<200)
-           return notify_fail("ÄãÄÚÁ¦²»¼Ì£¬ÐÄÓÐÓà¶øÁ¦²»×ã¡£\n");
+           return notify_fail("ä½ å†…åŠ›ä¸ç»§ï¼Œå¿ƒæœ‰ä½™è€ŒåŠ›ä¸è¶³ã€‚\n");
 
         me->set("kee", 0);
         me->set("eff_kee",eff_qi*random(10)/100);
@@ -43,13 +43,13 @@ int perform(object me, object target)
         me->set("force",0);
         me->set("mana",0);
 
-  message_vision(HIY"\n$NË«ÊÖºÏÊ®£¬ÇáÄî·ðÙÊ£º\n" NOR,me,target);
-message_vision(HIC"\n¡°Ò»ÇÐ¶÷°®»á£¬ÎÞ³£ÄÑµÃ¾Ã¡£\n"NOR,me,target);
-message_vision(HIC"\n  ÉúÊÀ¶àÎ·¾å£¬ÃüÎ£ÓÚ³¿Â¶¡£\n"NOR,me,target);
-message_vision(HIC"\n  ÓÉ°®¹ÊÉúÓÇ£¬ÓÉ°®¹ÊÉú²À¡£\n"NOR,me,target);
-message_vision(HIC"\n  ÈôÀëÓÚ°®Õß£¬ÎÞÓÇÒàÎÞ²À¡£¡±\n"NOR,me,target);
-message_vision(HIB"\n $NÌ¾µÀ:ÊÇÒ®?·ÇÒ®?»¯×÷ºûµû......
-ºöÈ»ÕÐÊ½Ò»±äÎèÆðÒ»Æ¬½£»¨,ËÆ²Êµû·­·É°ãÕÖÏò$n\n\n"NOR,me,target);
+  message_vision(HIY"\n$NåŒæ‰‹åˆåï¼Œè½»å¿µä½›åˆï¼š\n" NOR,me,target);
+message_vision(HIC"\nâ€œä¸€åˆ‡æ©çˆ±ä¼šï¼Œæ— å¸¸éš¾å¾—ä¹…ã€‚\n"NOR,me,target);
+message_vision(HIC"\n  ç”Ÿä¸–å¤šç•æƒ§ï¼Œå‘½å±äºŽæ™¨éœ²ã€‚\n"NOR,me,target);
+message_vision(HIC"\n  ç”±çˆ±æ•…ç”Ÿå¿§ï¼Œç”±çˆ±æ•…ç”Ÿæ€–ã€‚\n"NOR,me,target);
+message_vision(HIC"\n  è‹¥ç¦»äºŽçˆ±è€…ï¼Œæ— å¿§äº¦æ— æ€–ã€‚â€\n"NOR,me,target);
+message_vision(HIB"\n $Nå¹é“:æ˜¯è€¶?éžè€¶?åŒ–ä½œè´è¶......
+å¿½ç„¶æ‹›å¼ä¸€å˜èˆžèµ·ä¸€ç‰‡å‰‘èŠ±,ä¼¼å½©è¶ç¿»é£žèˆ¬ç½©å‘$n\n\n"NOR,me,target);
                  
         ap = me->query_skill("chixin-jian", 1);
         ap = ap * ap * ap /10;
@@ -59,13 +59,13 @@ message_vision(HIB"\n $NÌ¾µÀ:ÊÇÒ®?·ÇÒ®?»¯×÷ºûµû......
         dp = dp + target->query("daoxing");
         dp = dp*qi_pcg/50;  
         if( random(ap + dp) <  dp ) {
-//              msg += HIW "$nÒ»¼ûÇéÊÆ²»Ãî£¬Ò»¸öÓãÔ¾,Ìø³öÈ¦Íâ¡£\n"NOR;
-              message_vision(HIW "$nÒ»¼ûÇéÊÆ²»Ãî£¬Ò»¸öÓãÔ¾,Ìø³öÈ¦Íâ¡£\n"NOR, me, target);
+//              msg += HIW "$nä¸€è§æƒ…åŠ¿ä¸å¦™ï¼Œä¸€ä¸ªé±¼è·ƒ,è·³å‡ºåœˆå¤–ã€‚\n"NOR;
+              message_vision(HIW "$nä¸€è§æƒ…åŠ¿ä¸å¦™ï¼Œä¸€ä¸ªé±¼è·ƒ,è·³å‡ºåœˆå¤–ã€‚\n"NOR, me, target);
          } else {
 //                  target->set("kee",-1)
                   target->receive_damage("kee",target->query("kee")*2,me);
 
-                   message_vision(HIM "$n¶ãÉÁ²»¼°,½£»¨ÖÐµ«¼ûÁ½Ö»²Êµû´©Éí¶ø¹ý£¡\n"NOR, me, target);
+                   message_vision(HIM "$nèº²é—ªä¸åŠ,å‰‘èŠ±ä¸­ä½†è§ä¸¤åªå½©è¶ç©¿èº«è€Œè¿‡ï¼\n"NOR, me, target);
                    COMBAT_D->report_status(target); 
            }
           me->start_busy(1+random(2));

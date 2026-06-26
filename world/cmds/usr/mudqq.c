@@ -18,21 +18,21 @@ int main(object me,string arg)
                 if(!friends 
                 || !mapp(friends)
                 ||  (sizeof(friends) == 0))
-                        return notify_fail(HIR"    ÄãµÄMUD_QQÉÏ²¢Ã»ÓÐ¼ÓÈë¹ýºÃÓÑ¡£\n"NOR);
+                        return notify_fail(HIR"    ä½ çš„MUD_QQä¸Šå¹¶æ²¡æœ‰åŠ å…¥è¿‡å¥½å‹ã€‚\n"NOR);
                 f_ids = keys(friends);
-                write(HIR+"\t¡ù©¤©¤©¤©¤©¤©¤ÄãÏÖÔÚµÄÅóÓÑ©¤©¤©¤©¤©¤©¤¡ù\n"+NOR);
+                write(HIR+"\tâ€»â”€â”€â”€â”€â”€â”€ä½ çŽ°åœ¨çš„æœ‹å‹â”€â”€â”€â”€â”€â”€â€»\n"+NOR);
                 str = "";
                 for(i=0;i<sizeof(f_ids);i++)
                 {
 				ob=find_player(f_ids[i]);
             		str += "\t  "+HIG+friends[f_ids[i]]+"("+capitalize(f_ids[i])+")"+NOR;
 				if (!ob || (ob->query("env/invisibility") && wizardp(ob) )) 
-                        str += NOR CYN+"\tÀë    Ïß  \n"+NOR;
+                        str += NOR CYN+"\tç¦»    çº¿  \n"+NOR;
 				else
-                        str +=NOR HIW+"\tÔÚ    Ïß   \n"+NOR;
+                        str +=NOR HIW+"\tåœ¨    çº¿   \n"+NOR;
                 }
                 write(str);
-                write(HIR+"\t¡ù©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤¡ù\n"+NOR);
+                write(HIR+"\tâ€»â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â€»\n"+NOR);
                 return 1;
         }
         if(sscanf(arg,"%s %s",s1,s2) ==2)
@@ -43,26 +43,26 @@ int main(object me,string arg)
 	  ||	!living(ob)
 	  ||	!ob->is_character()
 	  ||    ob->query("env/invisibility")   )
-	    return notify_fail("Ã»ÓÐÕâ¸öÈË£¬ÎÞ·¨Ìí¼ÓºÃÓÑÃûµ¥£¡\n");
+	    return notify_fail("æ²¡æœ‰è¿™ä¸ªäººï¼Œæ— æ³•æ·»åŠ å¥½å‹åå•ï¼\n");
                         if(myid == s2)
-                                return notify_fail("Ã»Õâ¸ö±ØÒª°É£¡\n");
+                                return notify_fail("æ²¡è¿™ä¸ªå¿…è¦å§ï¼\n");
                         if(sizeof(friends)>15)
-                                return notify_fail("ÄãµÄºÃÓÑÃûµ¥Ì«¶àÁË£¬ÇëÉ¾µôÐ©²»³£ÓÃµÄºÃÓÑ!\n");
+                                return notify_fail("ä½ çš„å¥½å‹åå•å¤ªå¤šäº†ï¼Œè¯·åˆ æŽ‰äº›ä¸å¸¸ç”¨çš„å¥½å‹!\n");
                         if(me->query("qq/"+s2))
-                        return notify_fail(ob->query("name")+"ÒÑ¾­ÊÇÔÚÄãµÄºÃÓÑÃûµ¥ÄÚ£¡\n");
-                        if(ob->query_temp("renzheng/"+myid)) return notify_fail("ÄãÒÑ¾­Ïò¶Ô·½·¢ËÍ¹ýÇëÇóÁË£¡\n");
-                        if(ob->query("env/qq_no")) return notify_fail("¶Ô·½¾Ü¾ø¼ÓÈëºÃÓÑ£¬ÇëÍ¨Öª¶Ô·½unset qq_no£¡\n");
+                        return notify_fail(ob->query("name")+"å·²ç»æ˜¯åœ¨ä½ çš„å¥½å‹åå•å†…ï¼\n");
+                        if(ob->query_temp("renzheng/"+myid)) return notify_fail("ä½ å·²ç»å‘å¯¹æ–¹å‘é€è¿‡è¯·æ±‚äº†ï¼\n");
+                        if(ob->query("env/qq_no")) return notify_fail("å¯¹æ–¹æ‹’ç»åŠ å…¥å¥½å‹ï¼Œè¯·é€šçŸ¥å¯¹æ–¹unset qq_noï¼\n");
                         if(ob->query("env/qq_renzheng")) {
-                        write("¶Ô·½ÐèÒªÈÏÖ¤£¬ÄãÒÑ¾­Ïò"+ob->query("name")+"·¢³öÁËÈÏÖ¤ÇëÇó£¡\n"); 
-                        tell_object(ob,BLINK HIW+me->query("name")+"["+capitalize(myid)+"]ÏòÄã·¢³öÈÏÖ¤ÇëÇó£¡ÇëÊ¹ÓÃmudqq -r Í¨¹ýÈÏÖ¤.\n"+NOR);
+                        write("å¯¹æ–¹éœ€è¦è®¤è¯ï¼Œä½ å·²ç»å‘"+ob->query("name")+"å‘å‡ºäº†è®¤è¯è¯·æ±‚ï¼\n"); 
+                        tell_object(ob,BLINK HIW+me->query("name")+"["+capitalize(myid)+"]å‘ä½ å‘å‡ºè®¤è¯è¯·æ±‚ï¼è¯·ä½¿ç”¨mudqq -r é€šè¿‡è®¤è¯.\n"+NOR);
                         ob->set_temp("renzheng/"+myid,me->query("name"));
                       //  me->set_temp("qqadd/"+ob,ob->query("name"));
                         return 1;
                         }
                         else me->set("qq/"+s2,ob->query("name"));
-                        write("Äã½«"+ob->query("name")+"¼ÓÈëºÃÓÑÃûµ¥£¡\n");
+                        write("ä½ å°†"+ob->query("name")+"åŠ å…¥å¥½å‹åå•ï¼\n");
                         if(living(ob))
-                        tell_object(ob,BLINK HIG+me->query("name")+"["+capitalize(myid)+"]°ÑÄã¼ÓÈëËûµÄºÃÓÑ£¡\n"+NOR);
+                        tell_object(ob,BLINK HIG+me->query("name")+"["+capitalize(myid)+"]æŠŠä½ åŠ å…¥ä»–çš„å¥½å‹ï¼\n"+NOR);
                         ob->set("qqof/"+myid,me->query("name"));
                         return 1;
                 }
@@ -70,12 +70,12 @@ int main(object me,string arg)
                 {
                        // if(!objectp(ob = find_player(s2))
                        // ||    ob->query("env/invisibility") )
-                       //         return notify_fail("Ã»Õâ¸öÈË£¡\n");
+                       //         return notify_fail("æ²¡è¿™ä¸ªäººï¼\n");
                         if(!me->query("qq/"+s2))
-                        return notify_fail("ÄãÃ»Õâ¸öºÃÓÑ£¡\n");
+                        return notify_fail("ä½ æ²¡è¿™ä¸ªå¥½å‹ï¼\n");
                         if (me->delete("qq/"+s2))
-                   write(HIG"Äã°Ñ"+s2+"´ÓºÃÓÑÃûµ¥ÖÐÉ¾µôÁË£¡\n"NOR);
-                        else return notify_fail("É¾³ý³ö´í,Ãû³ÆÆ´¶ÔÁË?\n");
+                   write(HIG"ä½ æŠŠ"+s2+"ä»Žå¥½å‹åå•ä¸­åˆ æŽ‰äº†ï¼\n"NOR);
+                        else return notify_fail("åˆ é™¤å‡ºé”™,åç§°æ‹¼å¯¹äº†?\n");
                         return 1;
                 }
                 else if(s1=="-r")
@@ -84,20 +84,20 @@ int main(object me,string arg)
 	            ||	!living(ob)
 	            ||	!ob->is_character()
 	            ||    ob->query("env/invisibility")   )
-	    return notify_fail("Ã»ÓÐÕâ¸öÈË£¬ÎÞ·¨Í¨¹ýÈÏÖ¤£¡\n");
-	    if(!me->query_temp("renzheng/"+s2) ) return notify_fail("¶Ô·½²¢Ã»ÓÐÏòÄã·¢ËÍ¹ýÇëÇó£¡\n");
+	    return notify_fail("æ²¡æœ‰è¿™ä¸ªäººï¼Œæ— æ³•é€šè¿‡è®¤è¯ï¼\n");
+	    if(!me->query_temp("renzheng/"+s2) ) return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰å‘ä½ å‘é€è¿‡è¯·æ±‚ï¼\n");
            // if(me->query("qq/"+s2))
-                  //    return notify_fail(ob->query("name")+"ÒÑ¾­ÊÇÔÚÄãµÄºÃÓÑÃûµ¥ÄÚ£¡\n");
+                  //    return notify_fail(ob->query("name")+"å·²ç»æ˜¯åœ¨ä½ çš„å¥½å‹åå•å†…ï¼\n");
              if(living(ob)){
-             tell_object(ob,BLINK HIG+me->query("name")+"["+capitalize(myid)+"]ÒÑ¾­Í¨¹ýÁËÄãµÄÉí·ÝÈÏÖ¤£¡\n"+NOR);  
+             tell_object(ob,BLINK HIG+me->query("name")+"["+capitalize(myid)+"]å·²ç»é€šè¿‡äº†ä½ çš„èº«ä»½è®¤è¯ï¼\n"+NOR);  
              me->delete_temp("renzheng/"+s2);
-             write(HIG+"ÄãÍ¨¹ýÁË"+ob->query("name")+"µÄÈÏÖ¤ÇëÇó£¡\n"+NOR);
+             write(HIG+"ä½ é€šè¿‡äº†"+ob->query("name")+"çš„è®¤è¯è¯·æ±‚ï¼\n"+NOR);
              ob->set("qq/"+myid,me->query("name"));         
                         return 1;
                          }
                  }
         }
-        write("ÓÃ·¨:qq [-a|-d|-t] name\n");
+        write("ç”¨æ³•:qq [-a|-d|-t] name\n");
         return 1;
 } 
 
@@ -105,12 +105,12 @@ int help(object me)
 {
    
         write(@HELP
-Ö¸Áî¸ñÊ½ : mudqq [-a|-d|-r] [<Ä³ÈË>]
-ÓÃÕâ¸öÃüÁî¿ÉÒÔÈÃÄã²é¿´»ò¼Ó,¼õºÃÓÑ¡£
--a <Ä³ÈË>: Ìí¼ÓÄ³ÈËÎªºÃÓÑ
--d <Ä³ÈË>: ´ÓºÃÓÑÃûµ¥ÖÐÉ¾³ýÄ³ÈË
--r <Ä³ÈË>: ÔÚ¶Ô·½ÏòÄã·¢³öÈÏÖ¤ÇëÇóÊ±,ÓÃ´ËÃüÁîÍ¨¹ý¶Ô·½ÈÏÖ¤ÇëÇó.
-²»¼Ó²ÎÊý : ÏÔÊ¾ÄãµÄËùÓÐºÃÓÑÔÚÏß×´¿ö.
+æŒ‡ä»¤æ ¼å¼ : mudqq [-a|-d|-r] [<æŸäºº>]
+ç”¨è¿™ä¸ªå‘½ä»¤å¯ä»¥è®©ä½ æŸ¥çœ‹æˆ–åŠ ,å‡å¥½å‹ã€‚
+-a <æŸäºº>: æ·»åŠ æŸäººä¸ºå¥½å‹
+-d <æŸäºº>: ä»Žå¥½å‹åå•ä¸­åˆ é™¤æŸäºº
+-r <æŸäºº>: åœ¨å¯¹æ–¹å‘ä½ å‘å‡ºè®¤è¯è¯·æ±‚æ—¶,ç”¨æ­¤å‘½ä»¤é€šè¿‡å¯¹æ–¹è®¤è¯è¯·æ±‚.
+ä¸åŠ å‚æ•° : æ˜¾ç¤ºä½ çš„æ‰€æœ‰å¥½å‹åœ¨çº¿çŠ¶å†µ.
 
 HELP
     );

@@ -1,5 +1,5 @@
 // modified by atu for SJFY
-//  ¸ÄÕıµ±Ê¹ÓÃcutftpµÈÈí¼şµÄÊ±ºò²»Ö§³Ö³¤ÎÄ¼şÃûµÄÎÊÌâ
+//  æ”¹æ­£å½“ä½¿ç”¨cutftpç­‰è½¯ä»¶çš„æ—¶å€™ä¸æ”¯æŒé•¿æ–‡ä»¶åçš„é—®é¢˜
 /*
  * ftpd.c:
  *
@@ -88,7 +88,7 @@ void lose_user( int fd ) {
 }
 
 #ifdef FILE_LOCKING
-static int flock_wrapper( string fname, int flag, int fd ) {
+int flock_wrapper( string fname, int flag, int fd ) {
     int res;
 
     seteuid( socket_info[ fd ][ USER_NAME ] );
@@ -235,7 +235,7 @@ void create()
 		call_out( "check_connections", 180 );
 	}
 }
-static void setup_ftp( int port )
+void setup_ftp( int port )
 {
 	our_socket = socket_create( STREAM, "in_read_callback",
 			"in_close_callback" );
@@ -498,7 +498,7 @@ void data_write_callback( int fd )
     }
 }
 
-static void data_conn( int fd, string mess, string name, int type ) {
+void data_conn( int fd, string mess, string name, int type ) {
     int new_fd, ret, data_mode;
     string data_mode_name;
     mixed tmp;
@@ -552,7 +552,7 @@ static void data_conn( int fd, string mess, string name, int type ) {
     data_write_callback( new_fd );
 }  /* data_conn() */
 
-static void read_connection( int fd, string path, int append ) {
+void read_connection( int fd, string path, int append ) {
     int new_fd, ret, data_mode;
     string data_mode_name;
     mixed tmp;
@@ -666,7 +666,7 @@ void data_close_callback( int fd ) {
     }
 }  /* data_close_callback() */
 
-static void logout( int fd )
+void logout( int fd )
 {
 	socket_info[ fd ][ LOGGED_IN ] = 0;
 	if ( UNAME ) {
@@ -685,7 +685,7 @@ static void logout( int fd )
 /*
  * parse user command
  */
-static void parse_comm( int fd, string str ) {
+void parse_comm( int fd, string str ) {
     string *command, tmp, tmp2;
     mixed *misc;
     int port, i, s;
@@ -849,7 +849,7 @@ static void parse_comm( int fd, string str ) {
 	    break;
 	case "retr": // retrieve a file
 	    if (wiz_level(UNAME) < 4) {
-		socket_write( fd, "550 ÄúÃ»ÓĞÏÂÔØµÄÈ¨Á¦¡£\n" );
+		socket_write( fd, "550 æ‚¨æ²¡æœ‰ä¸‹è½½çš„æƒåŠ›ã€‚\n" );
 		break;
 	    }
 	    CHECK_LOGIN();
@@ -1528,7 +1528,7 @@ varargs string extract( string str, int from, int to )
 /*
  * resolve path (absolute vs relative) ... does not validate path here
  */
-static string get_path( int fd, string str ) {
+string get_path( int fd, string str ) {
     string *array, *array1, temp;
     int i, s;
 
@@ -1661,7 +1661,7 @@ static string get_path( int fd, string str ) {
 }
 
 
-static void check_connections() {
+void check_connections() {
     int *sockets, i, limit;
     int pfd, fd;
 

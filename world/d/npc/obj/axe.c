@@ -7,20 +7,20 @@ inherit AXE;
 
 void create()
 {
-	set_name(HIW"¹í¸«"NOR, ({ "gui fu","fu","axe" }) );
+	set_name(HIW"é¬¼æ–§"NOR, ({ "gui fu","fu","axe" }) );
 	set_weight(6000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "°Ñ");
+		set("unit", "æŠŠ");
 		set("material", "steel");
-		set("long", WHT"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£º¹í¸«£¬ÌıËµÊÇ´óÓíÖÎË®Ê±ÓÃ¹ıµÄ¡£\n"NOR);
+		set("long", WHT"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šé¬¼æ–§ï¼Œå¬è¯´æ˜¯å¤§ç¦¹æ²»æ°´æ—¶ç”¨è¿‡çš„ã€‚\n"NOR);
 		set("value", 0);
                 set("no_put",1);
                 set("no_zm",1);
 //                                set("no_give",1);
-		set("wield_msg", "$NÄÃ³öÒ»°Ñ$n£¬ÎÕÔÚÊÖÖĞµ±×÷ÎäÆ÷¡£\n");
-		set("unwield_msg", "$N·ÅÏÂÊÖÖĞµÄ$n¡£\n");
+		set("wield_msg", "$Næ‹¿å‡ºä¸€æŠŠ$nï¼Œæ¡åœ¨æ‰‹ä¸­å½“ä½œæ­¦å™¨ã€‚\n");
+		set("unwield_msg", "$Næ”¾ä¸‹æ‰‹ä¸­çš„$nã€‚\n");
 	}
 	init_axe(100+random(100), TWO_HANDED);
 	setup();

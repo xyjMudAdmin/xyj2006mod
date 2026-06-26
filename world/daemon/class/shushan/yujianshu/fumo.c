@@ -17,32 +17,32 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¹¥»÷Ë­£¿\n");
-                if(me->query("family/family_name") != "ÊñÉ½ÅÉ" )
-                return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¡\n");
+                return notify_fail("ä½ è¦æ”»å‡»è°ï¼Ÿ\n");
+                if(me->query("family/family_name") != "èœ€å±±æ´¾" )
+                return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼\n");
 
         if(!me->is_fighting())
-                return notify_fail("ÄãÃÇÃ»ÓÐÔÚ´ò¼Ü£¡\n");
+                return notify_fail("ä½ ä»¬æ²¡æœ‰åœ¨æ‰“æž¶ï¼\n");
 
         if((int)me->query("max_force") < 200 )
-                return notify_fail("ÄãµÄÄÚ¹¦Ì«²î¡£\n");
+                return notify_fail("ä½ çš„å†…åŠŸå¤ªå·®ã€‚\n");
 
         if((int)me->query("force") < 100 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") < 100 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
                 
 	if((int)me->query_skill("taoism", 1) < 100)
-		return notify_fail("ÄãµÄÌìÊ¦ÕýµÀµÈ¼¶²»¹»£¬²»ÄÜÊ¹ÓÃÕâÒ»ÕÐ£¡\n");
+		return notify_fail("ä½ çš„å¤©å¸ˆæ­£é“ç­‰çº§ä¸å¤Ÿï¼Œä¸èƒ½ä½¿ç”¨è¿™ä¸€æ‹›ï¼\n");
 		
 
 	me->delete("env/brief_message");
 	target->delete("env/brief_message");
-	message_vision(HIW"\n$N¿ÚÖÐÄ¬ÄîÓù½£¿Ú¾÷£¬ÊÖÖÐ"+weapon->name()+NOR+HIW"Ï¼¹âËÄÉä£¬ÌÚ¿Õ·ÉÆðÖ±Õ¶$n£¡\n\n"NOR,me,target);
+	message_vision(HIW"\n$Nå£ä¸­é»˜å¿µå¾¡å‰‘å£è¯€ï¼Œæ‰‹ä¸­"+weapon->name()+NOR+HIW"éœžå…‰å››å°„ï¼Œè…¾ç©ºé£žèµ·ç›´æ–©$nï¼\n\n"NOR,me,target);
 
-	//ÅÐ¶Ï³É¹¦Ê§°ÜÌõ¼þÓ¦¸Ã´øËæ»úÐÔ¡£
-	//ÏÂÃæÆ¬¶Î´úÂëÓÉÒ»Ò¶ÖªÇï(vikee)ÐÞ¸Ä
+	//åˆ¤æ–­æˆåŠŸå¤±è´¥æ¡ä»¶åº”è¯¥å¸¦éšæœºæ€§ã€‚
+	//ä¸‹é¢ç‰‡æ®µä»£ç ç”±ä¸€å¶çŸ¥ç§‹(vikee)ä¿®æ”¹
 	mypot=(int)me->query_skill("sword");
 	mypot=mypot*mypot*mypot/10 + random( (int)me->query("combat_exp"));
 	
@@ -74,7 +74,7 @@ target->receive_wound("kee",damage);
 	
 	else
 	{
-	 	message_vision(HIW"\n$nÁ¬ÉÁÁË¼¸ÏÂºÃ²»ÈÝÒ×¶ã¿ªÁËÕâ¼¸µÀ½£¹â£¡\n\n"NOR,me,target);
+	 	message_vision(HIW"\n$nè¿žé—ªäº†å‡ ä¸‹å¥½ä¸å®¹æ˜“èº²å¼€äº†è¿™å‡ é“å‰‘å…‰ï¼\n\n"NOR,me,target);
                 me->start_busy(2);
  	}
         return 1;

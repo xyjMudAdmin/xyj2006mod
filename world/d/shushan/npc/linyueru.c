@@ -4,11 +4,11 @@ inherit NPC;
 inherit F_MASTER;
 void create()
 {
-        set_name("ÁÖÔÂÈç", ({ "lin yueru", "lin", "yueru" }));
-        set("title","ÊñÉ½ÅÉÊ¥¹ÃµÜ×Ó");
+        set_name("æ—æœˆå¦‚", ({ "lin yueru", "lin", "yueru" }));
+        set("title","èœ€å±±æ´¾åœ£å§‘å¼Ÿå­");
         set("long", 
-"µóÂùÉÙÅ®¹óÇ§½ğ£¬±ÈÎäÕĞÇ×¶¯·¼ĞÄ¡£\n");
-        set("gender", "Å®ĞÔ");
+"åˆè›®å°‘å¥³è´µåƒé‡‘ï¼Œæ¯”æ­¦æ‹›äº²åŠ¨èŠ³å¿ƒã€‚\n");
+        set("gender", "å¥³æ€§");
         set("age", 16);
         set("attitude", "peaceful");
         set("str", 30);
@@ -53,27 +53,27 @@ map_skill("whip", "snowwhip");
                 (: exert_function, "powerup" :),
         }) );
         setup();
-        create_family("ÊñÉ½ÅÉ", 5, "Î´ÈëÃÅµÜ×Ó");
+        create_family("èœ€å±±æ´¾", 5, "æœªå…¥é—¨å¼Ÿå­");
        carry_object("/obj/cloth")->wear();
 carry_object("/d/obj/weapon/whip/snakewhip")->wield();
 }
 void attempt_apprentice(object me)
 {
 me =this_player();
-if ( !((string)me->query("gender")=="Å®ĞÔ"))
+if ( !((string)me->query("gender")=="å¥³æ€§"))
 		{
         command("shake");
-        command("say ÎÒÖ»ÊÕÅ®Í½£¬ÕâÎ»" +
- RANK_D->query_respect(me) + "»¹ÊÇÁíÇë¸ß¾Í°É¡£\n");
+        command("say æˆ‘åªæ”¶å¥³å¾’ï¼Œè¿™ä½" +
+ RANK_D->query_respect(me) + "è¿˜æ˜¯å¦è¯·é«˜å°±å§ã€‚\n");
            return ;
 }
 if (me->query("nyj/shushan") != "done")
 {
-command("say ÎÒÏÖÔÚ»¹ÔÚµ£ĞÄ×ÅÁé¶ùÃÃ×Ó¡­¡­");
+command("say æˆ‘ç°åœ¨è¿˜åœ¨æ‹…å¿ƒç€çµå„¿å¦¹å­â€¦â€¦");
 return;
 }
 command("pat "+me->query("id"));
-command("say ¼ÈÈ»" + RANK_D->query_respect(me) +"ĞÄÏòÊñÉ½£¬ÄÇÎÒÖ»ºÃÊÕÄãÎªÍ½¡£\n");
+command("say æ—¢ç„¶" + RANK_D->query_respect(me) +"å¿ƒå‘èœ€å±±ï¼Œé‚£æˆ‘åªå¥½æ”¶ä½ ä¸ºå¾’ã€‚\n");
 command("recruit " + me->query("id") );
         return ;
 }

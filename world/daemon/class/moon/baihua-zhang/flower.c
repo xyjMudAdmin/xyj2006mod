@@ -1,4 +1,4 @@
-//ÌìÅ®É¢»¨ 
+//å¤©å¥³æ•£èŠ± 
 // lestat 2001
 
 
@@ -18,23 +18,23 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹¡¸ÌìÅ®É¢»¨¡¹£¿\n");
-		if(me->query("family/family_name") != "ÔÂ¹¬")
-                return notify_fail("[ÌìÅ®É¢»¨]ÊÇÔÂ¹¬²»´«Ö®ÃÜ£¡\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•ã€Œå¤©å¥³æ•£èŠ±ã€ï¼Ÿ\n");
+		if(me->query("family/family_name") != "æœˆå®«")
+                return notify_fail("[å¤©å¥³æ•£èŠ±]æ˜¯æœˆå®«ä¸ä¼ ä¹‹å¯†ï¼\n");
 
         if((int)me->query("force") < 25+(int)me->query("force_factor") )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
         if((int)me->query("kee") < 500 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
         if((int)me->query_skill("baihua-zhang", 1) <80)
-                return notify_fail("ÄãµÄ°Ù»¨ÕÆ¼¶±ð»¹²»¹»£¡\n");
+                return notify_fail("ä½ çš„ç™¾èŠ±æŽŒçº§åˆ«è¿˜ä¸å¤Ÿï¼\n");
         if( time()-(int)me->query_temp("xiao_end") < 4 )
-          return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+          return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
         me->add("force", -125-(int)me->query("force_factor"));
         me->receive_damage("kee", 100);
         msg = MAG
-"\n$NÎ¢Î¢Ò»Ð¦£¬Éí×ÓÁè¿Õ¶øÆð£¬È÷ÏÂÂþÌì»¨Óê£¬Ò»Ê±»¨ÏãçÔÈÆ\n"+
-"$nÖ»¾õÖÜÉí¶¼±»»¨Ó°ÕÖ×¡ÁË£¬Ò»Ê±¾¹È»²»ÖªÈçºÎÕÐ¼Ü£¬¸ü²»ÓÃËµ¶ãÉÁÁË£¡\n\n" NOR;
+"\n$Nå¾®å¾®ä¸€ç¬‘ï¼Œèº«å­å‡Œç©ºè€Œèµ·ï¼Œæ´’ä¸‹æ¼«å¤©èŠ±é›¨ï¼Œä¸€æ—¶èŠ±é¦™ç¼­ç»•\n"+
+"$nåªè§‰å‘¨èº«éƒ½è¢«èŠ±å½±ç½©ä½äº†ï¼Œä¸€æ—¶ç«Ÿç„¶ä¸çŸ¥å¦‚ä½•æ‹›æž¶ï¼Œæ›´ä¸ç”¨è¯´èº²é—ªäº†ï¼\n\n" NOR;
    s_num = (int)(random(me->query_skill("unarmed")/10)) + (int)(me->query_skill("baihua-zhang")/10)+ 1;
    ap = me->query_skill("unarmed");
    ap =  ap * ap * ap / 100;
@@ -50,7 +50,7 @@ int perform(object me, object target)
         damage = s_num * 10 ;
         damage +=(int)me->query("force_factor")-random((int)target->query("force_factor"));
 if ( damage > 800 ) damage=800;
-        msg += HIM "ÕâÐ©»¨°ê¿´ËÆÈáÈõÎÞÁ¦£¬È´Èç¼²·çÖèÓê°ãÉäÏò$n,"+HIW+chinese_number(s_num)+HIM"Æ¬»¨°êÉîÉîµÄÇ¶Èë$nÈâÀï£¡\n\n" NOR;
+        msg += HIM "è¿™äº›èŠ±ç“£çœ‹ä¼¼æŸ”å¼±æ— åŠ›ï¼Œå´å¦‚ç–¾é£Žéª¤é›¨èˆ¬å°„å‘$n,"+HIW+chinese_number(s_num)+HIM"ç‰‡èŠ±ç“£æ·±æ·±çš„åµŒå…¥$nè‚‰é‡Œï¼\n\n" NOR;
         target->receive_wound("kee", damage);
         me->improve_skill("unarmed", s_num, 1);
      }
@@ -58,19 +58,19 @@ if ( damage > 800 ) damage=800;
      {
         damage = s_num * 8 ;        
 if ( damage > 800 ) damage=800;
-        msg += HIC "ÕâÐ©»¨°ê¿´ËÆÈáÈõÎÞÁ¦£¬È´Èç¼²·çÖèÓê°ãÉäÏò$n,$n¶ãÉÁ²»¼°±»"+HIW+chinese_number(s_num)+HIM"Æ¬»¨°ê²ÁÉË£¡£¡\n\n" NOR;
+        msg += HIC "è¿™äº›èŠ±ç“£çœ‹ä¼¼æŸ”å¼±æ— åŠ›ï¼Œå´å¦‚ç–¾é£Žéª¤é›¨èˆ¬å°„å‘$n,$nèº²é—ªä¸åŠè¢«"+HIW+chinese_number(s_num)+HIM"ç‰‡èŠ±ç“£æ“¦ä¼¤ï¼ï¼\n\n" NOR;
         target->receive_wound("kee", damage);
         me->improve_skill("unarmed", s_num, 1);
      } 
    else
-     msg += "Ë­Öª$n¾¹ÏÕÖÐÇóÊ¤£¬³¤ÐäÒ»°Ú£¬ÒÑ½«ËùÓÐ»¨°ê´òÂä£¡\n";
+     msg += "è°çŸ¥$nç«Ÿé™©ä¸­æ±‚èƒœï¼Œé•¿è¢–ä¸€æ‘†ï¼Œå·²å°†æ‰€æœ‰èŠ±ç“£æ‰“è½ï¼\n";
 
    message_vision(msg, me, target);
    if( damage > 0 ) COMBAT_D->report_status(target);
    else if( damage < 0 ) COMBAT_D->report_status(me);
        if (target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
-                       {str=target->name()+HIM"±»"+me->name()+"ÓÃ¹ãº®¹¬ÃØ´«"NOR+HIC"¡¸ÌìÅ®É¢»¨¡¹"+HIM"´òËÀÁË£¬¾ÝËµÊ¬ÌåÉÏ¾¹È»Ç¶ÈëÎÞÊý»¨°ê£¡";
-	                 message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+                       {str=target->name()+HIM"è¢«"+me->name()+"ç”¨å¹¿å¯’å®«ç§˜ä¼ "NOR+HIC"ã€Œå¤©å¥³æ•£èŠ±ã€"+HIM"æ‰“æ­»äº†ï¼Œæ®è¯´å°¸ä½“ä¸Šç«Ÿç„¶åµŒå…¥æ— æ•°èŠ±ç“£ï¼";
+	                 message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
 	               }
     me->set_temp("xiao_end",time());
     return 1;

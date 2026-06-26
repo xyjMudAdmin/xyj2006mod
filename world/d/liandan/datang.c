@@ -4,12 +4,12 @@ inherit ROOM;
 
 void create()
 {
-set("short", "´ó  ÌÃ");
+set("short", "å¤§  å ‚");
 set("long", @LONG
     
-ÕâÀïÊÇÉñÅ©ÊÏ×¯Ô°µÄ´óÌÃ,¿ÉÏ§Ã»¿´µ½µ¤·¿ÔÚÄÄÀï¡£Ç½½Ç
-·Ù×ÅÒ»Â¯Ì´Ïã£¬Ò»Ë¿ÈôÓĞÈôÎŞµÄÓÄÏãÂúÊÒçÔÈÆ¡£ÄÇÏãÂ¯
-µÄ°ÑÊÖÊ®·Ö¹â»¬,ËÆºõ¾­³£±»ÈË½Ó´¥.
+è¿™é‡Œæ˜¯ç¥å†œæ°åº„å›­çš„å¤§å ‚,å¯æƒœæ²¡çœ‹åˆ°ä¸¹æˆ¿åœ¨å“ªé‡Œã€‚å¢™è§’
+ç„šç€ä¸€ç‚‰æª€é¦™ï¼Œä¸€ä¸è‹¥æœ‰è‹¥æ— çš„å¹½é¦™æ»¡å®¤ç¼­ç»•ã€‚é‚£é¦™ç‚‰
+çš„æŠŠæ‰‹ååˆ†å…‰æ»‘,ä¼¼ä¹ç»å¸¸è¢«äººæ¥è§¦.
 
 LONG );
 set("exits", ([
@@ -17,7 +17,7 @@ set("exits", ([
 ]));
 set("item_desc", ([ /* sizeof() == 1 */
   "xianglu" : "
-Ò»¸öºÜÖØµÄÏãÂ¯,¿´À´¿ÉÒÔÒÆ¶¯(move)Ëü.
+ä¸€ä¸ªå¾ˆé‡çš„é¦™ç‚‰,çœ‹æ¥å¯ä»¥ç§»åŠ¨(move)å®ƒ.
 "]));
   set("objects", ([ /* sizeof() == 4 */
        __DIR__"obj/xianguan" : 2,
@@ -33,22 +33,22 @@ int do_move(string arg)
 {
 	object me=this_player();
 	
-if( !arg || (arg!="xianglu" && arg!="ÏãÂ¯") )
-		return notify_fail("ÄãÒªÒÆ¶¯Ê²Ã´£¿\n");
+if( !arg || (arg!="xianglu" && arg!="é¦™ç‚‰") )
+		return notify_fail("ä½ è¦ç§»åŠ¨ä»€ä¹ˆï¼Ÿ\n");
 	if(me->is_fighting()||me->is_busy()||me->query_temp("pending"))
-		return notify_fail("ÄãºÜÃ¦£¬ÒÆÊ²Ã´Ñ½£¡\n");
+		return notify_fail("ä½ å¾ˆå¿™ï¼Œç§»ä»€ä¹ˆå‘€ï¼\n");
         if((int)me->query("learned_points")<200000)
-                return notify_fail("¿´ÄãµÄËùÑ§,ËÆºõ»¹ÓĞµã²»¹»,Ã»±ØÒªÈ¥ÀïÃæ£¡\n");
+                return notify_fail("çœ‹ä½ çš„æ‰€å­¦,ä¼¼ä¹è¿˜æœ‰ç‚¹ä¸å¤Ÿ,æ²¡å¿…è¦å»é‡Œé¢ï¼\n");
         me->start_busy(1+random(2)); 
-	message_vision("$NË«ÊÖ±§×¡ÏãÂ¯,ÍÂÆø¿ªÉù,ÏãÂ¯ÂıÂı±»$NÒÆ¶¯ÁË¡£\n", me);
+	message_vision("$NåŒæ‰‹æŠ±ä½é¦™ç‚‰,åæ°”å¼€å£°,é¦™ç‚‰æ…¢æ…¢è¢«$Nç§»åŠ¨äº†ã€‚\n", me);
 	if(random(me->query("str"))>5)
 	        {
-	        message_vision("ÏãÂ¯ÏÂ¾¹È»ÓĞ¼äµØÏÂÊÒ,$N¸Ï¿ìÌøÁË½øÈ¥¡£\n", me);
+	        message_vision("é¦™ç‚‰ä¸‹ç«Ÿç„¶æœ‰é—´åœ°ä¸‹å®¤,$Nèµ¶å¿«è·³äº†è¿›å»ã€‚\n", me);
 	        me->move("/d/liandan/danfang");
-      tell_room( environment(me), "¡°ÆËÍ¨¡±Ò»Éù£¬" + me->name() + "´ÓÉÏÃæÇáËÉµØÌøÁËÏÂÀ´£¡\n",
+      tell_room( environment(me), "â€œæ‰‘é€šâ€ä¸€å£°ï¼Œ" + me->name() + "ä»ä¸Šé¢è½»æ¾åœ°è·³äº†ä¸‹æ¥ï¼\n",
                ({me}) );
 	        }
-        else    message_vision("ÏãÂ¯»ÎÁË»Î,ÓÖºäµÄÒ»ÉùÒÆ»ØÔ­´¦¡£\n", me);	        
+        else    message_vision("é¦™ç‚‰æ™ƒäº†æ™ƒ,åˆè½°çš„ä¸€å£°ç§»å›åŸå¤„ã€‚\n", me);	        
 return 1;
 
 }

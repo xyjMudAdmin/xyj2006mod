@@ -6,9 +6,9 @@ inherit NPC;
 
 void create()
 {
-          set_name("»Æ·ç¹Ö", ({"huangfeng guai","yao guai","guai"}));
-          set("long","Ò»¸öÉí¸ßÁùÕÉµÄÑı¹Ö£¬ÊÖÖĞÖ´Ò»°ÑÈı¹É²æ¡£\n");
-          set("gender", "ÄĞĞÔ");
+          set_name("é»„é£æ€ª", ({"huangfeng guai","yao guai","guai"}));
+          set("long","ä¸€ä¸ªèº«é«˜å…­ä¸ˆçš„å¦–æ€ªï¼Œæ‰‹ä¸­æ‰§ä¸€æŠŠä¸‰è‚¡å‰ã€‚\n");
+          set("gender", "ç”·æ€§");
           set("age", 50);
           set("combat_exp", 800000);
           set("daoxing", 800000);
@@ -75,8 +75,8 @@ void checking(object me)
   {
   object where = environment(me);
   object room = load_object("/d/kaifeng/tieta");
-  message_vision(HIY"Ö»¼û»Æ·ç¹Ö´ó×ìÒ»¹Ä£¬´µÆğÁËÈıÃÁÉñ·ç¡£\n"NOR,ob);
-  message_vision(HIY"Ö»¼û$NÈç¿ñ·çÖĞµÄ·çÉ³Ò»Ñù·ÉÉÏÁËÌì¿Õ¡£\n"NOR,ob);
+  message_vision(HIY"åªè§é»„é£æ€ªå¤§å˜´ä¸€é¼“ï¼Œå¹èµ·äº†ä¸‰æ˜§ç¥é£ã€‚\n"NOR,ob);
+  message_vision(HIY"åªè§$Nå¦‚ç‹‚é£ä¸­çš„é£æ²™ä¸€æ ·é£ä¸Šäº†å¤©ç©ºã€‚\n"NOR,ob);
   ob->apply_condition("eyeill",50);
   ob->move(room);
   }
@@ -92,8 +92,8 @@ void die ()
     ob->set_temp("obstacle/hfg_killed",1);
     call_out ("lingji_appearing",1,ob);
   }
-  message_vision(HIM"Ö»¼û»Æ·ç¹ÖË¤µ¹ÔÚµØ£¬ÏÖÁË±¾ĞÎ¡£Ô­À´ÊÇÖ»»ÆÃ«õõÊó£¡\n"NOR,ob);
-  message_vision(HIM"ÌìÉÏ´«À´Áé¼ªÆĞÈøµÄÉùÒô£ºÄõĞó£¡»¹²»¸úÎÒ»ØÈ¥·ü·¨¡£\n"NOR,ob);
+  message_vision(HIM"åªè§é»„é£æ€ªæ‘”å€’åœ¨åœ°ï¼Œç°äº†æœ¬å½¢ã€‚åŸæ¥æ˜¯åªé»„æ¯›è²‚é¼ ï¼\n"NOR,ob);
+  message_vision(HIM"å¤©ä¸Šä¼ æ¥çµå‰è©è¨çš„å£°éŸ³ï¼šå­½ç•œï¼è¿˜ä¸è·Ÿæˆ‘å›å»ä¼æ³•ã€‚\n"NOR,ob);
          call_out ("destruct_me",3,me);
 }
 void lingji_appearing (object who)

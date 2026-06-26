@@ -5,15 +5,15 @@ inherit NPC;
 #include <quest.h>
 void create()
 {
-        set_name("ºìÄï", ({ "hong niang","hong" }) );
-        set("title", "ºìÄï×¯");
-        set("gender", "Å®ĞÔ" );
+        set_name("çº¢å¨˜", ({ "hong niang","hong" }) );
+        set("title", "çº¢å¨˜åº„");
+        set("gender", "å¥³æ€§" );
         set("age", 16);
         
 	set("quest_type", "dancer");
         set("inquiry", ([
 		"yaoqin": (: give_quest:),
-		"ÑşÇÙ": (: give_quest:),
+		"ç‘¶ç´": (: give_quest:),
         ]));
 
         setup();

@@ -1,12 +1,12 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit ROOM;
 
 void create()
 {
-        set("short", "ºóÉ½");
+        set("short", "åå±±");
         set("long", @LONG
-        Ò»ÌõĞ¡Â·Í¨ÍùºóÉ½½ûµØ¡£
+        ä¸€æ¡å°è·¯é€šå¾€åå±±ç¦åœ°ã€‚
 LONG
         );
 
@@ -26,14 +26,14 @@ int valid_leave(object me, string dir)
 {
 
    if (dir == "north" ) {
-        if (me->query("family/family_name") == "ÊñÉ½½£ÅÉ")
+        if (me->query("family/family_name") == "èœ€å±±å‰‘æ´¾")
         {
         if (me->query("shushan/ask_zuidao_go"))
         return ::valid_leave(me, dir);
-        return notify_fail("ÄãºöÈ»Ìıµ½½£Ê¥µÄ»°£º¡°±¾ÅÉ½ûµØ£¬²»ÅÂ±»ÖØ·£Âğ£¡£¿¡±\n");
+        return notify_fail("ä½ å¿½ç„¶å¬åˆ°å‰‘åœ£çš„è¯ï¼šâ€œæœ¬æ´¾ç¦åœ°ï¼Œä¸æ€•è¢«é‡ç½šå—ï¼ï¼Ÿâ€\n");
         }
         if (objectp(present("jian tong", environment(me))))
-   return notify_fail("ÊØÉ½½£Í¯¿ÍÆøµØËµ£º¡°ºóÉ½ÄË±¾ÅÉ½ûµØ£¬»¹ÊÇÇë»Ø°É£¡¡±\n");
+   return notify_fail("å®ˆå±±å‰‘ç«¥å®¢æ°”åœ°è¯´ï¼šâ€œåå±±ä¹ƒæœ¬æ´¾ç¦åœ°ï¼Œè¿˜æ˜¯è¯·å›å§ï¼â€\n");
         }   
         return ::valid_leave(me, dir);
 }

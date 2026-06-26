@@ -39,28 +39,28 @@ inherit F_DBASE;
 static int my_port, socket_id;
 
 // The mapping containing the general mud info.
-static mapping muds;
+nosave mapping muds;
 
 // This mapping has an entry for every mud in the dns, and holds
 // information about the protocols supported for the services
-static mapping mud_svc;
+nosave mapping mud_svc;
 
 // Info about ourselves
-static mapping this_host;
+nosave mapping this_host;
 
 // the server where we get our mudlist from, and the number of tries
 // we have had to contact it.
-static mixed * bootsrv;
-static int bootsrv_retry;
+nosave mixed * bootsrv;
+nosave int bootsrv_retry;
 
 // used for sequencing the requests to the network services
-static int seq_ctr;
-static mapping seq_entries;
+nosave int seq_ctr;
+nosave mapping seq_entries;
 
 // Used for debugging
 #ifdef DEBUG
 #  define debug(x) if(monitor) message("diagnostic", (x), monitor)
-static object monitor = 0;
+nosave object monitor = 0;
 #else
 #  define debug(x)
 #endif
@@ -260,7 +260,7 @@ void send_shutdown()
                 SHUTDOWN->send_shutdown(muds[mud_names[i]]["HOSTADDRESS"],
                         muds[mud_names[i]]["PORTUDP"]);
         socket_close(socket_id);
-        CHANNEL_D->do_channel(this_object(), "sys", "MUD »¥ÁªºËĞÄ DNS_MASTER ÒÑ¾­±»ÖÕÖ¹¡£ \n");
+        CHANNEL_D->do_channel(this_object(), "sys", "MUD äº’è”æ ¸å¿ƒ DNS_MASTER å·²ç»è¢«ç»ˆæ­¢ã€‚ \n");
 }
 
 string start_message()
@@ -297,7 +297,7 @@ void init_database()
                 do_pings();
 
         // add by ken@XAJH
-        CHANNEL_D->do_channel(this_object(), "sys", "Íê³ÉËÍ³ö startup Ñ¶Ï¢¡£\n");
+        CHANNEL_D->do_channel(this_object(), "sys", "å®Œæˆé€å‡º startup è®¯æ¯ã€‚\n");
 
                 return;
         }
@@ -822,7 +822,7 @@ void create()
 
         restore_euid();
 
-        set("channel_id", "ÍøÂ·¾«Áé");
+        set("channel_id", "ç½‘è·¯ç²¾çµ");
 
         // find out which port we are on
         my_port = SRVC_PORT_UDP(mud_port());
@@ -865,7 +865,7 @@ void create()
 
         // initialise the udp socket, if successful start the database system
         if (startup_udp()) init_database();
-        CHANNEL_D->do_channel(this_object(), "sys", "MUD »¥ÁªºËĞÄ DNS_MASTER ÒÑ¾­Æô¶¯¡£ \n");
+        CHANNEL_D->do_channel(this_object(), "sys", "MUD äº’è”æ ¸å¿ƒ DNS_MASTER å·²ç»å¯åŠ¨ã€‚ \n");
 }
 
 void remove()

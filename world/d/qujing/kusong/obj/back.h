@@ -11,8 +11,8 @@ void back(object ob)
                 return ;
           tieshan->move(where);
           hong->move(where);
-          message_vision(HIC"忽然红孩儿出现在你的面前。\n"NOR,ob);
-          message_vision(HIC"红孩儿大惊失色：谁毁了我的五行车。\n"NOR,ob);
+          message_vision(HIC"蹇界劧绾㈠鍎垮嚭鐜板湪浣犵殑闈㈠墠銆俓n"NOR,ob);
+          message_vision(HIC"绾㈠鍎垮ぇ鎯婂け鑹诧細璋佹瘉浜嗘垜鐨勪簲琛岃溅銆俓n"NOR,ob);
           hong->kill_ob(ob);
           tieshan->kill_ob(ob);
           ob->set_temp("done",1);

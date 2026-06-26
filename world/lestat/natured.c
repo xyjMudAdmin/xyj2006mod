@@ -16,33 +16,33 @@ int night_test;
 string ppl;
 
 string *month_time = ({
-"´ºÌìÇÄÇÄµØ×ßÀ´ÁË£¬",
-"´º·çÇáÇáµØ·÷¹ıÄãµÄÁ³ÅÓ£¬",
-"ÌìÆøÖğ½¥±äÅ¯ÁË£¬",
-"ÒÑ¾­ÊÇ³õÏÄÊ±½ÚÁË£¬",
-"ÖªÁËµÄ½ĞÉùÈÃÄã¸Ğ¾õµ½ÁËÊ¢ÏÄµÄÆøÏ¢£¬",
-"ÌìÆø±äµÃ·Ç³£ÃÆÈÈ£¬",
-"ËäÈ»ÊÇÇïÌìÁË£¬ÌìÆø»¹ÊÇÓĞĞ©ÈÈ£¬",
-"ÖĞÇï¼Ñ½Ú¿ìµ½ÁË£¬",
-"Ò»ÕóÇï·ç´µÀ´£¬¾íÆğÁËµØÉÏµÄÂäÒ¶£¬",
-"ÇïÈ¥¶¬À´£¬",
-"º®·çÁİÙı£¬",
-"¿ìµ½Äê¹ØÁË£¬",
+"æ˜¥å¤©æ‚„æ‚„åœ°èµ°æ¥äº†ï¼Œ",
+"æ˜¥é£è½»è½»åœ°æ‹‚è¿‡ä½ çš„è„¸åºï¼Œ",
+"å¤©æ°”é€æ¸å˜æš–äº†ï¼Œ",
+"å·²ç»æ˜¯åˆå¤æ—¶èŠ‚äº†ï¼Œ",
+"çŸ¥äº†çš„å«å£°è®©ä½ æ„Ÿè§‰åˆ°äº†ç››å¤çš„æ°”æ¯ï¼Œ",
+"å¤©æ°”å˜å¾—éå¸¸é—·çƒ­ï¼Œ",
+"è™½ç„¶æ˜¯ç§‹å¤©äº†ï¼Œå¤©æ°”è¿˜æ˜¯æœ‰äº›çƒ­ï¼Œ",
+"ä¸­ç§‹ä½³èŠ‚å¿«åˆ°äº†ï¼Œ",
+"ä¸€é˜µç§‹é£å¹æ¥ï¼Œå·èµ·äº†åœ°ä¸Šçš„è½å¶ï¼Œ",
+"ç§‹å»å†¬æ¥ï¼Œ",
+"å¯’é£å‡›å†½ï¼Œ",
+"å¿«åˆ°å¹´å…³äº†ï¼Œ",
 });
 
 string *month_desc = ({
-HIW"Â¡¶¬µÄ"NOR,
-HIW"º®¶¬µÄ"NOR,
-HIG"³õ´ºµÄ"NOR,
-HIG"Ôç´º¶şÔÂµÄ"NOR,
-HIG"Ñô´ºÈıÔÂµÄ"NOR,
-HIC"³õÏÄµÄ"NOR,
-HIC"Ê¢ÏÄµÄ"NOR,
-HIR"ÖÙÏÄµÄ"NOR,
-HIY"³õÇïµÄ"NOR,
-HIY"Çï¸ßÆøË¬µÄ"NOR,
-YEL"ÉîÇïµÄ"NOR,
-WHT"³õ¶¬µÄ"NOR,
+HIW"éš†å†¬çš„"NOR,
+HIW"å¯’å†¬çš„"NOR,
+HIG"åˆæ˜¥çš„"NOR,
+HIG"æ—©æ˜¥äºŒæœˆçš„"NOR,
+HIG"é˜³æ˜¥ä¸‰æœˆçš„"NOR,
+HIC"åˆå¤çš„"NOR,
+HIC"ç››å¤çš„"NOR,
+HIR"ä»²å¤çš„"NOR,
+HIY"åˆç§‹çš„"NOR,
+HIY"ç§‹é«˜æ°”çˆ½çš„"NOR,
+YEL"æ·±ç§‹çš„"NOR,
+WHT"åˆå†¬çš„"NOR,
 });
 
 int query_current_day_phase() { return current_day_phase; }
@@ -58,9 +58,9 @@ get_month = CHINESE_D->chinese_number(local[4]);
 switch(get_month)
 {
 //spring weather
-case "Èı":
-case "ËÄ":
-case "Îå":
+case "ä¸‰":
+case "å››":
+case "äº”":
      switch(random(3))
      {
 case 0:
@@ -75,9 +75,9 @@ case 2:
      }
      break;
 //summer weather
-case "Áù":
-case "Æß":
-case "°Ë":
+case "å…­":
+case "ä¸ƒ":
+case "å…«":
      switch(random(3))
      {
 case 0:
@@ -92,9 +92,9 @@ case 2:
      }
      break;
 //autumn weather
-case "¾Å":
-case "Ê®":
-case "Ê®Ò»":
+case "ä¹":
+case "å":
+case "åä¸€":
      switch(random(3))
      {
 case 0:
@@ -109,8 +109,8 @@ case 2:
      }
      break;
 //winter weather
-                case "Áã":
-case "¶ş":
+                case "é›¶":
+case "äºŒ":
      switch(random(3))
      {
 case 0:
@@ -123,8 +123,8 @@ case 2:
    day_phase = read_table("/adm/etc/nature/winter_wind");
    break;
      }
-case "Ò»":
-        if(get_day=="Ò»")
+case "ä¸€":
+        if(get_day=="ä¸€")
       { day_phase = read_table("/adm/etc/nature/spring");break;}
       else switch(random(3))
      {
@@ -155,7 +155,7 @@ if(j>=size) return;
 if(!user[j]) continue;
 if(!environment(user[j])) continue; // skip those still in login.
 if(user[j]->save())
-    tell_object(user[j], "¡¾"HIR"µµ°¸´¢´æ"NOR"¡¿"HIR"ÄúµÄµµ°¸ÒÑ¾­×Ô¶¯´æ´¢¡£\n"NOR);
+    tell_object(user[j], "ã€"HIR"æ¡£æ¡ˆå‚¨å­˜"NOR"ã€‘"HIR"æ‚¨çš„æ¡£æ¡ˆå·²ç»è‡ªåŠ¨å­˜å‚¨ã€‚\n"NOR);
     }
     
     call_out("auto_save", 10, user, size, i+5);
@@ -179,7 +179,7 @@ break;
 current_day_phase = (i==0? sizeof(day_phase)-1: i - 1);
 current_month = local[4];
 
-// MUD ÔËĞĞÊ±¼ä¾ÃÁË£¬Ê±¼ä»áÓĞÆ«²î£¬ÕâÀïÊÇµ÷Õû³ÌĞò£¬Ã¿Ğ¡Ê±Ö´ĞĞÒ»´Î
+// MUD è¿è¡Œæ—¶é—´ä¹…äº†ï¼Œæ—¶é—´ä¼šæœ‰åå·®ï¼Œè¿™é‡Œæ˜¯è°ƒæ•´ç¨‹åºï¼Œæ¯å°æ—¶æ‰§è¡Œä¸€æ¬¡
 remove_call_out("init_day_phase");
 call_out("init_day_phase", 3600);
 
@@ -208,7 +208,7 @@ if( !undefinedp(day_phase[current_day_phase]["event_fun"]) )
 call_other(this_object(), day_phase[current_day_phase]["event_fun"]);
         i=0;
 		        // here is modified by vikee 2001-2-15 13:15
-        str=HIC"¡¾"HIG"ÌìÉ«"HIC"¡¿"NOR+day_phase[current_day_phase]["time_msg"];
+        str=HIC"ã€"HIG"å¤©è‰²"HIC"ã€‘"NOR+day_phase[current_day_phase]["time_msg"];
         inusers=users();
         for (i;i<(j=sizeof(inusers));i++)
         {
@@ -243,9 +243,9 @@ get_month = CHINESE_D->chinese_number(local[4]);
 switch(get_month)
 {
 //spring weather
-case "Èı":
-case "ËÄ":
-case "Îå":
+case "ä¸‰":
+case "å››":
+case "äº”":
      switch(random(3))
      {
 case 0:
@@ -260,9 +260,9 @@ case 2:
      }
      break;
 //summer weather
-case "Áù":
-case "Æß":
-case "°Ë":
+case "å…­":
+case "ä¸ƒ":
+case "å…«":
      switch(random(3))
      {
 case 0:
@@ -277,9 +277,9 @@ case 2:
      }
 	      break;
 //autumn weather
-case "¾Å":
-case "Ê®":
-case "Ê®Ò»":
+case "ä¹":
+case "å":
+case "åä¸€":
      switch(random(3))
      {
 case 0:
@@ -294,8 +294,8 @@ case 2:
      }
      break;
 //winter weather
-                case "Áã":
-case "¶ş":
+                case "é›¶":
+case "äºŒ":
      switch(random(3))
      {
 	 case 0:
@@ -309,8 +309,8 @@ case 2:
    break;
      }
      
-     case "Ò»":
-        if(get_day=="Ò»")
+     case "ä¸€":
+        if(get_day=="ä¸€")
       { day_phase = read_table("/adm/etc/nature/spring");break;}
       else switch(random(3))
      {
@@ -400,7 +400,7 @@ if(!who->save()) {
     return;
 }
 log_file("city_log","pay "+amount+" to "+area->query("owner")+"\n");
- tell_object(who,area->query("short")+"Ë°ÊÕ"+MONEY_D->money_str(amount)+",ÒÑ¾­´æÈëÄãµÄ»§Í·¡£\n");
+ tell_object(who,area->query("short")+"ç¨æ”¶"+MONEY_D->money_str(amount)+",å·²ç»å­˜å…¥ä½ çš„æˆ·å¤´ã€‚\n");
 
     } else {
 who=new(USER_OB);
@@ -429,14 +429,14 @@ return;
 }
 void event_night()
 {
-	    night=1;//Ò¹ÍíµÄÊµÏÖ
+	    night=1;//å¤œæ™šçš„å®ç°
 }
 
 
 void event_dawn()
 {
 
-		    night=0;//Ò¹ÍíµÄÊµÏÖ
+		    night=0;//å¤œæ™šçš„å®ç°
 
 }
 
@@ -451,11 +451,11 @@ if( !environment(ob[i]) ) continue;
 if( !environment(ob[i])->query("outdoors") ) continue;
 if( !ob[i]->query("mana") ) continue;
 if( !(skill = ob[i]->query_skill("spells", 1) )) {
-tell_object(ob[i], "Äã¾õµÃÒ»ÕóÔÎÑ££¬ºÃÏñÓĞÒ»¹ÉÄÜÁ¿´ÓÉíÉÏ±»ÈËÎü×ßÁË¡£\n");
+tell_object(ob[i], "ä½ è§‰å¾—ä¸€é˜µæ™•çœ©ï¼Œå¥½åƒæœ‰ä¸€è‚¡èƒ½é‡ä»èº«ä¸Šè¢«äººå¸èµ°äº†ã€‚\n");
 ob[i]->set("mana", 0);
 ob[i]->receive_damage("sen", 0);
 } else if( skill < 25 ) {
-tell_object(ob[i], "Ëæ×ÅÌ«ÑôÉıµ½Ìì¿ÕµÄÕıÖĞÑë£¬Äã¾õµÃÄãµÄ·¨Á¦¿ªÊ¼ÏûÊ§ÁË¡£\n");
+tell_object(ob[i], "éšç€å¤ªé˜³å‡åˆ°å¤©ç©ºçš„æ­£ä¸­å¤®ï¼Œä½ è§‰å¾—ä½ çš„æ³•åŠ›å¼€å§‹æ¶ˆå¤±äº†ã€‚\n");
 ob[i]->set("mana", (int)ob[i]->query("mana") * skill / 25 );
 }
 }
@@ -465,9 +465,9 @@ string outdoor_room_description()
 {
 return "    " + sprintf(
 day_phase[current_day_phase]["desc_msg"],
-                month_desc[current_month]) + "¡£\n";
+                month_desc[current_month]) + "ã€‚\n";
 }
-///////////////////ĞÂÔö
+///////////////////æ–°å¢
 int set_night(int arg)
 {
 	night=arg;
@@ -478,7 +478,7 @@ int night()
 {  
       return night;
 }
-/////////////////½áÊø
+/////////////////ç»“æŸ
 string game_time()
 {
 return CHINESE_D->chinese_date(TIME_TICK1);

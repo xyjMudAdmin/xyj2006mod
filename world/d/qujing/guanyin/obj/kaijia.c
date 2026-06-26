@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // tongjia.c
@@ -8,13 +8,13 @@ inherit ARMOR;
 
 void create()
 {
-          set_name("ÎÚ½ğîø¼×", ({"gold armor","jia","armor"}));
+          set_name("ä¹Œé‡‘é“ ç”²", ({"gold armor","jia","armor"}));
         set_weight(50000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¼ş");
-         set("long", "Ò»¼ş½ğ²Ó²ÓµÄÎÚ½ğîø¼×¡£\n");
+                set("unit", "ä»¶");
+         set("long", "ä¸€ä»¶é‡‘ç¿ç¿çš„ä¹Œé‡‘é“ ç”²ã€‚\n");
                 set("value", 5000);
                 set("material", "steel");
                 set("armor_prop/armor", 45);

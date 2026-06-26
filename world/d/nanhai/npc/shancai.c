@@ -1,5 +1,5 @@
 
-// shancai.c ÉÆ²ÆÍ¯×Ó
+// shancai.c å–„è´¢ç«¥å­
 // By Lestat 2001
 inherit NPC;
 inherit F_MASTER;
@@ -11,15 +11,15 @@ inherit F_MASTER;
 
 void create()
 {
-        set_name("ÉÆ²ÆÍ¯×Ó", ({ "shancai tongzi", "shancai", "tongzi" }));
-        set("title", "ÄÏº£¹ÛÒôÊÌ´Ó");   
+        set_name("å–„è´¢ç«¥å­", ({ "shancai tongzi", "shancai", "tongzi" }));
+        set("title", "å—æµ·è§‚éŸ³ä¾ä»");   
         set("long", @LONG
-ÄÏº£¹ÛÒô×ùÇ°»¤·¨µÜ×ÓÉÆ²ÆÍ¯×Ó¡£
+å—æµ·è§‚éŸ³åº§å‰æŠ¤æ³•å¼Ÿå­å–„è´¢ç«¥å­ã€‚
 LONG);
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("age", 15);
         set("attitude", "peaceful");
-        set("rank_info/self", "Æ¶É®");
+        set("rank_info/self", "è´«åƒ§");
         set("class", "bonze");
     
     set("max_kee", 2000);
@@ -63,7 +63,7 @@ LONG);
                 (: cast_spell, "jingang" :)
         }) );
 
-        create_family("ÄÏº£ÆÕÍÓÉ½", 2, "µÜ×Ó");
+        create_family("å—æµ·æ™®é™€å±±", 2, "å¼Ÿå­");
 
         setup();
         carry_object("/d/nanhai/obj/sengpao")->wear();
@@ -72,15 +72,15 @@ LONG);
 void attempt_apprentice(object ob)
 {
         if (!((string)ob->query("bonze/class") =="bonze" )) {
-                command("say " + RANK_D->query_respect(ob) + "Î´Èë·ğÃÅ£¬Ë¡Æ¶É®²»ÄÜ½ÓÄÉ¡£\n");
+                command("say " + RANK_D->query_respect(ob) + "æœªå…¥ä½›é—¨ï¼Œæ•è´«åƒ§ä¸èƒ½æ¥çº³ã€‚\n");
                 return;
         }       
         if (((int)ob->query_skill("buddhism", 1) < 70 )) {
-                command("say " + RANK_D->query_respect(ob) + "ÈôÓûÉîĞŞ£¬ĞèµÃÊì¶Á·ğ·¨¡£\n");
+                command("say " + RANK_D->query_respect(ob) + "è‹¥æ¬²æ·±ä¿®ï¼Œéœ€å¾—ç†Ÿè¯»ä½›æ³•ã€‚\n");
                 return;
         }
         command("nod");
-        command("say ºÜºÃ£¬Æ¶É®¾ÍÊÕÏÂÄã£¬Ï£ÍûÄã¶à¼ÓÅ¬Á¦£¬Ôç³ÉÕı¹û¡£\n");
+        command("say å¾ˆå¥½ï¼Œè´«åƒ§å°±æ”¶ä¸‹ä½ ï¼Œå¸Œæœ›ä½ å¤šåŠ åŠªåŠ›ï¼Œæ—©æˆæ­£æœã€‚\n");
 
         command("recruit " + ob->query("id") );
         return; 

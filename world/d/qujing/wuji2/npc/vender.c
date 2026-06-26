@@ -4,8 +4,8 @@ inherit F_VENDOR;
 
 void create()
 {
-  set_name("Ò¶´óÉ©", ({"ye dasao", "ye", "dasao", "fruit vendor"}));
-  set("gender", "Å®ĞÔ");
+  set_name("å¶å¤§å«‚", ({"ye dasao", "ye", "dasao", "fruit vendor"}));
+  set("gender", "å¥³æ€§");
   set("combat_exp", 1000);
   set("age", 26);
   set("per", 20);
@@ -42,8 +42,8 @@ void greeting(object ob)
   if( !ob || !visible(ob) || environment(ob) != environment() ) return;
   switch( random(3) ) {  // 1/3 chance to greet.
     case 0:
-      say ("Ò¶´óÉ©Ğ¦ßäßäµØËµµÀ£ºÕâÎ»" + RANK_D->query_respect(ob)
-           + "£¬»¶Ó­»İ¹ËËÄ¼¾¹Ï¹ûµê£¡\n");
+      say ("å¶å¤§å«‚ç¬‘å’ªå’ªåœ°è¯´é“ï¼šè¿™ä½" + RANK_D->query_respect(ob)
+           + "ï¼Œæ¬¢è¿æƒ é¡¾å››å­£ç“œæœåº—ï¼\n");
       break;
   }
 }

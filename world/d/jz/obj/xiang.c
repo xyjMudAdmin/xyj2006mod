@@ -4,15 +4,15 @@ inherit ITEM;
 
 void create()
 {
-        set_name("[33m¹¦µÂÏä[m", ({ "xiang","box" }) );
+        set_name("[33måŠŸå¾·ç®±[m", ({ "xiang","box" }) );
         set_weight(500);
         set_max_encumbrance(8000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¿Ú");
+                set("unit", "å£");
                 set("no_get",1);
-                set("long", "ÕâÊÇÒ»¿Ú½ÓÊÜÄ¼¾èµÄÏä×Ó¡£\n");
+                set("long", "è¿™æ˜¯ä¸€å£æ¥å—å‹Ÿæçš„ç®±å­ã€‚\n");
                 set("value",900);
         }
 }

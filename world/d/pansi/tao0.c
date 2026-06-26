@@ -1,4 +1,4 @@
-//ÌÒ»¨ÃÔÕó ÅÌË¿´ó·¨ÏŞÖÆ
+//æ¡ƒèŠ±è¿·é˜µ ç›˜ä¸å¤§æ³•é™åˆ¶
 //lestat 2001
 
 #include <room.h>
@@ -8,11 +8,11 @@ inherit ROOM;
 
 void create()
 {
-        set("short", HIM"ÌÒ»¨ÃÔÕó"NOR);
+        set("short", HIM"æ¡ƒèŠ±è¿·é˜µ"NOR);
         set("long",
-"ÕâÊÇÒ»Æ¬"+HIM"ÌÒ»¨"NOR+"µÄº£Ñó¡£ËÄÖÜÒ»ÍûÎŞ¼Ê£¬È«ÊÇÊ¢¿ªµÄ"+HIM"ÌÒ»¨"NOR+"¡£Î¢·ç·÷¹ı£¬
-ÂäÓ¢çÍ·×¡£ÖÜÎ§¾²ÇÄÇÄµÄ¡£Ô¶´¦Å¼¶û´«À´Ò»ÉùÄñ½Ğ¡£ÍùÄÏÊÇÒ»Æ¬ÌÒ
-»¨ÁÖ£¬Íù±±Ô¶·½Ò£Ò£Ìı¼ûºäºäÂ¡Â¡µÄË®Éù,ËÆºõÓĞ¸ö"+HIC"ÆÙ²¼"NOR+"¡£\n"
+"è¿™æ˜¯ä¸€ç‰‡"+HIM"æ¡ƒèŠ±"NOR+"çš„æµ·æ´‹ã€‚å››å‘¨ä¸€æœ›æ— é™…ï¼Œå…¨æ˜¯ç››å¼€çš„"+HIM"æ¡ƒèŠ±"NOR+"ã€‚å¾®é£æ‹‚è¿‡ï¼Œ
+è½è‹±ç¼¤çº·ã€‚å‘¨å›´é™æ‚„æ‚„çš„ã€‚è¿œå¤„å¶å°”ä¼ æ¥ä¸€å£°é¸Ÿå«ã€‚å¾€å—æ˜¯ä¸€ç‰‡æ¡ƒ
+èŠ±æ—ï¼Œå¾€åŒ—è¿œæ–¹é¥é¥å¬è§è½°è½°éš†éš†çš„æ°´å£°,ä¼¼ä¹æœ‰ä¸ª"+HIC"ç€‘å¸ƒ"NOR+"ã€‚\n"
             );
 
        set("exits", ([
@@ -31,7 +31,7 @@ void init()
     this_player()->receive_wound("kee",  5);
 	this_player()->receive_damage("sen", 5);
     this_player()->receive_wound("sen",  5);
-    message_vision(HIM"Í»È»Ò»ÕóÌÒ»¨°êÏóÓêµã°ã¼²Éä$N£¡\n"NOR, this_player());
+    message_vision(HIM"çªç„¶ä¸€é˜µæ¡ƒèŠ±ç“£è±¡é›¨ç‚¹èˆ¬ç–¾å°„$Nï¼\n"NOR, this_player());
 }
 
 int valid_leave(object me, string dir)
@@ -47,13 +47,13 @@ int valid_leave(object me, string dir)
         {
      	    me->move(__DIR__"tao_in");
             me->delete_temp("taohua/steps");
-            return notify_fail("Äã×ßÁË°ëÌì£¬ÖÕÓÚ×ß³öÁËÌÒ»¨ÃÔÕó¡£\n");
+            return notify_fail("ä½ èµ°äº†åŠå¤©ï¼Œç»ˆäºèµ°å‡ºäº†æ¡ƒèŠ±è¿·é˜µã€‚\n");
         } 
         if (me->query_temp("taohua/steps") == - total_steps )
         {  
             me->move(__DIR__"tao_out");
             me->delete_temp("taohua/steps");
-            return notify_fail("Äã×ßÁË°ëÌì£¬ÖÕÓÚ×ß³öÁËÌÒ»¨ÃÔÕó¡£\n");
+            return notify_fail("ä½ èµ°äº†åŠå¤©ï¼Œç»ˆäºèµ°å‡ºäº†æ¡ƒèŠ±è¿·é˜µã€‚\n");
      	}
         return ::valid_leave(me,dir);
 }

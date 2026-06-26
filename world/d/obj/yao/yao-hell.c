@@ -10,8 +10,8 @@ void set_skills(int j, int level)
         int exp;
 
         set("class","youling");
-        set("family/family_name","�ظ�");
-        me->set("title",HIB"С¥ҹ��"NOR);
+        set("family/family_name","地府");
+        me->set("title",HIB"小楼夜哭"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);

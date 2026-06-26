@@ -3,14 +3,14 @@
 inherit ITEM;
 void create()
 {
-		set_name(HIM"¶¨·çµ¤"NOR, ({"dingfeng dan", "dan"}) );
-                set("long","ÈçÀ´´ÍÓèÁé¼ªÆĞÈøÁ½¼ş±¦ÎïÖ®Ò»£¬ÓĞ¶¨·çÖ®ÉñĞ§¡£\n");
+		set_name(HIM"å®šé£ä¸¹"NOR, ({"dingfeng dan", "dan"}) );
+                set("long","å¦‚æ¥èµäºˆçµå‰è©è¨ä¸¤ä»¶å®ç‰©ä¹‹ä¸€ï¼Œæœ‰å®šé£ä¹‹ç¥æ•ˆã€‚\n");
 
 		set_weight(100);
         	if( clonep() )
  	 set_default_object(__FILE__);
   	else {
-	  set("unit", "¿Å");
+	  set("unit", "é¢—");
   	set("material", "crystal");
   	set("value",1);
   	set("no_sell",1);

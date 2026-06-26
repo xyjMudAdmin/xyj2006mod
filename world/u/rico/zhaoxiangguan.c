@@ -2,14 +2,14 @@ inherit ROOM;
 
 void create ()
 {
-        set ("short", "³¤°²ÕÕÏà¹Ý");
+        set ("short", "é•¿å®‰ç…§ç›¸é¦†");
         set ("long", @LONG
 
-ÕâÀïÊÇÕâ¸öÊÀ½çÀï×îÇ°ÎÀµÄµØ·½ÁË¡£
-Ç½±ÚËÄÖÜ¹ÒÂúÁËÈËÃÇµÄÕÕÆ¬£¬ÐÎÌ¬¸÷Òì¡£
-ÉãÓ°Ê¦×øÔÚÅÔ±ß£¬ÕÐºô×Å¿ÍÈË¡£
-µ«ÊÇËûºÃÏóÏÖÔÚÒÑ¾­²»ÎªÈËÕÕÏàÁË,Ö»ÊÇ°ÑÏà»ú½è¸ø
-±ðÈË¡£
+è¿™é‡Œæ˜¯è¿™ä¸ªä¸–ç•Œé‡Œæœ€å‰å«çš„åœ°æ–¹äº†ã€‚
+å¢™å£å››å‘¨æŒ‚æ»¡äº†äººä»¬çš„ç…§ç‰‡ï¼Œå½¢æ€å„å¼‚ã€‚
+æ‘„å½±å¸ˆååœ¨æ—è¾¹ï¼Œæ‹›å‘¼ç€å®¢äººã€‚
+ä½†æ˜¯ä»–å¥½è±¡çŽ°åœ¨å·²ç»ä¸ä¸ºäººç…§ç›¸äº†,åªæ˜¯æŠŠç›¸æœºå€Ÿç»™
+åˆ«äººã€‚
 LONG);
       set("exits", ([ /* sizeof() == 1 */
       "southeast" : __DIR__"home",
@@ -37,7 +37,7 @@ int do_borrow(string arg) {
    object camera,me=this_player();
    camera=new("/obj/toy/camera");
    camera->move(this_player());
-   message_vision("»ð÷è÷ë¸ø$NÒ»²¿ÕÕÏà»ú¡£\n",me);
+   message_vision("ç«éº’éºŸç»™$Nä¸€éƒ¨ç…§ç›¸æœºã€‚\n",me);
    return 1;
 }         
 
@@ -46,8 +46,8 @@ int valid_leave (object camera, string dir)
    camera=this_object();
 
         if (camera=present("camera",this_player()) && dir == "southeast") {
-        return notify_fail("Äã²»ÄÜ°ÑÕÕÏà»ú´ø×ß£¡\n");
-        tell_object(this_player(),"Äã½«Ïà»ú½»»Ø¸ø»ð÷è÷ë¡£\n");
+        return notify_fail("ä½ ä¸èƒ½æŠŠç…§ç›¸æœºå¸¦èµ°ï¼\n");
+        tell_object(this_player(),"ä½ å°†ç›¸æœºäº¤å›žç»™ç«éº’éºŸã€‚\n");
 //        destruct(camera);
         this_player()->move("/u/rico/home");
         }

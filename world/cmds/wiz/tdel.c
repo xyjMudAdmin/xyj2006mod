@@ -8,16 +8,16 @@ int main(object me, string arg)
 
 	seteuid(geteuid(me));
 	if (!arg||sscanf(arg,"%s %s",type,player)!=2)
-		return notify_fail("指令格式 : tdel <类型> <玩家ID>\n");
+		return notify_fail("鎸囦护鏍煎紡 : tdel <绫诲瀷> <鐜╁ID>\n");
 	if (TOPTEN_D->topten_del(player,type)!=-1)
-	 write("已经完成删除。\n");
+	 write("宸茬粡瀹屾垚鍒犻櫎銆俓n");
 	return 1;
 }
 
 int help(object me)
 {
 write(@HELP
-指令格式 : tdel <类型> <玩家ID>
+鎸囦护鏍煎紡 : tdel <绫诲瀷> <鐜╁ID>
 HELP
     );
     return 1;

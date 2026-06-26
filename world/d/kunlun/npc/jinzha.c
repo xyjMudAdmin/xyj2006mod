@@ -3,15 +3,15 @@ inherit F_MASTER;
 #include <ansi.h>
 void create()
 {
-       set_name("½ðß¸", ({"jin zha", "jin", "zha", "master"}));
+       set_name("é‡‘å’", ({"jin zha", "jin", "zha", "master"}));
        set("long",
-"Àî¾´µÄ´ó¶ù×Ó£¬ÓñÐé¹¬Èý´úÈ¼µÆµÄµÜ×Ó¡£\n");
-       set("title", "À¥ÂØÉ½ÓñÐé¶´µÚÈý´úµÜ×Ó");
-       set("gender", "ÄÐÐÔ");
+"æŽæ•¬çš„å¤§å„¿å­ï¼ŒçŽ‰è™šå®«ä¸‰ä»£ç‡ƒç¯çš„å¼Ÿå­ã€‚\n");
+       set("title", "æ˜†ä»‘å±±çŽ‰è™šæ´žç¬¬ä¸‰ä»£å¼Ÿå­");
+       set("gender", "ç”·æ€§");
        set("age", 20);
        set("class", "shen");
        set("attitude", "friendly");
-//       set("rank_info/respect", "ÏÉ¿Í");
+//       set("rank_info/respect", "ä»™å®¢");
        set("per", 40);
        set("int", 40);
        set("max_kee", 3000);
@@ -48,11 +48,11 @@ void create()
              
    set("chat_chance",5);
    set("chat_msg", ({
-        HIM"½ðß¸ËµµÀ:ÓÐË­¿ÉÔ¸ÒâÖúÎÒ½ªÊ¦ÊåÒ»±ÛÖ®Á¦£¡\n"NOR,
+        HIM"é‡‘å’è¯´é“:æœ‰è°å¯æ„¿æ„åŠ©æˆ‘å§œå¸ˆå”ä¸€è‡‚ä¹‹åŠ›ï¼\n"NOR,
         }));
 
 
-create_family("À¥ÂØÉ½ÓñÐé¶´", 3, "µÜ×Ó");
+create_family("æ˜†ä»‘å±±çŽ‰è™šæ´ž", 3, "å¼Ÿå­");
 setup();
 
         carry_object("/d/obj/cloth/linen")->wear();
@@ -64,10 +64,10 @@ void attempt_apprentice(object ob)
 /*        
          {*/
           command("curtain");
-          command("say ºÃ£¡" + RANK_D->query_respect(ob) + "Í¶ÈëÎÒµÄÃÅÏÂ£¬ËûÈÕ±ØÓÐËù³É£¡\n");
+          command("say å¥½ï¼" + RANK_D->query_respect(ob) + "æŠ•å…¥æˆ‘çš„é—¨ä¸‹ï¼Œä»–æ—¥å¿…æœ‰æ‰€æˆï¼\n");
           command("recruit " + ob->query("id") );
-          message("system", HIY"À¥ÂØÉ½ÓñÐé¶´ÓÖ¶àÁËÒ»¸öµÜ×Ó  "+this_player()->name()+HIW"
-                     À¥ÂØÉ½ÓñÐé¶´µÄÊÆÁ¦¼ÓÇ¿ÁË¡£\n"NOR,users());
+          message("system", HIY"æ˜†ä»‘å±±çŽ‰è™šæ´žåˆå¤šäº†ä¸€ä¸ªå¼Ÿå­  "+this_player()->name()+HIW"
+                     æ˜†ä»‘å±±çŽ‰è™šæ´žçš„åŠ¿åŠ›åŠ å¼ºäº†ã€‚\n"NOR,users());
           ob->set("class", "shen");
 
 //     }

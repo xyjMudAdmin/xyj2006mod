@@ -7,16 +7,16 @@ int timer_sit(object ob);
 
 void create ()
 {
-  set ("short", "Èý²æ¿Ú");
+  set ("short", "ä¸‰å‰å£");
   set ("long", @LONG
  
-  ÕâÀïÊÇ°×¹ÇÉ½ÓëÆ½¶¥É½·Ö½çµÄµØ·½£¬ÒÔÇ°¾­³£ÓÐÉÌÈËÀ´
-Íù£¬ºóÀ´°×¹ÇÉ½³öÁË¸ö°×¹Ç¾«£¬³ÔÁËÎÞÊý¹ýÍùÐÐÈË£¬ÓÚÊÇ
-ÔÙÒ²Ã»ÓÐÐÐÈË¸ÒÍùÕâÌõÂ·×ßÁË¡£
-  ÍùÎ÷¾ÍÊÇÍë×ÓÉ½ºÍÆ½¶¥É½£¬Íù±±ÊÇ°×¹ÇÉ½£¬Ô¶Ô¶¿´È¥£¬
-°×¹ÇÉ½ÒõÆøÖØÖØ£¬Á¬Ò«ÈËµÄÑ×ÑôÒ²ÕÕ²»Í¸¡£
-  ±ßÉÏÓÐÒ»¿éÆ½»¬µÄÉ½Ê¯(stone)£¬¿´À´¿ÉÒÔÈÃ¹ýÍùÐÐÈË
-×ßÀÛÁË×øÏÂÐÝÏ¢Ò»Õó¡£
+  è¿™é‡Œæ˜¯ç™½éª¨å±±ä¸Žå¹³é¡¶å±±åˆ†ç•Œçš„åœ°æ–¹ï¼Œä»¥å‰ç»å¸¸æœ‰å•†äººæ¥
+å¾€ï¼ŒåŽæ¥ç™½éª¨å±±å‡ºäº†ä¸ªç™½éª¨ç²¾ï¼Œåƒäº†æ— æ•°è¿‡å¾€è¡Œäººï¼ŒäºŽæ˜¯
+å†ä¹Ÿæ²¡æœ‰è¡Œäººæ•¢å¾€è¿™æ¡è·¯èµ°äº†ã€‚
+  å¾€è¥¿å°±æ˜¯ç¢—å­å±±å’Œå¹³é¡¶å±±ï¼Œå¾€åŒ—æ˜¯ç™½éª¨å±±ï¼Œè¿œè¿œçœ‹åŽ»ï¼Œ
+ç™½éª¨å±±é˜´æ°”é‡é‡ï¼Œè¿žè€€äººçš„ç‚Žé˜³ä¹Ÿç…§ä¸é€ã€‚
+  è¾¹ä¸Šæœ‰ä¸€å—å¹³æ»‘çš„å±±çŸ³(stone)ï¼Œçœ‹æ¥å¯ä»¥è®©è¿‡å¾€è¡Œäºº
+èµ°ç´¯äº†åä¸‹ä¼‘æ¯ä¸€é˜µã€‚
 LONG);
 
   set("outdoors", __DIR__"");
@@ -26,7 +26,7 @@ LONG);
   "eastup":__DIR__"xiapolu3",
 ]));
     set("item_desc",([
-            "stone" : "ÕâÊÇÒ»¿é³¤Èý³ß£¬¿íÁ½³ßµÄÊ¯Í·£¬³¯ÌìÄÇÃæÒÑ¾­±»¹ýÍùÐÐÈËÄ¥×øµÃºÜÆ½»¬ÁË\n",
+            "stone" : "è¿™æ˜¯ä¸€å—é•¿ä¸‰å°ºï¼Œå®½ä¸¤å°ºçš„çŸ³å¤´ï¼Œæœå¤©é‚£é¢å·²ç»è¢«è¿‡å¾€è¡Œäººç£¨åå¾—å¾ˆå¹³æ»‘äº†\n",
                             ]));
   setup();
 }
@@ -41,14 +41,14 @@ int do_sit(string arg)
 {
    object who=this_player();
      object where=this_object();
-    if(!arg)   return notify_fail("ÄãÒª×øÊ²Ã´Ê¯Í·£¿\n");
-    if(arg!="stone"&&arg!="Ê¯Í·"&&arg!="É½Ê¯"&&arg!="shitou")
-        return notify_fail("ÄãÒª×øÊ²Ã´£¿\n");
+    if(!arg)   return notify_fail("ä½ è¦åä»€ä¹ˆçŸ³å¤´ï¼Ÿ\n");
+    if(arg!="stone"&&arg!="çŸ³å¤´"&&arg!="å±±çŸ³"&&arg!="shitou")
+        return notify_fail("ä½ è¦åä»€ä¹ˆï¼Ÿ\n");
        if(who->query_temp("has_sitted"))
-          return notify_fail("Äã²»ÊÇÒÑ¾­×ø×ÅÁËÂð£¿\n");
+          return notify_fail("ä½ ä¸æ˜¯å·²ç»åç€äº†å—ï¼Ÿ\n");
        if(where->query("has_sitted")) 
-         return notify_fail("ÉÏÃæÒÑ¾­×øÁËÈË£¡\n");
-  message_vision("\n$NÍùÏÂÒ»×ø£¬×øµ½É½Ê¯ÉÏ¡£\n",who);
+         return notify_fail("ä¸Šé¢å·²ç»åäº†äººï¼\n");
+  message_vision("\n$Nå¾€ä¸‹ä¸€åï¼Œååˆ°å±±çŸ³ä¸Šã€‚\n",who);
        where->set("has_sitted",1);
        who->set_temp("has_sitted",1);
     remove_call_out("timer_sit");
@@ -76,11 +76,11 @@ int valid_leave (object who, string dir)
      object where=this_object();
          who->delete_temp("has_sitted");
          where->delete("has_sitted");
-         message_vision("$NÕ¾ÁËÆðÀ´£¡\n",who);
+         message_vision("$Nç«™äº†èµ·æ¥ï¼\n",who);
    if(dir!="northup")  return ::valid_leave(who,dir);
       lingfu=present("lingfu",who);
   if(!lingfu||!who->query_temp("obstacle/baigudong_lingfu_getted"))
-       return notify_fail("Í»È»Ò»ÕóÕÎÎíÆËÀ´£¬ÄãÒ»¸öõÔõÄ£¬Ë¤µ½ÔÚµØÉÏ£¡\n");
+       return notify_fail("çªç„¶ä¸€é˜µç˜´é›¾æ‰‘æ¥ï¼Œä½ ä¸€ä¸ªè¸‰è·„ï¼Œæ‘”åˆ°åœ¨åœ°ä¸Šï¼\n");
        destruct(lingfu);
     who->delete_temp("obstacle/baigudong_lingfu_getted");
    return ::valid_leave(who,dir);

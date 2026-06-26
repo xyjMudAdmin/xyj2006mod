@@ -4,14 +4,14 @@ inherit ITEM;
 
 void create()
 {
-        set_name("×¥¹í·û", ({"ghost seal", "seal", "paper"}));
+        set_name("æŠ“é¬¼ç¬¦", ({"ghost seal", "seal", "paper"}));
 	set_weight(100);
 	if(clonep())
     		set_default_object(__FILE__);
   	else {
 
-        set("long","Ò»ÕÅ»­ÉÏÁË·ûÖäµÄÌÒ·ûÖ½¡£\n");
-        set("unit", "ÕÅ");
+        set("long","ä¸€å¼ ç”»ä¸Šäº†ç¬¦å’’çš„æ¡ƒç¬¦çº¸ã€‚\n");
+        set("unit", "å¼ ");
         set("value", 0);
 	set("no_put",1);
 	set("no_sell",1);
@@ -22,12 +22,12 @@ void create()
 string long()
 {
 	if(query("finished"))
-		return "Ò»ÕÅÓÉÖÓØ¸»¨ÁË¼¸µÀ·ûÖäµÄÌÒ·ûÖ½¡£\n"+
-		"ÒÑ¾­ÓĞÒ»Ö»¹í±»·ûÖä¸øÖÆ×¡ÁË¡£\n";
+		return "ä¸€å¼ ç”±é’Ÿé¦—èŠ±äº†å‡ é“ç¬¦å’’çš„æ¡ƒç¬¦çº¸ã€‚\n"+
+		"å·²ç»æœ‰ä¸€åªé¬¼è¢«ç¬¦å’’ç»™åˆ¶ä½äº†ã€‚\n";
 	if(stringp(query("desc")))
-		return "Ò»ÕÅÓÉÖÓØ¸»¨ÁË¼¸µÀ·ûÖäµÄÌÒ·ûÖ½¡£¿ÉÒÔ(burn)À´×¥¹í¡£\n"+
-		"Ö»¼ûÉÏÃæ»­×Å£º\n"+query("desc")+"\nÕâ¸öÑı¹ÖÉÏ´ÎËÆºõÔÚ"+query("where")
-		+"³öÏÖ¹ı¡£";
+		return "ä¸€å¼ ç”±é’Ÿé¦—èŠ±äº†å‡ é“ç¬¦å’’çš„æ¡ƒç¬¦çº¸ã€‚å¯ä»¥(burn)æ¥æŠ“é¬¼ã€‚\n"+
+		"åªè§ä¸Šé¢ç”»ç€ï¼š\n"+query("desc")+"\nè¿™ä¸ªå¦–æ€ªä¸Šæ¬¡ä¼¼ä¹åœ¨"+query("where")
+		+"å‡ºç°è¿‡ã€‚";
 }
 
 void init()
@@ -43,7 +43,7 @@ if( (int)this_object()->query("created") != 1 )
 }
 void destroy_it()
 {
-	message_vision("Ò»Õó·ç´µÀ´£¬" + (string)this_object()->query("name") + "Æ¬Æ¬ËéÂä£¬Ëæ·ç¶øÈ¥¡£\n", environment(this_object()));
+	message_vision("ä¸€é˜µé£å¹æ¥ï¼Œ" + (string)this_object()->query("name") + "ç‰‡ç‰‡ç¢è½ï¼Œéšé£è€Œå»ã€‚\n", environment(this_object()));
 	destruct(this_object());
 }
 
@@ -53,30 +53,30 @@ int do_burn(string arg)
 	string name;
 	
 	if(!arg||!id(arg))
-		return notify_fail("ÄãÒªÉÕÊ²Ã´£¿\n");
+		return notify_fail("ä½ è¦çƒ§ä»€ä¹ˆï¼Ÿ\n");
 	me=this_player();
 	
 	if(query("finished"))
-		return notify_fail("ÉÏÃæÒÑ¾­ÓĞÒ»Ö»¹íÁË£¬¿ì»ØÈ¥½»¸øÖÓØ¸°É¡£\n");
+		return notify_fail("ä¸Šé¢å·²ç»æœ‰ä¸€åªé¬¼äº†ï¼Œå¿«å›å»äº¤ç»™é’Ÿé¦—å§ã€‚\n");
 	if(!query("master")||query("master")!=me)
 	{
-		message_vision(RED"$N´óº°Ò»Éù¡°ÑıÄ§¹í¹Ö¿ìÏÖÉí¡±£¬ÊÖÒ»»Ó£¬¼À³öÁËÒ»ÕÅ×¥¹í·û¡£¡£¡£\n\n"NOR, me);
-		message_vision("½á¹ûÊ²Ã´¶¼Ã»ÓĞ·¢Éú¡£\n", me);
+		message_vision(RED"$Nå¤§å–Šä¸€å£°â€œå¦–é­”é¬¼æ€ªå¿«ç°èº«â€ï¼Œæ‰‹ä¸€æŒ¥ï¼Œç¥­å‡ºäº†ä¸€å¼ æŠ“é¬¼ç¬¦ã€‚ã€‚ã€‚\n\n"NOR, me);
+		message_vision("ç»“æœä»€ä¹ˆéƒ½æ²¡æœ‰å‘ç”Ÿã€‚\n", me);
 		destruct(this_object());
 		return 1;
 	}
 	
 	room=environment(me);
-	message_vision(RED"$N´óº°Ò»Éù¡°ÑıÄ§¹í¹Ö¿ìÏÖÉí¡±£¬ÊÖÒ»»Ó£¬¼À³öÁËÒ»ÕÅ×¥¹í·û¡£¡£¡£\n\n"NOR, me);
+	message_vision(RED"$Nå¤§å–Šä¸€å£°â€œå¦–é­”é¬¼æ€ªå¿«ç°èº«â€ï¼Œæ‰‹ä¸€æŒ¥ï¼Œç¥­å‡ºäº†ä¸€å¼ æŠ“é¬¼ç¬¦ã€‚ã€‚ã€‚\n\n"NOR, me);
 	if(file_name(room)+".c"!=query("file_name"))
 	{
-		message_vision("½á¹ûÊ²Ã´¶¼Ã»ÓĞ·¢Éú¡£\n", me);
+		message_vision("ç»“æœä»€ä¹ˆéƒ½æ²¡æœ‰å‘ç”Ÿã€‚\n", me);
 		destruct(this_object());
 		return 1;
 	}
-	name=({ "´óÍ·", "ÇàÃæ", "¶À½Ç", "ºì·¢"})[random(4)];
+	name=({ "å¤§å¤´", "é’é¢", "ç‹¬è§’", "çº¢å‘"})[random(4)];
 
-	message_vision(HIB"Ö»¼ûÒ»µÀÁÁ¹âÉÁ¹ı£¬"+name+"¹íÒÑ¾­±»×¥¹í·û¸øÖÆ×¡¡£\n"NOR, me);
+	message_vision(HIB"åªè§ä¸€é“äº®å…‰é—ªè¿‡ï¼Œ"+name+"é¬¼å·²ç»è¢«æŠ“é¬¼ç¬¦ç»™åˆ¶ä½ã€‚\n"NOR, me);
 	set("finished", 1);
 	return 1;
 }

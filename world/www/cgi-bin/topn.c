@@ -2,7 +2,7 @@
 	www/cgi-bin/top.c
 	Created by Ammy@YSZZ
 	2001/04/13
-	ÔÚÏß¸ßÊÖÅÅĞĞ°ñ
+	åœ¨çº¿é«˜æ‰‹æ’è¡Œæ¦œ
 */	
 
 #include <mudlib.h>
@@ -24,7 +24,7 @@ string gateway(string arg)
         str_f="/www/cgi-bin/inc_footer.c"->gateway();
         str =str_h;
         
-	str +="<div align=center><br>¡ù&nbsp;"+MUD_NAME+"¡ùÔÚÏß¸ßÊÖÅÅĞĞ°ñ</div>";
+	str +="<div align=center><br>â€»&nbsp;"+MUD_NAME+"â€»åœ¨çº¿é«˜æ‰‹æ’è¡Œæ¦œ</div>";
         str += "<table border=0 width='600' cellspacing=0 cellpadding=0 align=center>";
         str += "<tr><td bgcolor='black'> ";
         str +="<table border=0 width='100%' cellspacing=1 cellpadding=4>";        
@@ -33,8 +33,8 @@ string gateway(string arg)
       	list = sort_array(ob, (: top_list :));
 
 	str += "<tr bgcolor='whitesmoke' align=center>";
-	str += "<td width=50>Ãû´Î</td><td algin=center width=200>¸ß&nbsp;&nbsp;&nbsp;&nbsp;ÊÖ</td>";
-	str += "<td width=300>ÃÅ&nbsp;&nbsp;&nbsp;&nbsp;ÅÉ</td><td width=50>ÆÀ¼Û</td>";
+	str += "<td width=50>åæ¬¡</td><td algin=center width=200>é«˜&nbsp;&nbsp;&nbsp;&nbsp;æ‰‹</td>";
+	str += "<td width=300>é—¨&nbsp;&nbsp;&nbsp;&nbsp;æ´¾</td><td width=50>è¯„ä»·</td>";
 	str += "</tr>";
 	
         for (i = 0 ;i < 10 ; i++) 
@@ -54,7 +54,7 @@ string gateway(string arg)
 				lower_case(list[i]->query("id")),
                 		list[i]->query("name"),
                 		capitalize(list[i]->query("id")),
-                		list[i]->query("family")?list[i]->query("family/family_name"):"ÆÕÍ¨°ÙĞÕ",
+                		list[i]->query("family")?list[i]->query("family/family_name"):"æ™®é€šç™¾å§“",
        				get_score(list[i])
        			);
                 }

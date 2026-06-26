@@ -6,28 +6,28 @@ inherit SWORD;
 int do_install(string);
 int do_uninstall(string);
 
-string ori_long="Ò»°ÑÎåÑÕÁùÉ«µÄÏ¸½££¬½£ÉíÍäÍäÇúÇú£¬
-½£±ú´¦ËÆºõÓĞ¸ö»ú¹ØÄÜ×° (install) Ğ©°µÆ÷½øÈ¥¡£\n";
+string ori_long="ä¸€æŠŠäº”é¢œå…­è‰²çš„ç»†å‰‘ï¼Œå‰‘èº«å¼¯å¼¯æ›²æ›²ï¼Œ
+å‰‘æŸ„å¤„ä¼¼ä¹æœ‰ä¸ªæœºå…³èƒ½è£… (install) äº›æš—å™¨è¿›å»ã€‚\n";
 
 
 void create()
 {
-       set_name(HIC"Ìì"+HIM"Ä§"+HIB"ÇÙ"NOR, ({"tianmo qin","qin","sword"}));
+       set_name(HIC"å¤©"+HIM"é­”"+HIB"ç´"NOR, ({"tianmo qin","qin","sword"}));
 	set_weight(4000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
                 set("long",ori_long);
                 set("orilong",ori_long);
-                set("unit", "°Ñ");
+                set("unit", "æŠŠ");
                 set("no_put",1);
 //                set("no_give",1);
                 set("no_zm",1);
 
                 set("value", 0);
                 set("material", "steel");
-                set("wield_msg", "$NÀäĞ¦Ò»Éù£¬´Ó±³ºóÄÃ³öÁËÌìÄ§ÇÙ¡£\n");
-                set("unwield_msg", "$N½«ÊÖÖĞµÄÌìÄ§ÇÙ²å»ØÇÊÖĞ£¬×ì½Ç¶àÁËÒ»Ë¿Ğ¦Òâ¡£\n");
+                set("wield_msg", "$Nå†·ç¬‘ä¸€å£°ï¼Œä»èƒŒåæ‹¿å‡ºäº†å¤©é­”ç´ã€‚\n");
+                set("unwield_msg", "$Nå°†æ‰‹ä¸­çš„å¤©é­”ç´æ’å›é˜ä¸­ï¼Œå˜´è§’å¤šäº†ä¸€ä¸ç¬‘æ„ã€‚\n");
 
                 set("anqi/allow", 1);
                 set("anqi/max", 100);
@@ -51,38 +51,38 @@ int do_install(string arg)
    object aq;
    int remain;
 
-   if( !arg)  return notify_fail("ÄãÏë×°Ê²Ã´£¿\n");
+   if( !arg)  return notify_fail("ä½ æƒ³è£…ä»€ä¹ˆï¼Ÿ\n");
   if (who->is_busy() || who->query_temp("doing_xiudao") ||        who->query_temp("pending/exercising"))
- 	return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ¡£\n");
+ 	return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢ã€‚\n");
 
    aq=present(arg, who);
    if (! present(arg, who)) 
-        return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâ¶«Î÷¡£\n");
-   else if( aq->query("name") == me->query("name") ) return notify_fail("×°×Ô¼º£¿\n");
-   else if (aq->query("name") != "ÒøÕë" && aq->query("name") != "¶¾Õë" && aq->query("name") != "¿×È¸ôá") 
-        return notify_fail("ÕâÍæÒÕÌ«´óÁË£¬×°²»½øÈ¥¡£\n");
+        return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™ä¸œè¥¿ã€‚\n");
+   else if( aq->query("name") == me->query("name") ) return notify_fail("è£…è‡ªå·±ï¼Ÿ\n");
+   else if (aq->query("name") != "é“¶é’ˆ" && aq->query("name") != "æ¯’é’ˆ" && aq->query("name") != "å­”é›€ç¿") 
+        return notify_fail("è¿™ç©è‰ºå¤ªå¤§äº†ï¼Œè£…ä¸è¿›å»ã€‚\n");
    else if (me->query("anqi/now") == me->query("anqi/max"))
-        return notify_fail(me->query("name")+"ÒÑ¾­×°Âú°µÆ÷ÁË¡£\n");
+        return notify_fail(me->query("name")+"å·²ç»è£…æ»¡æš—å™¨äº†ã€‚\n");
    else if (me->query("anqi/now") >0 && 
             me->query("anqi/type") != aq->query("name") )
-        return notify_fail(me->query("name")+"²»ÄÜ×°²»Í¬µÄ°µÆ÷¡£\n");
+        return notify_fail(me->query("name")+"ä¸èƒ½è£…ä¸åŒçš„æš—å™¨ã€‚\n");
    else  
      {
-     message_vision( "$N´ò¿ª"+me->query("name")+"µÄ»ú¹Ø£¬½«Ò»"+aq->query("unit")+aq->query("name")+"×°ÁË½øÈ¥¡£\n",who);
+     message_vision( "$Næ‰“å¼€"+me->query("name")+"çš„æœºå…³ï¼Œå°†ä¸€"+aq->query("unit")+aq->query("name")+"è£…äº†è¿›å»ã€‚\n",who);
 
      if (me->query("anqi/now") ==0) me->set("anqi/type",aq->query("name"));
      if (me->query("anqi/now") + aq->query_amount() > me->query("anqi/max")) 
          {
          remain=me->query("anqi/now") + aq->query_amount() - me->query("anqi/max");
          me->set("anqi/now",me->query("anqi/max"));
-         me->set("long",me->query("orilong")+"ÀïÃæÒÑ¾­×°ÁË" +chinese_number(me->query("anqi/now"))+aq->query("base_unit")+aq->query("name")+"£¬Ïë²ğµôÓÃuninstall¡£\n");
+         me->set("long",me->query("orilong")+"é‡Œé¢å·²ç»è£…äº†" +chinese_number(me->query("anqi/now"))+aq->query("base_unit")+aq->query("name")+"ï¼Œæƒ³æ‹†æ‰ç”¨uninstallã€‚\n");
          aq->set_amount(remain);
          }
      else 
          {
          me->set("anqi/now",me->query("anqi/now") + aq->query_amount());
-         me->set("long",me->query("orilong")+"ÀïÃæÒÑ¾­×°ÁË"
-           +chinese_number(me->query("anqi/now"))+aq->query("base_unit")+aq->query("name")+"£¬Ïë²ğµôÓÃuninstall¡£\n");
+         me->set("long",me->query("orilong")+"é‡Œé¢å·²ç»è£…äº†"
+           +chinese_number(me->query("anqi/now"))+aq->query("base_unit")+aq->query("name")+"ï¼Œæƒ³æ‹†æ‰ç”¨uninstallã€‚\n");
          destruct(aq);
          }
      return 1;
@@ -96,19 +96,19 @@ int do_uninstall(string arg)
    object who=this_player();
 
   if (who->is_busy() || who->query_temp("doing_xiudao") ||        who->query_temp("pending/exercising"))
-      return notify_fail("ÄãÏÖÔÚÕıÃ¦×ÅÄØ¡£\n");
-   if( !this_object()->id(arg) ) return notify_fail("ÄãÏë²ğÊ²Ã´£¿\n");
-   else if (me->query("anqi/now") ==0) return notify_fail(me->query("name")+"ÀïÃæÊ²Ã´Ò²Ã»ÓĞ¡£\n");
+      return notify_fail("ä½ ç°åœ¨æ­£å¿™ç€å‘¢ã€‚\n");
+   if( !this_object()->id(arg) ) return notify_fail("ä½ æƒ³æ‹†ä»€ä¹ˆï¼Ÿ\n");
+   else if (me->query("anqi/now") ==0) return notify_fail(me->query("name")+"é‡Œé¢ä»€ä¹ˆä¹Ÿæ²¡æœ‰ã€‚\n");
    else 
      {
-      if (me->query("anqi/type") =="ÒøÕë") ob=new("/d/obj/weapon/throwing/yinzhen");
-//      else if (me->query("anqi/type") =="¿×È¸ôá") ob=new("/d/obj/weapon/throwing/kongqueling");
+      if (me->query("anqi/type") =="é“¶é’ˆ") ob=new("/d/obj/weapon/throwing/yinzhen");
+//      else if (me->query("anqi/type") =="å­”é›€ç¿") ob=new("/d/obj/weapon/throwing/kongqueling");
       else ob=new("/d/obj/weapon/throwing/kongqueling");
       ob->set_amount(me->query("anqi/now"));
       ob->move(who);
       me->set("long",ori_long);
       me->set("anqi/now", 0);
-      message_vision("$N´Ó"+me->query("name")+"ÀïÃæ²ğ³öÒ»"+ob->query("unit")+ob->query("name")+"¡£\n", who);
+      message_vision("$Nä»"+me->query("name")+"é‡Œé¢æ‹†å‡ºä¸€"+ob->query("unit")+ob->query("name")+"ã€‚\n", who);
 //      who->start_busy(3);
       return 1;               
      }

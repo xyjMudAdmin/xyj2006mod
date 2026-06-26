@@ -1,5 +1,5 @@
-//Æø½£Ö¸(qijian)--´óÑÅ¹Å½£·¨
-//lestat /6/5/2001¸Ä±à×ÔÁùÂöÉñ¼ı
+//æ°”å‰‘æŒ‡(qijian)--å¤§é›…å¤å‰‘æ³•
+//lestat /6/5/2001æ”¹ç¼–è‡ªå…­è„‰ç¥ç®­
 
 #include <ansi.h>
 inherit SSERVER;
@@ -17,33 +17,33 @@ int perform(object me, object target)
         if(!me->query_skill("daya-jian", 1)) return 0;  
         
     if (me->query("mark/dayagett")!= 1)
-      return notify_fail("ÄãÎ´ÁìÎò¹ı´óÑÅ¹Å½£Æ×,ÔõÃ´Ò²¸ã²»¶®¡£\n"); 
+      return notify_fail("ä½ æœªé¢†æ‚Ÿè¿‡å¤§é›…å¤å‰‘è°±,æ€ä¹ˆä¹Ÿæä¸æ‡‚ã€‚\n"); 
         if(((int)me->query_skill("daya-jian", 1) < 150 ||
             (int)me->query_skill("sword", 1) < 150) && 
             !me->query_skill("force"))
-                return notify_fail("ÄãµÄ½£Êõ»ù±¾¹¦·ò»¹²»¹»æµÊì£¬¾ÍÏëÂÒÓÃ¡¸Æø½£Ö¸¡¹£¿\n");
+                return notify_fail("ä½ çš„å‰‘æœ¯åŸºæœ¬åŠŸå¤«è¿˜ä¸å¤Ÿå¨´ç†Ÿï¼Œå°±æƒ³ä¹±ç”¨ã€Œæ°”å‰‘æŒ‡ã€ï¼Ÿ\n");
 
 //        if(!me->query_skill("beiming-shengong", 1))
 //           if(me->query_skill("kurong-changong", 1) <100)
-//                return notify_fail("ÒÔÄãÏÖÔÚµÄÄÚ¹¦ĞŞÎª»¹Ê¹²»³ö¡¸ÁùÂöÉñ½£¡¹À´¡£\n");        
+//                return notify_fail("ä»¥ä½ ç°åœ¨çš„å†…åŠŸä¿®ä¸ºè¿˜ä½¿ä¸å‡ºã€Œå…­è„‰ç¥å‰‘ã€æ¥ã€‚\n");        
          
 //        if (me->query_skill_mapped("force") != "beiming-shengong" )
 //           if (me->query_skill_mapped("force") != "kurong-changong")
-//                return notify_fail("ÄãËùÊ¹ÓÃµÄÄÚ¹¦²»¶Ô¡£\n"); 
+//                return notify_fail("ä½ æ‰€ä½¿ç”¨çš„å†…åŠŸä¸å¯¹ã€‚\n"); 
       
         if( (int)me->query("max_force") < 2500 )
-                return notify_fail("ÄãµÄÄÚÁ¦ĞŞÎªÌ«Èõ£¬¸ù±¾Ê¹²»³ö¡¸Æø½£Ö¸¡¹À´£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¿®ä¸ºå¤ªå¼±ï¼Œæ ¹æœ¬ä½¿ä¸å‡ºã€Œæ°”å‰‘æŒ‡ã€æ¥ï¼\n");
         if( (int)me->query("force") < 1000 )
-                return notify_fail("ÄãµÄÕæÆø²»¹»£¡\n");
-        if(me->query_temp("start_qijian")) return notify_fail("ÄãÒÑ¾­ÔÚÔËÓÃÆø½£Ö¸µÄÎŞĞÎ½£ÆøÁË£¡\n");
+                return notify_fail("ä½ çš„çœŸæ°”ä¸å¤Ÿï¼\n");
+        if(me->query_temp("start_qijian")) return notify_fail("ä½ å·²ç»åœ¨è¿ç”¨æ°”å‰‘æŒ‡çš„æ— å½¢å‰‘æ°”äº†ï¼\n");
 
         if( !target ) target = offensive_target(me);
         if( !target || !target->is_character()
            || !me->is_fighting(target) || !living(target) )
-                return notify_fail("¡¸Æø½£Ö¸¡¹Ö»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œæ°”å‰‘æŒ‡ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
 
-//        tell_object(me, HIW"\nÄãÏÈĞĞ´æÄî£¬ÊÖÖĞ³¤½£ÍÑÊÖ·ÉÆğ,È»ºó¹ÄÆø³öÖ¸£¬ÄÚ¾¢ÕæÆø²ª·¢£¬¿ªÊ¼ÔËÓÃÆø½£Ö¸£¡\n"NOR);
-        msg = HIW"\n$NÏÈĞĞ´æÄî£¬ÊÖÖĞ$wÍÑÊÖ·ÉÆğ£¬ÈÆÖÜÉíÅÌĞı·ÉÎè£¬È»ºó¹ÄÆø³öÖ¸£¬ÄÚ¾¢ÕæÆø²ª·¢£¬¿ªÊ¼ÔËÓÃÆø½£Ö¸£¡\n" NOR;
+//        tell_object(me, HIW"\nä½ å…ˆè¡Œå­˜å¿µï¼Œæ‰‹ä¸­é•¿å‰‘è„±æ‰‹é£èµ·,ç„¶åé¼“æ°”å‡ºæŒ‡ï¼Œå†…åŠ²çœŸæ°”å‹ƒå‘ï¼Œå¼€å§‹è¿ç”¨æ°”å‰‘æŒ‡ï¼\n"NOR);
+        msg = HIW"\n$Nå…ˆè¡Œå­˜å¿µï¼Œæ‰‹ä¸­$wè„±æ‰‹é£èµ·ï¼Œç»•å‘¨èº«ç›˜æ—‹é£èˆï¼Œç„¶åé¼“æ°”å‡ºæŒ‡ï¼Œå†…åŠ²çœŸæ°”å‹ƒå‘ï¼Œå¼€å§‹è¿ç”¨æ°”å‰‘æŒ‡ï¼\n" NOR;
 		msg=replace_string(msg,"$w",weapon->query("name"));
 		message_vision(msg, me, target);
 		me->set_temp("start_qijian", 1);
@@ -64,7 +64,7 @@ int checking(object me)
 {
         if(me->query_temp("start_qijian")){
               me->delete_temp("start_qijian");
-              tell_object(me, HIW"\nÄãÄÚ¾¢ÔËĞĞÒ»ÖÜÌì£¬½«Æø½£Ö¸µÄÕĞÊıÓÃÁËÒ»±é£¡\n"NOR);
+              tell_object(me, HIW"\nä½ å†…åŠ²è¿è¡Œä¸€å‘¨å¤©ï¼Œå°†æ°”å‰‘æŒ‡çš„æ‹›æ•°ç”¨äº†ä¸€éï¼\n"NOR);
               }
         return 1;
 }
@@ -84,50 +84,50 @@ int check_qijian(object me, object target)
         "t_msg" : target_msg[random(2)],
         "damage" : 5,
         "lvl" : 0,
-        "skill_name" : "ÅÌ¸ı½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "ç›˜åºšå‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 ([      "action" : qijian_msg[3+random(2)],
         "t_msg" : target_msg[2+random(2)],
         "damage" : 6,
         "lvl" : 30,
-        "skill_name" : "±ÏÃü½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "æ¯•å‘½å‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 ([      "action" : qijian_msg[5+random(4)],
         "t_msg" : target_msg[4+random(2)],
         "damage" : 6,
         "lvl" : 60,
-        "skill_name" : "ØèÃü½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "ç½”å‘½å‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 ([      "action" : qijian_msg[9+random(3)],
         "t_msg" : target_msg[6+random(2)],
         "damage" : 4,
         "lvl" : 90,
-        "skill_name" : "ÖÁ³Ï½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "è‡³è¯šå‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 ([      "action" : qijian_msg[12+random(4)],
         "t_msg" : target_msg[8+random(2)],
         "damage" : 3,
         "lvl" : 120,
-        "skill_name" : "î­ÃÉ½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "ç½è’™å‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 ([      "action" : qijian_msg[16+random(3)],
         "t_msg" : target_msg[10+random(2)],
         "damage" : 7,
         "lvl" : 150,
-        "skill_name" : "Ö¹ê«½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "æ­¢æˆ¢å‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 ([      "action" : qijian_msg[random(sizeof(qijian_msg))],
         "t_msg" : target_msg[random(sizeof(target_msg))],
         "damage" : 2+random(8),
         "lvl" : 200,
-        "skill_name" : "´óÑÅ½£",
-        "damage_type" : "´ÌÉË"
+        "skill_name" : "å¤§é›…å‰‘",
+        "damage_type" : "åˆºä¼¤"
 ]),
 });
 
@@ -158,12 +158,12 @@ int check_qijian(object me, object target)
                 }
 //        if (me->query_skill_mapped("force") != "beiming-shengong" )
 //           if (me->query_skill_mapped("force") != "kurong-changong"){
-//                tell_object(me,"Äã±ä»»ÁËÄÚ¹¦£¬ÎŞ·¨ÔÙÊ¹ÓÃ¡¸ÁùÂöÉñ½£¡¹½øĞĞ¹¥»÷ÁË¡£\n"); 
+//                tell_object(me,"ä½ å˜æ¢äº†å†…åŠŸï¼Œæ— æ³•å†ä½¿ç”¨ã€Œå…­è„‰ç¥å‰‘ã€è¿›è¡Œæ”»å‡»äº†ã€‚\n"); 
 //                me->delete_temp("start_qijian");
 //                return 1;
 //                }   */
         if(force < 500){
-                tell_object(me,"Äã·¢ÏÖ×Ô¼ºÏÖÔÚµÄÕæÆøÌ«Èõ£¬ÒÑ¾­²»¹»Ê¹³ö¡¸Æø½£Ö¸¡¹ÁË¡£\n");           
+                tell_object(me,"ä½ å‘ç°è‡ªå·±ç°åœ¨çš„çœŸæ°”å¤ªå¼±ï¼Œå·²ç»ä¸å¤Ÿä½¿å‡ºã€Œæ°”å‰‘æŒ‡ã€äº†ã€‚\n");           
                 me->delete_temp("start_qijian");
                 return 1;
                 }      
@@ -198,7 +198,7 @@ int check_qijian(object me, object target)
 //			 if(objectp(wep)){
                    if(me->query("force") < target->query("force")/2){
                         me->start_busy(1);
-                        msg = HIY"½á¹ûÖ»ÌıßÑµÄÒ»Éù£¬$nÓÃÊÖÖĞ$W"HIY"¾¹È»½ÓÏÂÁËÄÇ$w£¡\n" NOR;                        
+                        msg = HIY"ç»“æœåªå¬å“çš„ä¸€å£°ï¼Œ$nç”¨æ‰‹ä¸­$W"HIY"ç«Ÿç„¶æ¥ä¸‹äº†é‚£$wï¼\n" NOR;                        
                         }
                    else if(me->query("force") >= target->query("force")*2){
                          if(wep->query("rigidity") >= 3){
@@ -206,18 +206,18 @@ int check_qijian(object me, object target)
                                wep->move(environment(target));
                                target->receive_damage("kee", 50);  
                                target->receive_wound("kee", 25);      
-                               msg = HIW"½á¹ûÖ»ÌıÅ¾µÄÒ»Éù£¬$nÄÃÄó²»×¡$W"HIW"±»ÍÑÊÖÕğ·É£¬»¢¿ÚÒ²ÔÚÃÍÁÒ×²»÷ÏÂÕğÁÑ£¡\n" NOR;
+                               msg = HIW"ç»“æœåªå¬å•ªçš„ä¸€å£°ï¼Œ$næ‹¿æä¸ä½$W"HIW"è¢«è„±æ‰‹éœ‡é£ï¼Œè™å£ä¹Ÿåœ¨çŒ›çƒˆæ’å‡»ä¸‹éœ‡è£‚ï¼\n" NOR;
                                target->reset_action();
                                }
                          else{
                                 me->start_busy(1);
-                                msg = HIW"½á¹ûÖ»ÌıÅÄµÄÒ»ÉùÏì£¬$nÊÖÖĞ$W"HIW"Îª$NµÄ$wËù¶Ï£¬»¯Îª´çĞíµÄ¶şÈıÊ®½Ø£¬·ÉÉÏ°ë¿Õ£¬ÉÁ³öµãµã°×¹â£¡\n" NOR;
+                                msg = HIW"ç»“æœåªå¬æ‹çš„ä¸€å£°å“ï¼Œ$næ‰‹ä¸­$W"HIW"ä¸º$Nçš„$wæ‰€æ–­ï¼ŒåŒ–ä¸ºå¯¸è®¸çš„äºŒä¸‰åæˆªï¼Œé£ä¸ŠåŠç©ºï¼Œé—ªå‡ºç‚¹ç‚¹ç™½å…‰ï¼\n" NOR;
                                 msg = replace_string(msg, "$W", wep->name());
                                 wep->unequip();
                                 wep->move(environment(target));
-                                wep->set("name", wep->query("name")+"ËéÆ¬");
+                                wep->set("name", wep->query("name")+"ç¢ç‰‡");
                                 wep->set("value", 0);
-                                wep->set("unit", "Ğ©");
+                                wep->set("unit", "äº›");
                                 wep->delete("long");
                                 wep->set("weapon_prop", 0);
                                 target->reset_action();
@@ -226,17 +226,17 @@ int check_qijian(object me, object target)
                    else {       
                          if(wep->query("rigidity") >= 8){
                                 me->start_busy(1);
-                                msg = HIY"½á¹ûÖ»ÌıÒ»Éù´óÏì£¬$W"HIY"ÔÚ$wµÄ³å»÷ÏÂ²»×¡²ü¶¶£¬·É»¨ËÄ½¦£¡\n" NOR;
+                                msg = HIY"ç»“æœåªå¬ä¸€å£°å¤§å“ï¼Œ$W"HIY"åœ¨$wçš„å†²å‡»ä¸‹ä¸ä½é¢¤æŠ–ï¼Œé£èŠ±å››æº…ï¼\n" NOR;
                                 }
                          else{
                                 me->start_busy(1);
                                 wep->move(environment(target));  
-                                msg = HIW"$n»ÅÃ¦¾Ù$W"HIW"Ò»µ²£¬µ±µÄÒ»Éùºó£¬ÄÇ"+wep->query("unit")+"$W"HIW"ÓÖ±»Õğ·É£¡\n" NOR;
+                                msg = HIW"$næ…Œå¿™ä¸¾$W"HIW"ä¸€æŒ¡ï¼Œå½“çš„ä¸€å£°åï¼Œé‚£"+wep->query("unit")+"$W"HIW"åˆè¢«éœ‡é£ï¼\n" NOR;
                                 target->reset_action();
                                 }
                          }
                    msg = replace_string(msg, "$W", wep->name());
-                   msg = replace_string(msg, "$w", "ÎŞĞÎ½£Æø");          
+                   msg = replace_string(msg, "$w", "æ— å½¢å‰‘æ°”");          
                    message_vision(msg, me, target);
                    call_out("check_qijian", 2+random(8-j), me, target);
                    }
@@ -247,10 +247,10 @@ int check_qijian(object me, object target)
                    msg = damage_msg(damage, act["damage_type"]);
                    msg += "( $n"+eff_status_msg(p)+" )\n";
                    msg = replace_string(msg, "$l", limb);
-                   msg = replace_string(msg, "$w", "ÎŞĞÎ½£Æø");          
+                   msg = replace_string(msg, "$w", "æ— å½¢å‰‘æ°”");          
                    message_vision(msg, me, target);
                    if(wizardp(me)) tell_object(me, "qijian_damage: "+damage+" \n");
-				   msg=HIB"\nµ«¼û¿ÕÖĞÀ¶¹âÉÁË¸£¬$wÔÚ¿ÕÖĞÅÌĞı,Ê±¶ø·É»Ø$NÊÖÖĞ¡£\n"NOR;
+				   msg=HIB"\nä½†è§ç©ºä¸­è“å…‰é—ªçƒï¼Œ$wåœ¨ç©ºä¸­ç›˜æ—‹,æ—¶è€Œé£å›$Næ‰‹ä¸­ã€‚\n"NOR;
 				   msg=replace_string(msg,"$w",weapon->query("name"));
 				   message_vision(msg, me, target);
                    call_out("check_qijian", 2+random(8-j), me, target);                   
@@ -258,7 +258,7 @@ int check_qijian(object me, object target)
             }
         else{
              me->start_busy(1);
-//             HIY"$NÈ«Á¦ÏòºóÒ»×İÒ»ÉÁ£¬Ğ×ÏÕÍò·ÖµØ±Ü¿ªÁËÄÇ¼±ËÙ¶øÀ´µÄÎŞĞÎ½£Æø£¡\n"NOR, target);
+//             HIY"$Nå…¨åŠ›å‘åä¸€çºµä¸€é—ªï¼Œå‡¶é™©ä¸‡åˆ†åœ°é¿å¼€äº†é‚£æ€¥é€Ÿè€Œæ¥çš„æ— å½¢å‰‘æ°”ï¼\n"NOR, target);
              dodge_skill = target->query_skill_mapped("dodge");
 	     if( !dodge_skill ) dodge_skill = "dodge";
              message_vision(SKILL_D(dodge_skill)->query_dodge_msg(target, 1), me, target);
@@ -270,7 +270,7 @@ int check_qijian(object me, object target)
            && !me->is_killing(target->query("id"))){
              me->remove_enemy(target);
              target->remove_enemy(me);
-             if (me->query("race") == "ÈËÀà") {
+             if (me->query("race") == "äººç±»") {
 				if (!me->query("mute") && target->query("mute"))
 					message_vision( winner_msg[random(sizeof(winner_msg)/2)], me, target);
 					if (me->query("mute") && !target->query("mute"))
@@ -293,7 +293,7 @@ int check_fight(object me, int amount, object weapon)
 
     else {
 	call_out("check_fight", 1, me, amount, weapon);
-	me->start_perform(1, "Æø½£Ö¸");
+	me->start_perform(1, "æ°”å‰‘æŒ‡");
     }
     return 1;
 }
@@ -308,11 +308,11 @@ private int remove_effect(object me, int amount)
     me->add_temp("apply/attack", -amount/2);
     me->delete_temp("start_qijian");
     if(living(me) && !me->is_ghost())
-        msg = HIB"\nÒ»µÀÀ¶¹âÉÁ¹ı£¬$w·É»Ø$NÊÖÖĞ£¡\n" NOR;
+        msg = HIB"\nä¸€é“è“å…‰é—ªè¿‡ï¼Œ$wé£å›$Næ‰‹ä¸­ï¼\n" NOR;
 		msg=replace_string(msg,"$w",weapon->query("name"));
 		message_vision(msg, me, target);
 //		msg=replace_string(msg,"$w",weapon->query("name"));
-//      message_vision(HIB"Ò»µÀÀ¶¹âÉÁ¹ı£¬$w·É»Ø$NÊÖÖĞ¡£\n"NOR, me);
+//      message_vision(HIB"ä¸€é“è“å…‰é—ªè¿‡ï¼Œ$wé£å›$Næ‰‹ä¸­ã€‚\n"NOR, me);
     return 0;
 }
 

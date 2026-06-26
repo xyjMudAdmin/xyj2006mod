@@ -8,15 +8,15 @@ void init()
 
 void create()
 {
-        string *order = ({HIC"ÖĞ»ª"NOR, HIC"´óÇ°ÃÅ"NOR, HIR"ÈáºÍ"+HIW"ÆßĞÇ"NOR, HIM"ºìËşÉ½"NOR, HIM"Íò±¦Â·"NOR, HIB"Ï£¶û¶Ù"NOR, 
-HIW"ÔÆÑÌ"NOR, HIY"Ê¥ÂŞÀ¼"NOR, HIY"ÂæÍÕ"NOR, HIG"ÈıÎå"NOR, HIG"ÓñÏª"NOR, HIR"ºìË«Ï²"NOR});
+        string *order = ({HIC"ä¸­å"NOR, HIC"å¤§å‰é—¨"NOR, HIR"æŸ”å’Œ"+HIW"ä¸ƒæ˜Ÿ"NOR, HIM"çº¢å¡”å±±"NOR, HIM"ä¸‡å®è·¯"NOR, HIB"å¸Œå°”é¡¿"NOR, 
+HIW"äº‘çƒŸ"NOR, HIY"åœ£ç½—å…°"NOR, HIY"éª†é©¼"NOR, HIG"ä¸‰äº”"NOR, HIG"ç‰æºª"NOR, HIR"çº¢åŒå–œ"NOR});
         set_name( (order[random(sizeof(order))]), ({ "xiang yan", "yan" }) );
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»ºĞÏãÑÌ£¬¿ÉÒÔ "+HIR"(xiyan) \n"NOR);
-                set("unit", "ºĞ");
+                set("long", "ä¸€ç›’é¦™çƒŸï¼Œå¯ä»¥ "+HIR"(xiyan) \n"NOR);
+                set("unit", "ç›’");
 //                   set("no_give", 1);
                   set("no_sell", 1);
                   set("no_get", 1);
@@ -31,27 +31,27 @@ int do_smoke()
         object obj = this_object();
 
         if(environment(obj) != me)
-                return notify_fail("ÄãÊÇÔÚ¿´ÑÌ°É£¿\n");
+                return notify_fail("ä½ æ˜¯åœ¨çœ‹çƒŸå§ï¼Ÿ\n");
         if(query("master") && query("master") != me->query("id"))
-                return notify_fail("ÕâÑÌÒÑ¾­µãÈ¼ÁË£¬¶øÇÒ²»ÊÇÄãµÄÑÌ¡£\n");
+                return notify_fail("è¿™çƒŸå·²ç»ç‚¹ç‡ƒäº†ï¼Œè€Œä¸”ä¸æ˜¯ä½ çš„çƒŸã€‚\n");
         add("count",-1);
 //        me->start_busy(1);
         me->add("sen", 50);
         switch(query("count")) {
-                case 1: message_vision("$NÃÍÎüÁËÒ»¿ÚÊ£ÏÂµÄ"+YEL"ÑÌÆ¨¹É"+NOR"£¬Á½¸ùÊÖÖ¸¼Ğ×¡Ò»µ¯£¬ÈÓµôÁËÑÌÍ·¡£\n", me);
+                case 1: message_vision("$NçŒ›å¸äº†ä¸€å£å‰©ä¸‹çš„"+YEL"çƒŸå±è‚¡"+NOR"ï¼Œä¸¤æ ¹æ‰‹æŒ‡å¤¹ä½ä¸€å¼¹ï¼Œæ‰”æ‰äº†çƒŸå¤´ã€‚\n", me);
                         break; 
-                case 2: message_vision("$NÍÂ³öÒ»´®"+HIC"ÑÌÈ¦"+NOR"£¬¿´×ÅËüÓÆÏĞµØÉ¢¿ª¡£\n", me);
+                case 2: message_vision("$Nåå‡ºä¸€ä¸²"+HIC"çƒŸåœˆ"+NOR"ï¼Œçœ‹ç€å®ƒæ‚ é—²åœ°æ•£å¼€ã€‚\n", me);
                         break;
-                case 3: message_vision("$N±ÕÉÏÑÛ¾¦£¬ÉîÉîµØÎüÁËÒ»¿Ú$n£¬ÓÖ´Ó±Ç¿×ÖĞÅç³öÀ´£º¡°Ë¬°¡£¡Ë¬°¡£¡¡±\n", me, obj);
+                case 3: message_vision("$Né—­ä¸Šçœ¼ç›ï¼Œæ·±æ·±åœ°å¸äº†ä¸€å£$nï¼Œåˆä»é¼»å­”ä¸­å–·å‡ºæ¥ï¼šâ€œçˆ½å•Šï¼çˆ½å•Šï¼â€\n", me, obj);
                         break;
-                case 4: message_vision("$NºİºİµÄÎüÁËÒ»¿Ú$n£¬´ó¸ÅÊÇÎüµÃÌ«ÃÍÁË£¬Ò»ÕÅÁ³ÕÇµÄÍ¨ºì¡£\n", me, obj);
+                case 4: message_vision("$Nç‹ ç‹ çš„å¸äº†ä¸€å£$nï¼Œå¤§æ¦‚æ˜¯å¸å¾—å¤ªçŒ›äº†ï¼Œä¸€å¼ è„¸æ¶¨çš„é€šçº¢ã€‚\n", me, obj);
                         break;
-                case 5: message_vision("$NÎüÁËÒ»¿Ú$n£¬Ò¡Í·»ÎÄÔµØËµµÀ£º¡°·¹ºóÒ»Ö§ÑÌ£¬Èü¹ı"+HIM"»îÉñÏÉ¡£¡±\n"NOR, me, obj );
+                case 5: message_vision("$Nå¸äº†ä¸€å£$nï¼Œæ‘‡å¤´æ™ƒè„‘åœ°è¯´é“ï¼šâ€œé¥­åä¸€æ”¯çƒŸï¼Œèµ›è¿‡"+HIM"æ´»ç¥ä»™ã€‚â€\n"NOR, me, obj );
                         break;
-                case 6: message_vision("$NÇÌÆğ¶şÀÉÍÈ£¬ÃĞÉÏÑÛ¾¦£¬ÃÍÎüÁËÒ»¿Ú$n£¬×ÔÑÔ×ÔÓïµÀ£º¡°Õâ¶«Î÷º¦ÈËÓÖº¦¼º£¬ÎªÉ¶ÎÒ»¹ÄÇÃ´Ï²»¶£¿¡±\n", me, obj);
+                case 6: message_vision("$Nç¿˜èµ·äºŒéƒè…¿ï¼Œçœ¯ä¸Šçœ¼ç›ï¼ŒçŒ›å¸äº†ä¸€å£$nï¼Œè‡ªè¨€è‡ªè¯­é“ï¼šâ€œè¿™ä¸œè¥¿å®³äººåˆå®³å·±ï¼Œä¸ºå•¥æˆ‘è¿˜é‚£ä¹ˆå–œæ¬¢ï¼Ÿâ€\n", me, obj);
                         break;
                 case 7: set("master", me->query("id"));
-                        message_vision("$N³é³öÒ»Ö§$n£¬µã×ÅÁË"BLINK HIR"»ğ"+NOR" ÃÀ×Ì×ÌµØÎüÁËÆğÀ´¡£\n", me, obj);
+                        message_vision("$NæŠ½å‡ºä¸€æ”¯$nï¼Œç‚¹ç€äº†"BLINK HIR"ç«"+NOR" ç¾æ»‹æ»‹åœ°å¸äº†èµ·æ¥ã€‚\n", me, obj);
                         break;
                 default:
                         break;

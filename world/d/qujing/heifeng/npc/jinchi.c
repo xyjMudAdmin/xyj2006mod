@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/npc/jinchi.c
  
@@ -8,10 +8,10 @@ string ask_jiasha();
 
 void create()
 {
-        set_name("½ğ³Ø³¤ÀÏ", ({"jin chi","monk","jinchi"}));
-        set("long", "Ò»¸ö¿´ÉÏÈ¥ºÜ´ÈÏéµÄÀÏºÍÉĞ¡£\n");
+        set_name("é‡‘æ± é•¿è€", ({"jin chi","monk","jinchi"}));
+        set("long", "ä¸€ä¸ªçœ‹ä¸Šå»å¾ˆæ…ˆç¥¥çš„è€å’Œå°šã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("attitude", "peaceful");
         set("class", "bonze");
 
@@ -45,7 +45,7 @@ void create()
         map_skill("parry", "lunhui-zhang");
         map_skill("staff", "lunhui-zhang");
         set("inquiry", ([
-        "ôÂôÄ": (: ask_jiasha :),
+        "è¢ˆè£Ÿ": (: ask_jiasha :),
         "jiasha": (: ask_jiasha :),
         ]));
         
@@ -62,17 +62,17 @@ string ask_jiasha()
         if( ob->query_temp("fired") )
                 {
                 command("fear");
-                return("ôÂôÄ....ôÂôÄ....ôÂôÄ²»¼ûÁË¡£");
+                return("è¢ˆè£Ÿ....è¢ˆè£Ÿ....è¢ˆè£Ÿä¸è§äº†ã€‚");
                 }
         if( ob->query("obstacle/hf") == "done" 
          || ob->query_temp("see_jiasha"))
-                return("ÕâÎ»Ê©Ö÷²»ÊÇÒÑ¾­¿´¹ıôÂôÄÁËÂğ£¿\n");
+                return("è¿™ä½æ–½ä¸»ä¸æ˜¯å·²ç»çœ‹è¿‡è¢ˆè£Ÿäº†å—ï¼Ÿ\n");
 
 
         command("haha");
         command("knock wall");
         ob->set_temp("see_jiasha",1);
-        return("¹ş¹ş£¬¿´ôÂôÄ£¬ÄãÕÒ¶ÔÈËÁË¡£\n");
+        return("å“ˆå“ˆï¼Œçœ‹è¢ˆè£Ÿï¼Œä½ æ‰¾å¯¹äººäº†ã€‚\n");
 
 }
 
@@ -85,5 +85,5 @@ int accept_object(object who, object ob)
                 who->set_temp("jiasha_given",1);
                 return 1;
                 }
-        else return notify_fail("Ê²Ã´ÍæÒâ£¿²»Ï¡º±¡£\n");
+        else return notify_fail("ä»€ä¹ˆç©æ„ï¼Ÿä¸ç¨€ç½•ã€‚\n");
 }

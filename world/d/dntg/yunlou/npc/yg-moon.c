@@ -11,9 +11,9 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
 
-        set("title",HIW"ÂşÌì·ÉÑ©"NOR);
-	set("gender", "Å®ĞÔ");
-//	set("gender","´ÆĞÔ");
+        set("title",HIW"æ¼«å¤©é£é›ª"NOR);
+	set("gender", "å¥³æ€§");
+//	set("gender","é›Œæ€§");
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -37,7 +37,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "moonshentong");
         me->map_skill("dodge", "moondance");
         me->map_skill("unarmed", "baihua-zhang");
-        create_family("ÔÂ¹¬",3 , "µÜ×Ó");
+        create_family("æœˆå®«",3 , "å¼Ÿå­");
         set("chat_chance_combat", 60);
         set("chat_msg_combat", ({
         (: cast_spell, "arrow" :),

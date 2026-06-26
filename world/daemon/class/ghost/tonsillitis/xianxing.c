@@ -1,4 +1,4 @@
-// иЯ╩╟йю╫Г║╓нВсн╪г║╓╟Ф╠╬ё╢ё╝ё╣ё╟
+// Г╔·Х╞²Д╦√Г∙▄б╥Х╔©Ф╦╦Х╝╟б╥Г┴┬Ф°╛О╪■О╪▌О╪∙О╪░
 /* <SecCrypt CPL V3R05> */
  
 #include <ansi.h>
@@ -13,12 +13,12 @@ int exert(object me, object target)
 
         if( target != me ) 
                 return
-notify_fail("дЦж╩дэсцотпн╬В╠ё╩╓вт╪╨║ё\n");
+notify_fail("Д╫═Е▐╙Х┐╫Г■╗Ф≤╬Е╫╒Х╞─Д©²Ф┼╓Х┤╙Е╥╠Ц─┌\n");
 
         if( (int)me->query("force") < 200 )     
-                return notify_fail("дЦ╣ддза╕╡╩╧╩║ё\n");
+                return notify_fail("Д╫═Г └Е├┘Е┼⌡Д╦█Е╓÷Ц─┌\n");
         if( (int)me->query_temp("powerup") ) 
-                return notify_fail("дЦря╬╜тзтк╧╕жпак║ё\n");
+                return notify_fail("Д╫═Е╥╡Г╩▐Е°╗Х©░Е┼÷Д╦╜Д╨├Ц─┌\n");
 
         skill = me->query_skill("tonsillit",1);
 
@@ -30,7 +30,7 @@ notify_fail("дЦж╩дэсцотпн╬В╠ё╩╓вт╪╨║ё\n");
 
         message_vision(
                 HIR
-"$N╫╚╟в╧г╢КЁир╩╤яав╥ш,оРкджэхЖак©╙х╔,╤ый╠отожЁЖр╩п╘вЦ╪ё!!\n"NOR, me);
+"$NЕ╟├Г≥╫И╙╗Ф▌╙Ф┬░Д╦─Е═├Гё╥Г╡┴,Е░▒Е⌡⌡Е▒╗Ф▓▓Д╨├Е╪─Е▌╩,И║©Ф≈╤Ф≤╬Г▌╟Е┤╨Д╦─Д╨⌡Х╤ЁХ©╧!!\n"NOR, me);
 
         me->add_temp("apply/dodge", skill/5);
         me->set_temp("powerup", 1);
@@ -48,6 +48,6 @@ void remove_effect(object me, int amount)
         me->add_temp("apply/dodge", -amount);
         me->delete_temp("powerup");
         tell_object(me,
-"дЦ╣дотпн╬Вткппр╩жэлЛмЙ╠оё╛╫╚дза╕йу╩ь╣╓лО║ё\n");
+"Д╫═Г └Ф≤╬Е╫╒Х╞─Х©░Х║▄Д╦─Е▒╗Е╓╘Е╝▄Ф╞∙О╪▄Е╟├Е├┘Е┼⌡Ф■╤Е⌡·Д╦╧Г■╟Ц─┌\n");
 }
 

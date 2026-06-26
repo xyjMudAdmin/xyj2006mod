@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("Ò©·½",({ "yaofang" }) );
+        set_name("è¯æ–¹",({ "yaofang" }) );
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ö½");
+                set("unit", "çº¸");
                 set("material", "paper");
-                set("long", "ÕâÊÇÒ»ÕÅÓÉÃûÒ½Íò´ºÁ÷¿ªµÄÒ©·½¡£\n");
-                set("owner_name", "ÎíÔ¨µÀ³¤");
+                set("long", "è¿™æ˜¯ä¸€å¼ ç”±ååŒ»ä¸‡æ˜¥æµå¼€çš„è¯æ–¹ã€‚\n");
+                set("owner_name", "é›¾æ¸Šé“é•¿");
     set("owner_id", "wuyuan daozhang");
         }
 }

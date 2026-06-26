@@ -9,32 +9,32 @@ int perform(object me)
     int skill;
     
     if(!me->is_fighting() )
-                return notify_fail("¡¸ÌìÉÏÈË¼ä¡¹Ö»ÄÜÔÚÕ½¶·ÖĞÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œå¤©ä¸Šäººé—´ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
 
     if ( (int)me->query_skill("jiuyin-xinjing", 1) < 100 )
-        return notify_fail("ÄãµÄÄÚ¹¦µÈ¼¶²»¹»£¬²»ÄÜÊ¹ÓÃ¡¸ÌìÉÏÈË¼ä¡¹¡£\n");
+        return notify_fail("ä½ çš„å†…åŠŸç­‰çº§ä¸å¤Ÿï¼Œä¸èƒ½ä½¿ç”¨ã€Œå¤©ä¸Šäººé—´ã€ã€‚\n");
 	
-	if(me->query("family/family_name")!="ÅÌË¿¶´")
-return notify_fail("¡°ÌìÉÏÈË¼ä¡±Ö»ÓĞÅÌË¿¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+	if(me->query("family/family_name")!="ç›˜ä¸æ´")
+return notify_fail("â€œå¤©ä¸Šäººé—´â€åªæœ‰ç›˜ä¸æ´é—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
     
     if ( (int)me->query_skill("yinsuo-jinling", 1) < 100 )
-        return notify_fail("ÄãµÄÒøË÷½ğÁå²»¹»æµÊì£¬²»ÄÜÕæÕı·¢»Ó¡¸ÌìÉÏÈË¼ä¡¹¡£\n");
+        return notify_fail("ä½ çš„é“¶ç´¢é‡‘é“ƒä¸å¤Ÿå¨´ç†Ÿï¼Œä¸èƒ½çœŸæ­£å‘æŒ¥ã€Œå¤©ä¸Šäººé—´ã€ã€‚\n");
     
     if (!weapon || weapon->query("skill_type") != "whip"
     || me->query_skill_mapped("whip") != "yinsuo-jinling")
-        return notify_fail("ÄãÏÖÔÚÎŞ·¨Ê¹ÓÃ¡¸ÌìÉÏÈË¼ä¡¹À´Ìá¸ß·ÀÓùÁ¦¡£\n");
+        return notify_fail("ä½ ç°åœ¨æ— æ³•ä½¿ç”¨ã€Œå¤©ä¸Šäººé—´ã€æ¥æé«˜é˜²å¾¡åŠ›ã€‚\n");
     
     if ( (int)me->query("force") < 500 )
-        return notify_fail("ÄãÏÖÔÚÄÚÁ¦Ì«Èõ£¬²»ÄÜÊ¹ÓÃ¡¸ÌìÉÏÈË¼ä¡¹¡£\n");
+        return notify_fail("ä½ ç°åœ¨å†…åŠ›å¤ªå¼±ï¼Œä¸èƒ½ä½¿ç”¨ã€Œå¤©ä¸Šäººé—´ã€ã€‚\n");
     
     if ( (int)me->query_temp("YSJL_tian") ) 
-        return notify_fail("ÄãÕıÔÚÊ¹ÓÃ¡¸ÌìÉÏÈË¼ä¡¹¡£\n");
+        return notify_fail("ä½ æ­£åœ¨ä½¿ç”¨ã€Œå¤©ä¸Šäººé—´ã€ã€‚\n");
     
     if (me->query_skill_mapped("force") != "jiuyin-xinjing")
-        return notify_fail("ÄãµÄÄÚ¹¦ÓĞÎó£¬ÎŞ·¨Ê¹ÓÃ¡¸ÌìÉÏÈË¼ä¡¹¡£\n");
+        return notify_fail("ä½ çš„å†…åŠŸæœ‰è¯¯ï¼Œæ— æ³•ä½¿ç”¨ã€Œå¤©ä¸Šäººé—´ã€ã€‚\n");
 
-    message_vision(HIW "$NÕâÊ±Ò»Éù¸ßºÈ£¬Á³ÉÏÒóºìÈçÑª£¬ÒÂÅÛ¶¼¹ÄÁËÆğÀ´£¬ÊÖÖĞ"+weapon->name()+"¼±ËÙ×ª¶¯£¬½¥½¥ÊÕ¶Ì£¬ÊØ
-ÓùÏàµ±ÑÏÃÜ¡£"+weapon->name()+"ËÆÓĞÎŞÇîµ¯Á¦£¬ËÆÕæËÆ»Ã£¬ÎŞÂÛµĞÈËÔõÃ´±äÕĞÇÀ¹¥£¬×ÜÊÇ±»µ¯ÁË³öÈ¥¡£\n"NOR, me);
+    message_vision(HIW "$Nè¿™æ—¶ä¸€å£°é«˜å–ï¼Œè„¸ä¸Šæ®·çº¢å¦‚è¡€ï¼Œè¡£è¢éƒ½é¼“äº†èµ·æ¥ï¼Œæ‰‹ä¸­"+weapon->name()+"æ€¥é€Ÿè½¬åŠ¨ï¼Œæ¸æ¸æ”¶çŸ­ï¼Œå®ˆ
+å¾¡ç›¸å½“ä¸¥å¯†ã€‚"+weapon->name()+"ä¼¼æœ‰æ— ç©·å¼¹åŠ›ï¼Œä¼¼çœŸä¼¼å¹»ï¼Œæ— è®ºæ•Œäººæ€ä¹ˆå˜æ‹›æŠ¢æ”»ï¼Œæ€»æ˜¯è¢«å¼¹äº†å‡ºå»ã€‚\n"NOR, me);
     me->start_busy(2);
     me->add("force", -300);          
     
@@ -58,7 +58,7 @@ int check_fight(object me, int amount, object weapon)
 
     else {
 	call_out("check_fight", 1, me, amount, weapon);
-	me->start_perform(1, "ÌìÉÏÈË¼ä");
+	me->start_perform(1, "å¤©ä¸Šäººé—´");
     }
     return 1;
 }
@@ -70,7 +70,7 @@ private int remove_effect(object me, int amount)
     me->add_temp("apply/attack", -amount/2);
     me->delete_temp("YSJL_tian");
     if(living(me) && !me->is_ghost())
-      message_vision(GRN"Á¼¾Ã£¬$NËùÊ¹ÌìÉÏÈË¼äµÄÍşÁ¦½¥½¥Æ½Ï¢£¬Ò»ÇĞÓÖ»Ö¸´ÁËÔ­×´¡£\n"NOR, me);
+      message_vision(GRN"è‰¯ä¹…ï¼Œ$Næ‰€ä½¿å¤©ä¸Šäººé—´çš„å¨åŠ›æ¸æ¸å¹³æ¯ï¼Œä¸€åˆ‡åˆæ¢å¤äº†åŸçŠ¶ã€‚\n"NOR, me);
     return 0;
 }
 

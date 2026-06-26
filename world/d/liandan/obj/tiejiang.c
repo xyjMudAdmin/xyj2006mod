@@ -3,12 +3,12 @@ inherit F_VENDOR_SALE;
 string give_map();
 void create()
 {
-       set_name("Ìú½³ÀÏ³Â", ({"tie jiang","lao chen","tiejiang laochen",}));
+       set_name("é“åŒ è€é™ˆ", ({"tie jiang","lao chen","tiejiang laochen",}));
        set("shop_id",({"laochen","tiejiang"}));
-       set("shop_title","ÀÏÌú½³");
-       set("gender", "ÄĞĞÔ");
+       set("shop_title","è€é“åŒ ");
+       set("gender", "ç”·æ€§");
        set("long",
-"ÀÏ³ÂËäÈ»ÊÇÌú½³,»¹ÊÇË³´øÂôµãÒ©²Ä¡£\n");
+"è€é™ˆè™½ç„¶æ˜¯é“åŒ ,è¿˜æ˜¯é¡ºå¸¦å–ç‚¹è¯æã€‚\n");
         set("combat_exp", 1000);
        set("age", 26);
        set("per", 14);
@@ -17,8 +17,8 @@ void create()
        set_skill("unarmed", 10);
        set("chat_chance", 40);
        set("chat_msg", ({
-"ÀÏÌú½³¹ş¹ş´óĞ¦£¬²»ÖªÏëµ½ÁËÊ²Ã´£®\n",
-"ÀÏÌú½³ËÆºõÏëµ½ÁËĞ©Ê²Ã´,Á³ÉÏÂ¶³ö¹îÒìµÄĞ¦Èİ£®\n",
+"è€é“åŒ å“ˆå“ˆå¤§ç¬‘ï¼Œä¸çŸ¥æƒ³åˆ°äº†ä»€ä¹ˆï¼\n",
+"è€é“åŒ ä¼¼ä¹æƒ³åˆ°äº†äº›ä»€ä¹ˆ,è„¸ä¸Šéœ²å‡ºè¯¡å¼‚çš„ç¬‘å®¹ï¼\n",
 
 }) );
 
@@ -53,7 +53,7 @@ void greeting(object ob)
         if( !ob || !visible(ob) || environment(ob) != environment() ) return;
         switch( random(3) ) {  // 1/3 chance to greet.
                 case 0:
-        say( name()+"Ğ¦ßäßäµØËµµÀ£ºÕâÎ»" +RANK_D->query_respect(ob) + "£¬½øÀ´ÕÕ¹ËµãÉúÒâ°É?\n");
+        say( name()+"ç¬‘å’ªå’ªåœ°è¯´é“ï¼šè¿™ä½" +RANK_D->query_respect(ob) + "ï¼Œè¿›æ¥ç…§é¡¾ç‚¹ç”Ÿæ„å§?\n");
                         break;
         }
 }

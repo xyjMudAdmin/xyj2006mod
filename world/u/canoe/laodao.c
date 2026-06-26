@@ -1,9 +1,9 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 inherit NPC;
 
-#define SYNTAX "Ö¸Áî¸ñÊ½£ºtellme [player_id] make <id>\n"
+#define SYNTAX "æŒ‡ä»¤æ ¼å¼ï¼štellme [player_id] make <id>\n"
 
 int check_ratio(object me, object ob);
 int check_base_reward(object ob, int ratio);
@@ -15,13 +15,13 @@ void destroy(object ob);
 
 void create()
 {
-  set_name("¹ÖÀÏµÀ", ({"guai laodao", "laodao","daoshi"}));
+  set_name("æ€ªè€é“", ({"guai laodao", "laodao","daoshi"}));
   set("long",
-"ËûÊÇ½£Ê¥µÄ¾Ë¾Ë£¬Ïëµ±ÄêËûÃûÕğ½­ºş£¬ÍâºÅ¡°°Ë°ÙÀï¡±£¬Ö»ÒªËû³öÊÖ£¬\n"
-"·½Ô²°Ë°ÙÀïÄÚ£¬Ã»ÓĞÉúÎïÄÜÉú´æ£¬ÏÖÔÚÓÉÓÚÄê¼Í´óÁË£¬ÍşÃÍ²»±Èµ±Äê¡£\n"
-"µ«½£Ê¥ÈÔÈÃËû¿´ÊØ»¯ÑıÂ¯£¬ÒòÎªËûºÍ½£Ê¥Ò»Ñù¶ÔÑıÄ§£¬¾ø²»ÊÖÏÂÁôÇé ¡£\n");
-  set("title", HIY"¼ÀÊ¦"NOR);
-  set("gender", "ÄĞĞÔ");
+"ä»–æ˜¯å‰‘åœ£çš„èˆ…èˆ…ï¼Œæƒ³å½“å¹´ä»–åéœ‡æ±Ÿæ¹–ï¼Œå¤–å·â€œå…«ç™¾é‡Œâ€ï¼Œåªè¦ä»–å‡ºæ‰‹ï¼Œ\n"
+"æ–¹åœ†å…«ç™¾é‡Œå†…ï¼Œæ²¡æœ‰ç”Ÿç‰©èƒ½ç”Ÿå­˜ï¼Œç°åœ¨ç”±äºå¹´çºªå¤§äº†ï¼Œå¨çŒ›ä¸æ¯”å½“å¹´ã€‚\n"
+"ä½†å‰‘åœ£ä»è®©ä»–çœ‹å®ˆåŒ–å¦–ç‚‰ï¼Œå› ä¸ºä»–å’Œå‰‘åœ£ä¸€æ ·å¯¹å¦–é­”ï¼Œç»ä¸æ‰‹ä¸‹ç•™æƒ… ã€‚\n");
+  set("title", HIY"ç¥­å¸ˆ"NOR);
+  set("gender", "ç”·æ€§");
   set("per", 10);
   set("age", 100);
   set("str", 30);
@@ -52,8 +52,8 @@ void create()
   set("combat_exp", 1500000);
   set("daoxing",2000000);
   set("inquiry", ([
-     "name": "Ê²Ã´Ãû×Ö£¡ÎÒ×Ô¼º¶¼²»¼ÇµÃÁË£¡",
-     "here": "ÕâÀïÊÇÕòÑıÂ¯£¬Äã¿´²»³öÀ´Âğ£¿",
+     "name": "ä»€ä¹ˆåå­—ï¼æˆ‘è‡ªå·±éƒ½ä¸è®°å¾—äº†ï¼",
+     "here": "è¿™é‡Œæ˜¯é•‡å¦–ç‚‰ï¼Œä½ çœ‹ä¸å‡ºæ¥å—ï¼Ÿ",
      ]));
   setup();
   carry_object("/d/obj/weapon/sword/changjian")->wield();       
@@ -76,47 +76,47 @@ int do_put(string arg)
   object makedan=this_object(), neidan;
 
           //if (userp(ob))
-          //return notify_fail("ÕâÀï»¯²»ÁËÍæ¼ÒµÄ¡£\n");
-  if (!arg) return notify_fail("ÄãÒªÁ¶Ë­£¿\n");
-  if(me->is_busy()) return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
-  if(is_busy()) return notify_fail("¶Ô·½ÕıÃ¦×ÅÄØ¡£\n");
+          //return notify_fail("è¿™é‡ŒåŒ–ä¸äº†ç©å®¶çš„ã€‚\n");
+  if (!arg) return notify_fail("ä½ è¦ç‚¼è°ï¼Ÿ\n");
+  if(me->is_busy()) return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
+  if(is_busy()) return notify_fail("å¯¹æ–¹æ­£å¿™ç€å‘¢ã€‚\n");
   if(query_temp("processing"))
-    return notify_fail(CYN"¹ÖÀÏµÀÅ­µÀ£ºÃ»¿´ÎÒÕıÃ¦×ÅÁ¶ÄÚµ¤Âï£¡£¿\n"NOR);
+    return notify_fail(CYN"æ€ªè€é“æ€’é“ï¼šæ²¡çœ‹æˆ‘æ­£å¿™ç€ç‚¼å†…ä¸¹å˜›ï¼ï¼Ÿ\n"NOR);
   if(environment(makedan)!=find_object("/d/shushan/jisiting.c"))
-    return notify_fail(CYN"¹ÖÀÏµÀÒ¡ÁËÒ¡Í·¡£\n"NOR);
-  if (me->query("family/family_name") != "ÊñÉ½½£ÅÉ")
-      return notify_fail(CYN"¹ÖÀÏµÀ×ĞÏ¸´òÁ¿ÁËÄã¼¸ÑÛ£¬µÀ£ºÆæ¹Ö£¬ÊñÉ½ÎÒÄÄ¸ö²»ÈÏÊ¶£¬ÔõÃ´¾ÍÃ»¼û¹ıÄã£¿\n" NOR);
+    return notify_fail(CYN"æ€ªè€é“æ‘‡äº†æ‘‡å¤´ã€‚\n"NOR);
+  if (me->query("family/family_name") != "èœ€å±±å‰‘æ´¾")
+      return notify_fail(CYN"æ€ªè€é“ä»”ç»†æ‰“é‡äº†ä½ å‡ çœ¼ï¼Œé“ï¼šå¥‡æ€ªï¼Œèœ€å±±æˆ‘å“ªä¸ªä¸è®¤è¯†ï¼Œæ€ä¹ˆå°±æ²¡è§è¿‡ä½ ï¼Ÿ\n" NOR);
   ob=present(arg, me);
   if (!ob || !objectp(ob))
-      return notify_fail("ÄãÃ»ÓĞÕâÑù "+arg+"¡£\n");
+      return notify_fail("ä½ æ²¡æœ‰è¿™æ · "+arg+"ã€‚\n");
   if (!ob->is_character())
-      return notify_fail(CYN "¹ÖÀÏµÀÒ¡ÁËÒ¡Í·£¬Õâ¸öÊÇÑı¹ÖÂğ£¡\n" NOR);
+      return notify_fail(CYN "æ€ªè€é“æ‘‡äº†æ‘‡å¤´ï¼Œè¿™ä¸ªæ˜¯å¦–æ€ªå—ï¼\n" NOR);
   if (me->query("shushan/put_allowed")> time())
-      return notify_fail(CYN"¹ÖÀÏµÀÅ­µÀ£ºÄãÔõÃ´¸ÕÈ¥¾ÍÓÖÀ´ÁË£¡£¿\n"NOR);
-  if (ob->query("race") == "ÈËÀà" || ob->query("race") == "ÉñÏÉ")
-      return notify_fail(CYN"¹ÖÀÏµÀÂîµÀ£º»ëÕÊ£¡Ê²Ã´ÊÇÑı¹ÖÄã¶¼²»¶®°¡£¡£¿\n"NOR);
-  if (ob->query("family/family_name") == "ÊñÉ½½£ÅÉ")
-      return notify_fail(CYN"¹ÖÀÏµÀÂîµÀ£º»ëÕÊ£¡×Ô¼ºÍ¬ÃÅÄã¶¼ËµÊÇÑı¹Ö°¡£¡£¿\n"NOR);
+      return notify_fail(CYN"æ€ªè€é“æ€’é“ï¼šä½ æ€ä¹ˆåˆšå»å°±åˆæ¥äº†ï¼ï¼Ÿ\n"NOR);
+  if (ob->query("race") == "äººç±»" || ob->query("race") == "ç¥ä»™")
+      return notify_fail(CYN"æ€ªè€é“éª‚é“ï¼šæµ‘å¸ï¼ä»€ä¹ˆæ˜¯å¦–æ€ªä½ éƒ½ä¸æ‡‚å•Šï¼ï¼Ÿ\n"NOR);
+  if (ob->query("family/family_name") == "èœ€å±±å‰‘æ´¾")
+      return notify_fail(CYN"æ€ªè€é“éª‚é“ï¼šæµ‘å¸ï¼è‡ªå·±åŒé—¨ä½ éƒ½è¯´æ˜¯å¦–æ€ªå•Šï¼ï¼Ÿ\n"NOR);
 
   if (ob->query_temp("last_fainted_from")!=me->query("id"))
-      return notify_fail(HIR"¹ÖÀÏµÀÒ»Á³¾«Ã÷µØËµ£º²»ÒªÒÔÎªÎÒÀÏ¾ÍºÃÆ­£¿£¡\n"NOR);
-  message_vision("$N½«ÔÎµ¹ÁËµÄ$n½»¸ø¹ÖÀÏµÀ¡£\n", me, ob);
-  message_vision(HIC "$N¿ñÏ²£ºÌ«ºÃÁË£¬ÓÖÊÕ·şÁËÒ»¸öÑı¹Ö£¡\n"NOR, makedan);
+      return notify_fail(HIR"æ€ªè€é“ä¸€è„¸ç²¾æ˜åœ°è¯´ï¼šä¸è¦ä»¥ä¸ºæˆ‘è€å°±å¥½éª—ï¼Ÿï¼\n"NOR);
+  message_vision("$Nå°†æ™•å€’äº†çš„$näº¤ç»™æ€ªè€é“ã€‚\n", me, ob);
+  message_vision(HIC "$Nç‹‚å–œï¼šå¤ªå¥½äº†ï¼Œåˆæ”¶æœäº†ä¸€ä¸ªå¦–æ€ªï¼\n"NOR, makedan);
   ratio=check_ratio(me, ob);
   base_reward=check_base_reward(ob, ratio);
   reward = base_reward * ratio/100+1;
   
-  CHANNEL_D->do_channel(this_object(), "rumor",me->query("name")+"ÓÖÊÕ·şÒ»ÑıÄ§£¬°Ñ"+ob->query("name")+"ÊÕ½ø»¯ÑıÂ¯£¡");
+  CHANNEL_D->do_channel(this_object(), "rumor",me->query("name")+"åˆæ”¶æœä¸€å¦–é­”ï¼ŒæŠŠ"+ob->query("name")+"æ”¶è¿›åŒ–å¦–ç‚‰ï¼");
   
         me->set("shushan/last_put", ob->query("id"));
         me->add("shushan/put_count", 1);
         me->set("shushan/put_allowed", time()+ 150 +random(150));
         me->add("shushan/reward",reward);
     write(reward);
-    message_vision("$NÑ¸ËÙµØ´ò¿ª»¯ÑıÂ¯£¬½«$nÈÓÁË½øÈ¥¡£\n",makedan,ob);
-    message_vision("Ö»Ìı¼û»©À²»©À²µÄÉùÒô£¬$NÒÑ¾­±»»¯ÁË¡£\n",ob);
+    message_vision("$Nè¿…é€Ÿåœ°æ‰“å¼€åŒ–å¦–ç‚‰ï¼Œå°†$næ‰”äº†è¿›å»ã€‚\n",makedan,ob);
+    message_vision("åªå¬è§å“—å•¦å“—å•¦çš„å£°éŸ³ï¼Œ$Nå·²ç»è¢«åŒ–äº†ã€‚\n",ob);
     me->add("family/loyalty",1);
-    tell_object(me,GRN"ÀÏµÀ¸æËßÄã£ºÎÒ»áÌæÄãÔÚÕÆÃÅÈËÃæÇ°ËµºÃ»°µÄ£¡\n"+HIW"ÄãµÄÊ¦ÃÅÖÒ³Ï¶ÈÓÖÌáÉıÁË£¡\n"NOR);
+    tell_object(me,GRN"è€é“å‘Šè¯‰ä½ ï¼šæˆ‘ä¼šæ›¿ä½ åœ¨æŒé—¨äººé¢å‰è¯´å¥½è¯çš„ï¼\n"+HIW"ä½ çš„å¸ˆé—¨å¿ è¯šåº¦åˆæå‡äº†ï¼\n"NOR);
     destruct(ob);
   return 1;
 }
@@ -126,15 +126,15 @@ int check_ratio(object me, object ob)
     int ratio;
     int myexp, neidanexp;
 
-    neidanexp=ob->query("combat_exp")/3;   // neidanexp ÊÇ±»ÂôÕßµÄÇ¿¶È¡£
+    neidanexp=ob->query("combat_exp")/3;   // neidanexp æ˜¯è¢«å–è€…çš„å¼ºåº¦ã€‚
     //mon changed factor to 3 from 2. 11/24/97, 12/13/97
-    myexp=me->query("combat_exp");   // myexp ÊÇÂôÕßµÄÇ¿¶È¡£
+    myexp=me->query("combat_exp");   // myexp æ˜¯å–è€…çš„å¼ºåº¦ã€‚
 
     if (myexp==0) myexp=1;
-    ratio=neidanexp*100/myexp;     // ratio ÊÇ±»ÂôÕß³ıÂô×ÅµÄ°Ù·Ö±È¡£
-    if (ratio>150) ratio = 150;     // Èç¹û°Ù·Ö±ÈÌ«¸ß£¨>2£©£¬Ôòµ±×÷ĞÒÔË´¦Àí¡£Éè»Ø100%
+    ratio=neidanexp*100/myexp;     // ratio æ˜¯è¢«å–è€…é™¤å–ç€çš„ç™¾åˆ†æ¯”ã€‚
+    if (ratio>150) ratio = 150;     // å¦‚æœç™¾åˆ†æ¯”å¤ªé«˜ï¼ˆ>2ï¼‰ï¼Œåˆ™å½“ä½œå¹¸è¿å¤„ç†ã€‚è®¾å›100%
     else if (ratio < 100)
-      ratio = ratio * ratio / 100;   // Èç¹ûÌ«µÍ£¬Æ½·½£¬·ÀÖ¹¸ßÊÖÉ±Ì«µÍµÄNPC¡¢Íæ¼Ò¡£
+      ratio = ratio * ratio / 100;   // å¦‚æœå¤ªä½ï¼Œå¹³æ–¹ï¼Œé˜²æ­¢é«˜æ‰‹æ€å¤ªä½çš„NPCã€ç©å®¶ã€‚
     return ratio;
 }
 int check_base_reward(object neidan, int ratio)
@@ -160,7 +160,7 @@ int check_base_reward(object neidan, int ratio)
         base_reward=80;
     else base_reward=50;
 
-    if (userp(neidan)) base_reward *= 2;     // ÈôÂôÍæ¼Ò£¬½±Àø¼Ó±¶¡£
+    if (userp(neidan)) base_reward *= 2;     // è‹¥å–ç©å®¶ï¼Œå¥–åŠ±åŠ å€ã€‚
 
     return base_reward;
 }

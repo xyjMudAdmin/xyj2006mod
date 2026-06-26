@@ -23,7 +23,7 @@ string give_reward(object me) {
 
   if(inc==1) {
     me->set_skill(selected,level+1);
-    tell_object(me,"ÄãµÃµ½ÁËÒ»¼¶"+ to_chinese(selected) + "¡£\n");
+    tell_object(me,"ä½ å¾—åˆ°äº†ä¸€çº§"+ to_chinese(selected) + "ã€‚\n");
     return selected;
   }
 

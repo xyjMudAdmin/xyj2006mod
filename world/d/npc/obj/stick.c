@@ -6,21 +6,21 @@ inherit STICK;
 
 void create()
 {
-	set_name(RED"Åùö¨¹÷"NOR, ({ "pili gun","stick", "gun" }) );
+	set_name(RED"éœ¹é›³æ£"NOR, ({ "pili gun","stick", "gun" }) );
 	set_weight(6000);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "¸ù");
+		set("unit", "æ ¹");
 		set("value", 0);
                 set("no_put",1);
                 set("no_zm",1);
 //                set("no_give",1);
 
 		set("material", "steel");
-		set("long", HIW"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÅùö¨¹÷\n"NOR);
-		set("wield_msg", "$NÄÃÆğÒ»¸ù$n£¬Ë³ÊÖÎèÁË¸ö¹÷»¨¡£\n");
-		set("unwield_msg", "$NºßÁËÒ»Éù£¬½«$n²å»ØºóÑü¡£\n");
+		set("long", HIW"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šéœ¹é›³æ£\n"NOR);
+		set("wield_msg", "$Næ‹¿èµ·ä¸€æ ¹$nï¼Œé¡ºæ‰‹èˆäº†ä¸ªæ£èŠ±ã€‚\n");
+		set("unwield_msg", "$Nå“¼äº†ä¸€å£°ï¼Œå°†$næ’å›åè…°ã€‚\n");
 	}
 	init_stick(100+random(100));
 	setup();

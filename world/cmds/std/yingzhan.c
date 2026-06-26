@@ -8,19 +8,19 @@ int main(object me, string arg)
    object target;
 
   if( me->is_ghost() )
-    return notify_fail("×öÁË¹íÁË£¬¾ÍÀÏÊµµã°É£¡\n");
+    return notify_fail("åšäº†é¬¼äº†ï¼Œå°±è€å®ç‚¹å§ï¼\n");
 
   if( me->is_fighting() )
-    return notify_fail("Õ½¶·ÖĞ²»ÄÜÓ¦Õ½¡£\n");
+    return notify_fail("æˆ˜æ–—ä¸­ä¸èƒ½åº”æˆ˜ã€‚\n");
 
   if (!me->query_temp("ask_yingzhan"))
-    return notify_fail("ÄãÃ»ÓĞÓ¦Õ½µÄÈÎÎñ¡£\n");
+    return notify_fail("ä½ æ²¡æœ‰åº”æˆ˜çš„ä»»åŠ¡ã€‚\n");
 
-    message_vision("$NÏûÊ§ÔÚÒ»ÍÅÑÌÎíÖ®ÖĞ¡£\n",me);
+    message_vision("$Næ¶ˆå¤±åœ¨ä¸€å›¢çƒŸé›¾ä¹‹ä¸­ã€‚\n",me);
   me->move(me->query_temp("yingzhan_place"));
-  message_vision("$N³öÏÖÔÚ´ó¼ÒµÄÃæÇ°¡£\n",me);
+  message_vision("$Nå‡ºç°åœ¨å¤§å®¶çš„é¢å‰ã€‚\n",me);
   target=me->query_temp("yingzhan_man");
-  message_vision("$N¶Ô$n´óºÈÒ»Éù£º"+RANK_D->query_rude(target)+"¸Òµ½ÎÒÃÇµÄµØÍ·ÉÏÀ´µ·ÂÒ£¡\n",me,target);
+  message_vision("$Nå¯¹$nå¤§å–ä¸€å£°ï¼š"+RANK_D->query_rude(target)+"æ•¢åˆ°æˆ‘ä»¬çš„åœ°å¤´ä¸Šæ¥æ£ä¹±ï¼\n",me,target);
   me->kill_ob(target);
   target->kill_ob(me);
   me->delete_temp("yingzhan_man");
@@ -34,9 +34,9 @@ me->delete_temp("ask_yingzhan");
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : yingzhan
+æŒ‡ä»¤æ ¼å¼ : yingzhan
 
-Õâ¸öÖ¸ÁîÈÃÄãµ½Ö¸¶¨µÄµØµãÓ¦Õ½¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ åˆ°æŒ‡å®šçš„åœ°ç‚¹åº”æˆ˜ã€‚
 
 HELP
     );

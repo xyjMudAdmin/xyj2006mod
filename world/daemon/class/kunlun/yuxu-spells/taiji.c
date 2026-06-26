@@ -14,29 +14,29 @@ int cast(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹Ì«¼«Í¼£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•å¤ªæå›¾ï¼Ÿ\n");
 //      if(!me->query("taijitu_known"))
-//            return notify_fail("Äã»¹Ã»Ñ§»áÊ¹ÓÃÌ«¼«Í¼¡£¡£¡£\n");
-        if(me->query("family/family_name") != "À¥ÂØÉ½ÓñĞé¶´" )
-                return notify_fail("Äã·ÇÓñĞéÃÅÏÂ,²»»áÊ¹ÓÃÌ«¼«Í¼!!\n");
+//            return notify_fail("ä½ è¿˜æ²¡å­¦ä¼šä½¿ç”¨å¤ªæå›¾ã€‚ã€‚ã€‚\n");
+        if(me->query("family/family_name") != "æ˜†ä»‘å±±ç‰è™šæ´" )
+                return notify_fail("ä½ éç‰è™šé—¨ä¸‹,ä¸ä¼šä½¿ç”¨å¤ªæå›¾!!\n");
         if((int)me->query_skill("spells") < 100)
-            return notify_fail("Äã»¹²»ÄÜ×ÔÓÉÔËÓÃÌ«¼«Í¼£¡\n");
+            return notify_fail("ä½ è¿˜ä¸èƒ½è‡ªç”±è¿ç”¨å¤ªæå›¾ï¼\n");
         if( me->query_temp("cast_taiji"))
-                return notify_fail("ÄãÒÑ¾­ÔÚÊ¹ÓÃÌ«¼«Í¼£¡\n");        
+                return notify_fail("ä½ å·²ç»åœ¨ä½¿ç”¨å¤ªæå›¾ï¼\n");        
         if((int)me->query("mana") < 1000 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
         if((int)me->query("sen") < 500 )
-                return notify_fail("ÄãÎŞ·¨¼¯ÖĞ¾«Á¦£¡\n");
+                return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
  if((int)me->query("faith") < 500 )
-                return notify_fail("ÄãµÄÃÅÖÒ»¹²»¹»ÄØ£¡\n");
+                return notify_fail("ä½ çš„é—¨å¿ è¿˜ä¸å¤Ÿå‘¢ï¼\n");
       me->add("mana", -2*(int)me->query_skill("spells"));
         me->receive_damage("sen", 300);
         if( random(me->query("max_mana")) < 500 ) {
-                write("ÄãÊ§°ÜÁË£¡\n");
+                write("ä½ å¤±è´¥äº†ï¼\n");
                 return 1;
                      }
         me->set_temp("cast_taiji",1);
-        message_vision(HIR "\n$N¿ÚÖĞÄîÁË¾äÖäÎÄ£¬´óºÈÒ»Éù£ºß¾£¡¡£¡£¡£¡¾Ì«¼«ÎŞĞÎ¡¿¡£¡£¡£\n¿ÕÖĞ½ğÔÆ¶¸Æğ£¬Ñ¸ËÙÃÖÂş¿ªÀ´£¬½«$NµÄÉíĞÎÒşÈ¥,ÖÜÎ§¶ÙÊ±É±»úËÄ·ü¡£\n"
+        message_vision(HIR "\n$Nå£ä¸­å¿µäº†å¥å’’æ–‡ï¼Œå¤§å–ä¸€å£°ï¼šå‘”ï¼ã€‚ã€‚ã€‚ã€å¤ªææ— å½¢ã€‘ã€‚ã€‚ã€‚\nç©ºä¸­é‡‘äº‘é™¡èµ·ï¼Œè¿…é€Ÿå¼¥æ¼«å¼€æ¥ï¼Œå°†$Nçš„èº«å½¢éšå»,å‘¨å›´é¡¿æ—¶æ€æœºå››ä¼ã€‚\n"
         NOR,me,target);
         me->set("env/invisibility", 1);
 	time=me->query_skill("spells",1)/5 ;
@@ -78,8 +78,8 @@ int check_damage(object me, object target, int time)
 
 	if( success ){
             if(random(2)){
-                message_vision(HIC"\nÔÆ²ãÖĞÌø³ö¸öÎå´óÈı´ÖµÄ¹â°ò×ÓÏÉ½«£¬¾ÙÆğ´ó´¸³¯$nÔÒÀ´¡£\n"NOR,me,target);
-                message_vision(HIR"\n$n±»ÏÉ½«µÄ´ó´¸ÔÒµÃÆßÔÎ°ËËØ£¬²îµãË¤µ¹ÔÚµØ£¡\n"NOR, me, target);
+                message_vision(HIC"\näº‘å±‚ä¸­è·³å‡ºä¸ªäº”å¤§ä¸‰ç²—çš„å…‰è†€å­ä»™å°†ï¼Œä¸¾èµ·å¤§é”¤æœ$nç ¸æ¥ã€‚\n"NOR,me,target);
+                message_vision(HIR"\n$nè¢«ä»™å°†çš„å¤§é”¤ç ¸å¾—ä¸ƒæ™•å…«ç´ ï¼Œå·®ç‚¹æ‘”å€’åœ¨åœ°ï¼\n"NOR, me, target);
 		target->receive_damage("kee", random(damage)*2);
                  target->receive_wound("kee", damage/2);
 		COMBAT_D->report_status(target);
@@ -88,8 +88,8 @@ int check_damage(object me, object target, int time)
 	        if(!me->is_busy()) me->start_busy(2); 
 	             } 
 	    else {
-		message_vision(HIC"\nÀ×¹«µçÄ¸Ë«Ë«Ìø³ö£¬ö®Ê±¼ä·ÉÉ³×ßÊ¯¡£\n"NOR, me, target);
-                message_vision(HIR"\n$n±»À×Éù¾ªµÃ²îµãÕ¾Á¢²»ÎÈ£¬ÉñÖÇ²»ÇåÁË£¡\n"NOR, me, target);
+		message_vision(HIC"\né›·å…¬ç”µæ¯åŒåŒè·³å‡ºï¼Œéœæ—¶é—´é£æ²™èµ°çŸ³ã€‚\n"NOR, me, target);
+                message_vision(HIR"\n$nè¢«é›·å£°æƒŠå¾—å·®ç‚¹ç«™ç«‹ä¸ç¨³ï¼Œç¥æ™ºä¸æ¸…äº†ï¼\n"NOR, me, target);
 	        target->receive_damage("sen", random(damage)*2);
              target->receive_wound("sen", damage/2);
                    COMBAT_D->report_sen_status(target);
@@ -121,10 +121,10 @@ int check_damage(object me, object target, int time)
 int generate_msg(object me)
 {
 	string *msgs=({
-		HIR"\nËÄÖÜÈËÓ°ÖØÖØ£¬ÎŞÊıÏÉ½«´À´ÀÓû¶¯¡£\n"NOR,
-		HIY"\nÌì¿ÕÖĞÆ®µ´×Å´óÆì£¬ÕÚÌì±ÎÈÕ¡­¡­\n"NOR,
-		HIB"\nÌìµØ»ìãçÖĞ£¬ÒõÑô¶şÆøËÄ´¦ÃÖÂş¡£\n"NOR,
-		MAG"\nÖÜÎ§ÎŞÊıÈËÓ°£¬ÄãÒÑ¾­¿´²»Çå³ş·½Ïò¡­¡­\n"NOR,
+		HIR"\nå››å‘¨äººå½±é‡é‡ï¼Œæ— æ•°ä»™å°†è ¢è ¢æ¬²åŠ¨ã€‚\n"NOR,
+		HIY"\nå¤©ç©ºä¸­é£˜è¡ç€å¤§æ——ï¼Œé®å¤©è”½æ—¥â€¦â€¦\n"NOR,
+		HIB"\nå¤©åœ°æ··æ²Œä¸­ï¼Œé˜´é˜³äºŒæ°”å››å¤„å¼¥æ¼«ã€‚\n"NOR,
+		MAG"\nå‘¨å›´æ— æ•°äººå½±ï¼Œä½ å·²ç»çœ‹ä¸æ¸…æ¥šæ–¹å‘â€¦â€¦\n"NOR,
 	});
 	if( !me ) return 1;
 	tell_room( environment(me), msgs[random(sizeof(msgs))]);

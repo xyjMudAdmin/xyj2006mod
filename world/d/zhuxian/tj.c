@@ -5,10 +5,10 @@ inherit ROOM;
 
 void create ()                                                       
 {
-  set ("short", HIB "Ìì¾øÕó" NOR);   
+  set ("short", HIB "å¤©ç»é˜µ" NOR);   
   set ("long", @LONG   
-ÌìµØÈþ´çµßµ¹ÍÆ£¬ÐþÖÐÐþÃî¸üÄÑ²Â£»ÉñÏÉÈôÓöÌì¾øÕó£¬Çê¿ÌÖ«Ìå»¯³É»Ò¡£
-ÈôÈËÈë´ËÕóÄÚ£¬ÓÐÀ×ÃùÖ®´¦£¬»¯×÷»Ò³¾£»ÏÉµÀÈô·ê´Ë´¦£¬Ö«ÌåÕðÎª·ÛËé¡£
+å¤©åœ°åå¯¸é¢ å€’æŽ¨ï¼ŒçŽ„ä¸­çŽ„å¦™æ›´éš¾çŒœï¼›ç¥žä»™è‹¥é‡å¤©ç»é˜µï¼Œé¡·åˆ»è‚¢ä½“åŒ–æˆç°ã€‚
+è‹¥äººå…¥æ­¤é˜µå†…ï¼Œæœ‰é›·é¸£ä¹‹å¤„ï¼ŒåŒ–ä½œç°å°˜ï¼›ä»™é“è‹¥é€¢æ­¤å¤„ï¼Œè‚¢ä½“éœ‡ä¸ºç²‰ç¢Žã€‚
 LONG);
 
     set("exits", ([ 
@@ -31,7 +31,7 @@ int blowing(object ob)
  int damage;
         if(  ob && environment(ob) == this_object())
 {
- tell_object(this_object(), HIR "\n\nÒ»µÀ¿ñÀ×ÉÁ¹ý£¬Äã¾õµÃÒ»ÕóÑ£ÔÎ¡£\n\n" NOR);
+ tell_object(this_object(), HIR "\n\nä¸€é“ç‹‚é›·é—ªè¿‡ï¼Œä½ è§‰å¾—ä¸€é˜µçœ©æ™•ã€‚\n\n" NOR);
  COMBAT_D->report_sen_status(ob,1);
  ob->receive_damage("sen", random(50)+50);
  if( environment(ob) == this_object())

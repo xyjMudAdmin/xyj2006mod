@@ -18,16 +18,16 @@ int valid_learn(object me)
 		|| me->query_skill("wuxiangforce",1)
 		|| me->query_skill("lotusforce",1)
 		|| me->query_skill("zixia-shengong",1))
-                return notify_fail("你不先散了别派内功，怎能学九阴心经？！\n");
+                return notify_fail("浣犱笉鍏堟暎浜嗗埆娲惧唴鍔燂紝鎬庤兘瀛︿節闃村績缁忥紵锛乗n");
         if ((int)me->query_skill("force", 1) < 10)
-                return notify_fail("你的基本内功火候还不够，还不能学习九阴心经。\n");
+                return notify_fail("浣犵殑鍩烘湰鍐呭姛鐏�欒繕涓嶅锛岃繕涓嶈兘瀛︿範涔濋槾蹇冪粡銆俓n");
 
         return 1;
 }
 
 int practice_skill(object me)
 {
-        return notify_fail("九阴心经只能用学(learn)的来增加熟练度。\n");
+        return notify_fail("涔濋槾蹇冪粡鍙兘鐢ㄥ(learn)鐨勬潵澧炲姞鐔熺粌搴︺�俓n");
 }
 
 string exert_function_file(string func)

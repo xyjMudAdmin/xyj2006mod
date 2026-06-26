@@ -9,31 +9,31 @@ int main(object me, string arg)
 
 	seteuid(geteuid(me));
 	if (!arg||sscanf(arg,"%s %s",type,player)!=2)
-		return notify_fail("Ö¸Áî¸ñÊ½ : toptenadd <ÀàĞÍ> <Íæ¼ÒID>\n");
+		return notify_fail("æŒ‡ä»¤æ ¼å¼ : toptenadd <ç±»å‹> <ç©å®¶ID>\n");
 	if(!objectp(ob=find_player(player)))
-		return notify_fail("Ã»ÓĞ"+player+"Õâ¸öÍæ¼Ò»ò"+player+"²»ÔÚÏß¡£\n");
+		return notify_fail("æ²¡æœ‰"+player+"è¿™ä¸ªç©å®¶æˆ–"+player+"ä¸åœ¨çº¿ã€‚\n");
 	switch(type)
 	{
 	case "rich":
 		if(TOPTEN_D->topten_add(ob,type))
-			write("Íæ¼Ò"+player+"³É¹¦¼·Èë"+RICH_B+"£¡\n");
+			write("ç©å®¶"+player+"æˆåŠŸæŒ¤å…¥"+RICH_B+"ï¼\n");
 		else
-			write("Íæ¼Ò"+player+"Ã»×Ê¸ñÁĞÈë"+RICH_B+"£¡\n");
+			write("ç©å®¶"+player+"æ²¡èµ„æ ¼åˆ—å…¥"+RICH_B+"ï¼\n");
 		break;
 	case "pker":
 		if(TOPTEN_D->topten_add(ob,type))
-			write("Íæ¼Ò"+player+"³É¹¦¼·Èë"+PKER_B+"£¡\n");
+			write("ç©å®¶"+player+"æˆåŠŸæŒ¤å…¥"+PKER_B+"ï¼\n");
 		else
-			write("Íæ¼Ò"+player+"Ã»×Ê¸ñÁĞÈë"+PKER_B+"£¡\n");
+			write("ç©å®¶"+player+"æ²¡èµ„æ ¼åˆ—å…¥"+PKER_B+"ï¼\n");
 		break;
 	case "exp":
 		if(TOPTEN_D->topten_add(ob,type))
-			write("Íæ¼Ò"+player+"³É¹¦¼·Èë"+EXP_B+"£¡\n");
+			write("ç©å®¶"+player+"æˆåŠŸæŒ¤å…¥"+EXP_B+"ï¼\n");
 		else
-			write("Íæ¼Ò"+player+"Ã»×Ê¸ñÁĞÈë"+EXP_B+"£¡\n");
+			write("ç©å®¶"+player+"æ²¡èµ„æ ¼åˆ—å…¥"+EXP_B+"ï¼\n");
 		break;
 	default:
-		return notify_fail("ÏÖÔÚ»¹Ã»ÓĞ"+type+"ÕâÖÖÅÅĞĞ°ñ¡£\n");
+		return notify_fail("ç°åœ¨è¿˜æ²¡æœ‰"+type+"è¿™ç§æ’è¡Œæ¦œã€‚\n");
 	}
 	return 1;
 }
@@ -41,7 +41,7 @@ int main(object me, string arg)
 int help(object me)
 {
 write(@HELP
-Ö¸Áî¸ñÊ½ : tadd <ÀàĞÍ> <Íæ¼ÒID>
+æŒ‡ä»¤æ ¼å¼ : tadd <ç±»å‹> <ç©å®¶ID>
 HELP
     );
     return 1;

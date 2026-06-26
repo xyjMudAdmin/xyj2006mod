@@ -5,71 +5,71 @@
 inherit F_CLEAN_UP;
 
 string *skill_level_desc = ({
-		BLU "³õÑ§Õ§Á·" NOR,
-		BLU "²»ÖªËùÒÔ" NOR,
-        BLU "´ÖÍ¨Æ¤Ã«" NOR,
-		HIB "ÂÔÊ¶Ö®ÎŞ" NOR,
-		HIB "½¥ÓĞËùÎò" NOR,
-		HIB "°ëÉú²»Êì" NOR,
-		YEL "ÂíÂí»¢»¢" NOR,
-		YEL "Æ½µ­ÎŞÆæ" NOR,
-		YEL "Æ½Æ½³£³£" NOR,
-		HIY "´¥ÀàÅÔÍ¨" NOR,
-		HIY "ĞÄÁìÉñ»á" NOR,
-		HIY "ÉîÈëÇ³³ö" NOR,
-		HIM "»ÓÈ÷×ÔÈç" NOR,
-		HIM "¼İÇá¾ÍÊì" NOR,
-		HIM "³öÀà°ÎİÍ" NOR,
-		HIR "³õÈë¼Ñ¾³" NOR,
-		HIR "ÉñºõÆä¼¼" NOR,
-		HIR "ĞÄÁìÉñ»á" NOR,
-		MAG "ÉñºõÆä¼¼" NOR,
-		MAG "Íş²»¿Éµ±" NOR,
-		MAG "³öÉñÈë»¯" NOR,
-		CYN "³¬Èº¾øÂ×" NOR,
-		CYN "µÇ·åÔì¼«" NOR,
-		CYN "×¿È»´ó¼Ò" NOR,
-		HIC "Ò»´ú×ÚÊ¦" NOR,
-		HIC "¶À²½ÌìÏÂ" NOR,
-		HIC "¿ÕÇ°¾øºó" NOR,
-		WHT "¿õ¹Å¾øÂ×" NOR,
-		WHT "³¬·²ÈëÊ¥" NOR,
-		WHT "·µè±¹éÕæ" NOR,
-		HIW "Éî²»¿É²â" NOR
+		BLU "åˆå­¦ä¹ç»ƒ" NOR,
+		BLU "ä¸çŸ¥æ‰€ä»¥" NOR,
+        BLU "ç²—é€šçš®æ¯›" NOR,
+		HIB "ç•¥è¯†ä¹‹æ— " NOR,
+		HIB "æ¸æœ‰æ‰€æ‚Ÿ" NOR,
+		HIB "åŠç”Ÿä¸ç†Ÿ" NOR,
+		YEL "é©¬é©¬è™è™" NOR,
+		YEL "å¹³æ·¡æ— å¥‡" NOR,
+		YEL "å¹³å¹³å¸¸å¸¸" NOR,
+		HIY "è§¦ç±»æ—é€š" NOR,
+		HIY "å¿ƒé¢†ç¥ä¼š" NOR,
+		HIY "æ·±å…¥æµ…å‡º" NOR,
+		HIM "æŒ¥æ´’è‡ªå¦‚" NOR,
+		HIM "é©¾è½»å°±ç†Ÿ" NOR,
+		HIM "å‡ºç±»æ‹”èƒ" NOR,
+		HIR "åˆå…¥ä½³å¢ƒ" NOR,
+		HIR "ç¥ä¹å…¶æŠ€" NOR,
+		HIR "å¿ƒé¢†ç¥ä¼š" NOR,
+		MAG "ç¥ä¹å…¶æŠ€" NOR,
+		MAG "å¨ä¸å¯å½“" NOR,
+		MAG "å‡ºç¥å…¥åŒ–" NOR,
+		CYN "è¶…ç¾¤ç»ä¼¦" NOR,
+		CYN "ç™»å³°é€ æ" NOR,
+		CYN "å“ç„¶å¤§å®¶" NOR,
+		HIC "ä¸€ä»£å®—å¸ˆ" NOR,
+		HIC "ç‹¬æ­¥å¤©ä¸‹" NOR,
+		HIC "ç©ºå‰ç»å" NOR,
+		WHT "æ—·å¤ç»ä¼¦" NOR,
+		WHT "è¶…å‡¡å…¥åœ£" NOR,
+		WHT "è¿”ç’å½’çœŸ" NOR,
+		HIW "æ·±ä¸å¯æµ‹" NOR
 	});
 
 string *knowledge_level_desc = ({
-		BLU "ĞÂÑ§Õ§ÓÃ" NOR,
-		BLU "²»ÉõÁËÁË" NOR,
-        BLU "²»Öª¶ËÄß" NOR,
-		HIB "Æ½µ­ÎŞÆæ" NOR,
-		HIB "Ë¾¿Õ¼û¹ß" NOR,
-		HIB "³õ¿úÃÅ¾¶" NOR,
-		YEL "ÂÔÖªÒ»¶ş" NOR,
-		YEL "Ã©Èû¶Ù¿ª" NOR,
-		YEL "ÂÔÊ¶Ö®ÎŞ" NOR,
-		HIY "¹ö¹ÏÀÃÊì" NOR,
-		HIY "ÂíÂí»¢»¢" NOR,
-		HIY "Çá³µÊìÂ·" NOR,
-		HIM "ÔËÓÃ×ÔÈç" NOR,
-		HIM "´¥ÀàÅÔÍ¨" NOR,
-		HIM "ÉîÈëÇ³³ö" NOR,
-		HIR "ÒÑÓĞĞ¡³É" NOR,
-		HIR "ĞÄÁìÉñ»á" NOR,
-		HIR "ÁËÈ»ÓÚĞØ" NOR,
-		MAG "¼û¶àÊ¶¹ã" NOR,
-		MAG "ÎŞËù²»Í¨" NOR,
-		MAG "×¿¶û²»Èº" NOR,
-		CYN "Âú¸¹¾­ÂÚ" NOR,
-		CYN "»íÈ»¹áÍ¨" NOR,
-		CYN "²©¹ÅÍ¨½ñ" NOR,
-		HIC "²©´ó¾«Éî" NOR,
-		HIC "³¬Èº¾øÂ×" NOR,
-		HIC "¾ÙÊÀÎŞË«" NOR,
-		WHT "¶À²½ÌìÏÂ" NOR,
-		WHT "Õğ¹Åîå½ñ" NOR,
-		WHT "³¬·²ÈëÊ¥" NOR,
-		HIW "Éî²»¿É²â" NOR
+		BLU "æ–°å­¦ä¹ç”¨" NOR,
+		BLU "ä¸ç”šäº†äº†" NOR,
+        BLU "ä¸çŸ¥ç«¯å€ª" NOR,
+		HIB "å¹³æ·¡æ— å¥‡" NOR,
+		HIB "å¸ç©ºè§æƒ¯" NOR,
+		HIB "åˆçª¥é—¨å¾„" NOR,
+		YEL "ç•¥çŸ¥ä¸€äºŒ" NOR,
+		YEL "èŒ…å¡é¡¿å¼€" NOR,
+		YEL "ç•¥è¯†ä¹‹æ— " NOR,
+		HIY "æ»šç“œçƒ‚ç†Ÿ" NOR,
+		HIY "é©¬é©¬è™è™" NOR,
+		HIY "è½»è½¦ç†Ÿè·¯" NOR,
+		HIM "è¿ç”¨è‡ªå¦‚" NOR,
+		HIM "è§¦ç±»æ—é€š" NOR,
+		HIM "æ·±å…¥æµ…å‡º" NOR,
+		HIR "å·²æœ‰å°æˆ" NOR,
+		HIR "å¿ƒé¢†ç¥ä¼š" NOR,
+		HIR "äº†ç„¶äºèƒ¸" NOR,
+		MAG "è§å¤šè¯†å¹¿" NOR,
+		MAG "æ— æ‰€ä¸é€š" NOR,
+		MAG "å“å°”ä¸ç¾¤" NOR,
+		CYN "æ»¡è…¹ç»çº¶" NOR,
+		CYN "è±ç„¶è´¯é€š" NOR,
+		CYN "åšå¤é€šä»Š" NOR,
+		HIC "åšå¤§ç²¾æ·±" NOR,
+		HIC "è¶…ç¾¤ç»ä¼¦" NOR,
+		HIC "ä¸¾ä¸–æ— åŒ" NOR,
+		WHT "ç‹¬æ­¥å¤©ä¸‹" NOR,
+		WHT "éœ‡å¤é“„ä»Š" NOR,
+		WHT "è¶…å‡¡å…¥åœ£" NOR,
+		HIW "æ·±ä¸å¯æµ‹" NOR
 });
 
 string skill_level(string, int);
@@ -91,7 +91,7 @@ int main(object me, string arg)
 		if (!ob) ob = find_living(arg);
                 if (!ob) ob = LOGIN_D->find_body(arg);
                 if (!ob || !me->visible(ob))
-                return notify_fail("ÄãÒª²ì¿´Ë­µÄ¼¼ÄÜ£¿\n");
+                return notify_fail("ä½ è¦å¯Ÿçœ‹è°çš„æŠ€èƒ½ï¼Ÿ\n");
 	}
           
 	target = (string) me->query("couple/couple_id");	
@@ -99,18 +99,18 @@ int main(object me, string arg)
 	if( ob!=me && !wizardp(me) && !ob->is_apprentice_of(me)
 	&& !me->is_apprentice_of(ob) && ob!=couple_ob
 	&& !ob->query("skill_public") )
-		return notify_fail("Ö»ÓĞ¹ÜÀí»òÓĞÊ¦Í½¹ØÏµµÄÈËÄÜ²ì¿´ËûÈËµÄ¼¼ÄÜ¡£\n");
+		return notify_fail("åªæœ‰ç®¡ç†æˆ–æœ‰å¸ˆå¾’å…³ç³»çš„äººèƒ½å¯Ÿçœ‹ä»–äººçš„æŠ€èƒ½ã€‚\n");
 
 	skl = ob->query_skills();
 	if(!sizeof(skl)) {
-		write( (ob==me ? "Äã" : ob->name()) + "Ä¿Ç°²¢Ã»ÓĞÑ§»áÈÎºÎ¼¼ÄÜ¡£\n");
+		write( (ob==me ? "ä½ " : ob->name()) + "ç›®å‰å¹¶æ²¡æœ‰å­¦ä¼šä»»ä½•æŠ€èƒ½ã€‚\n");
 		return 1;
 	}
-	write( (ob==me ? "Äã" : ob->name()) +"Ä¿Ç°¹²Ñ§¹ı"+
-chinese_number(sizeof(skl))+"ÖÖ¼¼ÄÜ£º\n\n");
+	write( (ob==me ? "ä½ " : ob->name()) +"ç›®å‰å…±å­¦è¿‡"+
+chinese_number(sizeof(skl))+"ç§æŠ€èƒ½ï¼š\n\n");
 	sname  = sort_array( keys(skl), (: strcmp :) );
 
-	printf(HIC"¡Ô¡Ô©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤¡Ô¡Ô\n"NOR);
+	printf(HIC"â‰¡â‰¡â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â‰¡â‰¡\n"NOR);
 	map = ob->query_skill_map();
 	if( mapp(map) ) mapped = values(map);
 	if( !mapped ) mapped = ({});
@@ -119,15 +119,15 @@ chinese_number(sizeof(skl))+"ÖÖ¼¼ÄÜ£º\n\n");
 	if( !mapp(lrn) ) lrn = ([]);
 	
 	for(i=0; i<sizeof(skl); i++) {
-		printf("%s%s%-40s ¡ù%-10s¡ù  %3d/%5d\n", 
+		printf("%s%s%-40s â€»%-10sâ€»  %3d/%5d\n", 
 			(lrn[sname[i]] >= (skl[sname[i]]+1) * (skl[sname[i]]+1)) ? HIM : "",
-			(member_array(sname[i], mapped)==-1? "  ": "£ª"),
+			(member_array(sname[i], mapped)==-1? "  ": "ï¼Š"),
 			to_chinese(sname[i]) + " (" + sname[i] + ")"NOR,
 			skill_level(SKILL_D(sname[i])->type(), skl[sname[i]]),
 			skl[sname[i]], (int)lrn[sname[i]],
 		);
 	}
-        printf(HIC"\n¡Ô¡Ô©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤"BLINK""HIG"¡ïÎ÷ÓÎ¼Ç2006¡ï"NOR""HIC"-©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤¡Ô¡Ô\n"NOR);
+        printf(HIC"\nâ‰¡â‰¡â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€"BLINK""HIG"â˜…è¥¿æ¸¸è®°2006â˜…"NOR""HIC"-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â‰¡â‰¡\n"NOR);
 	return 1;
 }
 
@@ -157,10 +157,10 @@ string pet_skill(object ob)
         int i, marry_flag;
         skl = ob->query_skills();
         if(!sizeof(skl)) {
-                desc =  ob->name() + "Ä¿Ç°²¢Ã»ÓĞÑ§»áÈÎºÎ¼¼ÄÜ¡£\n";
+                desc =  ob->name() + "ç›®å‰å¹¶æ²¡æœ‰å­¦ä¼šä»»ä½•æŠ€èƒ½ã€‚\n";
                 return desc;
         }
-        	desc =  ob->name() +"Ä¿Ç°ËùÑ§¹ıµÄ¼¼ÄÜ£º\n\n";
+        	desc =  ob->name() +"ç›®å‰æ‰€å­¦è¿‡çš„æŠ€èƒ½ï¼š\n\n";
         sname  = sort_array( keys(skl), (: strcmp :) );
 
         map = ob->query_skill_map();
@@ -175,7 +175,7 @@ string pet_skill(object ob)
       for(i=0; i<sizeof(skl); i++) {
 		printf("%s%s%-40s" NOR " - %-10s %4d/%5d\n", 
 			(lrn[sname[i]] >= (skl[sname[i]]+1) * (skl[sname[i]]+1)) ? HIM : "",
-			(member_array(sname[i], mapped)==-1? "  ": "£ª"),
+			(member_array(sname[i], mapped)==-1? "  ": "ï¼Š"),
 			to_chinese(sname[i]) + " (" + sname[i] + ")",
 			SKILL_D(sname[i])->level_description(skl[sname[i]]),
 			skl[sname[i]], (int)lrn[sname[i]],
@@ -187,11 +187,11 @@ string pet_skill(object ob)
 int help(object me)
 {
 	write(@HELP
-Ö¸Áî¸ñÊ½ : skills [<Ä³ÈË>]
+æŒ‡ä»¤æ ¼å¼ : skills [<æŸäºº>]
 
-Õâ¸öÖ¸Áî¿ÉÒÔÈÃÄã²éÑ¯ËùÑ§¹ıµÄ¼¼ÄÜ¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥è®©ä½ æŸ¥è¯¢æ‰€å­¦è¿‡çš„æŠ€èƒ½ã€‚
 
-ÄãÒ²¿ÉÒÔÖ¸¶¨Ò»¸öºÍÄãÓĞÊ¦Í½¹ØÏµµÄ¶ÔÏó£¬ÓÃ skills ¿ÉÒÔ²éÖª¶Ô·½µÄ¼¼ÄÜ×´¿ö¡£
+ä½ ä¹Ÿå¯ä»¥æŒ‡å®šä¸€ä¸ªå’Œä½ æœ‰å¸ˆå¾’å…³ç³»çš„å¯¹è±¡ï¼Œç”¨ skills å¯ä»¥æŸ¥çŸ¥å¯¹æ–¹çš„æŠ€èƒ½çŠ¶å†µã€‚
 
 
 HELP

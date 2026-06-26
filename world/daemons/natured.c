@@ -12,33 +12,33 @@ int online_user();
 string ppl;
 
 string *month_time = ({
-	"´ºÌìÇÄÇÄµØ×ßÀ´ÁË£¬",
-	"´º·çÇáÇáµØ·÷¹ıÄãµÄÁ³ÅÓ£¬",
-	"ÌìÆøÖğ½¥±äÅ¯ÁË£¬",
-	"ÒÑ¾­ÊÇ³õÏÄÊ±½ÚÁË£¬",
-	"ÖªÁËµÄ½ĞÉùÈÃÄã¸Ğ¾õµ½ÁËÊ¢ÏÄµÄÆøÏ¢£¬",
-	"ÌìÆø±äµÃ·Ç³£ÃÆÈÈ£¬",
-	"ËäÈ»ÊÇÇïÌìÁË£¬ÌìÆø»¹ÊÇÓĞĞ©ÈÈ£¬",
-	"ÖĞÇï¼Ñ½Ú¿ìµ½ÁË£¬",
-	"Ò»ÕóÇï·ç´µÀ´£¬¾íÆğÁËµØÉÏµÄÂäÒ¶£¬",
-	"ÇïÈ¥¶¬À´£¬",
-	"º®·çÁİÙı£¬",
-	"¿ìµ½Äê¹ØÁË£¬",
+	"æ˜¥å¤©æ‚„æ‚„åœ°èµ°æ¥äº†ï¼Œ",
+	"æ˜¥é£è½»è½»åœ°æ‹‚è¿‡ä½ çš„è„¸åºï¼Œ",
+	"å¤©æ°”é€æ¸å˜æš–äº†ï¼Œ",
+	"å·²ç»æ˜¯åˆå¤æ—¶èŠ‚äº†ï¼Œ",
+	"çŸ¥äº†çš„å«å£°è®©ä½ æ„Ÿè§‰åˆ°äº†ç››å¤çš„æ°”æ¯ï¼Œ",
+	"å¤©æ°”å˜å¾—éå¸¸é—·çƒ­ï¼Œ",
+	"è™½ç„¶æ˜¯ç§‹å¤©äº†ï¼Œå¤©æ°”è¿˜æ˜¯æœ‰äº›çƒ­ï¼Œ",
+	"ä¸­ç§‹ä½³èŠ‚å¿«åˆ°äº†ï¼Œ",
+	"ä¸€é˜µç§‹é£å¹æ¥ï¼Œå·èµ·äº†åœ°ä¸Šçš„è½å¶ï¼Œ",
+	"ç§‹å»å†¬æ¥ï¼Œ",
+	"å¯’é£å‡›å†½ï¼Œ",
+	"å¿«åˆ°å¹´å…³äº†ï¼Œ",
 });
 
 string *month_desc = ({
-	HIW"Â¡¶¬µÄ"NOR,
-	HIW"º®¶¬µÄ"NOR,
-	HIG"³õ´ºµÄ"NOR,
-	HIG"Ôç´º¶şÔÂµÄ"NOR,
-	HIG"Ñô´ºÈıÔÂµÄ"NOR,
-	HIC"³õÏÄµÄ"NOR,
-	HIC"Ê¢ÏÄµÄ"NOR,
-	HIR"ÖÙÏÄµÄ"NOR,
-	HIY"³õÇïµÄ"NOR,
-	HIY"Çï¸ßÆøË¬µÄ"NOR,
-	YEL"ÉîÇïµÄ"NOR,
-	WHT"³õ¶¬µÄ"NOR,
+	HIW"éš†å†¬çš„"NOR,
+	HIW"å¯’å†¬çš„"NOR,
+	HIG"åˆæ˜¥çš„"NOR,
+	HIG"æ—©æ˜¥äºŒæœˆçš„"NOR,
+	HIG"é˜³æ˜¥ä¸‰æœˆçš„"NOR,
+	HIC"åˆå¤çš„"NOR,
+	HIC"ç››å¤çš„"NOR,
+	HIR"ä»²å¤çš„"NOR,
+	HIY"åˆç§‹çš„"NOR,
+	HIY"ç§‹é«˜æ°”çˆ½çš„"NOR,
+	YEL"æ·±ç§‹çš„"NOR,
+	WHT"åˆå†¬çš„"NOR,
 });
 
 int query_current_day_phase() { return current_day_phase; }
@@ -55,9 +55,9 @@ void create()
 	switch(get_month)
 	{
 		//spring weather
-		case "Èı":
-		case "ËÄ":
-		case "Îå":
+		case "ä¸‰":
+		case "å››":
+		case "äº”":
 		     switch(random(3))
 		     {
 			case 0:
@@ -72,9 +72,9 @@ void create()
 		     }
 		     break;
 		//summer weather
-		case "Áù":
-		case "Æß":
-		case "°Ë":
+		case "å…­":
+		case "ä¸ƒ":
+		case "å…«":
 		     switch(random(3))
 		     {
 			case 0:
@@ -89,9 +89,9 @@ void create()
 		     }
 		     break;
 		//autumn weather
-		case "¾Å":
-		case "Ê®":
-		case "Ê®Ò»":
+		case "ä¹":
+		case "å":
+		case "åä¸€":
 		     switch(random(3))
 		     {
 			case 0:
@@ -106,8 +106,8 @@ void create()
 		     }
 		     break;
 		//winter weather
-                case "Áã":
-		case "¶ş":
+                case "é›¶":
+		case "äºŒ":
 		     switch(random(3))
 		     {
 			case 0:
@@ -120,8 +120,8 @@ void create()
 			   day_phase = read_table("/adm/etc/nature/winter_wind");
 			   break;
 		     }
-		case "Ò»":
-		        if(get_day=="Ò»")
+		case "ä¸€":
+		        if(get_day=="ä¸€")
 		      { day_phase = read_table("/adm/etc/nature/spring");break;}
 		      else switch(random(3))
 		     {
@@ -153,7 +153,7 @@ void auto_save(object *user, int size, int i)
 	if(!user[j]) continue;
 	if(!environment(user[j])) continue; // skip those still in login.
 	if(user[j]->save())
-	    tell_object(user[j], HIY"µµ°¸´æ´¢Íê±Ï¡£\n"NOR);
+	    tell_object(user[j], HIY"æ¡£æ¡ˆå­˜å‚¨å®Œæ¯•ã€‚\n"NOR);
     }
     
     call_out("auto_save", 10, user, size, i+5);
@@ -177,7 +177,7 @@ void init_day_phase()
 	current_day_phase = (i==0? sizeof(day_phase)-1: i - 1);
 	current_month = local[4];
 
-	// MUD ÔËĞĞÊ±¼ä¾ÃÁË£¬Ê±¼ä»áÓĞÆ«²î£¬ÕâÀïÊÇµ÷Õû³ÌĞò£¬Ã¿Ğ¡Ê±Ö´ĞĞÒ»´Î
+	// MUD è¿è¡Œæ—¶é—´ä¹…äº†ï¼Œæ—¶é—´ä¼šæœ‰åå·®ï¼Œè¿™é‡Œæ˜¯è°ƒæ•´ç¨‹åºï¼Œæ¯å°æ—¶æ‰§è¡Œä¸€æ¬¡
 	remove_call_out("init_day_phase");
 	call_out("init_day_phase", 3600);
 
@@ -206,7 +206,7 @@ void update_day_phase()
 		call_other(this_object(), day_phase[current_day_phase]["event_fun"]);
         i=0;
         // here is modified by vikee 2001-2-15 13:15
-        str=HIG"¡ºÌìÉ«¡»:"NOR+day_phase[current_day_phase]["time_msg"];
+        str=HIG"ã€å¤©è‰²ã€:"NOR+day_phase[current_day_phase]["time_msg"];
         inusers=users();
         for (i;i<(j=sizeof(inusers));i++)
         {
@@ -243,7 +243,7 @@ void event_morning()
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIY"¡¾ÌìÍ¢¼±±¨¡¿"HIR + "ÔÚ³¤°²³ÇÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIY"ã€å¤©å»·æ€¥æŠ¥ã€‘"HIR + "åœ¨é•¿å®‰åŸä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 2)
         {
@@ -254,7 +254,7 @@ void event_morning()
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIY"¡¾ÌìÍ¢¼±±¨¡¿"HIM + "ÔÚÌìóÃ¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIY"ã€å¤©å»·æ€¥æŠ¥ã€‘"HIM + "åœ¨å¤©ç«ºå›½ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 3)
         {
@@ -265,7 +265,7 @@ void event_morning()
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
- message("channel:chat", HIY"¡¾ÌìÍ¢¼±±¨¡¿"HIM + "ÔÚÅ®¶ù¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+ message("channel:chat", HIY"ã€å¤©å»·æ€¥æŠ¥ã€‘"HIM + "åœ¨å¥³å„¿å›½ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 4)
         {
@@ -276,7 +276,7 @@ void event_morning()
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ±ÈÇğ¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIB"ã€å¤©å»·æ€¥æŠ¥ã€‘"GRN + "åœ¨æ¯”ä¸˜å›½ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 5)
         {
@@ -287,7 +287,7 @@ void event_morning()
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ¿ª·â³ÇÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+message("channel:chat", HIB"ã€å¤©å»·æ€¥æŠ¥ã€‘"GRN + "åœ¨å¼€å°åŸä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 6)
         {
@@ -298,7 +298,7 @@ message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ¿ª·â³ÇÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ±¦Ïó¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+message("channel:chat", HIB"ã€å¤©å»·æ€¥æŠ¥ã€‘"GRN + "åœ¨å®è±¡å›½ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 7)
         {
@@ -309,7 +309,7 @@ message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ±¦Ïó¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIG"¡¾ÌìÍ¢¼±±¨¡¿"CYN + "ÔÚ³µ³Ù¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIG"ã€å¤©å»·æ€¥æŠ¥ã€‘"CYN + "åœ¨è½¦è¿Ÿå›½ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 8)
         {
@@ -320,7 +320,7 @@ message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ±¦Ïó¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIG"¡¾ÌìÍ¢¼±±¨¡¿"CYN + "ÔÚÖì×Ï¹úÖĞÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIG"ã€å¤©å»·æ€¥æŠ¥ã€‘"CYN + "åœ¨æœ±ç´«å›½ä¸­ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 9)
         {
@@ -331,7 +331,7 @@ message("channel:chat", HIB"¡¾ÌìÍ¢¼±±¨¡¿"GRN + "ÔÚ±¦Ïó¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIG"¡¾ÌìÍ¢¼±±¨¡¿"CYN + "ÔÚÇÕ·¨¹úÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIG"ã€å¤©å»·æ€¥æŠ¥ã€‘"CYN + "åœ¨é’¦æ³•å›½ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 10)
         {
@@ -342,7 +342,7 @@ objectp(badguy = new("/quest/weiguo/japan/japan4")))
                 badguy->move(room);
 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIR"¡¾ÌìÍ¢¼±±¨¡¿"BLU + "ÔÚ·ïÏÉ¿¤ÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIR"ã€å¤©å»·æ€¥æŠ¥ã€‘"BLU + "åœ¨å‡¤ä»™éƒ¡ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 11)
         {
@@ -353,7 +353,7 @@ badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIR"¡¾ÌìÍ¢¼±±¨¡¿"BLU + "ÔÚÓñ»ªÏØÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIR"ã€å¤©å»·æ€¥æŠ¥ã€‘"BLU + "åœ¨ç‰åå¿ä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(12) == 12)
         {
@@ -364,7 +364,7 @@ badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
-  message("channel:chat", HIR"¡¾ÌìÍ¢¼±±¨¡¿"BLU + "ÔÚ½ğÆ½¸®ÖĞ·¢ÏÖÑı¹Ö£¡\n"NOR,users() );
+  message("channel:chat", HIR"ã€å¤©å»·æ€¥æŠ¥ã€‘"BLU + "åœ¨é‡‘å¹³åºœä¸­å‘ç°å¦–æ€ªï¼\n"NOR,users() );
 	}
         if (random(16) == 1)
         {
@@ -383,7 +383,7 @@ badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan1");
                 badguy->move(room);
-                message("channel:chat", HIR"¡¾ÌìÍ¥¸æ¼±¡¿"HIW + "Ñı¹Ö´ó¾ü¹¥´òÎå×¯¹Û£¡\n"NOR,users() );
+                message("channel:chat", HIR"ã€å¤©åº­å‘Šæ€¥ã€‘"HIW + "å¦–æ€ªå¤§å†›æ”»æ‰“äº”åº„è§‚ï¼\n"NOR,users() );
 	}
         if (random(16) == 2)
         {
@@ -402,7 +402,7 @@ badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan1");
                 badguy->move(room);
-  message("channel:chat", HIR"¡¾ÌìÍ¥¸æ¼±¡¿"HIW + "Ñı¹Ö´ó¾üÔÚÀ¥ÂØÉ½ÔÂ¹¬£¡É±ÎÒ°ÙĞÕ!!\n"NOR,users() );
+  message("channel:chat", HIR"ã€å¤©åº­å‘Šæ€¥ã€‘"HIW + "å¦–æ€ªå¤§å†›åœ¨æ˜†ä»‘å±±æœˆå®«ï¼æ€æˆ‘ç™¾å§“!!\n"NOR,users() );
 	}
         if (random(16) == 4)
         {
@@ -421,7 +421,7 @@ badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan1");
                 badguy->move(room);
-               message("channel:chat", HIR"¡¾ÌìÍ¥¸æ¼±¡¿"HIW + "Ñı¹Ö´ó¾ü½ø¾üÁéÌ¨·½´çÉ½£¡·½´çÉ½¸æ¼±!!\n"NOR,users() );
+               message("channel:chat", HIR"ã€å¤©åº­å‘Šæ€¥ã€‘"HIW + "å¦–æ€ªå¤§å†›è¿›å†›çµå°æ–¹å¯¸å±±ï¼æ–¹å¯¸å±±å‘Šæ€¥!!\n"NOR,users() );
 	}
         if (random(16) == 7)
         {
@@ -440,7 +440,7 @@ badguy = new("/quest/weiguo/japan/japan2");
                 badguy->move(room);
                 badguy = new("/quest/weiguo/japan/japan1");
                 badguy->move(room);
-  message("channel:chat", HIR"¡¾ÌìÍ¥¸æ¼±¡¿"HIW + "Ñı¹ÖµÄ²¿¶ÓÉ±ÈëÁË´óÌÆ½«¾ü¸®£¡½«¾ü¸®¸æÎ£!!\n"NOR,users() );
+  message("channel:chat", HIR"ã€å¤©åº­å‘Šæ€¥ã€‘"HIW + "å¦–æ€ªçš„éƒ¨é˜Ÿæ€å…¥äº†å¤§å”å°†å†›åºœï¼å°†å†›åºœå‘Šå±!!\n"NOR,users() );
 	}
 }
 
@@ -453,84 +453,84 @@ void event_night()
 		if(objectp(room=load_object("/d/city/qinglong-e1")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "³¤°²³ÇÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "é•¿å®‰åŸä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 2)
         {
 		if(objectp(room=load_object("/d/kaifeng/yao3")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "¿ª·â³ÇÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "å¼€å°åŸä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 3)
         {
 		if(objectp(room=load_object("/d/qujing/qinfa/jiedao1")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "ÇÕ·¨¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "é’¦æ³•å›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 4)
         {
 		if(objectp(room=load_object("/d/qujing/fengxian/jiedao7")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "·ïÏÉ¿¤ÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "å‡¤ä»™éƒ¡ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 5)
         {
 		if(objectp(room=load_object("/d/qujing/zhuzi/zhuzi5")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "Öì×Ï¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "æœ±ç´«å›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 6)
         {
 		if(objectp(room=load_object("/d/qujing/jisaiguo/east1")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "¼ÀÈü¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "ç¥­èµ›å›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 7)
         {
 		if(objectp(room=load_object("/d/qujing/baoxiang/bei3")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "±¦Ïó¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "å®è±¡å›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 8)
         {
 		if(objectp(room=load_object("/d/qujing/wuji/estreet2")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "ÎÚ¼¦¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "ä¹Œé¸¡å›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 9)
         {
 		if(objectp(room=load_object("/d/qujing/chechi/jieshi6")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "³µ³Ù¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "è½¦è¿Ÿå›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 10)
         {
 		if(objectp(room=load_object("/d/qujing/nuerguo/towna3")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "Å®¶ù¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "å¥³å„¿å›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 11)
         {
 		if(objectp(room=load_object("/d/qujing/tianzhu/jiedao14")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "ÌìóÃ¹úÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "å¤©ç«ºå›½ä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
         if (random(12) == 12)
         {
 		if(objectp(room=load_object("/d/qujing/jinping/xiaojie1")) && 
 		objectp(badguy = new("/quest/feizei/feizei")))
 		badguy->move(room);
-  message("channel:chat", HIW"¡¾¹Ù¸®Í¨¸æ¡¿"HIR + "½ğÆ½¸®ÖĞ½ñÒ¹ÓĞ·ÉÔôºáĞĞ£¬Á¼Ãñ°ÙĞÕÇë±ÕÃÅ²»³ö£¬ÇĞÄª×ÔÎó£¡\n"NOR,users() );
+  message("channel:chat", HIW"ã€å®˜åºœé€šå‘Šã€‘"HIR + "é‡‘å¹³åºœä¸­ä»Šå¤œæœ‰é£è´¼æ¨ªè¡Œï¼Œè‰¯æ°‘ç™¾å§“è¯·é—­é—¨ä¸å‡ºï¼Œåˆ‡è«è‡ªè¯¯ï¼\n"NOR,users() );
 	}
 
 }
@@ -543,112 +543,112 @@ void event_afternoon()
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 	ob_list = children("/quest/weiguo/japan/japan2");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 	ob_list = children("/quest/weiguo/japan/japan3");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 	ob_list = children("/quest/weiguo/japan/japan4");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬¶«Î÷Ò²µ½ÊÖÁË£¬ÎÒÉÁ£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œä¸œè¥¿ä¹Ÿåˆ°æ‰‹äº†ï¼Œæˆ‘é—ªï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 	ob_list = children("/quest/weiguo/jinbing/jin1");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 	ob_list = children("/quest/weiguo/jinbing/jin2");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/jinbing/jin3");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/jinbing/jin4");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬¶«Î÷Ò²µ½ÊÖÁË£¬ÎÒÉÁ£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œä¸œè¥¿ä¹Ÿåˆ°æ‰‹äº†ï¼Œæˆ‘é—ªï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/menggu/mengu1");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/menggu/mengu2");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/menggu/mengu3");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/menggu/mengu4");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬¶«Î÷Ò²µ½ÊÖÁË£¬ÎÒÉÁ£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œä¸œè¥¿ä¹Ÿåˆ°æ‰‹äº†ï¼Œæˆ‘é—ªï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/xixiabing/xixia1");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/xixiabing/xixia2");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/xixiabing/xixia3");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬³·±ø£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œæ’¤å…µï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
      	ob_list = children("/quest/weiguo/xixiabing/xixia4");
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-		message_vision("$NËµµÀ£ºÌìÒªºÚÁË£¬¶«Î÷Ò²µ½ÊÖÁË£¬ÎÒÉÁ£¡\n",ob_list[i]);
+		message_vision("$Nè¯´é“ï¼šå¤©è¦é»‘äº†ï¼Œä¸œè¥¿ä¹Ÿåˆ°æ‰‹äº†ï¼Œæˆ‘é—ªï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 }
@@ -661,7 +661,7 @@ void event_dawn()
                 for(i=0; i<sizeof(ob_list); i++) 
 		if(environment(ob_list[i]))
 		{
-			message_vision("$NĞ¦µÀ£ºÌìÁÁÁË£¬¶«Î÷Ò²µ½ÊÖÁË£¬ÎÒÉÁ£¡\n",ob_list[i]);
+			message_vision("$Nç¬‘é“ï¼šå¤©äº®äº†ï¼Œä¸œè¥¿ä¹Ÿåˆ°æ‰‹äº†ï¼Œæˆ‘é—ªï¼\n",ob_list[i]);
 			destruct(ob_list[i]);
                 }
 }
@@ -679,9 +679,9 @@ void event_midnight()
 	switch(get_month)
 	{
 		//spring weather
-		case "Èı":
-		case "ËÄ":
-		case "Îå":
+		case "ä¸‰":
+		case "å››":
+		case "äº”":
 		     switch(random(3))
 		     {
 			case 0:
@@ -696,9 +696,9 @@ void event_midnight()
 		     }
 		     break;
 		//summer weather
-		case "Áù":
-		case "Æß":
-		case "°Ë":
+		case "å…­":
+		case "ä¸ƒ":
+		case "å…«":
 		     switch(random(3))
 		     {
 			case 0:
@@ -713,9 +713,9 @@ void event_midnight()
 		     }
 		     break;
 		//autumn weather
-		case "¾Å":
-		case "Ê®":
-		case "Ê®Ò»":
+		case "ä¹":
+		case "å":
+		case "åä¸€":
 		     switch(random(3))
 		     {
 			case 0:
@@ -730,8 +730,8 @@ void event_midnight()
 		     }
 		     break;
 		//winter weather
-                case "Áã":
-		case "¶ş":
+                case "é›¶":
+		case "äºŒ":
 		     switch(random(3))
 		     {
 			case 0:
@@ -745,8 +745,8 @@ void event_midnight()
 			   break;
 		     }
 		     
-		     case "Ò»":
-		        if(get_day=="Ò»")
+		     case "ä¸€":
+		        if(get_day=="ä¸€")
 		      { day_phase = read_table("/adm/etc/nature/spring");break;}
 		      else switch(random(3))
 		     {
@@ -835,7 +835,7 @@ if(amount <=0) return;
 	    return;
 	}
 	log_file("city_log","pay "+amount+" to "+area->query("owner")+"\n");
- tell_object(who,area->query("short")+"Ë°ÊÕ"+MONEY_D->money_str(amount)+",ÒÑ¾­´æÈëÄãµÄ»§Í·¡£\n");
+ tell_object(who,area->query("short")+"ç¨æ”¶"+MONEY_D->money_str(amount)+",å·²ç»å­˜å…¥ä½ çš„æˆ·å¤´ã€‚\n");
 
     } else {
 	who=new(USER_OB);
@@ -873,11 +873,11 @@ void event_noon()
 		if( !environment(ob[i])->query("outdoors") ) continue;
 		if( !ob[i]->query("mana") ) continue;
 		if( !(skill = ob[i]->query_skill("spells", 1) )) {
-			tell_object(ob[i], "Äã¾õµÃÒ»ÕóÔÎÑ££¬ºÃÏñÓĞÒ»¹ÉÄÜÁ¿´ÓÉíÉÏ±»ÈËÎü×ßÁË¡£\n");
+			tell_object(ob[i], "ä½ è§‰å¾—ä¸€é˜µæ™•çœ©ï¼Œå¥½åƒæœ‰ä¸€è‚¡èƒ½é‡ä»èº«ä¸Šè¢«äººå¸èµ°äº†ã€‚\n");
 			ob[i]->set("mana", 0);
 			ob[i]->receive_damage("sen", 0);
 		} else if( skill < 25 ) {
-			tell_object(ob[i], "Ëæ×ÅÌ«ÑôÉıµ½Ìì¿ÕµÄÕıÖĞÑë£¬Äã¾õµÃÄãµÄ·¨Á¦¿ªÊ¼ÏûÊ§ÁË¡£\n");
+			tell_object(ob[i], "éšç€å¤ªé˜³å‡åˆ°å¤©ç©ºçš„æ­£ä¸­å¤®ï¼Œä½ è§‰å¾—ä½ çš„æ³•åŠ›å¼€å§‹æ¶ˆå¤±äº†ã€‚\n");
 			ob[i]->set("mana", (int)ob[i]->query("mana") * skill / 25 );
 		}
 	}
@@ -887,7 +887,7 @@ string outdoor_room_description()
 {
 	return "    " + sprintf(
 		day_phase[current_day_phase]["desc_msg"],
-                month_desc[current_month]) + "¡£\n";
+                month_desc[current_month]) + "ã€‚\n";
 }
 
 string game_time()

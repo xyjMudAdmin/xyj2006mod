@@ -5,13 +5,13 @@ inherit ARMOR;
 
 void create()
 {
-        set_name(YEL"»Æ½ğÕ½¼×"NOR, ({"gold armor", "jia", "armor"}));
+        set_name(YEL"é»„é‡‘æˆ˜ç”²"NOR, ({"gold armor", "jia", "armor"}));
         set_weight(3000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¼ş");
-	        set("long", "ÉÏ¹ÅÊ®¶şÉñ¼×Ö®£º»Æ½ğ¼×¡£\n");
+                set("unit", "ä»¶");
+	        set("long", "ä¸Šå¤åäºŒç¥ç”²ä¹‹ï¼šé»„é‡‘ç”²ã€‚\n");
                 set("value", 0);
                 set("no_put",1);
                 set("no_zm",1);

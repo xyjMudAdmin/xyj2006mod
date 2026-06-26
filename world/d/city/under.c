@@ -7,14 +7,14 @@ inherit ROOM;
 
 void create()
 {
-   set ("short","¹ÛÀñÌ¨");
+   set ("short","è§‚ç¤¼å°");
    set ("long",
 @LONG
     
-¹ÛÀñÌ¨ÓÉÆ½Ì¹¿íÊÊµÄºìÄ¾Ò»¼¶¼¶´î³É£¬µØÏÂÆÌ×Å»¨ÎÆ»¢Æ¤ºÍ½ðÇ®±ª
-Æ¤¡£Ì¨ÉÏ·Å×ÅÒ»ÅÅÅÅÐÉºìÈÞÃæÌ«Ê¦ÒÎ£¬¿ÉÒÔÈÃ¹ó±öÃÇ±È½ÏÊæÊÊµØ¹Û
-¿´±ÈÈü¡£²ÎÈüÑ¡ÊÖÒ²¿ÉÒÔÔÚÕâÀï²éÑ¯(checkscore)×Ô¼ºµÄÕ½¼¨£¬¿´
-Ò»¿´¸ßÊÖµÄÅÅÃû(list),½ÓÊÜÌôÕ½(defend)¡£
+è§‚ç¤¼å°ç”±å¹³å¦å®½é€‚çš„çº¢æœ¨ä¸€çº§çº§æ­æˆï¼Œåœ°ä¸‹é“ºç€èŠ±çº¹è™Žçš®å’Œé‡‘é’±è±¹
+çš®ã€‚å°ä¸Šæ”¾ç€ä¸€æŽ’æŽ’çŒ©çº¢ç»’é¢å¤ªå¸ˆæ¤…ï¼Œå¯ä»¥è®©è´µå®¾ä»¬æ¯”è¾ƒèˆ’é€‚åœ°è§‚
+çœ‹æ¯”èµ›ã€‚å‚èµ›é€‰æ‰‹ä¹Ÿå¯ä»¥åœ¨è¿™é‡ŒæŸ¥è¯¢(checkscore)è‡ªå·±çš„æˆ˜ç»©ï¼Œçœ‹
+ä¸€çœ‹é«˜æ‰‹çš„æŽ’å(list),æŽ¥å—æŒ‘æˆ˜(defend)ã€‚
 
 LONG);
    set("no_flee",1);
@@ -39,15 +39,15 @@ int do_accept(string arg)
    int j;
    object ob,me; 
    me=this_player();
-   if (me->is_busy()) return notify_fail("ÄãÕýÃ¦×ÅÄØ£¡\n");
-   if (!arg) return notify_fail("ÄãÒª¸úË­ÇÐ´è£¿\n");    
+   if (me->is_busy()) return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼\n");
+   if (!arg) return notify_fail("ä½ è¦è·Ÿè°åˆ‡ç£‹ï¼Ÿ\n");    
    ob = LOGIN_D->find_body(arg);
-   if (!ob) return notify_fail("ß×£®£®£® ÓÐÕâ¸öÈËÂð£¿\n");
-   if (me->query("id")==arg) return notify_fail("ÏëºÍÄã×Ô¼ºÇÐ´è?\n");
+   if (!ob) return notify_fail("å’¦ï¼Žï¼Žï¼Ž æœ‰è¿™ä¸ªäººå—ï¼Ÿ\n");
+   if (me->query("id")==arg) return notify_fail("æƒ³å’Œä½ è‡ªå·±åˆ‡ç£‹?\n");
    tempstr=ob->query_temp("objectob");
-   if (tempstr!=me->query("id")) return notify_fail("¶Ô·½²¢Ã»ÓÐÏòÄãÌôÕ½¡£\n");  
-   if ( !present(ob,environment(me)) ) return notify_fail("ÏòÄãÌôÕ½µÄÈË²»ÔÚÕâÀï¡£\n");
-   if ( ob->is_busy() ) return notify_fail("¶Ô·½ÕýÃ¦×ÅÄØ£¡\n"); 
+   if (tempstr!=me->query("id")) return notify_fail("å¯¹æ–¹å¹¶æ²¡æœ‰å‘ä½ æŒ‘æˆ˜ã€‚\n");  
+   if ( !present(ob,environment(me)) ) return notify_fail("å‘ä½ æŒ‘æˆ˜çš„äººä¸åœ¨è¿™é‡Œã€‚\n");
+   if ( ob->is_busy() ) return notify_fail("å¯¹æ–¹æ­£å¿™ç€å‘¢ï¼\n"); 
    if ( sizeof(all_inventory(load_object(__DIR__"ground"))) >0 ) 
      {
        j=sizeof(all_inventory(load_object(__DIR__"ground")));
@@ -55,10 +55,10 @@ int do_accept(string arg)
        {
          j=j-1;
          if (userp( all_inventory(load_object(__DIR__"ground") )[j]))
-         return notify_fail("ÀÞÌ¨ÉÏÒÑ¾­ÓÐÈËÁË¡£\n");
+         return notify_fail("æ“‚å°ä¸Šå·²ç»æœ‰äººäº†ã€‚\n");
        }
      }  
-   message_vision("$NºÍ$nË«Ë«×ÝÉíÔ¾ÉÏÀÞÌ¨,×¼±¸±ÈÎä¡£\n",me,ob); 
+   message_vision("$Nå’Œ$nåŒåŒçºµèº«è·ƒä¸Šæ“‚å°,å‡†å¤‡æ¯”æ­¦ã€‚\n",me,ob); 
    me->move(__DIR__"ground");
    ob->move(__DIR__"ground");
    me->set_temp("statusbef/kee",(int)me->query("kee"));
@@ -93,8 +93,8 @@ int wait_and_start()
   me=allinv[0];
   ob=allinv[1];
   fan=load_object(__DIR__"npc/fan");
-  message_vision(HIW"$NÓë$n±ÈÎä¿ªÊ¼£¡ÏÞÊ±Îå·ÖÖÓ¡£\n"NOR,me,ob);
-   fan->command("chat "+me->query("name")+"Óë"+ob->query("name")+"±ÈÎä¿ªÊ¼£¡ÏÞÊ±Îå·ÖÖÓ¡£\n");
+  message_vision(HIW"$Nä¸Ž$næ¯”æ­¦å¼€å§‹ï¼é™æ—¶äº”åˆ†é’Ÿã€‚\n"NOR,me,ob);
+   fan->command("chat "+me->query("name")+"ä¸Ž"+ob->query("name")+"æ¯”æ­¦å¼€å§‹ï¼é™æ—¶äº”åˆ†é’Ÿã€‚\n");
   "/cmds/std/kill"->main(me,(string)ob->query("id"));
   "/cmds/std/kill"->main(ob,(string)me->query("id"));
    call_out("finish_match",300); 
@@ -124,8 +124,8 @@ int finish_match()
    me=playerinv[0];
    ob=playerinv[1];
    fan=load_object(__DIR__"npc/fan");
-   fan->command("chat "+me->query("name")+"Óë"+ob->query("name")+"´óÕ½Èý°Ù»ØºÏ£¬²»·ÖÊ¤¸º£¬ÏÖ¸÷ÏÂ³¡ÐÝÏ¢£¬ÓÐ´ýÀ´ÈÕÔÙÕ½¡£\n");
-  message_vision(HIG"$NÓë$n´óÕ½Èý°Ù»ØºÏ£¬²»·ÖÊ¤¸º£¬ÏÖ¸÷ÏÂ³¡ÐÝÏ¢£¬ÓÐ´ýÀ´ÈÕÔÙÕ½¡£\n"NOR,me,ob);
+   fan->command("chat "+me->query("name")+"ä¸Ž"+ob->query("name")+"å¤§æˆ˜ä¸‰ç™¾å›žåˆï¼Œä¸åˆ†èƒœè´Ÿï¼ŒçŽ°å„ä¸‹åœºä¼‘æ¯ï¼Œæœ‰å¾…æ¥æ—¥å†æˆ˜ã€‚\n");
+  message_vision(HIG"$Nä¸Ž$nå¤§æˆ˜ä¸‰ç™¾å›žåˆï¼Œä¸åˆ†èƒœè´Ÿï¼ŒçŽ°å„ä¸‹åœºä¼‘æ¯ï¼Œæœ‰å¾…æ¥æ—¥å†æˆ˜ã€‚\n"NOR,me,ob);
   me->remove_killer(ob);
   ob->remove_killer(me);
   me->move(__DIR__"under");

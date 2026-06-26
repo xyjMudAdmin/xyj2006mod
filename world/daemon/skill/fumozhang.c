@@ -1,30 +1,30 @@
-//·üÄ§ÕÆ
+//ä¼é­”æŽŒ
 inherit SKILL;
 mapping *action = ({
-([ "action":  "$N²à¹ýÉíÈ¥£¬ÓÒ±Û´Ó×ó±ÛµÄÏÂ·½ºöÈ»µ·³öÒ»È­£¬ºÃÒ»¸ö¡¸·Éá¶È­¡¹",
+([ "action":  "$Nä¾§è¿‡èº«åŽ»ï¼Œå³è‡‚ä»Žå·¦è‡‚çš„ä¸‹æ–¹å¿½ç„¶æ£å‡ºä¸€æ‹³ï¼Œå¥½ä¸€ä¸ªã€Œé£žå²«æ‹³ã€",
 "dodge":  -20,
 "parry": -20,
 "force": 60,
-  "damage_type": "ðöÉË",
+  "damage_type": "ç˜€ä¼¤",
 ]),
- ([ "action":  "$NºöÈ»Ïò$nµã³öÒ»Ö¸¡£ÕýÊÇÁÖÔÂÈçÖ®É±ÊÖ¡¸Æø½£Ö¸¡¹",
+ ([ "action":  "$Nå¿½ç„¶å‘$nç‚¹å‡ºä¸€æŒ‡ã€‚æ­£æ˜¯æž—æœˆå¦‚ä¹‹æ€æ‰‹ã€Œæ°”å‰‘æŒ‡ã€",
 "dodge":  -10,
 "parry": -10,
 "force": 100,
- "damage_type": "´ÌÉË",
-                        "weapon": "½£Æø",
+ "damage_type": "åˆºä¼¤",
+                        "weapon": "å‰‘æ°”",
 ]),
-([ "action":  "$NÒ»ÉùÅ­ºð£¬Ë«ÕÆÆ½Æ½ÍÆ³ö£¬ÄËÊÇµ±ÄêÁÖÌìÄÏÀµÒÔ³ÉÃûµÄ¾ø¼¼¡ª¡ª·üÄ§ÕÆ",
+([ "action":  "$Nä¸€å£°æ€’å¼ï¼ŒåŒæŽŒå¹³å¹³æŽ¨å‡ºï¼Œä¹ƒæ˜¯å½“å¹´æž—å¤©å—èµ–ä»¥æˆåçš„ç»æŠ€â€”â€”ä¼é­”æŽŒ",
 "dodge":  0,
 "parry": 0,
 "force": 160,
-"damage_type": "ðöÉË",
+"damage_type": "ç˜€ä¼¤",
 ]),
 });
 int valid_learn(object me)
 {
  if( me->query_temp("weapon") || me->query_temp("secondary_weapon") )
- return notify_fail("Á··üÄ§ÕÆ±ØÐë¿ÕÊÖ¡£\n");
+ return notify_fail("ç»ƒä¼é­”æŽŒå¿…é¡»ç©ºæ‰‹ã€‚\n");
 return 1;
 }
 int valid_enable(string usage)
@@ -38,11 +38,11 @@ return action[random(sizeof(action))];
 int practice_skill(object me)
 {
 if( (int)me->query("sen") < 30)
-  return notify_fail("ÄãµÄ¾«ÉñÎÞ·¨¼¯ÖÐÁË£¬ÐÝÏ¢Ò»ÏÂÔÙÁ·°É¡£\n");
+  return notify_fail("ä½ çš„ç²¾ç¥žæ— æ³•é›†ä¸­äº†ï¼Œä¼‘æ¯ä¸€ä¸‹å†ç»ƒå§ã€‚\n");
 if( (int)me->query("kee") < 30 )
-  return notify_fail("ÄãÏÖÔÚÊÖ×ãËáÈí£¬ÐÝÏ¢Ò»ÏÂÔÙÁ·°É¡£\n");
+  return notify_fail("ä½ çŽ°åœ¨æ‰‹è¶³é…¸è½¯ï¼Œä¼‘æ¯ä¸€ä¸‹å†ç»ƒå§ã€‚\n");
  if( (int)me->query("force") < 10 )
-  return notify_fail("ÄãµÄÄÚÁ¦²»¹»ÁË¡£\n");
+  return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿäº†ã€‚\n");
 me->receive_damage("sen", 30);
 me->add("force", -10);
 return 1;

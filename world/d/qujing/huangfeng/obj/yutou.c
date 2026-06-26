@@ -6,13 +6,13 @@ inherit F_FOOD;
 
 void create()
 {
-        set_name("ÓóÍ·", ({"yu tou","yutou"}));
+        set_name("èŠ‹å¤´", ({"yu tou","yutou"}));
 	set_weight(40);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-                set("long", "Ò»´ó¿éÓóÍ·¡£\n");
-                set("unit", "¿é");
+                set("long", "ä¸€å¤§å—èŠ‹å¤´ã€‚\n");
+                set("unit", "å—");
 		set("value", 80);
 		set("food_remaining", 4);
 		set("food_supply", 30);

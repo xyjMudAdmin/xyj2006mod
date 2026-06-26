@@ -1,4 +1,4 @@
-// huangfengguai.c, »Æ·ç¹Ö
+// huangfengguai.c, é»„é£æ€ª
 // created by smile and wxb 12/14/1998
 
 #include <ansi.h>
@@ -9,11 +9,11 @@ int query_hupi(object me);
 
 void create()
 {
-  set_name("»Æ·ç¹Ö", ({"huangfeng guai","guai","huangfeng","huang"}));
-  set("long","ºìÃ¼ºÖ·¢£¬Íş·çÁİÁİ¡£ÈË³Æ»Æ·ç´óÍõ¡£\n");
-    set("gender", "ÄĞĞÔ" );
+  set_name("é»„é£æ€ª", ({"huangfeng guai","guai","huangfeng","huang"}));
+  set("long","çº¢çœ‰è¤å‘ï¼Œå¨é£å‡›å‡›ã€‚äººç§°é»„é£å¤§ç‹ã€‚\n");
+    set("gender", "ç”·æ€§" );
   set("age", 40);
-  set("title", "»Æ·çÁë´óÍõ");
+  set("title", "é»„é£å²­å¤§ç‹");
   set("combat_exp", 900000);
   set("attitude", "friendly");
   set("int", 30);
@@ -45,11 +45,11 @@ void create()
   set("max_mana", 1400);
   set("mana_factor", 100);
   set("inquiry",([
-		  "Öé": (: say_zhu :),
-		  "¶¨·çÖé": (: say_zhu :),
+		  "ç ": (: say_zhu :),
+		  "å®šé£ç ": (: say_zhu :),
                 "zhu":(: say_zhu :),
-		  "name": "ÀÏ×Ó¾ÍÊÇÕâ»Æ·çÁëµÄ´óÕ¯Ö÷£¡",
-		  "here": "ÕâÀï¾ÍÊÇ»Æ·çÁë£¡",
+		  "name": "è€å­å°±æ˜¯è¿™é»„é£å²­çš„å¤§å¯¨ä¸»ï¼",
+		  "here": "è¿™é‡Œå°±æ˜¯é»„é£å²­ï¼",
 		  ]));
   setup();
   carry_object("/d/qujing/huangfeng/obj/cha")->wield();
@@ -64,24 +64,24 @@ string say_zhu()
   object  npc=this_object();
 
   if(npc->is_fighting() || me->is_fighting())
-    return ("ºß£¬ÀÏ×ÓÏÈ¶çÁËÄãÔÙËµ£¡");
+    return ("å“¼ï¼Œè€å­å…ˆå‰äº†ä½ å†è¯´ï¼");
 
   if (((me->parse_command_id_list())[0]!="hu xianfeng")||query_hupi(me)!=0)
     {
       call_out("killplayer", 1, me);
-      return ("ÄÄ¶ùÀ´µÄ"+RANK_D->query_rude(me)+"£¿µ¨¸Ò¿úÌ½±¾´óÍõµÄ±¦±´,¿´ÕĞ£¡");
+      return ("å“ªå„¿æ¥çš„"+RANK_D->query_rude(me)+"ï¼Ÿèƒ†æ•¢çª¥æ¢æœ¬å¤§ç‹çš„å®è´,çœ‹æ‹›ï¼");
     }
-  message_vision(CYN"»Æ·ç¹Ö¶Ô$NËµ£º¡°²»Öª±¦±´ÓĞÃ»ÓĞ¶ªÊ§£¬ÄãÈ¥¿´¿´¡£¡±\n"NOR, me);
-  message_vision(CYN"»Æ·ç¹Ö¶Ô$N¶£ßÌµÀ£º¡°ÒªĞ¡ĞÄ¿´×¡£¬²»ÒªÓĞËùÉÁÊ§£¡¡±\n"NOR,me);
+  message_vision(CYN"é»„é£æ€ªå¯¹$Nè¯´ï¼šâ€œä¸çŸ¥å®è´æœ‰æ²¡æœ‰ä¸¢å¤±ï¼Œä½ å»çœ‹çœ‹ã€‚â€\n"NOR, me);
+  message_vision(CYN"é»„é£æ€ªå¯¹$Nå®å’›é“ï¼šâ€œè¦å°å¿ƒçœ‹ä½ï¼Œä¸è¦æœ‰æ‰€é—ªå¤±ï¼â€\n"NOR,me);
   if (!me->query_temp("mark/huangfeng_guai_gave_me_key"))
    {
       ob=new("/d/qujing/huangfeng/obj/key");
       npc->set_temp("gave_key", 1);
       ob->move(me);
       me->set_temp("mark/huangfeng_guai_gave_me_key", 1);
-      message_vision(YEL"»Æ·ç¹Ö¸ø$NÒ»°ÑÔ¿³×¡£\n"NOR,me);
+      message_vision(YEL"é»„é£æ€ªç»™$Nä¸€æŠŠé’¥åŒ™ã€‚\n"NOR,me);
    }
-   return ("¿´ºÃÄÇ±¦±´£¡ºÃºÃ¸É£¬±¾Íõ²»»á¿÷´ıÄãµÄ¡£\n");
+   return ("çœ‹å¥½é‚£å®è´ï¼å¥½å¥½å¹²ï¼Œæœ¬ç‹ä¸ä¼šäºå¾…ä½ çš„ã€‚\n");
 }
 
 void killplayer(object me)
@@ -100,7 +100,7 @@ int query_hupi(object me)
    i=0;
    while(i<num)
     {
-     if((inv[i]->short()=="»¢Æ¤(Hu pi)")&&(inv[i]->query("equipped")!=0))
+     if((inv[i]->short()=="è™çš®(Hu pi)")&&(inv[i]->query("equipped")!=0))
         hupi_flag_find=1;
         i=i+1;
     } 
@@ -126,7 +126,7 @@ void greeting(object me)
    me->set_temp("obstacle/has_here",1);
   if(((me->parse_command_id_list())[0]!="hu xianfeng")||query_hupi(me)!=0)
     {
-      command("say ÄÄÀ´µÄ»ìÕË£¿¾¹¸Ò»ìÈë»Æ·ç¶´£¿£¡¿´ÕĞ£¡");
+      command("say å“ªæ¥çš„æ··è´¦ï¼Ÿç«Ÿæ•¢æ··å…¥é»„é£æ´ï¼Ÿï¼çœ‹æ‹›ï¼");
       kill_ob(me);
       return;
     }
@@ -149,19 +149,19 @@ void die ()
 {
   object me = this_object();
   object ob = query_temp("my_killer");
-  message_vision("\n$NÅ¿ÔÚµØÉÏ´ó¿ÚµÄ´­×ÅÆø¡£\n",me);
+  message_vision("\n$Nè¶´åœ¨åœ°ä¸Šå¤§å£çš„å–˜ç€æ°”ã€‚\n",me);
   ob->set_temp("obstacle/huangfeng_huangfengguai_killed",1);
  if(ob->query_temp("obstacle/huangfeng_zhu_getted")!=0)
   {
-  message_vision ("\n°ë¿ÕÖĞ·É³öÒ»Ìõ°Ë×¦½ğÁú£¬Ò»°Ñ×¥×¡$N£¬Ìá×ÅÍ·£¬Ë¤ÔÚÉ½Ê¯ÑÂ±ß¡£\n",me);
-  message_vision ("$NÅ¿ÔÚµØÉÏ£¬ÏÖÁË±¾Ïà£¬È´ÊÇÒ»¸ö»ÆÃ«õõÊó¡£ÓÖ±»ÄÇÁúÒ»°Ñ×¥Æğ£¬ÌÚ¿Õ¶øÈ¥¡£\n",me);
+  message_vision ("\nåŠç©ºä¸­é£å‡ºä¸€æ¡å…«çˆªé‡‘é¾™ï¼Œä¸€æŠŠæŠ“ä½$Nï¼Œæç€å¤´ï¼Œæ‘”åœ¨å±±çŸ³å´–è¾¹ã€‚\n",me);
+  message_vision ("$Nè¶´åœ¨åœ°ä¸Šï¼Œç°äº†æœ¬ç›¸ï¼Œå´æ˜¯ä¸€ä¸ªé»„æ¯›è²‚é¼ ã€‚åˆè¢«é‚£é¾™ä¸€æŠŠæŠ“èµ·ï¼Œè…¾ç©ºè€Œå»ã€‚\n",me);
   }
  else
   {
       command("drop bonnet");
       command("drop pifeng");
       command("drop dao");
-    message_vision("\nÄãÕ£Ò»Õ£ÑÛ,$NÍùÉ³ÀïÒ»×ê£¬Ã»ÁË¡£\n",me);
+    message_vision("\nä½ çœ¨ä¸€çœ¨çœ¼,$Nå¾€æ²™é‡Œä¸€é’»ï¼Œæ²¡äº†ã€‚\n",me);
    }
 
   call_out ("lingjipusa_appearing",1,ob);
@@ -202,10 +202,10 @@ void kill_ob (object ob)
 
 void hurting (object me, object ob)
 {
-  string msg ="$N»Ø¹ıÍ·À´£¬½«¿ÚÕÅÁËÈıÕÅ£¬ºôµÄÒ»¿ÚÆø´µ½«³öÈ¥,ºöÈ»¼äÒ»Õó»Æ·ç´Ó¿Õ¹ÎÆğ£¡\n";
-  string *strs = ({"( $N´ó½ĞÒ»Éù,±»¿ñ·ç¹Îµ½°ë¿ÕÖĞ,ÓÖÖØÖØµÄµøÔÚÉ½Ê¯ÉÏ£¡ )\n",
-    "( $N´ó½ĞÒ»Éù,±»·çÉ³ÂñÁË°ëÉí£¡ )\n",
-    "( $N¿ñ½ĞÒ»Éù£¬±»·çÉ³»îÂñÁË£¡ )\n",
+  string msg ="$Nå›è¿‡å¤´æ¥ï¼Œå°†å£å¼ äº†ä¸‰å¼ ï¼Œå‘¼çš„ä¸€å£æ°”å¹å°†å‡ºå»,å¿½ç„¶é—´ä¸€é˜µé»„é£ä»ç©ºåˆ®èµ·ï¼\n";
+  string *strs = ({"( $Nå¤§å«ä¸€å£°,è¢«ç‹‚é£åˆ®åˆ°åŠç©ºä¸­,åˆé‡é‡çš„è·Œåœ¨å±±çŸ³ä¸Šï¼ )\n",
+    "( $Nå¤§å«ä¸€å£°,è¢«é£æ²™åŸ‹äº†åŠèº«ï¼ )\n",
+    "( $Nç‹‚å«ä¸€å£°ï¼Œè¢«é£æ²™æ´»åŸ‹äº†ï¼ )\n",
   });
   int damage;
 
@@ -231,8 +231,8 @@ void hurting (object me, object ob)
   }
   else
   {
-    message_vision (HIW+"Ö»¼û$NÉíÉÏµÄ¶¨·çÖé·¢³öÒ»µÀ½ğ¹â£¬·çÉ³Á¢¿ÌÆ½Ï¢ÁË¡£\n"+
-                    "$n¶ÙÊ±»ÅÁËÉñ£¬×ª¹ıÉí¾ÍÏëÁï£¡\n"+NOR,ob,me);
+    message_vision (HIW+"åªè§$Nèº«ä¸Šçš„å®šé£ç å‘å‡ºä¸€é“é‡‘å…‰ï¼Œé£æ²™ç«‹åˆ»å¹³æ¯äº†ã€‚\n"+
+                    "$né¡¿æ—¶æ…Œäº†ç¥ï¼Œè½¬è¿‡èº«å°±æƒ³æºœï¼\n"+NOR,ob,me);
     command("cast huanying");
    }
   remove_call_out ("hurting");  

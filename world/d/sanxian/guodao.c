@@ -2,9 +2,9 @@
 inherit ROOM;
 void create()
 {
-        set("short", "¹ıµÀ");
+        set("short", "è¿‡é“");
         set("long", @LONG
-Ò»¸ö¹ıµÀ¡£±È½ÏÏÁÕ­¡£
+ä¸€ä¸ªè¿‡é“ã€‚æ¯”è¾ƒç‹­çª„ã€‚
 LONG
   );
   set("exits",([
@@ -14,6 +14,6 @@ LONG
 
         set("no_magic",1);
         
-        create_door("southeast", "Ä¾ÃÅ", "northwest", DOOR_CLOSED);
+        create_door("southeast", "æœ¨é—¨", "northwest", DOOR_CLOSED);
         setup();
 } 

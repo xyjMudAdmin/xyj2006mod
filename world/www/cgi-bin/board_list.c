@@ -2,7 +2,7 @@
   www/cgi-bin/board_list.c
   By Ammy@YSZZ
   2001/04/13
-  Ê¹ÓÃÊ±ÇëÈ·±£ËùÁĞÁôÑÔ°åÊı¾İÎÄ¼ş¶¼´æÔÚ
+  ä½¿ç”¨æ—¶è¯·ç¡®ä¿æ‰€åˆ—ç•™è¨€æ¿æ•°æ®æ–‡ä»¶éƒ½å­˜åœ¨
  */ 
 
 #include <mudlib.h>
@@ -11,23 +11,23 @@ inherit F_CLEAN_UP;
 //inherit F_REMOVEANSI;
 
 private mapping vaild_boards = ([
-        "ann_b" :       ({"Î×Ê¦¹«¸æÀ¸",0}),
-        "nancheng_b" :      ({"ÄÏ³Ç¿ÍÕ»ÁôÑÔ°å",1}),
-        "dragon_b" :    ({"ÁúÌÚËÄº£ÁôÑÔ°æ",1}),
-        "jiangjing_b" : ({"Îå×¯¹Û½²¾­°å",1}),
-        "moon_b" :      ({"ÔÂ¹¬ÁôÑÔ°å",1}),
-        "shengsi_b" :   ({"µØ¸®ÉúËÀ²¾",1}),
-        "shibei_b" :    ({"ÁéÌ¨É½Ê¯±®",1}),
-        "system_b" :    ({"ÏµÍ³¹«¸æ°å",0}),
-        "wall_b" :      ({"ÆÕÍÓÁôÑÔ±Ú",1}),
-        "jjf_b" :      ({"½«¾ü¸®¹¦ÀÍ²¾",1}),
-        "hyd_b" :      ({"»ğÔÆ¶´ÁôÑÔ°å",1}),
-        "wudidong_b" :      ({"ÎŞµ×¶´ÕË±¾",1}),
-        "jian_b" :      ({"É¢ÏÉ½£±®",1}),
-        "sword_b" :      ({"ÊñÉ½½â½£³Ø",1}),
-        "lei_b" :      ({"ÅÌË¿¶´ÀáÊ¯",1}),
-        "yubi_b" :      ({"À¥ÂØÉ½Óñ±Ú",1}),
-        "xueshan_b" :   ({"Ñ©É½ÁôÑÔ°å",1}),      
+        "ann_b" :       ({"å·«å¸ˆå…¬å‘Šæ ",0}),
+        "nancheng_b" :      ({"å—åŸå®¢æ ˆç•™è¨€æ¿",1}),
+        "dragon_b" :    ({"é¾™è…¾å››æµ·ç•™è¨€ç‰ˆ",1}),
+        "jiangjing_b" : ({"äº”åº„è§‚è®²ç»æ¿",1}),
+        "moon_b" :      ({"æœˆå®«ç•™è¨€æ¿",1}),
+        "shengsi_b" :   ({"åœ°åºœç”Ÿæ­»ç°¿",1}),
+        "shibei_b" :    ({"çµå°å±±çŸ³ç¢‘",1}),
+        "system_b" :    ({"ç³»ç»Ÿå…¬å‘Šæ¿",0}),
+        "wall_b" :      ({"æ™®é™€ç•™è¨€å£",1}),
+        "jjf_b" :      ({"å°†å†›åºœåŠŸåŠ³ç°¿",1}),
+        "hyd_b" :      ({"ç«äº‘æ´ç•™è¨€æ¿",1}),
+        "wudidong_b" :      ({"æ— åº•æ´è´¦æœ¬",1}),
+        "jian_b" :      ({"æ•£ä»™å‰‘ç¢‘",1}),
+        "sword_b" :      ({"èœ€å±±è§£å‰‘æ± ",1}),
+        "lei_b" :      ({"ç›˜ä¸æ´æ³ªçŸ³",1}),
+        "yubi_b" :      ({"æ˜†ä»‘å±±ç‰å£",1}),
+        "xueshan_b" :   ({"é›ªå±±ç•™è¨€æ¿",1}),      
 
 ]);
 
@@ -46,7 +46,7 @@ string gateway() {
         str =str_h;
         str+="<table width=100% border=0>";
         str+="<tr><td><span style='font-size:9pt'>";
-        str+="&nbsp;&nbsp;"+MUD_NAME+"ÒÑ¾­ÔËĞĞÁË"+"/www/cgi-bin/uptime.c"->report();   
+        str+="&nbsp;&nbsp;"+MUD_NAME+"å·²ç»è¿è¡Œäº†"+"/www/cgi-bin/uptime.c"->report();   
         str+="</span></td>";   
         str+="<td align=right><span style='font-size:9pt'>";
         str+=read_file("/log/counter_for_web");
@@ -60,20 +60,20 @@ string gateway() {
         <tr>
           <td align=center bgcolor='#fafafa' nowrap><b>&nbsp;</b></td>
           <td align=center bgcolor='#fafafa' nowrap><font 
-          color='#339900'> °æ¿é </font></td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> Ìû×Ó 
+          color='#339900'> ç‰ˆå— </font></td>
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> å¸–å­ 
             </font> </td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ·½Ê½ 
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> æ–¹å¼ 
             </font></td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> ×îĞÂ¼ÓÈë 
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'> æœ€æ–°åŠ å…¥ 
             </font></td>
-          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'>¦Ò°æÖ÷¦Ò</font></td>
+          <td align=center bgcolor='#fafafa' nowrap> <font color='#339900'>Ïƒç‰ˆä¸»Ïƒ</font></td>
         </tr>"
         );
 
         str += sprintf(
         "<tr> 
-          <td bgcolor='#ccff99' colspan='6'><b><span style='font-size:11pt'><font color='#339900'>¡ï %s¡ï¹«¸æÇø</font></span></b></td>
+          <td bgcolor='#ccff99' colspan='6'><b><span style='font-size:11pt'><font color='#339900'>â˜… %sâ˜…å…¬å‘ŠåŒº</font></span></b></td>
          </tr>",
          MUD_NAME
          );
@@ -97,7 +97,7 @@ string gateway() {
                                 list[i],
                                 vaild_boards[list[i]][0],
                                 number,
-                                vaild_boards[list[i]][1]==1?"¶ÁĞ´":"Ö»¶Á",
+                                vaild_boards[list[i]][1]==1?"è¯»å†™":"åªè¯»",
                                 time,
                                 master
                                 );
@@ -105,7 +105,7 @@ string gateway() {
                 
         str += sprintf(
         "<tr> 
-          <td bgcolor='#ccff99' colspan='6'><b><span style='font-size:11pt'><font color='#339900'>¡ï %s¡ï×ÔÓÉÌÖÂÛÇø</font></span></b></td>
+          <td bgcolor='#ccff99' colspan='6'><b><span style='font-size:11pt'><font color='#339900'>â˜… %sâ˜…è‡ªç”±è®¨è®ºåŒº</font></span></b></td>
          </tr>",
          MUD_NAME
          );
@@ -140,7 +140,7 @@ string gateway() {
                                 list[i],
                                 vaild_boards[list[i]][0],
                                 number,
-                                vaild_boards[list[i]][1]==1?"¶ÁĞ´":"Ö»¶Á",
+                                vaild_boards[list[i]][1]==1?"è¯»å†™":"åªè¯»",
                                 time,
                                 master
                                 );

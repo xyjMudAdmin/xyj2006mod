@@ -1,14 +1,14 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 
 inherit ROOM;
 #include <ansi.h>
 void create()
 {
-        set("short", CYN"·ÉÆÙ"NOR);
+        set("short", CYN"é£ç€‘"NOR);
         set("long",@LONG
-ÔÚÄãÃæÇ°ÊÇ·ÉÁ÷Ö±ÏÂÈıÇ§³ßµÄÆÙ²¼£¬¼ûµ½ÕâÃ´³¤µÄÆÙ²¼£¬
-Äã²»ÓÉÏëÈ¥ÊÔÊÔ»Ó½£¶ÏË®£¡
+åœ¨ä½ é¢å‰æ˜¯é£æµç›´ä¸‹ä¸‰åƒå°ºçš„ç€‘å¸ƒï¼Œè§åˆ°è¿™ä¹ˆé•¿çš„ç€‘å¸ƒï¼Œ
+ä½ ä¸ç”±æƒ³å»è¯•è¯•æŒ¥å‰‘æ–­æ°´ï¼
 LONG
         );
 
@@ -32,34 +32,34 @@ int do_huijian(string arg)
         object room, ob;
         object me = this_player();
         int sk = me->query_skill("shushan-jianfa",1);
-        if(me->query("family/family_name") != "ÊñÉ½½£ÅÉ")
+        if(me->query("family/family_name") != "èœ€å±±å‰‘æ´¾")
         {
-        tell_object(me,"Äã¸Ğ¾õµ½Á¦²»´ÓĞÄ¡£\n"); 
+        tell_object(me,"ä½ æ„Ÿè§‰åˆ°åŠ›ä¸ä»å¿ƒã€‚\n"); 
         return 1;
         }
         if(me->query("combat_exp") < (sk*sk*sk/10))
         {
-        tell_object(me,"ÄãµÄµÀĞĞ²»¹»¡£\n");     
+        tell_object(me,"ä½ çš„é“è¡Œä¸å¤Ÿã€‚\n");     
         return 1;
         }
         if(me->query("kee") < 50)
         {
-        tell_object(me,"Äã»¹ÊÇÏÈĞİÏ¢Ò»»á¶ù°É¡£\n");     
+        tell_object(me,"ä½ è¿˜æ˜¯å…ˆä¼‘æ¯ä¸€ä¼šå„¿å§ã€‚\n");     
         return 1;
         }
         if (!objectp(ob = me->query_temp("weapon"))
         || (string)ob->query("skill_type") != "sword")
-                return notify_fail("Äã±ØĞëÏÈÕÒÒ»°Ñ½£²ÅÄÜ»Ó½£¶ÏË®¡£\n");
+                return notify_fail("ä½ å¿…é¡»å…ˆæ‰¾ä¸€æŠŠå‰‘æ‰èƒ½æŒ¥å‰‘æ–­æ°´ã€‚\n");
 
-        message_vision("$N»Ó½£È¥¶ÏË®£¬½á¹ûÅªµÃ¸ö¡°»Ó½£¶ÏË®Ë®¸üÁ÷£¬È«ÉíÊªÍ¸º¹Ò²Á÷¡±¡£\n",me);
+        message_vision("$NæŒ¥å‰‘å»æ–­æ°´ï¼Œç»“æœå¼„å¾—ä¸ªâ€œæŒ¥å‰‘æ–­æ°´æ°´æ›´æµï¼Œå…¨èº«æ¹¿é€æ±—ä¹Ÿæµâ€ã€‚\n",me);
         me->add("kee",-30);
         if(me->query_skill("shushan-jianfa",1) > 249 )
         {
-        tell_object(me,"ÄãËÆºõ²»ÄÜÔÚÕâÀïÎòµ½Ê²Ã´ÁË¡£\n");       
+        tell_object(me,"ä½ ä¼¼ä¹ä¸èƒ½åœ¨è¿™é‡Œæ‚Ÿåˆ°ä»€ä¹ˆäº†ã€‚\n");       
         return 1;
         }
         if((int)me->query_skill("mindsword", 1) > 99){
-        tell_object(me,HIW"ÄãËÆºõ¶Ô»Ó½£¶ÏË®ÓĞËùÁìÎò£¡\nÄã¸Ğ¾õµ½ÄãµÄÊñÉ½½£·¨ÔÚ²»¶Ï½ø²½£¡\n"NOR);
+        tell_object(me,HIW"ä½ ä¼¼ä¹å¯¹æŒ¥å‰‘æ–­æ°´æœ‰æ‰€é¢†æ‚Ÿï¼\nä½ æ„Ÿè§‰åˆ°ä½ çš„èœ€å±±å‰‘æ³•åœ¨ä¸æ–­è¿›æ­¥ï¼\n"NOR);
         me->improve_skill("shushan-jianfa", random(me->query_int()*10) +1,0);
         if(!me->query("shushan/duanshui_master"))
         {
@@ -68,12 +68,12 @@ int do_huijian(string arg)
         if(me->query("shushan/duanshui",1) > 99)
         {
         me->set("shushan/duanshui_master",1);
-        tell_object(me,HIY"ÄãÔÚ²»Öª²»¾õ¼äÎòµ½ÁË¡¸¶ÏË®ÎŞºÛ¡¹µÄÒªÁì¡£\n"NOR);
+        tell_object(me,HIY"ä½ åœ¨ä¸çŸ¥ä¸è§‰é—´æ‚Ÿåˆ°äº†ã€Œæ–­æ°´æ— ç—•ã€çš„è¦é¢†ã€‚\n"NOR);
         me->delete("shushan/duanshui");
         }
         }
         }
-        else tell_object(me,HIY"Ò²ĞíÄãµÄĞÄ½£ĞŞÎª²»¹»£¬ÄãÎŞ·¨Îòµ½Ê²Ã´¡£\n"NOR);
+        else tell_object(me,HIY"ä¹Ÿè®¸ä½ çš„å¿ƒå‰‘ä¿®ä¸ºä¸å¤Ÿï¼Œä½ æ— æ³•æ‚Ÿåˆ°ä»€ä¹ˆã€‚\n"NOR);
         return 1;
 }                
 

@@ -1,5 +1,5 @@
 inherit NPC;
-string *first_name = ({ "³à¾«×Ó", "¹ã³É×Ó", "´Èº½µÀÈË", "»ÆÁúÕæÈË", "Ì«ÒÒÕæÈË", "Óñ¶¦ÕæÈË"});
+string *first_name = ({ "èµ¤ç²¾å­", "å¹¿æˆå­", "æ…ˆèˆªé“äºº", "é»„é¾™çœŸäºº", "å¤ªä¹™çœŸäºº", "ç‰é¼çœŸäºº"});
 
 void create()
 {
@@ -7,9 +7,9 @@ void create()
         name = first_name[random(sizeof(first_name))];
 
         set_name(name, ({ "xian" }) );
-        set("race", "ÈËÀà");
+        set("race", "äººç±»");
         set("age", 3000);
-        set("long", "ÏÉÈË£¬Äã¿ÉÒÔÊÔ×Å¶·Ò»¶·(dou)¡£\n");
+        set("long", "ä»™äººï¼Œä½ å¯ä»¥è¯•ç€æ–—ä¸€æ–—(dou)ã€‚\n");
         set("str", 20);
         set("cor", 30);
         set("max_force", 3000);
@@ -69,8 +69,8 @@ int do_dou()
         who=this_player();
 
         if(me->is_fighting())
-                return notify_fail("ÂıÂıÀ´£¬²»Òª¼±¡£\n");
-        message_vision("$N¶Ô$n´óº°Ò»Éù£º¿´ÕĞ£¡\n\n", who,me);
+                return notify_fail("æ…¢æ…¢æ¥ï¼Œä¸è¦æ€¥ã€‚\n");
+        message_vision("$Nå¯¹$nå¤§å–Šä¸€å£°ï¼šçœ‹æ‹›ï¼\n\n", who,me);
         me->kill_ob(who);
         who->kill_ob(me);
 //        COMBAT_D->do_attack(me, who, query_temp("weapon"));
@@ -89,13 +89,13 @@ void die()
         owner_ob= find_player(owner);
 
         if( owner_ob && (object)query_temp("last_damage_from") == owner_ob ) {
-                owner_ob->add_temp("mark/ÈË", 1);
-                owner_ob->add_temp("mark/Ä§", 1);
-        message_vision("$NºÈµÀ£ºĞİµÃ²ş¿ñ£¬´ıÎÒ»Ø¼ÒÈ¡·¨±¦À´ÊÕÄã¡£\n",this_object());
+                owner_ob->add_temp("mark/äºº", 1);
+                owner_ob->add_temp("mark/é­”", 1);
+        message_vision("$Nå–é“ï¼šä¼‘å¾—çŒ–ç‹‚ï¼Œå¾…æˆ‘å›å®¶å–æ³•å®æ¥æ”¶ä½ ã€‚\n",this_object());
 		destruct(this_object());
 		return;
         }
         ::die();
 }
 
-ÿº
+ï¿½ï¿½

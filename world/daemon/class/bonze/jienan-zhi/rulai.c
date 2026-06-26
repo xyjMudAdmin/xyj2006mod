@@ -1,4 +1,4 @@
-// rulai jienan-zhi perform»Á¿¥…Ò’∆
+// rulai jienan-zhi performÂ¶ÇÊù•Á•ûÊéå
 // lestat 2001
 
 #include <ansi.h>
@@ -15,32 +15,32 @@ int perform(object me, object target)
       if( !target ) target = offensive_target(me);
      
       if( !target || !me->is_fighting(target) || !living(target) )
-           return notify_fail("°∏»Á¿¥…Ò’∆°π÷ªƒ‹‘⁄’Ω∂∑÷–∂‘∂‘ ÷ π”√°£\n");        
-      if(me->query("family/family_name") != "ƒœ∫£∆’Õ”…Ω" )
-                return notify_fail("ƒ„ «ƒƒ∂˘Õµ—ß¿¥µƒŒ‰π¶£°\n");
+           return notify_fail("„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÂè™ËÉΩÂú®ÊàòÊñó‰∏≠ÂØπÂØπÊâã‰ΩøÁî®„ÄÇ\n");        
+      if(me->query("family/family_name") != "ÂçóÊµ∑ÊôÆÈôÄÂ±±" )
+                return notify_fail("‰Ω†ÊòØÂì™ÂÑøÂÅ∑Â≠¶Êù•ÁöÑÊ≠¶ÂäüÔºÅ\n");
       if( (int)me->query_skill("jienan-zhi",1) < 100 )
-           return notify_fail("ƒ„µƒΩŸƒ—÷∏≤ªπªÊµ Ï£¨≤ªª· π”√∑√≈…Òπ¶°∏»Á¿¥…Ò’∆°π£°\n");
+           return notify_fail("‰Ω†ÁöÑÂä´ÈöæÊåá‰∏çÂ§üÂ®¥ÁÜüÔºå‰∏ç‰ºö‰ΩøÁî®‰ΩõÈó®Á•ûÂäü„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");
       
       if( (int)me->query_skill("unarmed",1) < 100 )
-           return notify_fail("ƒ„µƒª˘±æ ÷∑®≤ªπªÊµ Ï£¨≤ªª· π”√∑√≈…Òπ¶°∏»Á¿¥…Ò’∆°π£°\n");
+           return notify_fail("‰Ω†ÁöÑÂü∫Êú¨ÊâãÊ≥ï‰∏çÂ§üÂ®¥ÁÜüÔºå‰∏ç‰ºö‰ΩøÁî®‰ΩõÈó®Á•ûÂäü„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");
 
       if( (int)me->query_skill("lotusforce",1) < 100 )
-           return notify_fail("ƒ„µƒ¡´Ã®–ƒ∑®µ»º∂≤ªπª£¨≤ªƒ‹ π”√°∏»Á¿¥…Ò’∆°π£°\n");  
+           return notify_fail("‰Ω†ÁöÑËé≤Âè∞ÂøÉÊ≥ïÁ≠âÁ∫ß‰∏çÂ§üÔºå‰∏çËÉΩ‰ΩøÁî®„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");  
       
       if( (int)me->query_str() < 24 )
-           return notify_fail("ƒ„µƒœ»ÃÏ±€¡¶≤ªπª«ø£¨≤ªƒ‹ π”√°∏»Á¿¥…Ò’∆°π£°\n");
+           return notify_fail("‰Ω†ÁöÑÂÖàÂ§©ËáÇÂäõ‰∏çÂ§üÂº∫Ôºå‰∏çËÉΩ‰ΩøÁî®„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");
       
       if( (int)me->query("max_force") < 1200 )
-           return notify_fail("ƒ„µƒƒ⁄¡¶Ã´»ı£¨≤ªƒ‹ π”√°∏»Á¿¥…Ò’∆°π£°\n");
+           return notify_fail("‰Ω†ÁöÑÂÜÖÂäõÂ§™Âº±Ôºå‰∏çËÉΩ‰ΩøÁî®„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");
       
       if( (int)me->query("force") < 800 )
-           return notify_fail("ƒ„µƒƒ⁄¡¶Ã´…Ÿ¡À£¨Œﬁ∑® π”√≥ˆ°∏»Á¿¥…Ò’∆°π£°\n");   
+           return notify_fail("‰Ω†ÁöÑÂÜÖÂäõÂ§™Â∞ë‰∫ÜÔºåÊó†Ê≥ï‰ΩøÁî®Âá∫„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");   
        
       if( (int)target->query_condition("dashouyin"))
-           return notify_fail("∂‘∑Ω‘Á“—…Ì÷–°∏»Á¿¥…Ò’∆°πæ¯ºº¡À£°\n");   
+           return notify_fail("ÂØπÊñπÊó©Â∑≤Ë∫´‰∏≠„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÁªùÊäÄ‰∫ÜÔºÅ\n");   
                 
       if( objectp(me->query_temp("weapon")) )
-           return notify_fail("ƒ„±ÿ–Îø’ ÷ π”√°∏»Á¿¥…Ò’∆°π£°\n");                                                                              
+           return notify_fail("‰Ω†ÂøÖÈ°ªÁ©∫Êâã‰ΩøÁî®„ÄåÂ¶ÇÊù•Á•ûÊéå„ÄçÔºÅ\n");                                                                              
       
       jiali = me->query("force_factor")+1;
       attack = me->query("combat_exp")/1000;
@@ -55,22 +55,22 @@ int perform(object me, object target)
       damage = me->query_skill("jienan-zhi", 1)/20 * jiali;
       if(damage > 800) damage = 800;
       
-      message_vision(HIR"\n$NÕª»ª√Ê…´π÷“Ï£¨µÕ…˘ƒ¨ƒÓ∑√≈’Ê—‘£¨À´±€π«Ω⁄“ª’Û±¨œÏ£¨√Õ»ªÃ⁄ø’∂¯∆£¨…Ï ÷œÚ$n–ÿ«∞∞¥»•£¨∫√“ª Ω"HIY"°∏»Á¿¥…Ò’∆°π"BLU"£°\n"NOR,me,target);
+      message_vision(HIR"\n$NÁ™ÅÁÑ∂Èù¢Ëâ≤ÊÄ™ÂºÇÔºå‰ΩéÂ£∞ÈªòÂøµ‰ΩõÈó®ÁúüË®ÄÔºåÂèåËáÇÈ™®ËäÇ‰∏ÄÈòµÁàÜÂìçÔºåÁåõÁÑ∂ËÖæÁ©∫ËÄåËµ∑Ôºå‰º∏ÊâãÂêë$nËÉ∏ÂâçÊåâÂéªÔºåÂ•Ω‰∏ÄÂºè"HIY"„ÄåÂ¶ÇÊù•Á•ûÊéå„Äç"BLU"ÔºÅ\n"NOR,me,target);
  
 //      if( attack > defense ) { 
       if( random( attack ) > defense/2 || !living(target) ) { 
       	 if( objectp(armor = target->query_temp("armor/cloth"))
       	    && armor->query("armor_prop/armor") < 600
       	    && damage > 100){
-                	message_vision(HIY"÷ªº˚’‚∂∑¥Ûµƒ’∆”°’˝∫√”°‘⁄$Nµƒ$n"HIY"…œ£¨‘Ω±‰‘Ω¥Û£¨æπΩ´À¸’µ√∑€ÀÈ£¨¡—≥…“ªøÈøÈµÙ‘⁄µÿ…œ£°\n"NOR, target, armor);
+                	message_vision(HIY"Âè™ËßÅËøôÊñóÂ§ßÁöÑÊéåÂç∞Ê≠£Â•ΩÂç∞Âú®$NÁöÑ$n"HIY"‰∏äÔºåË∂äÂèòË∂äÂ§ßÔºåÁ´üÂ∞ÜÂÆÉÈúáÂæóÁ≤âÁ¢éÔºåË£ÇÊàê‰∏ÄÂùóÂùóÊéâÂú®Âú∞‰∏äÔºÅ\n"NOR, target, armor);
                         armor->unequip();
                         armor->move(environment(target));
-                        armor->set("name", "∆∆ÀÈµƒ" + armor->query("name"));    
+                        armor->set("name", "Á†¥Á¢éÁöÑ" + armor->query("name"));    
                         armor->set("value", 0);
                         armor->set("armor_prop/armor", 0);
                         target->reset_action();
                         }
-      	 tell_object(target, RED"ƒ„÷ªæıµ√ªÙµƒ–ÿø⁄“ª’ÛæÁÕ¥£¨“—æ≠±ª≈ƒ÷–¡À«∞–ÿ£°\n"NOR);
+      	 tell_object(target, RED"‰Ω†Âè™ËßâÂæóÈúçÁöÑËÉ∏Âè£‰∏ÄÈòµÂâßÁóõÔºåÂ∑≤ÁªèË¢´Êãç‰∏≠‰∫ÜÂâçËÉ∏ÔºÅ\n"NOR);
       	 target->apply_condition("dashouyin", 1+(me->query_str()));
       	 target->receive_damage("kee", damage,  me); 
          target->receive_wound("kee", damage/2, me);
@@ -78,10 +78,10 @@ int perform(object me, object target)
          if ((int)target->query("force")<0)
              {
              	target->set("force",0);
-		message_vision(HIR"$n“ªø⁄œ —™øÒ≈Á∂¯≥ˆ£°\n"NOR);
+		message_vision(HIR"$n‰∏ÄÂè£È≤úË°ÄÁãÇÂñ∑ËÄåÂá∫ÔºÅ\n"NOR);
 	     }
          p = (int)target->query("kee")*100/(int)target->query("max_kee");
-         msg = damage_msg(damage, "ƒ⁄…À");
+         msg = damage_msg(damage, "ÂÜÖ‰º§");
          msg += "( $n"+eff_status_msg(p)+" )\n";
          message_vision(msg, me, target);
          me->add("force", -jiali);

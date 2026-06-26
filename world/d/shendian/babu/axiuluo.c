@@ -5,13 +5,13 @@ string ask_tianshen();
  
 void create()
 {
-          set_name(HIR"°¢ĞŞÂŞ"NOR, ({ "axiu luo", "luo" }) );
-        set("gender", "ÄĞĞÔ" );
+          set_name(HIR"é˜¿ä¿®ç½—"NOR, ({ "axiu luo", "luo" }) );
+        set("gender", "ç”·æ€§" );
          set("long",HIB
-                "°Ë²¿ÌìÁú°¢ĞŞÂŞ\n"NOR);
+                "å…«éƒ¨å¤©é¾™é˜¿ä¿®ç½—\n"NOR);
  
         set("age",50);
-         set("title", HIB"°Ë²¿ÌìÁú"NOR);
+         set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
         set("attitude", "heroism");
         set("str",40);
         set("int",30);
@@ -47,7 +47,7 @@ void create()
         map_skill("fork","fengbo-cha");
         map_skill("unarmed", "dragonfight");
         set("inquiry", ([
-                "name" : "ÔÚÏÂ°¢ĞŞÂŞ£¬ÄË°Ë²¿ÌìÁú¡£",
+                "name" : "åœ¨ä¸‹é˜¿ä¿®ç½—ï¼Œä¹ƒå…«éƒ¨å¤©é¾™ã€‚",
                         ]) );
         set("chat_chance_combat", 50);
               set("chat_msg_combat", ({
@@ -55,7 +55,7 @@ void create()
        //         (: cast_spell, "dragonfire" :),                
         }) );
         set("inquiry", ([
-                "ÖÚÉñµî" : (: ask_tianshen :),
+                "ä¼—ç¥æ®¿" : (: ask_tianshen :),
                 "shendian" : (: ask_tianshen :),
                 ]) );
               setup();
@@ -72,7 +72,7 @@ int do_cast (string arg)
   object who = this_player();
    if ((arg == "qiankun") || (arg == "qiankun on luo") || (arg == "qiankun on axiu luo"))
   {
-      tell_object(who,"ÉÙÀ´ÕâÒ»Ì×£¡\n");
+      tell_object(who,"å°‘æ¥è¿™ä¸€å¥—ï¼\n");
       return 1;
      }
   else return 0;
@@ -96,14 +96,14 @@ void huo (object me, object ob)
     return;
   if (environment(ob) != environment(me))
     return;
-  message_vision ("$N"HIC"´Ó¿ÚÖĞÍÂ³ö"HIR"Èı"HIB"Î¶"HIM"ÕæÆø "HIC"¼ÀÔÚ¿ÕÖĞ£¬»¯×÷Ò»µÀ"HIW"»ğÇ½"
-       HIR+"Ö»¾õÈÈÀË¹ö¹ö£¬Ïò$nÆËÀ´£¡\n"NOR,me,ob);
+  message_vision ("$N"HIC"ä»å£ä¸­åå‡º"HIR"ä¸‰"HIB"å‘³"HIM"çœŸæ°” "HIC"ç¥­åœ¨ç©ºä¸­ï¼ŒåŒ–ä½œä¸€é“"HIW"ç«å¢™"
+       HIR+"åªè§‰çƒ­æµªæ»šæ»šï¼Œå‘$næ‰‘æ¥ï¼\n"NOR,me,ob);
   if ( (ob->query("force")+random(1000)) > 4000 )
-     message_vision (HIY"$N´óºÈÒ»Éù£ºÈ¥£¡\n"
-       +HIR"ÕâµÀ»ğÇ½"+HIY" ö®Ê±ÑÌÏûÔÆÉ¢¡£\n"NOR,ob,me);
+     message_vision (HIY"$Nå¤§å–ä¸€å£°ï¼šå»ï¼\n"
+       +HIR"è¿™é“ç«å¢™"+HIY" éœæ—¶çƒŸæ¶ˆäº‘æ•£ã€‚\n"NOR,ob,me);
   else 
     {
-     message_vision (HIR"½á¹û$N±»»ğÇ½ÍêÈ«ÍÌÃ»ÁË£¡\n"NOR,ob,me);
+     message_vision (HIR"ç»“æœ$Nè¢«ç«å¢™å®Œå…¨åæ²¡äº†ï¼\n"NOR,ob,me);
      damage=(me->query("force"))/2; 
      if ( ob->query("kee") < damage ) ob->unconcious();
      else ob->add("kee",-damage);
@@ -123,14 +123,14 @@ void die ()
     {
    zhua = new("/d/shendian/babu/obj/longzhua");
   zhua->move(ob);
- message_vision ("\n$N"HIY"¸ÕÏëÌÓ×ß£¬$n´Ó»³ÖĞÌÍ³öÒ»°ÑÂíµ¶£¬ÊÖÆğµ¶Âä£¬¶çÏÂÁËËüµÄÊÖ....\n\n"NOR,me,ob);
-message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+ob->query("name")+"ÄÃµ½"+HIB"ĞŞÂŞ"+HIR"Ö®×¦"NOR+YEL"ÁË£¡\n\n"+NOR,users() );
+ message_vision ("\n$N"HIY"åˆšæƒ³é€ƒèµ°ï¼Œ$nä»æ€€ä¸­æå‡ºä¸€æŠŠé©¬åˆ€ï¼Œæ‰‹èµ·åˆ€è½ï¼Œå‰ä¸‹äº†å®ƒçš„æ‰‹....\n\n"NOR,me,ob);
+message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+ob->query("name")+"æ‹¿åˆ°"+HIB"ä¿®ç½—"+HIR"ä¹‹çˆª"NOR+YEL"äº†ï¼\n\n"+NOR,users() );
   destruct (this_object());
   return ;
   }
 else
   {
-  message_vision ("$N"HIY"ÏûÊ§ÔÚ»ğ¹âÖĞ......\n"NOR,me);
+  message_vision ("$N"HIY"æ¶ˆå¤±åœ¨ç«å…‰ä¸­......\n"NOR,me);
   destruct (this_object());
   return ;
 }
@@ -139,12 +139,12 @@ string ask_tianshen()
 {
         object me = this_player();
         if ( (string)me->query_temp("babu/axiuluo") == "done")
-                return "±ğÉ±ÎÒ£¬±ğÉ±ÎÒ£¡\n";
+                return "åˆ«æ€æˆ‘ï¼Œåˆ«æ€æˆ‘ï¼\n";
 
-  command("say ÄãÏëÖªµÀÖÚÉñÖ®µîÔÚÄÄÀï£¿\n");
-   command("say ÕâÈİÒ×£¬É±ÁËÎÒ°É£¡\n");
+  command("say ä½ æƒ³çŸ¥é“ä¼—ç¥ä¹‹æ®¿åœ¨å“ªé‡Œï¼Ÿ\n");
+   command("say è¿™å®¹æ˜“ï¼Œæ€äº†æˆ‘å§ï¼\n");
    kill_ob(me);
-  return "½ĞÄãÖªµÀ±¾ÉñµÄÀ÷º¦£¡\n";
+  return "å«ä½ çŸ¥é“æœ¬ç¥çš„å‰å®³ï¼\n";
 }
 int accept_object(object me, object ob)
 {
@@ -153,14 +153,14 @@ int accept_object(object me, object ob)
    {
      if (ob->query("id") != "xiuluo mixin")
     {
-      command ("say ÕâÊÇÊ²Ã´ÆÆÀÃ£¿");
+      command ("say è¿™æ˜¯ä»€ä¹ˆç ´çƒ‚ï¼Ÿ");
       call_out("dropthing", 1, thing);
       return 1;
     }
   else
     {
       command ("nod");
-      command ("say "+myname+"¸ÉµÄ²»´í£¡");
+      command ("say "+myname+"å¹²çš„ä¸é”™ï¼");
       me->set_temp("mohuluojia/mixin","done");
      me->set_temp("mohuluojia/mixin","done");
       call_out("destroy", 1, ob);
@@ -169,7 +169,7 @@ int accept_object(object me, object ob)
   }
   else
   {
-  command ("say Äã¸øÎÒ¶«Î÷¸ÉÂğ£¿");
+  command ("say ä½ ç»™æˆ‘ä¸œè¥¿å¹²å—ï¼Ÿ");
   }
 }
 void destroy(object ob)

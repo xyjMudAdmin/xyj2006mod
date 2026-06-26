@@ -1,5 +1,5 @@
 // d/qujing/huangfeng/obj/jiasha.c
-//½µÄ§ôÂôÄ      created by smile 12/14/1998
+//é™é­”è¢ˆè£Ÿ      created by smile 12/14/1998
 
 #include <armor.h>
 #include <ansi.h>
@@ -15,13 +15,13 @@ void init()
 
 void create()
 {
-	set_name(HIY"½µÄ§ôÂôÄ"NOR, ({ "xiangmo jiasha", "jiasha" }) );
-	set("long", "´ËÄËÎÒ×æÈçÀ´Ëù´ÍÖ®½µÄ§ôÂôÄ£¬´©ÉÏ¿ÉÔöÇ¿½µÄ§·¨Á¦¡£\n");
+	set_name(HIY"é™é­”è¢ˆè£Ÿ"NOR, ({ "xiangmo jiasha", "jiasha" }) );
+	set("long", "æ­¤ä¹ƒæˆ‘ç¥–å¦‚æ¥æ‰€èµä¹‹é™é­”è¢ˆè£Ÿï¼Œç©¿ä¸Šå¯å¢å¼ºé™é­”æ³•åŠ›ã€‚\n");
 	set_weight(2800);
 	if( clonep() )
 		set_default_object(__FILE__);
 	else {
-		set("unit", "¼ş");
+		set("unit", "ä»¶");
 		set("material", "cloth");
 		set("armor_prop/armor", 60);
 		set("armor_prop/spells", 40);

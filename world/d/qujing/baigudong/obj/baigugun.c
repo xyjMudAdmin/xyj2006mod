@@ -6,15 +6,15 @@ inherit STICK;
 
 void create()
 {
-        set_name(HIW "°×¹Ç¹÷" NOR, ({"baigu stick","stick"}));
+        set_name(HIW "ç™½éª¨æ£" NOR, ({"baigu stick","stick"}));
         set_weight(2500);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸ù");
+                set("unit", "æ ¹");
                 set("value", 1000);
                 set("material", "wood");
-                set("wield_msg", "$N¡¸ºÙºÙ¡¹ÒõĞ¦Ò»Éù,ÄÃÆğÒ»¸ù$nÎÕÔÚÊÖÖĞ¡£\n");
+                set("wield_msg", "$Nã€Œå˜¿å˜¿ã€é˜´ç¬‘ä¸€å£°,æ‹¿èµ·ä¸€æ ¹$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
         }
         init_stick(50);
         setup();

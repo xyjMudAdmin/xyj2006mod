@@ -7,17 +7,17 @@ inherit SPEAR;
 
 void create()
 {
-        set_name(HIR "»ğÄ§Ç¹" NOR, ({ "huomoqiang", "spear" })
+        set_name(HIR "ç«é­”æª" NOR, ({ "huomoqiang", "spear" })
 );
         set_weight(10000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¸Ë");
-                set("long", "Ò»¸Ë" HIR "»ğÄ§Ç¹" NOR "£¬ÄËÊÇ»ğÄ§µÄÎäÆ÷¡£\n");
+                set("unit", "æ†");
+                set("long", "ä¸€æ†" HIR "ç«é­”æª" NOR "ï¼Œä¹ƒæ˜¯ç«é­”çš„æ­¦å™¨ã€‚\n");
                 set("value", 10000);
                 set("material", "blacksteel");
-                set("wield_msg","$N½«»ğÄ§Ç¹ÌáÔÚÊÖÖĞ£¬ÖÜÎ§µÄÈË¶Ù¾õÉí´¦ĞÜĞÜÁÒ»ğÖ®ÖĞÀ¡£\n");
+                set("wield_msg","$Nå°†ç«é­”æªæåœ¨æ‰‹ä¸­ï¼Œå‘¨å›´çš„äººé¡¿è§‰èº«å¤„ç†Šç†Šçƒˆç«ä¹‹ä¸­é¦ˆî–¢n");
 		set("weapon_prop/courage", 8);
         }
         init_spear(150);

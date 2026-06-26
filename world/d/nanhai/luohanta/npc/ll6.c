@@ -4,12 +4,12 @@ inherit F_MASTER;
 
 void create()
 {
-   set_name("ÖÇ»ÛÂÞºº", ({ "luo han", "luohan" }));
-   set("title", "Ê®°ËÂÞºº");   
+   set_name("æ™ºæ…§ç½—æ±‰", ({ "luo han", "luohan" }));
+   set("title", "åå…«ç½—æ±‰");   
    set("long", @LONG
-ÄÏº£¹ÛÒô×ùÏÂÊ®°ËÂÞºº¡£
+å—æµ·è§‚éŸ³åº§ä¸‹åå…«ç½—æ±‰ã€‚
 LONG);
-   set("gender", "ÄÐÐÔ");
+   set("gender", "ç”·æ€§");
    set("age", 25);
    set("attitude", "heroism");
    set("per", 9);
@@ -47,7 +47,7 @@ LONG);
      (: cast_spell, "jingang" :),
    }) );
 
-           create_family("ÄÏº£ÆÕÍÓÉ½", 2, "µÜ×Ó"); setup();
+           create_family("å—æµ·æ™®é™€å±±", 2, "å¼Ÿå­"); setup();
    carry_object("/d/nanhai/obj/sengpao")->wear();
 carry_object("/d/nanhai/obj/budd_staff")->wield();
 

@@ -7,14 +7,14 @@ int main(object me, string arg)
         object ob = me;
 
         if( !arg )
-                return notify_fail("ÄãÒª¸øË­È¡Ê²Ã´Ãû×Ö£¿\n");
+                return notify_fail("ä½ è¦ç»™è°å–ä»€ä¹ˆåå­—ï¼Ÿ\n");
 
         if (sscanf(arg, "%s %s", tmp, arg) == 2)
                 ob = find_player(tmp);
-        if (!ob) return notify_fail("ÕâÀïÃ»ÓĞÕâ¸öÈË¡£\n");
+        if (!ob) return notify_fail("è¿™é‡Œæ²¡æœ‰è¿™ä¸ªäººã€‚\n");
 
         if( strlen(arg) > 20 )
-                return notify_fail("Õâ¸öÃû×ÖÌ«³¤ÁË£¬ÏëÒ»¸ö¶ÌÒ»µãµÄ¡¢ÏìÁÁÒ»µãµÄ¡£\n");
+                return notify_fail("è¿™ä¸ªåå­—å¤ªé•¿äº†ï¼Œæƒ³ä¸€ä¸ªçŸ­ä¸€ç‚¹çš„ã€å“äº®ä¸€ç‚¹çš„ã€‚\n");
         arg = replace_string(arg, "$BLK$", BLK);
         arg = replace_string(arg, "$RED$", RED);
         arg = replace_string(arg, "$GRN$", GRN);
@@ -31,7 +31,7 @@ int main(object me, string arg)
         arg = replace_string(arg, "$HIC$", HIC);
         arg = replace_string(arg, "$HIW$", HIW);
         arg = replace_string(arg, "$NOR$", NOR);
-        message_vision(HIY "$N½«$nµÄÃû×Ö¸ÄÎª" + arg + "¡£\n" NOR, me, ob);
+        message_vision(HIY "$Nå°†$nçš„åå­—æ”¹ä¸º" + arg + "ã€‚\n" NOR, me, ob);
         ob->set("name", arg);
         return 1;
 }
@@ -39,9 +39,9 @@ int main(object me, string arg)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½: name [Íæ¼Ò] Ãû×Ö
+æŒ‡ä»¤æ ¼å¼: name [ç©å®¶] åå­—
  
-ĞŞ¸ÄÍæ¼Ò»ò×Ô¼ºµÄÃû×Ö¡£
+ä¿®æ”¹ç©å®¶æˆ–è‡ªå·±çš„åå­—ã€‚
 
 HELP );
         return 1;

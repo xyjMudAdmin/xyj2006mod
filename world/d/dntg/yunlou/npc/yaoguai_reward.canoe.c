@@ -26,8 +26,8 @@ if (level < 1) return "none";
     me->set_skill(selected,level+1);
 //      pot=level*level*4;
 //      me->improve_skill(selected,pot);
-//    tell_object(me,"ÄãµÃµ½ÁË"+chinese_number(pot)+"µã"+ to_chinese(selected) + "¡£\n");
-    tell_object(me,"ÄãµÃµ½ÁËÒ»¼¶"+ to_chinese(selected) + "¡£\n");
+//    tell_object(me,"ä½ å¾—åˆ°äº†"+chinese_number(pot)+"ç‚¹"+ to_chinese(selected) + "ã€‚\n");
+    tell_object(me,"ä½ å¾—åˆ°äº†ä¸€çº§"+ to_chinese(selected) + "ã€‚\n");
     return selected;
   }
 else

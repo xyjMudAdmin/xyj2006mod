@@ -1,16 +1,16 @@
 //Cracked by Roath
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 inherit ROOM;                                                        
 #include <ansi.h>                                                                     
 void create ()                                                       
 {                                                                    
-  set ("short", HIG"ÕòÑıËşÈë¿Ú"NOR);                                   
+  set ("short", HIG"é•‡å¦–å¡”å…¥å£"NOR);                                   
   set ("long", @LONG                                                 
-ÕòÑıËşÈë¿Ú£¬ÕıÃæÓĞÒ»ÉÈÊ¯ÃÅ(door)¡£                                           
+é•‡å¦–å¡”å…¥å£ï¼Œæ­£é¢æœ‰ä¸€æ‰‡çŸ³é—¨(door)ã€‚                                           
 LONG);                                                          
         set("item_desc", ([
                 "door": @TEXT
-¼áÓ²ÎŞ±ÈµÄÊ¯ÃÅ£¬¿ÖÅÂÒªÓÃÕæÆø(break)£¡
+åšç¡¬æ— æ¯”çš„çŸ³é—¨ï¼Œææ€•è¦ç”¨çœŸæ°”(break)ï¼
 TEXT        ]) );
                                                                      
     set("exits", ([ /* sizeof() == 1 */                              
@@ -32,23 +32,23 @@ int do_break(string arg)
         object me = this_player();
 
         if (objectp(present("gui wang", environment(me))) ||objectp(present("jar", environment(me)))) 
-                return notify_fail("Æ¾Äã×Ô¼ºµÄÄÜÁ¦¿ÖÅÂ´ò²»¿ª¡£\n");
+                return notify_fail("å‡­ä½ è‡ªå·±çš„èƒ½åŠ›ææ€•æ‰“ä¸å¼€ã€‚\n");
 
         if (query("exits/north"))
-                return notify_fail("´óÃÅÒÑ¾­ÊÇÆÆÁË¡£\n");
+                return notify_fail("å¤§é—¨å·²ç»æ˜¯ç ´äº†ã€‚\n");
 
         if (!arg || (arg != "men" && arg != "door" && arg != "north"))
-                return notify_fail("ÄãÒª´òËéÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦æ‰“ç¢ä»€ä¹ˆï¼Ÿ\n");
 
         if(!( room = find_object(__DIR__"one1")) )
                 room = load_object(__DIR__"one1");
         if(objectp(room))
         {
                 set("exits/north", __DIR__"one1");
-                write(CYN"¹íÍõÍ»È»³öÏÖÔÚÒ»ÕóÑÌÎíÖ®ÖĞ¡£\n");
-                write("¹íÍõËµµÀ£º¡°ÕâÃÅÎÒÀ´´òËé°É¡£¡±\n");
-                write("¹íÍõÒ»È­°ÑÊ¯ÃÅ´òµÃ·ÛËé£¡\n");
-                write("¹íÍõÍ»È»ÏûÊ§ÔÚÒ»ÕóÑÌÎíÖ®ÖĞ¡£\n"NOR);
+                write(CYN"é¬¼ç‹çªç„¶å‡ºç°åœ¨ä¸€é˜µçƒŸé›¾ä¹‹ä¸­ã€‚\n");
+                write("é¬¼ç‹è¯´é“ï¼šâ€œè¿™é—¨æˆ‘æ¥æ‰“ç¢å§ã€‚â€\n");
+                write("é¬¼ç‹ä¸€æ‹³æŠŠçŸ³é—¨æ‰“å¾—ç²‰ç¢ï¼\n");
+                write("é¬¼ç‹çªç„¶æ¶ˆå¤±åœ¨ä¸€é˜µçƒŸé›¾ä¹‹ä¸­ã€‚\n"NOR);
                 room->set("exits/south", __FILE__);
                 
         }

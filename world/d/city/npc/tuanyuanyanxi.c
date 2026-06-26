@@ -12,18 +12,18 @@ void announce(object who)
     if(!this_object()) return;
     if(!who) return;
     CHANNEL_D->do_channel(this_object(), "rumor", 
-            who->query("name")+"µÃµ½ÁË"+name()+"£¡\n");
+            who->query("name")+"å¾—åˆ°äº†"+name()+"ï¼\n");
 }
 
 void create()
 {
-        set_name("ÍÅÔ²ÑçÏ¯", ({"tuanyuanyanxi", "yanxi"}));
+        set_name("å›¢åœ†å®´å¸­", ({"tuanyuanyanxi", "yanxi"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»×ÀÏãÅçÅç¡¢ÈÈÌÚÌÚµÄÍÅÔ²ÑçÏ¯¡£\n");
-                set("unit", "×À");
+                set("long", "ä¸€æ¡Œé¦™å–·å–·ã€çƒ­è…¾è…¾çš„å›¢åœ†å®´å¸­ã€‚\n");
+                set("unit", "æ¡Œ");
                 set("value", 250000);
                     set("food_remaining", 20);
                     set("food_supply", 100);

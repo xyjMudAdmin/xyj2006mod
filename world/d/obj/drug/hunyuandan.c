@@ -1,4 +1,4 @@
-// hunyuandan.c »ìÔªµ¤ 
+// hunyuandan.c æ··å…ƒä¸¹ 
 
 inherit COMBINED_ITEM;
 
@@ -12,15 +12,15 @@ void init()
 
 void create()
 {
-        set_name("»ìÔªµ¤", ({"hunyuan dan", "dan"}));
+        set_name("æ··å…ƒä¸¹", ({"hunyuan dan", "dan"}));
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ğ©");
-                set("base_unit", "¿Å");
-                set("long", "Ò»¿ÅÂÔ´øÏãÆøµÄÒ©Íè£®\n");
+                set("unit", "äº›");
+                set("base_unit", "é¢—");
+                set("long", "ä¸€é¢—ç•¥å¸¦é¦™æ°”çš„è¯ä¸¸ï¼\n");
                 set("value", 100);
-				set("drug_type", "Á¼Ò©");
+				set("drug_type", "è‰¯è¯");
         }
      set_amount(1);
         setup();
@@ -29,13 +29,13 @@ void create()
 int do_eat(string arg)
 {
         if (!id(arg))
-                return notify_fail("ÄãÒª³ÔÊ²Ã´Ò©£¿\n");
+                return notify_fail("ä½ è¦åƒä»€ä¹ˆè¯ï¼Ÿ\n");
 //        if ((int)this_player()->query("eff_sen") == 
 //            (int)this_player()->query("max_sen"))
-//                return notify_fail("ÄãÏÖÔÚ²»ĞèÒªÓÃ»ìÔªµ¤¡£\n")
+//                return notify_fail("ä½ ç°åœ¨ä¸éœ€è¦ç”¨æ··å…ƒä¸¹ã€‚\n")
         else {
                 this_player()->receive_curing("sen", 40);
-                message_vision("$N³ÔÏÂÒ»¿Å»ìÔªµ¤£¬Á³É«¿´ÆğÀ´ºÃ¶àÁË£®\n",
+                message_vision("$Nåƒä¸‹ä¸€é¢—æ··å…ƒä¸¹ï¼Œè„¸è‰²çœ‹èµ·æ¥å¥½å¤šäº†ï¼\n",
 this_player());
 	if (query_amount()>1)
          add_amount(-1);

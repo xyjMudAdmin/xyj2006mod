@@ -7,18 +7,18 @@ inherit F_UNIQUE;
 
 void create()
 {
-  set_name(HIC "¶¨·çÖé" NOR, ({ "dingfeng zhu","zhu" }));
+  set_name(HIC "å®šé£ç " NOR, ({ "dingfeng zhu","zhu" }));
   set_weight(500);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»¿Åµ­ÇàÉ«µÄÖé×Ó£¬ÀïÃæËÆºõÓĞ¹âÓ°Á÷¶¯. \n");
-    set("unit", "¿Å");
+    set("long", "ä¸€é¢—æ·¡é’è‰²çš„ç å­ï¼Œé‡Œé¢ä¼¼ä¹æœ‰å…‰å½±æµåŠ¨. \n");
+    set("unit", "é¢—");
     set("material", "gold");
     set("no_get",1);
-    set("no_give","ÕâÊÇ±¦Îï£¬Æñ¿ÉËæ±ã¸øÈË£¿\n");
+    set("no_give","è¿™æ˜¯å®ç‰©ï¼Œå²‚å¯éšä¾¿ç»™äººï¼Ÿ\n");
     set("no_sell",1);
-    set("no_put","Õâ¿ÅÖé×Ó·Å²»½øÈ¥¡£\n");
+    set("no_put","è¿™é¢—ç å­æ”¾ä¸è¿›å»ã€‚\n");
     set("is_monitored",1);
     set("replace_file","/d/qujing/huangfeng/obj/fake-zhu");
   }

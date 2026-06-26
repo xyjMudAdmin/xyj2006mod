@@ -6,7 +6,7 @@
 
 // Let command path be static, thus we can make sure no one can get command
 // path directly from restore_object().
-static string *path;
+nosave string *path;
 
 // Leave this to allow other objects can search your commands such as
 // help, which...
@@ -20,10 +20,10 @@ string find_command(string verb)
           if(me->query_temp("is_living")!=1) {
             if(verb!="bian" && verb!="chat" && verb!="say"
 	    && verb!="tell" && verb!="reply" && verb!="look")
-	    return (string)notify_fail("±ğÍüÁËÄãÏÖÔÚÊÇÒ»"+
+	    return (string)notify_fail("åˆ«å¿˜äº†ä½ ç°åœ¨æ˜¯ä¸€"+
   	      (undefinedp(me->query_temp("unit"))?
-	      "¸ö":me->query_temp("unit"))
-              +me->name()+"£¡\n");
+	      "ä¸ª":me->query_temp("unit"))
+              +me->name()+"ï¼\n");
 	  }
         } 
 */	
@@ -57,10 +57,10 @@ nomask int command_hook(string arg)
           if(me->query_temp("is_living")!=1) {
             if(verb!="bian" && verb!="say"
 	    && verb!="tell" && verb!="reply" && verb!="look") {
-	     write("±ğÍüÁËÄãÏÖÔÚÊÇÒ»"+
+	     write("åˆ«å¿˜äº†ä½ ç°åœ¨æ˜¯ä¸€"+
   	      (undefinedp(me->query_temp("unit"))?
-	      "¸ö":me->query_temp("unit"))
-              +me->name()+"£¡\n");
+	      "ä¸ª":me->query_temp("unit"))
+              +me->name()+"ï¼\n");
 	     return 1;
 	    }
 	  }

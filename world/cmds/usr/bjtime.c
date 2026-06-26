@@ -28,15 +28,15 @@ string chinese_time(int type,string get_time)
                          chinese_number(year[2]-48),
                          chinese_number(year[3]-48));
 
-        c_year = c_year + "Äê";
-        c_month  = c_month + "ÔÂ";
-        c_week = " ĞÇÆÚ"+c_week;
+        c_year = c_year + "å¹´";
+        c_month  = c_month + "æœˆ";
+        c_week = " æ˜ŸæœŸ"+c_week;
 
-        c_time = chinese_number(day) + "ÈÕ";
-        c_time += chinese_number(hour) + "µã";
-        c_time += chinese_number(minute) + "·Ö";
+        c_time = chinese_number(day) + "æ—¥";
+        c_time += chinese_number(hour) + "ç‚¹";
+        c_time += chinese_number(minute) + "åˆ†";
         // maybe not need srcond to show
-        c_time += chinese_number(second) + "Ãë";
+        c_time += chinese_number(second) + "ç§’";
 
         if (type) {
                 switch( type ) {
@@ -44,10 +44,10 @@ string chinese_time(int type,string get_time)
                         case 2: return c_year+c_month+c_time;
                         case 3: return c_month+c_time+c_week;
                         case 4: return c_month+c_time;
-                        case 1: return year+"Äê"+(member_array(month, month_name) + 1)+
-				"ÔÂ"+day+"ÈÕ"+hour+"µã"+minute+"·Ö"+second+"Ãë";
+                        case 1: return year+"å¹´"+(member_array(month, month_name) + 1)+
+				"æœˆ"+day+"æ—¥"+hour+"ç‚¹"+minute+"åˆ†"+second+"ç§’";
                         case 6: return (member_array(month, month_name) + 1)+
-				"ÔÂ"+day+"ÈÕ"+hour+"µã"+minute+"·Ö";
+				"æœˆ"+day+"æ—¥"+hour+"ç‚¹"+minute+"åˆ†";
                         case 7: return year+"/"+(member_array(month, month_name) + 1)+
 				"/"+day+"";
                         default: return c_year+c_month+c_time+c_week;
@@ -61,19 +61,19 @@ int main(object me, string arg)
 	int i;
 
 	if(!arg||sscanf(arg,"%d",i)!=1)
-		write(HIC"ÏÖÔÚÊÇ±±¾©Ê±¼ä: " + chinese_time(5,(string)localtime(time())) + "\n"+NOR);
+		write(HIC"ç°åœ¨æ˜¯åŒ—äº¬æ—¶é—´: " + chinese_time(5,(string)localtime(time())) + "\n"+NOR);
 	else
-		write(HIW+"ÏÖÔÚÊÇ±±¾©Ê±¼ä: " + chinese_time(i,(string)localtime(time())) + "\n"+NOR);
+		write(HIW+"ç°åœ¨æ˜¯åŒ—äº¬æ—¶é—´: " + chinese_time(i,(string)localtime(time())) + "\n"+NOR);
 	return 1;
 }
 
 int help(object me)
 {
      write(@HELP
-Ö¸Áî¸ñÊ½: bjtime
+æŒ‡ä»¤æ ¼å¼: bjtime
 
-Õâ¸öÖ¸ÁîÈÃÄã(Äã)ÖªµÀÏÖÔÚµÄÊµ¼ÊÊ±¼ä¡£
-¿ÉÒÔ´ø²ÎÊı1-7ÒÔ²»Í¬µÄ¸ñÊ½ÏÔÊ¾¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ (ä½ )çŸ¥é“ç°åœ¨çš„å®é™…æ—¶é—´ã€‚
+å¯ä»¥å¸¦å‚æ•°1-7ä»¥ä¸åŒçš„æ ¼å¼æ˜¾ç¤ºã€‚
 
 HELP
     );

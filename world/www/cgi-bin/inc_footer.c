@@ -2,7 +2,7 @@
 	www/cgi-bin/inc_footer.c
 	Created by Ammy@YSZZ
 	2001/04/13
-	ÔÚÃ¿¸öÒ³ÃæµÄµ×²¿µ÷ÓÃ
+	åœ¨æ¯ä¸ªé¡µé¢çš„åº•éƒ¨è°ƒç”¨
 */	
 
 string gateway()
@@ -10,18 +10,18 @@ string gateway()
 	string ret;
 	ret="<p></p>";
 	ret+="<table border=0 width='95%' cellspacing=0 cellpadding=0 align=center>";
-  	ret+="<font face='ËÎÌå'>";
+  	ret+="<font face='å®‹ä½“'>";
   	ret+="<tr> <td> ";
   	ret+="<table width=100% border=0 bgcolor='whitesmoke'>";
 	ret+="<tr bgcolor='whitesmoke'>"; 
 	ret+="<td bgcolor='whitesmoke'> ";
         ret+="<table border=0 width='100%'>";
         ret+="<tr> ";
-        ret+=" <td bgcolor='whitesmoke' align=left valign=top nowrap><font face='ËÎÌå' style='font-size:9pt'> 
-                 <a href=/index.html>Î÷ÓÎ¼Ç2006ÔÚÏß²éÑ¯</a></font></td>
-                <td bgcolor='whitesmoke' align=right valign=top nowrap><font face='ËÎÌå' style='font-size:9pt'> 
-                  ³ÌĞòÖÆ×÷yszz,Ğ¡ĞÜĞŞ¸Ä¡£ </font></td>
+        ret+=" <td bgcolor='whitesmoke' align=left valign=top nowrap><font face='å®‹ä½“' style='font-size:9pt'> 
+                 <a href=/index.html>è¥¿æ¸¸è®°2006åœ¨çº¿æŸ¥è¯¢</a></font></td>
+                <td bgcolor='whitesmoke' align=right valign=top nowrap><font face='å®‹ä½“' style='font-size:9pt'> 
+                  ç¨‹åºåˆ¶ä½œyszz,å°ç†Šä¿®æ”¹ã€‚ </font></td>
              ";
-        ret+="</tr></table><td bgcolor='whitesmoke' width=10 nowrap><a href='#top'><img src='http://202.119.144.5/~mudadm/mudweb/icon_go_up.gif' height=14 width=15 border='0' align='right' alt='»ØÒ³Ê×'></a></td></tr></table></td></tr></font></table></table>";
+        ret+="</tr></table><td bgcolor='whitesmoke' width=10 nowrap><a href='#top'><img src='http://202.119.144.5/~mudadm/mudweb/icon_go_up.gif' height=14 width=15 border='0' align='right' alt='å›é¡µé¦–'></a></td></tr></table></td></tr></font></table></table>";
 	return ret;
 }

@@ -5,10 +5,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("É¨µØĞ¡Í¯", ({"xiao tong"}));
-        set("gender", "ÄĞĞÔ" );
+        set_name("æ‰«åœ°å°ç«¥", ({"xiao tong"}));
+        set("gender", "ç”·æ€§" );
         set("age", 13);
-        set("long", "Ò»¸öĞ¡Í¯£¬ÕıÔÚÇáÇáµÄÉ¨µØ");
+        set("long", "ä¸€ä¸ªå°ç«¥ï¼Œæ­£åœ¨è½»è½»çš„æ‰«åœ°");
         set("combat_exp", 1000);
 	set_skill("stick", 20);
 	set_skill("dodge", 40);
@@ -39,9 +39,9 @@ void greeting(object ob)
         if( !ob || !visible(ob) || environment(ob) != environment() ) return;
 
 				message_vision("\n"NOR,ob);
-                command ("say °¡.....°¡......");
-   				message_vision("\n¿´µ½¾ŞÁúÕÅÑÀÎè×¦,¶¶Ğë³¤Ò÷,ÄÇĞ¡Í¯ÔçÒÑÃæÉ«²Ô°×,Ë«ÍÈ·¢¶¶!"NOR,ob);
-				message_vision("\nÏÅµÄÒ»Æ¨¹É×øÔÚµØÉÏ,·ÅÉù´ó¿ŞÆğÀ´!\n"NOR,ob);
+                command ("say å•Š.....å•Š......");
+   				message_vision("\nçœ‹åˆ°å·¨é¾™å¼ ç‰™èˆçˆª,æŠ–é¡»é•¿åŸ,é‚£å°ç«¥æ—©å·²é¢è‰²è‹ç™½,åŒè…¿å‘æŠ–!"NOR,ob);
+				message_vision("\nå“çš„ä¸€å±è‚¡ååœ¨åœ°ä¸Š,æ”¾å£°å¤§å“­èµ·æ¥!\n"NOR,ob);
 
 }
 void destroy(object ob)

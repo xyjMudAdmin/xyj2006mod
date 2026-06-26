@@ -2,11 +2,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "������");
+  set ("short", "方丈室");
   set ("long", @LONG
 
-�����Ƿ���ƽʱѧϰ�𷨵ĵط��������������
-���顣
+这里是方丈平时学习佛法的地方，房间里放满了
+经书。
 LONG);
 
         set("objects", 

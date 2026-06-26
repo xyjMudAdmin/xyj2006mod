@@ -1,18 +1,18 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("É½Ñòºú×Ó", ({"shanyang huzi", "huzi"}));
+        set_name("å±±ç¾Šèƒ¡å­", ({"shanyang huzi", "huzi"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»°ÑÀÏÁúÍõµÄÉ½Ñòºú×Ó¡£\n");
-                set("unit", "°Ñ");
-               set("owner_name","°½¹ã");
+                set("long", "ä¸€æŠŠè€é¾™ç‹çš„å±±ç¾Šèƒ¡å­ã€‚\n");
+                set("unit", "æŠŠ");
+               set("owner_name","æ•–å¹¿");
                set("owner_id","ao guang");
         }
 }

@@ -17,10 +17,10 @@ int valid_learn(object me)
      || (int)me->query_skill("pansi-dafa",1)>1
      || (int)me->query_skill("pingtian-dafa", 1)>1)
      &&(int)me->query_skill("yuxu-spells", 1)>200)
-     return notify_fail("你体内尚存其他法力，无法继续学习玉虚仙法。\n");
+     return notify_fail("浣犱綋鍐呭皻瀛樺叾浠栨硶鍔涳紝鏃犳硶缁х画瀛︿範鐜夎櫄浠欐硶銆俓n");
      
         if( (int)me->query_skill("spells", 1) < 20 )
-        return notify_fail("你的法术修为还不够高深，无法学习玉虚仙法。\n");
+        return notify_fail("浣犵殑娉曟湳淇负杩樹笉澶熼珮娣憋紝鏃犳硶瀛︿範鐜夎櫄浠欐硶銆俓n");
         return 1;
 }
 

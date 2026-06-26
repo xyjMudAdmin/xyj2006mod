@@ -11,33 +11,33 @@ int exert(object me, object target)
       ||      !userp(target)
       ||      target->is_corpse()
       ||      target==me)
-                return notify_fail("ÄãÏëÌæË­°Î×ÓÎçÁ÷×¢£¿\n");
+                return notify_fail("ä½ æƒ³æ›¿è°æ‹”å­åˆæµæ³¨ï¼Ÿ\n");
         if (!target->query_condition("ziwuliuzhu_poison"))
-        return notify_fail("Ã»ÖÐ×ÓÎçÁ÷×¢Ï¹½ÁºÍÊ²Ã´£¡\n");
+        return notify_fail("æ²¡ä¸­å­åˆæµæ³¨çžŽæ…å’Œä»€ä¹ˆï¼\n");
         if( me->is_fighting() || target->is_fighting())
-                return notify_fail("Õ½¶·ÖÐÎÞ·¨ÔË¹¦ÁÆÉË£¡\n");
+                return notify_fail("æˆ˜æ–—ä¸­æ— æ³•è¿åŠŸç–—ä¼¤ï¼\n");
 
         if( (int)me->query("force") - (int)me->query("max_force") <  400 )
-                return notify_fail("ÄãµÄÕæÆø²»¹»¡£\n");
+                return notify_fail("ä½ çš„çœŸæ°”ä¸å¤Ÿã€‚\n");
 
     if ((int)me->query_skill("butian-force",1)<80)
-                return notify_fail("ÄãµÄÄÚ¹¦ÐÞÎª²»×ãÒÔÌæÈË°Î×ÓÎçÁ÷×¢¡£\n");
+                return notify_fail("ä½ çš„å†…åŠŸä¿®ä¸ºä¸è¶³ä»¥æ›¿äººæ‹”å­åˆæµæ³¨ã€‚\n");
         
       if (me->query("betrayer") || me->query("betray/count"))
-           return notify_fail("ÈýÐÄ¶þÒâÕßºÜÄÑÁìÎòÉ¢ÏÉµÄ¾«ËèËùÔÚ¡£\n");
+           return notify_fail("ä¸‰å¿ƒäºŒæ„è€…å¾ˆéš¾é¢†æ‚Ÿæ•£ä»™çš„ç²¾é«“æ‰€åœ¨ã€‚\n");
       
       
         message_vision(
-                HIM "$NÔËÆðÕæÉñ£¬Ñ­Èë$nÌåÄÚ£¬ËÑÑ°ÄÇÎÞ¼£ÎÞ×ÙµÄ×ÓÎçÁ÷×¢¡£\n\n"NOR,me, target );
+                HIM "$Nè¿èµ·çœŸç¥žï¼Œå¾ªå…¥$nä½“å†…ï¼Œæœå¯»é‚£æ— è¿¹æ— è¸ªçš„å­åˆæµæ³¨ã€‚\n\n"NOR,me, target );
     if (random(me->query_skill("butian-force", 1)-40)>10){
                 target->apply_condition("ziwuliuzhu_poison",0);
                 message_vision(
-                HIY "$n¸Ð¾õÒ»¹ÉÅ¯Á÷ÔÚÌåÄÚ»º»ºÁ÷×ª£¬½û²»×¡¾ëÒâëüëÊÈëÁËË¯Ïç¡£\n"NOR,me, target );
+                HIY "$næ„Ÿè§‰ä¸€è‚¡æš–æµåœ¨ä½“å†…ç¼“ç¼“æµè½¬ï¼Œç¦ä¸ä½å€¦æ„æœ¦èƒ§å…¥äº†ç¡ä¹¡ã€‚\n"NOR,me, target );
                 target->command_function("sleep");
                 }
         else {
                 message_vision(
-                HIR "$NÐÄÉñ²»¼Ã£¬ÕæÉñÅÂÊÇÒª»ÁÉ¢£¬¾¹Å»³öÒ»¿ÚÑªÀ´¡­¡­\n"NOR,me, target );
+                HIR "$Nå¿ƒç¥žä¸æµŽï¼ŒçœŸç¥žæ€•æ˜¯è¦æ¶£æ•£ï¼Œç«Ÿå‘•å‡ºä¸€å£è¡€æ¥â€¦â€¦\n"NOR,me, target );
         }       
  
         target->receive_cuiring("kee", 10 + (int)me->query_skill("force")/3 );

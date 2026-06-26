@@ -3,8 +3,8 @@
 inherit WAIST;
 
 string *names = ({
-  "Ìú»¤Ñü",
-  "Í­»¤Ñü",
+  "é“æŠ¤è…°",
+  "é“œæŠ¤è…°",
 });
 
 string *ids = ({
@@ -20,7 +20,7 @@ void create()
   if ( clonep() )
      set_default_object(__FILE__);
   else {
-   set("unit", "¼ş");
+   set("unit", "ä»¶");
    set("value", 200);
    set("material", "metal");
 //   set("armor_prop/armor", 14);

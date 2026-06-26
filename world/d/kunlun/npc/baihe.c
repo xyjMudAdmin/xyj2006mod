@@ -2,10 +2,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("°×º×Í¯×Ó", ({"baihe tongzi", "tongzi"}));
-        set("gender", "ÄĞĞÔ" );
+        set_name("ç™½é¹¤ç«¥å­", ({"baihe tongzi", "tongzi"}));
+        set("gender", "ç”·æ€§" );
         set("age", 14);
-        set("long", "ÔªÊ¼Ìì×ğµÄÌùÉíÊÌÍ¯¡£\n");
+        set("long", "å…ƒå§‹å¤©å°Šçš„è´´èº«ä¾ç«¥ã€‚\n");
         set("combat_exp", 1000);
         set("attitude", "peaceful");
         set_skill("dodge", 20);

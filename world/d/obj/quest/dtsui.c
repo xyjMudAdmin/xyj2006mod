@@ -1,19 +1,19 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("µÎÌìËè",({ "ditiansui" }) );
+        set_name("æ»´å¤©é«“",({ "ditiansui" }) );
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Ö½");
+                set("unit", "çº¸");
                 set("material", "paper");
-                set("long", "ÕâÊÇÒ»ÕÅ¼ÇÔØÁËËÄÖùÂÛÃüµÄĞşĞşÉñ»úµÄÖ½\n");
-                set("owner_name","Ô¬ÊØ³Ï");
+                set("long", "è¿™æ˜¯ä¸€å¼ è®°è½½äº†å››æŸ±è®ºå‘½çš„ç„ç„ç¥æœºçš„çº¸\n");
+                set("owner_name","è¢å®ˆè¯š");
                      set("owner_id","yuan shoucheng");
         }
 }

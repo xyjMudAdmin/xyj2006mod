@@ -3,13 +3,13 @@ inherit ITEM;
 
 void create()
 {
-  set_name(HIC"ÏÉ·çÔÆÌå·û"NOR, ({ "fu" }) );
+  set_name(HIC"ä»™é£Žäº‘ä½“ç¬¦"NOR, ({ "fu" }) );
   set_weight(350);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("long", "Ò»ÕÅÊñÉ½ÏÉÊõµÄÁé·û\n");
-    set("unit", "µÀ");
+    set("long", "ä¸€å¼ èœ€å±±ä»™æœ¯çš„çµç¬¦\n");
+    set("unit", "é“");
   }
   set("value",100000);
   set("no_drop",1);
@@ -29,7 +29,7 @@ int do_back()
     object me,ob;
     me=this_player();
     ob=this_object();
-	message_vision(HIY"\n\nÒ»µÀ½ð¹âÕÖ×¡ÁË$NµÄÉíÓ°,$NÒ»ÕóÑ£ÔÎ,Ö±¾õµÄÈ«Éí¶¼Òª±»ËºÁÑÁËÒ»Ñù£¡£¡£¡\n\n"NOR,me);
+	message_vision(HIY"\n\nä¸€é“é‡‘å…‰ç½©ä½äº†$Nçš„èº«å½±,$Nä¸€é˜µçœ©æ™•,ç›´è§‰çš„å…¨èº«éƒ½è¦è¢«æ’•è£‚äº†ä¸€æ ·ï¼ï¼ï¼\n\n"NOR,me);
     
 	me->move("/d/shushan/shanjiao");
 	me->unconcious();

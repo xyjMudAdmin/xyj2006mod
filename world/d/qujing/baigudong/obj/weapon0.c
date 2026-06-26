@@ -4,9 +4,9 @@ inherit BLADE;
 
 void create()
 {
-  set_name("²ù¹Çµ¶", ({ "shichan dao", "dao", "blade" }) );
+  set_name("é“²éª¨åˆ€", ({ "shichan dao", "dao", "blade" }) );
   init_blade(30);
-  set("unit", "°Ñ");
+  set("unit", "æŠŠ");
   set_weight(800);
   if( clonep() )
      set_default_object(__FILE__);

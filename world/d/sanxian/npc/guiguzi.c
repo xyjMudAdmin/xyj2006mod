@@ -1,5 +1,5 @@
-//¡¾Èı½çÉ¢ÏÉ¡¿lestat 2001/8
-// ¹í¹È×Ó
+//ã€ä¸‰ç•Œæ•£ä»™ã€‘lestat 2001/8
+// é¬¼è°·å­
 
 #include <ansi.h>
 inherit NPC;
@@ -8,12 +8,12 @@ string expell_me(object me);
 
 void create()
 {
-       set_name("¹í¹È×Ó", ({ "gui guzi", "guzi", "gui" }));
+       set_name("é¬¼è°·å­", ({ "gui guzi", "guzi", "gui" }));
 //        set("title","");
         set("long", 
-"´«ËµÖĞµÄÉñÏÉ£¬ÂúÍ·°×·¢µÄÀÏÈË£¬Á½ÑÛ¾¼¾¼ÓĞÉñ¡£\n");
+"ä¼ è¯´ä¸­çš„ç¥ä»™ï¼Œæ»¡å¤´ç™½å‘çš„è€äººï¼Œä¸¤çœ¼ç‚¯ç‚¯æœ‰ç¥ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("age", 665);
         set("attitude", "peaceful");
         set("str", 100);
@@ -58,7 +58,7 @@ void create()
         
 
 
-        create_family("Èı½çÉ¢ÏÉ", 1, " °×");
+        create_family("ä¸‰ç•Œæ•£ä»™", 1, " ç™½");
 
         set("chat_chance_combat", 90);
         set("chat_msg_combat", ({
@@ -79,15 +79,15 @@ int is_ghost() { return 1; }
 
 void attempt_apprentice(object ob)
 {
-   if ( (string)ob->query("family/family_name")=="Èı½çÉ¢ÏÉ") {
+   if ( (string)ob->query("family/family_name")=="ä¸‰ç•Œæ•£ä»™") {
 if (ob->query("obstacle/number") < 26) {
-command("say ÕâÎ»" + RANK_D->query_respect(ob) + "°İÎÒÎªÊ¦£¬ÒªÏÈÏÈÀú¾¡È¡¾­½ÙÄÑ£¡\n");
+command("say è¿™ä½" + RANK_D->query_respect(ob) + "æ‹œæˆ‘ä¸ºå¸ˆï¼Œè¦å…ˆå…ˆå†å°½å–ç»åŠ«éš¾ï¼\n");
  command("sigh");
  return;
 }
   if (((int)ob->query("daoxing") < 1000000 )) {
    command("say " + RANK_D->query_respect(ob) +
-"µÄµÀĞĞ²»¹»¸ßÉî£¬ÓĞĞ©¾øÑ§ÃØ·¨¿ÖÅÂÄÑÒÔÁìÎò¡£\n");
+"çš„é“è¡Œä¸å¤Ÿé«˜æ·±ï¼Œæœ‰äº›ç»å­¦ç§˜æ³•ææ€•éš¾ä»¥é¢†æ‚Ÿã€‚\n");
    return;
    }
         command("pat "+ob->query("id"));
@@ -96,14 +96,14 @@ command("say ÕâÎ»" + RANK_D->query_respect(ob) + "°İÎÒÎªÊ¦£¬ÒªÏÈÏÈÀú¾¡È¡¾­½ÙÄÑ£¡
    }
    command("shake");
    command("say " + RANK_D->query_respect(ob) +
-"ÎÒ²»ÈÏÊ¶Äã°É¡£\n");
+"æˆ‘ä¸è®¤è¯†ä½ å§ã€‚\n");
         return;
 }
 int recruit_apprentice(object ob)
 {
   if( ::recruit_apprentice(ob) )
    ob->set("class", "sanxian");
-   ob->set("title",HIB"¹í¹È×Ó´«ÈË"NOR);
+   ob->set("title",HIB"é¬¼è°·å­ä¼ äºº"NOR);
    }
 
 

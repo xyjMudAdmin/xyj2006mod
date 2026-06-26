@@ -5,12 +5,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "¶´ÄÚ");
+  set ("short", "æ´å†…");
   set ("long", @LONG
 
-ÕıÇ°·½ÊÇÒ»¸ö¸ßÌ¨£¬»Æ·ç¹ÖÆ½Ê±¶¼ÊÇÔÚÄÇ¸öµØ·½·¢ºÅÊ©Áî£¬
-ÕâÒ²ÊÇÎŞÊıĞ¡Ñı¾«ÃÎÏëµÄÊÂÇé£¬ÓĞ³¯Ò»ÈÕ×Ô¼ºÒ²ÄÜĞŞÏÉµÃ
-µÀ¡£
+æ­£å‰æ–¹æ˜¯ä¸€ä¸ªé«˜å°ï¼Œé»„é£æ€ªå¹³æ—¶éƒ½æ˜¯åœ¨é‚£ä¸ªåœ°æ–¹å‘å·æ–½ä»¤ï¼Œ
+è¿™ä¹Ÿæ˜¯æ— æ•°å°å¦–ç²¾æ¢¦æƒ³çš„äº‹æƒ…ï¼Œæœ‰æœä¸€æ—¥è‡ªå·±ä¹Ÿèƒ½ä¿®ä»™å¾—
+é“ã€‚
 LONG);
 
   set("exits", ([
@@ -28,13 +28,13 @@ void init()
 	string dan= "dingfeng dan";
 	
        if (! ob->query_temp("apply/name") 
-	||ob->query_temp("apply/name")[0] != "[31m»¨½ÅÎÃ×Ó[m"
+	||ob->query_temp("apply/name")[0] != "[31mèŠ±è„šèšŠå­[m"
 	||!objectp(obj = present(dan, ob)))
         {
 		
-        message_vision(HIY"ºöÈ»»Æ·ç¹Ö´óº°Ò»Éù£ºÔõÃ´Ã»¼û¹ıÕâ¸öÈË£¡\n"NOR,ob);
-        message_vision(HIY"Ö»¼û»Æ·ç¹Ö´ó×ìÒ»¹Ä£¬´µÆğÁËÈıÃÁÉñ·ç¡£\n"NOR,ob);
-        message_vision(HIY"Ö»¼û$NÈç¿ñ·çÖĞµÄ·çÉ³Ò»Ñù·ÉÉÏÁËÌì¿Õ¡£\n"NOR,ob);
+        message_vision(HIY"å¿½ç„¶é»„é£æ€ªå¤§å–Šä¸€å£°ï¼šæ€ä¹ˆæ²¡è§è¿‡è¿™ä¸ªäººï¼\n"NOR,ob);
+        message_vision(HIY"åªè§é»„é£æ€ªå¤§å˜´ä¸€é¼“ï¼Œå¹èµ·äº†ä¸‰æ˜§ç¥é£ã€‚\n"NOR,ob);
+        message_vision(HIY"åªè§$Nå¦‚ç‹‚é£ä¸­çš„é£æ²™ä¸€æ ·é£ä¸Šäº†å¤©ç©ºã€‚\n"NOR,ob);
         ob->apply_condition("eyeill",50);
 	ob->unconcious();
 	ob->set_temp("winded",1);

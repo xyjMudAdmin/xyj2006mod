@@ -6,12 +6,12 @@ inherit ROOM;
 
 void create ()
 {
-	set ("short", "Î÷¹ÏµØ");
+	set ("short", "è¥¿ç“œåœ°");
 	set ("long", @LONG
 
-Îå×¯¹Û×öÊÂµÄ¶à£¬³Ô·¹µÄÒ²²»ÉÙ£¬ËùÒÔ¹ÛÄÚ¹ÍÁË¸½½üµÄÒ»Ð©Å©¼Ò
-À´ÖÖÊß²Ë¹Ï¹û¡£ÕâÀïÊÇÎ÷¹ÏµØ¡£Íù±±ÊÇÓÐÒ»µÀ¾£¼¬½á³ÉµÄÀé°Ê£¬
-Àé°ÊÉÏ¿ªÁËÒ»µÀ¼òÂªµÄÐÓÄ¾ÃÅ£¬ÃÅÉÏ¹Ò×ÅÒ»°Ñ»ÆÍ­Ëø¡£
+äº”åº„è§‚åšäº‹çš„å¤šï¼Œåƒé¥­çš„ä¹Ÿä¸å°‘ï¼Œæ‰€ä»¥è§‚å†…é›‡äº†é™„è¿‘çš„ä¸€äº›å†œå®¶
+æ¥ç§è”¬èœç“œæžœã€‚è¿™é‡Œæ˜¯è¥¿ç“œåœ°ã€‚å¾€åŒ—æ˜¯æœ‰ä¸€é“è†æ£˜ç»“æˆçš„ç¯±ç¬†ï¼Œ
+ç¯±ç¬†ä¸Šå¼€äº†ä¸€é“ç®€é™‹çš„ææœ¨é—¨ï¼Œé—¨ä¸ŠæŒ‚ç€ä¸€æŠŠé»„é“œé”ã€‚
 LONG);
 
 	set("exits", 
@@ -25,7 +25,7 @@ LONG);
 		"/d/obj/food/watermelon" : 3,
 	]));
 
-	//create_door("north", "ÐÓÄ¾ÃÅ", "south", DOOR_CLOSED);
+	//create_door("north", "ææœ¨é—¨", "south", DOOR_CLOSED);
 	set("outdoors", "wuzhuang");
 
 	setup();
@@ -43,12 +43,12 @@ int do_open(string arg)
 	me = this_player();
 
 	if( !arg || arg != "door" ) 
-		return notify_fail("ÄãÒª´ò¿ªÊ²Ã´£¿\n");
+		return notify_fail("ä½ è¦æ‰“å¼€ä»€ä¹ˆï¼Ÿ\n");
 
 //    if( !(key = present("huangtong key", me) && key->query("id")=="huangtong key") ) 
   key=present("huangtong key",me);
   if (!key || key->query("id")!="huangtong key")
-		return notify_fail("ÄãÃ»ÓÐ¿ªÕâµÀÃÅµÄÔ¿³×¡£\n");
+		return notify_fail("ä½ æ²¡æœ‰å¼€è¿™é“é—¨çš„é’¥åŒ™ã€‚\n");
 
 	//now we are ready to open...
 
@@ -58,7 +58,7 @@ int do_open(string arg)
         if( nroom = find_object(__DIR__"renshenguo-yuan") ) 
         {
                 set("exits/north", __DIR__"renshenguo-yuan");
-                message_vision("$N°Ñ»ÆÍ­Ô¿³×²åÔÚËø¿×ÀïÅ¡ÁË°ëÌì£¬ÖÕÓÚ°ÑËø´ò¿ªÁË,ÐÓÄ¾ÃÅ¿ªÁË¡£\n", me);
+                message_vision("$NæŠŠé»„é“œé’¥åŒ™æ’åœ¨é”å­”é‡Œæ‹§äº†åŠå¤©ï¼Œç»ˆäºŽæŠŠé”æ‰“å¼€äº†,ææœ¨é—¨å¼€äº†ã€‚\n", me);
                 nroom->set("exits/south", __DIR__"xiguadi");
 		me->set_temp("used_huangtong_key", 1);
 		destruct(key);
@@ -72,9 +72,9 @@ void close_door()
 {
         object nroom;
 
-        message("vision", "Ò»¸öÐ¡µÀÊ¿·É¿ìµÄÅÜ¹ýÀ´,°ÑÃÅÓÖËøÉÏÁË¡£\n", this_object() );
+        message("vision", "ä¸€ä¸ªå°é“å£«é£žå¿«çš„è·‘è¿‡æ¥,æŠŠé—¨åˆé”ä¸Šäº†ã€‚\n", this_object() );
         if( nroom = find_object(__DIR__"renshenguo-yuan")) {
-        message("vision", "Ò»¸öÐ¡µÀÊ¿·É¿ìµÄÅÜ¹ýÀ´,°ÑÃÅÓÖËøÉÏÁË¡£\n", nroom);
+        message("vision", "ä¸€ä¸ªå°é“å£«é£žå¿«çš„è·‘è¿‡æ¥,æŠŠé—¨åˆé”ä¸Šäº†ã€‚\n", nroom);
         nroom->delete("exits/south");
         }
 

@@ -1,5 +1,5 @@
 //Cracked by Roath
-// ÑıÉñÖ®Õù  £±¡££°
+// å¦–ç¥ä¹‹äº‰  ï¼‘ã€‚ï¼
 //  happ@YSZZ 2000.4.13
 
 #include <ansi.h>
@@ -8,8 +8,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÀÏ¸¾ÈË", ({"fu ren", "fu", "ren"}));
-  set("gender", "Å®ĞÔ");
+  set_name("è€å¦‡äºº", ({"fu ren", "fu", "ren"}));
+  set("gender", "å¥³æ€§");
   set("real",1);
   set("age", 80);
   set("con", 20);
@@ -65,7 +65,7 @@ void die ()
     ob->set_temp("obstacle/sanda_furen_killed",1);
     call_out ("pusa_appearing",1,ob);
   }
-  message_vision ("\n$N·­µ¹ÔÚµØÉÏ£¬ËÀÁË£¬ÏÖ³öÒ»¶Ñ°×¹Ç¡£\n",me);
+  message_vision ("\n$Nç¿»å€’åœ¨åœ°ä¸Šï¼Œæ­»äº†ï¼Œç°å‡ºä¸€å †ç™½éª¨ã€‚\n",me);
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(environment(me));
   load_object("/obj/empty");

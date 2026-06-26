@@ -5,10 +5,10 @@ inherit F_MASTER;
 
 void create()
 {
-           set_name(HIG"Å£ÀÉ"NOR, ({"niu lang", "niulang", "lang"}));
+           set_name(HIG"ç‰›éƒ"NOR, ({"niu lang", "niulang", "lang"}));
        set("long",
-"Ô­À´ÊÇ¸ö·ÅÅ£ÍŞ£¬ºóÓëÖ¯Å®Ïà°®£¬ÉúÏÂÒ»Ë«¶ùÅ®£¬ºó±»·£ÒøºÓÓÀ¸ô£¬\nÖ»ÓĞÃ¿ÄêµÄÆßÔÂ³õÆß²ÅÄÜÈµÇÅÏà»á¡£\n");
-         set("gender", "ÄĞĞÔ");
+"åŸæ¥æ˜¯ä¸ªæ”¾ç‰›å¨ƒï¼Œåä¸ç»‡å¥³ç›¸çˆ±ï¼Œç”Ÿä¸‹ä¸€åŒå„¿å¥³ï¼Œåè¢«ç½šé“¶æ²³æ°¸éš”ï¼Œ\nåªæœ‰æ¯å¹´çš„ä¸ƒæœˆåˆä¸ƒæ‰èƒ½é¹Šæ¡¥ç›¸ä¼šã€‚\n");
+         set("gender", "ç”·æ€§");
        set("age", 20);
        set("class", "xian");
         set("title", "");
@@ -47,7 +47,7 @@ void create()
               map_skill("unarmed", "baihua-zhang");
               map_skill("dodge", "moondance");
 
-create_family("ÔÂ¹¬", 2, "µÜ×Ó");
+create_family("æœˆå®«", 2, "å¼Ÿå­");
 setup();
 
               carry_object("/d/obj/cloth/linen")->wear();
@@ -56,13 +56,13 @@ setup();
 
 void attempt_apprentice(object ob)
 {
-        if ( !((string)ob->query("gender")=="ÄĞĞÔ")){
+        if ( !((string)ob->query("gender")=="ç”·æ€§")){
            command("shake");
-             command("say ÄĞÅ®ÓĞ±ğ£¬ÈôÊÕÁËÄã£¬ÈÕºóÁ·¹¦¶àÓĞ²»±ã£¬Äã»¹ÊÇÁíÔñËûÈË°É!\n");
+             command("say ç”·å¥³æœ‰åˆ«ï¼Œè‹¥æ”¶äº†ä½ ï¼Œæ—¥åç»ƒåŠŸå¤šæœ‰ä¸ä¾¿ï¼Œä½ è¿˜æ˜¯å¦æ‹©ä»–äººå§!\n");
             return;
 }
         command("pat "+ob->query("id"));
-        command("say Í¬ÊÇÌìÑÄÂÙÂäÈË£¬½ñÌìÎÒ¾ÍÊÕÏÂÄã£¡ÈÕºóºÃÉúÁ·¹¦£¬ËûÈÕ±ØÓĞËù³É£¡\n");
+        command("say åŒæ˜¯å¤©æ¶¯æ²¦è½äººï¼Œä»Šå¤©æˆ‘å°±æ”¶ä¸‹ä½ ï¼æ—¥åå¥½ç”Ÿç»ƒåŠŸï¼Œä»–æ—¥å¿…æœ‰æ‰€æˆï¼\n");
         command("recruit " + ob->query("id") );
         return;
 }

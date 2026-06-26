@@ -13,32 +13,32 @@ int kar;
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕÐ¡¸Åùö¨Á÷ÐÇ¡¹£¿\n");
-       if  ((string)me->query("family/family_name") != "·½´çÉ½ÈýÐÇ¶´" )
-                       return notify_fail("ÄãµÄÇ§¾ù°ô·¨ËÆºõ²¢·Ç·½´çÉ½Õæ´«¡£\n");  
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›ã€Œéœ¹é›³æµæ˜Ÿã€ï¼Ÿ\n");
+       if  ((string)me->query("family/family_name") != "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž" )
+                       return notify_fail("ä½ çš„åƒå‡æ£’æ³•ä¼¼ä¹Žå¹¶éžæ–¹å¯¸å±±çœŸä¼ ã€‚\n");  
         if(!me->is_fighting())
-                return notify_fail("¡¸Åùö¨Á÷ÐÇ¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œéœ¹é›³æµæ˜Ÿã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
 
         if((int)me->query("max_force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
         if((int)me->query("force") < 1000 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") < 500 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
         if((int)me->query_skill("qianjun-bang",1) < 100)
-                return notify_fail("ÄãµÄÇ§¾û°ô¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„åƒé’§æ£’çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
 
 if( time()-(int)me->query_temp("xiao_end") < 10 )
-return notify_fail("¾øÕÐÓÃ¶à¾Í²»ÁéÁË£¡\n");
+return notify_fail("ç»æ‹›ç”¨å¤šå°±ä¸çµäº†ï¼\n");
 
         me->delete("env/brief_message");
         target->delete("env/brief_message");
 
 kar=me->query("force_factor");
-message_vision(HIC"\n$NÔË×ã¾«Éñ£¬ÉíÐÎÒ»×ª£¬Åùö¨¼äÁ¬ÐøÏò$n¹¥³öÁËÈýÕÐ£¡\n"NOR,me,target);
-//me->add_temp("apply/dodge",kar/2);  ¿ÉÒÔ´òµ½ÎÞÇî
+message_vision(HIC"\n$Nè¿è¶³ç²¾ç¥žï¼Œèº«å½¢ä¸€è½¬ï¼Œéœ¹é›³é—´è¿žç»­å‘$næ”»å‡ºäº†ä¸‰æ‹›ï¼\n"NOR,me,target);
+//me->add_temp("apply/dodge",kar/2);  å¯ä»¥æ‰“åˆ°æ— ç©·
          me->add_temp("apply/damage",me->query_skill("qianjun-bang",1)/10);
 me->add_temp("apply/attack",kar*2);
         me->set_temp("QJB_perform", 4);
@@ -50,8 +50,8 @@ me->add_temp("apply/attack",kar*2);
         me->delete_temp("QJB_perform");
 me->start_busy(2);
         if (target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
- { str=me->name()+"Ò»ÕÐ"+NOR+HIG"¡¸Åùö¨Á÷ÐÇ¡¹"+NOR+HIM"°Ñ"+target->name()+NOR+HIM"»î»î´òËÀ£¬Ê¬ÌåÉÏÉËºÛÀÛÀÛ£¬²Ò²»ÈÌ¶Ã£¡";
-                      message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+ { str=me->name()+"ä¸€æ‹›"+NOR+HIG"ã€Œéœ¹é›³æµæ˜Ÿã€"+NOR+HIM"æŠŠ"+target->name()+NOR+HIM"æ´»æ´»æ‰“æ­»ï¼Œå°¸ä½“ä¸Šä¼¤ç—•ç´¯ç´¯ï¼Œæƒ¨ä¸å¿ç¹ï¼";
+                      message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
                     }
 // me->add_temp("apply/dodge",-kar/2);
          me->add_temp("apply/damage",-me->query_skill("qianjun-bang",1)/10);
@@ -60,7 +60,7 @@ me->start_busy(2);
         me->add("force", -100);
         remove_call_out("perform2");
         call_out("perform2",2, me, target);
-        message_vision(HIC"\n$N»ýÐîÁ¦Á¿×¼±¸½øÐÐÏÂÒ»´Î¹¥»÷£¡\n"NOR,me,target);  
+        message_vision(HIC"\n$Nç§¯è“„åŠ›é‡å‡†å¤‡è¿›è¡Œä¸‹ä¸€æ¬¡æ”»å‡»ï¼\n"NOR,me,target);  
 //        me->set_temp("fc_pfm_busy",1)
      me->set_temp("xiao_end",time());
         return 1;
@@ -80,14 +80,14 @@ int perform2(object me, object target)
         if(!target) return 1;
         remove_call_out("remove_effect");
                 call_out("remove_effect", random(5)+2, me);
-        if(!living(target)) return notify_fail("¶ÔÊÖÒÑ¾­²»ÄÜÔÙÕ½¶·ÁË¡£\n");
+        if(!living(target)) return notify_fail("å¯¹æ‰‹å·²ç»ä¸èƒ½å†æˆ˜æ–—äº†ã€‚\n");
         if(!objectp(wep = me->query_temp("weapon")) || wep->query("skill_type") != "stick"){
-        if(!wep)message_vision(HIY"$NÊÖÖÐÎäÆ÷ÒÑÊ§£¬Ê¹²»³öÊ£ÏÂµÄ¹¦·òÁË£¬$n²»½ûËÉÁË¿ÚÆø£®\n"NOR,me,target);
-        else  message_vision(HIY"$NÁÁ³ö"+wep->name()+HIY"¶øÍ£Ö¹×·»÷£¬$n²»½ûËÉÁË¿ÚÆø£®\n"NOR,me,target);
+        if(!wep)message_vision(HIY"$Næ‰‹ä¸­æ­¦å™¨å·²å¤±ï¼Œä½¿ä¸å‡ºå‰©ä¸‹çš„åŠŸå¤«äº†ï¼Œ$nä¸ç¦æ¾äº†å£æ°”ï¼Ž\n"NOR,me,target);
+        else  message_vision(HIY"$Näº®å‡º"+wep->name()+HIY"è€Œåœæ­¢è¿½å‡»ï¼Œ$nä¸ç¦æ¾äº†å£æ°”ï¼Ž\n"NOR,me,target);
         return 1;}
         kar=me->query("force_factor");
         tkar=target->query("force_factor");
-        message_vision(HIC"\n$N·¢ÏÖÊýÕÐÖ®ºó£¬ÌåÁ¦ÉÐÇÒ³äÅæ£¬ÓÖ´ò³öÒ»ÕÐ¡£\n"NOR,me,target);
+        message_vision(HIC"\n$Nå‘çŽ°æ•°æ‹›ä¹‹åŽï¼Œä½“åŠ›å°šä¸”å……æ²›ï¼Œåˆæ‰“å‡ºä¸€æ‹›ã€‚\n"NOR,me,target);
         if(random(kar+tkar)>tkar) 
         {
               target->start_busy(random(2));
@@ -101,13 +101,13 @@ int perform2(object me, object target)
         {       
 if(environment(me)!=environment(target))
             return 1;
-                message_vision(HIR"\n$N´ò·èÁËËÆµÄ,¾¹È»»¹²»×¡ÊÖ,"+wep->name()+"µÃÊÆ²»ÈÄÈËµØ½ø¹¥¡£\n"NOR,me,target);
+                message_vision(HIR"\n$Næ‰“ç–¯äº†ä¼¼çš„,ç«Ÿç„¶è¿˜ä¸ä½æ‰‹,"+wep->name()+"å¾—åŠ¿ä¸é¥¶äººåœ°è¿›æ”»ã€‚\n"NOR,me,target);
                 target->receive_damage("kee", me->query_skill("stick")/3);
                 target->receive_wound("kee", me->query_skill("stick")/6);
                 COMBAT_D->report_status(target);
         if (target->query("eff_kee")<0 || (!living(target) && target->query("kee")<0))  
- { str=me->name()+"Ò»ÕÐ"+NOR+HIG"¡¸Åùö¨Á÷ÐÇ¡¹"+NOR+HIM"°Ñ"+target->name()+NOR+HIM"»î»î´òËÀ£¬Ê¬ÌåÉÏÉËºÛÀÛÀÛ£¬²Ò²»ÈÌ¶Ã£¡";
-                      message("channel:rumor",HIM"¡¾¿ÕÑ¨À´·ç¡¿Ä³ÈË£º"+str+"\n"NOR,users());
+ { str=me->name()+"ä¸€æ‹›"+NOR+HIG"ã€Œéœ¹é›³æµæ˜Ÿã€"+NOR+HIM"æŠŠ"+target->name()+NOR+HIM"æ´»æ´»æ‰“æ­»ï¼Œå°¸ä½“ä¸Šä¼¤ç—•ç´¯ç´¯ï¼Œæƒ¨ä¸å¿ç¹ï¼";
+                      message("channel:rumor",HIM"ã€ç©ºç©´æ¥é£Žã€‘æŸäººï¼š"+str+"\n"NOR,users());
                     }
                 me->add("force",-200);
            }

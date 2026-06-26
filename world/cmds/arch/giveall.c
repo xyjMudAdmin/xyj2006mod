@@ -1,6 +1,6 @@
 // giveall.c
 //BY cnnetgame.com's WFoxd 2000-9-15
-/*Çë²»ÒªÁ¬ĞøÊ¹ÓÃ±¾ÃüÁî£¬ÌØ±ğÊÇÔÚÈË¶àµÄÊ±ºò£¬»á¸øÏµÍ³´øÀ´ºÜ´ó¸ºµ£*/
+/*è¯·ä¸è¦è¿ç»­ä½¿ç”¨æœ¬å‘½ä»¤ï¼Œç‰¹åˆ«æ˜¯åœ¨äººå¤šçš„æ—¶å€™ï¼Œä¼šç»™ç³»ç»Ÿå¸¦æ¥å¾ˆå¤§è´Ÿæ‹…*/
 
 inherit F_CLEAN_UP;
 #include <ansi.h>
@@ -11,12 +11,12 @@ int main(object me, string what)
     int i;
     string str;
     
-    if(!what) return notify_fail("Ö¸Áî¸ñÊ½ giveall ÎïÆ·Â·¾¶\n");
+    if(!what) return notify_fail("æŒ‡ä»¤æ ¼å¼ giveall ç‰©å“è·¯å¾„\n");
     
-    if( sscanf(what, "%*s.c") != 1) return notify_fail("Â·¾¶²»ºÏ·¨£¬ÎŞ·¨ÕÒµ½ÎïÆ·¡£\n");
+    if( sscanf(what, "%*s.c") != 1) return notify_fail("è·¯å¾„ä¸åˆæ³•ï¼Œæ— æ³•æ‰¾åˆ°ç‰©å“ã€‚\n");
     
     if( file_size(what) < 0 )
-		return notify_fail("Ã»ÓĞÕâ¸öµµ°¸(" + what + ")¡£\n");    
+		return notify_fail("æ²¡æœ‰è¿™ä¸ªæ¡£æ¡ˆ(" + what + ")ã€‚\n");    
     
     seteuid(getuid());
 
@@ -27,10 +27,10 @@ int main(object me, string what)
         ob = ob_list[i];
         ob1 = new(what);
         ob1 -> move(ob); 
-        tell_object(ob, HIG "ÌìÉÏÍ»È»µôÏÂÁËÊ²Ã´¶«Î÷µ½ÄãµÄ¿Ú´üÀï£¬Äã×îºÃ¼ì²éÒ»ÏÂ¡£\n" NOR);
+        tell_object(ob, HIG "å¤©ä¸Šçªç„¶æ‰ä¸‹äº†ä»€ä¹ˆä¸œè¥¿åˆ°ä½ çš„å£è¢‹é‡Œï¼Œä½ æœ€å¥½æ£€æŸ¥ä¸€ä¸‹ã€‚\n" NOR);
                      
     }
-    str = sprintf("¹²ÓĞ %d Î»Íæ¼ÒµÃµ½ÁË%s¡£\n", sizeof(ob_list), what->query("name"));    
+    str = sprintf("å…±æœ‰ %d ä½ç©å®¶å¾—åˆ°äº†%sã€‚\n", sizeof(ob_list), what->query("name"));    
     me->start_more(str);
     return 1;
 }
@@ -38,9 +38,9 @@ int main(object me, string what)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½£ºgiveall ÎïÆ·Â·¾¶
+æŒ‡ä»¤æ ¼å¼ï¼šgiveall ç‰©å“è·¯å¾„
 
-¸øÔÚÏßµÄËùÓĞÍæ¼ÒÒ»¼şÎïÆ·¡£
+ç»™åœ¨çº¿çš„æ‰€æœ‰ç©å®¶ä¸€ä»¶ç‰©å“ã€‚
 HELP
         );
         return 1;

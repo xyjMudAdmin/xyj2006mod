@@ -2,12 +2,12 @@ inherit BULLETIN_BOARD;
 
 void create()
 {
-	set_name("Ã»ÊÂÕÒÊÂ", ({"board"}) );
+	set_name("æ²¡äº‹æ‰¾äº‹", ({"board"}) );
 set("location", "/u/bula/workroom");
 set("board_id", "bula_b");
 set("capacity", 100);
-set("long", "·´ÕıËµÒ²°×Ëµ¡£
-©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n");
+set("long", "åæ­£è¯´ä¹Ÿç™½è¯´ã€‚
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n");
         setup();
         replace_program(BULLETIN_BOARD);
 }

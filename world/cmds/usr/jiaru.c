@@ -8,21 +8,21 @@ int main(object me, string arg)
         object lingpai;
         mapping player;
         if( (banghui=me->query("banghui")))
-                return notify_fail("±§Ç¸£¬ÄãÒÑ¾­ÊÇ°ï»á¡¸"+me->query("banghui")+"¡¹µÄÈËÁË£¬ÎŞ·¨¼ÓÈëÆäËû°ï»á¡£\n");
+                return notify_fail("æŠ±æ­‰ï¼Œä½ å·²ç»æ˜¯å¸®ä¼šã€Œ"+me->query("banghui")+"ã€çš„äººäº†ï¼Œæ— æ³•åŠ å…¥å…¶ä»–å¸®ä¼šã€‚\n");
         if(me->is_fighting()||me->is_busy())
-                return notify_fail("ÄãÕıÃ¦×ÅÄØ¡£\n");
+                return notify_fail("ä½ æ­£å¿™ç€å‘¢ã€‚\n");
         if(! arg)
-                return notify_fail("ÄãÒª¼ÓÈëË­µÄ°ï»á£¿\n");
+                return notify_fail("ä½ è¦åŠ å…¥è°çš„å¸®ä¼šï¼Ÿ\n");
         if( me->query("id")==arg)
-                return notify_fail("ÄãÃ»·¨ÕâÃ´×ö£¡\n");
+                return notify_fail("ä½ æ²¡æ³•è¿™ä¹ˆåšï¼\n");
         if(! objectp(ob=present(arg,environment(me))))
-                return notify_fail("Õâ¶ùÃ»ÓĞÕâÃ´¸öÈË¡£\n");
+                return notify_fail("è¿™å„¿æ²¡æœ‰è¿™ä¹ˆä¸ªäººã€‚\n");
         if((object)me->query_temp("oldsix/target")!=ob)
-                return notify_fail("±§Ç¸£¬"+ob->query("name")+"²¢Ã»ÓĞÑûÇëÄã²Î¼ÓËûµÄ°ï»á¡£\n");
+                return notify_fail("æŠ±æ­‰ï¼Œ"+ob->query("name")+"å¹¶æ²¡æœ‰é‚€è¯·ä½ å‚åŠ ä»–çš„å¸®ä¼šã€‚\n");
         if(! (banghui=ob->query("banghui")))
-                return notify_fail("±§Ç¸£¬"+ob->query("name")+"ÏÖÔÚ²»ÊôÓÚÈÎºÎ°ï»á£¡\n");
+                return notify_fail("æŠ±æ­‰ï¼Œ"+ob->query("name")+"ç°åœ¨ä¸å±äºä»»ä½•å¸®ä¼šï¼\n");
       if (this_player()->query("combat_exp") < 1000 )
-                return notify_fail("Äã²Å³õÈë½­ºş£¬ÔÚÄ¥Á·Ä¥Á·°É.\n");
+                return notify_fail("ä½ æ‰åˆå…¥æ±Ÿæ¹–ï¼Œåœ¨ç£¨ç»ƒç£¨ç»ƒå§.\n");
         lingpai=new("/obj/lingpai");
         lingpai->create(banghui);
         if( ! lingpai->query("no_use")) {
@@ -35,24 +35,24 @@ int main(object me, string arg)
         me->set("have_banghui",(int)me->query("have_banghui")+1);
         me->delete_temp("oldsix/target");
         me->save();
-        me->set("title",HIG+ob->query("banghui")+"°ïÖÚ"NOR);
+        me->set("title",HIG+ob->query("banghui")+"å¸®ä¼—"NOR);
 // by gslxz@mhsj 1/7/2001
           destruct(lingpai);
                 message("channel:rumor", 
-   YEL"¡¾°ï»áÊÆÁ¦¡¿"+me->query("name")+"¼ÓÈë°ï»á¡¸"HIW+ob->query("banghui")+NOR+YEL"¡¹£¡\n"NOR,users());
+   YEL"ã€å¸®ä¼šåŠ¿åŠ›ã€‘"+me->query("name")+"åŠ å…¥å¸®ä¼šã€Œ"HIW+ob->query("banghui")+NOR+YEL"ã€ï¼\n"NOR,users());
         return 1;
         }
         else    {
         destruct(lingpai);
-        return notify_fail("¶Ô·½°ï»áÎÄ¼şÓĞÎÊÌâ£¬ÇëÓëÎ×Ê¦ÁªÏµ¡£\n");
+        return notify_fail("å¯¹æ–¹å¸®ä¼šæ–‡ä»¶æœ‰é—®é¢˜ï¼Œè¯·ä¸å·«å¸ˆè”ç³»ã€‚\n");
         }
 }
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½£ºjiaru <Ä³ÈË>
-Õâ¸öÖ¸ÁîÓÃÀ´¼ÓÈëÄ³ÈËµÄ°ï»á¡£
-Ç°ÌáÊÇÄ³ÈË±ØĞëÑûÇëÄã¡£
+æŒ‡ä»¤æ ¼å¼ï¼šjiaru <æŸäºº>
+è¿™ä¸ªæŒ‡ä»¤ç”¨æ¥åŠ å…¥æŸäººçš„å¸®ä¼šã€‚
+å‰ææ˜¯æŸäººå¿…é¡»é‚€è¯·ä½ ã€‚
 HELP
         );
         return 1;

@@ -1,4 +1,4 @@
-// stone.c ÄäÊ¯ÉñÍ¨
+// stone.c åŒ¿çŸ³ç¥é€š
 // written by mind 2001/2
 // /daemon/class/sanxian/butian-force/stone.c
 #include <ansi.h>
@@ -11,20 +11,20 @@ int exert(object me, object target)
 {
         int skill;
         if (!present("butian stone", me))
-                return notify_fail("Ã»ÓĞÅ®æ´²¹ÌìÊ¯ÔõÃ´Ê©Õ¹ÄäÊ¯ÉñÍ¨£¿\n");
-        if( (string)me->query("family/family_name")!="Èı½çÉ¢ÏÉ")
-                return notify_fail("Äã·ÇÉ¢ÏÉ£¬ÔõÃ´Ê©Õ¹ÄäÊ¯ÉñÍ¨£¿\n");
+                return notify_fail("æ²¡æœ‰å¥³å¨²è¡¥å¤©çŸ³æ€ä¹ˆæ–½å±•åŒ¿çŸ³ç¥é€šï¼Ÿ\n");
+        if( (string)me->query("family/family_name")!="ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ éæ•£ä»™ï¼Œæ€ä¹ˆæ–½å±•åŒ¿çŸ³ç¥é€šï¼Ÿ\n");
         if( target != me ) 
-                return notify_fail("ÄãÖ»ÄÜÓÃÄäÊ¯ÉñÍ¨±£»¤×Ô¼º¡£\n");
+                return notify_fail("ä½ åªèƒ½ç”¨åŒ¿çŸ³ç¥é€šä¿æŠ¤è‡ªå·±ã€‚\n");
 
         if( (int)me->query("force") < 100 )     
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
         if( (int)me->query("kee") < 50 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã¡£\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ã€‚\n");
         if( (int)me->query("sen") < 50 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã¡£\n");
+                return notify_fail("ä½ çš„ç²¾ç¥ä¸è¶³ã€‚\n");
         if( (int)me->query_temp("powerup") ) 
-                return notify_fail("ÄãÒÑ¾­ÔÚÔË¹¦ÖĞÁË¡£\n");
+                return notify_fail("ä½ å·²ç»åœ¨è¿åŠŸä¸­äº†ã€‚\n");
 
         skill = me->query_skill("force");
 
@@ -33,7 +33,7 @@ int exert(object me, object target)
         me->receive_damage("sen", 30);
 
         message_vision(
-                HIW"$NÄ¦êıÎå²Ê²¹ÌìÊ¯£¬ÔËÆğÄäÊ¯ÉñÍ¨£¬»ëÉíÉÏÏÂ¶ÙÊ±É¢·¢³öè­è²Ò«ÑÛµÄ¹âÃ¢¡£\n" NOR, me);
+                HIW"$Næ‘©æŒ²äº”å½©è¡¥å¤©çŸ³ï¼Œè¿èµ·åŒ¿çŸ³ç¥é€šï¼Œæµ‘èº«ä¸Šä¸‹é¡¿æ—¶æ•£å‘å‡ºç’€ç’¨è€€çœ¼çš„å…‰èŠ’ã€‚\n" NOR, me);
 
         me->add_temp("apply/armor", skill/3);
         me->set_temp("powerup", 1);
@@ -49,7 +49,7 @@ void remove_effect(object me, int amount)
 {
         me->add_temp("apply/armor", - amount);
         me->delete_temp("powerup");
-        tell_object(me, "ÄãÊÕÆğÎå²Ê²¹ÌìÊ¯£¬È«ÉíµÄÁ÷¹âÒç²Ê½¥½¥ÏûÈ¥ÁË¡£\n");
+        tell_object(me, "ä½ æ”¶èµ·äº”å½©è¡¥å¤©çŸ³ï¼Œå…¨èº«çš„æµå…‰æº¢å½©æ¸æ¸æ¶ˆå»äº†ã€‚\n");
         return;
 }
 

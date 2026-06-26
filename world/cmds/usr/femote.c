@@ -23,38 +23,38 @@ int main(object me, string arg)
         if( !arg )
                 return help(me);
       if (time()-me->query_temp("scan_time") < 20 )
-          return notify_fail("µÈµÈ£¬ÏµÍ³´­ÆøÖĞ......\n");
+          return notify_fail("ç­‰ç­‰ï¼Œç³»ç»Ÿå–˜æ°”ä¸­......\n");
 
         foreach( e in sort_array(EMOTE_D->query_all_emote(),1) ) {
                 emote = EMOTE_D->query_emote(e);
                 for ( int j=0; j<sizeof(loop); j++ ) {
                         msg = emote[ loop[j] ];
                         if( msg && strsrch(msg, arg) >=0 ) {
-                                result += sprintf(HIR "%s\n"+NOR+"¶¯×÷: %s\n", e, msg);
+                                result += sprintf(HIR "%s\n"+NOR+"åŠ¨ä½œ: %s\n", e, msg);
                                 count ++;
                         }
                 }
         }
 
         if(  result == "" )
-                return notify_fail(MUD_NAME" ÖĞÎŞ·ûºÏ²éÑ¯Ìõ¼şµÄ emote.\n");
+                return notify_fail(MUD_NAME" ä¸­æ— ç¬¦åˆæŸ¥è¯¢æ¡ä»¶çš„ emote.\n");
         else
-                result = "\n²éÑ¯½á¹û"
+                result = "\næŸ¥è¯¢ç»“æœ"
                                 "\n------------------------------------------------------------\n"
                                 + result;
-        result = replace_string(result, "$n", "Ä³ÈË");
+        result = replace_string(result, "$n", "æŸäºº");
         result = replace_string(result, "$N", me->name(1));
-        result = replace_string(result, "$P", "Äã");
-        result = replace_string(result, "$p", "(Ëû/Ëı)");
+        result = replace_string(result, "$P", "ä½ ");
+        result = replace_string(result, "$p", "(ä»–/å¥¹)");
         result = replace_string(result, "$S", RANK_D->query_self(me));
         result = replace_string(result, "$s", RANK_D->query_self_rude(me));
-        result = replace_string(result, "$R", "×³Ê¿");
-        result = replace_string(result, "$r", "³ôÔô");
-        result = replace_string(result, "$C", "ÓŞĞÖÎÒ");
-        result = replace_string(result, "$c", "¸ç¸ç");
+        result = replace_string(result, "$R", "å£®å£«");
+        result = replace_string(result, "$r", "è‡­è´¼");
+        result = replace_string(result, "$C", "æ„šå…„æˆ‘");
+        result = replace_string(result, "$c", "å“¥å“¥");
 
         result += "------------------------------------------------------------\n";
-        result += sprintf("ÔÚ%sÖĞ£¬°üº¬¡°%s¡±µÄ emote ¹²ÓĞ %d ¸ö¡£\n",
+        result += sprintf("åœ¨%sä¸­ï¼ŒåŒ…å«â€œ%sâ€çš„ emote å…±æœ‰ %d ä¸ªã€‚\n",
                                         MUD_NAME, arg, count );
       me->set_temp("scan_time",time());
         me->start_more(result);
@@ -64,8 +64,8 @@ int main(object me, string arg)
 int help(object me)
 {
   write(@HELP
-Ö¸Áî¸ñÊ½ : femote ¹Ø¼ü×Ö
-¹¦ÄÜ£ºÁĞ³öÄ¿Ç°ËùÓĞº¬Ö¸¶¨¹Ø¼ü×ÖµÄ emote.
+æŒ‡ä»¤æ ¼å¼ : femote å…³é”®å­—
+åŠŸèƒ½ï¼šåˆ—å‡ºç›®å‰æ‰€æœ‰å«æŒ‡å®šå…³é”®å­—çš„ emote.
 
 HELP
     );

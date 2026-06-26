@@ -5,15 +5,15 @@ inherit F_MASTER;
 
 void create()
 {
-           set_name(HIM"Ö¯Å®"NOR, ({"zhi nu", "zhinu", "xian"}));
+           set_name(HIM"ç»‡å¥³"NOR, ({"zhi nu", "zhinu", "xian"}));
        set("long",
-"Î÷ÍõÄ¸µÄÍâÉûÅ®¡£ÒòÎªË½×ÔÏÂ·²ÓëÅ£ÀÉÏà°®£¬¶ø±»·£ÒøºÓÓÀ¸ô£¬\nÖ»ÓĞÃ¿ÄêµÄÆßÔÂ³õÆß²ÅÄÜÈµÇÅÏà»á¡£\n");
-       set("gender", "Å®ĞÔ");
+"è¥¿ç‹æ¯çš„å¤–ç”¥å¥³ã€‚å› ä¸ºç§è‡ªä¸‹å‡¡ä¸ç‰›éƒç›¸çˆ±ï¼Œè€Œè¢«ç½šé“¶æ²³æ°¸éš”ï¼Œ\nåªæœ‰æ¯å¹´çš„ä¸ƒæœˆåˆä¸ƒæ‰èƒ½é¹Šæ¡¥ç›¸ä¼šã€‚\n");
+       set("gender", "å¥³æ€§");
        set("age", 20);
        set("class", "xian");
         set("title", "");
        set("attitude", "friendly");
-       set("rank_info/respect", "ÏÉ¹Ã");
+       set("rank_info/respect", "ä»™å§‘");
        set("per", 30);
 	set("int", 30);
          set("max_kee", 1500);
@@ -49,7 +49,7 @@ void create()
             map_skill("parry", "xuanhu-blade");
         map_skill("dodge", "moondance");
 
-create_family("ÔÂ¹¬", 2, "µÜ×Ó");
+create_family("æœˆå®«", 2, "å¼Ÿå­");
 setup();
 
              carry_object("/d/moon/obj/luoyi")->wear();
@@ -59,13 +59,13 @@ setup();
 
 void attempt_apprentice(object ob)
 {
-        if ( !((string)ob->query("gender")=="Å®ĞÔ")){
+        if ( !((string)ob->query("gender")=="å¥³æ€§")){
            command("shake");
-             command("say ÄĞÅ®ÓĞ±ğ£¬ÈôÊÕÁËÄã£¬ÈÕºóÁ·¹¦¶àÓĞ²»±ã£¬Äã»¹ÊÇÁíÔñËûÈË°É!\n");
+             command("say ç”·å¥³æœ‰åˆ«ï¼Œè‹¥æ”¶äº†ä½ ï¼Œæ—¥åç»ƒåŠŸå¤šæœ‰ä¸ä¾¿ï¼Œä½ è¿˜æ˜¯å¦æ‹©ä»–äººå§!\n");
             return;
 }
         command("pat "+ob->query("id"));
-        command("say ¼ÈÈ»ÄãÒ²ÊÇ³ÕÇéÅ®£¬ÎÒ¾ÍÊÕÏÂÄã£¡ÈÕºóºÃÉúÁ·¹¦£¬ËûÈÕ±ØÓĞËù³É£¡\n");
+        command("say æ—¢ç„¶ä½ ä¹Ÿæ˜¯ç—´æƒ…å¥³ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ ï¼æ—¥åå¥½ç”Ÿç»ƒåŠŸï¼Œä»–æ—¥å¿…æœ‰æ‰€æˆï¼\n");
         command("recruit " + ob->query("id") );
         return;
 }

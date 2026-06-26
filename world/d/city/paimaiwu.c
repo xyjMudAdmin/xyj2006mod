@@ -2,10 +2,10 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ÅÄÂôÎİ");
+  set ("short", "æ‹å–å±‹");
   set ("long", @LONG
 
-         ÕâÀï±ãÊÇÅÄÂôÎİ
+         è¿™é‡Œä¾¿æ˜¯æ‹å–å±‹
 
 LONG);
 

@@ -3,11 +3,11 @@ string ask_for_leave();
 
 void create()
 {
-        set_name("Â½Ñ¹", ({"luya"}));
-        set("gender", "ÄĞĞÔ" );
+        set_name("é™†å‹", ({"luya"}));
+        set("gender", "ç”·æ€§" );
         set("age", 40);
-        set("title","À¥ÂØÉ½ÓñĞé¶´¹Ü¼Ò");
-        set("long", "À¥ÂØÉ½ÓñĞé¶´É¢ÏÉÂ½Ñ¹£¬ÔÚ¶´ÖĞ¼æÈÎ¹Ü¼ÒÖ®Ö°¡£\n");
+        set("title","æ˜†ä»‘å±±ç‰è™šæ´ç®¡å®¶");
+        set("long", "æ˜†ä»‘å±±ç‰è™šæ´æ•£ä»™é™†å‹ï¼Œåœ¨æ´ä¸­å…¼ä»»ç®¡å®¶ä¹‹èŒã€‚\n");
         set("combat_exp", 50000);
   set("daoxing", 500000);
 
@@ -17,7 +17,7 @@ void create()
         set("max_gin", 500);
         set("max_sen", 500);
         set("inquiry", ([
-                "ÍÑÀë" : (: ask_for_leave :),
+                "è„±ç¦»" : (: ask_for_leave :),
                 "leave" : (: ask_for_leave :),
                 ]) );
         setup();
@@ -33,20 +33,20 @@ string ask_for_leave()
 {
         object me=this_player();
 
-        if (me->query("family/family_name") == "À¥ÂØÉ½ÓñĞé¶´" ) {
-                command("say Äã¼ÈÊÇÖ´ÒâÏÂÉ½£¬±¾ÏÉÈ´ÓĞ¼¸¾ä»°Ëµ¡£");
+        if (me->query("family/family_name") == "æ˜†ä»‘å±±ç‰è™šæ´" ) {
+                command("say ä½ æ—¢æ˜¯æ‰§æ„ä¸‹å±±ï¼Œæœ¬ä»™å´æœ‰å‡ å¥è¯è¯´ã€‚");
                 me->set_temp("betray", 1);
-                return ("ÍÑÀëÊ¦ÃÅÒªĞèÒªÓĞÒ»¶¨³Í·££¬Äã¿ÉÔ¸Òâ(agree)£¿");
+                return ("è„±ç¦»å¸ˆé—¨è¦éœ€è¦æœ‰ä¸€å®šæƒ©ç½šï¼Œä½ å¯æ„¿æ„(agree)ï¼Ÿ");
         }
 
-        return ("±¾ÏÉ²»Öª¡£\n");
+        return ("æœ¬ä»™ä¸çŸ¥ã€‚\n");
 }
 
 int do_agree(string arg)
 {
         if(this_player()->query_temp("betray")) {
-                message_vision("$N´ğµÀ£ºµÜ×ÓÔ¸Òâ¡£\n\n", this_player());
-                command("say ¼ÈÊÇÄãÖ´ÒâÏÂÉ½£¬Äã±ãÏÂÉ½È¥°É£¡");
+                message_vision("$Nç­”é“ï¼šå¼Ÿå­æ„¿æ„ã€‚\n\n", this_player());
+                command("say æ—¢æ˜¯ä½ æ‰§æ„ä¸‹å±±ï¼Œä½ ä¾¿ä¸‹å±±å»å§ï¼");
                 this_player()->add("betray/count", 1);
                 this_player()->add("betray/kunlun", 1);
 this_player()->set("combat_exp",this_player()->query("combat_exp")/5*4);
@@ -59,10 +59,10 @@ this_player()->set("daoxing",this_player()->query("daoxing")/5*4);
                 
                 this_player()->delete("family");
                 this_player()->delete("class");
-                this_player()->set("title", "ÆÕÍ¨°ÙĞÕ");
+                this_player()->set("title", "æ™®é€šç™¾å§“");
                 this_player()->set_temp("betray", 0);
                 this_player()->save();
-                command("say ·´¸´ÎŞ³¤£¬×Ô»á³Ô¿÷£¬ºÃ×ÔÎªÖ®¡£¡£¡£\n");
+                command("say åå¤æ— é•¿ï¼Œè‡ªä¼šåƒäºï¼Œå¥½è‡ªä¸ºä¹‹ã€‚ã€‚ã€‚\n");
                 return 1;
         }
 }

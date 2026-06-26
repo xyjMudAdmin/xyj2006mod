@@ -6,13 +6,13 @@ inherit ITEM;
 int close(object me, object ob);
 void create()
 {
-	set_name(RED"·¨»ª¾­"NOR,({"fahua jing", "book"}));
+	set_name(RED"æ³•åŽç»"NOR,({"fahua jing", "book"}));
 	set_weight(80);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("long", "Ò»±¾·ð¾­¡£\n");
-		set("unit", "±¾");
+		set("long", "ä¸€æœ¬ä½›ç»ã€‚\n");
+		set("unit", "æœ¬");
 		set("value", 0);
 		set("no_get",1);
       }
@@ -31,15 +31,15 @@ int do_read(string arg)
          object obj,me=this_player();
 		object ob=this_object();
                string place;
-       if( arg != "fahua jing" ) return notify_fail("ÄãÒª¿´Ê²Ã´£¿\n");
+       if( arg != "fahua jing" ) return notify_fail("ä½ è¦çœ‹ä»€ä¹ˆï¼Ÿ\n");
    if(this_player()->query_temp("babu/tianshen") != "done")
-   return notify_fail("Äã¿É²»ÄÜ¶Á£¡\n");
+   return notify_fail("ä½ å¯ä¸èƒ½è¯»ï¼\n");
       if(!me->query_temp("fahua_read"))
     {
               place = "/d/shendian/shendian_door.c";
                 place = resolve_path(me->query("cwd"), place);
                                 obj = load_object(place);
-message_vision(HIY"$NÒ¡Í·»ÎÄÔµÄ¶Á×Å£º°Ë²¿ÌìÁú£¬Ò»Ìì¡¢¶þÁú¡¢Èý¼ÏÂ¥ÂÞ.....\n"+HIW"Å¾£¬"+HIR"¾­Êé·¢³öµ­µ­µÄ"+HIB" À¶¹â "+HIR"£¬µôÂäÔÚµØÉÏ¡£\n"NOR, me);
+message_vision(HIY"$Næ‘‡å¤´æ™ƒè„‘çš„è¯»ç€ï¼šå…«éƒ¨å¤©é¾™ï¼Œä¸€å¤©ã€äºŒé¾™ã€ä¸‰æž·æ¥¼ç½—.....\n"+HIW"å•ªï¼Œ"+HIR"ç»ä¹¦å‘å‡ºæ·¡æ·¡çš„"+HIB" è“å…‰ "+HIR"ï¼ŒæŽ‰è½åœ¨åœ°ä¸Šã€‚\n"NOR, me);
 		ob->set("exit",obj);
 		ob->move(environment(me));
          me->set_temp("fahua_read",1);
@@ -48,7 +48,7 @@ message_vision(HIY"$NÒ¡Í·»ÎÄÔµÄ¶Á×Å£º°Ë²¿ÌìÁú£¬Ò»Ìì¡¢¶þÁú¡¢Èý¼ÏÂ¥ÂÞ.....\n"+HIW"
       }
      else
      {
-     return notify_fail("¶Á¹ýÁË»¹¶Á£¿\n");
+     return notify_fail("è¯»è¿‡äº†è¿˜è¯»ï¼Ÿ\n");
     }
 }
 
@@ -58,14 +58,14 @@ int do_open(string arg)
 	object ob=this_object();
 	if(!arg || arg!="fahua jing" )return 0;
 	if(!ob->query("exit")) 
-		return notify_fail("¿´¹ýÊéÃ»ÓÐ£¿\n");
+		return notify_fail("çœ‹è¿‡ä¹¦æ²¡æœ‰ï¼Ÿ\n");
 	if(ob->query_temp("opened")) 
-		return notify_fail("Í¨ÍùÖÚÉñÖ®µîµÄ´óÃÅÒÑ¾­´ò¿ªÁË!\n");
+		return notify_fail("é€šå¾€ä¼—ç¥žä¹‹æ®¿çš„å¤§é—¨å·²ç»æ‰“å¼€äº†!\n");
 	obj=ob->query("exit");
       if(environment(obj))
                 obj = environment(obj);
-message_vision("$NÇáÇá½«·¨»ª¾­´ò¿ª£¬ËûÒÑ¾­¿ªÆôÁËÍ¨ÏòÖÚÉñÖ®µîµÄ´óÃÅ¡£\n", me);
-      message("channel:rumor",YEL+"\n¡¾"+HIB" °Ë²¿ÌìÁú "NOR+YEL"¡¿Ä³ÈË£º"+me->query("name")+"ÔÚ"+HIW" "+MISC_D->find_place(environment(me))+""NOR+YEL" "+"ÔÄ¶Á·¨»ª¾­£¬´ò¿ªÁËÍ¨ÍùÖÚÉñÖ®µîµÄ´óÃÅ!\n\n"+NOR,users() );
+message_vision("$Nè½»è½»å°†æ³•åŽç»æ‰“å¼€ï¼Œä»–å·²ç»å¼€å¯äº†é€šå‘ä¼—ç¥žä¹‹æ®¿çš„å¤§é—¨ã€‚\n", me);
+      message("channel:rumor",YEL+"\nã€"+HIB" å…«éƒ¨å¤©é¾™ "NOR+YEL"ã€‘æŸäººï¼š"+me->query("name")+"åœ¨"+HIW" "+MISC_D->find_place(environment(me))+""NOR+YEL" "+"é˜…è¯»æ³•åŽç»ï¼Œæ‰“å¼€äº†é€šå¾€ä¼—ç¥žä¹‹æ®¿çš„å¤§é—¨!\n\n"+NOR,users() );
     me->delete_temp("fahua_read");
 	ob->set_temp("opened",1);
         remove_call_out("close");
@@ -78,21 +78,21 @@ int do_enter(string arg)
 	object obj,me=this_player();
 	object ob=this_object();
 	if(!ob->query_temp("opened"))	
-		return notify_fail("»¹ÊÇºÃºÃ¶Á¶Á¾­Êé°É!!\n");
+		return notify_fail("è¿˜æ˜¯å¥½å¥½è¯»è¯»ç»ä¹¦å§!!\n");
    if(this_player()->query_temp("babu/tianshen") != "done")
-       return notify_fail("Äã¿É²»ÄÜ½ø!!\n");
+       return notify_fail("ä½ å¯ä¸èƒ½è¿›!!\n");
 	obj=ob->query("exit");
           if(environment(obj))
                 obj = environment(obj);
-        message_vision(HIC"$N×ß½øÁË°Ë²¿ÌìÁúµÄÊÀ½ç¡£\n"NOR, me);
+        message_vision(HIC"$Nèµ°è¿›äº†å…«éƒ¨å¤©é¾™çš„ä¸–ç•Œã€‚\n"NOR, me);
     me->move(obj);
-	tell_room(environment(me), HIC"Ò»µÀÀ¶¹â¹ýºó£¬"+me->name()+"³öÏÖÔÚÕâÀï¡£\n", ({me}));
+	tell_room(environment(me), HIC"ä¸€é“è“å…‰è¿‡åŽï¼Œ"+me->name()+"å‡ºçŽ°åœ¨è¿™é‡Œã€‚\n", ({me}));
         return 1;
 }
 
 int close(object me, object ob)
 {
-	message_vision("$NÏûÊ§ÁË... ...\n",ob);
+	message_vision("$Næ¶ˆå¤±äº†... ...\n",ob);
 		ob->delete_temp("opened");
 		ob->delete("exit");
         destruct(me);

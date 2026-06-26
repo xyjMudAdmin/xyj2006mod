@@ -3,7 +3,7 @@
 // Created   : 
 // By        : Canoe@DHXY-Online
 
-// History   :  Canoe ´´½¨ÎÄ¼ş
+// History   :  Canoe åˆ›å»ºæ–‡ä»¶
 
 
 inherit NPC;
@@ -17,19 +17,19 @@ inherit F_MASTER;
                   });
 
 mapping mpWhere = ([
-                "³¤°²":"/d/city",
-                "Áú¹¬":"/d/sea",
-                "°ÁÀ´¹ú":"/d/dntg/hgs", 
-                "ÆÕÍÓÉ½":"/d/nanhai",
-                "Îå×¯¹Û":"/d/qujing/wuzhuang",  
-                "±ªÍ·É½":"/d/qujing/baotou",
-                "±¦Ïó¹ú":"/d/qujing/baoxiang",
-                "±Ì²¨Ì¶":"/d/qujing/bibotan",
-                "±ÈÇğ¹ú":"/d/qujing/biqiu",
-                "³µ³Ù¹ú":"/d/qujing/chechi",
-                "¶¾µĞÉ½":"/d/qujing/dudi",
-                "·ïÏÉ¿¤":"/d/qujing/fengxian",
-                "»ğÑæÉ½":"/d/qujing/firemount",
+                "é•¿å®‰":"/d/city",
+                "é¾™å®«":"/d/sea",
+                "å‚²æ¥å›½":"/d/dntg/hgs", 
+                "æ™®é™€å±±":"/d/nanhai",
+                "äº”åº„è§‚":"/d/qujing/wuzhuang",  
+                "è±¹å¤´å±±":"/d/qujing/baotou",
+                "å®è±¡å›½":"/d/qujing/baoxiang",
+                "ç¢§æ³¢æ½­":"/d/qujing/bibotan",
+                "æ¯”ä¸˜å›½":"/d/qujing/biqiu",
+                "è½¦è¿Ÿå›½":"/d/qujing/chechi",
+                "æ¯’æ•Œå±±":"/d/qujing/dudi",
+                "å‡¤ä»™éƒ¡":"/d/qujing/fengxian",
+                "ç«ç„°å±±":"/d/qujing/firemount",
                 /*
                 .
                 .
@@ -57,7 +57,7 @@ string team_guai(object * oTarget)
                 "/cmds/std/team"->main( oMe , "with " + cTid );
                 "/cmds/std/follow"->main( oMe , cMid );
                          oMe->set_temp("guardfor" , cMid );
-                cName = sprintf ("%s¡¢%s" , cName , oTarget->query("name") );
+                cName = sprintf ("%sã€%s" , cName , oTarget->query("name") );
         }
         return cName ;
 }
@@ -112,8 +112,8 @@ void set_dragon( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "dragonfight");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("¶«º£Áú¹¬",2 , "Ë®×å");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("ä¸œæµ·é¾™å®«",2 , "æ°´æ—");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"hammer", "break" :),
@@ -149,8 +149,8 @@ void set_fc ( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "puti-zhi");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("·½´çÉ½ÈıĞÇ¶´",2 , "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´",2 , "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"stick", "qiankun" :),
@@ -191,8 +191,8 @@ void set_hell( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "jinghun-zhang");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("ÑÖÂŞµØ¸®",2 , "ÄãºÃ");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("é˜ç½—åœ°åºœ",2 , "ä½ å¥½");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"whip", "three" :),
@@ -233,8 +233,8 @@ void set_hyd( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "moyun-shou");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("»ğÔÆ¶´", 2, "À¶");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("ç«äº‘æ´", 2, "è“");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"spear", "ji" :),
@@ -274,8 +274,8 @@ void set_moon( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "baihua-zhang");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("ÔÂ¹¬", 2, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("æœˆå®«", 2, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"sword", "hudie" :),
@@ -314,8 +314,8 @@ void set_psd( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "lanhua-shou");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("ÅÌË¿¶´", 2, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("ç›˜ä¸æ´", 2, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"whip", "wang" :),
@@ -351,8 +351,8 @@ void set_pt( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "jienan-zhi");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("ÄÏº£ÆÕÍÓÉ½", 2, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("å—æµ·æ™®é™€å±±", 2, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"staff", "pudu" :),
@@ -392,8 +392,8 @@ void set_ss ( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "hunyuan-zhang");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("ÊñÉ½½£ÅÉ", 5, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("èœ€å±±å‰‘æ´¾", 5, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"sword", "taohua" :),
@@ -429,8 +429,8 @@ void set_wdd ( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "yinfeng-zhua");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("Ïİ¿ÕÉ½ÎŞµ×¶´", 2, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("é™·ç©ºå±±æ— åº•æ´", 2, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"blade", "diyu" :),
@@ -475,8 +475,8 @@ void set_wzg( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "wuxing-quan");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("Îå×¯¹Û", 2, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("äº”åº„è§‚", 2, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"sword", "sanqing" :),
@@ -514,8 +514,8 @@ void set_xs ( object oGuai , int iSkill )
         oGuai->map_skill("unarmed", "cuixin-zhang");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("´óÑ©É½", 2, "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("å¤§é›ªå±±", 2, "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"blade", "xuan" :),
@@ -557,8 +557,8 @@ void set_jjf(object oGuai , int iSkill )
         oGuai->map_skill("dodge", "yanxing-steps");
         oGuai->set("force_factor", oGuai->query_skill("force")/2);
         oGuai->set("mana_factor", oGuai->query_skill("spells",1));
-        oGuai->create_family("½«¾ü¸®",2 , "µÜ×Ó");
-        // oGuai->set("title",RED"»ëÈ»Ìì³É"NOR);
+        oGuai->create_family("å°†å†›åºœ",2 , "å¼Ÿå­");
+        // oGuai->set("title",RED"æµ‘ç„¶å¤©æˆ"NOR);
         oGuai->set("chat_chance_combat", 40);
         oGuai->set("chat_msg_combat", ({
                                         (: perform_action,"axe", "sanban" :),
@@ -571,7 +571,7 @@ void set_npc_status(object oMe , object oGuai , int iSkill)
         int i , iMax , iRatio ;
         mapping mpStatus ;
         
-        iRatio = 1 ; // ÁÙÊ±
+        iRatio = 1 ; // ä¸´æ—¶
         iSkill *= iRatio ;
         iMax = sizeof( cAll );
         
@@ -658,13 +658,13 @@ string give_task()
         object oTemp , oGuai , * oTarget ;
            
         if ( !pointerp( oTeam = oMe->query_team()) )
-                return "ÄãÏÖÔÚ²¢Ã»ÓĞ²Î¼ÓÈÎºÎ¶ÓÎé¡£\n";
+                return "ä½ ç°åœ¨å¹¶æ²¡æœ‰å‚åŠ ä»»ä½•é˜Ÿä¼ã€‚\n";
            
         if ( !oMe->is_team_leader() )
-                return "»¹ÊÇÈÃ¶Ó³¤À´°É¡£\n";
+                return "è¿˜æ˜¯è®©é˜Ÿé•¿æ¥å§ã€‚\n";
            
         if ( (iSize = sizeof(oTeam) ) > 3 )
-                return "¶ÓÎé²»ÒªÌ«´ó°É£¿3¸ö×î¶àÁË¡£\n";
+                return "é˜Ÿä¼ä¸è¦å¤ªå¤§å§ï¼Ÿ3ä¸ªæœ€å¤šäº†ã€‚\n";
         
         iTime = time() ;
 
@@ -688,13 +688,13 @@ string give_task()
                         iMin = j ;
         }
         if ( iTemp )
-                return "¶ÓÎéÖĞÓĞÈËÉÏ´Î½ÓÁËÈÎÎñÃ»ÓĞÍê³É¡£\n" ;
+                return "é˜Ÿä¼ä¸­æœ‰äººä¸Šæ¬¡æ¥äº†ä»»åŠ¡æ²¡æœ‰å®Œæˆã€‚\n" ;
         if ( i )
-                return "¶ÓÔ±¶¼µ½ÆëÁË£¿\n" ;
+                return "é˜Ÿå‘˜éƒ½åˆ°é½äº†ï¼Ÿ\n" ;
         if ( iMin < 1000000 )
-                return "Äã¶ÓÎéÖĞÓĞÈË¾­Ñé²»ÊÊºÏ×öÕâÃ´Î£ÏÕµÄÈÎÎñ¡£\n" ;
+                return "ä½ é˜Ÿä¼ä¸­æœ‰äººç»éªŒä¸é€‚åˆåšè¿™ä¹ˆå±é™©çš„ä»»åŠ¡ã€‚\n" ;
         if ( iMin + iMin < iMax )
-                return "Äã¶ÓÎéÖĞ¾­ÑéÏà²îÌ«ĞüÊâ¡£\n" ;
+                return "ä½ é˜Ÿä¼ä¸­ç»éªŒç›¸å·®å¤ªæ‚¬æ®Šã€‚\n" ;
         
        for ( k = 0 ; k < iSize ; k ++ ) 
         {
@@ -711,7 +711,7 @@ string give_task()
         sStr = sWhere[0];
         
         if ( strlen(sStr) < 2 )
-                return "³ö´íÁË£¬Í¨Öªwiz¡£\n";
+                return "å‡ºé”™äº†ï¼Œé€šçŸ¥wizã€‚\n";
                 
         i = i + random(3);
         for ( j = 0 ; j<i ; j++ )
@@ -719,13 +719,13 @@ string give_task()
                   oGuai = new ("/u/canoe/guai.c");  
                 
                 if ( !oGuai )
-                        return "´´½¨¹ÖÎïÊ§°Ü";
+                        return "åˆ›å»ºæ€ªç‰©å¤±è´¥";
                 
                 set_npc_status( oMe , oGuai , iMax );
         
                 oGuai->set("teamkill" , oTeam );
                 if ( wizardp(oMe) )
-                        tell_object(oMe , sprintf("Ñı¹ÖÔÚ%s", sDir ) );
+                        tell_object(oMe , sprintf("å¦–æ€ªåœ¨%s", sDir ) );
                 oGuai->move( sDir );
                 
                 if ( !sizeof(oTarget) )
@@ -739,26 +739,26 @@ string give_task()
         for ( k = 0 ; k < iSize ; k ++ )        
         {
                 oTemp = oTeam[k] ;
-                oTemp->set("tk/info" , sprintf("%sµÄ%s¡£",sStr,cName) );
+                oTemp->set("tk/info" , sprintf("%sçš„%sã€‚",sStr,cName) );
                 oTemp->set("tk/target" , oTarget );
                 oTemp->set("tk/time" ,iTime );
         }
-        return sprintf("ÌıËµ%sÔÚ%sÎª·Ç×÷´õ£¬ÄãÃÇËÙÈ¥½µ·ş£¡" , cName , sWhere[0] );
+        return sprintf("å¬è¯´%såœ¨%sä¸ºéä½œæ­¹ï¼Œä½ ä»¬é€Ÿå»é™æœï¼" , cName , sWhere[0] );
 }
 
 void create()
 {
-   set_name("¹ÛÒôÆĞÈø", ({ "guanyin pusa", "guanyin", "pusa" }));
-   set("title", "¾È¿à¾ÈÄÑ´ó´È´ó±¯");
+   set_name("è§‚éŸ³è©è¨", ({ "guanyin pusa", "guanyin", "pusa" }));
+   set("title", "æ•‘è‹¦æ•‘éš¾å¤§æ…ˆå¤§æ‚²");
    set("long", @LONG
-ÀíÔ²ËÄµÂ£¬ÖÇÂú½ğÉí¡£Ã¼ÈçĞ¡ÔÂ£¬ÑÛËÆË«ĞÇ¡£À¼ĞÄĞÀ×ÏÖñ£¬
-Ş¥ĞÔ°®µÃÌÙ¡£Ëı¾ÍÊÇÂäÙ¤É½ÉÏ´È±¯Ö÷£¬³±Òô¶´Àï»î¹ÛÒô¡£
+ç†åœ†å››å¾·ï¼Œæ™ºæ»¡é‡‘èº«ã€‚çœ‰å¦‚å°æœˆï¼Œçœ¼ä¼¼åŒæ˜Ÿã€‚å…°å¿ƒæ¬£ç´«ç«¹ï¼Œ
+è•™æ€§çˆ±å¾—è—¤ã€‚å¥¹å°±æ˜¯è½ä¼½å±±ä¸Šæ…ˆæ‚²ä¸»ï¼Œæ½®éŸ³æ´é‡Œæ´»è§‚éŸ³ã€‚
 LONG);
-   set("gender", "Å®ĞÔ");
+   set("gender", "å¥³æ€§");
    set("age", 35);
    set("attitude", "peaceful");
-   set("rank_info/self", "Æ¶É®");
-   set("rank_info/respect", "ÆĞÈøÄïÄï");
+   set("rank_info/self", "è´«åƒ§");
+   set("rank_info/respect", "è©è¨å¨˜å¨˜");
    set("class", "bonze");
            set("str",24);
    set("per",100);//means no rong-mao description.
@@ -793,7 +793,7 @@ LONG);
    map_skill("parry", "lunhui-zhang");
    map_skill("staff", "lunhui-zhang");
    set("inquiry", ([
-        "ÈÎÎñ": (: give_task :),
+        "ä»»åŠ¡": (: give_task :),
         "job": (: give_task :),
       ]));
    
@@ -803,7 +803,7 @@ LONG);
    }) );
    //hehe, since guanyin was killed several times
    //let's use cast bighammer to protect her...weiqi:)
-   create_family("ÄÏº£ÆÕÍÓÉ½", 1, "ÆĞÈø");
+   create_family("å—æµ·æ™®é™€å±±", 1, "è©è¨");
 
    setup();
    carry_object("/d/nanhai/obj/jiasha")->wear();

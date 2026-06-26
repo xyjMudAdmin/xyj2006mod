@@ -6,16 +6,16 @@ inherit ITEM;
 
 void create()
 {
-  set_name( YEL"ÎŞ»¨¹û"NOR, ({"wuhua guo", "guo"}));
+  set_name( YEL"æ— èŠ±æœ"NOR, ({"wuhua guo", "guo"}));
   set_weight(120);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "¿Å");
-    set("long", "ÌıËµ³£³ÔÎŞ»¨¹û¿ÉÒÔ³¤Éú²»ÀÏ¡£\n");
+    set("unit", "é¢—");
+    set("long", "å¬è¯´å¸¸åƒæ— èŠ±æœå¯ä»¥é•¿ç”Ÿä¸è€ã€‚\n");
     set("value", 1000);
     set("no_sell", 1);
-    set("drug_type", "²¹Æ·");
+    set("drug_type", "è¡¥å“");
   }
   setup();
 }
@@ -29,14 +29,14 @@ int do_eat(string arg)
 {
   object me = this_player();
   if (arg!="wuhua guo" && arg!="guo") 
-      return notify_fail("ÄãÒª³ÔÊ²Ã´£¿\n");
+      return notify_fail("ä½ è¦åƒä»€ä¹ˆï¼Ÿ\n");
   
-//  if (me->query("family/family_name") != "ÅÌË¿¶´" ) return notify_fail("Äã²»ÊÇÅÌË¿ÃÅÏÂ£¬Õâ¹û×Ó¿É³Ô²»µÃ£¡\n");
+//  if (me->query("family/family_name") != "ç›˜ä¸æ´" ) return notify_fail("ä½ ä¸æ˜¯ç›˜ä¸é—¨ä¸‹ï¼Œè¿™æœå­å¯åƒä¸å¾—ï¼\n");
   
   me->set("food", (int)me->max_food_capacity()*3+random(100));
   me->set("water", (int)me->max_water_capacity()*3+random(100));
-  message_vision(HIG "$Nêş¿ªÒ»Ã¶ÎŞ»¨¹ûÍù×ìÀïÒ»·Å¡£\n" NOR, me);
-  tell_object(me, "¶ÙÊ±Äã¾õµÃ¿ÚÖĞÉú½ò£¬Ò»¹ÉÏÉÆø×ÔÉÏ¶øÏÂÈçõ®õ­¹à¶¥¡£\n");
+  message_vision(HIG "$Næ°å¼€ä¸€æšæ— èŠ±æœå¾€å˜´é‡Œä¸€æ”¾ã€‚\n" NOR, me);
+  tell_object(me, "é¡¿æ—¶ä½ è§‰å¾—å£ä¸­ç”Ÿæ´¥ï¼Œä¸€è‚¡ä»™æ°”è‡ªä¸Šè€Œä¸‹å¦‚é†é†çŒé¡¶ã€‚\n");
   destruct(this_object());
   return 1;
 }

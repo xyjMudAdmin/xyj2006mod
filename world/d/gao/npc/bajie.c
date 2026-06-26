@@ -5,11 +5,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("Öí°Ë½ä",({"zhu bajie","bajie","zhu"}));
-  set("gender", "ÄÐÐÔ");
-//  set("title", "ÎÞÄÜ");
+  set_name("çŒªå…«æˆ’",({"zhu bajie","bajie","zhu"}));
+  set("gender", "ç”·æ€§");
+//  set("title", "æ— èƒ½");
   set("age", 35);
-  set("long", "    \nÔ­À´ÊÇ¹ÜÀíÌìºÓµÄ´óÔªË§£¬Òòµ÷Ï·æÏ¶ð±»±áµ½ÈË¼ä¡£\n");
+  set("long", "    \nåŽŸæ¥æ˜¯ç®¡ç†å¤©æ²³çš„å¤§å…ƒå¸…ï¼Œå› è°ƒæˆå«¦å¨¥è¢«è´¬åˆ°äººé—´ã€‚\n");
 
   set("attitude", "heroism");
   set("class", "xian");
@@ -49,7 +49,7 @@ map_skill("parry", "skyriver-rake");
 map_skill("dodge", "yanxing-steps");
 map_skill("unarmed", "wuxing-quan");
 set("inquiry", ([
-	"ÔªË§" : "ÎÒÔ­±¾ÊÇÌìÉÏµÄÌìÅîÔªË§£¡"
+	"å…ƒå¸…" : "æˆ‘åŽŸæœ¬æ˜¯å¤©ä¸Šçš„å¤©è“¬å…ƒå¸…ï¼"
 ]));
 
 
@@ -72,8 +72,8 @@ int heal_up()
 void leave()
 {
 	message("vision",
-		RED"Öí°Ë½äà«à«µØËµµÀ£ºÒªË¯ÉÏÒ»¾õ¶àºÃ°¡£¡\n\n"
-		"ËæºóÖí°Ë½äÒ»Éù²»¿ÔµÄÍµÍµÁï×ßÁË¡£\n" NOR, environment(),
+		RED"çŒªå…«æˆ’å–ƒå–ƒåœ°è¯´é“ï¼šè¦ç¡ä¸Šä¸€è§‰å¤šå¥½å•Šï¼\n\n"
+		"éšåŽçŒªå…«æˆ’ä¸€å£°ä¸å­çš„å·å·æºœèµ°äº†ã€‚\n" NOR, environment(),
 		this_object() );
 	destruct(this_object());
 }
@@ -84,7 +84,7 @@ void invocation(object who)
 	object *enemy;
 
 	message("vision",
-		RED"Ö»ÌýÖí°Ë½ä´óºÈÒ»Éù£º´óµ¨£¬³ÔÎÒÀÏÖíÒ»°Ò¡££¡\n" NOR,
+		RED"åªå¬çŒªå…«æˆ’å¤§å–ä¸€å£°ï¼šå¤§èƒ†ï¼Œåƒæˆ‘è€çŒªä¸€è€™ã€‚ï¼\n" NOR,
 		environment(), this_object() );
 	enemy = who->query_enemy();
 	i = sizeof(enemy);

@@ -3,10 +3,10 @@ inherit NPC;
 
 void create()
 {
-    set_name(HIY "»ÆµÛ" NOR, ({"huang di", "huang", "di"}));
-    set("title", HIR "ÐùÔ¯" NOR);
-    set("long", "Á¬ÎÒ¶¼²»ÈÏÊ¶£¿\n");
-    set("gender", "ÄÐÐÔ");
+    set_name(HIY "é»„å¸" NOR, ({"huang di", "huang", "di"}));
+    set("title", HIR "è½©è¾•" NOR);
+    set("long", "è¿žæˆ‘éƒ½ä¸è®¤è¯†ï¼Ÿ\n");
+    set("gender", "ç”·æ€§");
     set("age", 13500);
     set("str", 40);
     set("per", 40);
@@ -64,7 +64,7 @@ void create()
 
 int accept_fight(object me)
 {
-        write(CYN "»ÆµÛÍá×ÅÍ·ÏëÁËÏë£¬ËµµÀ£ººÃ°É¡£\n" NOR);
+        write(CYN "é»„å¸æ­ªç€å¤´æƒ³äº†æƒ³ï¼Œè¯´é“ï¼šå¥½å§ã€‚\n" NOR);
         return 1;
 }
 
@@ -72,14 +72,14 @@ int recognize_apprentice(object me)
 {
       object ob = this_player();
       
-      if (!(int)ob->query_temp("mark/ÈË"))
-             return notify_fail( HIR "¿´ÆðÀ´»ÆµÛÏëÉ±ËÀÄã£¡\n"NOR);
-        if( ( ob->query("family/family_name") != "½«¾ü¸®"
-            && ob->query("family/family_name") != "ÊñÉ½½£ÅÉ"
-            && ob->query("family/family_name") != "ÑÖÂÞµØ¸®"
-            && ob->query("family/family_name") != "¶«º£Áú¹¬")
+      if (!(int)ob->query_temp("mark/äºº"))
+             return notify_fail( HIR "çœ‹èµ·æ¥é»„å¸æƒ³æ€æ­»ä½ ï¼\n"NOR);
+        if( ( ob->query("family/family_name") != "å°†å†›åºœ"
+            && ob->query("family/family_name") != "èœ€å±±å‰‘æ´¾"
+            && ob->query("family/family_name") != "é˜Žç½—åœ°åºœ"
+            && ob->query("family/family_name") != "ä¸œæµ·é¾™å®«")
             || ob->query("combat_exp")  < 2000000 ) 
-             return notify_fail( HIR "¿´ÆðÀ´»ÆµÛÏëÉ±ËÀÄã£¡\n"NOR);
-        ob->add_temp("mark/ÈË", -1);
+             return notify_fail( HIR "çœ‹èµ·æ¥é»„å¸æƒ³æ€æ­»ä½ ï¼\n"NOR);
+        ob->add_temp("mark/äºº", -1);
              return 1;
 }

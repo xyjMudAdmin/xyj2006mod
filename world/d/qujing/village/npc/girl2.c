@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.7
 //  /d/qujing/village/npc/girl1.c
 
@@ -8,12 +8,12 @@ inherit NPC;
 
 void create()
 {
-   set_name(HIG"ÕæÕæ"NOR, ({ "zhen zhen", "zhenzhen"}));
-   set("gender", "Å®ĞÔ" );
+   set_name(HIG"çœŸçœŸ"NOR, ({ "zhen zhen", "zhenzhen"}));
+   set("gender", "å¥³æ€§" );
    set("age", 15);
    set("per",39);
    set("long",
-     "Ò»Î»¾øÉ«ÃÀÅ®¡£\n");
+     "ä¸€ä½ç»è‰²ç¾å¥³ã€‚\n");
 
    set("combat_exp", 600+random(400));
    set("attitude", "friendly");

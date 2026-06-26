@@ -5,12 +5,12 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", HIR"CS��Ϣ��"NOR);
+  set ("short", HIR"CS休息室"NOR);
   set ("long", @long
   
-  �����ǣ���������Ϣ�ң�����ѡ�ֿ���ʹ��hp,skills,score,
-ָ��쿴�Լ���״̬���Լ�ʹ��chat���죬�����Ҫ������װ����
-��ʹ��list,yaoָ����ȡ�Լ���Ҫ��������װ����
+  这里是ｃｓ大赛的休息室，大赛选手可以使用hp,skills,score,
+指令察看自己的状态，以及使用chat聊天，如果需要武器和装备可
+以使用list,yao指令索取自己需要的武器和装备。
 
 long );
 

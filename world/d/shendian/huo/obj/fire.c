@@ -2,8 +2,8 @@ inherit ITEM;
 #include <ansi.h>
 void create()
 {
-        set_name(BLINK HIR "ÈÛÑÒ" NOR , ({ BLINK HIR "fire" NOR, "huo" }) );
-        set("long", BLINK HIR "Ò»¿éĞÜĞÜÈ¼ÉÕµÄÈÛÑÒ \n" NOR);
+        set_name(BLINK HIR "ç†”å²©" NOR , ({ BLINK HIR "fire" NOR, "huo" }) );
+        set("long", BLINK HIR "ä¸€å—ç†Šç†Šç‡ƒçƒ§çš„ç†”å²© \n" NOR);
         set("no_get",1);
         setup();
 }

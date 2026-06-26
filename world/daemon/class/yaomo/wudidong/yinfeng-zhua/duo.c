@@ -1,5 +1,5 @@
 //Cracked by Roath
-// duo.c ¿ÕÊÖÈë°×ÈĞ
+// duo.c ç©ºæ‰‹å…¥ç™½åˆƒ
 //pudding 99.12 
 #include <ansi.h>
  
@@ -15,28 +15,28 @@ int perform(object me)
         target = me->select_opponent();
 
         if( (int)me->query_temp("duo") )
-                return notify_fail("ÄãÒÑ¾­ÔÚ¶áµĞÈËµÄ±øÈĞÁË¡£\n");
+                return notify_fail("ä½ å·²ç»åœ¨å¤ºæ•Œäººçš„å…µåˆƒäº†ã€‚\n");
         skill = me->query_skill("yinfeng-zhua",1);
 
         if( !(me->is_fighting() ))
-                return notify_fail("¿ÕÊÖÈë°×ÈĞÖ»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ç©ºæ‰‹å…¥ç™½åˆƒåªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
  
         if (objectp(weapon = me->query_temp("weapon")))
-                return notify_fail("Äã±ØĞë¿ÕÊÖ¡£\n");
-         if(me->query("family/family_name")!="Ïİ¿ÕÉ½ÎŞµ×¶´")
-             return notify_fail("Äã²»ÊÇÀÏÊó¼Ò×åµÄ£¬²»ÄÜÓÃ¿ÕÊÖÈë°×ÈĞ\n");
+                return notify_fail("ä½ å¿…é¡»ç©ºæ‰‹ã€‚\n");
+         if(me->query("family/family_name")!="é™·ç©ºå±±æ— åº•æ´")
+             return notify_fail("ä½ ä¸æ˜¯è€é¼ å®¶æ—çš„ï¼Œä¸èƒ½ç”¨ç©ºæ‰‹å…¥ç™½åˆƒ\n");
         if (!objectp(weapon2 = target->query_temp("weapon")))
-           return notify_fail("¶Ô·½Ã»ÓĞ±øÈĞ£¬Äã²»ÓÃµ£ĞÄ¡£\n");
+           return notify_fail("å¯¹æ–¹æ²¡æœ‰å…µåˆƒï¼Œä½ ä¸ç”¨æ‹…å¿ƒã€‚\n");
 
 //        if( skill < 50)
         if( skill < 750)
-//                return notify_fail("ÄãµÄÒõ·ç×¦µÈ¼¶²»¹», ²»ÄÜ¿ÕÊÖÈë°×ÈĞ£¡\n");
-                return notify_fail("¿ÕÊÖÈë°×ÈĞÔİÊ±·â±Õ,µÈ´ıµ÷Õû£¡\n");
+//                return notify_fail("ä½ çš„é˜´é£çˆªç­‰çº§ä¸å¤Ÿ, ä¸èƒ½ç©ºæ‰‹å…¥ç™½åˆƒï¼\n");
+                return notify_fail("ç©ºæ‰‹å…¥ç™½åˆƒæš‚æ—¶å°é—­,ç­‰å¾…è°ƒæ•´ï¼\n");
 
         if( me->query("force") < 200 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¬ÎŞ·¨¿ÕÊÖÈë°×ÈĞ£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼Œæ— æ³•ç©ºæ‰‹å…¥ç™½åˆƒï¼\n");
  
-        msg = CYN "$NÄıÉñ±ÕÏ¢£¬´òËãÊ©Õ¹¿ÕÊÖÈë°×ÈĞµÄ¾ø¼¼. \n";
+        msg = CYN "$Nå‡ç¥é—­æ¯ï¼Œæ‰“ç®—æ–½å±•ç©ºæ‰‹å…¥ç™½åˆƒçš„ç»æŠ€. \n";
         message_vision(msg, me);
  
         dp = target->query_skill("parry") / 3;
@@ -46,14 +46,14 @@ int perform(object me)
         {
                 if(userp(me))
                         me->add("force",-80);
-                msg = "$NÍ»È»ÊÖ±Û±©ÕÇ, $n¶ÙÊ±¾õµÃÑÛÇ°Ò»»¨£¬ÊÖÍóÒ»Âé£¬ÊÖÖĞ±øÈĞÍÑÊÖ¶ø³ö£¡\n" NOR;
+                msg = "$Nçªç„¶æ‰‹è‡‚æš´æ¶¨, $né¡¿æ—¶è§‰å¾—çœ¼å‰ä¸€èŠ±ï¼Œæ‰‹è…•ä¸€éº»ï¼Œæ‰‹ä¸­å…µåˆƒè„±æ‰‹è€Œå‡ºï¼\n" NOR;
                 target->start_busy(2);
                 weapon2->move(me);
                 me->start_busy(random(2));
         }
         else
         {
-                msg = "¿ÉÊÇ$nµÄ¿´ÆÆÁË$NµÄÆóÍ¼£¬Á¢¿Ì²ÉÈ¡ÊØÊÆ£¬Ê¹$NÃ»ÄÜ¶áÏÂ±øÈĞ¡£\n"NOR;
+                msg = "å¯æ˜¯$nçš„çœ‹ç ´äº†$Nçš„ä¼å›¾ï¼Œç«‹åˆ»é‡‡å–å®ˆåŠ¿ï¼Œä½¿$Næ²¡èƒ½å¤ºä¸‹å…µåˆƒã€‚\n"NOR;
                 me->start_busy(random(2));
         }
         message_vision(msg, me, target);

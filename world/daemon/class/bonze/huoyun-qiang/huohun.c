@@ -1,6 +1,6 @@
 //Cracked by Roath
 //bellicosity
-//»ğ»ê
+//ç«é­‚
 
 #include <ansi.h>
 #include <combat.h>
@@ -16,24 +16,24 @@ int perform(object me, object target)
         
       if( !target ) target = offensive_target(me);
       if( !target || !target->is_character()||target->is_corpse()||target==me)
-          return notify_fail("ÄãÒª¹¥»÷Ë­£¿\n");
+          return notify_fail("ä½ è¦æ”»å‡»è°ï¼Ÿ\n");
       if (!target->is_fighting(me))
-             return notify_fail("Ö»ÓĞÔÚÕ½¶·ÖĞ²Å¿ÉÒÔÊ¹ÓÃ¡¸»ğ»ê¡¹£¡\n");
+             return notify_fail("åªæœ‰åœ¨æˆ˜æ–—ä¸­æ‰å¯ä»¥ä½¿ç”¨ã€Œç«é­‚ã€ï¼\n");
       if (me->query_skill("force")<100)
-          return notify_fail("ÄãµÄÄÚ¹¦ĞŞÎª²»¹»¡£\n");
+          return notify_fail("ä½ çš„å†…åŠŸä¿®ä¸ºä¸å¤Ÿã€‚\n");
       if (me->query_skill("huomoforce",1)<50)
-         return notify_fail("Äã»ğÄ§ĞÄ·¨»ğºò²»¹»¡£\n");
+         return notify_fail("ä½ ç«é­”å¿ƒæ³•ç«å€™ä¸å¤Ÿã€‚\n");
       if (damage=me->query_skill("spear")<80) 
-          return notify_fail("ÄãµÄÇÀ·¨»¹Ç·»ğºò¡£\n");
+          return notify_fail("ä½ çš„æŠ¢æ³•è¿˜æ¬ ç«å€™ã€‚\n");
       if (me->query("force")<500)
-           return notify_fail("ÄãÄÚÁ¦²»¼Ì£¬ÄÑÒÔ³öÕĞ¡£\n");
+           return notify_fail("ä½ å†…åŠ›ä¸ç»§ï¼Œéš¾ä»¥å‡ºæ‹›ã€‚\n");
      
       if (me->query("sen")<500)
-           return notify_fail("ÄãÆøÑª²»×ã£¬ÄÑÒÔ³öÕĞ¡£\n");
-      if (me->query_temp("pfm_huohun")) return notify_fail("ÄãÒÑ¾­ÆßÇÏÉúÑÌÁË¡£\n");
+           return notify_fail("ä½ æ°”è¡€ä¸è¶³ï¼Œéš¾ä»¥å‡ºæ‹›ã€‚\n");
+      if (me->query_temp("pfm_huohun")) return notify_fail("ä½ å·²ç»ä¸ƒçªç”ŸçƒŸäº†ã€‚\n");
         me->add("force",-200);
-        message_vision(HIR"$NÍ»È»ÓÃÊÖÔÚ×Ô¼Ò±Ç×ÓÉÏ´¸ÁËÁ½È­£¬¿ÚÖĞÅç³ö»ğÀ´£¬ÊÖÖĞ"NOR+weapon->name()+
-        HIR"¶ÙÊ±¼äºì¹âÉÏÓ¿£¬·ÙÌìÖËµØ£¬ÉñÁúÍÂĞÅ°ã·ÉËÙÏò$nÎèÀ´¡£\n"NOR,me,target);
+        message_vision(HIR"$Nçªç„¶ç”¨æ‰‹åœ¨è‡ªå®¶é¼»å­ä¸Šé”¤äº†ä¸¤æ‹³ï¼Œå£ä¸­å–·å‡ºç«æ¥ï¼Œæ‰‹ä¸­"NOR+weapon->name()+
+        HIR"é¡¿æ—¶é—´çº¢å…‰ä¸Šæ¶Œï¼Œç„šå¤©ç‚™åœ°ï¼Œç¥é¾™åä¿¡èˆ¬é£é€Ÿå‘$nèˆæ¥ã€‚\n"NOR,me,target);
         me->add("sen",-100);
         
         howlong=me->query_skill("spear")/5;
@@ -67,9 +67,9 @@ int remove_ansi(object target,object me,int damage,int enhance)
         me->delete_temp("pfm_huohun");
         me->add_temp("apply/attack",-enhance);
         me->add_temp("apply/damage",-damage);
-        arg="$NµÄÁ³É«½¥½¥µÄ»Ö¸´ÁËÕı³£";
-        if(me->is_fighting(target)) arg+="£¬¹¥ÊÆÒ²»ººÍÁËĞí¶à";
-        message_vision(arg+"£¡\n",me);
+        arg="$Nçš„è„¸è‰²æ¸æ¸çš„æ¢å¤äº†æ­£å¸¸";
+        if(me->is_fighting(target)) arg+="ï¼Œæ”»åŠ¿ä¹Ÿç¼“å’Œäº†è®¸å¤š";
+        message_vision(arg+"ï¼\n",me);
         return 1;       
 }
 

@@ -8,7 +8,7 @@
 
 
 #undef DEBUG
-#define MUDNAME "Î÷ÓÎ¼Ç2006"
+#define MUDNAME "è¥¿æ¸¸è®°2006"
 
 #include <net/macros.h>
 #include <net/dns.h>
@@ -20,7 +20,7 @@ inherit F_DBASE;
 
 void create() {
 	seteuid(ROOT_UID);
-	set("channel_id", "ÍøÂ·ÆµµÀ¾«Áé(Remote_Q)");
+	set("channel_id", "ç½‘è·¯é¢‘é“ç²¾çµ(Remote_Q)");
 }
 
 // This is the interface to the intermud channels

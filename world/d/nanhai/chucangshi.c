@@ -5,11 +5,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "´¢²ØÊÒ");
+  set ("short", "å‚¨è—å®¤");
   set ("long", @LONG
 
-ÕâÊÇÒ»¼äÓÃÀ´·ÅÒ»Ğ©ÔÓÎïµÄĞ¡Îİ×Ó£¬ÁíÍâ»¹ÓĞÒ»Ğ©´¢´æÆğÀ´µÄ×÷
-Îª¶¬ÌìÈ¼ÁÏµÄÊ÷¸É°¡Ê²Ã´µÄ¡£
+è¿™æ˜¯ä¸€é—´ç”¨æ¥æ”¾ä¸€äº›æ‚ç‰©çš„å°å±‹å­ï¼Œå¦å¤–è¿˜æœ‰ä¸€äº›å‚¨å­˜èµ·æ¥çš„ä½œ
+ä¸ºå†¬å¤©ç‡ƒæ–™çš„æ ‘å¹²å•Šä»€ä¹ˆçš„ã€‚
 LONG);
 
   set("exits", ([ /* sizeof() == 1 */
@@ -22,6 +22,6 @@ LONG);
   set("light_up", 1);
   set("no_magic", 1);
 
-create_door("north", "Ğ¡ÃÅ", "south", DOOR_CLOSED);
+create_door("north", "å°é—¨", "south", DOOR_CLOSED);
   setup();
 }

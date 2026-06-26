@@ -7,10 +7,10 @@ string ask_tianshentai();
 
 void create()
 {
-  set_name(HIR"µÛÊÍ"NOR, ({ "tian shen", "di shi" ,"fo" }));
-  set("title", HIB"°Ë²¿ÌìÁú"NOR);
-  set("long", "ÖÚÌìÉñµÄÁìĞä¡£\n");
-  set("gender", "ÄĞĞÔ");
+  set_name(HIR"å¸é‡Š"NOR, ({ "tian shen", "di shi" ,"fo" }));
+  set("title", HIB"å…«éƒ¨å¤©é¾™"NOR);
+  set("long", "ä¼—å¤©ç¥çš„é¢†è¢–ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 10000);
   set("attitude", "peaceful");
   set("str",100);
@@ -45,16 +45,16 @@ void create()
   map_skill("parry", "lunhui-zhang");
   map_skill("staff", "lunhui-zhang");
         set("inquiry", ([
-                "ÖÚÉñµî" : (: ask_tianshen :),
+                "ä¼—ç¥æ®¿" : (: ask_tianshen :),
                 "shendian" : (: ask_tianshen :),
                 "tianshentai" : (: ask_tianshentai :),
-                "ÌìÉñÌ¨" : (: ask_tianshentai :),
+                "å¤©ç¥å°" : (: ask_tianshentai :),
                 ]) );
   set("chat_chance_combat", 50);
   set("chat_msg_combat", ({
    (: cast_spell, "bighammer" :),
   }) );
-        create_family("ÄÏº£ÆÕÍÓÉ½", 1, "ÆĞÈø");
+        create_family("å—æµ·æ™®é™€å±±", 1, "è©è¨");
   setup();
   carry_object("/d/obj/cloth/jia_sha")->wear();
 }
@@ -75,7 +75,7 @@ int do_cast (string arg)
   object who = this_player();
    if ((arg == "qiankun") || (arg == "qiankun on tian shen") || (arg == "qiankun on di shi") || (arg == "qiankun on fo"))
   {
-      tell_object(who,"ÉÙÀ´ÕâÒ»Ì×£¡\n");
+      tell_object(who,"å°‘æ¥è¿™ä¸€å¥—ï¼\n");
       return 1;
      }
   else return 0;
@@ -83,7 +83,7 @@ int do_cast (string arg)
 int do_ji (string arg)
 {
   object who = this_player();
-      tell_object(who,"ÉÙÀ´ÕâÒ»Ì×£¡\n");
+      tell_object(who,"å°‘æ¥è¿™ä¸€å¥—ï¼\n");
       return 1;
 }
 string ask_tianshen()
@@ -94,9 +94,9 @@ string ask_tianshen()
  ((string)me->query_temp("babu/longshen") == "done") && ((string)me->query_temp("babu/jinnaluo") == "done") &&
  ((string)me->query_temp("babu/axiuluo") == "done") && ((string)me->query_temp("babu/jialouluo") == "done") &&
  ((string)me->query_temp("babu/mohuluojia") == "done")))
-   return "ÆäËûÆß²¿Í¬ÒâÃ»ÓĞ£¿\n";
+   return "å…¶ä»–ä¸ƒéƒ¨åŒæ„æ²¡æœ‰ï¼Ÿ\n";
     command("nod");
-    command("say ÎÒÕâÀïÓĞÒ»±¾¾­Êé£¬ÄãÄÃÈ¥£¬¿ÉÒÔ°ïÖúÄã´ïµ½ÖÚÉñÖ®µî¡£\n");
+    command("say æˆ‘è¿™é‡Œæœ‰ä¸€æœ¬ç»ä¹¦ï¼Œä½ æ‹¿å»ï¼Œå¯ä»¥å¸®åŠ©ä½ è¾¾åˆ°ä¼—ç¥ä¹‹æ®¿ã€‚\n");
     jingshu = new("/d/shendian/babu/obj/fahua");
    jingshu->set_temp("owner",me);
     jingshu->move(me);
@@ -108,7 +108,7 @@ string ask_tianshen()
     me->delete_temp("babu/axiuluo");
     me->delete_temp("babu/jialouluo");
     me->delete_temp("babu/mohuluojia");
-    return "×£ÄãÔçÈÕ³É¹¦¡£\n";
+    return "ç¥ä½ æ—©æ—¥æˆåŠŸã€‚\n";
 }
  string ask_tianshentai()
 {
@@ -117,11 +117,11 @@ string ask_tianshen()
     {
     command("nod");
     me->move("/d/shendian/tianshentai");
-    return "ºÃ°É£¬ÎÒËÍÄãÒ»³Ì£¡\n";
+    return "å¥½å§ï¼Œæˆ‘é€ä½ ä¸€ç¨‹ï¼\n";
     }
     else
     {
-    return "ÄãÈ¥¹ıÄÄÀïÂğ£¿\n";
+    return "ä½ å»è¿‡å“ªé‡Œå—ï¼Ÿ\n";
     }
 }
 void die ()
@@ -146,13 +146,13 @@ void die ()
   shelizi = new("/d/shendian/babu/obj/shelizi");
    shelizi->set("no_give", 1);
   shelizi->move(ob);
-message_vision ("\n$N"HIY" ´ó½ĞÒ»Éù:ÉÆÔÕ£¬ÉÆÔÕ£¬ÀÏ·òÈ¥Ò²£¬½ğ¹âÒ»ÉÁ£¬ÌìÉñ»¯×öÉáÀû×Ó£¬ÂäÔÚ$nÉíÉÏ......\n\n"NOR,me,ob);
+message_vision ("\n$N"HIY" å¤§å«ä¸€å£°:å–„å“‰ï¼Œå–„å“‰ï¼Œè€å¤«å»ä¹Ÿï¼Œé‡‘å…‰ä¸€é—ªï¼Œå¤©ç¥åŒ–åšèˆåˆ©å­ï¼Œè½åœ¨$nèº«ä¸Š......\n\n"NOR,me,ob);
   destruct (this_object());
   return ;
        }
     else
        {
- message_vision ("$N"HIY"»¯×öÒ»µÀ½ğ¹â£¬ÏûÊ§ÁË......\n"NOR,me);
+ message_vision ("$N"HIY"åŒ–åšä¸€é“é‡‘å…‰ï¼Œæ¶ˆå¤±äº†......\n"NOR,me);
  destruct (this_object());
  return ;
          }
@@ -161,6 +161,6 @@ message_vision ("\n$N"HIY" ´ó½ĞÒ»Éù:ÉÆÔÕ£¬ÉÆÔÕ£¬ÀÏ·òÈ¥Ò²£¬½ğ¹âÒ»ÉÁ£¬ÌìÉñ»¯×öÉáÀû
 int do_fight (string arg)
 {
   object who = this_player();
-      tell_object(who,"ÕâÀï²»ÄÜfight£¡\n");
+      tell_object(who,"è¿™é‡Œä¸èƒ½fightï¼\n");
    return 1;
 }

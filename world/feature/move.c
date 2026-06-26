@@ -7,11 +7,11 @@
 #include <dbase.h>
 #include <command.h>
 
-static int weight = 0;
-static int encumb = 0, max_encumb = 0;
-static int magic_move = 0;
-static int in_temp =0;
-static int max_items=10;
+nosave int weight = 0;
+nosave int encumb = 0, max_encumb = 0;
+nosave int magic_move = 0;
+nosave int in_temp =0;
+nosave int max_items=10;
 nomask int query_encumbrance() { return encumb; }
 nomask int over_encumbranced() { return encumb > max_encumb; }
 nomask void set_max_items(int e) {max_items=e;}
@@ -43,7 +43,7 @@ int info(object env)
 void over_encumbrance()
 {
 	if (! interactive(this_object())) return;
-	tell_object(this_object(), "ÄãµÄ¸ººÉ¹ýÖØÁË£¡\n");
+	tell_object(this_object(), "ä½ çš„è´Ÿè·è¿‡é‡äº†ï¼\n");
 }
 
 nomask int query_weight() { return weight; }
@@ -82,7 +82,7 @@ varargs int move(mixed dest, int raw)
 	// If we are equipped, unequip first.
 	if (! (is_char = me->is_character()) &&
 	    query("equipped") && ! me->unequip())
-		return notify_fail("ÄãÃ»ÓÐ°ì·¨È¡ÏÂÕâÑù¶«Î÷¡£\n");
+		return notify_fail("ä½ æ²¡æœ‰åŠžæ³•å–ä¸‹è¿™æ ·ä¸œè¥¿ã€‚\n");
 
 	// Find the destination ob for moving.
 	if (objectp(dest))
@@ -103,10 +103,10 @@ varargs int move(mixed dest, int raw)
 	// Since the player can carry the bag, we assume he can carry the this
 	// object in the bag and encumbrance checking is unessessary.
 	// ----------------------
-	// ¼ì²éÄ¿±êÊÇ·ñÄÜ¹»°üÈÝ×¡¸ÃÎïÆ·
-	// ÔÚ¼ì²éÇ°£¬ÎÒÃÇÏÈ¼ì²éÊÇ·ñÄ¿±êOBJÊÇ¸ÃÎï¼þµÄ»·¾³£¨»òÕßÊÇËüµÄ»·¾³µÄ»·¾³£©£¬Èç¹ûÊÇ£¬ÄÇ¾ÍºÃÏóÊÇ
-	// ´ÓÒ»¸öÍæ¼ÒÉíÉÏ±³×ÅµÄ°üÀïÈ¡³öÒ»¸öÎïÆ·£¬¼ÈÈ»Íæ¼Ò¿ÉÒÔ±³ÆðÕâ¸ö°ü£¬ÄÇÃ´ÎÒÃÇ¿ÉÒÔÏëµ±È»µÄÈÏÎªËûÒ²
-	// ¿ÉÒÔ±³ÆðÕâ¸öOBJ²¢ÇÒ³¬ÖØ¼ì²éÊÇ²»±ØÒªµÄ¡£ By JackyBoy@TOMUD 2001/5/6
+	// æ£€æŸ¥ç›®æ ‡æ˜¯å¦èƒ½å¤ŸåŒ…å®¹ä½è¯¥ç‰©å“
+	// åœ¨æ£€æŸ¥å‰ï¼Œæˆ‘ä»¬å…ˆæ£€æŸ¥æ˜¯å¦ç›®æ ‡OBJæ˜¯è¯¥ç‰©ä»¶çš„çŽ¯å¢ƒï¼ˆæˆ–è€…æ˜¯å®ƒçš„çŽ¯å¢ƒçš„çŽ¯å¢ƒï¼‰ï¼Œå¦‚æžœæ˜¯ï¼Œé‚£å°±å¥½è±¡æ˜¯
+	// ä»Žä¸€ä¸ªçŽ©å®¶èº«ä¸ŠèƒŒç€çš„åŒ…é‡Œå–å‡ºä¸€ä¸ªç‰©å“ï¼Œæ—¢ç„¶çŽ©å®¶å¯ä»¥èƒŒèµ·è¿™ä¸ªåŒ…ï¼Œé‚£ä¹ˆæˆ‘ä»¬å¯ä»¥æƒ³å½“ç„¶çš„è®¤ä¸ºä»–ä¹Ÿ
+	// å¯ä»¥èƒŒèµ·è¿™ä¸ªOBJå¹¶ä¸”è¶…é‡æ£€æŸ¥æ˜¯ä¸å¿…è¦çš„ã€‚ By JackyBoy@TOMUD 2001/5/6
 	env = me;
 	//info(environment());
 	while (env = environment(env))
@@ -116,20 +116,20 @@ varargs int move(mixed dest, int raw)
 	{
 		if (raw && environment(ob))
 		{
-			message_vision("ÓÉÓÚ$n¶ÔÓÚ$N¶øÑÔÊÇÔÚ"
-				       "ÊÇÌ«ÖØÁË£¬Ö»ºÃÏÈÈÓÔÚÒ»ÅÔ¡£\n",
+			message_vision("ç”±äºŽ$nå¯¹äºŽ$Nè€Œè¨€æ˜¯åœ¨"
+				       "æ˜¯å¤ªé‡äº†ï¼Œåªå¥½å…ˆæ‰”åœ¨ä¸€æ—ã€‚\n",
 				       ob, this_object());
 			ob = environment(ob);
 		} else
 		if (ob == this_player())
 		{
 			return notify_fail(this_object()->name() +
-					   "¶ÔÄã¶øÑÔÌ«ÖØÁË¡£\n");
+					   "å¯¹ä½ è€Œè¨€å¤ªé‡äº†ã€‚\n");
 		} else
 		{
 			return notify_fail(this_object()->name() +
-					   "¶Ô" + ob->name() +
-					   "¶øÑÔÌ«ÖØÁË¡£\n");
+					   "å¯¹" + ob->name() +
+					   "è€Œè¨€å¤ªé‡äº†ã€‚\n");
 		}
 	}
 
@@ -141,8 +141,8 @@ varargs int move(mixed dest, int raw)
 		if (env != ob && magic_move && userp(env))
 		{
 			if (env->visible(me))
-				tell_object(env, HIM "ÄãºöÈ»¾õµÃÉíÉÏºÃÏñÇáÁËÒ»"
-						 "Ð©¡£\n" NOR);
+				tell_object(env, HIM "ä½ å¿½ç„¶è§‰å¾—èº«ä¸Šå¥½åƒè½»äº†ä¸€"
+						 "äº›ã€‚\n" NOR);
 
 			if (userp(me))
 			{
@@ -202,8 +202,8 @@ varargs int move(mixed dest, int raw)
 	if (magic_move && userp(ob))
 	{
 		if (ob->visible(this_object()))
-			tell_object(ob, HIM "ÄãºöÈ»¾õµÃÉíÉÏºÃÏñÖØÁËÒ»"
-					 "Ð©¡£\n" NOR);
+			tell_object(ob, HIM "ä½ å¿½ç„¶è§‰å¾—èº«ä¸Šå¥½åƒé‡äº†ä¸€"
+					 "äº›ã€‚\n" NOR);
 
 		if (userp(this_object()))
 			ob->add_temp("person_in_you", 1);
@@ -217,7 +217,7 @@ varargs int move(mixed dest, int raw)
 		{
 			env->add_encumbrance(-weight());
 			if (userp(env) /*&& env->query_temp("tomud")*/)
-			        tell_object(env, REM1(this_object())); //Èç¹ûÊÇ´ÓÍæ¼ÒÉíÉÏÒÆ¶¯×ß£¬ÔòÓ¦¸ÃÊÇREM1
+			        tell_object(env, REM1(this_object())); //å¦‚æžœæ˜¯ä»ŽçŽ©å®¶èº«ä¸Šç§»åŠ¨èµ°ï¼Œåˆ™åº”è¯¥æ˜¯REM1
 			else 
 			if (! living(env))
 			{
@@ -229,16 +229,16 @@ varargs int move(mixed dest, int raw)
                                         tell_object(user, REM0(this_object()));                          
 			        
 			        // tell_room(env,REM0(this_object()),this_object() );
-			        // Èç¹ûÊÇ´Ó·¿¼äÀïÒÆ¶¯×ß£¬ÔòÓ¦¸ÃÊÇREM0
+			        // å¦‚æžœæ˜¯ä»Žæˆ¿é—´é‡Œç§»åŠ¨èµ°ï¼Œåˆ™åº”è¯¥æ˜¯REM0
 	                }
-			// else log_file("move.log",ctime(time())+"£º²»ÖªµÀÈçºÎÏÔÊ¾REMÏûÏ¢---"+base_name(env)+"\n");
+			// else log_file("move.log",ctime(time())+"ï¼šä¸çŸ¥é“å¦‚ä½•æ˜¾ç¤ºREMæ¶ˆæ¯---"+base_name(env)+"\n");
 		}
 		if (ob)
 		{
 			ob->add_encumbrance(weight());
 			if ((userp(ob)|| interactive(ob)) /*&& ob->query_temp("tomud")*/)
 			        tell_object(ob, ADD1(this_object()) ); 
-			        // Èç¹ûÊÇÒÆ¶¯µ½Íæ¼ÒÉíÉÏ£¬ÔòÓ¦¸ÃÊÇADD1
+			        // å¦‚æžœæ˜¯ç§»åŠ¨åˆ°çŽ©å®¶èº«ä¸Šï¼Œåˆ™åº”è¯¥æ˜¯ADD1
 			else 
 			if (! ob->is_character()) 
 			{
@@ -249,7 +249,7 @@ varargs int move(mixed dest, int raw)
                                 foreach (user in users)  
                                         tell_object(user, ADD0(this_object()));    
                                 // tell_room(ob, ADD0(this_object()),this_object() );
-			        // Èç¹ûÊÇÒÆ¶¯µ½·¿¼äÀï£¬ÔòÓ¦¸ÃÊÇADD0         
+			        // å¦‚æžœæ˜¯ç§»åŠ¨åˆ°æˆ¿é—´é‡Œï¼Œåˆ™åº”è¯¥æ˜¯ADD0         
                         }  
 		}
 	}
@@ -283,13 +283,13 @@ void remove(string euid)
 			log_file("destruct", sprintf("%s attempt to destruct user object %s (%s)\n",
 				 euid, this_object()->query("id"),
 				 ctime(time())));
-			error("Äã(" + euid + ")²»ÄÜ´Ý»ÙÆäËûµÄÊ¹ÓÃÕß¡£\n");
+			error("ä½ (" + euid + ")ä¸èƒ½æ‘§æ¯å…¶ä»–çš„ä½¿ç”¨è€…ã€‚\n");
 		}
 		log_file("destruct", sprintf("%s in %O destruct on %s.\n",
 					     me->query("id"),
 					     environment(me),
 					     ctime(time())));
-		error("Ö»ÓÐROOT²ÅÄÜ´Ý»ÙÍæ¼Ò¡£\n");
+		error("åªæœ‰ROOTæ‰èƒ½æ‘§æ¯çŽ©å®¶ã€‚\n");
 	} else
 	if (me->query("equipped"))
 	{
@@ -313,7 +313,7 @@ void remove(string euid)
 		
 		//Add By JackyBoy@TOMUD      2001/5/27
 		if (userp(ob)/* && ob->query_temp("tomud")*/)
-			tell_object(ob, REM1(me) ); //Èç¹ûÊÇ´ÓÍæ¼ÒÉíÉÏÒÆ¶¯×ß£¬ÔòÓ¦¸ÃÊÇREM1
+			tell_object(ob, REM1(me) ); //å¦‚æžœæ˜¯ä»ŽçŽ©å®¶èº«ä¸Šç§»åŠ¨èµ°ï¼Œåˆ™åº”è¯¥æ˜¯REM1
 		else 
 		if (! living(ob) && ! ob->is_character())
 	        {
@@ -324,13 +324,13 @@ void remove(string euid)
                         foreach (user in users)  
                                 tell_object(user, REM0(me)); 
                           LOOK_CMD->look_room(me, ob, query("env/brief"));
-                        // tell_room(ob, REM0(me), me );//Èç¹ûÊÇ´Ó·¿¼äÀïÒÆ¶¯×ß£¬ÔòÓ¦¸ÃÊÇREM0                         			     
+                        // tell_room(ob, REM0(me), me );//å¦‚æžœæ˜¯ä»Žæˆ¿é—´é‡Œç§»åŠ¨èµ°ï¼Œåˆ™åº”è¯¥æ˜¯REM0                         			     
 	        }
 
 		if (is_magic_move() && userp(ob))
 		{
 			if (ob->visible(this_object()))
-				tell_object(ob, HIM "ÄãºöÈ»¾õµÃÉíÉÏºÃÏñÇáÁËÒ»Ð©¡£\n" NOR);
+				tell_object(ob, HIM "ä½ å¿½ç„¶è§‰å¾—èº«ä¸Šå¥½åƒè½»äº†ä¸€äº›ã€‚\n" NOR);
 
 			if (userp(me))
 			{
@@ -356,7 +356,7 @@ void move_or_destruct(object dest)
 {
 	if (userp(this_object()))
 	{
-		tell_object(this_object(), "Ò»ÕóÊ±¿ÕµÄÅ¤Çú½«Äã´«ËÍµ½ÁíÒ»¸öµØ·½....\n");
+		tell_object(this_object(), "ä¸€é˜µæ—¶ç©ºçš„æ‰­æ›²å°†ä½ ä¼ é€åˆ°å¦ä¸€ä¸ªåœ°æ–¹....\n");
 		move(VOID_OB);
 	} else
 	if (this_object()->is_ob_saved())

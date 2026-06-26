@@ -9,7 +9,7 @@ int save()
   {
           if ( this_object()->query("mud_age") < 1800 && !wizardp( this_object() )  )
                  {
-             write("本站不保存新建id档案，在线半小时以上才保存，如有不便，请见谅。\n");
+             write("鏈珯涓嶄繚瀛樻柊寤篿d妗ｆ锛屽湪绾垮崐灏忔椂浠ヤ笂鎵嶄繚瀛橈紝濡傛湁涓嶄究锛岃瑙佽皡銆俓n");
                           return 1 ;
                              }
   }

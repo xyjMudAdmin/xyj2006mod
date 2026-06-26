@@ -1,4 +1,4 @@
-// ansuan.c °µËã 
+// ansuan.c æš—ç®— 
 //by Yu Jue 98.09 
 //modi lestat 2001 
 
@@ -26,26 +26,26 @@ mapping default_where = ([
 ]); 
 
 mapping default_dirs = ([ 
-       "north":                "±±Ãæ", 
-       "south":                "ÄÏÃæ", 
-       "east":                 "¶«Ãæ", 
-       "west":                 "Î÷Ãæ", 
-       "northup":              "±±±ß", 
-       "southup":              "ÄÏ±ß", 
-       "eastup":               "¶«±ß", 
-       "westup":               "Î÷±ß", 
-       "northdown":            "±±±ß", 
-       "southdown":            "ÄÏ±ß", 
-       "eastdown":             "¶«±ß", 
-       "westdown":             "Î÷±ß", 
-       "northeast":            "¶«±±", 
-       "northwest":            "Î÷±±", 
-       "southeast":            "¶«ÄÏ", 
-       "southwest":            "Î÷ÄÏ", 
-       "up":                   "ÉÏÃæ", 
-       "down":                 "ÏÂÃæ", 
-       "enter":                "ÀïÃæ", 
-       "out":                  "ÍâÃæ", 
+       "north":                "åŒ—é¢", 
+       "south":                "å—é¢", 
+       "east":                 "ä¸œé¢", 
+       "west":                 "è¥¿é¢", 
+       "northup":              "åŒ—è¾¹", 
+       "southup":              "å—è¾¹", 
+       "eastup":               "ä¸œè¾¹", 
+       "westup":               "è¥¿è¾¹", 
+       "northdown":            "åŒ—è¾¹", 
+       "southdown":            "å—è¾¹", 
+       "eastdown":             "ä¸œè¾¹", 
+       "westdown":             "è¥¿è¾¹", 
+       "northeast":            "ä¸œåŒ—", 
+       "northwest":            "è¥¿åŒ—", 
+       "southeast":            "ä¸œå—", 
+       "southwest":            "è¥¿å—", 
+       "up":                   "ä¸Šé¢", 
+       "down":                 "ä¸‹é¢", 
+       "enter":                "é‡Œé¢", 
+       "out":                  "å¤–é¢", 
 ]); 
 
 int main(object me, string arg) 
@@ -57,10 +57,10 @@ object target;
 string gen; 
 
 if( !arg || sscanf(arg, "%s at %s", who, where_temp)!=2 ) 
-return notify_fail("Ö¸Áî¸ñÊ½£ºansuan <ÈËÎï> at <·½Ïò>\n"); 
+return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼šansuan <äººç‰©> at <æ–¹å‘>\n"); 
 
 env = environment(me); 
-if(!env) return notify_fail("ÄãÄÄÀïÒ²È¥²»ÁË¡£\n"); 
+if(!env) return notify_fail("ä½ å“ªé‡Œä¹Ÿå»ä¸äº†ã€‚\n"); 
 old_env = env; 
 
 if( !undefinedp(default_where[where_temp]) ) 
@@ -69,47 +69,47 @@ else
 where = where_temp; 
 
 if( !mapp(exits = env->query("exits")) || undefinedp(exits[where]) ) 
-return notify_fail("Ã»ÓĞÕâ¸ö·½Ïò¡£\n"); 
+return notify_fail("æ²¡æœ‰è¿™ä¸ªæ–¹å‘ã€‚\n"); 
 
 if( !objectp(env = find_object(exits[where])) ) { 
 call_other(exits[where], "???"); 
 env = find_object(exits[where]); 
 } 
 
-if (env == old_env) return notify_fail("Ö±½ÓÏÂ kill Ö¸ÁîºÃÁË¡£\n"); 
+if (env == old_env) return notify_fail("ç›´æ¥ä¸‹ kill æŒ‡ä»¤å¥½äº†ã€‚\n"); 
    if( !old_env->valid_leave(me, where) ) { 
        write(query_notify_fail()); 
        return 1; 
        } 
 
 if( env->query("no_fight") ) 
-return notify_fail("ÄÇÀï½ûÖ¹Õ½¶·¡£\n"); 
+return notify_fail("é‚£é‡Œç¦æ­¢æˆ˜æ–—ã€‚\n"); 
 
 if( !objectp(target = present(who, env)) ) 
-return notify_fail("Õâ¸ö·½ÏòÃ»ÓĞ´ËÈË¡£\n"); 
+return notify_fail("è¿™ä¸ªæ–¹å‘æ²¡æœ‰æ­¤äººã€‚\n"); 
 
 if (wiz_level(me) < wiz_level(target)) 
-return notify_fail("Äã²»ÄÜ¹¥»÷Î×Ê¦µÈ¼¶±ÈÄã¸ßµÄ¶ÔÊÖ¡£\n"); 
+return notify_fail("ä½ ä¸èƒ½æ”»å‡»å·«å¸ˆç­‰çº§æ¯”ä½ é«˜çš„å¯¹æ‰‹ã€‚\n"); 
 
 if ( userp(me) && userp(target) && target->query("age") < 17 ) 
-return notify_fail("ÄãµÄĞÄ³¦Ì«ºÚÁË, ¶ÔÊÖÎŞ¸¿¼¦Ö®Á¦µÄÍæ¼ÒÒ²ÏÂµÃÁËÊÖ¡£\n"); 
+return notify_fail("ä½ çš„å¿ƒè‚ å¤ªé»‘äº†, å¯¹æ‰‹æ— ç¼šé¸¡ä¹‹åŠ›çš„ç©å®¶ä¹Ÿä¸‹å¾—äº†æ‰‹ã€‚\n"); 
 if ( userp(me) && userp(target) && target->query("combat_exp") < 50000 ) 
-return notify_fail("ÄãµÄĞÄ³¦Ì«ºÚÁË, ¶ÔÊÖÎŞ¸¿¼¦Ö®Á¦µÄÍæ¼ÒÒ²ÏÂµÃÁËÊÖ¡£\n"); 
+return notify_fail("ä½ çš„å¿ƒè‚ å¤ªé»‘äº†, å¯¹æ‰‹æ— ç¼šé¸¡ä¹‹åŠ›çš„ç©å®¶ä¹Ÿä¸‹å¾—äº†æ‰‹ã€‚\n"); 
 
 if( !target->is_character() || target->is_corpse() ) 
-return notify_fail("¿´Çå³şÒ»µã£¬ÄÇ²¢²»ÊÇÉúÎï¡£\n"); 
+return notify_fail("çœ‹æ¸…æ¥šä¸€ç‚¹ï¼Œé‚£å¹¶ä¸æ˜¯ç”Ÿç‰©ã€‚\n"); 
 
 if( me->is_busy() ) 
-return notify_fail("ÄãµÄ¶¯×÷»¹Ã»ÓĞÍê³É£¬²»ÄÜ°µËã¡£\n"); 
+return notify_fail("ä½ çš„åŠ¨ä½œè¿˜æ²¡æœ‰å®Œæˆï¼Œä¸èƒ½æš—ç®—ã€‚\n"); 
 
 if( me->is_fighting() ) 
-return notify_fail("ÄãÕıÃ¦×ÅÕ½¶·ÄØ£¬»¹ÓĞĞÄË¼°µËã±ğÈË£¿\n"); 
+return notify_fail("ä½ æ­£å¿™ç€æˆ˜æ–—å‘¢ï¼Œè¿˜æœ‰å¿ƒæ€æš—ç®—åˆ«äººï¼Ÿ\n"); 
 
 if( !living(target) ) 
-return notify_fail(target->name() + "¶¼ÒÑ¾­ÕâÑùÁË£¬Äã»¹ÓÃµÃ×Å°µËãÂğ£¿\n"); 
+return notify_fail(target->name() + "éƒ½å·²ç»è¿™æ ·äº†ï¼Œä½ è¿˜ç”¨å¾—ç€æš—ç®—å—ï¼Ÿ\n"); 
 
 if( (int)me->query("sen") < 100 ) 
-return notify_fail("ÄãÎŞ·¨¼¯ÖĞ¾«Á¦£¬°µËã²»ÁË±ğÈË¡£\n"); 
+return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼Œæš—ç®—ä¸äº†åˆ«äººã€‚\n"); 
 
 dir = env->query("short"); 
 if( !undefinedp(default_dirs[where]) ) 
@@ -117,14 +117,14 @@ dir = default_dirs[where] + dir;
 
 undir = old_env->query("short"); 
 
-if(me->query("gender") == "Å®ĞÔ") 
-gen = "Ù»Ó°"; 
+if(me->query("gender") == "å¥³æ€§") 
+gen = "å€©å½±"; 
 else 
-gen = "ÈËÓ°"; 
+gen = "äººå½±"; 
 
-write(CYN "ÄãŞğÏ¢¾²Æø£¬×İÉí¶øÆğ£¬Ïò" + dir + "µÄ" + target->name() + "ÆËÈ¥£¡\n" NOR); 
-tell_room(old_env, CYN "\nÒ»Ìõ" + gen + "ºöÈ»Ïò" + dir + "ÆËÈ¥£¡\n" NOR, ({me})); 
-message_vision(CYN "\nÒ»Ìõ" + gen + "ºöÈ»´Ó" + undir + "Ïò$NÆËÀ´£¡\n\n" NOR, target); 
+write(CYN "ä½ æ‘’æ¯é™æ°”ï¼Œçºµèº«è€Œèµ·ï¼Œå‘" + dir + "çš„" + target->name() + "æ‰‘å»ï¼\n" NOR); 
+tell_room(old_env, CYN "\nä¸€æ¡" + gen + "å¿½ç„¶å‘" + dir + "æ‰‘å»ï¼\n" NOR, ({me})); 
+message_vision(CYN "\nä¸€æ¡" + gen + "å¿½ç„¶ä»" + undir + "å‘$Næ‰‘æ¥ï¼\n\n" NOR, target); 
 
 name = me->query_temp("apply/name"); 
 me->set_temp("apply/name", ({gen})); 
@@ -134,36 +134,36 @@ me->move(environment(target));
 COMBAT_D->do_attack(me, target, me->query_temp("weapon"), 2); 
 
 if( random(me->query("combat_exp")) > (int)target->query("combat_exp")/2 ) { 
-message_vision(CYN"$NÒ»Ê±Ã»ÓĞ·À·¶£¬±»$n¹¥ÁË¸ö´ëÊÖ²»¼°£¡\n"NOR, target, me); 
+message_vision(CYN"$Nä¸€æ—¶æ²¡æœ‰é˜²èŒƒï¼Œè¢«$næ”»äº†ä¸ªæªæ‰‹ä¸åŠï¼\n"NOR, target, me); 
 COMBAT_D->do_attack(me, target, me->query_temp("weapon"), 2); 
 } else { 
-message_vision(CYN"$N¾­Ñé·á¸»£¬²»¼°Ï¸¿´£¬Á¢¿ÌÏò$n·´»÷£¡\n"NOR, target, me); 
+message_vision(CYN"$Nç»éªŒä¸°å¯Œï¼Œä¸åŠç»†çœ‹ï¼Œç«‹åˆ»å‘$nåå‡»ï¼\n"NOR, target, me); 
 COMBAT_D->do_attack(target, me, target->query_temp("weapon"), 1); 
 } 
 
 if( random(me->query("combat_exp")) < (int)target->query("combat_exp")/3 ) { 
 me->set_temp("apply/name", name); 
 
-tell_object(target, CYN"ÄãÒ»¶¨Éñ£¬Ô­À´ÊÇ" + me->name() + "ÔÚ°µËãÄã£¡\n"NOR); 
-write(CYN "²»ºÃ£¬Äã±»" + target->name() + "·¢¾õÁË£¡\n"NOR); 
-message_vision(CYN"$NºÈµÀ£º$n£¡Äã¸Ò°µËãÎÒ£¬ÎÒ¸úÄãÃ»Íê£¡\n"NOR, target, me); 
+tell_object(target, CYN"ä½ ä¸€å®šç¥ï¼ŒåŸæ¥æ˜¯" + me->name() + "åœ¨æš—ç®—ä½ ï¼\n"NOR); 
+write(CYN "ä¸å¥½ï¼Œä½ è¢«" + target->name() + "å‘è§‰äº†ï¼\n"NOR); 
+message_vision(CYN"$Nå–é“ï¼š$nï¼ä½ æ•¢æš—ç®—æˆ‘ï¼Œæˆ‘è·Ÿä½ æ²¡å®Œï¼\n"NOR, target, me); 
 if (!userp(target)) target->kill_ob(me); 
 else target->fight_ob(me); 
 me->start_busy(3); 
 } else { 
-tell_room(env, CYN "\n" + gen + "×ªË²²»¼û£¡\n\n"NOR, ({me})); 
-write(CYN"\nÄãÁ¢¿ÌÍË»ØÔ­´¦£¡\n\n"NOR); 
+tell_room(env, CYN "\n" + gen + "è½¬ç¬ä¸è§ï¼\n\n"NOR, ({me})); 
+write(CYN"\nä½ ç«‹åˆ»é€€å›åŸå¤„ï¼\n\n"NOR); 
 
 me->move(old_env); 
-tell_room(old_env, CYN "\n×ªÑÛ¼ä" + gen + "ÓÖ»Øµ½Ô­´¦£¡\n\n"NOR, ({me})); 
+tell_room(old_env, CYN "\nè½¬çœ¼é—´" + gen + "åˆå›åˆ°åŸå¤„ï¼\n\n"NOR, ({me})); 
 
 me->set_temp("apply/name", name); 
 
-tell_object(target, CYN"ÄãÒ»¶¨Éñ£¬¿ÉÊÇÊ²Ã´¶¼Ã»¿´¼û¡£\n"NOR); 
-tell_room(env, CYN + target->name() + "Ò»Á³»Ì¿Ö£¬¾¹È»²»ÖªµÀÔâÁËË­µÄ°µËã£¡\n"NOR, 
+tell_object(target, CYN"ä½ ä¸€å®šç¥ï¼Œå¯æ˜¯ä»€ä¹ˆéƒ½æ²¡çœ‹è§ã€‚\n"NOR); 
+tell_room(env, CYN + target->name() + "ä¸€è„¸æƒ¶æï¼Œç«Ÿç„¶ä¸çŸ¥é“é­äº†è°çš„æš—ç®—ï¼\n"NOR, 
 ({target})); 
-write(CYN "¹ş¹ş£¬" + target->name() + "¾ÓÈ»Ã»¿´³öÀ´¡£\n"NOR); 
-write(CYN "Äã¸É¿ÈÁËÁ½Éù£¬Ò»Á³ÎŞ¹¼µÄÑù×Ó¡£\n"NOR); 
+write(CYN "å“ˆå“ˆï¼Œ" + target->name() + "å±…ç„¶æ²¡çœ‹å‡ºæ¥ã€‚\n"NOR); 
+write(CYN "ä½ å¹²å’³äº†ä¸¤å£°ï¼Œä¸€è„¸æ— è¾œçš„æ ·å­ã€‚\n"NOR); 
 } 
 
 me->start_busy(2); 
@@ -175,10 +175,10 @@ return 1;
 int help(object me) 
 { 
 write(@HELP 
-Ö¸Áî¸ñÊ½ : ansuan <ÈËÎï> at <·½Ïò> 
+æŒ‡ä»¤æ ¼å¼ : ansuan <äººç‰©> at <æ–¹å‘> 
 
-Õâ¸öÖ¸ÁîÈÃÄã°µËãÎ»ÓÚ<·½Ïò>µÄ<ÈËÎï>¡£ 
-Èç¹û°µËã³É¹¦£¬ÔòµĞÈË·¢ÏÖ²»ÁËÄã¡£·ñÔò...:) 
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ æš—ç®—ä½äº<æ–¹å‘>çš„<äººç‰©>ã€‚ 
+å¦‚æœæš—ç®—æˆåŠŸï¼Œåˆ™æ•Œäººå‘ç°ä¸äº†ä½ ã€‚å¦åˆ™...:) 
 HELP 
 ); 
 return 1; 

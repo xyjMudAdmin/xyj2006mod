@@ -5,14 +5,14 @@ inherit ITEM;
 
 void create()
 {
-        set_name("Ä¾³µ", ({ "mu che"}) );
+        set_name("æœ¨è½¦", ({ "mu che"}) );
         set_weight(100);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "Á¾");
+                set("unit", "è¾†");
                 set("no_get",1);
-                set("long","Ò»Á¾ºÜ²»Ñ°³£µÄ³µ¡£\n");
+                set("long","ä¸€è¾†å¾ˆä¸å¯»å¸¸çš„è½¦ã€‚\n");
         }
 }
 
@@ -28,23 +28,23 @@ int do_break(string arg)
         object hong=find_living("honghai er");
 
         if( ! arg || arg != "mu che" )
-                return notify_fail("ÄãÒªÔÒÊ²Ã´£¿\n");
+                return notify_fail("ä½ è¦ç ¸ä»€ä¹ˆï¼Ÿ\n");
 
         if( ob->query("force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
 
         if( present("honghai er",where) )
                 {
-               tell_object(ob,"ºìº¢¶ù¶ÔÄã´óºðÒ»Éù£º¸øÎÒ×¡ÊÖ¡£\n"); 
+               tell_object(ob,"çº¢å­©å„¿å¯¹ä½ å¤§å¼ä¸€å£°ï¼šç»™æˆ‘ä½æ‰‹ã€‚\n"); 
                hong->kill_ob(ob);
                return 1;
                 }
 
-        message_vision("Ö»¼û$N¶Ô×ÅÄ¾³µºÝÃüµÄÔÒÈ¥£¬Ã»¶à´óÊ±¼ä£¬Ä¾³µ¾Í±»ÔÒ¸öÏ¡°ÍÀÃ¡£\n",ob);
+        message_vision("åªè§$Nå¯¹ç€æœ¨è½¦ç‹ å‘½çš„ç ¸åŽ»ï¼Œæ²¡å¤šå¤§æ—¶é—´ï¼Œæœ¨è½¦å°±è¢«ç ¸ä¸ªç¨€å·´çƒ‚ã€‚\n",ob);
         ob->set_temp("che2_broken",1);
         call_out("honghaier_appearing",1,ob);
         ob->set("force",10);
-        this_object()->set_name("Ò»¶ÑÀ¬»ø",({"rabbish"}));
+        this_object()->set_name("ä¸€å †åžƒåœ¾",({"rabbish"}));
         return 1;
 }
 void honghaier_appearing (object who)

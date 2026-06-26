@@ -9,9 +9,9 @@ inherit F_MASTER;
 
 void create()
 {
-	set_name( HIW "ËïÎò¿Õ" NOR, ({ "sun wukong", "wukong","swk"  }) );
+	set_name( HIW "å­™æ‚Ÿç©º" NOR, ({ "sun wukong", "wukong","swk"  }) );
 	set("long",
-		"Ò»¸öÉí²»×ãÎå³ß£¬ÊİÊİ¸É¸É£¬ÂúÉí»ÆÃ«µÄâ©áø¡£\n");
+		"ä¸€ä¸ªèº«ä¸è¶³äº”å°ºï¼Œç˜¦ç˜¦å¹²å¹²ï¼Œæ»¡èº«é»„æ¯›çš„çŒ¢ç‹²ã€‚\n");
 
 	set("age", 30);
 	
@@ -70,12 +70,12 @@ void create()
                 (: cast_spell, "thunder" :)
         }) );
 
-       set("title", HIR"ÆëÌì´óÊ¥"NOR);
+       set("title", HIR"é½å¤©å¤§åœ£"NOR);
 	set("apply/attack", 100);
 	set("apply/defense", 100);
 	set("apply/armor", 100);
 	set("apply/damage", 100);
-        create_family("·½´çÉ½ÈıĞÇ¶´", 1, "À¶");
+        create_family("æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´", 1, "è“");
 	setup();
 
 	carry_object("/d/obj/weapon/stick/fake-jingubang.c")->wield();
@@ -85,36 +85,36 @@ void attempt_apprentice(object ob)
 {
 	ob=this_player();
 	
-        if( (string)ob->query("family/family_name")=="·½´çÉ½ÈıĞÇ¶´") {
+        if( (string)ob->query("family/family_name")=="æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´") {
 	if ((int)ob->query("daoxing") < 1000000 ) {
-  	command("say ÄãµÀĞĞÌ«µÍÁË¡£\n");
+  	command("say ä½ é“è¡Œå¤ªä½äº†ã€‚\n");
 	return;
 	}
 
 	if( (int)ob->query("pending/kick_out")) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "ÀÏ×æËµÁË²»ÒªÎÒÊÕÄãÎªÍ½ÁË£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "è€ç¥–è¯´äº†ä¸è¦æˆ‘æ”¶ä½ ä¸ºå¾’äº†ï¼\n");
 	command("sigh");
 	return;
 	}
 
         if (ob->query("obstacle/number") < 26) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "°İÎÒÎªÊ¦£¬ÒªÏÈÏÈÀú¾¡È¡¾­½ÙÄÑ£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "æ‹œæˆ‘ä¸ºå¸ˆï¼Œè¦å…ˆå…ˆå†å°½å–ç»åŠ«éš¾ï¼\n");
 	command("sigh");
 	return;
 	}
 	
 	if( (int)ob->query_skill("dao", 1) < 180 ) {
-	command("say ÕâÎ»" + RANK_D->query_respect(ob) + "¶ÔÎÒµÀ¼ÒÏÉ·¨Áì»á»¹²»¹»Éî£¬ÏÖÔÚÊÕÄãÒ²ÊÇÃãÎªÆäÄÑ£¬²»Èç×÷°Õ£¡\n");
+	command("say è¿™ä½" + RANK_D->query_respect(ob) + "å¯¹æˆ‘é“å®¶ä»™æ³•é¢†ä¼šè¿˜ä¸å¤Ÿæ·±ï¼Œç°åœ¨æ”¶ä½ ä¹Ÿæ˜¯å‹‰ä¸ºå…¶éš¾ï¼Œä¸å¦‚ä½œç½¢ï¼\n");
 	command("sigh");
 	return;
 	}
         
-        command("say ºÜºÃ£¬" + RANK_D->query_respect(ob) + "¶à¼ÓÅ¬Á¦£¬ËûÈÕ±Ø¶¨ÓĞ³É¡£");
+        command("say å¾ˆå¥½ï¼Œ" + RANK_D->query_respect(ob) + "å¤šåŠ åŠªåŠ›ï¼Œä»–æ—¥å¿…å®šæœ‰æˆã€‚");
         command("recruit " + ob->query("id") );
 	return;
 	}
         command("shake");
-        command("say Ã»ÓĞÀÏ×æµÄÍ¬Òâ£¬ÎÒ²»ÄÜÊÕÄãÎªÍ½" + RANK_D->query_respect(ob) + "»¹ÊÇÁíÑ°ËûÈË°É£¡\n");
+        command("say æ²¡æœ‰è€ç¥–çš„åŒæ„ï¼Œæˆ‘ä¸èƒ½æ”¶ä½ ä¸ºå¾’" + RANK_D->query_respect(ob) + "è¿˜æ˜¯å¦å¯»ä»–äººå§ï¼\n");
         return;
 }
 
@@ -122,6 +122,6 @@ int recruit_apprentice(object ob)
 {
         if( ::recruit_apprentice(ob) )
                 ob->set("class", "taoist");
-ob->set("title", RED"ÆëÌì´óÊ¥Ç×´«µÜ×Ó"NOR);
+ob->set("title", RED"é½å¤©å¤§åœ£äº²ä¼ å¼Ÿå­"NOR);
 }
 

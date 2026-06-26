@@ -3,10 +3,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("ÓæÎÌ", ({ "yu weng"}));
-            set("gender", "ÄĞĞÔ" );
+        set_name("æ¸”ç¿", ({ "yu weng"}));
+            set("gender", "ç”·æ€§" );
         set("age", 45+random(10));
-        set("long","Ò»Î»ÀÏÓæÎÌ¡£");
+        set("long","ä¸€ä½è€æ¸”ç¿ã€‚");
         set("chat_chance", 40);
         set("chat_msg", ({
                 (: random_move :)

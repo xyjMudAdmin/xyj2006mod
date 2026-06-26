@@ -11,18 +11,18 @@ void announce(object who)
     if(!this_object()) return;
     if(!who) return;
     CHANNEL_D->do_channel(this_object(), "rumor", 
-            who->query("name")+"µÃµ½ÁË"+name()+"£¡\n");
+            who->query("name")+"å¾—åˆ°äº†"+name()+"ï¼\n");
 }
 
 void create()
 {
-        set_name("ÌìÏÂÃûÆ÷²ĞÆ×", ({"mingqi canpu", "canpu"}));
+        set_name("å¤©ä¸‹åå™¨æ®‹è°±", ({"mingqi canpu", "canpu"}));
         set_weight(40);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ò»ÕÅÌìÏÂÃûÆ÷²ĞÆ×,ÀïÃæ¾ÓÈ»Ã»ÓĞ¶¨º£ÉñÕë£¬ÄÑµÀ¡£¡£¡£\n");
-                set("unit", "ÕÅ");
+                set("long", "ä¸€å¼ å¤©ä¸‹åå™¨æ®‹è°±,é‡Œé¢å±…ç„¶æ²¡æœ‰å®šæµ·ç¥é’ˆï¼Œéš¾é“ã€‚ã€‚ã€‚\n");
+                set("unit", "å¼ ");
                 set("value", 25000);
                     
         }

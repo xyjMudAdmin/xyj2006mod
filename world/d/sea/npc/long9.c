@@ -11,11 +11,11 @@ int begin_go();
 
 void create()
 {
-  set_name("½·Í¼",({"shu tu","shu","tu","long","shutu","dragon"}));
-  set("long","ÁúÉú¾Å×Ó²»³ÉÁú£¬¸÷ÓĞËùºÃ£º½·Í¼ÄËµÚ¾Å×Ó£¬Æ½ÉúºÃ±Õ¡£\n");
-  set("gender", "ÄĞĞÔ");
+  set_name("æ¤’å›¾",({"shu tu","shu","tu","long","shutu","dragon"}));
+  set("long","é¾™ç”Ÿä¹å­ä¸æˆé¾™ï¼Œå„æœ‰æ‰€å¥½ï¼šæ¤’å›¾ä¹ƒç¬¬ä¹å­ï¼Œå¹³ç”Ÿå¥½é—­ã€‚\n");
+  set("gender", "ç”·æ€§");
   set("age", 41);
-  set("title", "ÁúÍõ¾Å×ÓÖ®");
+  set("title", "é¾™ç‹ä¹å­ä¹‹");
   set("class","dragon");
   set("attitude", "peaceful");
   set("max_kee", 1200);
@@ -67,8 +67,8 @@ void create()
 int accept_fight(object me)
 {
   command("fear");
-  command("say °³¾ÍÏ²»¶ÔÚÎİÀï¶ã×Å£¬´ÓÀ´²»Ï²»¶´ò¼Ü¡£");
-  command("say ²»¹ı¼ÈÈ»" + RANK_D->query_respect(me) + "Ïë±È»®Á½ÕĞ£¬°³Ò²Ö»ºÃ·îÅãÁË¡£");
+  command("say ä¿ºå°±å–œæ¬¢åœ¨å±‹é‡Œèº²ç€ï¼Œä»æ¥ä¸å–œæ¬¢æ‰“æ¶ã€‚");
+  command("say ä¸è¿‡æ—¢ç„¶" + RANK_D->query_respect(me) + "æƒ³æ¯”åˆ’ä¸¤æ‹›ï¼Œä¿ºä¹Ÿåªå¥½å¥‰é™ªäº†ã€‚");
   return 1;
 }
 
@@ -85,10 +85,10 @@ void die()
 	  who=present(whoid,environment());
      if((who->query("fangcun/panlong_longgong")=="begin")&&(who->query_temp("fangcun/panlong_longgong_longzhu")!="done")&&(environment()))
 	  {
-	       message_vision("\n\n½·Í¼¹°ÊÖµÀ£º"  + RANK_D->query_respect(who) + "Îä¹¦¸ßÇ¿£¬Õâ¿Å×ÏÁúÖé¾ÍËÍ¸øÄãÁË£®\n\n",who);
-           message_vision("½·Í¼¸ø$NÒ»¿Å×ÏÉ«µÄÁúÖé£®\n", who);
-	 	   message_vision(HIC"½·Í¼à«à«µØÄîÁË¼¸¾äÖäÓï¡£\n"NOR, who);
-    	   message_vision(HIC"\nÖ»¼û$N½ÅÏÂÍ»È»Ó¿ÆğÒ»¹ÉË®²¨£¬Ë®Á÷¹ıºó£¬$NËæÖ®²»¼ûÁË£¡\n"NOR,me,who);
+	       message_vision("\n\næ¤’å›¾æ‹±æ‰‹é“ï¼š"  + RANK_D->query_respect(who) + "æ­¦åŠŸé«˜å¼ºï¼Œè¿™é¢—ç´«é¾™ç å°±é€ç»™ä½ äº†ï¼\n\n",who);
+           message_vision("æ¤’å›¾ç»™$Nä¸€é¢—ç´«è‰²çš„é¾™ç ï¼\n", who);
+	 	   message_vision(HIC"æ¤’å›¾å–ƒå–ƒåœ°å¿µäº†å‡ å¥å’’è¯­ã€‚\n"NOR, who);
+    	   message_vision(HIC"\nåªè§$Nè„šä¸‹çªç„¶æ¶Œèµ·ä¸€è‚¡æ°´æ³¢ï¼Œæ°´æµè¿‡åï¼Œ$Néšä¹‹ä¸è§äº†ï¼\n"NOR,me,who);
            longzhu=new("/d/sea/obj/longzhu9");
 		   longzhu->move(who);
 		   destruct(me);
@@ -121,8 +121,8 @@ int begin_go()
 	{   
     //   whoid=*explode( me->query_temp("kill/last_killer"), " " );
 		sscanf(me->query("kill/last_killer"),"%s",whoid);
-        tell_object(me, RED"ÎÒ¿´µ½ÊÇ" + whoid
-      + "É±µÄÄã,Ò»¶¨²»»á´í¡£\n"NOR);
+        tell_object(me, RED"æˆ‘çœ‹åˆ°æ˜¯" + whoid
+      + "æ€çš„ä½ ,ä¸€å®šä¸ä¼šé”™ã€‚\n"NOR);
 	return 1;
 	}
  return 0;

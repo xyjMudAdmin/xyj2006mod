@@ -6,11 +6,11 @@ int do_cookie();
 
 void create()
 {
-        set_name("ÔîÍõÒ¯", ({"zao wangye","wangye"}));
-        set("title", "ÄÏ³Ç¿ÍÕ»");
-        set("gender", "ÄĞĞÔ" );
+        set_name("ç¶ç‹çˆ·", ({"zao wangye","wangye"}));
+        set("title", "å—åŸå®¢æ ˆ");
+        set("gender", "ç”·æ€§" );
         set("age", 16);
-        set("long", "Ò»¸ö±»¹©ÑøµÃÅÖÅÖµÄÔîÍõÒ¯£¬Õı³å×ÅÄãĞ¦£®\n");
+        set("long", "ä¸€ä¸ªè¢«ä¾›å…»å¾—èƒ–èƒ–çš„ç¶ç‹çˆ·ï¼Œæ­£å†²ç€ä½ ç¬‘ï¼\n");
         set("combat_exp", 2000);
         set("attitude", "friendly");
 	set("vendor_goods", ([
@@ -19,7 +19,7 @@ void create()
 		"force book": "/d/obj/book/forcebook2.c",
 		]) );
         set("inquiry", ([
-// "ÔÂ±ı" : (: do_cookie :),
+// "æœˆé¥¼" : (: do_cookie :),
 //"cookie" : (: do_cookie :),
         ]) );
 
@@ -36,31 +36,31 @@ void init()
 int do_yao(string arg)
 {
         object m,mm,me;
-        message_vision("$NæÒÆ¤Ğ¦Á³µØÏòÔîÍõÒ¯ÎÊµÀ:ÎÒÊÇĞÂÀ´µÄ£¬ÓĞÃ»ÓĞ¼ûÃæÀñÑ½?\n", this_player());
+        message_vision("$Nå¬‰çš®ç¬‘è„¸åœ°å‘ç¶ç‹çˆ·é—®é“:æˆ‘æ˜¯æ–°æ¥çš„ï¼Œæœ‰æ²¡æœ‰è§é¢ç¤¼å‘€?\n", this_player());
 	me=this_player();
 	if (!userp(me))
 	 {
-	   message_vision("ÔîÍõÒ¯ºßÁËÒ»Éù£º¡°Ğ¡ĞóÉúÒ²À´´ÕÈÈÄÖ?¡±\n",me);
+	   message_vision("ç¶ç‹çˆ·å“¼äº†ä¸€å£°ï¼šâ€œå°ç•œç”Ÿä¹Ÿæ¥å‡‘çƒ­é—¹?â€\n",me);
 	   return 1;
          }
         if ( me->query("wizgift/newbiegift") )
-         return notify_fail("ÔîÍõÒ¯Ò»µÉÑÛ£ºÏëÃÉÎÒ£¿\n"); 
+         return notify_fail("ç¶ç‹çˆ·ä¸€çªçœ¼ï¼šæƒ³è’™æˆ‘ï¼Ÿ\n"); 
 	if ( present("lipin box",me))
-	 return notify_fail("ÔîÍõÒ¯Ì¾ÁË¿ÚÆø£ºÄãÔõÃ´ÕâÃ´Ì°ĞÄ?\n");
+	 return notify_fail("ç¶ç‹çˆ·å¹äº†å£æ°”ï¼šä½ æ€ä¹ˆè¿™ä¹ˆè´ªå¿ƒ?\n");
         m=new("/d/obj/drug/giftbox");
         m->move(this_player());
-	log_file("static/NEWBIEGIFT","["+ctime(time())+"] "+sprintf("%s(%s)´ÓÔîÍõÒ¯´¦µÃµ½ÁË%s(%s)\n",
+	log_file("static/NEWBIEGIFT","["+ctime(time())+"] "+sprintf("%s(%s)ä»ç¶ç‹çˆ·å¤„å¾—åˆ°äº†%s(%s)\n",
          this_player()->query("name"),this_player()->query("id"),
          m->query("name"),m->query("id")));
-	message_vision("ÔîÍõÒ¯¸ø$NÒ»¸öÀñÆ·ºĞ.\n", this_player());
-        message_vision("ÔîÍõÒ¯¶Ô$NĞ¦µÀ£ººÃºÃÁ·¡£\n", this_player());
+	message_vision("ç¶ç‹çˆ·ç»™$Nä¸€ä¸ªç¤¼å“ç›’.\n", this_player());
+        message_vision("ç¶ç‹çˆ·å¯¹$Nç¬‘é“ï¼šå¥½å¥½ç»ƒã€‚\n", this_player());
 return 1;
 }
 
 int do_bid(string arg)
 {
 	if (!wizardp(this_player()))
-	  return notify_fail("Äã²»ÄÜÔÚÕâÀïµ±ÀÏ°å¡£:-) \n");
+	  return notify_fail("ä½ ä¸èƒ½åœ¨è¿™é‡Œå½“è€æ¿ã€‚:-) \n");
  	return ::do_bid(arg);
 }
 int do_cookie()
@@ -69,13 +69,13 @@ int do_cookie()
         me=this_player();
         if (!userp(me))
          {
-           message_vision("ÔîÍõÒ¯ºßÁËÒ»Éù£º¡°Ğ¡ĞóÉúÒ²À´´ÕÈÈÄÖ?¡±\n",me);
+           message_vision("ç¶ç‹çˆ·å“¼äº†ä¸€å£°ï¼šâ€œå°ç•œç”Ÿä¹Ÿæ¥å‡‘çƒ­é—¹?â€\n",me);
            return 1;
          }
         if ( me->query("wizgift/cookiegift") )
-         return notify_fail("ÔîÍõÒ¯Ò»µÉÑÛ£ºÏëÃÉÎÒ£¿\n");
+         return notify_fail("ç¶ç‹çˆ·ä¸€çªçœ¼ï¼šæƒ³è’™æˆ‘ï¼Ÿ\n");
         if ( present("yuebing box",me))
-         return notify_fail("ÔîÍõÒ¯Ì¾ÁË¿ÚÆø£ºÄãÔõÃ´ÕâÃ´Ì°ĞÄ?\n");
+         return notify_fail("ç¶ç‹çˆ·å¹äº†å£æ°”ï¼šä½ æ€ä¹ˆè¿™ä¹ˆè´ªå¿ƒ?\n");
 	me->set("wizgift/cookiegift",1);
 	me->save();
         m=new("/d/obj/drug/cookie_box");
@@ -88,10 +88,10 @@ int do_cookie()
         mm=new("/d/obj/drug/cookie");
         mm->move(m);
         m->move(this_player());
-   log_file("static/COOKIEGIFT","["+ctime(time())+"] "+sprintf("%s(%s)´ÓÔîÍõÒ¯´¦µÃµ½ÁË%s(%s)\n",
+   log_file("static/COOKIEGIFT","["+ctime(time())+"] "+sprintf("%s(%s)ä»ç¶ç‹çˆ·å¤„å¾—åˆ°äº†%s(%s)\n",
          this_player()->query("name"),this_player()->query("id"),
          m->query("name"),m->query("id")));
-        message_vision("ÔîÍõÒ¯¸ø$NÒ»¸öÔÂ±ıºĞ.\n", this_player());
-        message_vision("ÔîÍõÒ¯¶Ô$NĞ¦µÀ£ººÃºÃºÃ¡£\n", this_player());
+        message_vision("ç¶ç‹çˆ·ç»™$Nä¸€ä¸ªæœˆé¥¼ç›’.\n", this_player());
+        message_vision("ç¶ç‹çˆ·å¯¹$Nç¬‘é“ï¼šå¥½å¥½å¥½ã€‚\n", this_player());
 	return 1;
 }

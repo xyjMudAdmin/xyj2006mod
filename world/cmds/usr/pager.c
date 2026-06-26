@@ -8,21 +8,21 @@ int main(object me)
   if(!me->query("msg_on")) 
   {
      me->set("msg_on",1);
-     write("´ò¿ªÁôÑÔ,ok!\n");
+     write("æ‰“å¼€ç•™è¨€,ok!\n");
   }
   else 
   { 
      me->delete("msg_on");
-     write("¹Ø±ÕÁôÑÔ,ok!\n");
+     write("å…³é—­ç•™è¨€,ok!\n");
   }
   return 1;
  }
  int help(object me)
 {
     write(@HELP
-Ö¸Áî¸ñÊ½£ºpager
-Õâ¸öÖ¸Áî¿ÉÒÔÈÃÄã´ò¿ª»òÕß¹Ø±ÕÔ¤ÏÈÉèÖÃºÃµÄÁôÑÔ¡£
-Ïà¹ØÖ¸Áî : set reply_msg
+æŒ‡ä»¤æ ¼å¼ï¼špager
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥è®©ä½ æ‰“å¼€æˆ–è€…å…³é—­é¢„å…ˆè®¾ç½®å¥½çš„ç•™è¨€ã€‚
+ç›¸å…³æŒ‡ä»¤ : set reply_msg
 HELP
     );
     return 1;

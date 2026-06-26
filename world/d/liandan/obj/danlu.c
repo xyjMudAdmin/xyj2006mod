@@ -5,14 +5,14 @@ inherit ITEM;
 
 void create()
 {
-	set_name(HIY"Í­µ¤Â¯"NOR, ({"danlu", "lu"}));
+	set_name(HIY"é“œä¸¹ç‚‰"NOR, ({"danlu", "lu"}));
 	set_weight(100000000000000);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("long", "Ò»×ù»ÆÍ­×öµÄµ¤Â¯£¬ÌÌµÃÓĞµãÈÃÈËÎŞ·¨½Ó½ü¡£\n");
-		set("unit", "×ù");
-                     set("no_get","ÄãÊÇ´óÁ¦Ê¿°É£¿Õâ¸öÒ²ÏëÄÃÆğÀ´£¿");
+		set("long", "ä¸€åº§é»„é“œåšçš„ä¸¹ç‚‰ï¼Œçƒ«å¾—æœ‰ç‚¹è®©äººæ— æ³•æ¥è¿‘ã€‚\n");
+		set("unit", "åº§");
+                     set("no_get","ä½ æ˜¯å¤§åŠ›å£«å§ï¼Ÿè¿™ä¸ªä¹Ÿæƒ³æ‹¿èµ·æ¥ï¼Ÿ");
 		set("value", 2000);
 	}
 }

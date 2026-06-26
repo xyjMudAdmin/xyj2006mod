@@ -5,8 +5,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("µÀÈË", ({"dao ren", "dao", "daoren"}));
-  set("gender", "ÄĞĞÔ");
+  set_name("é“äºº", ({"dao ren", "dao", "daoren"}));
+  set("gender", "ç”·æ€§");
   set("combat_exp", 20000);
   set("age", 30);
   set("per", 25);

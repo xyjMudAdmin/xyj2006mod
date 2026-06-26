@@ -2,11 +2,11 @@ inherit "/std/city.c";
 
 void create ()
 {
-reload("ººÑô");
-set ("short", "ººÑô³Ç");
+reload("æ±‰é˜³");
+set ("short", "æ±‰é˜³åŸ");
 set ("long", @LONG
 
-ÕâÊÇÒ»×ù¹ÅÀÏµÄ³ÇÊĞ¡£
+è¿™æ˜¯ä¸€åº§å¤è€çš„åŸå¸‚ã€‚
 LONG);
 
   set("exits", ([ /* sizeof() == 1 */

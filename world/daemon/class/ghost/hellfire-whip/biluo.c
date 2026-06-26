@@ -1,4 +1,4 @@
-// ±ÌÂä»ÆÈª
+// ç¢§è½é»„æ³‰
 // yangwl 1/31/2001
 #include <ansi.h>
 
@@ -12,20 +12,20 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕĞ"+HIG"¡¸±ÌÂä»ÆÈª¡¹"+NOR"£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›"+HIG"ã€Œç¢§è½é»„æ³‰ã€"+NOR"ï¼Ÿ\n");
 
         if((int)me->query("force") < 150+(int)me->query("force_factor") )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
-// if (me->query_temp("hell_pfm_busy")) return notify_fail("Äã¸ÕÓÃ¹ı±ÌÂä»ÆÈª¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
+// if (me->query_temp("hell_pfm_busy")) return notify_fail("ä½ åˆšç”¨è¿‡ç¢§è½é»„æ³‰ã€‚\n");
 
         if((int)me->query("kee") < 100 )
-                return notify_fail("ÄãµÄÆøÑª²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„æ°”è¡€ä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("hellfire-whip", 1) <120)
-                return notify_fail("ÄãµÄÁÒ»ğ±Ş¼¶±ğ»¹²»¹»£¡\n");
+                return notify_fail("ä½ çš„çƒˆç«é­çº§åˆ«è¿˜ä¸å¤Ÿï¼\n");
         
-        if(me->query("family/family_name") != "ÑÖÂŞµØ¸®")
-                return notify_fail(HIG"¡¸±ÌÂä»ÆÈª¡¹"+NOR"ÊÇÚ¤½ç²»´«Ö®ÃÜ£¡\n");
+        if(me->query("family/family_name") != "é˜ç½—åœ°åºœ")
+                return notify_fail(HIG"ã€Œç¢§è½é»„æ³‰ã€"+NOR"æ˜¯å†¥ç•Œä¸ä¼ ä¹‹å¯†ï¼\n");
 
 
 
@@ -33,7 +33,7 @@ int perform(object me, object target)
         me->receive_damage("kee", 100);
 
         if( random(me->query("max_force")) < 50 ) {
-                write("Ôã¸â£¬Ã»³É¹¦£¡\n");
+                write("ç³Ÿç³•ï¼Œæ²¡æˆåŠŸï¼\n");
                 return 1;
         }
 
@@ -51,16 +51,16 @@ int perform(object me, object target)
                         //damage adjustment
                 "qi", 
                         //damage type: could be "qi"/"kee", "shen"/"sen", ...default "both"
-                MAG "$N²ÒºÅÒ»Éù£¬Ò»¿ÚÏÊÑªÅçÏò°ë¿Õ£¬³ÔÕâÖ÷ÈËĞÄÑªÒ»±Æ£¬ÊÖÖĞ³¤±ŞĞ¥Éù´ó×÷£¬
-¼Ğ×ÅÕóÕó¹í¿ŞÉÁµç°ã·ÉÏ®$nµÄĞØ¿ÚÆß´¦´óÑ¨£¡\n" NOR,
+                MAG "$Næƒ¨å·ä¸€å£°ï¼Œä¸€å£é²œè¡€å–·å‘åŠç©ºï¼Œåƒè¿™ä¸»äººå¿ƒè¡€ä¸€é€¼ï¼Œæ‰‹ä¸­é•¿é­å•¸å£°å¤§ä½œï¼Œ
+å¤¹ç€é˜µé˜µé¬¼å“­é—ªç”µèˆ¬é£è¢­$nçš„èƒ¸å£ä¸ƒå¤„å¤§ç©´ï¼\n" NOR,
                         //initial message
-                MAG "½á¹û³¤±ŞÔÚ$nĞØ¿ÚÈı½øÈı³ö£¬´ø³öÒ»µØÏÊÑª£¡\n" NOR, 
+                MAG "ç»“æœé•¿é­åœ¨$nèƒ¸å£ä¸‰è¿›ä¸‰å‡ºï¼Œå¸¦å‡ºä¸€åœ°é²œè¡€ï¼\n" NOR, 
                         //success message
-                MAG "µ«ÊÇ$nÒ»ÉùÇáĞ¦£¬ÉíĞÎÒ¡»Î£¬±ÜÁË¿ªÈ¥¡£\n" NOR, 
+                MAG "ä½†æ˜¯$nä¸€å£°è½»ç¬‘ï¼Œèº«å½¢æ‘‡æ™ƒï¼Œé¿äº†å¼€å»ã€‚\n" NOR, 
                         //fail message
-                MAG "µ«ÊÇ±»$nÒÔÄÚÁ¦Ò»±Æ£¬³¤±Şµô×ªÍ·À´£¬·´ÊÉÆäÖ÷£¡\n" NOR, 
+                MAG "ä½†æ˜¯è¢«$nä»¥å†…åŠ›ä¸€é€¼ï¼Œé•¿é­æ‰è½¬å¤´æ¥ï¼Œåå™¬å…¶ä¸»ï¼\n" NOR, 
                         //backfire initial message
-                MAG "½á¹ûÖ»Ìı¡°àÛàÍ¡±Ò»Éù£¬$n·´±»³¤±ŞÍ¸ĞØ¶ø¹ı£¡\n" NOR
+                MAG "ç»“æœåªå¬â€œå™—å—¤â€ä¸€å£°ï¼Œ$nåè¢«é•¿é­é€èƒ¸è€Œè¿‡ï¼\n" NOR
                         //backfire hit message. note here $N and $n!!!
         );
 

@@ -7,10 +7,10 @@ int decayed;
 
 void create()
 {
-        set_name("ÎŞÃûÍ·Â­", ({ "toulu" }) );
-        set("long", "ÕâÊÇÒ»¾ßÎŞÃûÍ·Â­¡£\n");
-        set("short","Í·Â­");
-        set("unit", "¿Å" );
+        set_name("æ— åå¤´é¢…", ({ "toulu" }) );
+        set("long", "è¿™æ˜¯ä¸€å…·æ— åå¤´é¢…ã€‚\n");
+        set("short","å¤´é¢…");
+        set("unit", "é¢—" );
         set_weight(100);
         decayed = 0;
         if( clonep(this_object()) ) call_out("decay", 180, 1);
@@ -28,35 +28,35 @@ void decay(int phase)
         decayed = phase;
         switch(phase) {
                 case 1:
-                        say( query("name") + "¿ªÊ¼¸¯ÀÃÁË£¬·¢³öÒ»¹ÉÄÑÎÅµÄ¶ñ³ô¡£\n" );
+                        say( query("name") + "å¼€å§‹è…çƒ‚äº†ï¼Œå‘å‡ºä¸€è‚¡éš¾é—»çš„æ¶è‡­ã€‚\n" );
                         switch(query("gender")) {
-                                case "ÄĞĞÔ":{
-                                        set_name("¸¯ÀÃµÄÄĞÍ·Â­", ({ "toulu", "Í·Â­" }) );
+                                case "ç”·æ€§":{
+                                        set_name("è…çƒ‚çš„ç”·å¤´é¢…", ({ "toulu", "å¤´é¢…" }) );
                                                     break;
                                                          }
-                                case "Å®ĞÔ":{
-                                        set_name("¸¯ÀÃµÄÅ®Í·Â­", ({ "toulu", "Í·Â­" }) );
+                                case "å¥³æ€§":{
+                                        set_name("è…çƒ‚çš„å¥³å¤´é¢…", ({ "toulu", "å¤´é¢…" }) );
                                                          break;
                                                          }
                                 default:{
-                                        set_name("¸¯ÀÃµÄÍ·Â­", ({ "toulu", "Í·Â­" }) );
+                                        set_name("è…çƒ‚çš„å¤´é¢…", ({ "toulu", "å¤´é¢…" }) );
                                                    break;
                                                     }
 //by maxim jiang 1997.7.15
 
                         }
-                        set("long","Õâ¸öÍ·Â­ÏÔÈ»ÒÑ¾­ÔÚÕâÀïÓĞÒ»¶ÎÊ±¼äÁË£¬ÕıÉ¢·¢ÖøÒ»¹É¸¯ÀÃµÄÎ¶µÀ¡£\n");
+                        set("long","è¿™ä¸ªå¤´é¢…æ˜¾ç„¶å·²ç»åœ¨è¿™é‡Œæœ‰ä¸€æ®µæ—¶é—´äº†ï¼Œæ­£æ•£å‘è‘—ä¸€è‚¡è…çƒ‚çš„å‘³é“ã€‚\n");
 
                         call_out("decay", 120, phase + 1);
                         break;
                 case 2:
-                        say( query("name") + "±»·ç´µÇ¬ÁË£¬±ä³ÉÒ»¾ßº¡¹Ç¡£\n" );
-                        set_name("Ò»¾ß¿İÇ¬µÄÍ·¹Ç", ({ "tougu", "Í·¹Ç" }) );
-                        set("long", "Õâ¸±Í·¹ÇÒÑ¾­ÌÉÔÚÕâÀïºÜ¾ÃÁË¡£\n");
+                        say( query("name") + "è¢«é£å¹ä¹¾äº†ï¼Œå˜æˆä¸€å…·éª¸éª¨ã€‚\n" );
+                        set_name("ä¸€å…·æ¯ä¹¾çš„å¤´éª¨", ({ "tougu", "å¤´éª¨" }) );
+                        set("long", "è¿™å‰¯å¤´éª¨å·²ç»èººåœ¨è¿™é‡Œå¾ˆä¹…äº†ã€‚\n");
                         call_out("decay", 60, phase + 1);
                         break;
                 case 3:
-                        say( "Ò»Õó·ç´µ¹ı£¬°Ñ" + query("name") + "»¯³É¹Ç»Ò´µÉ¢ÁË¡£\n" );
+                        say( "ä¸€é˜µé£å¹è¿‡ï¼ŒæŠŠ" + query("name") + "åŒ–æˆéª¨ç°å¹æ•£äº†ã€‚\n" );
                         if( environment() ) {
                                 object *inv;
                                 int i;

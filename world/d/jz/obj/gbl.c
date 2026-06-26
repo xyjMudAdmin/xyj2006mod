@@ -4,13 +4,13 @@ inherit F_FOOD;
 #include <ansi.h>
 void create()
 {
-        set_name(HIW"¹·²»Àí"NOR, ({"baozi", "dumpling"}));
+        set_name(HIW"ç‹—ä¸ç†"NOR, ({"baozi", "dumpling"}));
         set_weight(80);
         if (clonep())
                 set_default_object(__FILE__);
         else {
-                set("long", "Õı×ÚÌì½ò¹·²»Àí°ü×Ó¡£\n");
-                set("unit", "¸ö");
+                set("long", "æ­£å®—å¤©æ´¥ç‹—ä¸ç†åŒ…å­ã€‚\n");
+                set("unit", "ä¸ª");
                 set("value", 45);
                 set("food_remaining", 3);
                 set("food_supply", 20);

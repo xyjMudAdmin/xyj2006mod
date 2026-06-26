@@ -1,4 +1,4 @@
-// changjian.c ³¤½£
+// changjian.c é•¿å‰‘
 
 #include <ansi.h>
 #include <weapon.h>
@@ -6,17 +6,17 @@ inherit SWORD;
 
 void create()
 {
-    set_name(HIW "ÏÉÈË½£" NOR, ({"sword", "jian"}));
+    set_name(HIW "ä»™äººå‰‘" NOR, ({"sword", "jian"}));
     set_weight(1000);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("unit", "±ú");
-        set("long", "ÕâÊÇÒ»±ú¼«·æÀûµÄ³¤½£¡£\n");
+		set("unit", "æŸ„");
+        set("long", "è¿™æ˜¯ä¸€æŸ„æé”‹åˆ©çš„é•¿å‰‘ã€‚\n");
         set("value", 1);
 		set("material", "steel");
-		set("wield_msg", "$N¡¸à§¡¹µÄÒ»Éù³é³öÒ»±ú$nÎÕÔÚÊÖÖĞ¡£\n");
-		set("unwield_msg", "$N½«ÊÖÖĞµÄ$n²å»Ø½£ÇÊ¡£\n");
+		set("wield_msg", "$Nã€Œå”°ã€çš„ä¸€å£°æŠ½å‡ºä¸€æŸ„$næ¡åœ¨æ‰‹ä¸­ã€‚\n");
+		set("unwield_msg", "$Nå°†æ‰‹ä¸­çš„$næ’å›å‰‘é˜ã€‚\n");
 	}
 set("no_sell", 1);
  set("no_drop", 1);

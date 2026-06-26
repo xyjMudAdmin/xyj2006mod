@@ -4,9 +4,9 @@ inherit NPC;
 
 void create()
 {
-       set_name("ÀÏÕß", ({"lao zhe","old man"}));
-       set("long","Ò»¸öÂúÍ·°×·¢µÄÀÏÕß¡£\n");
-       set("gender", "ÄĞĞÔ");
+       set_name("è€è€…", ({"lao zhe","old man"}));
+       set("long","ä¸€ä¸ªæ»¡å¤´ç™½å‘çš„è€è€…ã€‚\n");
+       set("gender", "ç”·æ€§");
        set("age", 66);
        set("combat_exp", 1800);
        set("daoxing", 1800);
@@ -28,26 +28,26 @@ void init()
 	|| !(me->query_condition("eyeill")) 
 	|| environment(ob)!=here)
 	return;
-	message_vision("$N¿´µ½$nµÄÑù×Ó£¬Ã¦ËµµÀ£ºµÃÁËÑÛ¼²£¿¿ìËæÎÒÀ´£¡\n",ob,me);		
-	message_vision("$NÃÔÃÔºıºıµÄµãµãÍ·£¬¾ö¶¨¸úËæ$nĞĞ¶¯¡£\n",me,ob);
+	message_vision("$Nçœ‹åˆ°$nçš„æ ·å­ï¼Œå¿™è¯´é“ï¼šå¾—äº†çœ¼ç–¾ï¼Ÿå¿«éšæˆ‘æ¥ï¼\n",ob,me);		
+	message_vision("$Nè¿·è¿·ç³Šç³Šçš„ç‚¹ç‚¹å¤´ï¼Œå†³å®šè·Ÿéš$nè¡ŒåŠ¨ã€‚\n",me,ob);
 	call_out("move_sleeproom",2,me,ob);
 }
 int move_sleeproom(object me,object ob)
 {	object here, where;
 	here=environment(me);
-	message_vision("$NËæ×Å$nÏòÎÔÊÒ×ßÈ¥¡£\n",me,ob);
+	message_vision("$Néšç€$nå‘å§å®¤èµ°å»ã€‚\n",me,ob);
 	me->move("/d/qujing/huangfeng/sleeproom");
 	me->set_temp("enterroom","yes");
 	ob->move("/d/qujing/huangfeng/sleeproom");
 	where=environment(me);
-	message_vision("$NËæ×Å$n×ßÁË½øÀ´¡£\n",me,ob);
+	message_vision("$Néšç€$nèµ°äº†è¿›æ¥ã€‚\n",me,ob);
 	call_out("say_sth",2,me,ob);
 	return 1;
 }
 int say_sth(object me,object ob)
 {
-	message_vision("$NÖ¸×Å²İÏ¯¶Ô$nËµµÀ£ºÄãÔÚÕâÀïĞİÏ¢(sleep)Ò»ÏÂ£¬ÎÒÈ¥È¡µã¶«Î÷¡£\n",ob,me);
-	message_vision("ËµÍê£¬$NÒ»×ªÉí²»¼ûÁË¡£\n",ob);
+	message_vision("$NæŒ‡ç€è‰å¸­å¯¹$nè¯´é“ï¼šä½ åœ¨è¿™é‡Œä¼‘æ¯(sleep)ä¸€ä¸‹ï¼Œæˆ‘å»å–ç‚¹ä¸œè¥¿ã€‚\n",ob,me);
+	message_vision("è¯´å®Œï¼Œ$Nä¸€è½¬èº«ä¸è§äº†ã€‚\n",ob);
 	destruct(ob);
 	return 1;
 }
@@ -58,14 +58,14 @@ int do_agree(object me,object ob)
 	ob=this_object();
 	if(me->query_temp("lingjiask")!="yes")
 	return 0;
-	message_vision("$NµÍÍ·³ªßöµÀ£ºÔ¸ÇóĞ©¶ùµãÊÔÊÔ¡£\n",me);
+	message_vision("$Nä½å¤´å”±å–é“ï¼šæ„¿æ±‚äº›å„¿ç‚¹è¯•è¯•ã€‚\n",me);
 	call_out("start_doit",1,me,ob);
 	return 1;
 }
 int start_doit(object me,object ob)
 {
-	message_vision("$NËæ¼´È¡³öÒ»¸öÂêè§Ê¯µÄĞ¡¹Ş¶ùÀ´£¬°Î¿ªÈû¿Ú£¬ÓÃÓñô¢¶ùÕº³öÉÙĞí£¬"+
-		"Óë$nµãÉÏ¡£\n",ob,me);
+	message_vision("$Néšå³å–å‡ºä¸€ä¸ªç›ç‘™çŸ³çš„å°ç½å„¿æ¥ï¼Œæ‹”å¼€å¡å£ï¼Œç”¨ç‰ç°ªå„¿è˜¸å‡ºå°‘è®¸ï¼Œ"+
+		"ä¸$nç‚¹ä¸Šã€‚\n",ob,me);
         me->apply_condition("eyeill", 0);
         me->receive_curing("kee", 50);
         me->receive_heal("kee", 50);
@@ -76,7 +76,7 @@ int start_doit(object me,object ob)
 int done_it(object me,object ob)
 {
 	object where;
-	message_vision("$N¶Ô$nËµ£º°²ĞÄË¯Ò»¾õ£¬Ã÷Ôç¾ÍºÃ¡£\nËµÍê£¬×ªÉí×ßÁË¡£\n",ob,me);
+	message_vision("$Nå¯¹$nè¯´ï¼šå®‰å¿ƒç¡ä¸€è§‰ï¼Œæ˜æ—©å°±å¥½ã€‚\nè¯´å®Œï¼Œè½¬èº«èµ°äº†ã€‚\n",ob,me);
 	
 	where= find_object("/d/qujing/huangfeng/indoor");
         where= load_object("/d/qujing/huangfeng/indoor");
@@ -89,7 +89,7 @@ int done_it(object me,object ob)
 
 int me_sleep_(object me)
 {	
-	message_vision("$NºÏÉÏÑÛ¾¦£¬°²ĞÄĞİÏ¢ÁË¡£\n",me);	
+	message_vision("$Nåˆä¸Šçœ¼ç›ï¼Œå®‰å¿ƒä¼‘æ¯äº†ã€‚\n",me);	
 	call_out("me_sleep",1,me);
 	return 1;
 }

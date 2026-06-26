@@ -5,10 +5,10 @@ inherit NPC;
 
 void create()
 {
-       set_name("Ğ¡ÄĞº¢", ({ "kid","tong","nan tong","boy" }));
+       set_name("å°ç”·å­©", ({ "kid","tong","nan tong","boy" }));
        
-set("long","Ñù×Ó¹ÔÇÉÁæÀş£¬Õı°ï×Å´óÈËÃÇ×ö·¹ÄØ£¡\n");
-       set("gender", "ÄĞĞÔ");
+set("long","æ ·å­ä¹–å·§ä¼¶ä¿ï¼Œæ­£å¸®ç€å¤§äººä»¬åšé¥­å‘¢ï¼\n");
+       set("gender", "ç”·æ€§");
        set("per",28);
 	   set("age", 10);
        set("attitude", "peaceful");

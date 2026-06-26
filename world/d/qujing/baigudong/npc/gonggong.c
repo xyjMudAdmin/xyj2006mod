@@ -5,11 +5,11 @@ inherit NPC;
 
 void create()
 {
-  set_name("ÀÏ¹«¹«", ({"gong gong", "gong"}));
-  set("gender", "ÄÐÐÔ");
+  set_name("è€å…¬å…¬", ({"gong gong", "gong"}));
+  set("gender", "ç”·æ€§");
    set("long",@LONG
-°×·¢ÈçÅí×æ£¬²Ô÷×ÈüÊÙÐÇ¡£¶úÖÐÃùÓñÅÍ£¬ÑÛÀï»Ï½ðÐÇ¡£
-ÊÖÖôÁúÍ·¹Õ£¬Éí´©º×÷ÖÇá¡£ÊýÖéÆþÊÖÖÐ£¬¿ÚËÐÄÏÎÞ¾­¡£
+ç™½å‘å¦‚å½­ç¥–ï¼Œè‹é«¯èµ›å¯¿æ˜Ÿã€‚è€³ä¸­é¸£çŽ‰ç£ï¼Œçœ¼é‡Œå¹Œé‡‘æ˜Ÿã€‚
+æ‰‹æ‹„é¾™å¤´æ‹ï¼Œèº«ç©¿é¹¤é«¦è½»ã€‚æ•°ç æŽæ‰‹ä¸­ï¼Œå£è¯µå—æ— ç»ã€‚
 LONG);
   set("age", 90);
   set("con", 20);
@@ -56,7 +56,7 @@ void init()
       present("fu ren",where) ||
       present("gong gong 2",where))
   {
-    if (where->query("short") == "É½Ê¯ÆÂ")
+    if (where->query("short") == "å±±çŸ³å¡")
     {
       load_object("/obj/empty");
       me->move("/obj/empty");
@@ -84,7 +84,7 @@ void greeting (object me, object who)
       environment(who) != environment(me))
   return;
 
-  message_vision ("$N¶Ô$nËµµÀ£º°¦°¦£¬¿É¼ûÎáÐ¡Å®ÀÏÆÞ£¿\n",me,who);
+  message_vision ("$Nå¯¹$nè¯´é“ï¼šå”‰å”‰ï¼Œå¯è§å¾å°å¥³è€å¦»ï¼Ÿ\n",me,who);
 }
 
 void unconcious()
@@ -106,9 +106,9 @@ void check_kill(object me,object who)
   if(who->query_temp("obstacle/baigudong_gonggong_killed"))
          who->set_temp("obstacle/killed_num",who->query_temp("obstacle/killed_num")+1);
   if(who->query_temp("obstacle/killed_num")>=3) who->set_temp("obstacle/baigudong_yao_killed","done");
-  message_vision("\n        Í»È»Ò»Õó¿ñ·ç¹Î¹ý£¬¶ÙÊ±ÎÚÔÆ±ÎÈÕ£¬Ò»¹ÉºÚÆø´ÓÉ½Ê¯ÆÂµÄÆÂ¶¥ÉýÆð¡£\n
-     ÒþÒþÔ¼Ô¼¿´µ½Ò»¸ö¾Þ´óµÄ°×÷¼÷ÃÏÖÉíÆäÖÐ£¬Ö»ÌýËûÒ»ÉùÀäÐ¦£¬¿´ÎÒÔõÃ´ÊÕÊ°Äã£¡\n 
-       Ëµ°Õ£¬¼ÝÆðÒ»Õó¿ñ·çÏòÎ÷¶øÈ¥!\n",who);
+  message_vision("\n        çªç„¶ä¸€é˜µç‹‚é£Žåˆ®è¿‡ï¼Œé¡¿æ—¶ä¹Œäº‘è”½æ—¥ï¼Œä¸€è‚¡é»‘æ°”ä»Žå±±çŸ³å¡çš„å¡é¡¶å‡èµ·ã€‚\n
+     éšéšçº¦çº¦çœ‹åˆ°ä¸€ä¸ªå·¨å¤§çš„ç™½éª·é«…çŽ°èº«å…¶ä¸­ï¼Œåªå¬ä»–ä¸€å£°å†·ç¬‘ï¼Œçœ‹æˆ‘æ€Žä¹ˆæ”¶æ‹¾ä½ ï¼\n 
+       è¯´ç½¢ï¼Œé©¾èµ·ä¸€é˜µç‹‚é£Žå‘è¥¿è€ŒåŽ»!\n",who);
 }
 
 void die()
@@ -120,7 +120,7 @@ void die()
 
   if (ob)
     ob->set_temp("obstacle/baigudong_gonggong_killed",1);
-  message_vision ("\n$NÒ»Éù²Ò½Ð£¬·­µ¹ÔÚµØÉÏ£¬ËÀÁË¡£\n",me);
+  message_vision ("\n$Nä¸€å£°æƒ¨å«ï¼Œç¿»å€’åœ¨åœ°ä¸Šï¼Œæ­»äº†ã€‚\n",me);
   command ("drop long tou");
   corpse = CHAR_D->make_corpse(me,ob);
   corpse->move(where);

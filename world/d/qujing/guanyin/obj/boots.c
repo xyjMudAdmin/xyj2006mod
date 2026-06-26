@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 #include <armor.h>
@@ -6,7 +6,7 @@
 inherit BOOTS;
 
 string *names = ({
-    "ÎÚÆ¤Ñ¥",
+    "ä¹Œçš®é´",
 });
 
 string *ids = ({
@@ -21,7 +21,7 @@ void create()
   if ( clonep() )
      set_default_object(__FILE__);
   else {
-   set("unit", "Ë«");
+   set("unit", "åŒ");
    set("value", 200);
    set("material", "metal");
    set("armor_prop/armor", 10);

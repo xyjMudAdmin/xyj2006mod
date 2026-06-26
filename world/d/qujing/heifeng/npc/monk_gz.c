@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/npc/heshang.c
  
@@ -7,10 +7,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("¹ãÖÇ", ({"guang zhi","monk"}));
-        set("long", "Ò»Î»Ğ¡ºÍÉĞ£¬¿´ÆğÀ´´ÈÉÆµÄºÜ£¬¿ÚÀï»¹²»Í£µÄÓ½¾­¡£\n");
+        set_name("å¹¿æ™º", ({"guang zhi","monk"}));
+        set("long", "ä¸€ä½å°å’Œå°šï¼Œçœ‹èµ·æ¥æ…ˆå–„çš„å¾ˆï¼Œå£é‡Œè¿˜ä¸åœçš„å’ç»ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("attitude", "peaceful");
         set("class", "bonze");
 
@@ -35,7 +35,7 @@ void create()
 
 int accept_fight(object me)
 {
-        command("say ºÃ°É£¬Æö´ê¼¼ÒÕ£¬µãµ½ÎªÖ¹£¡\n");
+        command("say å¥½å§ï¼Œç Œæ“æŠ€è‰ºï¼Œç‚¹åˆ°ä¸ºæ­¢ï¼\n");
         return 1;
 }
 

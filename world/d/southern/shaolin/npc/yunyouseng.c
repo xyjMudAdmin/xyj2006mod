@@ -6,10 +6,10 @@ inherit NPC;
 void create()
 {
 
-	set_name("ÔÆÓÎÉ®ÈË", ({"yunyou seng", "seng"}));
-	set("gender", "ÄĞĞÔ" );
+	set_name("äº‘æ¸¸åƒ§äºº", ({"yunyou seng", "seng"}));
+	set("gender", "ç”·æ€§" );
 	set("age", 35);
-	set("long", "Ò»Î»ÔÆÓÎÉ®ÈË£¬ÉñÇéäìÈ÷£¬ÂúÁ³°ÁÆø¡£\n");
+	set("long", "ä¸€ä½äº‘æ¸¸åƒ§äººï¼Œç¥æƒ…æ½‡æ´’ï¼Œæ»¡è„¸å‚²æ°”ã€‚\n");
 	set("class", "bonze");
 	set("attitude", "peaceful");
 
@@ -41,7 +41,7 @@ void create()
 	carry_object("/d/nanhai/obj/sengpao.c")->wear();
 
        set("inquiry", ([
-                "name"     : "ÔÚÏÂ·¨ÃûÒÑ¾­¼Ç²»ÇåÁË¡£",
+                "name"     : "åœ¨ä¸‹æ³•åå·²ç»è®°ä¸æ¸…äº†ã€‚",
          ]) );
 
         set("chat_msg", ({

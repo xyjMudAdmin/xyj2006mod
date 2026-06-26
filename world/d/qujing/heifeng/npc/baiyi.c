@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ÑıÉñÖ®Õù £±¡££°
+//  å¦–ç¥ä¹‹äº‰ ï¼‘ã€‚ï¼
 //  by happ@YSZZ 2000.4.5
 //  /d/qujing/heifeng/npc/baiyi.c
  
@@ -8,10 +8,10 @@ inherit NPC;
 
 void create()
 {
-        set_name("°×ÒÂĞãÊ¿", ({"baiyi xiushi","xiu shi"}));
-        set("long", "Ò»Î»Éí²ÄºÜÃçÌõµÄÄĞ×Ó¡£\n");
+        set_name("ç™½è¡£ç§€å£«", ({"baiyi xiushi","xiu shi"}));
+        set("long", "ä¸€ä½èº«æå¾ˆè‹—æ¡çš„ç”·å­ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
+        set("gender", "ç”·æ€§");
         set("attitude", "peaceful");
 
         set("age", 80);
@@ -52,9 +52,9 @@ void kill_ob(object ob)
 void die()
 {
 
-        message_vision(HIY"°×ÒÂĞãÊ¿·­ÁË¸öÉí£¬ËÀÁË¡£\n",this_object());
-        message_vision("Ö»¼ûÒ»Ìõ°×»¨ÉßÂäÔÚµØÉÏ¡£\n"NOR,this_object());
-        this_object()->set_name("°×»¨Éß",({"baihua she","snake"}));
+        message_vision(HIY"ç™½è¡£ç§€å£«ç¿»äº†ä¸ªèº«ï¼Œæ­»äº†ã€‚\n",this_object());
+        message_vision("åªè§ä¸€æ¡ç™½èŠ±è›‡è½åœ¨åœ°ä¸Šã€‚\n"NOR,this_object());
+        this_object()->set_name("ç™½èŠ±è›‡",({"baihua she","snake"}));
         ::die();
 }
     

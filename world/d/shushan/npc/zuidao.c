@@ -1,5 +1,5 @@
 // modified by vikee 2000.11
-//¡¾ÊñÉ½½£ÅÉ¡¿dhxy-evil 2000.7.5
+//ã€èœ€å±±å‰‘æ´¾ã€‘dhxy-evil 2000.7.5
 #include <ansi.h>
 
 inherit NPC;
@@ -11,12 +11,12 @@ void attempt_apprentice(object ob);
 
 void create()
 {
-        set_name(HIC"×íµÀÊ¿"NOR, ({ "zui daoshi", "daoshi", "zui" }));
+        set_name(HIC"é†‰é“å£«"NOR, ({ "zui daoshi", "daoshi", "zui" }));
         set("long", 
-"×íµÀÊ¿ÊÇÕÆÃÅÈËµÄÊ¦µÜ£¬ÒòÎªºÃ¾Æ£¬ËùÒÔ×ö²»ÁËÕÆÃÅ¡£\n");
+"é†‰é“å£«æ˜¯æŒé—¨äººçš„å¸ˆå¼Ÿï¼Œå› ä¸ºå¥½é…’ï¼Œæ‰€ä»¥åšä¸äº†æŒé—¨ã€‚\n");
 
-        set("gender", "ÄĞĞÔ");
-set("title","ÊñÉ½ÅÉ");
+        set("gender", "ç”·æ€§");
+set("title","èœ€å±±æ´¾");
         set("age", 58);
         set("attitude", "peaceful");
         set("str", 20);
@@ -58,7 +58,7 @@ map_skill("parry", "yujianshu");
 map_skill("sword", "yujianshu");
         map_skill("unarmed", "hunyuan-zhang");
 
-        create_family("ÊñÉ½ÅÉ", 5, "µÜ×Ó");
+        create_family("èœ€å±±æ´¾", 5, "å¼Ÿå­");
 
         set("chat_chance_combat", 50);
         set("chat_msg_combat", ({
@@ -68,9 +68,9 @@ map_skill("sword", "yujianshu");
    add_temp("apply/damage", 15);
    add_temp("apply/armor", 40);
    set("inquiry", ([
-   "È¥ÕòÑıËş"     : (: ask_me :),
-   "ÁéÌ¨¹ÛÀñ": (: begin_go :), 
-   "¾ÆÉñ"     : (: ask_jiu :),
+   "å»é•‡å¦–å¡”"     : (: ask_me :),
+   "çµå°è§‚ç¤¼": (: begin_go :), 
+   "é…’ç¥"     : (: ask_jiu :),
 ]) );
         setup();
         carry_object("d/obj/cloth/daopao")->wear();
@@ -81,42 +81,42 @@ void attempt_apprentice(object ob)
 {
         if ((int)ob->query_int() < 30) 
         {
-                command("say ÒÀÎÒ¿´" + RANK_D->query_respect(ob) + "µÄ×ÊÖÊËÆºõ²»ÊÊºÏÑ§ÎÒÊñÉ½½£ÅÉÎä¹¦£¿");
+                command("say ä¾æˆ‘çœ‹" + RANK_D->query_respect(ob) + "çš„èµ„è´¨ä¼¼ä¹ä¸é€‚åˆå­¦æˆ‘èœ€å±±å‰‘æ´¾æ­¦åŠŸï¼Ÿ");
                 return;
         }
         if ( ob->query("daoxing") < 150000) {
-                command("say " + RANK_D->query_respect(ob) + "µÄµÀĞĞÊÇ²»ÊÇµÍµÄµã£¿");
+                command("say " + RANK_D->query_respect(ob) + "çš„é“è¡Œæ˜¯ä¸æ˜¯ä½çš„ç‚¹ï¼Ÿ");
                 return;
         }
-        command("say ºÃ°É£¬ÎÒ¾ÍÊÕÏÂÄãÁË¡£");
+        command("say å¥½å§ï¼Œæˆ‘å°±æ”¶ä¸‹ä½ äº†ã€‚");
         command("recruit " + ob->query("id"));
 }
 int ask_me()
 {
         object ob=this_player();
-if(ob->query("family/family_name") != "ÊñÉ½ÅÉ")
+if(ob->query("family/family_name") != "èœ€å±±æ´¾")
         {
-        command("say ÄãÓÖ²»ÊÇÊñÉ½½£ÅÉµÄ£¬Ë­¹ÜÄã£¡");
+        command("say ä½ åˆä¸æ˜¯èœ€å±±å‰‘æ´¾çš„ï¼Œè°ç®¡ä½ ï¼");
         return 1;
         }
         if(ob->query("nyj/shushan")=="done")
         {
-          command("say ÄãÊÇ²»ÊÇ¼Ç´íÁË£¬Õâ¸öÎÊÌâÄãÎÊ¹ıµÄÁË°É£¡");
+          command("say ä½ æ˜¯ä¸æ˜¯è®°é”™äº†ï¼Œè¿™ä¸ªé—®é¢˜ä½ é—®è¿‡çš„äº†å§ï¼");
           return 1;
         }
         if(ob->query("family/master_name")!= this_object()->query("name"))
         {
-        command("say ÄãÓÖ²»ÊÇÎÒµÄÍ½µÜ£¬Ë­¹ÜÄã£¡");
+        command("say ä½ åˆä¸æ˜¯æˆ‘çš„å¾’å¼Ÿï¼Œè°ç®¡ä½ ï¼");
         return 1;
         }
         command("sigh");
         if(ob->query("combat_exp",1)< 500000)
-        return notify_fail("ÄãµÄµÀĞĞÌ«µÍ£¬»¹ÊÇ²»ÒªÈ¥ËÍËÀ°É£¡");
-        command("say ºÃ°É£¬¿´À´ÎÒÊÇÀ¹²»×¡ÄãÁË£¬ÄãÈ¥°É£¡");
+        return notify_fail("ä½ çš„é“è¡Œå¤ªä½ï¼Œè¿˜æ˜¯ä¸è¦å»é€æ­»å§ï¼");
+        command("say å¥½å§ï¼Œçœ‹æ¥æˆ‘æ˜¯æ‹¦ä¸ä½ä½ äº†ï¼Œä½ å»å§ï¼");
         if(!ob->query("shushan/jiushen_master"))
         {
         ob->set("shushan/jiushen_master",1);
-        command("say ÕâÒ»ÕĞ¾ÆÉñ£¬ÊÇÎªÊ¦Î¨Ò»ÄÜ¸øÄãµÄ£¬¾ø²»±ÈÈÎºÎ·¨Êõ²î£¡ËüÓ¦¸Ã¿ÉÒÔ°ïÄã±£ÃüµÄ£¡");
+        command("say è¿™ä¸€æ‹›é…’ç¥ï¼Œæ˜¯ä¸ºå¸ˆå”¯ä¸€èƒ½ç»™ä½ çš„ï¼Œç»ä¸æ¯”ä»»ä½•æ³•æœ¯å·®ï¼å®ƒåº”è¯¥å¯ä»¥å¸®ä½ ä¿å‘½çš„ï¼");
         }
         ob->set("shushan/ask_zuidao_go", 1);
     return 1;
@@ -125,25 +125,25 @@ if(ob->query("family/family_name") != "ÊñÉ½ÅÉ")
 int ask_jiu()
 {
         object ob=this_player();
-if(ob->query("family/family_name") != "ÊñÉ½ÅÉ")
+if(ob->query("family/family_name") != "èœ€å±±æ´¾")
         {
-        command("say ÄãÓÖ²»ÊÇÊñÉ½½£ÅÉµÄ£¬Ñ§Ëü×öÊ²Ã´?");
+        command("say ä½ åˆä¸æ˜¯èœ€å±±å‰‘æ´¾çš„ï¼Œå­¦å®ƒåšä»€ä¹ˆ?");
         return 1;
         }
         if(ob->query("family/master_name")!= this_object()->query("name"))
         {
-        command("say ÄãÓÖ²»ÊÇÎÒµÄÍ½µÜ£¬Ë­¹ÜÄã£¡");
+        command("say ä½ åˆä¸æ˜¯æˆ‘çš„å¾’å¼Ÿï¼Œè°ç®¡ä½ ï¼");
         return 1;
         }
         if(!ob->query("shushan/jiushen_master"))
         {
         ob->set("shushan/jiushen_master",1);
-        command("say ÕâÒ»ÕĞ¾ÆÉñ£¬ÊÇÎªÊ¦Î¨Ò»ÄÜ¸øÄãµÄ£¬¾ø²»±ÈÈÎºÎ·¨Êõ²î£¡ËüÓ¦¸Ã¿ÉÒÔ°ïÄã±£ÃüµÄ£¡");
+        command("say è¿™ä¸€æ‹›é…’ç¥ï¼Œæ˜¯ä¸ºå¸ˆå”¯ä¸€èƒ½ç»™ä½ çš„ï¼Œç»ä¸æ¯”ä»»ä½•æ³•æœ¯å·®ï¼å®ƒåº”è¯¥å¯ä»¥å¸®ä½ ä¿å‘½çš„ï¼");
         ob->set("shushan/ask_zuidao_go", 1);
         return 1;
 	} else
 	{
-        command("say ÕâÒ»ÕĞ¾ÆÉñ£¬ÎÒ²»ÊÇÒÑ¾­´«¸øÄãÁËÂğ?");
+        command("say è¿™ä¸€æ‹›é…’ç¥ï¼Œæˆ‘ä¸æ˜¯å·²ç»ä¼ ç»™ä½ äº†å—?");
         return 1;
 	}
 }
@@ -157,10 +157,10 @@ int begin_go()
 	
 	if (me->query_temp("fangcun/panlong_shushan_jiujianxian")=="begin")
 	{
-        message_vision("\n¾Æ½£ÏÉÒ£ÍûÌì±ßµÀ£º¾Æ,¾Æ,¾Æ,´Ë¾ÆÖ»Ó¦ÌìÉÏÓĞ£¡\n"NOR,me);
+        message_vision("\né…’å‰‘ä»™é¥æœ›å¤©è¾¹é“ï¼šé…’,é…’,é…’,æ­¤é…’åªåº”å¤©ä¸Šæœ‰ï¼\n"NOR,me);
 		return 1;
     }
-    message_vision("\n¾Æ½£ÏÉÌ¾µÀ£º¾Æ,¾Æ,¾Æ,ÃÀ¾Æ´©³¦¹ı,Ğ¦Ì¾ÊÀ¼äÇé£¡\n"NOR,me);
+    message_vision("\né…’å‰‘ä»™å¹é“ï¼šé…’,é…’,é…’,ç¾é…’ç©¿è‚ è¿‡,ç¬‘å¹ä¸–é—´æƒ…ï¼\n"NOR,me);
     me->set_temp("fangcun/panlong_shushan_jiujianxian","begin");
 	return 1;
 }
@@ -182,7 +182,7 @@ object jiudai,pass;
 string liquid_name;
 string liquid_type;
 object me = this_object();
-liquid_name = YEL"ÏÉ¾Æ"NOR;
+liquid_name = YEL"ä»™é…’"NOR;
 liquid_type = "alcohol";
   if ((string)ob->query("liquid/type")!="alcohol")
    {
@@ -193,26 +193,26 @@ liquid_type = "alcohol";
   
   if (ob->query("liquid/remaining") == 0)
   {
-    message_vision ("$NÒ¡ÁËÒ»ÏÂÍ·£¬ËµµÀ£º¿ÕµÄ,ÄÃÀ´Æ­ÈËÂğ?\n",me);
+    message_vision ("$Næ‘‡äº†ä¸€ä¸‹å¤´ï¼Œè¯´é“ï¼šç©ºçš„,æ‹¿æ¥éª—äººå—?\n",me);
     call_out ("return_ob",1,ob,who);
     return 1;
   }
   if (ob->query("liquid/name") != liquid_name)
   {
-    message_vision ("$NÒ¡ÁËÒ»ÏÂÍ·£¬ËµµÀ£ºÕâÖÖ¾ÆÒ²³ÆµÃÉÏºÃ¾Æ?\n",me);
+    message_vision ("$Næ‘‡äº†ä¸€ä¸‹å¤´ï¼Œè¯´é“ï¼šè¿™ç§é…’ä¹Ÿç§°å¾—ä¸Šå¥½é…’?\n",me);
     call_out ("return_ob",1,ob,who);
     return 1;
   }
   if(!who->query_temp("yaochi_fill"))
   {
-	   message_vision ("$NÒ¡ÁËÒ¡Í·£¬ËµµÀ£ºÕâ²»ÊÇÆ¾Äã×Ô¼ºµÄ±¾ÊÂÄÃµ½µÄ¾Æ£¡\n",me);
+	   message_vision ("$Næ‘‡äº†æ‘‡å¤´ï¼Œè¯´é“ï¼šè¿™ä¸æ˜¯å‡­ä½ è‡ªå·±çš„æœ¬äº‹æ‹¿åˆ°çš„é…’ï¼\n",me);
     call_out ("return_ob",1,ob,who);
     return 1;
     
   }
  
-  message_vision (HIW"$NÒ»¿ÚÆøºÈ¸ÉÁËÏÉ¾Æ¿ª»³´óĞ¦µÀ£ººÃ¾Æ,ºÃ¾Æ£¡" + RANK_D->query_respect(ob) + ",Õâ¸ö¶«Î÷ÄãÄÃÈ¥,¹ş¹ş,ÕæÊÇºÃ¾Æ°¡£¡\n"NOR,me);
-  message_vision ("$N¸øÄãÒ»¸ö¿Õ¾ÆºùÂ«.\n"NOR,me);
+  message_vision (HIW"$Nä¸€å£æ°”å–å¹²äº†ä»™é…’å¼€æ€€å¤§ç¬‘é“ï¼šå¥½é…’,å¥½é…’ï¼" + RANK_D->query_respect(ob) + ",è¿™ä¸ªä¸œè¥¿ä½ æ‹¿å»,å“ˆå“ˆ,çœŸæ˜¯å¥½é…’å•Šï¼\n"NOR,me);
+  message_vision ("$Nç»™ä½ ä¸€ä¸ªç©ºé…’è‘«èŠ¦.\n"NOR,me);
   pass=new("/d/shushan/obj/jiujianxian-pass");
   pass->move(who);
   return 1;

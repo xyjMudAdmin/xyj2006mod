@@ -1,13 +1,13 @@
-// ²¹ÌìÌ¨
+// è¡¥å¤©å°
 // writted by mind 2001/2
 inherit ROOM;
 void create()
 {
-        set("short", "Å®æ´²¹ÌìÌ¨");
+        set("short", "å¥³å¨²è¡¥å¤©å°");
         set("long", @LONG
-ÕâÀïÊÇÀ¥ÂØ¼«áÛÒ»¿é¸ßËÊµÄÑÒ±Ú¡£µØÉÏÆÌÂúÁËÒ»¶ÑÓÖÒ»¶ÑÆæĞÎ¹Ö×´É«²Ê°ßìµµÄ
-²ĞÑÒËéÊ¯£¬ÕâĞ©²¹ÌìÊ¯£¨stone£©ÓÖÈÛÈÚÔÚÒ»Æğ£¬ÔÚÑ©É«Ó³ÕÕÏÂÒç²ÊÁ÷¹â¡£Ğí¶à
-ÇóÏÉºÃµÀÏò·ğÖ®ÈËÔÚÕâÀïÎüÈ¡ÌìµØÈÕÔÂ¾«»ª£¬ÒÔÖ¤ÕıµÀ¡£
+è¿™é‡Œæ˜¯æ˜†ä»‘æå·…ä¸€å—é«˜è€¸çš„å²©å£ã€‚åœ°ä¸Šé“ºæ»¡äº†ä¸€å †åˆä¸€å †å¥‡å½¢æ€ªçŠ¶è‰²å½©æ–‘æ–“çš„
+æ®‹å²©ç¢çŸ³ï¼Œè¿™äº›è¡¥å¤©çŸ³ï¼ˆstoneï¼‰åˆç†”èåœ¨ä¸€èµ·ï¼Œåœ¨é›ªè‰²æ˜ ç…§ä¸‹æº¢å½©æµå…‰ã€‚è®¸å¤š
+æ±‚ä»™å¥½é“å‘ä½›ä¹‹äººåœ¨è¿™é‡Œå¸å–å¤©åœ°æ—¥æœˆç²¾åï¼Œä»¥è¯æ­£é“ã€‚
 LONG
         );
         set("butian-force_practice",1);
@@ -17,8 +17,8 @@ set("objects", ([ /* sizeof() == 2 */
   "down" : __DIR__"fabao-room",
 ]));
         set("item_desc", ([
-                "stone": "ÈÛÈÚÔÚÒ»ÆğµÄÊ¯Í·£¬Ï¸Ï¸ÁÑ·ìÖ®¼äÓĞ¶«Î÷ÉÁÉÁ·¢¹â¡£
-ÄãËÆºõÒ²¿ÉÒÔÔÚÕâÀïÓÃÎäÆ÷ÇË£¨qiao£©³öÔ¶¹ÅÊ±´úµÄÅ®æ´Ê¯¡£\n"
+                "stone": "ç†”èåœ¨ä¸€èµ·çš„çŸ³å¤´ï¼Œç»†ç»†è£‚ç¼ä¹‹é—´æœ‰ä¸œè¥¿é—ªé—ªå‘å…‰ã€‚
+ä½ ä¼¼ä¹ä¹Ÿå¯ä»¥åœ¨è¿™é‡Œç”¨æ­¦å™¨æ’¬ï¼ˆqiaoï¼‰å‡ºè¿œå¤æ—¶ä»£çš„å¥³å¨²çŸ³ã€‚\n"
         ]) );
         
         setup();
@@ -30,32 +30,32 @@ add_action("do_qiao","qiao");
 int do_qiao(string arg)
 {
 object me,weapon;
-if(!arg ) return notify_fail("ÄãÒªÓÃÊ²Ã´ÎäÆ÷ÇËÅ®æ´Ê¯£¿\n");
+if(!arg ) return notify_fail("ä½ è¦ç”¨ä»€ä¹ˆæ­¦å™¨æ’¬å¥³å¨²çŸ³ï¼Ÿ\n");
 me=this_player();
-if(!(weapon = present(arg,me))) return notify_fail("ÄãÉíÉÏËÆºõÃ»ÓĞÕâÑù¶«Î÷£¡\n");
-if(!weapon->query("weapon_prop")) return notify_fail(weapon->name()+"ËÆºõ²¢²»ÊÇÒ»ÖÖÎäÆ÷£¡\n");
-if(!weapon->query("equipped")) return notify_fail("Äã²¢Ã»ÓĞ½«"+weapon->name()+"ÎÕÔÚÊÖÖĞ¡£\n");
-if(weapon->query("no_give")) return notify_fail("ÕâÃ´±¦¹óµÄ¶«Î÷ÄÃÀ´ÇËÊ¯Í·£¿Ì«ÀË·ÑÁË°É£¿\n");
-message_vision("$NÓÃ¾¡È«Á¦£¬½«ÊÖÖĞµÄ"+weapon->name()+"²åÈëÁÑ·ìÖĞÊ¹¾¢Ò»ÇË¡£\n",me);
+if(!(weapon = present(arg,me))) return notify_fail("ä½ èº«ä¸Šä¼¼ä¹æ²¡æœ‰è¿™æ ·ä¸œè¥¿ï¼\n");
+if(!weapon->query("weapon_prop")) return notify_fail(weapon->name()+"ä¼¼ä¹å¹¶ä¸æ˜¯ä¸€ç§æ­¦å™¨ï¼\n");
+if(!weapon->query("equipped")) return notify_fail("ä½ å¹¶æ²¡æœ‰å°†"+weapon->name()+"æ¡åœ¨æ‰‹ä¸­ã€‚\n");
+if(weapon->query("no_give")) return notify_fail("è¿™ä¹ˆå®è´µçš„ä¸œè¥¿æ‹¿æ¥æ’¬çŸ³å¤´ï¼Ÿå¤ªæµªè´¹äº†å§ï¼Ÿ\n");
+message_vision("$Nç”¨å°½å…¨åŠ›ï¼Œå°†æ‰‹ä¸­çš„"+weapon->name()+"æ’å…¥è£‚ç¼ä¸­ä½¿åŠ²ä¸€æ’¬ã€‚\n",me);
 weapon->unequip();
 weapon->set("weapon_prop",0);
 weapon->save();
 me->reset_action();
-message_vision("Ö»Ìı¼û¡±îõ¡°µÄÒ»Éù£¬$NÊÖÖĞµÄ"+weapon->name()+"Ó¦Éù¶ø¶Ï£¡\n",me);
-weapon->set("name","¶ÏµôµÄ" + weapon->query("name"));
+message_vision("åªå¬è§â€é“›â€œçš„ä¸€å£°ï¼Œ$Næ‰‹ä¸­çš„"+weapon->name()+"åº”å£°è€Œæ–­ï¼\n",me);
+weapon->set("name","æ–­æ‰çš„" + weapon->query("name"));
 weapon->set("value",0);
 weapon->set("no_drop",0);
 if(random(30))
-tell_object(this_object(),"ÈÛÈÚÔÚÒ»ÆğµÄÊ¯Í·ËÆºõÓĞĞ©ËÉ¶¯£¬ÁÑ·ì¸ü´óÁË£¡\n");
+tell_object(this_object(),"ç†”èåœ¨ä¸€èµ·çš„çŸ³å¤´ä¼¼ä¹æœ‰äº›æ¾åŠ¨ï¼Œè£‚ç¼æ›´å¤§äº†ï¼\n");
 else
 {
-tell_object(this_object(),"Ò»¿ÅĞ¡Ğ¡µÄÎå²ÊÊ¯×Ó´ÓÁÑ·ìÖĞµôÁË³öÀ´£¡\n");
+tell_object(this_object(),"ä¸€é¢—å°å°çš„äº”å½©çŸ³å­ä»è£‚ç¼ä¸­æ‰äº†å‡ºæ¥ï¼\n");
 weapon = new(__DIR__"obj/butian_stone");
 weapon->move(this_object());
 }
-if(!me->query("m_success/²¹ÌìÊ¯"))
+if(!me->query("m_success/è¡¥å¤©çŸ³"))
         {
-                me->set("m_success/²¹ÌìÊ¯",1);
+                me->set("m_success/è¡¥å¤©çŸ³",1);
                 me->add("potential",500+random(500));
         }
 me->start_busy(2);

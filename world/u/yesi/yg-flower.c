@@ -14,8 +14,8 @@ void set_skills(int max_value, int level)
 	set_skill("moondance", guai_value+random(16));
 	set_skill("whip", guai_value+random(16));
 	set_skill("jueqingbian", guai_value+random(16));
-        set("title", "ÌìÅ®É¢»¨");
-        set("gender", "Å®ĞÔ");
+        set("title", "å¤©å¥³æ•£èŠ±");
+        set("gender", "å¥³æ€§");
 	set_skill("moonforce", guai_value+random(16));
 	set_skill("literate", 180);
 	set_skill("moonshentong", guai_value+20+random(16));
@@ -25,7 +25,7 @@ void set_skills(int max_value, int level)
 	map_skill("whip", "jueqingbian");
 	map_skill("parry", "jueqingbian");
 	map_skill("dodge", "moondance");
-	create_family("ÔÂ¹¬",3 , "µÜ×Ó");
+	create_family("æœˆå®«",3 , "å¼Ÿå­");
 	set("chat_chance_combat", 70);
         set("chat_msg_combat", ({
         (: perform_action,"unarmed", "flower" :),

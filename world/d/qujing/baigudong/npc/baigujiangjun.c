@@ -5,8 +5,8 @@ inherit NPC;
 
 void create()
 {
-  set_name("°×¹Ç½«¾ü", ({"baigu jiangjun", "jiangjun"}));
-  set("gender", "ÄÐÐÔ");
+  set_name("ç™½éª¨å°†å†›", ({"baigu jiangjun", "jiangjun"}));
+  set("gender", "ç”·æ€§");
   set("age", 55);
   set("per",10);
   set("attitude", "friendly");
@@ -65,7 +65,7 @@ void greeting(object ob)
     if (! ob->query_temp("people_kill"))
      {
       command("consider "+ob->query("id"));
-      message_vision ("$NµÀ£ººÃ¾ÃÃ»³ÔÈËÈâ£¬Ïë²»µ½½ñÌìËÍÉÏÃÅÀ´ÁË£¡\n",this_object());
+      message_vision ("$Né“ï¼šå¥½ä¹…æ²¡åƒäººè‚‰ï¼Œæƒ³ä¸åˆ°ä»Šå¤©é€ä¸Šé—¨æ¥äº†ï¼\n",this_object());
       command("spank");
      }
      this_object()->kill_ob(ob);

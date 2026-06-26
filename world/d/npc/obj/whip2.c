@@ -7,13 +7,13 @@ inherit WHIP;
 
 void create()
 {
-        set_name(HIR"ÁÒ»ğ±Ş"NOR, ({"liehuo bian","whip"}));
+        set_name(HIR"çƒˆç«é­"NOR, ({"liehuo bian","whip"}));
         set_weight(6000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long",YEL"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÁÒ»ğ±Ş\n"NOR);
-                set("unit", "Ìõ");
+                set("long",YEL"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šçƒˆç«é­\n"NOR);
+                set("unit", "æ¡");
                 set("no_put",1);
                 set("value", 0);
                 set("no_zm",1);

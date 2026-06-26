@@ -8,20 +8,20 @@ inherit MACE;
 
 void create()
 {
-  set_name(YEL"³ıÄ§ïµ"NOR, ({"chumo mace", "mace"}));
+  set_name(YEL"é™¤é­”é”"NOR, ({"chumo mace", "mace"}));
   set_weight(6000);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "¸ù");
+    set("unit", "æ ¹");
     set("value", 0);
     set("no_put",1);
     set("no_zm",1);
 //    set("no_give",1);
     set("material", "iron");
-    set("long", CYN"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£º³ıÄ§ïµ\n"NOR);
-    set("wield_msg", "$N²ÙÆğÒ»¸ù$n£¬Ò»¹É"+MAG"×ÏÆø"NOR+"»º»º´Ó$NÉíÉÏÉıÆğ¡£\n");
-    set("unwield_msg", "$N½«$n±ğ»ØÑü¼ä,ÖÜÎ§µÄ"+MAG"×ÏÆø"NOR+"½¥½¥µ­ÁËÏÂÀ´¡£\n");
+    set("long", CYN"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šé™¤é­”é”\n"NOR);
+    set("wield_msg", "$Næ“èµ·ä¸€æ ¹$nï¼Œä¸€è‚¡"+MAG"ç´«æ°”"NOR+"ç¼“ç¼“ä»$Nèº«ä¸Šå‡èµ·ã€‚\n");
+    set("unwield_msg", "$Nå°†$nåˆ«å›è…°é—´,å‘¨å›´çš„"+MAG"ç´«æ°”"NOR+"æ¸æ¸æ·¡äº†ä¸‹æ¥ã€‚\n");
   }
   
   init_mace(100+random(100));

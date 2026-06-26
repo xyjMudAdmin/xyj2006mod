@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-        set_name(HIM"Æß"+HIR"²Ê"+HIC"Ë®"+HIY"¾§"+HIG"Ê¯"NOR, ({"jingshi", "shi", "shui jing"}));
+        set_name(HIM"ä¸ƒ"+HIR"å½©"+HIC"æ°´"+HIY"æ™¶"+HIG"çŸ³"NOR, ({"jingshi", "shi", "shui jing"}));
 	set_weight(1);
 	if( clonep() )
     		set_default_object(__FILE__);
@@ -14,9 +14,9 @@ void create()
 		set("no_put",1);
 		set("no_get",1);
 		set("value",0);
-		set("unit","¿Å");
+		set("unit","é¢—");
 		set("long",
-"Ò»¿ÅÆßÀâË®¾§£¬ÔÚÑô¹âÕÕÉäÏÂÉ¢·¢×Å"+HIM"Æß"+HIR"²Ê"+HIC"¹â"+HIG"Ã¢¡£\n"NOR);
+"ä¸€é¢—ä¸ƒæ£±æ°´æ™¶ï¼Œåœ¨é˜³å…‰ç…§å°„ä¸‹æ•£å‘ç€"+HIM"ä¸ƒ"+HIR"å½©"+HIC"å…‰"+HIG"èŠ’ã€‚\n"NOR);
 	}
 	set("is_monitored",1);
 	setup();
@@ -48,7 +48,7 @@ void destruct_me(object where, object me)
 	object pearl;
         if( pearl=new("/d/npc/obj/jingshi"))
         	pearl->move(where);
-	message_vision("$NÊÖÖĞµÄ$nÍ»·¢"HIM"Æß"HIC"²Ê"HIY"Ö®"HIG"¹â£¬Ò»µÀÏ¼¹â¹ıºó±ãÊ§È¥ÁËÑÕÉ«¡£\n"NOR,where,me);
+	message_vision("$Næ‰‹ä¸­çš„$nçªå‘"HIM"ä¸ƒ"HIC"å½©"HIY"ä¹‹"HIG"å…‰ï¼Œä¸€é“éœå…‰è¿‡åä¾¿å¤±å»äº†é¢œè‰²ã€‚\n"NOR,where,me);
 	destruct(me);
 }
 

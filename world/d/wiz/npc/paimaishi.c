@@ -1,4 +1,4 @@
-// ÅÄÂôÊ¦
+// æ‹å–å¸ˆ
 
 inherit NPC;
 #include <ansi.h>;
@@ -11,13 +11,13 @@ int delete_ob(int num);
 string to_ch(int money);
 void create()
 {
-        set_name("ÅÄÂôÊ¦", ({ "paimai shi", "ji", "shi" }) );
-		set("nickname", HIW "ÌìÏÂµÚÒ»´¸" NOR);
-        set("gender", "ÄĞĞÔ");
+        set_name("æ‹å–å¸ˆ", ({ "paimai shi", "ji", "shi" }) );
+		set("nickname", HIW "å¤©ä¸‹ç¬¬ä¸€é”¤" NOR);
+        set("gender", "ç”·æ€§");
         set("age", 45);
         set("no_get", 1);
         set("long",
-                "ÕâÊÇÒ»Î»Êİ¸ßµÄÖĞÄêÈË£¬ÒòÎª¹«ÕıÎŞË½¶ø±»ÍÆÎªÌìÏÂµÚÒ»ÅÄÂôÊ¦¡£\n");
+                "è¿™æ˜¯ä¸€ä½ç˜¦é«˜çš„ä¸­å¹´äººï¼Œå› ä¸ºå…¬æ­£æ— ç§è€Œè¢«æ¨ä¸ºå¤©ä¸‹ç¬¬ä¸€æ‹å–å¸ˆã€‚\n");
         set("combat_exp",600000);
         set("shen", 0);
 	    set("attitude", "friendly");
@@ -71,33 +71,33 @@ int do_paimai(string arg)
 	who=this_player();
 	
 	if( who->is_busy() )
-         return notify_fail("ÄãµÄ¶¯×÷»¹Ã»ÓĞÍê³É£¬²»ÄÜÌá½»ÎïÆ·½øĞĞÅÄÂô¡£\n");
+         return notify_fail("ä½ çš„åŠ¨ä½œè¿˜æ²¡æœ‰å®Œæˆï¼Œä¸èƒ½æäº¤ç‰©å“è¿›è¡Œæ‹å–ã€‚\n");
 	if( who->query_condition("auction_forbindden"))
-		return notify_fail("ÄãÄ¿Ç°²»ÄÜ²ÎÓëÅÄÂô¡£\n");
+		return notify_fail("ä½ ç›®å‰ä¸èƒ½å‚ä¸æ‹å–ã€‚\n");
     if( !arg || sscanf(arg, "%s with %d",id, money)!=2 )
-		return notify_fail("Ö¸Áî¸ñÊ½£ºpaimai <ÎïÆ·id> with <µ×¼Û(silverÎªµ¥Î»)> \n");
+		return notify_fail("æŒ‡ä»¤æ ¼å¼ï¼špaimai <ç‰©å“id> with <åº•ä»·(silverä¸ºå•ä½)> \n");
 	if( !ob=present(id, who))
-		return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+		return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
 	if( ob->query("money_id") )	
-		return notify_fail("ÄãÒªÅÄÂô¡¸Ç®¡¹£¿\n");
+		return notify_fail("ä½ è¦æ‹å–ã€Œé’±ã€ï¼Ÿ\n");
 	if (ob->query("value")<10 || money==0)
-		return notify_fail("ÅÄÂôÊ¦ËµµÀ£ºÕâ¼ş¶«Î÷²»ÖµÇ®£¬Äã¾Í±ğÂôÁË£¡\n");
+		return notify_fail("æ‹å–å¸ˆè¯´é“ï¼šè¿™ä»¶ä¸œè¥¿ä¸å€¼é’±ï¼Œä½ å°±åˆ«å–äº†ï¼\n");
 	if (ob->query("no_sell")&&!ob->query("can_auction"))
-		return notify_fail("ÅÄÂôÊ¦ËµµÀ£ºÕâÑù¶«Î÷²»ÄÜÅÄÂôÁË£¡\n");
+		return notify_fail("æ‹å–å¸ˆè¯´é“ï¼šè¿™æ ·ä¸œè¥¿ä¸èƒ½æ‹å–äº†ï¼\n");
 	if (ob->query("no_drop")&&!ob->query("can_auction"))
-		return notify_fail("ÅÄÂôÊ¦ËµµÀ£ºÈÓ²»µôµÄ¶«Î÷ÏëÀ´Âô£¬Äãµ±ÎÒÕâÀïÊÇÀ¬»ø¶Ñ°¡£¡\n");
+		return notify_fail("æ‹å–å¸ˆè¯´é“ï¼šæ‰”ä¸æ‰çš„ä¸œè¥¿æƒ³æ¥å–ï¼Œä½ å½“æˆ‘è¿™é‡Œæ˜¯åƒåœ¾å †å•Šï¼\n");
 	if( ob->query_unique() && !ob->query("can_auction") )
-		return notify_fail("ÅÄÂôÊ¦ËµµÀµÄËµ£ºÕâÊÇ¹ÂÆ·°¡£¬ÎÒÃÇÕâÀï¿É²»¸Ò³Ğ½ÓÕâ¸öÂòÂôÁË£¡\n");
+		return notify_fail("æ‹å–å¸ˆè¯´é“çš„è¯´ï¼šè¿™æ˜¯å­¤å“å•Šï¼Œæˆ‘ä»¬è¿™é‡Œå¯ä¸æ•¢æ‰¿æ¥è¿™ä¸ªä¹°å–äº†ï¼\n");
     if(money<(100+ob->query("value")/100))
-		return notify_fail("ÅÄÂôÊ¦ËµµÀ£ºÄúÏë×öÅâ±¾ÉúÒâ£¬ºÙºÙ£¬Äú²Æ´óÆø´ÖÎŞËùÎ½£¬Ğ¡µêµÄÉùÓş¿ÉÊÇÒªÊÜËğµÄ¡£\n");
+		return notify_fail("æ‹å–å¸ˆè¯´é“ï¼šæ‚¨æƒ³åšèµ”æœ¬ç”Ÿæ„ï¼Œå˜¿å˜¿ï¼Œæ‚¨è´¢å¤§æ°”ç²—æ— æ‰€è°“ï¼Œå°åº—çš„å£°èª‰å¯æ˜¯è¦å—æŸçš„ã€‚\n");
     if(money<0||money>1000000)
-		return notify_fail("ÅÄÂôÊ¦ËµµÀ£ºÄã³öµÄ¼Û¸ñÊÇ·Ç·¨µÄ¡£\n"); //·ÀÖ¹Òç³ö
+		return notify_fail("æ‹å–å¸ˆè¯´é“ï¼šä½ å‡ºçš„ä»·æ ¼æ˜¯éæ³•çš„ã€‚\n"); //é˜²æ­¢æº¢å‡º
 	if (who->query("balance")<10000)
-		return notify_fail("ÅÄÂôÊ¦ËµµÀ£ºÄãÕËºÅÀïµÄÇ®²»¹»Ö§¸¶ÊÖĞø·Ñ£¡\n");
+		return notify_fail("æ‹å–å¸ˆè¯´é“ï¼šä½ è´¦å·é‡Œçš„é’±ä¸å¤Ÿæ”¯ä»˜æ‰‹ç»­è´¹ï¼\n");
    
 	who->add("balance",-10000);
-	command("sys "+who->query("name")+"("+who->query("id")+")"+NOR+ob->query("name")+HIC+"½øĞĞÅÄÂô¡£\n"NOR);
-	command("chat "+"ÓĞÈËÌá½»"+NOR+ob->query("name")+HIC+"½øĞĞÅÄÂô£¬Óû¹ºÕßÇëÓÃbidÖ¸Áî³ö¼Û¡£"NOR);
+	command("sys "+who->query("name")+"("+who->query("id")+")"+NOR+ob->query("name")+HIC+"è¿›è¡Œæ‹å–ã€‚\n"NOR);
+	command("chat "+"æœ‰äººæäº¤"+NOR+ob->query("name")+HIC+"è¿›è¡Œæ‹å–ï¼Œæ¬²è´­è€…è¯·ç”¨bidæŒ‡ä»¤å‡ºä»·ã€‚"NOR);
     who->apply_condition("auction_forbindden",1+random(10));
 	sscanf(file_name(ob),"%s#%d",file_name,clone_number);
 
@@ -148,12 +148,12 @@ int begin_paimai(string name,int money,int num,int m)
 	m+=1;
 	if (m==1)
 	{
-		command("chat "+"ÏÖÔÚ¿ªÊ¼ÅÄÂô "NOR+name+HIC+" µÄËùÓĞÈ¨¡£"+NOR);
+		command("chat "+"ç°åœ¨å¼€å§‹æ‹å– "NOR+name+HIC+" çš„æ‰€æœ‰æƒã€‚"+NOR);
 	}
 	set("on_paimai",1);
 	mon = to_ch(money);
-	command("chat "+NOR+name+HIC+"µ×¼Û"+mon+"µÚ"+chinese_number(m)+"´Î");
-	//command("chat "+name+HIC"ÊÇ±¾µêµÚ¡º"+chinese_number(num)+"¡»ºÅÅÄÂôÆ·£¬ÓĞÒâÕßÇëÊ¹ÓÃ£Â£É£ÄÃüÁî½øĞĞ¾ºÂò¡£\n"NOR);
+	command("chat "+NOR+name+HIC+"åº•ä»·"+mon+"ç¬¬"+chinese_number(m)+"æ¬¡");
+	//command("chat "+name+HIC"æ˜¯æœ¬åº—ç¬¬ã€"+chinese_number(num)+"ã€å·æ‹å–å“ï¼Œæœ‰æ„è€…è¯·ä½¿ç”¨ï¼¢ï¼©ï¼¤å‘½ä»¤è¿›è¡Œç«ä¹°ã€‚\n"NOR);
 
 	if (!(m==3))
 		call_out("begin_paimai",20,name,money,num,m);
@@ -175,26 +175,26 @@ int finish_paimai(int num,int sign)
 	owner=find_player(owner_id);
 	if (sign==0)
 	{
-		command("chat "+query("npaimai/" + sprintf("%d", num))+HIC+" µÄËùÓĞÈ¨ÅÄÂôÁ÷±êÁË¡£"+NOR);
+		command("chat "+query("npaimai/" + sprintf("%d", num))+HIC+" çš„æ‰€æœ‰æƒæ‹å–æµæ ‡äº†ã€‚"+NOR);
 		if(owner)
-			tell_object(owner,HIR"ÄãµÄ¶«Î÷Ã»ÓĞÂô³öÈ¥£¬ÇëÔÚÊ®·ÖÖÓÄÚÀ´ÅÄÂôÎİÀ´È¡»Ø×Ô¼ºµÄÎïÆ·¡£\n"NOR);
+			tell_object(owner,HIR"ä½ çš„ä¸œè¥¿æ²¡æœ‰å–å‡ºå»ï¼Œè¯·åœ¨ååˆ†é’Ÿå†…æ¥æ‹å–å±‹æ¥å–å›è‡ªå·±çš„ç‰©å“ã€‚\n"NOR);
 	}
 	else		
 	{
 	if(!buyer->query_temp("invisibility_buyer"))
 	{
-		command("chat  ³É½»!"+buyer->query("id")+"»ñµÃÁË "+NOR+query("npaimai/" + sprintf("%d", num))+HIC+" µÄËùÓĞÈ¨¡£"+NOR);
+		command("chat  æˆäº¤!"+buyer->query("id")+"è·å¾—äº† "+NOR+query("npaimai/" + sprintf("%d", num))+HIC+" çš„æ‰€æœ‰æƒã€‚"+NOR);
 	}
 	else
 	{
-		command("chat ³É½»! ÓĞÈË»ñµÃÁË "+NOR+query("npaimai/" + sprintf("%d", num))+HIW+" µÄËùÓĞÈ¨¡£"+NOR);
-		command("sys  ³É½»!"+buyer->query("id")+"»ñµÃÁË "+NOR+query("npaimai/" + sprintf("%d", num))+HIC+" µÄËùÓĞÈ¨¡£"+NOR);
+		command("chat æˆäº¤! æœ‰äººè·å¾—äº† "+NOR+query("npaimai/" + sprintf("%d", num))+HIW+" çš„æ‰€æœ‰æƒã€‚"+NOR);
+		command("sys  æˆäº¤!"+buyer->query("id")+"è·å¾—äº† "+NOR+query("npaimai/" + sprintf("%d", num))+HIC+" çš„æ‰€æœ‰æƒã€‚"+NOR);
 	}
 		if (buyer)
-			tell_object(buyer,HIR"Äã»ñµÃÁË "+NOR+query("npaimai/" + sprintf("%d", num))+HIR+" µÄËùÓĞÈ¨£¬ÇëÔÚÊ®·ÖÖÓÄÚÀ´ÅÄÂôÎİÈ¡»ØÄãÂòµÄ¶«Î÷¡£\n"NOR);
+			tell_object(buyer,HIR"ä½ è·å¾—äº† "+NOR+query("npaimai/" + sprintf("%d", num))+HIR+" çš„æ‰€æœ‰æƒï¼Œè¯·åœ¨ååˆ†é’Ÿå†…æ¥æ‹å–å±‹å–å›ä½ ä¹°çš„ä¸œè¥¿ã€‚\n"NOR);
 		if (owner)
-			tell_object(owner,HIR"ÄãµÄ"+NOR+query("npaimai/" + sprintf("%d", num))+HIR+"ÂôÁË"
-			+chinese_number(query("vpaimai/" + sprintf("%d", num)))+"Á½Òø×Ó£¬¿Û³ı5%ÊÖĞø·Ñ£¬ÆäÓàµÄÒÑ¾­¼ÓÈëÄãµÄ»§Í·ÁË¡£\n"NOR);	
+			tell_object(owner,HIR"ä½ çš„"+NOR+query("npaimai/" + sprintf("%d", num))+HIR+"å–äº†"
+			+chinese_number(query("vpaimai/" + sprintf("%d", num)))+"ä¸¤é“¶å­ï¼Œæ‰£é™¤5%æ‰‹ç»­è´¹ï¼Œå…¶ä½™çš„å·²ç»åŠ å…¥ä½ çš„æˆ·å¤´äº†ã€‚\n"NOR);	
 	}
     if(buyer)
 	  buyer->apply_condition("auction_forbindden",1+random(10));
@@ -222,9 +222,9 @@ int report_paimai(object buyer,int money,int num)
 	remove_call_out("finish_paimai");
 	remove_call_out("go_paimai");
 	
-	if(query("pnum")) // pnumÊÇÅĞ¶ÏÊÇ·ñÓĞÈËÍ¶±êµÄ±êÖ¾¡¡ 
+	if(query("pnum")) // pnumæ˜¯åˆ¤æ–­æ˜¯å¦æœ‰äººæŠ•æ ‡çš„æ ‡å¿—ã€€ 
 	{
-		pay_back(query("ipaimai/" + sprintf("%d", num)),query("vpaimai/" + sprintf("%d", num))*100);//¹é»¹Ç°Ò»¸ö¾ºÂòÕßµÄÇ®¡¡
+		pay_back(query("ipaimai/" + sprintf("%d", num)),query("vpaimai/" + sprintf("%d", num))*100);//å½’è¿˜å‰ä¸€ä¸ªç«ä¹°è€…çš„é’±ã€€
 		add("pnum",1);
 	}
 	buyer->add("balance",(0-money*100));
@@ -236,16 +236,16 @@ int report_paimai(object buyer,int money,int num)
 	{
 	   if (!query("pnum"))
 		   add("pnum",1);
-		command("chat  "+buyer->query("id")+" ³ö¼Û "+mon+"¹ºÈë"+NOR+query("npaimai/" + sprintf("%d", num))+HIC"µÄËùÓĞÈ¨¡£");
+		command("chat  "+buyer->query("id")+" å‡ºä»· "+mon+"è´­å…¥"+NOR+query("npaimai/" + sprintf("%d", num))+HIC"çš„æ‰€æœ‰æƒã€‚");
     	call_out("go_paimai",5,buyer->query("name")+"("+buyer->query("id")+")",query("npaimai/" + sprintf("%d", num)),money,num,0);
 	}
 	else
 	{
 	   if (!query("pnum"))
     	   add("pnum",1);
-       command("sys  "+buyer->query("id")+" ³ö¼Û "+mon+"¹ºÈë"+NOR+query("npaimai/" + sprintf("%d", num))+HIC"µÄËùÓĞÈ¨¡£");
-       command("chat  ÓĞÈË³ö¼Û "+chinese_number(money)+"Á½Òø×Ó ¹ºÈë"+NOR+query("npaimai/" + sprintf("%d", num))+HIC"µÄËùÓĞÈ¨¡£");
-       call_out("go_paimai",5,"Ä³ÈË",query("npaimai/" + sprintf("%d", num)),money,num,0);
+       command("sys  "+buyer->query("id")+" å‡ºä»· "+mon+"è´­å…¥"+NOR+query("npaimai/" + sprintf("%d", num))+HIC"çš„æ‰€æœ‰æƒã€‚");
+       command("chat  æœ‰äººå‡ºä»· "+chinese_number(money)+"ä¸¤é“¶å­ è´­å…¥"+NOR+query("npaimai/" + sprintf("%d", num))+HIC"çš„æ‰€æœ‰æƒã€‚");
+       call_out("go_paimai",5,"æŸäºº",query("npaimai/" + sprintf("%d", num)),money,num,0);
 	}
 	return 1;
 }
@@ -298,8 +298,8 @@ int go_paimai(string id,string name,int money,int num,int m)
 	string mon;
 	m+=1;
 	mon = to_ch(money);
-	command("chat "+id+" ³ö¼Û "+mon+"¹ºÈë "+NOR+name+HIC+" µÄËùÓĞÈ¨£¬µÚ"+chinese_number(m)+"´Î");
-	//command("chat "+name+HIC"ÊÇ±¾µêµÚ¡º"+chinese_number(num)+"¡»ºÅÅÄÂôÆ·£¬ÓĞÒâÕßÇëÊ¹ÓÃ£Â£É£ÄÃüÁî½øĞĞ¾ºÂò¡£\n"NOR);
+	command("chat "+id+" å‡ºä»· "+mon+"è´­å…¥ "+NOR+name+HIC+" çš„æ‰€æœ‰æƒï¼Œç¬¬"+chinese_number(m)+"æ¬¡");
+	//command("chat "+name+HIC"æ˜¯æœ¬åº—ç¬¬ã€"+chinese_number(num)+"ã€å·æ‹å–å“ï¼Œæœ‰æ„è€…è¯·ä½¿ç”¨ï¼¢ï¼©ï¼¤å‘½ä»¤è¿›è¡Œç«ä¹°ã€‚\n"NOR);
 	if (!(m==3))
 		call_out("go_paimai",20,id,name,money,num,m);
 	else
@@ -313,7 +313,7 @@ int do_paimailist()
 	{
 		if (query("lpaimai/" + sprintf("%d", i))==1)
 		{
-			printf("%-10s£º µ×¼Û %-3d Á½Òø×Ó \n",query("npaimai/" + sprintf("%d", i)),query("vpaimai/" + sprintf("%d", i)));
+			printf("%-10sï¼š åº•ä»· %-3d ä¸¤é“¶å­ \n",query("npaimai/" + sprintf("%d", i)),query("vpaimai/" + sprintf("%d", i)));
 		}
 		else
 			return 1;
@@ -350,12 +350,12 @@ int do_yao()
 				if(ob->query_unique()||ob->query("can_auction"))
 					ob->set("can_auction",0);
 				ipaimai[terms[i]]="paimai shi";
-				message_vision(CYN+"ÅÄÂôÊ¦½«"+NOR+npaimai[terms[i]]+CYN+"½»¸ø$N¡£\n"NOR, this_player(),this_object());
+				message_vision(CYN+"æ‹å–å¸ˆå°†"+NOR+npaimai[terms[i]]+CYN+"äº¤ç»™$Nã€‚\n"NOR, this_player(),this_object());
 				return 1;
 			}
 		}
 	}
-	tell_object(this_player(),"ÕâÀïÃ»ÓĞÊôÓÚÄãµÄÎïÆ·¡£\n");
+	tell_object(this_player(),"è¿™é‡Œæ²¡æœ‰å±äºä½ çš„ç‰©å“ã€‚\n");
 	return 1;
 }
 int delete_ob(int num)
@@ -376,10 +376,10 @@ string to_ch(int money)
 	string mon;
 	gold = money/100;
     if(gold)
-		mon =chinese_number(gold)+"Á½»Æ½ğ";
+		mon =chinese_number(gold)+"ä¸¤é»„é‡‘";
 	silver = money-gold*100;
 	if(silver)
-		mon +="ÓÖ"+chinese_number(silver)+"Á½°×Òø";
+		mon +="åˆ"+chinese_number(silver)+"ä¸¤ç™½é“¶";
 	mon +="("+sprintf("%d",money)+" silver)";
     set_temp("price",mon);
     return mon;

@@ -11,7 +11,7 @@ void set_skills(int j, int level)
         object me=this_object();
         object weapon;
 
-        me->set("title",HIB"¸èÎèÑÖÂŞ"NOR);
+        me->set("title",HIB"æ­Œèˆé˜ç½—"NOR);
         me->set_skill("unarmed", j);
         me->set_skill("dodge", j);
         me->set_skill("parry", j);
@@ -34,7 +34,7 @@ void set_skills(int j, int level)
         me->map_skill("spells", "gouhunshu");
         me->map_skill("dodge", "ghost-steps");
         me->map_skill("unarmed", "jinghun-zhang");
-        create_family("ÑÖÂŞµØ¸®", 2, "µÜ×Ó");
+        create_family("é˜ç½—åœ°åºœ", 2, "å¼Ÿå­");
         set("chat_chance_combat", 60);
         set("chat_msg_combat", ({
         (: perform_action,"whip", "ldlh" :),

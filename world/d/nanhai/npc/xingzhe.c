@@ -1,5 +1,5 @@
 //Cracked by Roath
-// xingzhe.c i·½ĞĞÕßº
+// xingzhe.c iæ–¹è¡Œè€…ï¿½
 // By Dream Dec. 20, 1996
 #include <ansi.h>
 inherit NPC;
@@ -7,8 +7,8 @@ inherit F_MASTER;
 
 void create()
 {
-	set_name("ÓÎ·½ĞĞÕß", ({ "xingzhe" }));
-	set("gender", "ÄĞĞÔ");
+	set_name("æ¸¸æ–¹è¡Œè€…", ({ "xingzhe" }));
+	set("gender", "ç”·æ€§");
 	set("age", 40);
 	set("attitude", "peaceful");
 	set("class", "bonze");
@@ -54,7 +54,7 @@ void create()
 //		(: cast_spell, "thunder" :),
 //	}) );
 
-        create_family("ÄÏº£ÆÕÍÓÉ½", 3, "µÜ×Ó");
+        create_family("å—æµ·æ™®é™€å±±", 3, "å¼Ÿå­");
 	
 	setup();
 	carry_object("/obj/money/gold");
@@ -65,13 +65,13 @@ void create()
 void attempt_apprentice(object ob)
 {
 	command("smile");
-	command("say ºÜºÃ£¬Æ¶É®¾ÍÊÕÏÂÄã£¬Ï£ÍûÄã¶à¼ÓÅ¬Á¦£¬Ôç³ÉÕı¹û¡£\n");
+	command("say å¾ˆå¥½ï¼Œè´«åƒ§å°±æ”¶ä¸‹ä½ ï¼Œå¸Œæœ›ä½ å¤šåŠ åŠªåŠ›ï¼Œæ—©æˆæ­£æœã€‚\n");
 
 	command("recruit " + ob->query("id") );
-	message("system", HIR"ÓÎ·½ĞĞÕß£º"HIY"ÄÏº£ÆÕÍÓÉ½ÓÖ¶àÁËÒ»¸öµÜ×Ó  "+this_player()->name()+HIW"
+	message("system", HIR"æ¸¸æ–¹è¡Œè€…ï¼š"HIY"å—æµ·æ™®é™€å±±åˆå¤šäº†ä¸€ä¸ªå¼Ÿå­  "+this_player()->name()+HIW"
 
-                            ÄÏº£ÆÕÍÓÉ½µÄÊÆÁ¦¼ÓÇ¿ÁË¡£\n"NOR,users());     
+                            å—æµ·æ™®é™€å±±çš„åŠ¿åŠ›åŠ å¼ºäº†ã€‚\n"NOR,users());     
 	return;
 }
 
-ÿ
+ï¿½

@@ -30,8 +30,8 @@ void set_skills(int max_value, int level)
 	map_skill("dodge", "sevensteps");
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));
-        create_family("ÊñÉ½ÅÉ",2 , "µÜ×Ó");
-        set("title",HIW"·×¹â»¯Ó°"NOR);       
+        create_family("èœ€å±±æ´¾",2 , "å¼Ÿå­");
+        set("title",HIW"çº·å…‰åŒ–å½±"NOR);       
         set("chat_chance_combat", 80);
         set("chat_msg_combat", ({
         (: perform_action,"unarmed", "fenguang" :),

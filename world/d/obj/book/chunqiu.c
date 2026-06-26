@@ -5,13 +5,13 @@ void init();
 
 void create()
 {
-  set_name("¡¼´ºÇï¡½", ({"chunqiu", "book","shu"}));
+  set_name("ã€–æ˜¥ç§‹ã€—", ({"chunqiu", "book","shu"}));
   set_weight(1000);
   if( clonep() )
     set_default_object(__FILE__);
   else {
-    set("unit", "±¾");
-    set("long", "Ò»±¾¹ÅÏã¹ÅÉ«µÄĞ¡²á×Ó£¬¼ÇÔØ×Å£º´ºÇïÕ½¹ú£¬ÖîºîÕù°Ô£®ÏÀ¿ÍÁĞ×ª¡£\n");
+    set("unit", "æœ¬");
+    set("long", "ä¸€æœ¬å¤é¦™å¤è‰²çš„å°å†Œå­ï¼Œè®°è½½ç€ï¼šæ˜¥ç§‹æˆ˜å›½ï¼Œè¯¸ä¾¯äº‰éœ¸ï¼ä¾ å®¢åˆ—è½¬ã€‚\n");
     set("material", "cloth");
     set("value", 125);
   }
@@ -33,18 +33,18 @@ int do_read(string arg)
   object me=this_player(),book=this_object();
   int sen_cost, gain,forcelev,exp;
 
-  if( !book->id(arg) ) return notify_fail("ÄãÒª¶ÁÊ²Ã´£¿\n");
-  if( environment(book)!=me ) return notify_fail("ÊéÒªÄÃÆğÀ´¶Á¡£\n");
-  if(me->is_busy()) return notify_fail("ÄãÏÖÔÚÃ¦×ÅÄØ£¬»¹ÊÇµÈ¾²ÏÂĞÄÀ´ÔÙ¶ÁÊé°É£¡\n");
-  if(me->is_fighting()) return notify_fail("ÁÙÕóÄ¥Ç¹¿ÉÀ´²»¼°À²£¡\n");
+  if( !book->id(arg) ) return notify_fail("ä½ è¦è¯»ä»€ä¹ˆï¼Ÿ\n");
+  if( environment(book)!=me ) return notify_fail("ä¹¦è¦æ‹¿èµ·æ¥è¯»ã€‚\n");
+  if(me->is_busy()) return notify_fail("ä½ ç°åœ¨å¿™ç€å‘¢ï¼Œè¿˜æ˜¯ç­‰é™ä¸‹å¿ƒæ¥å†è¯»ä¹¦å§ï¼\n");
+  if(me->is_fighting()) return notify_fail("ä¸´é˜µç£¨æªå¯æ¥ä¸åŠå•¦ï¼\n");
   if( (int)me->query_skill("literate",1)<60 )
-    return notify_fail("ÄãÄÃÆğÊé×ĞÏ¸¶ÁÁË°ëÌì£¬µ«ÔõÃ´Ò²¶Á²»¶®¡£\n");
+    return notify_fail("ä½ æ‹¿èµ·ä¹¦ä»”ç»†è¯»äº†åŠå¤©ï¼Œä½†æ€ä¹ˆä¹Ÿè¯»ä¸æ‡‚ã€‚\n");
   if( (int)me->query_skill("literate",1)>100 )
-    return notify_fail("ÄãÔÚÕâ·½ÃæÒÑ¾­ºÜÓĞÔìÒè£¬Õâ±¾Êé²»»áÈÃÄã³¤½ø¶àÉÙ¡£\n");
+    return notify_fail("ä½ åœ¨è¿™æ–¹é¢å·²ç»å¾ˆæœ‰é€ è¯£ï¼Œè¿™æœ¬ä¹¦ä¸ä¼šè®©ä½ é•¿è¿›å¤šå°‘ã€‚\n");
   sen_cost=10+(40-(int)me->query_int())+(35-(int)me->query_kar());
 if ( sen_cost < 10 ) sen_cost = 10 ;
   if( (int)me->query("sen")<sen_cost )
-    return notify_fail("ÄãÏÖÔÚÍ·ÔÎÄÔÕÍ£¬¸ÃĞİÏ¢ĞİÏ¢ÁË¡£\n");	
+    return notify_fail("ä½ ç°åœ¨å¤´æ™•è„‘èƒ€ï¼Œè¯¥ä¼‘æ¯ä¼‘æ¯äº†ã€‚\n");	
 	me->receive_damage("sen", sen_cost);
   
   gain = (int)me->query_skill("literate", 1)/5;
@@ -53,14 +53,14 @@ if ( sen_cost < 10 ) sen_cost = 10 ;
   if (gain <= 0) gain = 1;
   me->improve_skill("literate", gain);
 
-  message_vision("$NÕı×¨ĞÄµØÑĞ¶Á"+book->query("name")+"¡£\n", me);
-  tell_object(me, "ÄãÑĞ¶ÁÓĞ¹Ø¶ÁÊéÊ¶×ÖµÄ¼¼ÇÉ£¬ËÆºõÓĞµãĞÄµÃ¡£\n");
+  message_vision("$Næ­£ä¸“å¿ƒåœ°ç ”è¯»"+book->query("name")+"ã€‚\n", me);
+  tell_object(me, "ä½ ç ”è¯»æœ‰å…³è¯»ä¹¦è¯†å­—çš„æŠ€å·§ï¼Œä¼¼ä¹æœ‰ç‚¹å¿ƒå¾—ã€‚\n");
 
   return 1;
 }
 
 void destroy_book()
 {
-	message_vision("Ò»Õó·ç´µÀ´£¬" + (string)this_object()->query("name") + "Æ¬Æ¬ËéÂä£¬Ëæ·ç¶øÈ¥ÁË¡£\n", environment(this_object()));
+	message_vision("ä¸€é˜µé£å¹æ¥ï¼Œ" + (string)this_object()->query("name") + "ç‰‡ç‰‡ç¢è½ï¼Œéšé£è€Œå»äº†ã€‚\n", environment(this_object()));
 	destruct(this_object());
 }

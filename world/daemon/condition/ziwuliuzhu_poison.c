@@ -8,8 +8,8 @@ int update_condition(object me, int duration)
         me->receive_wound("kee",10);
         me->receive_wound("sen",10);
         me->apply_condition("ziwuliuzhu_poison", duration - 1);
-        tell_object(me, HIB "Äã¸Ð¾õÌåÄÚËÆºõ¶àÁËÐ©Ê²Ã´£¬ÓÖËÆºõÉÙÁËÐ©Ê²Ã´£¬´òÁË¸ö¶ßàÂ¡£\n" NOR );
-        message("vision", me->name() + "ÉñÇé»Ðã±£¬ºÃÏó×ÓÎçÁ÷×¢ÔÚÌåÄÚ·¢»Ó×÷ÓÃÁË¡£\n",environment(me), me);
+        tell_object(me, HIB "ä½ æ„Ÿè§‰ä½“å†…ä¼¼ä¹Žå¤šäº†äº›ä»€ä¹ˆï¼Œåˆä¼¼ä¹Žå°‘äº†äº›ä»€ä¹ˆï¼Œæ‰“äº†ä¸ªå“†å—¦ã€‚\n" NOR );
+        message("vision", me->name() + "ç¥žæƒ…ææƒšï¼Œå¥½è±¡å­åˆæµæ³¨åœ¨ä½“å†…å‘æŒ¥ä½œç”¨äº†ã€‚\n",environment(me), me);
 
         if( duration < 1 ) return 0;
         return CND_CONTINUE;

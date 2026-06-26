@@ -13,30 +13,30 @@ int perform(object me, object target)
        "damage": 80,
        "dodge" : -10,
        "parry" : -10,
-       "damage_type" : "´ÌÉË",
-//       "action" :  HIC"$NÍ»È»ÇåÐ¥Ò»Éù£¬ÕÆÖÐ$w"+HIC"ÍÑÊÖ¶ø³ö,Ö±Ïò$nµÄ$l·ÉÈ¥,ÕâÕýÊÇ[·É²æ¾øÒÕ]!"NOR,
-               "action" :  HIC"$w"+HIC"ÓöÁ¦¶ø·¢£¬Ïò$nµÄ$lÆËÈ¥",
+       "damage_type" : "åˆºä¼¤",
+//       "action" :  HIC"$Nçªç„¶æ¸…å•¸ä¸€å£°ï¼ŒæŽŒä¸­$w"+HIC"è„±æ‰‹è€Œå‡º,ç›´å‘$nçš„$lé£žåŽ»,è¿™æ­£æ˜¯[é£žå‰ç»è‰º]!"NOR,
+               "action" :  HIC"$w"+HIC"é‡åŠ›è€Œå‘ï¼Œå‘$nçš„$læ‰‘åŽ»",
              "post_action" : (: postfeicha :)
     ]);
 
       object weapon=me->query_temp("weapon");
       if( !target ) target = offensive_target(me);
       if( !target || !target->is_character()||target->is_corpse()||target==me)
-          return notify_fail("ÄãÒª¶ÔË­Ê¹ÓÃ[·É²æ¾øÒÕ]£¿\n");
+          return notify_fail("ä½ è¦å¯¹è°ä½¿ç”¨[é£žå‰ç»è‰º]ï¼Ÿ\n");
       if (!target->is_fighting(me))
-             return notify_fail("ÄãÃÇÃ»ÓÐÔÚ´ò¼Ü£¡\n");
+             return notify_fail("ä½ ä»¬æ²¡æœ‰åœ¨æ‰“æž¶ï¼\n");
       if (me->query_temp("no_feicha") )
-          return notify_fail("ÄãÏÖÔÚ×´Ì¬²»¼Ñ£¬²»ÄÜÊ¹ÓÃ·É²æ¾øÒÕ¡£\n");      
+          return notify_fail("ä½ çŽ°åœ¨çŠ¶æ€ä¸ä½³ï¼Œä¸èƒ½ä½¿ç”¨é£žå‰ç»è‰ºã€‚\n");      
       if (me->query_skill("huaxue-force",1)<70)
-          return notify_fail("ÄãµÄÄÚ¹¦²î¡£\n");
+          return notify_fail("ä½ çš„å†…åŠŸå·®ã€‚\n");
       if (me->query_skill("yueya-chan",1)<70) 
-          return notify_fail("ÄãµÄÔÂÑÀ²ù»¹²»¹»»ðºò¡£\n");
+          return notify_fail("ä½ çš„æœˆç‰™é“²è¿˜ä¸å¤Ÿç«å€™ã€‚\n");
          if (me->query("force")<100)
-           return notify_fail("ÄãÄÚÁ¦²»¼Ì£¬ÄÑÒÔÊ¹ÓÃ·É²æ¾øÒÕ¡£\n");
+           return notify_fail("ä½ å†…åŠ›ä¸ç»§ï¼Œéš¾ä»¥ä½¿ç”¨é£žå‰ç»è‰ºã€‚\n");
      
       me->add("force", -100);
       me->set("actions",feicha);
-    message_vision(HIC"$NÍ»È»ÇåÐ¥Ò»Éù£¬ÊÖÖÐ"+weapon->query("name")+HIC"ÍÑÊÖ¶ø³ö£¬Ö±Ïò$n·ÉÈ¥£¡ÕâÕýÊÇ[·É²æ¾øÒÕ]!"NOR,me,target);
+    message_vision(HIC"$Nçªç„¶æ¸…å•¸ä¸€å£°ï¼Œæ‰‹ä¸­"+weapon->query("name")+HIC"è„±æ‰‹è€Œå‡ºï¼Œç›´å‘$né£žåŽ»ï¼è¿™æ­£æ˜¯[é£žå‰ç»è‰º]!"NOR,me,target);
       COMBAT_D->do_attack(me, target, me->query_temp("weapon"));
       me->set_temp("no_feicha",1);
       call_out("feicha_ok",2+random(2),me);
@@ -51,9 +51,9 @@ void feicha_ok(object me) {
 
 void postfeicha(object me,object victim,object weapon, int damage) {
       if (damage>0 || damage==RESULT_DODGE)
-         message_vision(HIC""+weapon->query("name")+HIC"Ê§È¥»¯ÑªÉñ¹¦µÄ¹¦Á¦ÓÖ·É»Øµ½$NÊÖÖÐ¡£\n"NOR,me);
+         message_vision(HIC""+weapon->query("name")+HIC"å¤±åŽ»åŒ–è¡€ç¥žåŠŸçš„åŠŸåŠ›åˆé£žå›žåˆ°$Næ‰‹ä¸­ã€‚\n"NOR,me);
       else {
-           message_vision(HIC""+weapon->query("name")+HIC"ÎÞ·¨ÊÜµ½»¯ÑªÉñ¹¦µÄÖ§Åä,µôÔÚµØÉÏ¡£\n"NOR,me);
+           message_vision(HIC""+weapon->query("name")+HIC"æ— æ³•å—åˆ°åŒ–è¡€ç¥žåŠŸçš„æ”¯é…,æŽ‰åœ¨åœ°ä¸Šã€‚\n"NOR,me);
            weapon->move(environment(me));
       }
 }

@@ -1,4 +1,4 @@
-// moneyd.c  Ç®µÄ¹¦ÄÜ
+// moneyd.c  é’±çš„åŠŸèƒ½
 // Ronger 11/98
 // by Xiang@XKX (95/12/22)
 
@@ -10,17 +10,17 @@ string money_str(int amount)
         string output;
 
         if (amount / 10000) {
-                output = chinese_number(amount / 10000) + "Á½"HIY"»Æ½ğ"NOR;
+                output = chinese_number(amount / 10000) + "ä¸¤"HIY"é»„é‡‘"NOR;
                 amount %= 10000;
         }
         else
                 output = "";
         if (amount / 100) {
-                output = output + chinese_number(amount / 100) + "Á½"HIW"°×Òø"NOR;
+                output = output + chinese_number(amount / 100) + "ä¸¤"HIW"ç™½é“¶"NOR;
                 amount %= 100;
         }
         if (amount)
-                return output + chinese_number(amount) + "ÎÄ"YEL"Í­°å"NOR;
+                return output + chinese_number(amount) + "æ–‡"YEL"é“œæ¿"NOR;
         return output;
 }
 

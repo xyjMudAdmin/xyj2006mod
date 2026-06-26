@@ -1,19 +1,19 @@
 //Cracked by Roath
 
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 #include <task.h>
 void create()
 {
-        set_name("Ä¾ÌÒ½£", ({"mutao jian", "jian"}));
+        set_name("æœ¨æ¡ƒå‰‘", ({"mutao jian", "jian"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "Ô¬Ììî¸Ê©·¨Ê±ÓÃµÄÌÒ½£¡£\n");
-                set("unit", "°Ñ");
-               set("owner_name","Ô¬Ììî¸");
+                set("long", "è¢å¤©ç½¡æ–½æ³•æ—¶ç”¨çš„æ¡ƒå‰‘ã€‚\n");
+                set("unit", "æŠŠ");
+               set("owner_name","è¢å¤©ç½¡");
                set("owner_id","yuan tiangang");
         }
 }

@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 #include <armor.h>
@@ -6,13 +6,13 @@ inherit HEAD;
 
 void create()
 {
-          set_name("ºÚÂÌË¿", ({ "heilu si", "si" }) );
+          set_name("é»‘ç»¿ä¸", ({ "heilu si", "si" }) );
         set_weight(700);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "¶¥");
-       set("long", "Ò»¶¥ºÚË¿ºÍÂÌË¿ÖÆ³ÉµÄË¿´ø£¬ÓÃÀ´Êø·¢¡£\n");
+                set("unit", "é¡¶");
+       set("long", "ä¸€é¡¶é»‘ä¸å’Œç»¿ä¸åˆ¶æˆçš„ä¸å¸¦ï¼Œç”¨æ¥æŸå‘ã€‚\n");
                 set("value", 300);
                 set("material", "cloth");
                 set("armor_prop/armor", 1);

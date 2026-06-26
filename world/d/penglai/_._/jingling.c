@@ -2,7 +2,7 @@
 inherit NPC;
 void create()
 {
-set_name(""HIR"¹«Õı·¨¹Ù"NOR"", ({"judger"}));
+set_name(""HIR"å…¬æ­£æ³•å®˜"NOR"", ({"judger"}));
   setup();
   carry_object("/d/obj/cloth/magua")->wear();
 }

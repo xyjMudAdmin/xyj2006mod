@@ -1,4 +1,4 @@
-// qiao.c ½£ÇÊ
+// qiao.c å‰‘é˜
 // jie 2001-2-4
 
 #include <weapon.h>
@@ -6,16 +6,16 @@ inherit SWORD;
 
 void create()
 {
-	set_name("½£ÇÊ", ({ "jian qiao", "qiao" }));
+	set_name("å‰‘é˜", ({ "jian qiao", "qiao" }));
 	set_weight(300);
 	if (clonep())
 		set_default_object(__FILE__);
 	else {
-		set("unit", "±ú");
-		set("long", "ÕâÊÇÒ»¸ö½£ÇÊ£¬¸ßÊÖ¿ÉÒÔÓÃËüµ±½£Ê¹¡£\n");
+		set("unit", "æŸ„");
+		set("long", "è¿™æ˜¯ä¸€ä¸ªå‰‘é˜ï¼Œé«˜æ‰‹å¯ä»¥ç”¨å®ƒå½“å‰‘ä½¿ã€‚\n");
 		set("material", "iron");
-		set("wield_msg", "$N½«½£ÇÊÄÃÆğÀ´ÎÕÔÚÊÖÖĞ¡£\n");
-		set("unwield_msg", "$N½«ÊÖÖĞµÄ$nÖØĞÂ¹ÒÔÚÑüÉÏ¡£\n");
+		set("wield_msg", "$Nå°†å‰‘é˜æ‹¿èµ·æ¥æ¡åœ¨æ‰‹ä¸­ã€‚\n");
+		set("unwield_msg", "$Nå°†æ‰‹ä¸­çš„$né‡æ–°æŒ‚åœ¨è…°ä¸Šã€‚\n");
 	}
 	init_sword(5);
 	setup();

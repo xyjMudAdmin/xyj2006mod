@@ -10,19 +10,19 @@ object weapon;
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("ÇýÉñÖðÄ§Ö»ÄÜ¶ÔÕ½¶·ÖÐµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
-        if(me->query("family/family_name")!="À¥ÂØÉ½ÓñÐé¶´")
-        return notify_fail("¡°ÇýÉñÖðÄ§¡±Ö»ÓÐÀ¥ÂØÉ½ÓñÐé¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+                return notify_fail("é©±ç¥žé€é­”åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
+        if(me->query("family/family_name")!="æ˜†ä»‘å±±çŽ‰è™šæ´ž")
+        return notify_fail("â€œé©±ç¥žé€é­”â€åªæœ‰æ˜†ä»‘å±±çŽ‰è™šæ´žé—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
         if (me->query_skill("dashen-bian",1) < 80)
-        return notify_fail("ÄãµÄ´òÉñ±Þ·¨»¹ÓÐ´ýÌá¸ß¡£\n");
+        return notify_fail("ä½ çš„æ‰“ç¥žéž­æ³•è¿˜æœ‰å¾…æé«˜ã€‚\n");
 weapon = target->query_temp("weapon");
-if(!objectp(weapon)) return notify_fail("ÄãµÄ¶ÔÊÖÃ»ÓÐÓÃ±øÆ÷£¡\n");
+if(!objectp(weapon)) return notify_fail("ä½ çš„å¯¹æ‰‹æ²¡æœ‰ç”¨å…µå™¨ï¼\n");
 myexp=me->query("combat_exp");
 mystr=me->query_str();
 yourexp=target->query("combat_exp");
 yourstr=target->query_str();
 lv=me->query_skill("mace",1)/10+1;
-msg = YEL "$N»Ó¶¯ÊÖÖÐ"+weapon->name()+YEL"£¬$nµÄ±øÆ÷²»ÖªÔõÃ´¾ÍÂäÔÚÁËµØÏÂ£¡ \n" NOR;
+msg = YEL "$NæŒ¥åŠ¨æ‰‹ä¸­"+weapon->name()+YEL"ï¼Œ$nçš„å…µå™¨ä¸çŸ¥æ€Žä¹ˆå°±è½åœ¨äº†åœ°ä¸‹ï¼ \n" NOR;
 if(objectp(weapon) )
 {
 //if( random(myexp * lv * mystr) > (yourexp * 2) )

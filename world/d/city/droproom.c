@@ -4,12 +4,12 @@ int do_drop(object me, object obj);
 string money_str(int count);
 void create()
 {
- set("short","ÍßÀù³¡");
+ set("short","ç“¦ç ¾åœº");
         set("long", @LONG
 
-ÄãÑÛÇ°³öÏÖÒ»×ùË¶´óµÄÀ¬»ø¶Ñ¡£ÕâÀïÊÇ³¤°²³ÇÄÚ×î´óµÄ·ÏÎï¶Ñ»ı´¦£¬
-ÓĞ»·±£ÒâÊ¶µÄºÃĞÄÍæ¼Ò£¬´ÓÀ´²»ËæµØÂÒÈÓ·ÏÎï£¬×ÜÊÇ°ÑËûÃÇÈÓ(drop)
-µ½ÕâÀïÀ´¡£
+ä½ çœ¼å‰å‡ºç°ä¸€åº§ç¡•å¤§çš„åƒåœ¾å †ã€‚è¿™é‡Œæ˜¯é•¿å®‰åŸå†…æœ€å¤§çš„åºŸç‰©å †ç§¯å¤„ï¼Œ
+æœ‰ç¯ä¿æ„è¯†çš„å¥½å¿ƒç©å®¶ï¼Œä»æ¥ä¸éšåœ°ä¹±æ‰”åºŸç‰©ï¼Œæ€»æ˜¯æŠŠä»–ä»¬æ‰”(drop)
+åˆ°è¿™é‡Œæ¥ã€‚
 
 LONG
         );
@@ -38,19 +38,19 @@ int do_main(string arg)
    string item;
 
         if(me->is_busy())
-           return notify_fail("ÄãÕıÃ¦×ÅÄØ£®£®£®\n");
+           return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼ï¼ï¼\n");
  
-   if(!arg) return notify_fail("ÄãÒª¶ªÆúÊ²Ã´¶«Î÷£¿\n");
+   if(!arg) return notify_fail("ä½ è¦ä¸¢å¼ƒä»€ä¹ˆä¸œè¥¿ï¼Ÿ\n");
 
    if(sscanf(arg, "%d %s", amount, item)==2) {
      if( !objectp(obj = present(item, me)) )
-        return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+        return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
      if( !obj->query_amount() )
-        return notify_fail( obj->name() + "²»ÄÜ±»·Ö¿ª¶ªÆú¡£\n");
+        return notify_fail( obj->name() + "ä¸èƒ½è¢«åˆ†å¼€ä¸¢å¼ƒã€‚\n");
      if( amount < 1 )
-        return notify_fail("¶«Î÷µÄÊıÁ¿ÖÁÉÙÊÇÒ»¸ö¡£\n");
+        return notify_fail("ä¸œè¥¿çš„æ•°é‡è‡³å°‘æ˜¯ä¸€ä¸ªã€‚\n");
      if( amount > obj->query_amount() )
-        return notify_fail("ÄãÃ»ÓĞÄÇÃ´¶àµÄ" + obj->name() + "¡£\n");
+        return notify_fail("ä½ æ²¡æœ‰é‚£ä¹ˆå¤šçš„" + obj->name() + "ã€‚\n");
      else if( amount == (int)obj->query_amount() )
         return do_drop(me, obj);
      else {
@@ -74,7 +74,7 @@ int do_main(string arg)
    }
 
    if(!objectp(obj = present(arg, me)))
-     return notify_fail("ÄãÉíÉÏÃ»ÓĞÕâÑù¶«Î÷¡£\n");
+     return notify_fail("ä½ èº«ä¸Šæ²¡æœ‰è¿™æ ·ä¸œè¥¿ã€‚\n");
    return do_drop(me, obj);
 }
 
@@ -83,25 +83,25 @@ int do_drop(object me, object obj)
    int count;
    object money;
    if(me->is_busy())
-      return notify_fail("ÄãÕıÃ¦×ÅÄØ£®£®£®\n");
+      return notify_fail("ä½ æ­£å¿™ç€å‘¢ï¼ï¼ï¼\n");
    if (obj->move(environment(me))) {
     if((obj->query_temp("d_mana"))>0) {
      if( obj->query_temp("is_living")==1 )
-            message_vision("$N½«$n´Ó±³ÉÏ·ÅÁËÏÂÀ´£¬ÌÉÔÚµØÉÏ¡£\n", me, obj);
+            message_vision("$Nå°†$nä»èƒŒä¸Šæ”¾äº†ä¸‹æ¥ï¼Œèººåœ¨åœ°ä¸Šã€‚\n", me, obj);
      else {
-       message_vision( sprintf("$N¶ªÏÂÒ»%s$n¡£\n",   
+       message_vision( sprintf("$Nä¸¢ä¸‹ä¸€%s$nã€‚\n",   
          undefinedp(obj->query_temp("unit"))?
-         "¸ö":obj->query_temp("unit")
+         "ä¸ª":obj->query_temp("unit")
          ), me, obj );
      }
         } else {
      if( obj->is_character() )
-            message_vision("$N½«$n´Ó±³ÉÏ·ÅÁËÏÂÀ´£¬ÌÉÔÚµØÉÏ¡£\n", me, obj);
+            message_vision("$Nå°†$nä»èƒŒä¸Šæ”¾äº†ä¸‹æ¥ï¼Œèººåœ¨åœ°ä¸Šã€‚\n", me, obj);
      else {
   if (obj->query("id")=="thousand-cash" || obj->query("id")=="gold"
           || obj->query("id")=="silver" || obj->query("id")=="coin")
-    message_vision( sprintf("$N¶ªÏÂÒ»%s$n¡£\n",obj->query("unit")),me, obj );
-else { message_vision( sprintf("$N½«Ò»%s$nÈÓ½øÀ¬»ø¶Ñ¡£\n",obj->query("unit")),me,obj);
+    message_vision( sprintf("$Nä¸¢ä¸‹ä¸€%s$nã€‚\n",obj->query("unit")),me, obj );
+else { message_vision( sprintf("$Nå°†ä¸€%s$næ‰”è¿›åƒåœ¾å †ã€‚\n",obj->query("unit")),me,obj);
      destruct(obj);
      }}
         }
@@ -113,16 +113,16 @@ string money_str(int count)
 {        
         string output;
         if (count / 10000) {
-                output = chinese_number(count / 10000) + "Á½»Æ½ğ";
+                output = chinese_number(count / 10000) + "ä¸¤é»„é‡‘";
                 count %= 10000;
         }
         else
                 output = "";
         if (count / 100) {
-                output = output + chinese_number(count / 100) + "Á½°×Òø";
+                output = output + chinese_number(count / 100) + "ä¸¤ç™½é“¶";
                 count %= 100;
         }
         if (count)
-                return output + chinese_number(count) + "ÎÄÍ­°å";
+                return output + chinese_number(count) + "æ–‡é“œæ¿";
         return output;
 }

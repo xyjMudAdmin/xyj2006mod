@@ -17,18 +17,18 @@ int give_quest()
 		if(player->query("g_quest/"+type+"/quest"))
 		{
 			command("angry");
-			command("say ��һ�ε����������û�а��׵��ɣ�\n");
+			command("say 上一次的事情你好象还没有办妥当吧！\n");
 			return 1;
 		}
 		command("sorry");
-		command("say ���ڲ�û��ʲô������������������һ�������ɡ�\n");
+		command("say 现在并没有什么事情可以让你做，你等一下再来吧。\n");
 		return 1;
 	}
 	player->set("g_quest/"+type+"/time", time());
 	question=ROBOT_D->give_question();
-	printf("%s˵��������������ͷ�������ȿ����㡣\n", name(1));
+	printf("%s说道：领这任务需头脑灵活，我先考考你。\n", name(1));
 	printf("%s", question["quest"]);
-	printf("����%s���ڻش�\n", chinese_number(OUT_TIME));
+	printf("请在%s秒内回答：\n", chinese_number(OUT_TIME));
 	input_to("get_answer", player, question, type);
 	return 1;
 }
@@ -69,11 +69,11 @@ int give_mission(object player, string type)
 	target->move(place);
 	goods->move(player);
 	tell_object(player, 
-		sprintf("%s����Ķ�������˵���������%s�͵�%s(%s)���С�\n"
-			+"���һ��%s������%s����ȥ�ٻأ�\n",
+		sprintf("%s在你的耳边悄声说道：尽快把%s送到%s(%s)手中。\n"
+			+"最后一次%s出现在%s，速去速回！\n",
 			name(1), goods->name(1), target->name(1),
 			capitalize(target->query("id")), target->name(1), desc));
-	message_vision(sprintf("$N��$nһ%s%s��\n",
+	message_vision(sprintf("$N给$n一%s%s。\n",
 			goods->query("unit"), goods->name(1)),
 			 this_object(), player);
 	return 1;
@@ -85,21 +85,21 @@ void get_answer(string arg, object who, mapping quest, string type)
 	
 	if(!arg||sscanf(arg, "%d", answer)!=1)
 	{
-		printf("��ֻ�ܻش�һ�����֣�\n");
+		printf("你只能回答一个数字：\n");
 		input_to("get_answer", who, quest, type);
 		return;
 	}
 	if(answer!=quest["answer"])
 	{
 		command("sigh");
-		printf("%s˵�������ⶼ�ش��ˣ���������Ҹ�������񰡣�\n",
+		printf("%s说道：就这都回答不了，还能完成我给你的任务啊？\n",
 			name(1));
 		return;
 	}
 	if(time()-who->query("g_quest/"+type+"/time")>OUT_TIME)
 	{
 		command("sigh");
-		printf("%s˵����Ҫ��ô�ò��ܻش𣬻�������Ҹ�������񰡣�\n",
+		printf("%s说道：要这么久才能回答，还能完成我给你的任务啊？\n",
 			name(1));
 		return;
 	}

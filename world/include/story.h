@@ -1,4 +1,4 @@
-private string *story_name = ({//Ñ¡Ôñ¹ÊÊÂ
+private string *story_name = ({//é€‰æ‹©æ•…äº‹
       "li2xiao",
         "xiyou",
         "guanzhang",

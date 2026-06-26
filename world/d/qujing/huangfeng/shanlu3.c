@@ -1,5 +1,5 @@
 //Cracked by Roath
-//  ����֮�� ������
+//  妖神之争 １。０
 //  by happ@YSZZ 2000.4.7
 //  /d/qujing/huangfeng/shanlu3.c
 
@@ -7,11 +7,11 @@ inherit ROOM;
 
 void create ()
 {
-  set ("short", "ɽ·");
+  set ("short", "山路");
   set ("long", @LONG
 
-�ߵ�ɽ·�ϣ�����Զ���Ĵ�ɽ������ô�ɽ���Ǹ��հ���ɽ�����
-���ϣ�ɽ·����᫣�·�Ծ���Щ��ʯ��ľ��
+走到山路上，看着远方的丛山，你觉得此山真是个险啊，山峰迭障
+不断，山路起浮崎岖，路旁尽是些奇石怪木。
 LONG);
 
   set("exits", ([

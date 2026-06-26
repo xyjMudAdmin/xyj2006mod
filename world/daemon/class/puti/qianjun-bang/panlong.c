@@ -10,8 +10,8 @@ int perform(object me, object target)
            return 0;
 
 
-                 if((me->query("family/family_name") != "·½´çÉ½ÈýÐÇ¶´" ) && !wizardp(me))
-                return notify_fail("ÄãÊÇÄÄ¶ùÍµÑ§À´µÄÎä¹¦£¬Ò²ÏëÓÃ¡¸ÅÌÁú°ËÊ½¡¹?\n");
+                 if((me->query("family/family_name") != "æ–¹å¯¸å±±ä¸‰æ˜Ÿæ´ž" ) && !wizardp(me))
+                return notify_fail("ä½ æ˜¯å“ªå„¿å·å­¦æ¥çš„æ­¦åŠŸï¼Œä¹Ÿæƒ³ç”¨ã€Œç›˜é¾™å…«å¼ã€?\n");
 
 		if( !target ) target = offensive_target(me);
 
@@ -19,36 +19,36 @@ int perform(object me, object target)
 
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("¡¸ÅÌÁú°ËÊ½¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œç›˜é¾™å…«å¼ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ã€‚\n");
 
         if (!objectp(weapon = me->query_temp("weapon"))
                 || (string)weapon->query("skill_type") != "stick")
-                return notify_fail("¡¸ÅÌÁú°ËÊ½¡¹±ØÐëÓÃ¹÷°ô²ÅÄÜÊ©Õ¹¡£\n");
+                return notify_fail("ã€Œç›˜é¾™å…«å¼ã€å¿…é¡»ç”¨æ£æ£’æ‰èƒ½æ–½å±•ã€‚\n");
 
              if( (int)me->query_skill("qianjun-bang", 1) < 120 )
-                return notify_fail("ÄãµÄ¡¸Ç§¾û°ô¡¹²»¹»æµÊì£¬²»»áÊ¹ÓÃ¡¸ÅÌÁú°Ë´ò
-¡¹¡£\n");
+                return notify_fail("ä½ çš„ã€Œåƒé’§æ£’ã€ä¸å¤Ÿå¨´ç†Ÿï¼Œä¸ä¼šä½¿ç”¨ã€Œç›˜é¾™å…«æ‰“
+ã€ã€‚\n");
 
         if( (int)me->query("force") < 2000  )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»¡£\n");
-        if(time()-me->query_temp("pl_end")<30) return notify_fail("Äã¸ÕÊ¹³öÅÌÁú£¬Í»¾õÌåÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿã€‚\n");
+        if(time()-me->query_temp("pl_end")<30) return notify_fail("ä½ åˆšä½¿å‡ºç›˜é¾™ï¼Œçªè§‰ä½“åŠ›ä¸å¤Ÿï¼\n");
    if (target->query_temp("jldl"))
          {
                     target->delete_temp("jldl");
                 target->set_temp("jldl_end", time() );
- message_vision(HIR"$NÔËÆðÅÌÁú°ËÊ½£¬Ãæ¶ÔÇ¿´óµÄÆø¾¢£¬$nµÄ½èÁ¦´òÁ¦Ò²Ê§È¥ÁË×÷ÓÃ£¡\n\n\n"NOR,me,target);
+ message_vision(HIR"$Nè¿èµ·ç›˜é¾™å…«å¼ï¼Œé¢å¯¹å¼ºå¤§çš„æ°”åŠ²ï¼Œ$nçš„å€ŸåŠ›æ‰“åŠ›ä¹Ÿå¤±åŽ»äº†ä½œç”¨ï¼\n\n\n"NOR,me,target);
            }
          skill=me->query_skill("qianjun-bang",1);
               target->start_busy(2);
             target->add_temp("apply/dodge",-skill*2);
             target->add_temp("apply/parry",-skill*2);
-		msg = HIG "$NÌøÖÁ¿ÕÖÐ£¬ÊÖÖÐµÄ$n"+HIG"ºÃËÆ"+HIY"ÅÌÁú³ö²×º£"+HIG"¶ÙÊ±»¯×÷ÎÞÊýÌõÓ°×Ó¡£\n"NOR;
+		msg = HIG "$Nè·³è‡³ç©ºä¸­ï¼Œæ‰‹ä¸­çš„$n"+HIG"å¥½ä¼¼"+HIY"ç›˜é¾™å‡ºæ²§æµ·"+HIG"é¡¿æ—¶åŒ–ä½œæ— æ•°æ¡å½±å­ã€‚\n"NOR;
         message_vision(msg, me, weapon);
       me->add_temp("apply/attack",skill);
     me->add_temp("apply/damage",skill);
        for(j=1;j<=8;j++)
    {
-   msg = HIR "ÂúÌì¹÷Ó°ÖÐ£¬$NÔÒ³öµÚ"+HIY+chinese_number(j)+HIR+"¹÷¡£\n"NOR;
+   msg = HIR "æ»¡å¤©æ£å½±ä¸­ï¼Œ$Nç ¸å‡ºç¬¬"+HIY+chinese_number(j)+HIR+"æ£ã€‚\n"NOR;
    message_vision(msg, me, weapon);
    COMBAT_D->do_attack(me, target, me->query_temp("weapon"), 0);
    }    

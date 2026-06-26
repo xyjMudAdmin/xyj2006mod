@@ -4,9 +4,9 @@ inherit FORK;
 
 void create()
 {
-  set_name("°×¹Ç²æ", ({ "baigu cha", "cha", "fork" }) );
+  set_name("ç™½éª¨å‰", ({ "baigu cha", "cha", "fork" }) );
   init_fork(28);
-  set("unit", "¸ù");
+  set("unit", "æ ¹");
   set_weight(700);
   if( clonep() )
      set_default_object(__FILE__);

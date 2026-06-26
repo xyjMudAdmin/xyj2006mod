@@ -16,14 +16,14 @@ int main(object me, string arg)
         if( !arg || lower_case(arg) == "all") {
                 emotes = sort_array(query_all_emote(), 1);
                 if( !emotes ) {
-                        msg = MUD_NAME+"µ±Ç°Ã»ÓĞÈÎºÎ emote¡£\n";
+                        msg = MUD_NAME+"å½“å‰æ²¡æœ‰ä»»ä½• emoteã€‚\n";
                         return notify_fail(msg);
                 }
         }
         else {
                 point = EMOTE_D->query_emote(arg);
                 if( !point["updated"] ) {
-                        msg = sprintf("%sµ±Ç°Ã»ÓĞ %s Õâ¸ö emote¡£\n",MUD_NAME,arg);
+                        msg = sprintf("%så½“å‰æ²¡æœ‰ %s è¿™ä¸ª emoteã€‚\n",MUD_NAME,arg);
                         return notify_fail(msg);
                 }
         }
@@ -44,33 +44,33 @@ int main(object me, string arg)
 
                         if(!str)  continue;
 
-                        str = replace_string(str, "$n", "(¶Ô·½)");
+                        str = replace_string(str, "$n", "(å¯¹æ–¹)");
                         str = replace_string(str, "$N", me->name(1));
-                        str = replace_string(str, "$P", "Äã");
-                        str = replace_string(str, "$p", "(Ëû/Ëı)");
+                        str = replace_string(str, "$P", "ä½ ");
+                        str = replace_string(str, "$p", "(ä»–/å¥¹)");
                         str = replace_string(str, "$S", RANK_D->query_self(me));
                         str = replace_string(str, "$s", RANK_D->query_self_rude(me));
-                        str = replace_string(str, "$R", "(¶Ô·½µÄ×ğ³Æ)");
-                        str = replace_string(str, "$r", "(¶Ô·½µÄÈè³Æ)");
-                        str = replace_string(str, "$C", "(×Ô¼ºµÄÄØ³Æ)");
-                        str = replace_string(str, "$c", "(¶Ô·½µÄÄØ³Æ)");
+                        str = replace_string(str, "$R", "(å¯¹æ–¹çš„å°Šç§°)");
+                        str = replace_string(str, "$r", "(å¯¹æ–¹çš„è¾±ç§°)");
+                        str = replace_string(str, "$C", "(è‡ªå·±çš„å‘¢ç§°)");
+                        str = replace_string(str, "$c", "(å¯¹æ–¹çš„å‘¢ç§°)");
 
-                        msg += sprintf("Ãû³Æ£º%s\nÄÚÈİ£º%s\n", emotes[i],str,);
+                        msg += sprintf("åç§°ï¼š%s\nå†…å®¹ï¼š%s\n", emotes[i],str,);
                 }
-                msg += sprintf("%s Ä¿Ç°¹²ÓĞ %d ¸ö emote¡£\n",MUD_NAME,i);
+                msg += sprintf("%s ç›®å‰å…±æœ‰ %d ä¸ª emoteã€‚\n",MUD_NAME,i);
         }
         else {
                 str = point["target"];
-                str = replace_string(str, "$n", "Äã");
-                str = replace_string(str, "$p", "Äã");
-                str = replace_string(str, "$R", "(ÄãµÄ×ğ³Æ)");
-                str = replace_string(str, "$r", "(ÄãµÄÈè³Æ)");
+                str = replace_string(str, "$n", "ä½ ");
+                str = replace_string(str, "$p", "ä½ ");
+                str = replace_string(str, "$R", "(ä½ çš„å°Šç§°)");
+                str = replace_string(str, "$r", "(ä½ çš„è¾±ç§°)");
 
 
-                msg += sprintf("\nemote Ãû³Æ£º%s\n\n"
-                        "×Ô¼º¿´¼û£º\n%s%s%s\n\n"
-                        "¶Ô·½¿´¼û£º\n%s\n"
-                        "ÆäËûÈË¿´¼û£º\n%s%s%s\n",
+                msg += sprintf("\nemote åç§°ï¼š%s\n\n"
+                        "è‡ªå·±çœ‹è§ï¼š\n%s%s%s\n\n"
+                        "å¯¹æ–¹çœ‹è§ï¼š\n%s\n"
+                        "å…¶ä»–äººçœ‹è§ï¼š\n%s%s%s\n",
                         arg,
                         point["myself"], point["myself_self"],point["myself_target"],
                         str,
@@ -78,16 +78,16 @@ int main(object me, string arg)
                         point["others"],
                         point["others_target"] );
 
-                        msg = replace_string(msg, "$n", "(¶Ô·½)");
+                        msg = replace_string(msg, "$n", "(å¯¹æ–¹)");
                         msg = replace_string(msg, "$N", me->name(1));
-                        msg = replace_string(msg, "$P", "Äã");
-                        msg = replace_string(msg, "$p", "(Ëû/Ëı)");
+                        msg = replace_string(msg, "$P", "ä½ ");
+                        msg = replace_string(msg, "$p", "(ä»–/å¥¹)");
                         msg = replace_string(msg, "$S", RANK_D->query_self(me));
                         msg = replace_string(msg, "$s", RANK_D->query_self_rude(me));
-                        msg = replace_string(msg, "$R", "(¶Ô·½µÄ×ğ³Æ)");
-                        msg = replace_string(msg, "$r", "(¶Ô·½µÄÈè³Æ)");
-                        msg = replace_string(msg, "$C", "(×Ô¼ºµÄÄØ³Æ)");
-                        msg = replace_string(msg, "$c", "(¶Ô·½µÄÄØ³Æ)");
+                        msg = replace_string(msg, "$R", "(å¯¹æ–¹çš„å°Šç§°)");
+                        msg = replace_string(msg, "$r", "(å¯¹æ–¹çš„è¾±ç§°)");
+                        msg = replace_string(msg, "$C", "(è‡ªå·±çš„å‘¢ç§°)");
+                        msg = replace_string(msg, "$c", "(å¯¹æ–¹çš„å‘¢ç§°)");
 
         }
         me->start_more(msg);
@@ -98,10 +98,10 @@ int main(object me, string arg)
 int help(object me)
 {
         write(@HELP
-Ö¸Áî¸ñÊ½ : chkemote, chkemote [emoteÃû]¡£
+æŒ‡ä»¤æ ¼å¼ : chkemote, chkemote [emoteå]ã€‚
 
-Õâ¸öÖ¸Áî¿ÉÒÔÁĞ³öÄ¿Ç°ËùÄÜÊ¹ÓÃµÄ emote »òÕßµ¥¶ÀÁĞ³ö
-Ä³¸ö emote µÄÄÚÈİ¡£
+è¿™ä¸ªæŒ‡ä»¤å¯ä»¥åˆ—å‡ºç›®å‰æ‰€èƒ½ä½¿ç”¨çš„ emote æˆ–è€…å•ç‹¬åˆ—å‡º
+æŸä¸ª emote çš„å†…å®¹ã€‚
 
 HELP
         );

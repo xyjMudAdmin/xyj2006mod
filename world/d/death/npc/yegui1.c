@@ -3,10 +3,10 @@ inherit NPC;
 
 void create()
 {
-       set_name("Ò°¹í", ({"ye gui", "gui"}));
-       set("gender", "ÄĞĞÔ");
+       set_name("é‡é¬¼", ({"ye gui", "gui"}));
+       set("gender", "ç”·æ€§");
        set("age", 20+random(20));
-	set("long", "¿´ÆğÀ´Ğ×¶ñÖ®¼«£¬ÃæÄ¿ÕøÄü£®\n");
+	set("long", "çœ‹èµ·æ¥å‡¶æ¶ä¹‹æï¼Œé¢ç›®ç‹°ç‹ï¼\n");
        set("attitude", "aggressive");
        set("shen_type", 1);
        set("per", 10);

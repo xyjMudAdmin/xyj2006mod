@@ -1,14 +1,14 @@
 
-//shuitan.c Ñ°Ë®ÁéÖé
+//shuitan.c å¯»æ°´çµç 
 #include <ansi.h>
 inherit ROOM;
 int do_dive();
 void create()
 {
-        set("short", "Ë®Ì¶");
+        set("short", "æ°´æ½­");
         set("long", @LONG
-Ó­ÃæÊÇÒ»¸öÆÙ²¼£¬ÏÂÃæÊÇÒ»¸ö¾Ş´óµÄË®Ì¶£¬ÆÙ²¼ÇãĞºÈëË®Ì¶£¬·¢³öºäºäµÄ¾ŞÏì¡£
-·É½¦µÄË®ÎíÔÚÑô¹âÏÂ³öÏÖÁËÃÀÀöµÄ²Êºç¡£Ì¶ÖĞĞí¶à°×É«µÄÓãÓÎÀ´ÓÎÈ¥¡£
+è¿é¢æ˜¯ä¸€ä¸ªç€‘å¸ƒï¼Œä¸‹é¢æ˜¯ä¸€ä¸ªå·¨å¤§çš„æ°´æ½­ï¼Œç€‘å¸ƒå€¾æ³»å…¥æ°´æ½­ï¼Œå‘å‡ºè½°è½°çš„å·¨å“ã€‚
+é£æº…çš„æ°´é›¾åœ¨é˜³å…‰ä¸‹å‡ºç°äº†ç¾ä¸½çš„å½©è™¹ã€‚æ½­ä¸­è®¸å¤šç™½è‰²çš„é±¼æ¸¸æ¥æ¸¸å»ã€‚
 LONG);
    set("exits", ([
       "northeast" : __DIR__"shangu2",
@@ -29,18 +29,18 @@ int do_dive()
 
    who = this_player();
    if(( !(zhou=present("bishui zhou", who))
- ||(string)zhou->query("unit")!="ÕÅ")
- && (string)who->query("family/family_name")!="Áú¹¬"
- && (string)who->query("family/family_name")!="¶«º£Áú¹¬")
- return notify_fail("ÄãÒ»¸öÃÍ×ÓÔúµ½Ë®Àï£®£®£®\n"+
-                           "\nµ«Ã»¶à»á¶ù¾Í±»±ïµÃ°ëËÀ£¬Ö»ºÃ¸Ï½ôÅÀÉÏ°¶À´¡£\n");
-   message_vision(HIY "$NÒ»¸öÃÍ×ÓÔúµ½Ë®ÖĞ£¬È»ºó²»¼ûÁË£®\n" NOR, who);
+ ||(string)zhou->query("unit")!="å¼ ")
+ && (string)who->query("family/family_name")!="é¾™å®«"
+ && (string)who->query("family/family_name")!="ä¸œæµ·é¾™å®«")
+ return notify_fail("ä½ ä¸€ä¸ªçŒ›å­æ‰åˆ°æ°´é‡Œï¼ï¼ï¼\n"+
+                           "\nä½†æ²¡å¤šä¼šå„¿å°±è¢«æ†‹å¾—åŠæ­»ï¼Œåªå¥½èµ¶ç´§çˆ¬ä¸Šå²¸æ¥ã€‚\n");
+   message_vision(HIY "$Nä¸€ä¸ªçŒ›å­æ‰åˆ°æ°´ä¸­ï¼Œç„¶åä¸è§äº†ï¼\n" NOR, who);
    if(!( room = find_object(__DIR__"tandi")) )
    room = load_object(__DIR__"tandi");
    if(objectp(room))
    {
         who->move(room);
-        message_vision("$NÇ±µ½ÁËÌ¶µ×¡£\n",who);
+        message_vision("$Næ½œåˆ°äº†æ½­åº•ã€‚\n",who);
    }
    return 1;
 }

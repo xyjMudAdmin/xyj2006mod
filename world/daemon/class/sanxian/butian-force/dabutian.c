@@ -1,4 +1,4 @@
-// dabutian.c ´ó²¹Ìì
+// dabutian.c å¤§è¡¥å¤©
 // written by mind 2001/2
 // /daemon/class/sanxian/butian-force/dabutian.c
 
@@ -8,17 +8,17 @@ int exert(object me, object target, int amount)
 {       
         int skill,force;  
         skill = (int)me->query_skill("butian-force",1);  
-        if(skill < 50) return notify_fail("ÄãµÄ²¹ÌìÐÄ·¨Ì«²îÁË£¬²»ÄÜÔË×ª´ó²¹ÌìÐÄ·¨£¡\n"); 
-        if( !target || target == me)  return notify_fail("ÄãÒª¶ÔË­Ê¹ÓÃ´ó²¹ÌìÐÄ·¨£¿\n" );
+        if(skill < 50) return notify_fail("ä½ çš„è¡¥å¤©å¿ƒæ³•å¤ªå·®äº†ï¼Œä¸èƒ½è¿è½¬å¤§è¡¥å¤©å¿ƒæ³•ï¼\n"); 
+        if( !target || target == me)  return notify_fail("ä½ è¦å¯¹è°ä½¿ç”¨å¤§è¡¥å¤©å¿ƒæ³•ï¼Ÿ\n" );
         if( me->is_fighting() || target->is_fighting())
-                return notify_fail("Õ½¶·ÖÐÎÞ·¨Ê¹ÓÃ´ó²¹ÌìÐÄ·¨£¡\n");
+                return notify_fail("æˆ˜æ–—ä¸­æ— æ³•ä½¿ç”¨å¤§è¡¥å¤©å¿ƒæ³•ï¼\n");
         if((int)me->query("max_force") < 400)
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»Ç¿¡£\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿå¼ºã€‚\n");
         if((int)me->query("max_force") <= (int)target->query("max_force"))      
-                return notify_fail("ÄãµÄÄÚÁ¦»¹Ã»ÓÐ"+target->name()+"µÄÇ¿£¬²»ÄÜÎªÆäÔË×ª´ó²¹ÌìÐÄ·¨£¡\n"); 
+                return notify_fail("ä½ çš„å†…åŠ›è¿˜æ²¡æœ‰"+target->name()+"çš„å¼ºï¼Œä¸èƒ½ä¸ºå…¶è¿è½¬å¤§è¡¥å¤©å¿ƒæ³•ï¼\n"); 
         message_vision(
-                HIR "$NÔËÆð´ó²¹ÌìÐÄ·¨£¬È«ÉíÁ÷¹âÒç²Ê£¬æéÖ¸¼±µã$nÖÜÌì´óÑ¨....\n\n"
-                "¹ýÁË²»¾Ã£¬$n»ëÉíë³ëµÒ»ÍÅÃÉÃÉ°×Æø£¬¶¥ÉÏÈý»¨¹â²Ê¶áÄ¿£¬$NÈ´»èµ¹ÔÚµØ¡£\n" NOR,
+                HIR "$Nè¿èµ·å¤§è¡¥å¤©å¿ƒæ³•ï¼Œå…¨èº«æµå…‰æº¢å½©ï¼ŒéªˆæŒ‡æ€¥ç‚¹$nå‘¨å¤©å¤§ç©´....\n\n"
+                "è¿‡äº†ä¸ä¹…ï¼Œ$næµ‘èº«æ°¤æ°²ä¸€å›¢è’™è’™ç™½æ°”ï¼Œé¡¶ä¸Šä¸‰èŠ±å…‰å½©å¤ºç›®ï¼Œ$Nå´æ˜å€’åœ¨åœ°ã€‚\n" NOR,
                 me, target );
         me->set_skill("butian-force",skill-2);
         me->add("max_force",-400);

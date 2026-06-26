@@ -1,4 +1,4 @@
-// nophase.c ÎŞÉ«ÎŞÏà
+// nophase.c æ— è‰²æ— ç›¸
 // /daemon/class/sanxian/mysticism/nophase.c
 // writted by mind 2001/2
 
@@ -10,29 +10,29 @@ int cast(object me)
         int howlong;
         int spell;
         spell=me->query_skill("spells")/2 + me->query_skill("mysticism");
-        if(!me->query("m_success/±äÉ«Áú"))
-                return notify_fail("Äã»¹Ã»Ñ§»áÎŞÉ«ÎŞÏà¡£¡£¡£¡£\n");
-        if( (string)me->query("family/family_name")!="Èı½çÉ¢ÏÉ")
-                return notify_fail("Äã·ÇÉ¢ÏÉ£¬ÎŞÔµĞŞÏ°ÎŞÉ«ÎŞÏà¡£\n");
+        if(!me->query("m_success/å˜è‰²é¾™"))
+                return notify_fail("ä½ è¿˜æ²¡å­¦ä¼šæ— è‰²æ— ç›¸ã€‚ã€‚ã€‚ã€‚\n");
+        if( (string)me->query("family/family_name")!="ä¸‰ç•Œæ•£ä»™")
+                return notify_fail("ä½ éæ•£ä»™ï¼Œæ— ç¼˜ä¿®ä¹ æ— è‰²æ— ç›¸ã€‚\n");
         if(spell < 100)
-                return notify_fail("Äã·¨ÊõĞŞÎªÌ«Ç³¡£\n");
+                return notify_fail("ä½ æ³•æœ¯ä¿®ä¸ºå¤ªæµ…ã€‚\n");
 
         if( (int)me->query("mana") < 2*(int)me->query_skill("spells"))
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»ÁË£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿäº†ï¼\n");
 
         if( (int)me->query("sen") < 50 )
-                return notify_fail("ÄãµÄ¾«ÉñÎŞ·¨¼¯ÖĞ£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥æ— æ³•é›†ä¸­ï¼\n");
 
         if (me->query("betrayer") || me->query("betray/count"))
-           return notify_fail("ÈıĞÄ¶şÒâÕßºÜÄÑÁìÎòÉ¢ÏÉµÄ¾«ËèËùÔÚ¡£\n");
+           return notify_fail("ä¸‰å¿ƒäºŒæ„è€…å¾ˆéš¾é¢†æ‚Ÿæ•£ä»™çš„ç²¾é«“æ‰€åœ¨ã€‚\n");
         
         
-        message_vision("$N¿´ÁË¿´ËÄÖÜµÄ»·¾³£¬Ä¬ÔËÆğ´Ó±äÉ«ÁúÎòµÃµÄÎŞÉ«ÎŞÏà·¨Êõ¡£\n", me);
+        message_vision("$Nçœ‹äº†çœ‹å››å‘¨çš„ç¯å¢ƒï¼Œé»˜è¿èµ·ä»å˜è‰²é¾™æ‚Ÿå¾—çš„æ— è‰²æ— ç›¸æ³•æœ¯ã€‚\n", me);
 
         if( random(me->query("max_mana")) < 100 ) {
                 me->add("mana",-(int)me->query_skill("spells"));
                 me->receive_damage("sen",10);
-                message("vision", "µ«ÊÇÊ²Ã´Ò²Ã»ÓĞ·¢Éú¡£\n", environment(me));
+                message("vision", "ä½†æ˜¯ä»€ä¹ˆä¹Ÿæ²¡æœ‰å‘ç”Ÿã€‚\n", environment(me));
                 return 5+random(5);
         }
 
@@ -47,7 +47,7 @@ int cast(object me)
         me->set("env/invisibility", 1);
         me->set_temp("no_heal_up/nophase",1);
         
-        message_vision(HIB"\nÆ¾¿ÕÏûÊ§ÁË$N£¬×Ù¼£½ÔÎŞ¡£\n\n"NOR, me);
+        message_vision(HIB"\nå‡­ç©ºæ¶ˆå¤±äº†$Nï¼Œè¸ªè¿¹çš†æ— ã€‚\n\n"NOR, me);
         
         return 5+random(5);
 }
@@ -66,7 +66,7 @@ void free(object user, int howlong)
         user->delete_temp("nophasetime");
         user->set("env/invisibility", 0);      
         user->save();
-        message_vision(HIB"\nÆ¾¿ÕÓÖ¶àÁË$NÉíĞÎ¡£\n\n"NOR, user);
+        message_vision(HIB"\nå‡­ç©ºåˆå¤šäº†$Nèº«å½¢ã€‚\n\n"NOR, user);
         user->delete_temp("no_heal_up/nophase");
         return;
 }

@@ -4,11 +4,11 @@ inherit F_VENDOR_SALE;
 void create()
 {
     reload("wang2");
-        set_name("ÍõĞ¡¶ş", ({"wang", "wang xiaoer", "xiaoer"}));
-        set("title", "°ü×ÓµêÀÏ°å");
-        set("gender", "ÄĞĞÔ");
+        set_name("ç‹å°äºŒ", ({"wang", "wang xiaoer", "xiaoer"}));
+        set("title", "åŒ…å­åº—è€æ¿");
+        set("gender", "ç”·æ€§");
         set("age", 42);
-        set("long", "Ò»¸öºÜÏ²»¶Ğ¦µÄÉÌÈË¡£\n");
+        set("long", "ä¸€ä¸ªå¾ˆå–œæ¬¢ç¬‘çš„å•†äººã€‚\n");
    set("str", 30);
    set("con", 30);
    set("spi", 30);
@@ -45,7 +45,7 @@ void greeting(object ob)
     if( !ob || !visible(ob) || environment(ob) != environment() ) return;
         switch( random(1) ) {
                 case 0:
-                        say( name()+"´óÉùº°µÀ£ºÕı×ÚÌì½ò¹·²»ÀíÅ¶£¬¸Ï¿ìÂòÅ¶£¡\n");
+                        say( name()+"å¤§å£°å–Šé“ï¼šæ­£å®—å¤©æ´¥ç‹—ä¸ç†å“¦ï¼Œèµ¶å¿«ä¹°å“¦ï¼\n");
                         break;
         }
 }

@@ -4,18 +4,18 @@ inherit ITEM;
 #include <task.h>
 void create()
 {
-set_name("·çÁéÖé", ({"feng lingzhu"}));
+set_name("é£çµç ", ({"feng lingzhu"}));
  set_weight(200);
         if( clonep() )
   set_default_object(__FILE__);
  else {
-  set("unit", "¿Å");
+  set("unit", "é¢—");
   set("material", "crystal");
   set("value",1);
-                set("long","´«ËµÖĞµÄÎåĞĞ±¦ÖéÖ®Ò»£¬ÅåÖ®¿É±Ü·ç´µ£¬²¢¿É·¢³ö·çÏµ
-·¨Êõ¡£\nÎªÆíÓêËù±ØĞèÖ®Îï¡£");
+                set("long","ä¼ è¯´ä¸­çš„äº”è¡Œå®ç ä¹‹ä¸€ï¼Œä½©ä¹‹å¯é¿é£å¹ï¼Œå¹¶å¯å‘å‡ºé£ç³»
+æ³•æœ¯ã€‚\nä¸ºç¥ˆé›¨æ‰€å¿…éœ€ä¹‹ç‰©ã€‚");
                 set("owner_id", "guanyin pusa");
-  set("owner_name","¹ÛÒôÆĞÈø");
+  set("owner_name","è§‚éŸ³è©è¨");
  }
  setup();
 }

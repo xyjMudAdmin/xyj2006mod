@@ -1,9 +1,9 @@
 //file          : clrnet.c
-//purpose       : dest所有断线user的程序，慎用
+//purpose       : dest鎵�鏈夋柇绾縰ser鐨勭▼搴忥紝鎱庣敤
 //created       : 02-1-12 22:09
 //by            : Canoe@DHXY-Online
 
-//history       : 02-1-12 22:09 Canoe 创建文件
+//history       : 02-1-12 22:09 Canoe 鍒涘缓鏂囦欢
  
 int main ( )
 {
@@ -30,12 +30,12 @@ rm(DATA_DIR + "user/" + cName[0..0] + "/" + cName + __SAVE_EXTENSION__);
                       if ( oList[i]->save() )
                                 destruct( oList[i] ); 
                             else
-                             log_file ( "save" , sprintf("%s存档出错。\n",oList[i]->query("id") ) ) ;
+                             log_file ( "save" , sprintf("%s瀛樻。鍑洪敊銆俓n",oList[i]->query("id") ) ) ;
                          }
                         j++ ;
                 }
         }
-        write ( sprintf("清理完毕，共清理%d个断线id。\n",j) ) ;
+        write ( sprintf("娓呯悊瀹屾瘯锛屽叡娓呯悊%d涓柇绾縤d銆俓n",j) ) ;
         return 1 ;
 }
 

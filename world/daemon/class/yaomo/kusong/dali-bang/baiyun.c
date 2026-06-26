@@ -1,4 +1,4 @@
-//perform baiyun ËÄÁ¬ÕÐ
+//perform baiyun å››è¿žæ‹›
 //created by vikee
 //2000.10
 
@@ -16,32 +16,32 @@ int perform(object me, object target)
         ||      !target->is_character()
         ||      target->is_corpse()
         ||      target==me)
-                return notify_fail("ÄãÒª¶ÔË­Ê©Õ¹ÕâÒ»ÕÐ¡¸°×ÔÆÎÞ¾¡¡¹£¿\n");
+                return notify_fail("ä½ è¦å¯¹è°æ–½å±•è¿™ä¸€æ‹›ã€Œç™½äº‘æ— å°½ã€ï¼Ÿ\n");
 
         if(!me->is_fighting())
-                return notify_fail("¡¸°×ÔÆÎÞ¾¡¡¹Ö»ÄÜÔÚÕ½¶·ÖÐÊ¹ÓÃ£¡\n");
+                return notify_fail("ã€Œç™½äº‘æ— å°½ã€åªèƒ½åœ¨æˆ˜æ–—ä¸­ä½¿ç”¨ï¼\n");
 
         if((int)me->query("max_force") < 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
 
 if (me->query_skill_mapped("force")!="huomoforce")
-                return notify_fail("¡¸°×ÔÆÎÞ¾¡¡¹±ØÐëÅäºÏ»ðÄ§ÐÄ·¨²ÅÄÜÊ¹ÓÃ¡£\n");
+                return notify_fail("ã€Œç™½äº‘æ— å°½ã€å¿…é¡»é…åˆç«é­”å¿ƒæ³•æ‰èƒ½ä½¿ç”¨ã€‚\n");
                 
 if((int)me->query_skill("huomoforce",1) <100)
-                return notify_fail("ÄãµÄ»ðÄ§ÐÄ·¨¼¶±ð»¹²»¹»£¬Ê¹²»³ö¡¸°×ÔÆÎÞ¾¡¡¹£¡\n");
+                return notify_fail("ä½ çš„ç«é­”å¿ƒæ³•çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ä¸å‡ºã€Œç™½äº‘æ— å°½ã€ï¼\n");
 	if((int)me->query("force") < 500 )
-		return notify_fail("ÄãµÄÄÚÁ¦²»×ã£¡\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸è¶³ï¼\n");
 
         if((int)me->query("sen") < 500 )
-                return notify_fail("ÄãµÄ¾«Éñ²»×ã£¬Ã»·¨×ÓÊ©ÓÃÍâ¹¦£¡\n");
+                return notify_fail("ä½ çš„ç²¾ç¥žä¸è¶³ï¼Œæ²¡æ³•å­æ–½ç”¨å¤–åŠŸï¼\n");
 
         if((int)me->query_skill("dali-bang", 1) < 100)
-                return notify_fail("ÄãµÄ´óÁ¦°ô·¨¼¶±ð»¹²»¹»£¬Ê¹ÓÃÕâÒ»ÕÐ»áÓÐÀ§ÄÑ£¡\n");
+                return notify_fail("ä½ çš„å¤§åŠ›æ£’æ³•çº§åˆ«è¿˜ä¸å¤Ÿï¼Œä½¿ç”¨è¿™ä¸€æ‹›ä¼šæœ‰å›°éš¾ï¼\n");
 
         me->delete("env/brief_message");
 	target->delete("env/brief_message");
 
-message_vision(HIY"\n$N´óºðÒ»Éù£¬ÓÌÈçÇçÌìÅùö¨£¬ÃÍµÄ¼À³öÁË´óÁ¦°ôµÄÉ±ÊÖ¾øÑ§¡¸°×ÔÆÎÞ¾¡¡¹!\n"NOR,me,target);
+message_vision(HIY"\n$Nå¤§å¼ä¸€å£°ï¼ŒçŠ¹å¦‚æ™´å¤©éœ¹é›³ï¼ŒçŒ›çš„ç¥­å‡ºäº†å¤§åŠ›æ£’çš„æ€æ‰‹ç»å­¦ã€Œç™½äº‘æ— å°½ã€!\n"NOR,me,target);
 
         me->set_temp("DLB_perform", 1);
         COMBAT_D->do_attack(me, target, me->query_temp("weapon"));

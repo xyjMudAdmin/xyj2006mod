@@ -6,9 +6,9 @@ int test_player (object me);
 
 void create()
 {
-  set_name("¶Ï³¦¸¾ÈË", ({"duanchang furen", "furen", "woman"}));
-  set("long", "Éí×ÅÖØÐ¢µÄ¸¾ÈË¡£\n");
-  set("gender", "Å®ÐÔ");
+  set_name("æ–­è‚ å¦‡äºº", ({"duanchang furen", "furen", "woman"}));
+  set("long", "èº«ç€é‡å­çš„å¦‡äººã€‚\n");
+  set("gender", "å¥³æ€§");
   set("age", 36);
   set("per", 18);
   set("attitude", "peaceful");
@@ -24,9 +24,9 @@ void create()
   set("max_mana",200);
   set("force_factor",12);
   set("inquiry", ([
-        "Ç®":   (: test_player :),
-        "Ö½Ç®": (: test_player :),
-        "»ÆÇ®": (: test_player :),
+        "é’±":   (: test_player :),
+        "çº¸é’±": (: test_player :),
+        "é»„é’±": (: test_player :),
       ]));
 
   setup();
@@ -61,6 +61,6 @@ void give_money (object me, object who)
   object money = new ("/d/qujing/pansi/obj/money");
 
    money->move(who);
- message_vision("$NÄÃ³öÒ»ÕÅ»ÆÇ®¸ø$n¡£",me,who);
+ message_vision("$Næ‹¿å‡ºä¸€å¼ é»„é’±ç»™$nã€‚",me,who);
  return ;
 }

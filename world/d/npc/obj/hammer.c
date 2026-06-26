@@ -4,21 +4,21 @@ inherit HAMMER;
 
 void create()
 {
-        set_name(HIC"Éñ´¸"NOR, ({ "shen chui","chui","hammer" }) );
+        set_name(HIC"ç¥é”¤"NOR, ({ "shen chui","chui","hammer" }) );
         set_weight(6000);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "°Ñ");
-                set("long", MAG"ÉÏ¹ÅÊ®¶şÉñ±øÖ®Ò»£ºÉñ´¸¡£\n"NOR);
+                set("unit", "æŠŠ");
+                set("long", MAG"ä¸Šå¤åäºŒç¥å…µä¹‹ä¸€ï¼šç¥é”¤ã€‚\n"NOR);
                 set("value", 0);
                 set("no_put",1);
                 set("no_zm",1);
 //                set("no_give",1);
 
                 set("material", "wood");
-                set("wield_msg", "$NÄÃ³öÒ»°Ñ$n£¬ÊÔÁËÊÔÖØÁ¿£¬È»ºóÎÕÔÚÊÖÖĞ¡£\n");
-                set("unwield_msg", "$N·ÅÏÂÊÖÖĞµÄ$n¡£\n");
+                set("wield_msg", "$Næ‹¿å‡ºä¸€æŠŠ$nï¼Œè¯•äº†è¯•é‡é‡ï¼Œç„¶åæ¡åœ¨æ‰‹ä¸­ã€‚\n");
+                set("unwield_msg", "$Næ”¾ä¸‹æ‰‹ä¸­çš„$nã€‚\n");
         }
         init_hammer(100+random(100));
         setup();

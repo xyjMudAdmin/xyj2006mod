@@ -6,10 +6,10 @@ string ask_for_shuizhu();
 void check_player();
 void create()
 {
-       set_name("ÀîÒäÈç", ({"li yiru","li"}));
-       set("long", "ÀîÒäÈçÊÇÀîåÐÒ£´óÏÀÓëÊ¥Å®ÕÔÁé¶ùµÄÅ®¶ù£¬Îª¼ÍÄîËÀÈ¥µÄÁÖÔÂÈç
-°¢ÒÌ£¬ÕÔÁé¶ùÎªÆäÆðÃû½ÐÒäÈç¡£\n");
-       set("gender", "Å®ÐÔ");
+       set_name("æŽå¿†å¦‚", ({"li yiru","li"}));
+       set("long", "æŽå¿†å¦‚æ˜¯æŽé€é¥å¤§ä¾ ä¸Žåœ£å¥³èµµçµå„¿çš„å¥³å„¿ï¼Œä¸ºçºªå¿µæ­»åŽ»çš„æž—æœˆå¦‚
+é˜¿å§¨ï¼Œèµµçµå„¿ä¸ºå…¶èµ·åå«å¿†å¦‚ã€‚\n");
+       set("gender", "å¥³æ€§");
        set("age", 16);
        set("attitude", "friendly");
        set("shen_type", 1);
@@ -54,9 +54,9 @@ void create()
                 (: perform_action, "sword.wuxue" :),
         }) );
         set("inquiry", ([
-  "ÀîåÐÒ£" : "ËûÊÇÎÒ¸¸Ç×£¬²»¹ýÏÖÔÚ³öÈ¥ÁË£¡",
-  "ÕÔÁé¶ù" : "ÊÇÎÒµÄÄïÇ×£¬ÎÒ¸Õ³öÉúËý¾ÍÈ¥ÊÀÁË¡£",
-  "Ë®ÁéÖé" : (: ask_for_shuizhu :),
+  "æŽé€é¥" : "ä»–æ˜¯æˆ‘çˆ¶äº²ï¼Œä¸è¿‡çŽ°åœ¨å‡ºåŽ»äº†ï¼",
+  "èµµçµå„¿" : "æ˜¯æˆ‘çš„å¨˜äº²ï¼Œæˆ‘åˆšå‡ºç”Ÿå¥¹å°±åŽ»ä¸–äº†ã€‚",
+  "æ°´çµç " : (: ask_for_shuizhu :),
   ]) );
         setup();
         carry_object("/d/obj/weapon/sword/changjian")->wield();
@@ -71,30 +71,30 @@ string ask_for_shuizhu()
 {
         object who = this_player();
 if(!present("shuizhu",this_object()))
-  return "¶Ô²»Æð,Ë®ÁéÖéÒÑ¾­±»ÈËÄÃ×ßÁË!\n";
+  return "å¯¹ä¸èµ·,æ°´çµç å·²ç»è¢«äººæ‹¿èµ°äº†!\n";
 if(who->query("search_for_mujian"))
-  return "²»ÊÇÒªÄãÕÒÀ´Ä¾½£¸øÎÒÂð?\n";  
+  return "ä¸æ˜¯è¦ä½ æ‰¾æ¥æœ¨å‰‘ç»™æˆ‘å—?\n";  
         if(who->query("asked_for_shuizhu") || who->query("liyiru/kill_jiaolong"))
-            return "²»ÊÇÒªÄãÏÈÈ¥½ÌÑµ½ÌÑµË®Ì¶ÀïµÄÑý¹ÖÂð£¿\n";
-        command("say ¸øÄãÒ²ÐÐ¡£²»¹ý....\n");
+            return "ä¸æ˜¯è¦ä½ å…ˆåŽ»æ•™è®­æ•™è®­æ°´æ½­é‡Œçš„å¦–æ€ªå—ï¼Ÿ\n";
+        command("say ç»™ä½ ä¹Ÿè¡Œã€‚ä¸è¿‡....\n");
         command("xixi "+who->query("id"));
-        command("say ÄãÏÈ°ïÎÒ½ÌÑµÒ»ÏÂË®Ì¶ÀïµÄÑý¹Ö£¬×Ô´Ó¸¸Ç×³öÈ¥ºó£¬\n
-Ëü¾ÍÏë³öÈ¥º¦ÈËÁË¡£\n");
+        command("say ä½ å…ˆå¸®æˆ‘æ•™è®­ä¸€ä¸‹æ°´æ½­é‡Œçš„å¦–æ€ªï¼Œè‡ªä»Žçˆ¶äº²å‡ºåŽ»åŽï¼Œ\n
+å®ƒå°±æƒ³å‡ºåŽ»å®³äººäº†ã€‚\n");
         who->set("asked_for_shuizhu",1);
-return "ÄãÍ¬Òâ(yes)Âð£¿ºÜÎ£ÏÕµÄ£¡";
+return "ä½ åŒæ„(yes)å—ï¼Ÿå¾ˆå±é™©çš„ï¼";
 }
 int do_agree()
 {
  object who = this_player();
 
         if(!who->query("asked_for_shuizhu"))
-           return notify_fail("ÄãÒª´ðÓ¦Ê²Ã´°¡£¿\n");
+           return notify_fail("ä½ è¦ç­”åº”ä»€ä¹ˆå•Šï¼Ÿ\n");
         who->delete("asked_for_shuizhu");
         if(who->query("combat_exp")<1000000)
-           return notify_fail("ÀîÒäÈçÒ¡Ò¡Í·µÀ£ºÄãÈ¥¿ÖÅÂÊÇËÍËÀ°¡£¡\n");
+           return notify_fail("æŽå¿†å¦‚æ‘‡æ‘‡å¤´é“ï¼šä½ åŽ»ææ€•æ˜¯é€æ­»å•Šï¼\n");
         who->set("liyiru/kill_jiaolong",1);
         command("bow");
-        command("say ÓÐÀÍÄãÁË¡£\n");
+        command("say æœ‰åŠ³ä½ äº†ã€‚\n");
         return 1;
 }
 int accept_object(object who,object ob)
@@ -102,9 +102,9 @@ int accept_object(object who,object ob)
  int i;
  object *inv;
  if(!who->query("search_for_mujian"))
-    return notify_fail("ÕâÔõÃ´¸Òµ±£¿\n");
+    return notify_fail("è¿™æ€Žä¹ˆæ•¢å½“ï¼Ÿ\n");
  if(ob->query("id") != "wanju mujian")
-    return notify_fail("Õâ²»ÊÇÎÒÏëÒªµÄ£¡\n");
+    return notify_fail("è¿™ä¸æ˜¯æˆ‘æƒ³è¦çš„ï¼\n");
         who->delete("search_for_mujian");
  inv = all_inventory(this_object());
         for(i=0; i<sizeof(inv); i++)
@@ -112,8 +112,8 @@ int accept_object(object who,object ob)
          if (inv[i]->query("id")=="shuizhu" || inv[i]->query("id")=="shui lingzhu")
                 {
                    inv[i]->move(who);
-                   message_vision("$N´Ó»³ÀïÌÍ³öÒ»¿Å°×É«µÄÖé×Ó£¬µÝµ½$nÊÖÀï¡£\n",this_object(),who);
-            message("channel:rumor",RED+"¡¾Ò¥ÑÔ¡¿Ä³ÈË£º"+who->query("name")+"ÄÃµ½Ë®ÁéÖéÁË£¡\n"+NOR,users());
+                   message_vision("$Nä»Žæ€€é‡ŒæŽå‡ºä¸€é¢—ç™½è‰²çš„ç å­ï¼Œé€’åˆ°$næ‰‹é‡Œã€‚\n",this_object(),who);
+            message("channel:rumor",RED+"ã€è°£è¨€ã€‘æŸäººï¼š"+who->query("name")+"æ‹¿åˆ°æ°´çµç äº†ï¼\n"+NOR,users());
          }
         }
 }
@@ -126,14 +126,14 @@ void check_player ()
    if ( environment(who)==environment(me))
    {
     if(who->query("search_for_mujian"))
-       message_vision("$N¶Ô$nËµ£º²»ÊÇÒªÄã°ïÎÒÕÒÄ¾½£Âð£¿\n",me,who);
+       message_vision("$Nå¯¹$nè¯´ï¼šä¸æ˜¯è¦ä½ å¸®æˆ‘æ‰¾æœ¨å‰‘å—ï¼Ÿ\n",me,who);
     if (who->query("liyiru/killed_jiaolong"))
                 {
-                message_vision ("$N¶Ô$nËµµÀ£º¶àÐ»ÕâÎ»"+RANK_D->query_respect
+                message_vision ("$Nå¯¹$nè¯´é“ï¼šå¤šè°¢è¿™ä½"+RANK_D->query_respect
 (who)+
-                    "£¡\n",me,who);
-                message_vision ("$N¶Ô$nËµµÀ£º²»¹ýÎÒÏëÔÙÂé·³Äã°ïÎÒÕÒÒ»ÏÂ¸¸Ç×¸ø
-ÎÒµÄÄ¾½££¡\n",me,who);
+                    "ï¼\n",me,who);
+                message_vision ("$Nå¯¹$nè¯´é“ï¼šä¸è¿‡æˆ‘æƒ³å†éº»çƒ¦ä½ å¸®æˆ‘æ‰¾ä¸€ä¸‹çˆ¶äº²ç»™
+æˆ‘çš„æœ¨å‰‘ï¼\n",me,who);
 who->delete("liyiru/killed_jiaolong");
                 who->set("search_for_mujian",1);
                 }

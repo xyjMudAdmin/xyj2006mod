@@ -7,15 +7,15 @@ inherit CLOTH;
 
 void create()
 {
-   set_name(HIY"ÉäÊÖ×ùÊ¥ÒÂ"NOR, ({ "sheshou shengyi" }) );
+   set_name(HIY"å°„æ‰‹åº§åœ£è¡£"NOR, ({ "sheshou shengyi" }) );
    set_weight(3000);
    if( clonep() )
      set_default_object(__FILE__);
    else {
-     set("unit", "¼ş");
+     set("unit", "ä»¶");
      set("material", "steel");
      set("armor_prop/armor",60);
-     set("no_get","Õâ¼ş»Æ½ğÊ¥ÒÂ²»ÊôÓÚÄã!\n");
+     set("no_get","è¿™ä»¶é»„é‡‘åœ£è¡£ä¸å±äºä½ !\n");
 
    }
    setup();
@@ -27,7 +27,7 @@ void init()
         ::init();
          if(userp(me)&&!wizardp(me))
          {
-       message_vision(HIY"ÉäÊÖ×ù»Æ½ğÊ¥ÒÂ¾¹È»×Ô¶¯À­½ôÁËÏÒÉÏµÄ»Æ½ğ¼ı£¬Ö»¼ûÑô¹âÍ»È»±äÇ¿£¬ÕÕµÃÈËÕö²»¿ªÑÛ£¡\n"NOR,me);
+       message_vision(HIY"å°„æ‰‹åº§é»„é‡‘åœ£è¡£ç«Ÿç„¶è‡ªåŠ¨æ‹‰ç´§äº†å¼¦ä¸Šçš„é»„é‡‘ç®­ï¼Œåªè§é˜³å…‰çªç„¶å˜å¼ºï¼Œç…§å¾—äººçä¸å¼€çœ¼ï¼\n"NOR,me);
                 call_out("greeting",5, me);
 }
 
@@ -37,8 +37,8 @@ int greeting(object me)
    //  if( !me || !visible(me) || environment(me) != environment() ) return 0;
      if (me->query_temp("12gong/cike")=="done")
 	{
-		 message_vision(HIY"\n\n»Æ½ğ¼ı»º»ºÖ¸ÏòÁËÄã,Í»È»ÀëÏÒÉä³ö!!!\n",me);
-         message_vision(HIY"Äã·´Ó¦²»¼°,±»»Æ½ğ¼ı´©ĞØ¶ø¹ı.¶ÔÃæµÄÉäÊÖ×ù»Æ½ğÊ¥ÒÂÒ²Ëæ¼´ÏûÊ§ÁË!\n"NOR,me);
+		 message_vision(HIY"\n\né»„é‡‘ç®­ç¼“ç¼“æŒ‡å‘äº†ä½ ,çªç„¶ç¦»å¼¦å°„å‡º!!!\n",me);
+         message_vision(HIY"ä½ ååº”ä¸åŠ,è¢«é»„é‡‘ç®­ç©¿èƒ¸è€Œè¿‡.å¯¹é¢çš„å°„æ‰‹åº§é»„é‡‘åœ£è¡£ä¹Ÿéšå³æ¶ˆå¤±äº†!\n"NOR,me);
 		// me->add("eff_kee",-(query("eff_kee")/2));
 		 me->receive_wound("kee",me->query("max_kee")/2+random(me->query("max_kee")/2)-me->query("max_kee")/10);
 
@@ -49,13 +49,13 @@ int greeting(object me)
 	}
            else
 	{
-			   message_vision(HIY"\n\n\n»Æ½ğ¼ı»º»º×ªÏòÁËÍ¨ÍùÉ½Ñò¹¬µÄÂ·¿Ú.\n",me);
-			   message_vision(HIY"\nÍ»È»,»Æ½ğ¼ı¾ÍÏñÓĞÈË¿ØÖÆÒ»ÑùÀëÏÒ¶ø³ö,´ø×ÅÒ»¹ÉÇ¿´óµÄĞ¡ÓîÖæ´©¹ıÁË·âËøÍ¨ÏòÉ½Ñò¹¬µÄÆÁÕÏ\n",me);
+			   message_vision(HIY"\n\n\né»„é‡‘ç®­ç¼“ç¼“è½¬å‘äº†é€šå¾€å±±ç¾Šå®«çš„è·¯å£.\n",me);
+			   message_vision(HIY"\nçªç„¶,é»„é‡‘ç®­å°±åƒæœ‰äººæ§åˆ¶ä¸€æ ·ç¦»å¼¦è€Œå‡º,å¸¦ç€ä¸€è‚¡å¼ºå¤§çš„å°å®‡å®™ç©¿è¿‡äº†å°é”é€šå‘å±±ç¾Šå®«çš„å±éšœ\n",me);
 			   me->set("12gong/renma","done");
         me->add("12gong/number",1);
 			   destruct(this_object());
 	          
 	}
 	        me->start_busy(3);
-			message("chat",PTEXT(HIY+"\n\n¡¾»Æ½ğÊ®¶ş¹¬¡¿°¬¶íÂŞË¹(Aiolos):ÉäÊÖ×ù½«ÓÀÔ¶ÊØ»¤Å®Éñ-ÑÅµäÄÈ!\n"NOR),users());
+			message("chat",PTEXT(HIY+"\n\nã€é»„é‡‘åäºŒå®«ã€‘è‰¾ä¿„ç½—æ–¯(Aiolos):å°„æ‰‹åº§å°†æ°¸è¿œå®ˆæŠ¤å¥³ç¥-é›…å…¸å¨œ!\n"NOR),users());
 }

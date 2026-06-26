@@ -1,5 +1,5 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // jiading.c
@@ -8,9 +8,9 @@ inherit NPC;
 
 void create()
 {
-       set_name("¼ÒÓ¶", ({"jia yong","yong ren"}));
-       set("long","Ò»¸öÌåĞÍ¿ıÎò£¬¿´ÆğÀ´¿×ÎäÓĞÁ¦µÄ´ó¸ö×Ó£®\nÕıºİ°Í°ÍµÄµÉ×ÅÄã£®\n");
-       set("gender", "ÄĞĞÔ");
+       set_name("å®¶ä½£", ({"jia yong","yong ren"}));
+       set("long","ä¸€ä¸ªä½“å‹é­æ‚Ÿï¼Œçœ‹èµ·æ¥å­”æ­¦æœ‰åŠ›çš„å¤§ä¸ªå­ï¼\næ­£ç‹ å·´å·´çš„çªç€ä½ ï¼\n");
+       set("gender", "ç”·æ€§");
        set("age", 26);
         set("str",40);
        set("attitude", "peaceful");

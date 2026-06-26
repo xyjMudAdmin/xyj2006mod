@@ -15,15 +15,15 @@ int update_condition(object me, int duration)
                                                 	
 	me->receive_wound("sen", damage_sen);
 	me->receive_wound("kee", damage_kee);
-	me->set_temp("death_msg","寒毒发作死了。\n");
+	me->set_temp("death_msg","瀵掓瘨鍙戜綔姝讳簡銆俓n");
 	me->apply_condition("ice_poison", duration - 1);
 
 	if( (int)me->query("kee") < (int)me->query("max_kee")/4 )
-		message_vision("$N嘴唇乌青发亮，浑身抖个不停，不知道中了什么邪。\n", me);
+		message_vision("$N鍢村攪涔岄潚鍙戜寒锛屾祽韬姈涓笉鍋滐紝涓嶇煡閬撲腑浜嗕粈涔堥偑銆俓n", me);
 	else if( (int)me->query("kee") < (int)me->query("max_kee")/2 )
-		message_vision("$N嘴唇发青，身子微微发抖，好象冷得厉害。\n", me);		
+		message_vision("$N鍢村攪鍙戦潚锛岃韩瀛愬井寰彂鎶栵紝濂借薄鍐峰緱鍘夊銆俓n", me);		
 	else 
-		message_vision("$N打了个寒颤。\n", me);
+		message_vision("$N鎵撲簡涓瘨棰ゃ�俓n", me);
 		
 	if( duration < 1 ) return 0;
 	return 1;

@@ -5,13 +5,13 @@ inherit ITEM;
 int do_eat(string);
 void create()
 {
-  set_name(HIC "ÅÑÊ¦µ¤" NOR, ({"panshi dan", "dan"}));
+  set_name(HIC "å›å¸ˆä¸¹" NOR, ({"panshi dan", "dan"}));
   set_weight(50);
   if (clonep())
     set_default_object(__FILE__);
   else {
-    set("unit", "¿Å");
-    set("long", HIC"±ÌÓÍÓÍµÄÒ»¿Åµ¤Ò©¡£\n"NOR);
+    set("unit", "é¢—");
+    set("long", HIC"ç¢§æ²¹æ²¹çš„ä¸€é¢—ä¸¹è¯ã€‚\n"NOR);
     set("value", 50000000);
     set("no_sell", 1);
   }
@@ -31,7 +31,7 @@ void announce(object who)
     if(!this_object()) return;
     if(!who) return;
     CHANNEL_D->do_channel(this_object(), "sys",
-            who->query("name")+"µÃµ½ÁË"+name()+"£¡\n");
+            who->query("name")+"å¾—åˆ°äº†"+name()+"ï¼\n");
 }
 
 int do_eat(string arg)
@@ -39,19 +39,19 @@ int do_eat(string arg)
   object me = this_player();
   string msg; 
   if (!id(arg))
-    return notify_fail("ÄãÒª³ÔÊ²Ã´£¿\n");
+    return notify_fail("ä½ è¦åƒä»€ä¹ˆï¼Ÿ\n");
 
-        message_vision(HIC"$N³ÔÏÂÒ»¿ÅÅÑÊ¦µ¤£¬Á³É«±äµÄÒ»Æ¬²Ò°×¡£¹ýÈ¥µÄÊÂÇé·Â·ðÒ»Æ¬¿Õ°×¡£¡£¡£\n"NOR, me);  
+        message_vision(HIC"$Nåƒä¸‹ä¸€é¢—å›å¸ˆä¸¹ï¼Œè„¸è‰²å˜çš„ä¸€ç‰‡æƒ¨ç™½ã€‚è¿‡åŽ»çš„äº‹æƒ…ä»¿ä½›ä¸€ç‰‡ç©ºç™½ã€‚ã€‚ã€‚\n"NOR, me);  
   
         me->add("bellicosity", -random( (int)me->query_kar() * 10));
         if ((int)me->query("bellicosity") < 0 ) me->set("bellicosity", 0);
 
         me->delete("family");
         me->delete("class");
-        me->set("title", "ÆÕÍ¨°ÙÐÕ");
+        me->set("title", "æ™®é€šç™¾å§“");
         me->delete("betray");
         me->save();
-        msg="ÓÐÈË¿´¼û"+ me->query("name")+ "Íµ³ÔÁËÒ»¿ÅÅÑÊ¦µ¤£¡\n";
+        msg="æœ‰äººçœ‹è§"+ me->query("name")+ "å·åƒäº†ä¸€é¢—å›å¸ˆä¸¹ï¼\n";
       CHANNEL_D->do_channel(this_object(),"sys",msg);
   destruct(this_object());
   return 1;

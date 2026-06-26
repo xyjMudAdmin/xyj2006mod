@@ -10,32 +10,32 @@ int main(object me, string arg)
         else if (wizardp(me)) { ob = present(arg, environment(me));
              if (!ob) ob = find_player(arg);
              if (!ob) ob = find_living(arg);
-        if (!ob) return notify_fail("ÄúÒª²ì¿´Ë­µÄ×´Ì¬£¿\n");
+        if (!ob) return notify_fail("æ‚¨è¦å¯Ÿçœ‹è°çš„çŠ¶æ€ï¼Ÿ\n");
         } 
-		else return notify_fail("Ö»ÓĞÎ×Ê¦²Å¿ÉÒÔ²ì¿´±ğÈËµÄ×´Ì¬¡£\n");
+		else return notify_fail("åªæœ‰å·«å¸ˆæ‰å¯ä»¥å¯Ÿçœ‹åˆ«äººçš„çŠ¶æ€ã€‚\n");
         
-        printf("¡¡¡¡ ©§ ÄÑ¶ÈÒ» ©§ ÄÑ¶È¶ş ©§ ÄÑ¶ÈÈı ©§ »ñµÃÇ±ÄÜ ©§ »ñµÃÎäÑ§ ©§ »ñµÃµÀĞĞ \n");
-        printf("É±Ñı ©§%8|d©§%8|d©§%8|d©§%10|d©§%10|d©§%d \n",
+        printf("ã€€ã€€ â”ƒ éš¾åº¦ä¸€ â”ƒ éš¾åº¦äºŒ â”ƒ éš¾åº¦ä¸‰ â”ƒ è·å¾—æ½œèƒ½ â”ƒ è·å¾—æ­¦å­¦ â”ƒ è·å¾—é“è¡Œ \n");
+        printf("æ€å¦– â”ƒ%8|dâ”ƒ%8|dâ”ƒ%8|dâ”ƒ%10|dâ”ƒ%10|dâ”ƒ%d \n",
               ob->query("rulaitask_log/kill1"),  ob->query("rulaitask_log/kill2"),     
               ob->query("rulaitask_log/kill3"),  ob->query("rulaitask_log/kill_potential"),
               ob->query("rulaitask_log/kill_combat"),
               ob->query("rulaitask_log/kill_daoxing"));
-        printf("ÇÜÑı ©§%8|d©§%8|d©§%8|d©§%10|d©§%10|d©§%d \n",
+        printf("æ“’å¦– â”ƒ%8|dâ”ƒ%8|dâ”ƒ%8|dâ”ƒ%10|dâ”ƒ%10|dâ”ƒ%d \n",
               ob->query("rulaitask_log/arrest1"),  ob->query("rulaitask_log/arrest2"),     
               ob->query("rulaitask_log/arrest3"),  ob->query("rulaitask_log/arrest_potential"),
               ob->query("rulaitask_log/arrest_combat"),
               ob->query("rulaitask_log/arrest_daoxing"));
-        printf("È°Ñı ©§%8|d©§%8|d©§%8|d©§%10|d©§%10|d©§%d \n",
+        printf("åŠå¦– â”ƒ%8|dâ”ƒ%8|dâ”ƒ%8|dâ”ƒ%10|dâ”ƒ%10|dâ”ƒ%d \n",
               ob->query("rulaitask_log/persuade1"),  ob->query("rulaitask_log/persuade2"),     
               ob->query("rulaitask_log/persuade3"),  ob->query("rulaitask_log/persuade_potential"),
               ob->query("rulaitask_log/persuade_combat"),
               ob->query("rulaitask_log/persuade_daoxing"));
-        printf("½µÑı ©§%8|d©§%8|d©§%8|d©§%10|d©§%10|d©§%d \n",
+        printf("é™å¦– â”ƒ%8|dâ”ƒ%8|dâ”ƒ%8|dâ”ƒ%10|dâ”ƒ%10|dâ”ƒ%d \n",
               ob->query("rulaitask_log/fight1"),  ob->query("rulaitask_log/fight2"),     
               ob->query("rulaitask_log/fight3"),  ob->query("rulaitask_log/fight_potential"),
               ob->query("rulaitask_log/fight_combat"),
               ob->query("rulaitask_log/fight_daoxing"));
-        printf("Ñ³Ö°´ÎÊı£º %d\n",ob->query("rulaitask_log/die"));
+        printf("æ®‰èŒæ¬¡æ•°ï¼š %d\n",ob->query("rulaitask_log/die"));
         
         
         
@@ -45,9 +45,9 @@ int main(object me, string arg)
 int help(object me)
 {
      write(@HELP
-Ö¸Áî¸ñÊ½: dtask
+æŒ‡ä»¤æ ¼å¼: dtask
 
-Õâ¸öÖ¸ÁîÈÃÄãÖªµÀÄã×öÈçÀ´ÈÎÎñµÄÍ³¼ÆÇé¿ö¡£
+è¿™ä¸ªæŒ‡ä»¤è®©ä½ çŸ¥é“ä½ åšå¦‚æ¥ä»»åŠ¡çš„ç»Ÿè®¡æƒ…å†µã€‚
 
 HELP
     );

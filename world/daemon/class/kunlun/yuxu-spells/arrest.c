@@ -1,4 +1,4 @@
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
  
 // arrest.c
@@ -9,22 +9,22 @@ inherit SSERVER;
 int cast(object me, object target)
 {
         if((int)me->query_skill("spells") < 200)
-                return notify_fail("Äã»¹Ã»Ñ§»áÕÙ»½»Æ½íÁ¦Ê¿¡£¡£¡£\n");
+                return notify_fail("ä½ è¿˜æ²¡å­¦ä¼šå¬å”¤é»„å·¾åŠ›å£«ã€‚ã€‚ã€‚\n");
 
-        if( me->query("family/family_name")!="À¥ÂØÉ½ÓñĞé¶´")
-                return notify_fail("Äã²»ÊÇÀ¥ÂØÉ½ÓñĞé¶´ÃÅÏÂ£¬»Æ½íÁ¦Ê¿ÊÇ²»»áÀ´µÄ¡£\n");
+        if( me->query("family/family_name")!="æ˜†ä»‘å±±ç‰è™šæ´")
+                return notify_fail("ä½ ä¸æ˜¯æ˜†ä»‘å±±ç‰è™šæ´é—¨ä¸‹ï¼Œé»„å·¾åŠ›å£«æ˜¯ä¸ä¼šæ¥çš„ã€‚\n");
         if( me->query("faith")<100)
-                return notify_fail("ÒÔÄãÔÚÀ¥ÂØÉ½ÓñĞé¶´µÄÃûÍû£¬»Æ½íÁ¦Ê¿ÊÇ²»»áÌıÄãµÄ¡£\n");
+                return notify_fail("ä»¥ä½ åœ¨æ˜†ä»‘å±±ç‰è™šæ´çš„åæœ›ï¼Œé»„å·¾åŠ›å£«æ˜¯ä¸ä¼šå¬ä½ çš„ã€‚\n");
         if( me->is_fighting() )
-                return notify_fail("ÄãÕıÔÚ´ò¼ÜÄØ£¡\n");
+                return notify_fail("ä½ æ­£åœ¨æ‰“æ¶å‘¢ï¼\n");
         if( me->is_busy() )
-                return notify_fail("ÄãÕıÔÚÃ¦ÄØ£¡\n");
+                return notify_fail("ä½ æ­£åœ¨å¿™å‘¢ï¼\n");
                 
         if((int)me->query("mana") < 1200 )
-                return notify_fail("ÄãµÄ·¨Á¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„æ³•åŠ›ä¸å¤Ÿï¼\n");
         if((int)me->query("sen") < 300 )
-                return notify_fail("ÄãÎŞ·¨¼¯ÖĞ¾«Á¦£¡\n");
-        write("ÄãÒª×¥Ë­£¿");        
+                return notify_fail("ä½ æ— æ³•é›†ä¸­ç²¾åŠ›ï¼\n");
+        write("ä½ è¦æŠ“è°ï¼Ÿ");        
         input_to( (: call_other, __FILE__, "select_other", me:));
         return 5+random(2);        
 }
@@ -38,16 +38,16 @@ void select_other(object me,string arg)
         if(!arg||arg=="")return;        
                 
        msg = HIC
-        "$N¿ÚÖĞÄîÁË¾äÖäÎÄ£¬³¯¿ÕÖĞÒ»Ö¸£º»Æ½íÁ¦Ê¿ºÎÔÚ£¡\n" 
+        "$Nå£ä¸­å¿µäº†å¥å’’æ–‡ï¼Œæœç©ºä¸­ä¸€æŒ‡ï¼šé»„å·¾åŠ›å£«ä½•åœ¨ï¼\n" 
         NOR;
         
         message_vision(msg, me);        
     if(!objectp(target = find_living(arg))||!environment(target)){
-            tell_room(environment(me),"°ë¿ÕÖĞÏÖ³öÒ»¶ä½ğÉ«ÔÆ²Ê£¬Ò»¸ö»Æ½íÁ¦Ê¿¹°ÊÖĞĞÀñ£ºÙ÷·¨Ö÷£¬ÕÒ²»µ½Õâ¸öÈË£¡\n");
+            tell_room(environment(me),"åŠç©ºä¸­ç°å‡ºä¸€æœµé‡‘è‰²äº‘å½©ï¼Œä¸€ä¸ªé»„å·¾åŠ›å£«æ‹±æ‰‹è¡Œç¤¼ï¼šç¦€æ³•ä¸»ï¼Œæ‰¾ä¸åˆ°è¿™ä¸ªäººï¼\n");
             return;
         }
         msg = HIC
-        "ËÙÈ¥½«$n×¥À´£¡\n°ë¿ÕÖĞÏÖ³öÒ»¶ä½ğÉ«ÔÆ²Ê£¬Ò»¸ö»ëÉí½ğ¼×µÄ»Æ½íÁ¦Ê¿ÏÖ³öÉíĞÎ£ºÊÇ£¡È»ºó¾Í·ç³Ûµç³¸°ãµØÈ¥ÁË¡£\n"
+        "é€Ÿå»å°†$næŠ“æ¥ï¼\nåŠç©ºä¸­ç°å‡ºä¸€æœµé‡‘è‰²äº‘å½©ï¼Œä¸€ä¸ªæµ‘èº«é‡‘ç”²çš„é»„å·¾åŠ›å£«ç°å‡ºèº«å½¢ï¼šæ˜¯ï¼ç„¶åå°±é£é©°ç”µæ£èˆ¬åœ°å»äº†ã€‚\n"
         NOR;
 
         message_vision(msg,me,target);
@@ -78,16 +78,16 @@ void select_other(object me,string arg)
         //here we compare current mana. this is important. you need recover to try again.
 
       if(success == 1 ){
-          tell_room(environment(target),"¿ÕÖĞÉì³öÒ»Ö»´óÊÖ½«"+target->query("name")+"×¥×ßÁË¡£\n");       
+          tell_room(environment(target),"ç©ºä¸­ä¼¸å‡ºä¸€åªå¤§æ‰‹å°†"+target->query("name")+"æŠ“èµ°äº†ã€‚\n");       
           target->move(environment(me));
-          msg =  HIR "²»Ò»»á¶ù£¬½ğÉ«ÔÆ²Ê¶¸ÏÖ£¬»Æ½íÁ¦Ê¿½«$nÍùµØÉÏÒ»ÈÓ£¬°Ñ$nË¤ÁË¸öÍ·ÔÎÄÔÕÍ\n" NOR;
+          msg =  HIR "ä¸ä¸€ä¼šå„¿ï¼Œé‡‘è‰²äº‘å½©é™¡ç°ï¼Œé»„å·¾åŠ›å£«å°†$nå¾€åœ°ä¸Šä¸€æ‰”ï¼ŒæŠŠ$næ‘”äº†ä¸ªå¤´æ™•è„‘èƒ€\n" NOR;
           message_vision(msg,me,target);
           me->kill_ob(target);
           target->kill_ob(me);
           target->start_busy(1+random(2));
       }       
       else {
-      msg =  HIR "²»Ò»»á¶ù£¬°ë¿Õ´«À´»Æ½íÁ¦Ê¿´ó½Ğ£ºÇë·¨Ö÷Êê×ï£¬ÎÒÎŞ·¨×¥»ñ$n£¡\n" NOR;
+      msg =  HIR "ä¸ä¸€ä¼šå„¿ï¼ŒåŠç©ºä¼ æ¥é»„å·¾åŠ›å£«å¤§å«ï¼šè¯·æ³•ä¸»èµç½ªï¼Œæˆ‘æ— æ³•æŠ“è·$nï¼\n" NOR;
          message_vision(msg,me,target);         
          me->start_busy(5);
       } 

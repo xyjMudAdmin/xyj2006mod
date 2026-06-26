@@ -3,10 +3,10 @@
 inherit ROOM;
 void create()
 {
- set("short", HIC"Ê¯ÁÖ"NOR);
+ set("short", HIC"çŸ³æ—"NOR);
 set("long", @LONG
     
-ÕâÀïµ½´¦ÊÇÆæĞÎ¹Ö×´µÄÊ¯Öù×Ó¡£
+è¿™é‡Œåˆ°å¤„æ˜¯å¥‡å½¢æ€ªçŠ¶çš„çŸ³æŸ±å­ã€‚
   
 LONG );
      set("exits/east", __DIR__"tumigong"+(string)random(8));
@@ -24,12 +24,12 @@ void init()
   delete("exits/out");
   if(this_player()->query_temp("shendian/tumigong_kill") >= 2)
     {
-        message_vision(HIC"\nÉ²ÄÇ¼äÄãÑÛÇ°µÄÊ¯Í·ÖĞ¼äÁÑ¿ªÁË¡£\n\n"NOR,this_player());
+        message_vision(HIC"\nåˆ¹é‚£é—´ä½ çœ¼å‰çš„çŸ³å¤´ä¸­é—´è£‚å¼€äº†ã€‚\n\n"NOR,this_player());
      set("exits/out", __DIR__"linwai");
     } 
 if (!((this_player()->query_temp("shendian/tumigong") == "begin") || (this_player()->query("id") == "shen jiang")))
    {
-    message_vision(HIW"\nÆñÓĞ´ËÀí£¬$NÊÇÔõÃ´½øÀ´µÄ£¿³öÈ¥£¡\n\n"NOR,this_player());
+    message_vision(HIW"\nå²‚æœ‰æ­¤ç†ï¼Œ$Næ˜¯æ€ä¹ˆè¿›æ¥çš„ï¼Ÿå‡ºå»ï¼\n\n"NOR,this_player());
     this_player()->move("/d/city/kezhan");
    }
    if (this_player()->query_temp("shendian/tumigong") == "begin")
@@ -47,15 +47,15 @@ int check_hp(object who)
     {
     who->add("kee",-(80+random(50)));
      who->add("sen",-(80+random(50)));
-   message_vision(HIC"\nÒ»¸ùÊ¯Öù¶Ï³ÉÁ½½Ø£¬ÔÒµ½$NÍ·ÉÏ£¡\n\n"NOR,who);
+   message_vision(HIC"\nä¸€æ ¹çŸ³æŸ±æ–­æˆä¸¤æˆªï¼Œç ¸åˆ°$Nå¤´ä¸Šï¼\n\n"NOR,who);
     COMBAT_D->report_status(who);
  COMBAT_D->report_sen_status(who);
     }
   if ( (100*(who->query("kee")))/(who->query("max_kee")) <= 10)
     {
-     message_vision(HIC"$N±»Ê¯Í·ÔÒµÃÍ·ÆÆÑªÁ÷£¬ÔÙÒ²Ö§³Å²»×¡ÁË¡£\n"NOR,who);
+     message_vision(HIC"$Nè¢«çŸ³å¤´ç ¸å¾—å¤´ç ´è¡€æµï¼Œå†ä¹Ÿæ”¯æ’‘ä¸ä½äº†ã€‚\n"NOR,who);
      who->delete_temp("last_damage_from");
-     who->set_temp("death_msg", "ÔÚÊ¯ÁÖÖĞ±»ÔÒËÀÁË¡£\n");
+     who->set_temp("death_msg", "åœ¨çŸ³æ—ä¸­è¢«ç ¸æ­»äº†ã€‚\n");
      who->die();
      who->save();
      return 1;
@@ -70,7 +70,7 @@ int do_cast (string arg)
   if (who->query_temp("shendian/tumigong")=="begin" && 
              (arg=="escape" || arg=="shuidun" || arg=="tudun"))
      {
-      tell_object(who,"ÕâÀï²»ÄÜÌÓÉú£¡\n");
+      tell_object(who,"è¿™é‡Œä¸èƒ½é€ƒç”Ÿï¼\n");
       return 1;
      }
   else return 0;

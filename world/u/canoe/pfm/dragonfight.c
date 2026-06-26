@@ -1,76 +1,76 @@
-//¡¾ÁúĞÎ²«»÷¡¿dragonfight.c
+//ã€é¾™å½¢æå‡»ã€‘dragonfight.c
 // by canoe 2000-11-23
 // /daemon/skill/dragonfight.c
-// ¼ÓÈëÁË×Ô¶¯¹¥»÷Ğ§¹û
+// åŠ å…¥äº†è‡ªåŠ¨æ”»å‡»æ•ˆæœ
 
 #include <ansi.h>
 inherit SKILL;
 
 mapping *action = ({
 	([	"action":
-"$N×İÉíÔ¾Æğ£¬Ò»ÕĞ¡¸·ÉÁúÔÚÌì¡¹£¬Ë«ÕÆÒÔÅÅÉ½µ¹º£Ö®ÊÆ»÷Ïò$nµÄ$l",
+"$Nçºµèº«è·ƒèµ·ï¼Œä¸€æ‹›ã€Œé£é¾™åœ¨å¤©ã€ï¼ŒåŒæŒä»¥æ’å±±å€’æµ·ä¹‹åŠ¿å‡»å‘$nçš„$l",
 		"dodge":		-10,
 		"parry":		-10,
 		"force":		150,
-		"damage_type":		"ğöÉË",
-		"weapon" :		"Ë«ÕÆ",
-		"parry_msg":	"Ö»Ìı¼û¡¸ïÏ¡¹Ò»Éù£¬±»$NÅüÊÖ¸ñ¿ª",
+		"damage_type":		"ç˜€ä¼¤",
+		"weapon" :		"åŒæŒ",
+		"parry_msg":	"åªå¬è§ã€Œé”µã€ä¸€å£°ï¼Œè¢«$NåŠˆæ‰‹æ ¼å¼€",
 	]),
 	([	"action":
-"$NËÆÍË·´½ø£¬Í»È»ÆÛÉíÏòÇ°£¬ÎåÖ¸Èç¹³£¬¶Ô×¼$nµÄ$lÒ»°Ñ×¥ÁË¹ıÈ¥",
+"$Nä¼¼é€€åè¿›ï¼Œçªç„¶æ¬ºèº«å‘å‰ï¼Œäº”æŒ‡å¦‚é’©ï¼Œå¯¹å‡†$nçš„$lä¸€æŠŠæŠ“äº†è¿‡å»",
 		"dodge":		10,
 		"parry":		-20,
 		"force":		100,
-		"damage_type":		"×¥ÉË",
-		"weapon":		"ÓÒÊÖÎåÖ¸",
-                "parry_msg":    "Ö»Ìı¼û¡¸ïÏ¡¹Ò»Éù£¬±»$NÅüÊÖ¸ñ¿ª",
+		"damage_type":		"æŠ“ä¼¤",
+		"weapon":		"å³æ‰‹äº”æŒ‡",
+                "parry_msg":    "åªå¬è§ã€Œé”µã€ä¸€å£°ï¼Œè¢«$NåŠˆæ‰‹æ ¼å¼€",
 	]),
 	([	"action":
-"Ö»¼û$NÒ»ĞıÉí£¬Ë«ÍÈÈçÌú¹÷Ò»°ãÉ¨Ïò$n¡£ÕâÒ»ÕĞ¡¸ÉñÁú°ÚÎ²¡¹µ±ÕæÊÇ·À²»Ê¤·À",
+"åªè§$Nä¸€æ—‹èº«ï¼ŒåŒè…¿å¦‚é“æ£ä¸€èˆ¬æ‰«å‘$nã€‚è¿™ä¸€æ‹›ã€Œç¥é¾™æ‘†å°¾ã€å½“çœŸæ˜¯é˜²ä¸èƒœé˜²",
 		"dodge":		-10,
 		"parry":		-20,
 		"force":		120,
-		"damage_type":		"ÔÒÉË",
-		"weapon":		"Ë«ÍÈ",
-                "parry_msg":    "Ö»Ìı¼û¡¸ïÏ¡¹Ò»Éù£¬±»$NÅüÊÖ¸ñ¿ª",
+		"damage_type":		"ç ¸ä¼¤",
+		"weapon":		"åŒè…¿",
+                "parry_msg":    "åªå¬è§ã€Œé”µã€ä¸€å£°ï¼Œè¢«$NåŠˆæ‰‹æ ¼å¼€",
 	]),
 	([	"action":
-"$Nºö·¢ÁúÒ÷£¬Ê¹³öÒ»ÕĞ¡¸ÁúÕ½ÓÚÒ°¡¹£¬Ğ¥ÉùÖĞºÍÉí¶øÉÏ£¬Ïò$nÖ±×²¶øÀ´",
+"$Nå¿½å‘é¾™åŸï¼Œä½¿å‡ºä¸€æ‹›ã€Œé¾™æˆ˜äºé‡ã€ï¼Œå•¸å£°ä¸­å’Œèº«è€Œä¸Šï¼Œå‘$nç›´æ’è€Œæ¥",
 		"dodge":		10,
 		"parry":		-10,
 		"force":		100,
-		"damage_type":		"×²ÉË",
-		"weapon":		"È«Éí",
-                "parry_msg":    "Ö»Ìı¼û¡¸ïÏ¡¹Ò»Éù£¬±»$NÅüÊÖ¸ñ¿ª",
+		"damage_type":		"æ’ä¼¤",
+		"weapon":		"å…¨èº«",
+                "parry_msg":    "åªå¬è§ã€Œé”µã€ä¸€å£°ï¼Œè¢«$NåŠˆæ‰‹æ ¼å¼€",
 	]),
             ([	"action":
-"Ö»¼û$NÒ»¸ö½î¶··­ÔÚ°ë¿Õ£¬Ò»ÕĞ¡¸ÁúÌÚËÄº£¡¹½«·¢Î´·¢£¬µ«ÊÇÈ«Éí¾¢Æø¼²¾í$n",
+"åªè§$Nä¸€ä¸ªç­‹æ–—ç¿»åœ¨åŠç©ºï¼Œä¸€æ‹›ã€Œé¾™è…¾å››æµ·ã€å°†å‘æœªå‘ï¼Œä½†æ˜¯å…¨èº«åŠ²æ°”ç–¾å·$n",
 		"dodge":		0,
 		"parry":		-20,
 		"force":		150,
-		"damage_type":		"ÄÚÉË",
-		"weapon":		"¾¢Æø",
-                "parry_msg":    "Ö»Ìı¼û¡¸ïÏ¡¹Ò»Éù£¬±»$NÅüÊÖ¸ñ¿ª",
+		"damage_type":		"å†…ä¼¤",
+		"weapon":		"åŠ²æ°”",
+                "parry_msg":    "åªå¬è§ã€Œé”µã€ä¸€å£°ï¼Œè¢«$NåŠˆæ‰‹æ ¼å¼€",
 	]),
             ([	"action":
-"$NÉíĞÎÒ»³¤£¬³¯$nÅüÃæ¾ÍÊÇÒ»È­¡£ÕâÕĞ¡¸²ÔÁú³öº£¡¹ÊÆÈô±¼À×£¬ÈñÀûÎŞ±È",
+"$Nèº«å½¢ä¸€é•¿ï¼Œæœ$nåŠˆé¢å°±æ˜¯ä¸€æ‹³ã€‚è¿™æ‹›ã€Œè‹é¾™å‡ºæµ·ã€åŠ¿è‹¥å¥”é›·ï¼Œé”åˆ©æ— æ¯”",
 		"dodge":		10,
 		"parry":		-30,
 		"force":		180,
-		"damage_type":		"ğöÉË",
-		"weapon":		"È­Í·",
-                "parry_msg":    "Ö»Ìı¼û¡¸ïÏ¡¹Ò»Éù£¬±»$NÅüÊÖ¸ñ¿ª",
+		"damage_type":		"ç˜€ä¼¤",
+		"weapon":		"æ‹³å¤´",
+                "parry_msg":    "åªå¬è§ã€Œé”µã€ä¸€å£°ï¼Œè¢«$NåŠˆæ‰‹æ ¼å¼€",
 	]),
 });
 
 int valid_learn(object me)
 {
 	if( (int)me->query_skill("dragonforce",1) < (int)me->query_skill("dragonfight",1)/2)
-		return notify_fail("ÄãµÄÁúÉñĞÄ·¨»¹²»¹»¾«Õ¿£¬ÎŞ·¨Áì»á¸üÉî²ãµÄÁúĞÎ²«»÷£¡\n");
+		return notify_fail("ä½ çš„é¾™ç¥å¿ƒæ³•è¿˜ä¸å¤Ÿç²¾æ¹›ï¼Œæ— æ³•é¢†ä¼šæ›´æ·±å±‚çš„é¾™å½¢æå‡»ï¼\n");
 
 
 	if( me->query_temp("weapon") || me->query_temp("secondary_weapon") )
-		return notify_fail("Á·ÁúĞÎ²©»÷±ØĞë¿ÕÊÖ¡£\n");
+		return notify_fail("ç»ƒé¾™å½¢åšå‡»å¿…é¡»ç©ºæ‰‹ã€‚\n");
 	return 1;
 }
 
@@ -87,16 +87,16 @@ mapping query_action(object me, object weapon)
 int practice_skill(object me)
 {
         if( (int)me->query_skill("dragonforce",1) < (int)me->query_skill("dragonfight",1)/2)
-                return notify_fail("ÄãµÄÁúÉñĞÄ·¨»¹²»¹»¾«Õ¿£¬ÎŞ·¨Áì»á¸üÉî²ãµÄÁúĞÎ²«»÷£¡\n");
+                return notify_fail("ä½ çš„é¾™ç¥å¿ƒæ³•è¿˜ä¸å¤Ÿç²¾æ¹›ï¼Œæ— æ³•é¢†ä¼šæ›´æ·±å±‚çš„é¾™å½¢æå‡»ï¼\n");
 
 	if( (int)me->query("sen") < 50)
-		return notify_fail("ÄãµÄ¾«ÉñÎŞ·¨¼¯ÖĞÁË£¬ĞİÏ¢Ò»ÏÂÔÙÁ·°É¡£\n");
+		return notify_fail("ä½ çš„ç²¾ç¥æ— æ³•é›†ä¸­äº†ï¼Œä¼‘æ¯ä¸€ä¸‹å†ç»ƒå§ã€‚\n");
 
 	if( (int)me->query("kee") < 50 )
-		return notify_fail("ÄãÏÖÔÚÊÖ×ãËáÈí£¬ĞİÏ¢Ò»ÏÂÔÙÁ·°É¡£\n");
+		return notify_fail("ä½ ç°åœ¨æ‰‹è¶³é…¸è½¯ï¼Œä¼‘æ¯ä¸€ä¸‹å†ç»ƒå§ã€‚\n");
 
 	if( (int)me->query("force") < 20 )
-		return notify_fail("ÄãµÄÄÚÁ¦²»¹»ÁË¡£\n");
+		return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿäº†ã€‚\n");
 
 	me->receive_damage("kee", 30);
 	me->add("force", -20);
@@ -115,7 +115,7 @@ mixed hit_ob(object me, object victim, int damage_bonus)
   int skills_extra=(int)me->query_skill("dragonfight", 1);       
        if( ( damage_bonus > 500 ) && (userp(me)))
           return 0;
-         if ((string)me->query("family/family_name") != "¶«º£Áú¹¬" )
+         if ((string)me->query("family/family_name") != "ä¸œæµ·é¾™å®«" )
              return 0;
              
         if (!(me->query_temp("dragonfinger"))) return 0;
@@ -125,21 +125,21 @@ mixed hit_ob(object me, object victim, int damage_bonus)
                victim->receive_wound("kee", (500-damage_bonus) );
             // victim->receive_wound("kee", (damage_bonus) );
               msg = HIW
-                    "$NÒ»ÉùÅ­ºğ£¬ÉíĞÎ»Ã³ÉÎŞÊıÁúÓ°£¬²ã²ãµşµşÏò$n¹¥À´£¡\n\n"NOR;
+                    "$Nä¸€å£°æ€’å¼ï¼Œèº«å½¢å¹»æˆæ— æ•°é¾™å½±ï¼Œå±‚å±‚å å å‘$næ”»æ¥ï¼\n\n"NOR;
               message_vision(msg,me,victim);
              
              }
                 switch(random(3)) {
                         case 0:{ victim->receive_damage("kee",damage_bonus/8);
-                                 msg = HIG "$nÒ»¸ö²»²é£¬±»$NµÄÉñÕÆÖØÖØµØ»÷ÖĞÍÈ²¿£¡\n" NOR;
+                                 msg = HIG "$nä¸€ä¸ªä¸æŸ¥ï¼Œè¢«$Nçš„ç¥æŒé‡é‡åœ°å‡»ä¸­è…¿éƒ¨ï¼\n" NOR;
                                  break;};
                                 
                         case 1:{  victim->receive_damage("kee",damage_bonus/4);
-                                  msg =HIY "ÂşÌìÕÆÓ°ÖĞ£¬$nÍ»È»±»´òÖĞÍ·²¿£¬ÑÛÃ°½ğĞÇ£¬Ë¤µ¹ÔÚµØ!\n" NOR;
+                                  msg =HIY "æ¼«å¤©æŒå½±ä¸­ï¼Œ$nçªç„¶è¢«æ‰“ä¸­å¤´éƒ¨ï¼Œçœ¼å†’é‡‘æ˜Ÿï¼Œæ‘”å€’åœ¨åœ°!\n" NOR;
                                  break;};
                                 
                         case 2:{  victim->receive_damage("kee",damage_bonus*2/3);
-                                 msg =HIR "ÕÆÓ°ÖĞËÄÌõÕæÁú¿ÚÅçÁÒÑæ£¬$n¶ÙÊ±±»ÉÕµÃÌåÎŞÍê·ô£¡\n" NOR;
+                                 msg =HIR "æŒå½±ä¸­å››æ¡çœŸé¾™å£å–·çƒˆç„°ï¼Œ$né¡¿æ—¶è¢«çƒ§å¾—ä½“æ— å®Œè‚¤ï¼\n" NOR;
                                  break;};
                                  
                         }

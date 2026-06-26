@@ -4,9 +4,9 @@ inherit NPC;
 
 void create()
 {
-       set_name("³¤ËïÎŞ¼É", ({"zhangsun wuji","wuji"}));
-       set("gender", "ÄĞĞÔ");
-	set("title","»§²¿ÉĞÊé");
+       set_name("é•¿å­™æ— å¿Œ", ({"zhangsun wuji","wuji"}));
+       set("gender", "ç”·æ€§");
+	set("title","æˆ·éƒ¨å°šä¹¦");
        set("age", 55);
        set("str", 25);
 	set("int",30);
@@ -46,14 +46,14 @@ int do_apply(string args)
    
    if (!args || sscanf(args,"%s to %s",respect_type,respect_str) !=2)
    {
-      tell_object(me,"¸ñÊ½Îª: apply <ÒªÉêÇëµÄÀàĞÍ> to <³Æºô> \n"+
-		     "¿ÉÒÔÉêÇëµÄ³ÆºôÈçÏÂ: \n"+
-                     "  respect       ±ğÈË¶Ô×Ô¼ºµÄ×ğ³Æ(µÀĞĞ500Äê,»Æ½ğ50Á½)\n"+
-//		     "  rude          ±ğÈË¶Ô×Ô¼ºµÄ´ÖÂ³µÄ³Æºô(µÀĞĞ500Äê,»Æ½ğ50Á½)\n"+
-                     "  self          ×Ô¼º¶Ô×Ô¼ºµÄ³Æºô(µÀĞĞ100Äê,»Æ½ğ50Á½)\n"+
-                     "  self_rude     ×Ô¼º¶Ô×Ô¼º´ÖÂ³µÄ³Æºô(µÀĞĞ100Äê,»Æ½ğ50Á½)\n"+
-                     "ÓÖ£ºÇëÎğÊ¹ÓÃ²»Ç¡µ±µÄ³ÆÎ½¡£²»È»³Æºô±»È¡Ïû£¬ÎåÊ®Á½\n"+
-                     "½ğ×Ó¾Í°×°×ÈÓÁË¡£ÖÁÓÚÇ¡µ±Óë·ñ£¬ÔòÓÉÌìÉÏÉñÏÉ¾ö¶¨¡£\n");
+      tell_object(me,"æ ¼å¼ä¸º: apply <è¦ç”³è¯·çš„ç±»å‹> to <ç§°å‘¼> \n"+
+		     "å¯ä»¥ç”³è¯·çš„ç§°å‘¼å¦‚ä¸‹: \n"+
+                     "  respect       åˆ«äººå¯¹è‡ªå·±çš„å°Šç§°(é“è¡Œ500å¹´,é»„é‡‘50ä¸¤)\n"+
+//		     "  rude          åˆ«äººå¯¹è‡ªå·±çš„ç²—é²çš„ç§°å‘¼(é“è¡Œ500å¹´,é»„é‡‘50ä¸¤)\n"+
+                     "  self          è‡ªå·±å¯¹è‡ªå·±çš„ç§°å‘¼(é“è¡Œ100å¹´,é»„é‡‘50ä¸¤)\n"+
+                     "  self_rude     è‡ªå·±å¯¹è‡ªå·±ç²—é²çš„ç§°å‘¼(é“è¡Œ100å¹´,é»„é‡‘50ä¸¤)\n"+
+                     "åˆï¼šè¯·å‹¿ä½¿ç”¨ä¸æ°å½“çš„ç§°è°“ã€‚ä¸ç„¶ç§°å‘¼è¢«å–æ¶ˆï¼Œäº”åä¸¤\n"+
+                     "é‡‘å­å°±ç™½ç™½æ‰”äº†ã€‚è‡³äºæ°å½“ä¸å¦ï¼Œåˆ™ç”±å¤©ä¸Šç¥ä»™å†³å®šã€‚\n");
 
       return 1;
    }
@@ -63,7 +63,7 @@ int do_apply(string args)
 	if (!mymoney)
          {
 	    command("heng");
-            return notify_fail("³¤ËïÎŞ¼ÉËµµÀ:ÄãÃ»Ç®ÅÜÀ´´ÕÊ²Ã´ÈÈÄÖ?\n");
+            return notify_fail("é•¿å­™æ— å¿Œè¯´é“:ä½ æ²¡é’±è·‘æ¥å‡‘ä»€ä¹ˆçƒ­é—¹?\n");
          }
 	switch (respect_type)
  	{
@@ -82,19 +82,19 @@ int do_apply(string args)
 		break;
 	    }
 	  default:
-	     return notify_fail("ÄãÒªÉêÇëÄÇÖÖ³Æºô?\n");
+	     return notify_fail("ä½ è¦ç”³è¯·é‚£ç§ç§°å‘¼?\n");
 	}
 	if (me->query("daoxing") < dx)
-           return notify_fail("ÄãµÄµÀĞĞ²»¹». \n");
+           return notify_fail("ä½ çš„é“è¡Œä¸å¤Ÿ. \n");
 	if (mymoney->query_amount() < amount)
-           return notify_fail("ÄãµÄ½ğ×Ó²»¹». \n");
+           return notify_fail("ä½ çš„é‡‘å­ä¸å¤Ÿ. \n");
            me->set("rank_info/"+respect_type,respect_str);
 	     if (mymoney->query_amount() == amount)
                destruct(mymoney);
              else
                mymoney->add_amount(-amount);
           }
-	message_vision("³¤ËïÎŞ¼ÉµãÁËµãÍ·, ÌáÆğ±ÊÔÚÒ»¸ö²¾×ÓÉÏ¸ÄÁË¼¸±Ê.\n",me);
+	message_vision("é•¿å­™æ— å¿Œç‚¹äº†ç‚¹å¤´, æèµ·ç¬”åœ¨ä¸€ä¸ªç°¿å­ä¸Šæ”¹äº†å‡ ç¬”.\n",me);
 	return 1;
 
 }

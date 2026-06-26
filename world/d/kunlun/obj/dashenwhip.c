@@ -5,16 +5,16 @@ inherit WHIP;
 #include <ansi.h>
 void create()
 {
-        set_name("´òÉñ±Ş", ({"dashen whip", "whip"}));
+        set_name("æ‰“ç¥é­", ({"dashen whip", "whip"}));
         set_weight(5000);
 if( clonep() )
                 set_default_object(__FILE__);
         else {
-set("long","Ò»Ìõ»ÒºÚÉ«µÄ¸Ö±Ş£¬Í¨Ìå·º×ÅÒ»ÖÖÄªÃûÆäÃîµÄ¹âÃ¢¡£\n");
-                set("unit", "¸±");
+set("long","ä¸€æ¡ç°é»‘è‰²çš„é’¢é­ï¼Œé€šä½“æ³›ç€ä¸€ç§è«åå…¶å¦™çš„å…‰èŠ’ã€‚\n");
+                set("unit", "å‰¯");
                 set("value", 15000);
-                set("wield_msg", "$N»ÓÊÖÒ»Éì£¬Ò»°Ñ´òÉñ±ŞÒÑµ½ÁËÊÖÖĞ\n");
-                set("unwield_msg", "$N°ÑÊÖÖĞ$n·ÅÈëÒÂÖĞ£®\n");
+                set("wield_msg", "$NæŒ¥æ‰‹ä¸€ä¼¸ï¼Œä¸€æŠŠæ‰“ç¥é­å·²åˆ°äº†æ‰‹ä¸­\n");
+                set("unwield_msg", "$NæŠŠæ‰‹ä¸­$næ”¾å…¥è¡£ä¸­ï¼\n");
                 set("weapon_prop/courage", 20);
                 }
         init_whip(100);

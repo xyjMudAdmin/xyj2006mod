@@ -5,9 +5,9 @@ inherit NPC;
 
 void create()
 {
-       set_name("ÍõÄÌÄÌ", ({"wang nainai", "wang", "nainai"}));
-       set("long","Íõ´å³¤µÄÀÏÆÅ£¬´ÈÏé¿ÉÇ×µÄÀÏÈË¡£ÕıÃ¦×ÅÁÏÀí¼ÒÎñ¡£\n");
-       set("gender", "Å®ĞÔ");
+       set_name("ç‹å¥¶å¥¶", ({"wang nainai", "wang", "nainai"}));
+       set("long","ç‹æ‘é•¿çš„è€å©†ï¼Œæ…ˆç¥¥å¯äº²çš„è€äººã€‚æ­£å¿™ç€æ–™ç†å®¶åŠ¡ã€‚\n");
+       set("gender", "å¥³æ€§");
        set("age", 50);
        set("per", 100);
 	set("attitude", "peaceful");

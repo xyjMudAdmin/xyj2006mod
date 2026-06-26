@@ -1,9 +1,9 @@
 //file		: baiban.c
-//purpose	: 排版
+//purpose	: 鎺掔増
 //created	: 2002-2-8 1:52
 //by			: take
 
-//history	: 2002-2-8 1:52 take 创建文件
+//history	: 2002-2-8 1:52 take 鍒涘缓鏂囦欢
 
 string dos2unix(string str);
 string dropBlankLine(string str);
@@ -16,7 +16,7 @@ int main(object me, string arg)
 	int lineLength;
 	
 	if( (sscanf(arg, "%s %d", filePath, lineLength)) != 2 ) {
-		return notify_fail("指令格式为：baiban <filePath> <lineLength>\n");
+		return notify_fail("鎸囦护鏍煎紡涓猴細baiban <filePath> <lineLength>\n");
 	}
 	
 	file = read_file(filePath);

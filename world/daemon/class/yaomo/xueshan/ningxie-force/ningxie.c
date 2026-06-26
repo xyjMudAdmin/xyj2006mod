@@ -1,31 +1,31 @@
 
-//ningxie-forceÄıÑª´ó·¨
+//ningxie-forceå‡è¡€å¤§æ³•
 #include <ansi.h>
 inherit SSERVER;
 int exert(object me, object target)
 {
         int lvl,lvl2;
-        if(me->query("family/family_name")!="´óÑ©É½")
-          return notify_fail("±ù¹ÈÄıÑª¹¦Ö»ÓĞÑ©É½µÜ×Ó²Å¿ÉÒÔÓÃ£¡\n");
+        if(me->query("family/family_name")!="å¤§é›ªå±±")
+          return notify_fail("å†°è°·å‡è¡€åŠŸåªæœ‰é›ªå±±å¼Ÿå­æ‰å¯ä»¥ç”¨ï¼\n");
         if( !me->is_fighting() )
-                return notify_fail("Ö»ÄÜÔÚÕ½¶·ÖĞ¶ÔµĞÈËÊ¹ÓÃ£¡\n");
+                return notify_fail("åªèƒ½åœ¨æˆ˜æ–—ä¸­å¯¹æ•Œäººä½¿ç”¨ï¼\n");
         lvl = me->query_skill("ningxie-force",1);
     if(!target)target = offensive_target(me);
 if(target==me) target = offensive_target(me);
         if( (int)me->query("force") < 500 )
-                return notify_fail("ÄãµÄÕæÆø²»¹»¡£\n");
+                return notify_fail("ä½ çš„çœŸæ°”ä¸å¤Ÿã€‚\n");
         if( lvl < 100 )
-return notify_fail("ÄãµÄ¡¾±ù¹ÈÄıÑª¹¦¡¿»ğºòÌ«Ç³£¬ÓÃ²»³ö¡°ÄıÑª´ó·¨¡±£¡\n");
+return notify_fail("ä½ çš„ã€å†°è°·å‡è¡€åŠŸã€‘ç«å€™å¤ªæµ…ï¼Œç”¨ä¸å‡ºâ€œå‡è¡€å¤§æ³•â€ï¼\n");
 lvl = me->query_skill("force")*me->query("force")/me->query("max_force");
 if(target->query_skill("force")&&target->query("max_force")&&(target))
 lvl2 = target->query_skill("force")*target->query("force")/target->query("max_force");
 else lvl2=0;
-message_vision(HIW+"$NÁ³É«Ò»º®£¬»ëÉí·¢³ö±ùÑ©°ãµÄº®Æø¡£\n"+NOR,me);
+message_vision(HIW+"$Nè„¸è‰²ä¸€å¯’ï¼Œæµ‘èº«å‘å‡ºå†°é›ªèˆ¬çš„å¯’æ°”ã€‚\n"+NOR,me);
 if(random((me->query("combat_exp")))>(int)target->query("combat_exp")/2 )
 {
          message_vision(
                 HIW +
-"$N¶ãÉÁ²»¼°£¬±»$n·¢³öµÄº®Æø¹ü¸öÕı×Å£¡\n$NµÄÈ«Éí¶¼¶³½©ÁË£¡\n"+NOR,target,me);
+"$Nèº²é—ªä¸åŠï¼Œè¢«$nå‘å‡ºçš„å¯’æ°”è£¹ä¸ªæ­£ç€ï¼\n$Nçš„å…¨èº«éƒ½å†»åƒµäº†ï¼\n"+NOR,target,me);
 target->receive_damage("kee",target->query("kee")/4);
 target->receive_wound("kee",target->query("kee")/4);
        target->set_temp("last_damage_from", me);
@@ -35,7 +35,7 @@ else
 {
          message_vision(
                 HIW +
-"$N¾õ³öÎ£ÏÕ£¬ÉíĞĞ¼±ÍË£¬¶ã¿ªÁË´ËÊ½£¡\n"+NOR,target);
+"$Nè§‰å‡ºå±é™©ï¼Œèº«è¡Œæ€¥é€€ï¼Œèº²å¼€äº†æ­¤å¼ï¼\n"+NOR,target);
 }
         me->add("force", -500);
 me->start_busy(1+random(2));

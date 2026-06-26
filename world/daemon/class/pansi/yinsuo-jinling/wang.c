@@ -1,35 +1,35 @@
-// chan.c ÒøË÷½ğÁå¡¸ÌìÂŞµØÍø¡¹
+// chan.c é“¶ç´¢é‡‘é“ƒã€Œå¤©ç½—åœ°ç½‘ã€
 
 #include <ansi.h>
 inherit SSERVER;
 int checking(object me, object target, object weapon);
 
-string *number_msg = ({"Ò»","¶ş","Èı","ËÄ","Îå","Áù","Æß","°Ë","¾Å","Ê®","Ê®Êı","Ç§°Ù","ÎŞÊı"});
-string *whip_msg = ({"·´ÁÃ","Ğ±´Ì","Çá»Ó","Çá¶¶","ÂşÎè","Ö±Åü","ºóÀ­","Ç°ÍÆ"});
+string *number_msg = ({"ä¸€","äºŒ","ä¸‰","å››","äº”","å…­","ä¸ƒ","å…«","ä¹","å","åæ•°","åƒç™¾","æ— æ•°"});
+string *whip_msg = ({"åæ’©","æ–œåˆº","è½»æŒ¥","è½»æŠ–","æ¼«èˆ","ç›´åŠˆ","åæ‹‰","å‰æ¨"});
 
 string *chan_msg = ({
-CYN"$NÒÔÒâÓù±Ş£¬$SÎè³ö$R¸ö"RED"Ô²È¦"CYN"£¬ÆäÇ§±äÍò»¯£¬ÎŞÇîÎŞ¾¡£¬ÒªÈ¥°ü¹ü²ø×¡$n£¡\n" NOR,
-CYN"$NÒÔÒâÓù±Ş£¬$SÎè³ö$R¸ö"RED"Ô²È¦"CYN"£¬Ç°ºóÅÅÁĞ£¬Òª½«$n°ü¹üÆğÀ´£¡\n" NOR,
-CYN"$NĞÄÖĞ²»´æ°ëµãÔü×Ò£¬ÒÔÒâÓù±Ş£¬$W"CYN"Ã¿·¢Ò»ÕĞ£¬±ãËÆ·Å³öÒ»Ìõ"RED"Ï¸Ë¿"CYN"£¬ÒªÈ¥²ø×¡$n£¡\n"NOR,
-CYN"$NÒÔÒâÓù±Ş£¬$SÎè³ö$R¸ö"RED"Ô²È¦"CYN"£¬Õı·´Ïà½»£¬Òª½«$n²øÔÚÕıÖĞ£¡\n" NOR,
-CYN"$NÊÖÖĞ$W"CYN"»Ó¶¯£¬ÇıÒøË÷½ğÁåÉ¢·¢³ö¸ù¸ù"RED"Ï¸Ë¿"CYN"£¬Òª½«$n¹üÆğÀ´£¡\n"NOR,
-CYN"$NÒÔÒâÓù±Ş£¬$SÎè³ö$R¸ö"RED"Ô²È¦"CYN"£¬ÉÏÏÂ°üÈİ£¬Òª½«$n°ü¹üÆğÀ´£¡\n" NOR,
-CYN"$NµÄÒ»±ú$W"CYN"Îè×ÅÒ»¸ö¸ö"RED"Ô²È¦"CYN"£¬Ã¿Ò»ÕĞ¾ùÊÇÒÔ»¡ĞÎ´Ì³ö£¬ÒÔ»¡ĞÎÊÕ»Ø£¬²ø×¡$n£¡\n"NOR,
-CYN"$NÒÔÒâÓù±Ş£¬$SÎè³ö$R¸ö"RED"Ô²È¦"CYN"£¬×óÓÒ¼æ¹Ë£¬Òª½«$n²øÔÚÕıÖĞ£¡\n" NOR,
+CYN"$Nä»¥æ„å¾¡é­ï¼Œ$Sèˆå‡º$Rä¸ª"RED"åœ†åœˆ"CYN"ï¼Œå…¶åƒå˜ä¸‡åŒ–ï¼Œæ— ç©·æ— å°½ï¼Œè¦å»åŒ…è£¹ç¼ ä½$nï¼\n" NOR,
+CYN"$Nä»¥æ„å¾¡é­ï¼Œ$Sèˆå‡º$Rä¸ª"RED"åœ†åœˆ"CYN"ï¼Œå‰åæ’åˆ—ï¼Œè¦å°†$nåŒ…è£¹èµ·æ¥ï¼\n" NOR,
+CYN"$Nå¿ƒä¸­ä¸å­˜åŠç‚¹æ¸£æ»“ï¼Œä»¥æ„å¾¡é­ï¼Œ$W"CYN"æ¯å‘ä¸€æ‹›ï¼Œä¾¿ä¼¼æ”¾å‡ºä¸€æ¡"RED"ç»†ä¸"CYN"ï¼Œè¦å»ç¼ ä½$nï¼\n"NOR,
+CYN"$Nä»¥æ„å¾¡é­ï¼Œ$Sèˆå‡º$Rä¸ª"RED"åœ†åœˆ"CYN"ï¼Œæ­£åç›¸äº¤ï¼Œè¦å°†$nç¼ åœ¨æ­£ä¸­ï¼\n" NOR,
+CYN"$Næ‰‹ä¸­$W"CYN"æŒ¥åŠ¨ï¼Œé©±é“¶ç´¢é‡‘é“ƒæ•£å‘å‡ºæ ¹æ ¹"RED"ç»†ä¸"CYN"ï¼Œè¦å°†$nè£¹èµ·æ¥ï¼\n"NOR,
+CYN"$Nä»¥æ„å¾¡é­ï¼Œ$Sèˆå‡º$Rä¸ª"RED"åœ†åœˆ"CYN"ï¼Œä¸Šä¸‹åŒ…å®¹ï¼Œè¦å°†$nåŒ…è£¹èµ·æ¥ï¼\n" NOR,
+CYN"$Nçš„ä¸€æŸ„$W"CYN"èˆç€ä¸€ä¸ªä¸ª"RED"åœ†åœˆ"CYN"ï¼Œæ¯ä¸€æ‹›å‡æ˜¯ä»¥å¼§å½¢åˆºå‡ºï¼Œä»¥å¼§å½¢æ”¶å›ï¼Œç¼ ä½$nï¼\n"NOR,
+CYN"$Nä»¥æ„å¾¡é­ï¼Œ$Sèˆå‡º$Rä¸ª"RED"åœ†åœˆ"CYN"ï¼Œå·¦å³å…¼é¡¾ï¼Œè¦å°†$nç¼ åœ¨æ­£ä¸­ï¼\n" NOR,
 });
 
 string *dodged = ({
-HIY"¿ÉÊÇ$nÒÑÈ»¿´´©ÁË$PµÄÕĞÊı£¬¹Â×¢Ò»ÖÀÖ±ÈëÈ¦ĞÄ£¬ÆÆÁË$NµÄÃàÃà±ŞÒâ£¡\n\n" NOR,
-HIY"$nÎ¢¾õ$NÕĞÊıÉ¬ÖÍ£¬¼±Ã¦±äÕĞ£¬½ß¾¡È«ÉíÖ®Á¦ÖĞ¹¬¼²½ø£¬´ÓÒøË¿È¦ÖĞ³åÁË³öÈ¥£¡\n\n"NOR,
-HIY"$nÎ¢¾õ$NÕĞÊıÉ¬ÖÍ£¬¼±Ã¦±äÕĞ£¬½ß¾¡È«ÉíÖ®Á¦·ÉÔ¾ºóÍË£¬Ô¶ÀëÁË±ŞÍø£¡\n\n"NOR,
-HIY"$n¿´µÃÕæÇĞ£¬»ØÕĞµ²¸ñÁË$NÖĞ¹¬Ò»½££¬½Ó×Å×İÉíÒ»Ô¾£¬ÒÑÌÓ³öÈ¦Íâ¡£\n\n"NOR,
+HIY"å¯æ˜¯$nå·²ç„¶çœ‹ç©¿äº†$Pçš„æ‹›æ•°ï¼Œå­¤æ³¨ä¸€æ·ç›´å…¥åœˆå¿ƒï¼Œç ´äº†$Nçš„ç»µç»µé­æ„ï¼\n\n" NOR,
+HIY"$nå¾®è§‰$Næ‹›æ•°æ¶©æ»ï¼Œæ€¥å¿™å˜æ‹›ï¼Œç«­å°½å…¨èº«ä¹‹åŠ›ä¸­å®«ç–¾è¿›ï¼Œä»é“¶ä¸åœˆä¸­å†²äº†å‡ºå»ï¼\n\n"NOR,
+HIY"$nå¾®è§‰$Næ‹›æ•°æ¶©æ»ï¼Œæ€¥å¿™å˜æ‹›ï¼Œç«­å°½å…¨èº«ä¹‹åŠ›é£è·ƒåé€€ï¼Œè¿œç¦»äº†é­ç½‘ï¼\n\n"NOR,
+HIY"$nçœ‹å¾—çœŸåˆ‡ï¼Œå›æ‹›æŒ¡æ ¼äº†$Nä¸­å®«ä¸€å‰‘ï¼Œæ¥ç€çºµèº«ä¸€è·ƒï¼Œå·²é€ƒå‡ºåœˆå¤–ã€‚\n\n"NOR,
 });
 
 string *chaned = ({
-HIW"½á¹û$nµÄÕĞÊı½¥¼ûÉ¬ÖÍ£¬Å¼¶û·¢³öÒ»ÕĞ£¬ÕæÆøÔËµÃ²»×ã£¬±ã±»$W"HIW"´ø×ÅÁ¬×ª¼¸¸öÈ¦×Ó¡£\n"NOR,
-HIW"½á¹ûÒøË÷½ğÁåÉ¢·¢³öµÄÏ¸Ë¿Ô½»ıÔ½¶à£¬ËÆÊÇ»ı³ÉÁËÒ»ÍÅÍÅË¿ÃŞ£¬½«$n½ô½ô¹üÁËÆğÀ´£¡\n"NOR,
-HIW"½á¹û£¬ÒøË÷½ğÁåËÆÊÇ»ı³ÉÁËÒ»ÍÅÍÅË¿ÃŞ£¬½«$n½ô½ô¹üÁËÆğÀ´£¡\n"NOR,
-HIW"$nÔ½¶·Ô½ÊÇº¦ÅÂ£¬Ò»¸öÊèºö£¬±»ÒøË÷½ğÁå½ô½ô¹üÁËÆğÀ´£¡\n"NOR,
+HIW"ç»“æœ$nçš„æ‹›æ•°æ¸è§æ¶©æ»ï¼Œå¶å°”å‘å‡ºä¸€æ‹›ï¼ŒçœŸæ°”è¿å¾—ä¸è¶³ï¼Œä¾¿è¢«$W"HIW"å¸¦ç€è¿è½¬å‡ ä¸ªåœˆå­ã€‚\n"NOR,
+HIW"ç»“æœé“¶ç´¢é‡‘é“ƒæ•£å‘å‡ºçš„ç»†ä¸è¶Šç§¯è¶Šå¤šï¼Œä¼¼æ˜¯ç§¯æˆäº†ä¸€å›¢å›¢ä¸æ£‰ï¼Œå°†$nç´§ç´§è£¹äº†èµ·æ¥ï¼\n"NOR,
+HIW"ç»“æœï¼Œé“¶ç´¢é‡‘é“ƒä¼¼æ˜¯ç§¯æˆäº†ä¸€å›¢å›¢ä¸æ£‰ï¼Œå°†$nç´§ç´§è£¹äº†èµ·æ¥ï¼\n"NOR,
+HIW"$nè¶Šæ–—è¶Šæ˜¯å®³æ€•ï¼Œä¸€ä¸ªç–å¿½ï¼Œè¢«é“¶ç´¢é‡‘é“ƒç´§ç´§è£¹äº†èµ·æ¥ï¼\n"NOR,
 });
 
 int perform(object me, object target)
@@ -42,46 +42,46 @@ int perform(object me, object target)
         if( !target
         ||      !target->is_character()
         ||      !me->is_fighting(target) )
-                return notify_fail("Ç£ÖÆ¹¥»÷Ö»ÄÜ¶ÔÕ½¶·ÖĞµÄ¶ÔÊÖÊ¹ÓÃ¡£\n");
+                return notify_fail("ç‰µåˆ¶æ”»å‡»åªèƒ½å¯¹æˆ˜æ–—ä¸­çš„å¯¹æ‰‹ä½¿ç”¨ã€‚\n");
 
         if(!living(target))
-                return notify_fail("ÕâÈË±¾À´¾Í²»ÄÜ¶¯,»¹²¼µÄÊ²Ã´ÌìÂŞµØÍø£¿\n");
+                return notify_fail("è¿™äººæœ¬æ¥å°±ä¸èƒ½åŠ¨,è¿˜å¸ƒçš„ä»€ä¹ˆå¤©ç½—åœ°ç½‘ï¼Ÿ\n");
         if(!weapon || weapon->query("skill_type") != "whip" )
-                return notify_fail("ÄãÊÖÖĞÎŞ±Ş£¬ÈçºÎÊ¹µÃ¡¸ÌìÂŞµØÍø¡¹£¿\n");
-		if(me->query("family/family_name")!="ÅÌË¿¶´")
-return notify_fail("¡°ÌìÂŞµØÍø¡±Ö»ÓĞÅÌË¿¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
+                return notify_fail("ä½ æ‰‹ä¸­æ— é­ï¼Œå¦‚ä½•ä½¿å¾—ã€Œå¤©ç½—åœ°ç½‘ã€ï¼Ÿ\n");
+		if(me->query("family/family_name")!="ç›˜ä¸æ´")
+return notify_fail("â€œå¤©ç½—åœ°ç½‘â€åªæœ‰ç›˜ä¸æ´é—¨äººæ‰å¯ä»¥ç”¨ï¼\n");
         if(me->query_temp("YSJL/chan"))
-                return notify_fail("ÄãÕıÔÚÊ¹ÓÃ¡¸ÌìÂŞµØÍø¡¹¡£\n");
+                return notify_fail("ä½ æ­£åœ¨ä½¿ç”¨ã€Œå¤©ç½—åœ°ç½‘ã€ã€‚\n");
         if( target->is_busy() )
-                return notify_fail(target->name() + "Ä¿Ç°Õı×Ô¹Ë²»Ï¾£¬·Åµ¨¹¥»÷°É£¡\n");
+                return notify_fail(target->name() + "ç›®å‰æ­£è‡ªé¡¾ä¸æš‡ï¼Œæ”¾èƒ†æ”»å‡»å§ï¼\n");
         if( (int)me->query_skill("yinsuo-jinling", 1) < 100 )
-                return notify_fail("ÄãµÄÒøË÷½ğÁå¼«²»¹»æµÊì£¬²»Òª¶ªÈËÏÖÑÛÁË¡£\n");
+                return notify_fail("ä½ çš„é“¶ç´¢é‡‘é“ƒæä¸å¤Ÿå¨´ç†Ÿï¼Œä¸è¦ä¸¢äººç°çœ¼äº†ã€‚\n");
         if( me->query("force") <= 500 )
-                return notify_fail("ÄãµÄÄÚÁ¦²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¸å¤Ÿï¼\n");
         if( me->query("max_force") <= 700 )
-                return notify_fail("ÄãµÄÄÚÁ¦ĞŞÎª²»¹»£¡\n");
+                return notify_fail("ä½ çš„å†…åŠ›ä¿®ä¸ºä¸å¤Ÿï¼\n");
         if(me->query_temp("combat_wield"))
-                return notify_fail("Äã²»³ö±Ş£¬ºÎÒÔÖ¯³ö¡¸ÌìÂŞµØÍø¡¹£¿\n");
+                return notify_fail("ä½ ä¸å‡ºé­ï¼Œä½•ä»¥ç»‡å‡ºã€Œå¤©ç½—åœ°ç½‘ã€ï¼Ÿ\n");
         if (me->query_skill_mapped("whip") != "yinsuo-jinling")
-                 return notify_fail("ÄãÏÖÔÚÎŞ·¨Ê¹ÓÃ¡¸ÌìÂŞµØÍø¡¹¡£\n");
+                 return notify_fail("ä½ ç°åœ¨æ— æ³•ä½¿ç”¨ã€Œå¤©ç½—åœ°ç½‘ã€ã€‚\n");
         if(userp(me)){
     
             if( (int)me->query_skill("pansi-dafa", 1) < 100 )
-                return notify_fail("ÄãµÄÅÌË¿´ó·¨ĞŞÎª²»¹»£¬²»ÄÜ°ÑÊÖÖĞ±øÆ÷»¯×÷¡¸ÌìÂŞµØÍø¡¹¡£\n");
+                return notify_fail("ä½ çš„ç›˜ä¸å¤§æ³•ä¿®ä¸ºä¸å¤Ÿï¼Œä¸èƒ½æŠŠæ‰‹ä¸­å…µå™¨åŒ–ä½œã€Œå¤©ç½—åœ°ç½‘ã€ã€‚\n");
             if( me->query_skill_mapped("force") != "jiuyin-xinjing")
-                return notify_fail("ÄãËùÓÃµÄÄÚ¹¦ÓëÒøË÷½ğÁåÒâÆøÏàã££¡\n");
+                return notify_fail("ä½ æ‰€ç”¨çš„å†…åŠŸä¸é“¶ç´¢é‡‘é“ƒæ„æ°”ç›¸æ‚–ï¼\n");
             }
         me->add("force", -cost);
         me->add("mana", -10);
 
-        message_vision(HIW"\n$NÄ¬ÔËÅÌË¿´ó·¨,µ«¼ûÊÖÖĞÒ»¸ù¸ùÒøË¿´Ó"+weapon->name()+HIW"ÂıÂıÆ®Æğ,ÔÚ¿ÕÖĞ×ÅÒ»È¦È¦¾í×Å£¬
-ÃàÃà²»¾ø£¬±ãÈçÈö³öÁËÒ»ÕÅ´óÍø£¬Öğ²½Ïò$nÊÕ½ô£¡\n\n"NOR, me, target);
+        message_vision(HIW"\n$Né»˜è¿ç›˜ä¸å¤§æ³•,ä½†è§æ‰‹ä¸­ä¸€æ ¹æ ¹é“¶ä¸ä»"+weapon->name()+HIW"æ…¢æ…¢é£˜èµ·,åœ¨ç©ºä¸­ç€ä¸€åœˆåœˆå·ç€ï¼Œ
+ç»µç»µä¸ç»ï¼Œä¾¿å¦‚æ’’å‡ºäº†ä¸€å¼ å¤§ç½‘ï¼Œé€æ­¥å‘$næ”¶ç´§ï¼\n\n"NOR, me, target);
 	if( ((random(me->query("combat_exp")) + (me->query("combat_exp")/2) > (int)target->query("combat_exp")*1/2 ))) {
-		message_vision(HIW"$nÒ»²»ÁôÉñ±»Íø¸öÕı×Å,ÍÑÉí²»µÄ¡£\n"NOR,me, target);
+		message_vision(HIW"$nä¸€ä¸ç•™ç¥è¢«ç½‘ä¸ªæ­£ç€,è„±èº«ä¸çš„ã€‚\n"NOR,me, target);
 		target->start_busy(3);
 //		me->start_busy(random(2));
 	} else {
-		message_vision(HIY"¿ÉÊÇ$p¿´ÆÆÁË$PµÄÆóÍ¼£¬²¢Ã»ÓĞÉÏµ±¡£\n" NOR, me, target);
+		message_vision(HIY"å¯æ˜¯$pçœ‹ç ´äº†$Pçš„ä¼å›¾ï¼Œå¹¶æ²¡æœ‰ä¸Šå½“ã€‚\n" NOR, me, target);
                 me->start_busy(random(2));
 	}
 //	message_vision(msg, me, target);
@@ -89,7 +89,7 @@ return notify_fail("¡°ÌìÂŞµØÍø¡±Ö»ÓĞÅÌË¿¶´ÃÅÈË²Å¿ÉÒÔÓÃ£¡\n");
 //        me->start_busy(1);
         me->set_temp("YSJL/chan", 1);
         call_out("check_fight", 2, me, target, weapon);
-    	me->start_perform(1, "²ø");
+    	me->start_perform(1, "ç¼ ");
         return 1;
 }
 
@@ -107,8 +107,8 @@ int check_fight(object me, object target, object weapon)
         }
         
         if(!objectp(wep = me->query_temp("weapon")) || wep->query("skill_type") != "whip"){
-           if(!wep)msg = HIY"$NÊÖÖĞÎäÆ÷¼ÈÊ§£¬Ô²×ªµÄÃàÃàÒøË¿Ò²ËæÖ®ÏûÉ¢£¬$n²»½ûËÉÁË¿ÚÆø£®\n"NOR;
-           else  msg = HIY"$NÁÁ³ö"+wep->name()+HIY"¶ø³·»ØÊÖÖĞ±øÆ÷£¬$nÉí±ßÃÜ²¼µÄË¿ÍøÒ²ËæÖ®ÏûÉ¢£¬Ñ¹Á¦ÖèÈ»¼õÇá£¡\n"NOR;
+           if(!wep)msg = HIY"$Næ‰‹ä¸­æ­¦å™¨æ—¢å¤±ï¼Œåœ†è½¬çš„ç»µç»µé“¶ä¸ä¹Ÿéšä¹‹æ¶ˆæ•£ï¼Œ$nä¸ç¦æ¾äº†å£æ°”ï¼\n"NOR;
+           else  msg = HIY"$Näº®å‡º"+wep->name()+HIY"è€Œæ’¤å›æ‰‹ä¸­å…µå™¨ï¼Œ$nèº«è¾¹å¯†å¸ƒçš„ä¸ç½‘ä¹Ÿéšä¹‹æ¶ˆæ•£ï¼Œå‹åŠ›éª¤ç„¶å‡è½»ï¼\n"NOR;
            if(target->is_busy()) target->start_busy(2);
            me->start_busy(1);
            me->delete_temp("YSJL/chan");
@@ -116,14 +116,14 @@ int check_fight(object me, object target, object weapon)
            return 1;
            } 
         if(environment(me) != environment(target)){
-        	msg = HIY"$N½«ÊÖÖĞ"+wep->name()+HIY"ÏòºóÒ»°Ú£¬±§Ô²ÊØÒ»£¬³·»ØÁËÉ¢¿ªµÄ"+HIW"¡¸ÌìÂŞµØÍø¡¹"+HIW"£®\n"NOR;
+        	msg = HIY"$Nå°†æ‰‹ä¸­"+wep->name()+HIY"å‘åä¸€æ‘†ï¼ŒæŠ±åœ†å®ˆä¸€ï¼Œæ’¤å›äº†æ•£å¼€çš„"+HIW"ã€Œå¤©ç½—åœ°ç½‘ã€"+HIW"ï¼\n"NOR;
                 me->delete_temp("YSJL/chan");
                 message_vision(msg, me, target);
                 return 1;
                 }
         if(!me->is_fighting(target) && !me->is_killing(target->query("id"))){
-           if(!living(target)) msg = HIY"$N²»Ğ¼µØÍûÁË$nÒ»ÑÛ£¬½«ÊÖÖĞ"+wep->name()+HIY"Ò»Ïòºó°Ú£¬³·»ØÁËÉ¢¿ªµÄ"+HIW"¡¸ÌìÂŞµØÍø¡¹"+HIW"£®\n"NOR;
-           else msg = HIY"$N½«ÊÖÖĞ"+wep->name()+HIY"ÏòºóÒ»°Ú£¬±§Ô²ÊØÒ»£¬³·»ØÁËÉ¢¿ªµÄ"+HIW"¡¸ÌìÂŞµØÍø¡¹"+HIW"£®\n"NOR;
+           if(!living(target)) msg = HIY"$Nä¸å±‘åœ°æœ›äº†$nä¸€çœ¼ï¼Œå°†æ‰‹ä¸­"+wep->name()+HIY"ä¸€å‘åæ‘†ï¼Œæ’¤å›äº†æ•£å¼€çš„"+HIW"ã€Œå¤©ç½—åœ°ç½‘ã€"+HIW"ï¼\n"NOR;
+           else msg = HIY"$Nå°†æ‰‹ä¸­"+wep->name()+HIY"å‘åä¸€æ‘†ï¼ŒæŠ±åœ†å®ˆä¸€ï¼Œæ’¤å›äº†æ•£å¼€çš„"+HIW"ã€Œå¤©ç½—åœ°ç½‘ã€"+HIW"ï¼\n"NOR;
            if(target->is_busy()) target->start_busy(2);
            me->delete_temp("YSJL/chan");
            message_vision(msg, me, target);
@@ -131,7 +131,7 @@ int check_fight(object me, object target, object weapon)
            }           
 
         if(wep != weapon){
-           message_vision(HIY"$N³·ºó»»ÁË±øÆ÷£¬±ŞÊÆ¶ÙÊ±ÎŞ·¨Ô²×ªÈçÒâ£¬$nÉí±ßµÄ"+HIW"¡¸ÌìÂŞµØÍø¡¹"+HIY"ÍşÁ¦Öè¼õ£¬Ê¹$nÓĞÁË´­Ï¢Ö®»ú»á£¡\n"NOR,me, target);
+           message_vision(HIY"$Næ’¤åæ¢äº†å…µå™¨ï¼Œé­åŠ¿é¡¿æ—¶æ— æ³•åœ†è½¬å¦‚æ„ï¼Œ$nèº«è¾¹çš„"+HIW"ã€Œå¤©ç½—åœ°ç½‘ã€"+HIY"å¨åŠ›éª¤å‡ï¼Œä½¿$næœ‰äº†å–˜æ¯ä¹‹æœºä¼šï¼\n"NOR,me, target);
            me->start_busy(1);
            if(target->is_busy() 
               && random(me->query_skill("yinsuo-jinling", 1)) < (int)target->query_skill("dodge", 1)/2){
@@ -141,18 +141,18 @@ int check_fight(object me, object target, object weapon)
               }
            else {
 		call_out("checking", 1, me, target, wep);
-		me->start_perform(1, "²ø");
+		me->start_perform(1, "ç¼ ");
 	   }
           }
        if (userp(me) && (me->query_skill_mapped("whip") != "yinsuo-jinling" || me->query_skill_mapped("parry") != "yinsuo-jinling")){
-           message_vision(HIY"$NÍ»È»±äÕĞ£¬»®ÆÆ"+HIW"¡¸ÌìÂŞµØÍø¡¹"+HIY"£¬Ê¹³öºÍÒøË÷½ğÁåÍêÈ«²»Í¬µÄÕĞÊıÀ´£¡\n"NOR,me);
+           message_vision(HIY"$Nçªç„¶å˜æ‹›ï¼Œåˆ’ç ´"+HIW"ã€Œå¤©ç½—åœ°ç½‘ã€"+HIY"ï¼Œä½¿å‡ºå’Œé“¶ç´¢é‡‘é“ƒå®Œå…¨ä¸åŒçš„æ‹›æ•°æ¥ï¼\n"NOR,me);
            if(target->is_busy()) target->start_busy(3);
            me->start_busy(1);
            me->delete_temp("YSJL/chan");
            return 1;
            }   
        if( me->query("force") <= me->query_skill("yinsuo-jinling", 1)/2 ){
-           message_vision(HIY"$NÕĞÊ½½¥½¥É¬ÖÍ£¬Å¼¶ûÒ»±ŞÎè³ö¾¹È»ÈíÈõÎŞÁ¦£¬Ô­À´ÊÇÕæÆø²»×ãÁË£¡\n"NOR,me);
+           message_vision(HIY"$Næ‹›å¼æ¸æ¸æ¶©æ»ï¼Œå¶å°”ä¸€é­èˆå‡ºç«Ÿç„¶è½¯å¼±æ— åŠ›ï¼ŒåŸæ¥æ˜¯çœŸæ°”ä¸è¶³äº†ï¼\n"NOR,me);
            if(target->is_busy()) target->start_busy(2);
            me->start_busy(1);
            me->delete_temp("YSJL/chan");
@@ -168,7 +168,7 @@ int check_fight(object me, object target, object weapon)
           }
        else {
 	call_out("check_fight", 1, me, target, wep);
-	me->start_perform(1, "²ø");
+	me->start_perform(1, "ç¼ ");
        }
        return 1;
 }       
@@ -192,7 +192,7 @@ int checking(object me, object target, object weapon)
           msg = replace_string(msg, "$W", weapon->name());
           message_vision(msg, me, target);
           call_out("check_fight", 1, me, target, weapon);
-	  me->start_perform(1, "²ø");
+	  me->start_perform(1, "ç¼ ");
           }
         else{
           me->start_busy(3);

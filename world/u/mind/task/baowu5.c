@@ -1,22 +1,22 @@
 //Cracked by Roath
-// Éñ»°ÊÀ½ç¡¤Î÷ÓÎ¼Ç¡¤°æ±¾£´£®£µ£°
+// ç¥è¯ä¸–ç•ŒÂ·è¥¿æ¸¸è®°Â·ç‰ˆæœ¬ï¼”ï¼ï¼•ï¼
 /* <SecCrypt CPL V3R05> */
 inherit ITEM;
 
 void create()
 {
-        set_name("½ğòÔ¼ô", ({"jinjiao jian","jian"}));
+        set_name("é‡‘è›Ÿå‰ª", ({"jinjiao jian","jian"}));
         set_weight(80);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("long", "´Ë¼ôÄËÊÇÁ½ÌõòÔÁú£¬²ÉÌìµØÁéÆø£¬ÊÜÈÕÔÂ¾«»ª£¬ÆğÔÚ¿ÕÖĞ£¬ÍùÀ´ÉÏÏÂ£¬\nÏéÔÆ»¤Ìå£¬Í·²¢Í·Èç¼ô£¬Î²½»Î²Èç¹É£»²»ÅÂÄãµÃµÀÉñÏÉ£¬Ò»²åÁ½¶Î¡£\nÈç¹ûÄãÕÒµ½ÏÂÃæ£²Ñù¶«Î÷£º
-    1¡¢»ğÁúïÚ
-    2¡¢¶¨º£Öé
-È»ºó¾Í¿ÉÒÔÃè»æ(miaohui)³öÒ»ÕÅ±¦ÎïÍ¼¶ş¡£\n");
-                set("unit", "¼ş");
+                set("long", "æ­¤å‰ªä¹ƒæ˜¯ä¸¤æ¡è›Ÿé¾™ï¼Œé‡‡å¤©åœ°çµæ°”ï¼Œå—æ—¥æœˆç²¾åï¼Œèµ·åœ¨ç©ºä¸­ï¼Œå¾€æ¥ä¸Šä¸‹ï¼Œ\nç¥¥äº‘æŠ¤ä½“ï¼Œå¤´å¹¶å¤´å¦‚å‰ªï¼Œå°¾äº¤å°¾å¦‚è‚¡ï¼›ä¸æ€•ä½ å¾—é“ç¥ä»™ï¼Œä¸€æ’ä¸¤æ®µã€‚\nå¦‚æœä½ æ‰¾åˆ°ä¸‹é¢ï¼’æ ·ä¸œè¥¿ï¼š
+    1ã€ç«é¾™é•–
+    2ã€å®šæµ·ç 
+ç„¶åå°±å¯ä»¥æç»˜(miaohui)å‡ºä¸€å¼ å®ç‰©å›¾äºŒã€‚\n");
+                set("unit", "ä»¶");
                 set("lingtaibao","fake");
-                 set("owner_name","ÆĞÌá×æÊ¦");
+                 set("owner_name","è©æç¥–å¸ˆ");
                  set("owner_id","master puti");
         }
 }
@@ -37,8 +37,8 @@ me = this_player();
 inv = all_inventory(me);
                 for(i=0; i<sizeof(inv); i++)
                 {
-                        if(inv[i]->query("name") == "»ğÁúïÚ") {geng = 1; geng1 = inv[i];}
-                        if(inv[i]->query("name") == "¶¨º£Öé") {jiding = 1; jiding1 = inv[i];}
+                        if(inv[i]->query("name") == "ç«é¾™é•–") {geng = 1; geng1 = inv[i];}
+                        if(inv[i]->query("name") == "å®šæµ·ç ") {jiding = 1; jiding1 = inv[i];}
                         }
 if( geng && jiding)
 {
@@ -46,13 +46,13 @@ if( geng && jiding)
         destruct(jiding1);
         tuer = new("/d/city/obj/tu_er");
         tuer->move(me);
-message_vision("$NÔÚ±¦Îïè­è²Éñ¹âµÄÕÕÒ«ÏÂ£¬°ÑÕâĞ©±¦ÎïÃèÁËÒ»ÕÅ±¦ÎïÍ¼£¬×öºÃ¼ÇºÅ¡°¶ş¡±£¡\n",this_player());
+message_vision("$Nåœ¨å®ç‰©ç’€ç’¨ç¥å…‰çš„ç…§è€€ä¸‹ï¼ŒæŠŠè¿™äº›å®ç‰©æäº†ä¸€å¼ å®ç‰©å›¾ï¼Œåšå¥½è®°å·â€œäºŒâ€ï¼\n",this_player());
         
         destruct(this_object());
 
 }
 else 
-message_vision("$NÄ¦êı×Å±¦Îï£¬ĞÄ¿õÉñâù£®\n",this_player());
+message_vision("$Næ‘©æŒ²ç€å®ç‰©ï¼Œå¿ƒæ—·ç¥æ€¡ï¼\n",this_player());
 
 return 1;
 }

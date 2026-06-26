@@ -3,7 +3,7 @@
 #include <tomud.h>
 #include <dbase.h>
 #define MAX_MSG_BUFFER 500
-static string *msg_buffer = ({});
+nosave string *msg_buffer = ({});
 
 string prompt()
 {
@@ -12,14 +12,14 @@ string prompt()
         mixed list;
         mapping my;
 
-        // Çø±ğtomudÏÔÊ¾·½Ê½ºÍzmud
+        // åŒºåˆ«tomudæ˜¾ç¤ºæ–¹å¼å’Œzmud
         if (arrayp(list = query_temp("tell_list")) &&
             sizeof(list) > 1)
         {
                   if ( this_object()->query_temp("tomud"))
                         p = HIG "> " NOR;
                 else
-                        p = HIG "<ÓĞĞÅÏ¢>" NOR;
+                        p = HIG "<æœ‰ä¿¡æ¯>" NOR;
         }
         else
         {
@@ -48,9 +48,9 @@ string prompt()
                         p = HIG + sprintf("%d/%d", query("jing"), query("qi")) + p;
                 else
                 {
-                                       // tomud¿Í»§¶Ë¼¤»îhp×´Ì¬À¸
+                                       // tomudå®¢æˆ·ç«¯æ¿€æ´»hpçŠ¶æ€æ 
                       my = query_entire_dbase();
-                      p = TMI("statu " + sprintf("¾«%dÆø%d¾«Á¦%dÄÚÁ¦%dÊ³%dË®%dÇ±ÄÜ%d¾­Ñé%d",
+                      p = TMI("statu " + sprintf("ç²¾%dæ°”%dç²¾åŠ›%då†…åŠ›%dé£Ÿ%dæ°´%dæ½œèƒ½%dç»éªŒ%d",
                              my["jing"], my["qi"], my["jingli"], my["neili"],
                              my["food"], my["water"], my["potential"] - my["learned_points"],
                              my["combat_exp"]) + p);
@@ -105,7 +105,7 @@ void receive_message(string msgclass, string msg)
                     if (!this_object()->query_temp("tomud"))
                             {
                                      if (! query("chann/" + msgclass))
-                                           msg = PTEXT(msg);  // Ä¬ÈÏÍù¹«¹²´°¿ÚÈÓÆµµÀĞÅÏ¢
+                                           msg = PTEXT(msg);  // é»˜è®¤å¾€å…¬å…±çª—å£æ‰”é¢‘é“ä¿¡æ¯
                              }
                 break;
             case "outdoor":
@@ -127,7 +127,7 @@ void receive_message(string msgclass, string msg)
 void write_prompt()
 {
     if( sizeof(msg_buffer) ) {
-        receive(BOLD "[ÊäÈëÊ±Ôİ´æÑ¶Ï¢]\n" NOR);
+        receive(BOLD "[è¾“å…¥æ—¶æš‚å­˜è®¯æ¯]\n" NOR);
         for(int i=0;
  i<sizeof(msg_buffer);
  i++)
@@ -137,7 +137,7 @@ void write_prompt()
     write("> ");
 }
 
-//  temp "snoop-big5" ĞèÒªÔÚ snoop.cÀïÃæ¿ØÖÆ
+//  temp "snoop-big5" éœ€è¦åœ¨ snoop.cé‡Œé¢æ§åˆ¶
 void receive_snoop(string msg)
 {
         if ( msg && msg!="" && msg[0]!='%' ){

@@ -4,9 +4,9 @@ inherit AXE;
 
 void create()
 {
-  set_name("Ëé¹Ç¸«", ({ "suigu fu", "fu", "axe" }) );
+  set_name("ç¢Žéª¨æ–§", ({ "suigu fu", "fu", "axe" }) );
   init_axe(30);
-  set("unit", "°Ñ");
+  set("unit", "æŠŠ");
   set_weight(1100);
   if( clonep() )
      set_default_object(__FILE__);

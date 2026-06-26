@@ -4,12 +4,12 @@ inherit NECK;
 
 void create()
 {
-        set_name(HIW"ÑªÁáçç"NOR, ({ "necklace" }) );
+        set_name(HIW"è¡€ç²ç‘"NOR, ({ "necklace" }) );
         set_weight(800);
         if( clonep() )
                 set_default_object(__FILE__);
         else {
-                set("unit", "´®");
+                set("unit", "ä¸²");
                 set("no_zm",1);
                 set("no_give",1);
                 set("material", "pearl");
